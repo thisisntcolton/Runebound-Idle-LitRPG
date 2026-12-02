@@ -3,6 +3,7 @@ import { MainScene } from './scenes/MainScene';
 import './style.css';
 import './mobile.css';
 import { installMobilePreferences } from './ui/MobilePreferences';
+import { installMobileDiagnostics } from './ui/MobileDiagnostics';
 
 const parent = document.getElementById('game')!;
 function measureViewport() {
@@ -19,6 +20,7 @@ const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.RESIZE, autoCenter: Phaser.Scale.CENTER_BOTH },
   input: { activePointers: 3 }, scene: [MainScene],
 });
+const disposeDiagnostics = installMobileDiagnostics(game);
 let frame = 0;
 function scheduleResize() {
   cancelAnimationFrame(frame);
@@ -35,6 +37,7 @@ window.addEventListener('orientationchange', scheduleResize);
 window.visualViewport?.addEventListener('resize', scheduleResize);
 game.events.once(Phaser.Core.Events.DESTROY, () => {
   disposePreferences(); observer.disconnect(); cancelAnimationFrame(frame);
+  disposeDiagnostics();
   window.removeEventListener('resize', scheduleResize);
   window.removeEventListener('orientationchange', scheduleResize);
   window.visualViewport?.removeEventListener('resize', scheduleResize);
