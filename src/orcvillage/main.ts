@@ -4,6 +4,7 @@ import './style.css';
 import './mobile.css';
 import { installMobilePreferences } from './ui/MobilePreferences';
 import { installMobileDiagnostics } from './ui/MobileDiagnostics';
+import { installSettingsPosition } from './ui/SettingsPosition';
 
 const parent = document.getElementById('game')!;
 function measureViewport() {
@@ -14,6 +15,7 @@ function measureViewport() {
 }
 measureViewport();
 const disposePreferences = installMobilePreferences();
+const disposeSettingsPosition = installSettingsPosition();
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent, width: 360, height: 640,
   pixelArt: true, backgroundColor: '#283322',
@@ -38,6 +40,7 @@ window.visualViewport?.addEventListener('resize', scheduleResize);
 game.events.once(Phaser.Core.Events.DESTROY, () => {
   disposePreferences(); observer.disconnect(); cancelAnimationFrame(frame);
   disposeDiagnostics();
+  disposeSettingsPosition();
   window.removeEventListener('resize', scheduleResize);
   window.removeEventListener('orientationchange', scheduleResize);
   window.visualViewport?.removeEventListener('resize', scheduleResize);
