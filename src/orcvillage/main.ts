@@ -5,13 +5,17 @@ import './mobile.css';
 import { installMobilePreferences } from './ui/MobilePreferences';
 import { installMobileDiagnostics } from './ui/MobileDiagnostics';
 import { installSettingsPosition } from './ui/SettingsPosition';
+import { ViewportHeight } from './ui/ViewportHeight';
 
 const parent = document.getElementById('game')!;
+const viewportHeight = new ViewportHeight();
+let retryTimer = 0;
 function measureViewport() {
   const viewport = window.visualViewport;
-  const height = viewport && Math.abs(viewport.scale - 1) < 0.01
-    ? Math.min(window.innerHeight, viewport.height) : window.innerHeight;
-  document.documentElement.style.setProperty('--orc-visible-height', `${Math.floor(height)}px`);
+  const result = viewportHeight.measure(window.innerWidth,window.innerHeight,viewport?.height,viewport?.scale,performance.now());
+  if(result.height>0)document.documentElement.style.setProperty('--orc-visible-height', `${result.height}px`);
+  if(retryTimer)clearTimeout(retryTimer);
+  retryTimer=result.retry?window.setTimeout(scheduleResize,260):0;
 }
 measureViewport();
 const disposePreferences = installMobilePreferences();
@@ -29,7 +33,8 @@ function scheduleResize() {
   frame = requestAnimationFrame(() => {
     measureViewport();
     window.dispatchEvent(new Event('orc-layout-change'));
-    if (game.isBooted) game.scale.resize(parent.clientWidth,parent.clientHeight);
+    const width=parent.clientWidth,height=parent.clientHeight;
+    if (game.isBooted && width>0 && height>0 && (game.scale.width!==width||game.scale.height!==height)) game.scale.resize(width,height);
   });
 }
 const observer = new ResizeObserver(scheduleResize);
@@ -38,7 +43,7 @@ window.addEventListener('resize', scheduleResize);
 window.addEventListener('orientationchange', scheduleResize);
 window.visualViewport?.addEventListener('resize', scheduleResize);
 game.events.once(Phaser.Core.Events.DESTROY, () => {
-  disposePreferences(); observer.disconnect(); cancelAnimationFrame(frame);
+  disposePreferences(); observer.disconnect(); cancelAnimationFrame(frame); if(retryTimer)clearTimeout(retryTimer);
   disposeDiagnostics();
   disposeSettingsPosition();
   window.removeEventListener('resize', scheduleResize);
