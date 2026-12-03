@@ -175,3 +175,20 @@ body.orc-mobile .orc-dialog>p:not(:first-child){padding:14px;color:#342114;backg
 body.orc-mobile .orc-display-settings{color:#f7e8c8}
 body.orc-mobile .orc-display-settings select,body.orc-mobile .orc-display-settings input{accent-color:#c78b46}
 body.orc-mobile .orc-layout-toolbar{background:#211713 url('/assets/blackroot/ui/menus/texture-leather.png') center/cover no-repeat;border-color:#b78648}
+
+/* The portrait remains visually unchanged; this transparent button provides its touch target. */
+.orc-character-trigger{display:none}
+body.orc-mobile .orc-survival-buttons .orc-character-trigger{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:64px;height:64px;min-width:44px;min-height:44px;z-index:1;padding:0;border:0;background:transparent;touch-action:manipulation;cursor:pointer}
+body.orc-mobile .orc-character-trigger:focus-visible{outline:3px solid #ffe7a1;outline-offset:2px}
+body.orc-mobile .orc-character-sheet .orc-character-portrait{width:min(130px,45%);aspect-ratio:1;margin:8px auto;background:url('/assets/blackroot/ui/gruk-portrait.png') center/contain no-repeat}
+body.orc-mobile .orc-character-sheet .orc-management-content{overflow-x:hidden;overflow-wrap:anywhere}
+body.orc-mobile .orc-character-sheet .orc-gear-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,90px),1fr))}
+
+body.orc-mobile .orc-character-sheet .orc-character-portrait.orc-character-full{aspect-ratio:3/4}
+
+body.orc-mobile .orc-management-content p[data-skill=hunting]{background-image:url('/assets/blackroot/ui/menus/skill-hunting.png')}
+body.orc-mobile .orc-management-content p[data-skill=combat]{background-image:url('/assets/blackroot/ui/menus/skill-combat.png')}
+body.orc-mobile .orc-management-content p[data-skill=leatherworking]{background-image:url('/assets/blackroot/ui/menus/skill-leatherworking.png')}
+body.orc-mobile .orc-management-content p[data-skill=smithing]{background-image:url('/assets/blackroot/ui/menus/skill-smithing.png')}
+body.orc-mobile .orc-management-content p[data-skill=construction]{background-image:url('/assets/blackroot/ui/menus/skill-construction.png')}
+body.orc-mobile .orc-management-content p[data-skill=cooking]{background-image:url('/assets/blackroot/ui/menus/skill-cooking.png')}
