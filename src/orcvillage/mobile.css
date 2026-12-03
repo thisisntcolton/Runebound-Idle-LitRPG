@@ -42,6 +42,8 @@ body{display:flex;flex-direction:column;height:var(--orc-visible-height,100dvh);
 @media(orientation:landscape) and (max-width:650px){.orc-game-nav{bottom:5px}.orc-game-nav button{min-width:36px;padding:3px;font-size:9px}.orc-joystick,.orc-action{bottom:55px}}
 
 /* v0.8.9: compact presentation is opt-in or selected for touch viewports. */
+/* Keep rapid button taps responsive while retaining panning and pinch zoom. */
+body.orc-mobile #orc-header button,body.orc-mobile .orc-readable-hud button:not(.orc-action),body.orc-mobile .orc-management button,body.orc-mobile .orc-dialog button,body.orc-mobile .orc-layout-toolbar button{touch-action:manipulation}
 /* Keep the mobile world behind the header while retaining the measured height safeguard. */
 body.orc-mobile #game{position:absolute;inset:0;width:100%;height:var(--orc-visible-height,100dvh);flex:none}
 body.orc-mobile #orc-header{position:absolute;top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px)}
