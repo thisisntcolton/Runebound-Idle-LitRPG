@@ -42,6 +42,11 @@ body{display:flex;flex-direction:column;height:var(--orc-visible-height,100dvh);
 @media(orientation:landscape) and (max-width:650px){.orc-game-nav{bottom:5px}.orc-game-nav button{min-width:36px;padding:3px;font-size:9px}.orc-joystick,.orc-action{bottom:55px}}
 
 /* v0.8.9: compact presentation is opt-in or selected for touch viewports. */
+/* Keep the mobile world behind the header while retaining the measured height safeguard. */
+body.orc-mobile #game{position:absolute;inset:0;width:100%;height:var(--orc-visible-height,100dvh);flex:none}
+body.orc-mobile #orc-header{position:absolute;top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px)}
+body.orc-mobile .orc-quest-card{margin-top:48px}
+body.orc-mobile .orc-survival-buttons{margin-top:48px}
 .orc-display-settings{display:grid;gap:6px;color:#fff0c9;font:12px system-ui}.orc-display-settings label{display:grid;gap:3px}.orc-display-settings select,.orc-display-settings input{max-width:100%}.orc-settings .orc-tools{max-height:calc(var(--orc-visible-height,100vh) - 60px);overflow:auto;z-index:20}
 body.orc-mobile .orc-settings .orc-tools{position:fixed;left:var(--settings-left,4px);right:auto;top:var(--settings-top,48px);width:var(--settings-width,220px);min-width:0;max-width:calc(100vw - 8px);max-height:var(--settings-height,calc(100dvh - 52px));box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 body.orc-mobile #orc-header{display:flex;align-items:center;gap:4px;padding:2px 4px;min-height:44px}body.orc-mobile .orc-header-row{flex:none;gap:2px}body.orc-mobile .orc-back{font-size:0;min-height:40px;padding:6px}body.orc-mobile .orc-back:before{content:'←';font-size:19px}body.orc-mobile #orc-region{display:none}body.orc-mobile .orc-settings summary{font-size:0;min-height:40px;box-sizing:border-box;padding:8px}body.orc-mobile .orc-settings summary:before{content:'⚙';font-size:19px}body.orc-mobile .orc-resources{flex:1;gap:2px 6px;padding:0;font-size:clamp(9px,2.5vw,12px)}
