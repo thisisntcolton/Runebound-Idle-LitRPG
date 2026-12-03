@@ -1,0 +1,14 @@
+const ts=require('typescript'),fs=require('fs'),assert=require('node:assert/strict');
+const api={};new Function('exports',ts.transpileModule(fs.readFileSync('src/orcvillage/ui/ViewportHeight.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(api);
+const v=new api.ViewportHeight();
+assert.deepEqual(v.measure(390,844,844,1,0),{height:844,retry:false});
+assert.deepEqual(v.measure(390,844,100,1,10),{height:844,retry:true});
+assert.deepEqual(v.measure(390,844,100,1,100),{height:844,retry:true});
+assert.deepEqual(v.measure(390,844,844,1,110),{height:844,retry:false});
+assert.deepEqual(v.measure(390,844,100,1,200),{height:844,retry:true});
+assert.deepEqual(v.measure(390,844,100,1,460),{height:100,retry:false});
+assert.deepEqual(v.measure(844,390,390,1,470),{height:390,retry:false});
+assert.deepEqual(v.measure(844,0,0,1,480),{height:390,retry:false});
+assert.deepEqual(v.measure(844,390,undefined,1,490),{height:390,retry:false});
+assert.deepEqual(v.measure(844,390,190,2,500),{height:390,retry:false});
+console.log('Viewport transient and stable resize assertions passed');

@@ -42,9 +42,45 @@ body{display:flex;flex-direction:column;height:var(--orc-visible-height,100dvh);
 @media(orientation:landscape) and (max-width:650px){.orc-game-nav{bottom:5px}.orc-game-nav button{min-width:36px;padding:3px;font-size:9px}.orc-joystick,.orc-action{bottom:55px}}
 
 /* v0.8.9: compact presentation is opt-in or selected for touch viewports. */
+/* Keep the mobile world behind the header while retaining the measured height safeguard. */
+body.orc-mobile #game{position:absolute;inset:0;width:100%;height:var(--orc-visible-height,100dvh);flex:none}
+body.orc-mobile #orc-header{position:absolute;top:env(safe-area-inset-top,0px);left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px)}
+body.orc-mobile .orc-quest-card{margin-top:48px}
+body.orc-mobile .orc-survival-buttons{margin-top:48px}
 .orc-display-settings{display:grid;gap:6px;color:#fff0c9;font:12px system-ui}.orc-display-settings label{display:grid;gap:3px}.orc-display-settings select,.orc-display-settings input{max-width:100%}.orc-settings .orc-tools{max-height:calc(var(--orc-visible-height,100vh) - 60px);overflow:auto;z-index:20}
+body.orc-mobile .orc-settings .orc-tools{position:fixed;left:var(--settings-left,4px);right:auto;top:var(--settings-top,48px);width:var(--settings-width,220px);min-width:0;max-width:calc(100vw - 8px);max-height:var(--settings-height,calc(100dvh - 52px));box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 body.orc-mobile #orc-header{display:flex;align-items:center;gap:4px;padding:2px 4px;min-height:44px}body.orc-mobile .orc-header-row{flex:none;gap:2px}body.orc-mobile .orc-back{font-size:0;min-height:40px;padding:6px}body.orc-mobile .orc-back:before{content:'←';font-size:19px}body.orc-mobile #orc-region{display:none}body.orc-mobile .orc-settings summary{font-size:0;min-height:40px;box-sizing:border-box;padding:8px}body.orc-mobile .orc-settings summary:before{content:'⚙';font-size:19px}body.orc-mobile .orc-resources{flex:1;gap:2px 6px;padding:0;font-size:clamp(9px,2.5vw,12px)}
 body.orc-mobile .orc-quest-card{top:4px;left:4px;max-width:calc(100% - 8px);padding:2px 7px;max-height:30%}body.orc-mobile .orc-quest-card summary{min-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
 body.orc-mobile .orc-survival-buttons{top:34px;right:4px;max-width:calc(100% - 8px);gap:3px}body.orc-mobile .orc-status{width:min(132px,35vw);padding:3px;gap:2px}body.orc-mobile .orc-meter{height:10px}body.orc-mobile .orc-meter span{font-size:8px;line-height:10px}body.orc-mobile .orc-survival-buttons button{min-width:44px;min-height:44px;font-size:10px}
 body.orc-mobile .orc-joystick,body.orc-mobile .orc-action{width:clamp(68px,calc(88px * var(--orc-control-scale,1)),110px);height:clamp(68px,calc(88px * var(--orc-control-scale,1)),110px);bottom:58px;opacity:var(--orc-control-opacity,.85)}body.orc-mobile .orc-joystick{left:6px}body.orc-mobile .orc-action{right:6px;padding:5px;font-size:12px}body.orc-mobile .orc-action:before{font-size:22px}body.orc-mobile .orc-game-nav{bottom:4px;max-width:100%;width:max-content}body.orc-mobile .orc-game-nav button{min-width:44px;min-height:44px;padding:2px 4px;font-size:10px}body.orc-mobile .orc-management{font-size:14px}body.orc-mobile .orc-management h2{font-size:20px}
 @media(max-height:400px){body.orc-mobile .orc-survival-buttons{top:4px}body.orc-mobile .orc-quest-card{max-width:45%}body.orc-mobile .orc-joystick,body.orc-mobile .orc-action{bottom:50px}}
+
+/* Profile-specific touch targets; HUD dimensions stay independent of world zoom. */
+body.orc-mobile .orc-joystick{width:calc(96px * var(--orc-control-scale,1));height:calc(96px * var(--orc-control-scale,1));}
+body.orc-mobile .orc-action{width:calc(64px * var(--orc-control-scale,1));height:calc(64px * var(--orc-control-scale,1));}
+body.orc-mobile .orc-action:before{content:'\00b7';font-size:22px;line-height:1;}
+body.orc-mobile .orc-action[data-action=attack]:before{content:'\2694';}
+body.orc-mobile .orc-action[data-action=talk]:before{content:'\2022\2022\2022';}
+body.orc-mobile .orc-action[data-action=fish]:before{content:'\2248';}
+body.orc-mobile .orc-action[data-action=chop]:before,body.orc-mobile .orc-action[data-action=mine]:before,body.orc-mobile .orc-action[data-action=build]:before{content:'\2692';}
+body.orc-mobile .orc-action[data-action=harvest]:before,body.orc-mobile .orc-action[data-action=collect]:before{content:'\2726';}
+body.orc-mobile .orc-action[data-action=enter]:before{content:'\2302';}
+body.orc-mobile .orc-action:disabled{filter:grayscale(.8);opacity:.45;}
+body.orc-mobile .orc-game-nav{width:calc(100% - 8px);max-width:360px;justify-content:center;}
+body.orc-mobile .orc-game-nav button{flex:1;}
+@media (min-width:600px) and (orientation:portrait){body.orc-mobile .orc-joystick{width:calc(120px * var(--orc-control-scale,1));height:calc(120px * var(--orc-control-scale,1));left:10%;bottom:25%;}body.orc-mobile .orc-action{width:calc(88px * var(--orc-control-scale,1));height:calc(88px * var(--orc-control-scale,1));right:10%;bottom:28%;}}
+@media (min-width:900px) and (orientation:landscape){body.orc-mobile .orc-joystick{width:calc(112px * var(--orc-control-scale,1));height:calc(112px * var(--orc-control-scale,1));left:8%;bottom:15%;}body.orc-mobile .orc-action{width:calc(80px * var(--orc-control-scale,1));height:calc(80px * var(--orc-control-scale,1));right:8%;bottom:20%;}}
+html[data-orc-joystick=floating] body.orc-mobile .orc-joystick{pointer-events:none;opacity:0;}
+html[data-orc-joystick=floating] body.orc-mobile .orc-joystick.orc-joystick-active{opacity:var(--orc-control-opacity,.85);}
+/* The selected profile sets these values independently on the document root. */
+body.orc-mobile .orc-joystick{width:var(--orc-joystick-size,96px);height:var(--orc-joystick-size,96px);}
+body.orc-mobile .orc-action{width:var(--orc-action-size,64px);height:var(--orc-action-size,64px);}
+body.orc-mobile .orc-joystick{left:var(--orc-joy-x,16%);top:var(--orc-joy-y,75%);bottom:auto;transform:translate(-50%,-50%);}
+body.orc-mobile .orc-action{left:var(--orc-act-x,84%);top:var(--orc-act-y,72%);right:auto;bottom:auto;transform:translate(-50%,-50%);}
+body.orc-mobile .orc-action:active{transform:translate(-50%,-50%) scale(.96);}
+html[data-orc-joystick=floating] body.orc-mobile .orc-joystick.orc-joystick-active{transform:none;}
+html[data-orc-editing=true] .orc-joystick,html[data-orc-editing=true] .orc-action{outline:3px dashed #f7d68a;outline-offset:4px;opacity:var(--orc-control-opacity,.85);pointer-events:auto;touch-action:none;}
+html[data-orc-editing=true] .orc-readable-hud>*:not(.orc-action){pointer-events:none;}
+.orc-layout-toolbar{position:fixed;z-index:100;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:#20291f;border:1px solid #a98c59;border-radius:8px;color:#fff0c9;}
+.orc-layout-toolbar button{min-height:44px;padding:6px 12px;color:#fff0c9;background:#514128;border:1px solid #a98c59;border-radius:5px;}
+.orc-layout-toolbar[data-error]:after{content:attr(data-error);color:#ffe0ac;}

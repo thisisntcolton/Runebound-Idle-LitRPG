@@ -3,16 +3,23 @@ import { MainScene } from './scenes/MainScene';
 import './style.css';
 import './mobile.css';
 import { installMobilePreferences } from './ui/MobilePreferences';
+import { installSettingsPosition } from './ui/SettingsPosition';
+import { ViewportHeight } from './ui/ViewportHeight';
+import { resizeGameToParent } from './ui/ResizeGame';
 
 const parent = document.getElementById('game')!;
+const viewportHeight = new ViewportHeight();
+let retryTimer = 0;
 function measureViewport() {
   const viewport = window.visualViewport;
-  const height = viewport && Math.abs(viewport.scale - 1) < 0.01
-    ? Math.min(window.innerHeight, viewport.height) : window.innerHeight;
-  document.documentElement.style.setProperty('--orc-visible-height', `${Math.floor(height)}px`);
+  const result = viewportHeight.measure(window.innerWidth,window.innerHeight,viewport?.height,viewport?.scale,performance.now());
+  if(result.height>0)document.documentElement.style.setProperty('--orc-visible-height', `${result.height}px`);
+  if(retryTimer)clearTimeout(retryTimer);
+  retryTimer=result.retry?window.setTimeout(scheduleResize,260):0;
 }
 measureViewport();
 const disposePreferences = installMobilePreferences();
+const disposeSettingsPosition = installSettingsPosition();
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent, width: 360, height: 640,
   pixelArt: true, backgroundColor: '#283322',
@@ -25,7 +32,7 @@ function scheduleResize() {
   frame = requestAnimationFrame(() => {
     measureViewport();
     window.dispatchEvent(new Event('orc-layout-change'));
-    if (game.isBooted) game.scale.resize(parent.clientWidth,parent.clientHeight);
+    resizeGameToParent(game,parent);
   });
 }
 const observer = new ResizeObserver(scheduleResize);
@@ -34,7 +41,8 @@ window.addEventListener('resize', scheduleResize);
 window.addEventListener('orientationchange', scheduleResize);
 window.visualViewport?.addEventListener('resize', scheduleResize);
 game.events.once(Phaser.Core.Events.DESTROY, () => {
-  disposePreferences(); observer.disconnect(); cancelAnimationFrame(frame);
+  disposePreferences(); observer.disconnect(); cancelAnimationFrame(frame); if(retryTimer)clearTimeout(retryTimer);
+  disposeSettingsPosition();
   window.removeEventListener('resize', scheduleResize);
   window.removeEventListener('orientationchange', scheduleResize);
   window.visualViewport?.removeEventListener('resize', scheduleResize);

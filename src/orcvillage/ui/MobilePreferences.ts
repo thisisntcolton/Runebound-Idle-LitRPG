@@ -1,43 +1,40 @@
-﻿type Mode = 'Auto' | 'Desktop' | 'Mobile';
-const KEY = 'orc-display-preferences';
-export function installMobilePreferences() {
-  let mode: Mode = 'Auto', size = 100, opacity = 85;
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? '{}');
-    if (['Auto','Desktop','Mobile'].includes(saved.mode)) mode = saved.mode;
-    if (Number.isFinite(saved.size)) size = Math.max(75, Math.min(125, saved.size));
-    if (Number.isFinite(saved.opacity)) opacity = Math.max(40, Math.min(100, saved.opacity));
-  } catch { /* Preferences are optional. */ }
-  const options = document.querySelector<HTMLElement>('.orc-tools');
-  const panel = document.createElement('div');
-  panel.className = 'orc-display-settings';
-  const select = document.createElement('select');
-  select.setAttribute('aria-label', 'Display layout');
-  for (const value of ['Auto','Desktop','Mobile'] as Mode[]) {
-    const option = document.createElement('option'); option.value = value; option.textContent = value; select.append(option);
-  }
-  select.value = mode;
-  const makeRange = (label: string, min: number, max: number, value: number) => {
-    const wrapper = document.createElement('label'); wrapper.textContent = label;
-    const input = document.createElement('input'); input.type = 'range'; input.min = String(min); input.max = String(max); input.value = String(value); input.setAttribute('aria-label', label); wrapper.append(input); panel.append(wrapper); return input;
-  };
-  const layoutLabel = document.createElement('label'); layoutLabel.textContent = 'Layout'; layoutLabel.append(select); panel.append(layoutLabel);
-  const sizeInput = makeRange('Control size', 75, 125, size);
-  const opacityInput = makeRange('Control opacity', 40, 100, opacity);
-  options?.append(panel);
-  const coarse = matchMedia('(any-pointer: coarse)');
-  const apply = () => {
-    const mobile = mode === 'Mobile' || (mode === 'Auto' && coarse.matches && Math.min(innerWidth, innerHeight) < 900);
-    document.body.classList.toggle('orc-mobile', mobile);
-    document.documentElement.style.setProperty('--orc-control-scale', String(size / 100));
-    document.documentElement.style.setProperty('--orc-control-opacity', String(opacity / 100));
-  };
-  const change = () => {
-    mode = select.value as Mode; size = Number(sizeInput.value); opacity = Number(opacityInput.value); apply();
-    try { localStorage.setItem(KEY, JSON.stringify({mode,size,opacity})); } catch { /* Continue without persisted preferences. */ }
-    window.dispatchEvent(new Event('orc-layout-change')); window.dispatchEvent(new Event('resize'));
-  };
-  select.addEventListener('change', change); sizeInput.addEventListener('input', change); opacityInput.addEventListener('input', change);
-  const resize = () => apply(); window.addEventListener('resize', resize); coarse.addEventListener('change', resize); apply();
-  return () => { window.removeEventListener('resize', resize); coarse.removeEventListener('change', resize); panel.remove(); };
+﻿import {defaultTouchLayout,restoreTouchLayout,touchProfile,mirrorTouchLayout,findTouchPosition,TouchLayout,TouchProfile,TouchRect} from './TouchLayout';
+type Mode = 'Auto'|'Desktop'|'Mobile';
+const KEY='orc-display-preferences';
+export function installMobilePreferences(){
+ let saved:any={};try{const parsed=JSON.parse(localStorage.getItem(KEY)??'{}');if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))saved=parsed;}catch{}
+ let mode:Mode=['Auto','Desktop','Mobile'].includes(saved.mode)?saved.mode:'Auto';
+ let joystick:string=['floating','fixed'].includes(saved.joystick)?saved.joystick:'floating';
+ let deadZone=Number.isFinite(saved.deadZone)?Math.max(0,Math.min(40,saved.deadZone)):12;
+ const legacyScale=Number.isFinite(saved.size)?Math.max(75,Math.min(125,saved.size))/100:1;
+ const legacyOpacity=Number.isFinite(saved.opacity)?Math.max(40,Math.min(100,saved.opacity)):85;
+ const profiles:TouchProfile[]=['compactPortrait','expandedPortrait','expandedLandscape'];
+ const layouts={} as Record<TouchProfile,TouchLayout>;
+ for(const p of profiles){const d=defaultTouchLayout(p);const legacy={...d,joystick:{...d.joystick,size:Math.round(d.joystick.size*legacyScale)},action:{...d.action,size:Math.round(d.action.size*legacyScale)},opacity:legacyOpacity};layouts[p]=restoreTouchLayout(saved.layouts?.[p]??legacy,p);}
+ let profile=touchProfile(innerWidth,innerHeight);
+ const panel=document.createElement('div');panel.className='orc-display-settings';
+ const makeSelect=(label:string,values:string[],selected:string)=>{const wrapper=document.createElement('label');wrapper.textContent=label;const input=document.createElement('select');input.setAttribute('aria-label',label);for(const v of values){const option=document.createElement('option');option.value=v;option.textContent=v;input.append(option);}input.value=selected;wrapper.append(input);panel.append(wrapper);return input;};
+ const makeRange=(label:string,min:number,max:number)=>{const wrapper=document.createElement('label');wrapper.textContent=label;const input=document.createElement('input');input.type='range';input.min=String(min);input.max=String(max);input.setAttribute('aria-label',label);wrapper.append(input);panel.append(wrapper);return input;};
+ const select=makeSelect('Display layout',['Auto','Desktop','Mobile'],mode);
+ const joySize=makeRange('Joystick size',80,144),actionSize=makeRange('Action button size',56,104),opacityInput=makeRange('Control opacity',25,100);
+ const joystickInput=makeSelect('Joystick mode',['floating','fixed'],joystick),deadZoneInput=makeRange('Joystick dead zone',0,40);deadZoneInput.value=String(deadZone);
+ const handInput=makeSelect('Handedness',['right','left'],layouts[profile].hand);const notice=document.createElement('p');notice.setAttribute('role','status');panel.append(notice);
+ const reset=document.createElement('button');reset.type='button';reset.textContent='Reset current layout';panel.append(reset);document.querySelector<HTMLElement>('.orc-tools')?.append(panel);
+ const edit=document.createElement('button');edit.type='button';edit.textContent='Edit Control Layout';panel.append(edit);
+ const coarse=matchMedia('(any-pointer: coarse)');let editing=false,draft:TouchLayout|undefined,toolbar:HTMLElement|undefined;
+ const constrain=(layout:TouchLayout,which:'joystick'|'action')=>{const canvas=document.querySelector<HTMLCanvasElement>('#game canvas'),r=canvas?.getBoundingClientRect();if(!r||!r.width||!r.height)return true;const other=layout[which==='joystick'?'action':'joystick'];const half=other.size/2;const obstacles:TouchRect[]=[{left:other.x*r.width-half,right:other.x*r.width+half,top:other.y*r.height-half,bottom:other.y*r.height+half}];for(const el of Array.from(document.querySelectorAll<HTMLElement>('#orc-header,.orc-quest-card,.orc-survival-buttons,.orc-game-nav'))){const b=el.getBoundingClientRect();if(!b.width||!b.height)continue;obstacles.push({left:b.left-r.left-4,right:b.right-r.left+4,top:b.top-r.top-4,bottom:b.bottom-r.top+4});}const c=layout[which],pos=findTouchPosition(c.x,c.y,c.size,r.width,r.height,obstacles);if(!pos){notice.textContent='No clear space for this control. Try a smaller size.';return false;}c.x=pos.x;c.y=pos.y;notice.textContent='';return true;};
+ const apply=()=>{const next=touchProfile(innerWidth,innerHeight);if(editing&&next!==profile)finish(false);profile=next;const l=editing&&draft?draft:layouts[profile];const root=document.documentElement;document.body.classList.toggle('orc-mobile',mode==='Mobile'||(mode==='Auto'&&coarse.matches&&Math.min(innerWidth,innerHeight)<900));root.style.setProperty('--orc-joystick-size',`${l.joystick.size}px`);root.style.setProperty('--orc-action-size',`${l.action.size}px`);root.style.setProperty('--orc-control-opacity',String(l.opacity/100));root.style.setProperty('--orc-joy-x',String(l.joystick.x*100)+'%');root.style.setProperty('--orc-joy-y',String(l.joystick.y*100)+'%');root.style.setProperty('--orc-act-x',String(l.action.x*100)+'%');root.style.setProperty('--orc-act-y',String(l.action.y*100)+'%');root.dataset.orcJoyX=String(l.joystick.x);root.dataset.orcJoyY=String(l.joystick.y);root.dataset.orcJoystick=joystick;root.dataset.orcDeadZone=String(deadZone);root.dataset.orcTouchProfile=profile;joySize.value=String(l.joystick.size);actionSize.value=String(l.action.size);opacityInput.value=String(l.opacity);handInput.value=l.hand;};
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({...saved,mode,joystick,deadZone,layouts}));return true;}catch{return false;}};
+ const change=()=>{mode=select.value as Mode;joystick=joystickInput.value;deadZone=Number(deadZoneInput.value);const previous=layouts[profile];let l=restoreTouchLayout(previous,profile);if(handInput.value!==l.hand)l=mirrorTouchLayout(l);l.joystick.size=Number(joySize.value);l.action.size=Number(actionSize.value);l.opacity=Number(opacityInput.value);if(constrain(l,'joystick')&&constrain(l,'action'))layouts[profile]=l;apply();persist();window.dispatchEvent(new Event('orc-layout-change'));};
+ select.addEventListener('change',()=>{mode=select.value as Mode;apply();persist();window.dispatchEvent(new Event('orc-layout-change'));});
+ for(const e of [joystickInput,handInput])e.addEventListener('change',change);for(const e of [joySize,actionSize,opacityInput,deadZoneInput])e.addEventListener('input',change);
+ reset.addEventListener('click',()=>{const next=defaultTouchLayout(profile);if(!constrain(next,'joystick')||!constrain(next,'action'))return;layouts[profile]=next;apply();persist();window.dispatchEvent(new Event('orc-layout-change'));});
+ let actionWasDisabled=false;let activePointer:number|null=null,dragTarget:HTMLElement|null=null,which:'joystick'|'action'='joystick';
+ const onPointer=(e:PointerEvent)=>{if(!editing||!draft)return;if(e.type==='pointerdown'){const target=e.target as HTMLElement;if(!target.classList.contains('orc-joystick')&&!target.classList.contains('orc-action'))return;e.preventDefault();e.stopImmediatePropagation();if(activePointer!==null)return;which=target.classList.contains('orc-joystick')?'joystick':'action';activePointer=e.pointerId;dragTarget=target;target.setPointerCapture(e.pointerId);return;}if(e.pointerId!==activePointer)return;e.preventDefault();e.stopImmediatePropagation();if(e.type==='pointermove'){const canvas=document.querySelector<HTMLCanvasElement>('#game canvas'),rect=canvas?.getBoundingClientRect(),control=dragTarget?.getBoundingClientRect();if(!rect||!control)return;const c=draft[which],before={...c};c.x=Math.max(control.width/2,Math.min(rect.width-control.width/2,e.clientX-rect.left))/rect.width;c.y=Math.max(control.height/2,Math.min(rect.height-control.height/2,e.clientY-rect.top))/rect.height;if(!constrain(draft,which)){Object.assign(c,before);toolbar?.setAttribute('data-error','No clear space. Try smaller controls.');}else toolbar?.removeAttribute('data-error');apply();}else {const el=dragTarget, id=activePointer;activePointer=null;dragTarget=null;if(el&&id!==null&&el.hasPointerCapture(id))el.releasePointerCapture(id);}};
+ const finish=(save:boolean)=>{if(!editing)return;if(save&&draft){const previous=layouts[profile];layouts[profile]=restoreTouchLayout(draft,profile);if(!persist()){layouts[profile]=previous;toolbar?.setAttribute('data-error','Unable to save; check browser storage.');return;}}const action=document.querySelector<HTMLButtonElement>('.orc-action');if(action)action.disabled=actionWasDisabled;editing=false;draft=undefined;activePointer=null;dragTarget=null;document.documentElement.removeAttribute('data-orc-editing');toolbar?.remove();toolbar=undefined;window.dispatchEvent(new Event('orc-layout-editor-end'));apply();};
+ edit.addEventListener('click',()=>{if(editing)return;draft=restoreTouchLayout(layouts[profile],profile);editing=true;const action=document.querySelector<HTMLButtonElement>('.orc-action');if(action){actionWasDisabled=action.disabled;action.disabled=false;}document.documentElement.dataset.orcEditing='true';(document.querySelector('.orc-settings') as HTMLDetailsElement|null)?.removeAttribute('open');window.dispatchEvent(new Event('orc-layout-change'));window.dispatchEvent(new Event('orc-layout-editor-start'));toolbar=document.createElement('div');toolbar.className='orc-layout-toolbar';toolbar.setAttribute('role','toolbar');toolbar.setAttribute('aria-label','Edit touch controls');for(const [label,fn] of [['Save',()=>finish(true)],['Cancel',()=>finish(false)],['Reset',()=>{const next=defaultTouchLayout(profile);if(constrain(next,'joystick')&&constrain(next,'action'))draft=next;else toolbar?.setAttribute('data-error','No clear space. Try smaller controls.');apply();}]] as [string,()=>void][]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;toolbar.append(b);}document.body.append(toolbar);apply();});
+ for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,onPointer as EventListener,true);
+ const interrupted=()=>{if(document.hidden)finish(false);};document.addEventListener('visibilitychange',interrupted);
+ const resize=()=>{apply();const l=editing&&draft?draft:layouts[profile],previous=restoreTouchLayout(l,profile);if(!constrain(l,'joystick')||!constrain(l,'action')){l.joystick=previous.joystick;l.action=previous.action;}apply();};window.addEventListener('resize',resize);coarse.addEventListener('change',resize);apply();
+ return ()=>{finish(false);for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])window.removeEventListener(type,onPointer as EventListener,true);document.removeEventListener('visibilitychange',interrupted);window.removeEventListener('resize',resize);coarse.removeEventListener('change',resize);panel.remove();};
 }

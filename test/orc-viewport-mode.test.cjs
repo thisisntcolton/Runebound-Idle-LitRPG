@@ -1,0 +1,21 @@
+// Run with node test/orc-viewport-mode.test.cjs.
+const ts=require('typescript'),fs=require('fs'),assert=require('node:assert/strict');
+const listeners=new Map(),shutdown=[];
+global.window={addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:(name)=>listeners.delete(name)};
+let mobile=false,segments=[{x:0,y:0,width:374,height:1024},{x:394,y:0,width:374,height:1024}];
+global.document={body:{classList:{contains:()=>mobile},append(){}},createElement:()=>({style:{},remove(){}})};
+global.localStorage={getItem:()=>null};
+const camera=()=>({setName(){},setBackgroundColor(){},setViewport(x,y,width,height){this.rect={x,y,width,height};},setZoom(z){this.zoom=z;},setScroll(){},setBounds(){}});
+const main=camera(),ui=camera(),canvas={getBoundingClientRect:()=>({left:0,top:0,width:768,height:1024})};
+const scene={game:{canvas},cameras:{main,add:()=>ui},scale:{width:768,height:1024,on(){},off(){}},events:{on(){},off(){},once(_name,fn){shutdown.push(fn);}}};
+const code=fs.readFileSync('src/orcvillage/ui/ResponsiveUIManager.ts','utf8').replace(/^const gearIcons:.*\r?\n/,'const gearIcons:Record<string,string>={};\n').replaceAll('import.meta.env.BASE_URL',"'/'");
+const js=ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText;
+const modules={phaser:{Scenes:{Events:{PRE_RENDER:'pre-render'}}},'./SafeArea':{SafeArea:class {segments(){return segments;}destroy(){}}},'./ResponsiveLayout':{layout:()=>({panel:undefined}),DESIGN:{width:1080,height:1920}}};
+const m={exports:{}};new Function('exports','require',js)(m.exports,id=>modules[id]);
+const manager=new m.exports.ResponsiveUIManager(scene);manager.hudOverlay={style:{}};
+manager.resize();assert.equal(main.rect.width,374);assert.equal(manager.hudOverlay.style.width,'374px');
+mobile=true;listeners.get('orc-layout-change')();assert.deepEqual(main.rect,{x:0,y:0,width:768,height:1024});assert.deepEqual(ui.rect,main.rect);assert.equal(manager.hudOverlay.style.width,'768px');
+mobile=false;listeners.get('orc-layout-change')();assert.equal(main.rect.width,374);assert.equal(manager.hudOverlay.style.width,'374px');
+segments=[];mobile=true;listeners.get('orc-layout-change')();assert.equal(main.rect.width,768);assert.equal(manager.hudOverlay.style.height,'1024px');
+shutdown.forEach(fn=>fn());assert.equal(listeners.has('orc-layout-change'),false);
+console.log('Segment and display-mode camera/HUD assertions passed');
