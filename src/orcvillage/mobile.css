@@ -136,3 +136,42 @@ body.orc-mobile .orc-game-nav button:nth-child(5)::before{background-image:url('
 body.orc-mobile .orc-quest-card{left:calc(4px + env(safe-area-inset-left,0px));margin-top:calc(48px + env(safe-area-inset-top,0px))}
 body.orc-mobile .orc-survival-buttons{right:calc(4px + env(safe-area-inset-right,0px));margin-top:calc(48px + env(safe-area-inset-top,0px))}
 body.orc-mobile .orc-game-nav{bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+
+/* Shared mobile management surfaces. Live text and controls stay in the DOM. */
+body.orc-mobile .orc-management,body.orc-mobile .orc-dialog,body.orc-mobile .orc-settings .orc-tools{
+  border:14px solid transparent;border-image:url('/assets/blackroot/ui/menus/panel-ornate.png') 65 55 48 55 / 14px stretch;
+  border-radius:0;background:#211713 url('/assets/blackroot/ui/menus/texture-dark.png') center/cover no-repeat;color:#f7e8c8;box-shadow:0 6px 24px #000b;
+}
+body.orc-mobile .orc-management{padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));}
+body.orc-mobile .orc-management header{min-height:52px;gap:4px;padding:0 2px 6px;border-bottom:4px solid transparent;border-image:url('/assets/blackroot/ui/menus/divider-ornate.png') 25 50 25 50 / 4px stretch}
+body.orc-mobile .orc-management h2,body.orc-mobile .orc-dialog h2{flex:1;min-width:0;margin:0;padding:10px 18px;text-align:center;color:#ffe5ad;font:700 clamp(16px,4vw,21px)/1.15 Georgia,serif;text-shadow:0 2px 3px #000;background:url('/assets/blackroot/ui/menus/header-plaque.png') center/100% 100% no-repeat}
+body.orc-mobile .orc-management-content{padding:4px;touch-action:pan-y;overscroll-behavior:contain}
+body.orc-mobile .orc-management article{background:linear-gradient(#1c1511ba,#1c1511ba),url('/assets/blackroot/ui/menus/texture-leather.png') center/cover no-repeat;border:1px solid #735032;border-radius:4px;padding:8px;margin:6px 0}
+body.orc-mobile .orc-management p{color:#f4e5c5}
+body.orc-mobile .orc-management button,body.orc-mobile .orc-dialog button,body.orc-mobile .orc-settings .orc-tools button,body.orc-mobile .orc-layout-toolbar button{
+  min-width:44px;min-height:44px;padding:9px 14px;border:8px solid transparent;border-image:url('/assets/blackroot/ui/menus/button-secondary.png') 25 42 25 42 / 8px stretch;
+  border-radius:0;background:#29211c;color:#fff1d3;font:600 14px/1.2 system-ui;text-shadow:0 1px 2px #000;touch-action:manipulation;
+}
+body.orc-mobile .orc-management button:not(:disabled):active,body.orc-mobile .orc-management button[aria-pressed=true]{border-image-source:url('/assets/blackroot/ui/menus/button-primary.png');background-color:#5b271a}
+body.orc-mobile .orc-management button:disabled,body.orc-mobile .orc-dialog button:disabled,body.orc-mobile .orc-settings .orc-tools button:disabled{border-image-source:url('/assets/blackroot/ui/menus/button-disabled.png');background-color:#343131;opacity:.65}
+body.orc-mobile .orc-management nav button{border-image-source:url('/assets/blackroot/ui/menus/tab-inactive.png')}
+body.orc-mobile .orc-management nav button[aria-pressed=true]{border-image-source:url('/assets/blackroot/ui/menus/tab-active.png')}
+body.orc-mobile .orc-management header>button{flex:none;width:48px;height:48px;min-width:48px;padding:0;border:0;background:transparent url('/assets/blackroot/ui/menus/button-close.png') center/contain no-repeat;font-size:0}
+body.orc-mobile .orc-management button:focus-visible,body.orc-mobile .orc-dialog button:focus-visible,body.orc-mobile .orc-settings .orc-tools :focus-visible{outline:3px solid #ffe7a1;outline-offset:2px}
+body.orc-mobile .orc-gear-grid button{min-height:76px;padding:9px;background:#211815 url('/assets/blackroot/ui/menus/slot-normal.png') center/100% 100% no-repeat;border:0;font-size:12px}
+body.orc-mobile .orc-gear-grid button[aria-pressed=true]{background-image:url('/assets/blackroot/ui/menus/slot-selected.png');outline:0}
+body.orc-mobile .orc-gear-grid button:disabled{background-image:url('/assets/blackroot/ui/menus/slot-disabled.png')}
+body.orc-mobile .orc-management-content progress{appearance:none;height:12px;border:1px solid #9b6a35;border-radius:5px;overflow:hidden;background:#1b1511;accent-color:#c88735}
+body.orc-mobile .orc-management-content progress::-webkit-progress-bar{background:#1b1511}
+body.orc-mobile .orc-management-content progress::-webkit-progress-value{background:linear-gradient(#f6cd70,#a95c22)}
+body.orc-mobile .orc-management-content progress::-moz-progress-bar{background:linear-gradient(#f6cd70,#a95c22)}
+body.orc-mobile .orc-management-content p[data-skill]{min-height:44px;padding:10px 4px 10px 50px;background:left center/42px 42px no-repeat;color:#ffdf9b;font-weight:700}
+body.orc-mobile .orc-management-content p[data-skill=woodcutting]{background-image:url('/assets/blackroot/ui/menus/skill-woodcutting.png')}
+body.orc-mobile .orc-management-content p[data-skill=mining]{background-image:url('/assets/blackroot/ui/menus/skill-mining.png')}
+body.orc-mobile .orc-management-content p[data-skill=fishing]{background-image:url('/assets/blackroot/ui/menus/skill-fishing.png')}
+body.orc-mobile .orc-management-content p[data-skill=farming]{background-image:url('/assets/blackroot/ui/menus/skill-farming.png')}
+body.orc-mobile .orc-settings .orc-tools{padding:10px;background-color:#211713}
+body.orc-mobile .orc-dialog>p:not(:first-child){padding:14px;color:#342114;background:#dbc18b url('/assets/blackroot/ui/menus/texture-parchment.png') center/cover no-repeat;border-radius:4px}
+body.orc-mobile .orc-display-settings{color:#f7e8c8}
+body.orc-mobile .orc-display-settings select,body.orc-mobile .orc-display-settings input{accent-color:#c78b46}
+body.orc-mobile .orc-layout-toolbar{background:#211713 url('/assets/blackroot/ui/menus/texture-leather.png') center/cover no-repeat;border-color:#b78648}
