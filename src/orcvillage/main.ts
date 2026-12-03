@@ -6,6 +6,7 @@ import { installMobilePreferences } from './ui/MobilePreferences';
 import { installMobileDiagnostics } from './ui/MobileDiagnostics';
 import { installSettingsPosition } from './ui/SettingsPosition';
 import { ViewportHeight } from './ui/ViewportHeight';
+import { resizeGameToParent } from './ui/ResizeGame';
 
 const parent = document.getElementById('game')!;
 const viewportHeight = new ViewportHeight();
@@ -33,8 +34,7 @@ function scheduleResize() {
   frame = requestAnimationFrame(() => {
     measureViewport();
     window.dispatchEvent(new Event('orc-layout-change'));
-    const width=parent.clientWidth,height=parent.clientHeight;
-    if (game.isBooted && width>0 && height>0 && (game.scale.width!==width||game.scale.height!==height)) game.scale.resize(width,height);
+    resizeGameToParent(game,parent);
   });
 }
 const observer = new ResizeObserver(scheduleResize);
