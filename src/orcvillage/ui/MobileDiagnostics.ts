@@ -31,6 +31,10 @@ export function installMobileDiagnostics(game: Phaser.Game): () => void {
   let events: string[] = [];
   let lastTouch = 'none';
   let timer = 0;
+  let canvasResizes=0, layoutSignals=0, scaleResizes=0;
+  let lastActionTime:number|undefined, lastActionInterval:number|undefined;
+  let lastProfile='unavailable', lastCanvas='';
+  let cameraTimer=0, lastCameras='';
   const rect = (r: DOMRect) => ({ x:r.x, y:r.y, width:r.width, height:r.height });
   const state = () => {
     const viewport = window.visualViewport;
@@ -42,17 +46,21 @@ export function installMobileDiagnostics(game: Phaser.Game): () => void {
     const style = getComputedStyle(probe);
     const cameras = game.scene.getScenes(true).flatMap(scene => scene.cameras.cameras.map(camera => ({
       scene:scene.scene.key, name:camera.name || 'main', x:camera.x, y:camera.y,
-      width:camera.width, height:camera.height
+      width:camera.width, height:camera.height, zoom:camera.zoom, zoomX:camera.zoomX, zoomY:camera.zoomY
     })));
     return {
       window:{width:innerWidth,height:innerHeight},
+      document:{clientWidth:document.documentElement.clientWidth,clientHeight:document.documentElement.clientHeight},
       visualViewport:viewport ? {width:viewport.width,height:viewport.height,offsetLeft:viewport.offsetLeft,offsetTop:viewport.offsetTop,scale:viewport.scale} : 'unavailable',
       devicePixelRatio:window.devicePixelRatio,
       orientation:screen.orientation ? {type:screen.orientation.type,angle:screen.orientation.angle} : 'unavailable',
       segments, safeArea:{top:style.paddingTop,right:style.paddingRight,bottom:style.paddingBottom,left:style.paddingLeft},
       gameContainer:document.getElementById('game') ? rect(document.getElementById('game')!.getBoundingClientRect()) : 'unavailable',
       canvas:canvas ? {width:canvas.width,height:canvas.height,display:rect(canvas.getBoundingClientRect())} : 'unavailable',
-      cameras, profile:document.documentElement.dataset.orcTouchProfile ?? 'unavailable', lastTouch
+      scaleManager:{width:game.scale.width,height:game.scale.height,gameSize:{width:game.scale.gameSize.width,height:game.scale.gameSize.height},baseSize:{width:game.scale.baseSize.width,height:game.scale.baseSize.height},displaySize:{width:game.scale.displaySize.width,height:game.scale.displaySize.height}},
+      cameras, profile:document.documentElement.dataset.orcTouchProfile ?? 'unavailable', lastTouch,
+      counters:{canvasResizes,layoutSignals,scaleResizes}, lastActionIntervalMs:lastActionInterval??'unavailable',
+      touchAction:{action:document.querySelector('.orc-action')?getComputedStyle(document.querySelector('.orc-action')!).touchAction:'unavailable',game:document.getElementById('game')?getComputedStyle(document.getElementById('game')!).touchAction:'unavailable'}
     };
   };
   const refresh = () => { timer = 0; if (toggle.checked && panel.open) report.value = 'BLACKROOT MOBILE DIAGNOSTICS\n\n' + JSON.stringify(state(), null, 2) + '\n\nRECENT EVENTS\n' + events.join('\n'); };
@@ -66,7 +74,17 @@ export function installMobileDiagnostics(game: Phaser.Game): () => void {
     const target=e.target instanceof Element ? (['#game canvas','.orc-joystick','.orc-action','.orc-readable-hud','#orc-header'].find(s=>e.target instanceof Element && e.target.closest(s)) ?? e.target.tagName.toLowerCase()) : 'unknown';
     lastTouch=`${Math.round(e.clientX)},${Math.round(e.clientY)} target ${target}`;
     log(`touch ${lastTouch}`);
+    if(e.target instanceof Element && e.target.closest('.orc-action')){
+      const now=performance.now();lastActionInterval=lastActionTime===undefined?undefined:Math.round(now-lastActionTime);lastActionTime=now;
+      log(`action press interval ${lastActionInterval===undefined?'first':`${lastActionInterval}ms`}`);
+    }
   };
+  const profileObserver=new MutationObserver(()=>{const next=document.documentElement.dataset.orcTouchProfile??'unavailable';if(next!==lastProfile){log(`profile ${lastProfile} -> ${next}`);lastProfile=next;}});
+  const canvasObserver=new MutationObserver(()=>{const canvas=game.canvas;if(!canvas)return;const next=`${canvas.width}x${canvas.height}`;if(next!==lastCanvas){canvasResizes++;lastCanvas=next;log(`canvas resize #${canvasResizes} ${next}`);}});
+  const sampleCameras=()=>{cameraTimer=0;if(!toggle.checked)return;const next=JSON.stringify(game.scene.getScenes(true).flatMap(scene=>scene.cameras.cameras.map(camera=>({name:camera.name||'main',zoom:camera.zoom,zoomX:camera.zoomX,zoomY:camera.zoomY}))));if(next!==lastCameras){lastCameras=next;log(`camera zoom ${next}`);}};
+  const scheduleCameras=()=>{if(!cameraTimer)cameraTimer=window.setTimeout(sampleCameras,100);};
+  const onLayout=()=>{layoutSignals++;log(`layout change signal #${layoutSignals}`);scheduleCameras();};
+  const onScale=()=>{scaleResizes++;log(`Phaser scale resize #${scaleResizes} ${game.scale.width}x${game.scale.height}`);scheduleCameras();};
   const onLost = () => log('WebGL context lost');
   const onRestored = () => log('WebGL context restored');
   // Do not capture exception messages, URLs, form values, or stack traces: they may contain personal data.
@@ -78,8 +96,11 @@ export function installMobileDiagnostics(game: Phaser.Game): () => void {
     window.visualViewport?.[method]('resize',onVisual); window.visualViewport?.[method]('scroll',onVisual);
     window[method]('pointerdown',onTouch as EventListener); window[method]('error',onError as EventListener); window[method]('unhandledrejection',onRejection as EventListener);
     game.canvas?.[method]('webglcontextlost',onLost); game.canvas?.[method]('webglcontextrestored',onRestored);
+    window[method]('orc-layout-change',onLayout);
+    if(add){profileObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-orc-touch-profile']});if(game.canvas)canvasObserver.observe(game.canvas,{attributes:true,attributeFilter:['width','height']});game.scale.on('resize',onScale);}
+    else{profileObserver.disconnect();canvasObserver.disconnect();game.scale.off('resize',onScale);if(cameraTimer)clearTimeout(cameraTimer);cameraTimer=0;}
   };
-  toggle.addEventListener('change',()=>{panel.hidden=!toggle.checked;if(toggle.checked){events=[];lastTouch='none';setListeners(true);log('Diagnostics enabled');}else{setListeners(false);events=[];report.value='';if(timer)clearTimeout(timer);timer=0;}});
+  toggle.addEventListener('change',()=>{panel.hidden=!toggle.checked;if(toggle.checked){events=[];lastTouch='none';canvasResizes=0;layoutSignals=0;scaleResizes=0;lastActionTime=undefined;lastActionInterval=undefined;lastCameras='';lastProfile=document.documentElement.dataset.orcTouchProfile??'unavailable';lastCanvas=game.canvas?`${game.canvas.width}x${game.canvas.height}`:'';setListeners(true);log('Diagnostics enabled');scheduleCameras();}else{setListeners(false);events=[];report.value='';if(timer)clearTimeout(timer);timer=0;}});
   panel.addEventListener('toggle',refresh);
   copy.addEventListener('click',async()=>{
     refresh();
