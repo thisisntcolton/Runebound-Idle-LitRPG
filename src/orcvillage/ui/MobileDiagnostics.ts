@@ -1,6 +1,6 @@
 import type Phaser from 'phaser';
 
-/** Temporary, opt-in diagnostics. No report is stored or sent anywhere. */
+/** Temporary, opt-in diagnostics. Failure reports stay in this browser session. */
 export function installMobileDiagnostics(game: Phaser.Game): () => void {
   const label = document.createElement('label');
   const toggle = document.createElement('input');
@@ -20,9 +20,12 @@ export function installMobileDiagnostics(game: Phaser.Game): () => void {
   const copy = document.createElement('button');
   copy.type = 'button';
   copy.textContent = 'Copy Diagnostic Report';
+  const copyFailure = document.createElement('button');
+  copyFailure.type = 'button';
+  copyFailure.textContent = 'Copy Last Failure Report';
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
-  panel.append(summary, copy, status, report);
+  panel.append(summary, copy, copyFailure, status, report);
   document.body.append(panel);
   const probe = document.createElement('div');
   probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
@@ -35,6 +38,8 @@ export function installMobileDiagnostics(game: Phaser.Game): () => void {
   let lastActionTime:number|undefined, lastActionInterval:number|undefined;
   let lastProfile='unavailable', lastCanvas='';
   let cameraTimer=0, lastCameras='';
+  let zoomCaptured=false;
+  const failureKey='orc-mobile-diagnostics-last-failure';
   const rect = (r: DOMRect) => ({ x:r.x, y:r.y, width:r.width, height:r.height });
   const state = () => {
     const viewport = window.visualViewport;
@@ -63,11 +68,13 @@ export function installMobileDiagnostics(game: Phaser.Game): () => void {
       touchAction:{action:document.querySelector('.orc-action')?getComputedStyle(document.querySelector('.orc-action')!).touchAction:'unavailable',game:document.getElementById('game')?getComputedStyle(document.getElementById('game')!).touchAction:'unavailable'}
     };
   };
-  const refresh = () => { timer = 0; if (toggle.checked && panel.open) report.value = 'BLACKROOT MOBILE DIAGNOSTICS\n\n' + JSON.stringify(state(), null, 2) + '\n\nRECENT EVENTS\n' + events.join('\n'); };
+  const makeReport = () => 'BLACKROOT MOBILE DIAGNOSTICS\n\n' + JSON.stringify(state(), null, 2) + '\n\nRECENT EVENTS\n' + events.join('\n');
+  const refresh = () => { timer = 0; if (toggle.checked && panel.open) report.value = makeReport(); };
   const schedule = () => { if (!timer) timer = window.setTimeout(refresh, 200); };
   const log = (message:string) => { events.push(`${new Date().toISOString()} ${message}`); if(events.length > 100) events.shift(); schedule(); };
   const onResize = () => log(`window resize ${innerWidth}x${innerHeight}`);
-  const onVisual = () => { const v=window.visualViewport; log(`visual viewport ${v?.width}x${v?.height} offset ${v?.offsetLeft},${v?.offsetTop} scale ${v?.scale}`); };
+  const captureZoom = () => {const scale=window.visualViewport?.scale;if(scale!==undefined && scale>1.05){if(!zoomCaptured){zoomCaptured=true;try{sessionStorage.setItem(failureKey,makeReport());}catch{/* Diagnostics never block gameplay. */}}}else zoomCaptured=false;};
+  const onVisual = () => { const v=window.visualViewport; log(`visual viewport ${v?.width}x${v?.height} offset ${v?.offsetLeft},${v?.offsetTop} scale ${v?.scale}`); captureZoom(); };
   const onOrientation = () => log(`orientation ${screen.orientation?.type ?? 'unavailable'} ${screen.orientation?.angle ?? ''}`);
   const onTouch = (e:PointerEvent) => {
     if(e.pointerType !== 'touch' || (e.target instanceof Element && e.target.closest('.orc-diagnostics'))) return;
@@ -100,12 +107,18 @@ export function installMobileDiagnostics(game: Phaser.Game): () => void {
     if(add){profileObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-orc-touch-profile']});if(game.canvas)canvasObserver.observe(game.canvas,{attributes:true,attributeFilter:['width','height']});game.scale.on('resize',onScale);}
     else{profileObserver.disconnect();canvasObserver.disconnect();game.scale.off('resize',onScale);if(cameraTimer)clearTimeout(cameraTimer);cameraTimer=0;}
   };
-  toggle.addEventListener('change',()=>{panel.hidden=!toggle.checked;if(toggle.checked){events=[];lastTouch='none';canvasResizes=0;layoutSignals=0;scaleResizes=0;lastActionTime=undefined;lastActionInterval=undefined;lastCameras='';lastProfile=document.documentElement.dataset.orcTouchProfile??'unavailable';lastCanvas=game.canvas?`${game.canvas.width}x${game.canvas.height}`:'';setListeners(true);log('Diagnostics enabled');scheduleCameras();}else{setListeners(false);events=[];report.value='';if(timer)clearTimeout(timer);timer=0;}});
+  toggle.addEventListener('change',()=>{panel.hidden=!toggle.checked;if(toggle.checked){events=[];lastTouch='none';canvasResizes=0;layoutSignals=0;scaleResizes=0;lastActionTime=undefined;lastActionInterval=undefined;lastCameras='';zoomCaptured=false;lastProfile=document.documentElement.dataset.orcTouchProfile??'unavailable';lastCanvas=game.canvas?`${game.canvas.width}x${game.canvas.height}`:'';setListeners(true);log('Diagnostics enabled');captureZoom();scheduleCameras();}else{setListeners(false);events=[];report.value='';if(timer)clearTimeout(timer);timer=0;}});
   panel.addEventListener('toggle',refresh);
   copy.addEventListener('click',async()=>{
     refresh();
     try { if(!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable'); await navigator.clipboard.writeText(report.value); status.textContent='Report copied.'; }
     catch { report.focus(); report.select(); status.textContent='Copy unavailable. Select and copy the report below.'; }
+  });
+  copyFailure.addEventListener('click',async()=>{
+    let saved:string|null=null;try{saved=sessionStorage.getItem(failureKey);}catch{/* Storage may be unavailable. */}
+    if(!saved){status.textContent='No saved failure report is available.';return;}
+    try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(saved);status.textContent='Last failure report copied.';}
+    catch{report.value=saved;report.focus();report.select();status.textContent='Copy unavailable. Select and copy the saved report below.';}
   });
   return () => {if(toggle.checked)setListeners(false);if(timer)clearTimeout(timer);panel.remove();probe.remove();label.remove();};
 }
