@@ -48,3 +48,35 @@ body.orc-mobile .orc-quest-card{top:4px;left:4px;max-width:calc(100% - 8px);padd
 body.orc-mobile .orc-survival-buttons{top:34px;right:4px;max-width:calc(100% - 8px);gap:3px}body.orc-mobile .orc-status{width:min(132px,35vw);padding:3px;gap:2px}body.orc-mobile .orc-meter{height:10px}body.orc-mobile .orc-meter span{font-size:8px;line-height:10px}body.orc-mobile .orc-survival-buttons button{min-width:44px;min-height:44px;font-size:10px}
 body.orc-mobile .orc-joystick,body.orc-mobile .orc-action{width:clamp(68px,calc(88px * var(--orc-control-scale,1)),110px);height:clamp(68px,calc(88px * var(--orc-control-scale,1)),110px);bottom:58px;opacity:var(--orc-control-opacity,.85)}body.orc-mobile .orc-joystick{left:6px}body.orc-mobile .orc-action{right:6px;padding:5px;font-size:12px}body.orc-mobile .orc-action:before{font-size:22px}body.orc-mobile .orc-game-nav{bottom:4px;max-width:100%;width:max-content}body.orc-mobile .orc-game-nav button{min-width:44px;min-height:44px;padding:2px 4px;font-size:10px}body.orc-mobile .orc-management{font-size:14px}body.orc-mobile .orc-management h2{font-size:20px}
 @media(max-height:400px){body.orc-mobile .orc-survival-buttons{top:4px}body.orc-mobile .orc-quest-card{max-width:45%}body.orc-mobile .orc-joystick,body.orc-mobile .orc-action{bottom:50px}}
+
+/* Profile-specific touch targets; HUD dimensions stay independent of world zoom. */
+body.orc-mobile .orc-joystick{width:calc(96px * var(--orc-control-scale,1));height:calc(96px * var(--orc-control-scale,1));}
+body.orc-mobile .orc-action{width:calc(64px * var(--orc-control-scale,1));height:calc(64px * var(--orc-control-scale,1));}
+body.orc-mobile .orc-action:before{content:'\00b7';font-size:22px;line-height:1;}
+body.orc-mobile .orc-action[data-action=attack]:before{content:'\2694';}
+body.orc-mobile .orc-action[data-action=talk]:before{content:'\2022\2022\2022';}
+body.orc-mobile .orc-action[data-action=fish]:before{content:'\2248';}
+body.orc-mobile .orc-action[data-action=chop]:before,body.orc-mobile .orc-action[data-action=mine]:before,body.orc-mobile .orc-action[data-action=build]:before{content:'\2692';}
+body.orc-mobile .orc-action[data-action=harvest]:before,body.orc-mobile .orc-action[data-action=collect]:before{content:'\2726';}
+body.orc-mobile .orc-action[data-action=enter]:before{content:'\2302';}
+body.orc-mobile .orc-action:disabled{filter:grayscale(.8);opacity:.45;}
+body.orc-mobile .orc-game-nav{width:calc(100% - 8px);max-width:360px;justify-content:center;}
+body.orc-mobile .orc-game-nav button{flex:1;}
+@media (min-width:600px) and (orientation:portrait){body.orc-mobile .orc-joystick{width:calc(120px * var(--orc-control-scale,1));height:calc(120px * var(--orc-control-scale,1));left:10%;bottom:25%;}body.orc-mobile .orc-action{width:calc(88px * var(--orc-control-scale,1));height:calc(88px * var(--orc-control-scale,1));right:10%;bottom:28%;}}
+@media (min-width:900px) and (orientation:landscape){body.orc-mobile .orc-joystick{width:calc(112px * var(--orc-control-scale,1));height:calc(112px * var(--orc-control-scale,1));left:8%;bottom:15%;}body.orc-mobile .orc-action{width:calc(80px * var(--orc-control-scale,1));height:calc(80px * var(--orc-control-scale,1));right:8%;bottom:20%;}}
+html[data-orc-joystick=floating] .orc-joystick{pointer-events:none;opacity:0;}
+html[data-orc-joystick=floating] .orc-joystick.orc-joystick-active{opacity:var(--orc-control-opacity,.85);}
+/* The selected profile sets these values independently on the document root. */
+body.orc-mobile .orc-joystick{width:var(--orc-joystick-size,96px);height:var(--orc-joystick-size,96px);}
+body.orc-mobile .orc-action{width:var(--orc-action-size,64px);height:var(--orc-action-size,64px);}
+body.orc-mobile .orc-joystick{left:var(--orc-joy-x,16%);top:var(--orc-joy-y,75%);bottom:auto;transform:translate(-50%,-50%);}
+body.orc-mobile .orc-action{left:var(--orc-act-x,84%);top:var(--orc-act-y,72%);right:auto;bottom:auto;transform:translate(-50%,-50%);}
+body.orc-mobile .orc-action:active{transform:translate(-50%,-50%) scale(.96);}
+html[data-orc-joystick=floating] body.orc-mobile .orc-joystick.orc-joystick-active{transform:none;}
+html[data-orc-editing=true] .orc-joystick,html[data-orc-editing=true] .orc-action{outline:3px dashed #f7d68a;outline-offset:4px;opacity:var(--orc-control-opacity,.85);pointer-events:auto;touch-action:none;}
+.orc-diagnostics{position:fixed;z-index:10000;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);left:calc(env(safe-area-inset-left,0px) + 4px);max-width:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px) - 8px);width:max-content;max-height:80dvh;overflow:auto;box-sizing:border-box;padding:6px;background:#101710;color:#fff;border:1px solid #e2d7a4;border-radius:6px;font:12px/1.4 system-ui;touch-action:pan-y;overscroll-behavior:contain}.orc-diagnostics[open]{width:min(340px,calc(100vw - 8px))}
+.orc-diagnostics[hidden]{display:none}.orc-diagnostics summary{cursor:pointer;min-height:32px;font-weight:bold}.orc-diagnostics button{min-height:44px;padding:6px;color:#fff;background:#514128;border:1px solid #e2d7a4}.orc-diagnostics p{margin:4px 0}.orc-diagnostics textarea{display:block;width:100%;height:40vh;box-sizing:border-box;background:#fff;color:#111;font:11px monospace;resize:vertical;touch-action:pan-y}
+html[data-orc-editing=true] .orc-readable-hud>*:not(.orc-action){pointer-events:none;}
+.orc-layout-toolbar{position:fixed;z-index:100;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:#20291f;border:1px solid #a98c59;border-radius:8px;color:#fff0c9;}
+.orc-layout-toolbar button{min-height:44px;padding:6px 12px;color:#fff0c9;background:#514128;border:1px solid #a98c59;border-radius:5px;}
+.orc-layout-toolbar[data-error]:after{content:attr(data-error);color:#ffe0ac;}

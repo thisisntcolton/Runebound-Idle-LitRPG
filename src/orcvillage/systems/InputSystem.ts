@@ -1,7 +1,7 @@
 /** One owner for gameplay keyboard commands; native modal dialogs retain keyboard access. */
 export function installGameInput(options:{blocked:()=>boolean;menu:()=>boolean;act:()=>void;release:()=>void;close:()=>void;open:()=>void;eat:()=>void}):()=>void {
  const down=(e:KeyboardEvent)=>{
-  if(document.querySelector('dialog[open]')||options.blocked())return;
+  if(document.documentElement.dataset.orcEditing==='true'||document.querySelector('dialog[open]')||options.blocked())return;
   if(e.target instanceof HTMLElement && (e.target.matches('input,textarea,select')||e.target.isContentEditable))return;
   if(!['Space','Escape','KeyE','KeyF'].includes(e.code))return;
   if(options.menu()&&e.code==='Space')return; // native menu button activation
