@@ -1,0 +1,15 @@
+﻿import Phaser from 'phaser';
+/** Procedural placeholder room; geometry and interaction are defined separately. */
+export function drawHutInterior(scene:Phaser.Scene) {
+ const g=scene.add.graphics().setDepth(600);
+ g.fillStyle(0x171b17).fillRect(0,65,360,445);
+ g.fillStyle(0x493829).fillRect(58,142,244,304);
+ g.fillStyle(0x715638).fillRect(68,165,224,272);
+ for(let y=170;y<436;y+=18)g.lineStyle(1,0x513e2b,.7).lineBetween(68,y,292,y);
+ g.fillStyle(0x393026).fillRect(68,150,224,20).fillRect(58,150,10,290).fillRect(292,150,10,290);
+ g.fillStyle(0x372b20).fillRect(75,177,60,71);g.fillStyle(0xaaa087).fillRect(79,181,52,59);g.fillStyle(0x69553f).fillRect(79,211,52,29);
+ g.fillStyle(0x3f3024).fillRect(229,177,53,60);g.fillStyle(0x846949).fillRect(234,182,43,46);
+ g.fillStyle(0x34291f).fillRect(153,430,54,10);g.fillStyle(0xb59463).fillRect(160,430,40,4);
+ g.fillStyle(0xe8c57e,.18).fillCircle(180,210,55).fillStyle(0xeac270).fillCircle(180,171,4);
+ return g;
+}

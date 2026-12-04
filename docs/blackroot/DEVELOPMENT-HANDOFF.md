@@ -82,3 +82,11 @@ Historical inspection: Blackroot Village originates in `f00c12c`; the original w
 Exact next task: author the village's physical layout and collision around existing fixed resource and building positions, including safe relocation for old saves and accessible entrances, then implement physical hut interiors and exits without removing management menus. Existing production buildings use build-order-dependent slots in `refreshBuildings`; preserve their functionality and address coordinate migration before changing them. Follow with progression-linked structures and the remaining region remakes. All five Deep Ironwood encounters and the outstanding secret interactions remain unfinished. Existing artwork archives are still untracked and were not integrated in this pass.
 
 Validation for this pass: all `test/orc-*.test.cjs` scripts, `npm run typecheck:orc` and `npm run build` passed. Build retains Vite chunk/dynamic-import warnings. No manual gameplay or device verification was performed. Checkpoint remains `4356418`; this pass is uncommitted and must be preserved with the existing untracked artwork files.
+
+### Continuation: walkable hut room
+
+Checkpoint `5a68dfa` records the preceding ground-detail pass; its earlier uncommitted-status note is historical. The established author identity was recovered from recent repository commits and used only for checkpoint commands; no Git settings were changed.
+
+Built huts now open a shared walkable placeholder room with walls, furniture collision, a bed offering the existing rest/sleep actions, and a doorway returning to the exact exterior entry position. Saving while inside records the exterior position, so reload returns outside without introducing a new save format. The room is not yet visually or manually gameplay verified. Automated geometry reachability coverage was added; all Blackroot regression scripts, typecheck and build passed. Vite still reports existing bundle warnings.
+
+Next: implement village exterior physical footprints, authored entrances, safe relocation and progression-linked defences while preserving building placement and resource access. Other building interiors, the remainder of the village reconstruction and all regional remakes remain unfinished. Verify the hut's touch, keyboard, save/reload and rest interactions in the later stabilization phase.
