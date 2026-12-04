@@ -2,7 +2,7 @@
 
 ## Branch and continuation
 
-Work on `feature/blackroot-desktop-ui`. The desktop work started at `32d9cbd`, which already contained the mobile presentation and placeholder village interiors and defenses. The first desktop checkpoint is `a5545e2`. Run `git log -1 --oneline origin/feature/blackroot-desktop-ui` after fetching to identify the latest checkpoint.
+Work on `feature/blackroot-desktop-ui`. The original desktop overhaul ended at `fe4f465`. Phase 2 starts from that checkpoint. Run `git log -1 --oneline origin/feature/blackroot-desktop-ui` after fetching to identify the latest checkpoint.
 
 ```powershell
 git fetch origin
@@ -12,7 +12,7 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-Open `http://127.0.0.1:5173/orcvillage.html`. The desktop dock provides the main routes. `E` opens the last village management page in Blackroot, `F` eats carried food, `Space` interacts in the world and `Escape` closes the active window where game state permits. Use Settings → Display layout to compare Desktop and Mobile with the same save.
+Open `http://127.0.0.1:5173/orcvillage.html`. The desktop dock shows the active shortcut assignments. The defaults are `E` for the last village page, `F` to eat and `Space` to interact. `Escape` closes the active window where game state permits. Settings → Desktop controls offers UI scale from 85% to 130% and remappable actions and panel shortcuts. Settings → Display layout switches between Desktop and Mobile using the same save.
 
 ## Where to work
 
@@ -25,6 +25,8 @@ Open `http://127.0.0.1:5173/orcvillage.html`. The desktop dock provides the main
 | Quest journal and Chronicle | The desktop journal shows campaign entries, side-quest objectives and the story archive. Campaign claims, NPC dialogue, discovery records and Chronicle collections use the existing handlers. |
 | Other windows | `ui/ResponsiveUIManager.ts` provides the window shell for merchants, NPCs, workshop and fishing dialogs, loot, and smaller confirmations. Settings, the intro/reset dialog, world notifications and the death card use the desktop theme. |
 | Mobile | `mobile.css` and the mobile rendering paths remain the source for touch HUD, safe areas, touch settings and window placement. |
+| Presentation polish | `desktop-polish.css` handles window transitions, controls, tooltips and feedback. `ui/DesktopTooltip.ts` accepts a heading, optional details and rarity for pointer or keyboard focus. It repositions within the visible viewport. `ui/DesktopFeedback.ts` displays brief outcome cards. Both respect desktop layout and reduced-motion settings. |
+| Desktop preferences | `ui/DesktopPreferences.ts` stores UI scale, shortcut assignments, collapsed panels, inventory sort and category, and Chronicle collection under `orc-desktop-preferences`. This is separate from `orc-village-v1`. Crafting search persists across window refreshes in the current session. |
 
 Source paths in the table are relative to `src/orcvillage`. Keep village geography, placement, collision and saves out of this UI branch. The old `UI-UX.md` description of Mobile First as unimplemented predates the mobile code in the baseline.
 
@@ -39,10 +41,12 @@ The checkout includes Gruk's portrait and full-body illustration, resource and i
 | P2 / Materials and tools | `public/assets/blackroot/ui/items/rabbit-pelt.png`, `leather.png`, `iron-bucket.png`, `fishing-net.png` | One 128×128 transparent PNG per item. Display at 32–44 CSS px. No nine-slice. | Use the established resource lighting and muted colors in `icon-wood.png`, `icon-food.png`, and `icon-fish.png`. |
 | P2 / Resident occupation icons | `public/assets/blackroot/ui/residents/lumberjack.png`, `miner.png`, `smith.png`, `farmer.png` | One 128×128 transparent PNG per occupation. Display at 32–48 CSS px. No nine-slice. | Depict a recognizable tool or trade emblem. Match `icon-tribe.png` and avoid assigning a named NPC portrait to generated residents. |
 | P3 / Construction previews | `public/assets/blackroot/ui/buildings/lumber-yard.png`, `lumber-mill.png`, `quarry.png`, `smith.png`, `farm.png`, `market.png`, `tower.png`, `barracks.png`, `fortress.png` | One 320×256 transparent PNG per building. Fit within 130×128 CSS px. No nine-slice. | Paint desktop menu previews using the existing world sprites as references. Keep the existing terrain, placement and gameplay art contracts independent. |
+| P2 / Outcome emblems | `public/assets/blackroot/ui/feedback/quest-accepted.png`, `quest-complete.png`, `skill-level-up.png`, `rare-loot.png` | One 128×128 RGBA PNG each, with 12 px free around the silhouette. Scale to 32–48 CSS px. No nine-slice. | Distinguish new objectives, completed objectives, advancement and rare loot with silhouettes. Match `icon-story.png` and `menus/skill-combat.png`. Current outcome cards reuse existing menu icons. |
+| P3 / Dialogue portrait of Urga | `public/assets/blackroot/ui/residents/urga-portrait.png` | 256×256 RGBA PNG. Fit at 100–144 CSS px, with the face and shoulders within the central 80%. No nine-slice. | Use Urga's existing character references and match the crop and lighting of `gruk-portrait.png`. The current renderer uses the existing NPC atlas when the speaker has a frame. |
 
 ## Verification and remaining playtests
 
-Run `npm run typecheck:orc`, `npm run build`, and the Blackroot regression scripts as described in [Development handoff](DEVELOPMENT-HANDOFF.md). The browser suite uses an isolated Chromium context and a version 1 fixture. It verifies equipment and crafting persistence, inventory filtering, ten skills, village navigation, story, merchant transactions, mouse input through the dock and Escape handling. Desktop checks cover 1280×720, 1366×768, 1600×900, 1920×1080, 2560×1440, 3840×2160 and ultrawide 3440×1440. Mobile checks cover 390×844 and 844×390 in emulation and the return to desktop in the same session.
+Run `npm run typecheck:orc`, `npm run build`, and the Blackroot regression scripts as described in [Development handoff](DEVELOPMENT-HANDOFF.md). The browser suite uses an isolated Chromium context and a version 1 fixture. It verifies equipment and crafting persistence, inventory search and filters, recipe search, ten skills, Chronicle search, tooltip bounds, merchant and skill feedback, shortcut conflicts, scale and shortcut persistence, reduced motion, and desktop confirmation and respawn. Desktop checks exercise 130% scale at 1280×720, 1366×768, 1600×900, 1920×1080, 2560×1440, 3840×2160 and ultrawide 3440×1440. Mobile checks cover 390×844 and 844×390 in emulation and the return to desktop in the same session.
 
 With Vite running, launch Chromium with an isolated profile and run the suite from a second terminal. Adjust the Chrome path for your installation.
 
@@ -58,7 +62,8 @@ Desktop screenshots
 - [Gameplay HUD](desktop-ui-screenshots/shot-hud.png), [Character and equipment](desktop-ui-screenshots/shot-character.png), [Inventory](desktop-ui-screenshots/shot-inventory.png), [Skills](desktop-ui-screenshots/shot-skills.png)
 - [Crafting](desktop-ui-screenshots/shot-crafting.png), [Construction](desktop-ui-screenshots/shot-construction.png), [Village workers](desktop-ui-screenshots/shot-village.png), [Chronicle](desktop-ui-screenshots/shot-chronicle.png), [Merchant](desktop-ui-screenshots/shot-merchant.png)
 - [Mobile inventory](desktop-ui-screenshots/shot-mobile-inventory.png), [Mobile landscape](desktop-ui-screenshots/shot-mobile-landscape.png)
+- [Item tooltip](desktop-ui-screenshots/shot-inventory-tooltip.png), [Merchant feedback](desktop-ui-screenshots/shot-merchant-transaction.png), [Skill level-up](desktop-ui-screenshots/shot-skill-level-up.png), [Desktop settings](desktop-ui-screenshots/shot-desktop-settings.png), [Respawn confirmation](desktop-ui-screenshots/shot-respawn-confirmation.png)
 
 For a manual smoke test, move with WASD and gather or enter a building with Space. Open the dock over an interactive building and verify that only the selected window opens. Equip an item, craft a recipe and verify the updated amounts after closing and reloading. In Riverhaven, make a small trade and compare the merchant's stock and Gruk's gold. On a touch device, switch between portrait and landscape while a menu is open, then verify joystick and handedness settings.
 
-Continue with physical touch and fold/unfold testing, extended playthroughs of rare quests and fishing/death states, and art replacement as assets become available. Desktop uses responsive type and spacing. It has no separate persisted UI scale. Existing equipment slots have no general accessory slot, and the current checkout has no standalone pause menu beyond settings and the existing modal pause behavior.
+Continue with physical touch and fold/unfold testing, extended playthroughs of rare quests and fishing/death states, and art replacement as assets become available. The repository supplies procedural gameplay audio. Interface feedback in Phase 2 is visual. Existing equipment slots have no general accessory slot, and the current checkout has no standalone pause menu beyond settings and the existing modal pause behavior.

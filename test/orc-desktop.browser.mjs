@@ -85,10 +85,20 @@ try {
     await cdp('Input.dispatchMouseEvent', {type: 'mousePressed', ...rect, button: 'left', clickCount: 1});
     await cdp('Input.dispatchMouseEvent', {type: 'mouseReleased', ...rect, button: 'left', clickCount: 1});
   };
+  const hover = async selector => {
+    const box=await bounds(selector);
+    assert.ok(box, 'Cannot hover '+selector);
+    await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:box.left+box.width/2,y:box.top+box.height/2});
+  };
+  const type = async (selector,text) => {
+    await click(selector);
+    await cdp('Input.insertText',{text});
+  };
   const click = selector => clickElement(`document.querySelector(${JSON.stringify(selector)})`);
   const clickLabel = (selector, label) => clickElement(button(selector, label));
   const screenshot = async name => {
     if (!screenshots) return;
+    await waitFor("!document.getAnimations().some(animation => animation.playState === 'running' && animation.effect?.target?.matches('.orc-management,.orc-desktop-toast'))");
     const {data} = await cdp('Page.captureScreenshot', {format: 'png'});
     await writeFile(join(screenshots, 'shot-' + name + '.png'), Buffer.from(data, 'base64'));
   };
@@ -134,6 +144,11 @@ try {
   assert.equal(await readSave('save=>save.wild.progression.equipped.weapon'), 'club');
   await resize(1600, 900);
   await screenshot('hud');
+  await click('.orc-desktop-quest summary');
+  await waitFor("JSON.parse(localStorage.getItem('orc-desktop-preferences')).questOpen === false");
+  await click('.orc-survival-toggle');
+  assert.equal(await evaluate("document.querySelector('.orc-survival-toggle').getAttribute('aria-expanded')"),'false');
+  await click('.orc-survival-toggle');
   await open('character', 'Gruk');
   await clickLabel(management + ' nav button', 'Equipment');
   await waitFor("document.querySelector('.orc-character-full')");
@@ -144,6 +159,14 @@ try {
   assert.equal(await evaluate("document.activeElement?.dataset.destination"), 'character');
   await open('inventory', 'Inventory');
   await screenshot('inventory');
+  await type('.orc-inventory-controls input','river minnow');
+  assert.equal(await evaluate("document.querySelectorAll('.orc-item-slot').length"),1);
+  await hover('.orc-item-slot');
+  await waitFor("!document.querySelector('.orc-desktop-tooltip').hidden && document.querySelector('.orc-desktop-tooltip strong').textContent === 'River Minnow'");
+  const tip=await bounds('.orc-desktop-tooltip');
+  assert.ok(tip.left>=8&&tip.right<=1592&&tip.top>=8&&tip.bottom<=892);
+  await screenshot('inventory-tooltip');
+  await evaluate("(() => { const search=document.querySelector('.orc-inventory-controls input'); search.value=''; search.dispatchEvent(new Event('input')); })()");
   await evaluate("(() => { const select=document.querySelector('.orc-inventory-controls select'); select.value='Gear'; select.dispatchEvent(new Event('change')); })()");
   assert.equal(await evaluate("document.querySelectorAll('.orc-item-slot').length"), 4);
   await close();
@@ -154,9 +177,12 @@ try {
   await open('crafting', 'Crafting');
   await waitFor("document.querySelector('.orc-catalog-list button')");
   await screenshot('crafting');
+  await type('.orc-catalog-search','riverbend fishing');
+  assert.equal(await evaluate("document.querySelectorAll('.orc-catalog-list button:not([hidden])').length"),1);
   await clickLabel('.orc-catalog-list button span', 'Fishing Pole');
   await clickLabel('.orc-catalog-detail article:not([hidden]) button', 'Craft');
   assert.equal(await readSave('save=>save.wild.fishingPole'), true);
+  await waitFor("document.querySelector('.orc-desktop-toast strong')?.textContent==='Fishing pole crafted'");
   await close();
   await open('construction', 'Buildings');
   await waitFor("document.querySelector('.orc-catalog-list button')");
@@ -175,11 +201,25 @@ try {
   await close();
   await open('chronicle', 'Chronicle');
   await screenshot('chronicle');
+  await clickLabel('.orc-chronicle-controls nav button','Discoveries');
+  await type('.orc-chronicle-controls input','Ancient Oak');
+  assert.equal(await evaluate("document.querySelectorAll('[data-layout=chronicle]:not([hidden])').length"),1);
   await close();
   await inputKey('e', 'KeyE', 69);
   await waitFor("document.querySelector('.orc-management h2')?.textContent === 'Chronicle'");
   await close();
   await click('.orc-settings summary');
+  await evaluate(`(() => {
+    const scale=document.querySelector('.orc-desktop-preferences > label select');
+    scale.value='130';scale.dispatchEvent(new Event('change'));
+    const shortcuts=[...document.querySelectorAll('.orc-shortcut-settings label')];
+    const inventory=shortcuts.find(el=>el.textContent.startsWith('Inventory')).querySelector('select');
+    inventory.value='KeyU';inventory.dispatchEvent(new Event('change'));
+    inventory.value='KeyE';inventory.dispatchEvent(new Event('change'));
+  })()`);
+  assert.match(await evaluate("document.querySelector('.orc-preference-status').textContent"),/assigned to Village menu/);
+  await click('.orc-desktop-preferences details summary');
+  await screenshot('desktop-settings');
   const prior = await readSave('save=>[save.x,save.y]');
   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'d',code:'KeyD',windowsVirtualKeyCode:68});
   await delay(300);
@@ -188,6 +228,10 @@ try {
   assert.deepEqual(await readSave('save=>[save.x,save.y]'),prior);
   await escape();
   assert.equal(await evaluate("document.querySelector('.orc-settings').open"),false);
+  await inputKey('u','KeyU',85);
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Inventory'");
+  assert.equal(await evaluate("document.querySelector('.orc-inventory-controls select').value"),'Gear');
+  await close();
   console.log('PASS desktop navigation, equipment, inventory filters, all skills, crafting, village, journals and Escape');
 
   for (const [width,height] of [[1280,720],[1366,768],[1600,900],[1920,1080],[2560,1440],[3840,2160],[3440,1440]]) {
@@ -195,7 +239,7 @@ try {
     const boxes = await Promise.all(['.orc-desktop-player','.orc-desktop-stock','#orc-header','.orc-desktop-quest',dock].map(bounds));
     for (const box of boxes) assert.ok(box && box.left >= 0 && box.right <= width && box.top >= 0 && box.bottom <= height);
     for (const [i,a] of boxes.entries()) for (const b of boxes.slice(i+1)) {
-      assert.ok(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom, `HUD overlap at ${width}×${height}`);
+      assert.ok(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom, `HUD overlap at ${width}×${height}: ${JSON.stringify([a,b])}`);
     }
     await open('skills','Skills');
     const dialog = await bounds(management);
@@ -205,6 +249,11 @@ try {
     console.log(`PASS desktop ${width}×${height}`);
   }
 
+  await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await open('skills','Skills');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.orc-management')).animationName"),'none');
+  await close();
+  await cdp('Emulation.setEmulatedMedia',{features:[]});
   await resize(390,844,true);
   await waitFor("document.body.classList.contains('orc-mobile')");
   assert.equal(await bounds(dock), null);
@@ -225,10 +274,11 @@ try {
 
   await cdp('Page.removeScriptToEvaluateOnNewDocument', {identifier: seedScript.identifier});
   // Use a fresh document fixture so the previous document's pagehide autosave cannot replace it.
-  await cdp('Page.addScriptToEvaluateOnNewDocument', {
+  const marketScript=await cdp('Page.addScriptToEvaluateOnNewDocument', {
     source: `const marketSave=JSON.parse(localStorage.getItem('${saveKey}'));
       Object.assign(marketSave,{x:176,y:232,inventory:${JSON.stringify(stock)}});
       marketSave.wild.region=9;marketSave.wild.gold=250;
+      marketSave.wild.narrativeEvents.occurrences['gruk.041']=1;
       localStorage.setItem('${saveKey}',JSON.stringify(marketSave));`,
   });
   await cdp('Page.reload');
@@ -239,9 +289,36 @@ try {
   await screenshot('merchant');
   await clickLabel('.orc-management article button','Sell 1');
   assert.ok(await readSave('save=>save.wild.gold>250'));
+  await waitFor("document.querySelector('.orc-desktop-toast strong')?.textContent.startsWith('Sold')");
+  await screenshot('merchant-transaction');
   await close();
-  assert.deepEqual(errors, []);
-  console.log('PASS Riverhaven merchant opens through Space and persists sale');
+  assert.equal(await evaluate("document.body.style.getPropertyValue('--orc-user-scale')"),'1.3');
+  assert.equal(await evaluate("document.querySelector('[data-destination=inventory] kbd').textContent"),'U');
+  const foodBefore=await readSave('save=>save.inventory.food');
+  await inputKey('f','KeyF',70);
+  assert.equal(await readSave('save=>save.inventory.food'),foodBefore-1);
+  await waitFor("[...document.querySelectorAll('.orc-desktop-toast strong')].some(el=>el.textContent.startsWith('Cooking · Level'))");
+  await screenshot('skill-level-up');
+  console.log('PASS Riverhaven merchant and skill feedback, scale and shortcut persistence');
+  await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:marketScript.identifier});
+  await cdp('Page.addScriptToEvaluateOnNewDocument',{
+    source:`const defeated=JSON.parse(localStorage.getItem('${saveKey}'));
+      defeated.wild.pendingDeath={cause:'Goblin',body:'Gruk needs a moment.',lost:'None'};
+      localStorage.setItem('${saveKey}',JSON.stringify(defeated));`,
+  });
+  await cdp('Page.reload');
+  await waitFor("document.querySelector('.orc-desktop-death-card button:not(:disabled)')");
+  await clickLabel('.orc-desktop-death-card button','Give up forever');
+  await waitFor("document.querySelector('dialog[open] h2')?.textContent==='Give up forever?'");
+  await screenshot('respawn-confirmation');
+  await clickLabel('dialog[open] button','Cancel');
+  await waitFor("!document.querySelector('dialog[open]')");
+  assert.equal(await readSave('save=>save.wild.pendingDeath.cause'),'Goblin');
+  await clickLabel('.orc-desktop-death-card button','Respawn');
+  await waitFor("!document.querySelector('.orc-desktop-death-card')");
+  assert.equal(await readSave('save=>!!save.wild.pendingDeath'),false);
+  assert.deepEqual(errors,[]);
+  console.log('PASS desktop confirmation, cancellation and respawn');
 } finally {
   await send('Target.disposeBrowserContext', {browserContextId});
   socket.close();

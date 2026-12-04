@@ -1,3 +1,6 @@
+import { desktopPreferences, saveDesktopPreferences } from './DesktopPreferences';
+import { setTooltip } from './DesktopTooltip';
+
 export interface InventoryItem {
   name: string;
   category: 'Supplies' | 'Fish' | 'Gear' | 'Loot' | 'Tools';
@@ -23,8 +26,19 @@ export function desktopInventory(items: InventoryItem[], openJournal: () => void
     controls.append(label);
     return field;
   };
+  const search = document.createElement('input');
+  search.type='search';
+  search.placeholder='Search items';
+  search.setAttribute('aria-label','Search items');
+  controls.append(search);
   const category = select('Show', ['All items', 'Supplies', 'Gear', 'Fish', 'Loot', 'Tools']);
   const sort = select('Sort', ['Type', 'Name', 'Quantity']);
+  const rarities = [...new Set(items.flatMap(item=>item.rarity?[item.rarity]:[]))];
+  const rarity = rarities.length ? select('Rarity',['Any rarity',...rarities]) : undefined;
+  category.value = desktopPreferences.inventoryCategory;
+  sort.value = desktopPreferences.inventorySort;
+  if(category.selectedIndex<0)category.selectedIndex=0;
+  if(sort.selectedIndex<0)sort.selectedIndex=0;
   const journal = document.createElement('button');
   journal.type = 'button';
   journal.textContent = 'Angler’s Journal';
@@ -45,7 +59,7 @@ export function desktopInventory(items: InventoryItem[], openJournal: () => void
     const heading = document.createElement('h3');
     heading.textContent = selected?.name ?? 'No items';
     const summary = document.createElement('p');
-    summary.textContent = selected ? [selected.rarity, selected.category, selected.count === undefined ? '' : `Carried ×${selected.count}`].filter(Boolean).join(' · ') : 'There are no items in this category.';
+    summary.textContent = selected ? [selected.rarity, selected.category, selected.count === undefined ? '' : `Carried ×${selected.count}`].filter(Boolean).join(' · ') : 'No items match the current filters.';
     const description = document.createElement('p');
     description.textContent = selected?.description ?? '';
     detail.replaceChildren(heading, summary, description);
@@ -59,7 +73,12 @@ export function desktopInventory(items: InventoryItem[], openJournal: () => void
   };
 
   const render = () => {
-    const visible = items.filter(item => category.selectedIndex === 0 || item.category === category.value);
+    const terms = search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+    const visible = items.filter(item => {
+      const haystack=[item.name,item.category,item.description,item.rarity].join(' ').toLocaleLowerCase();
+      return (category.selectedIndex===0||item.category===category.value) &&
+        (!rarity||rarity.selectedIndex===0||item.rarity===rarity.value) && terms.every(term=>haystack.includes(term));
+    });
     if (sort.value === 'Name') visible.sort((a, b) => a.name.localeCompare(b.name));
     if (sort.value === 'Quantity') visible.sort((a, b) => (b.count ?? 1) - (a.count ?? 1) || a.name.localeCompare(b.name));
     if (!selected || !visible.includes(selected)) selected = visible[0];
@@ -69,7 +88,7 @@ export function desktopInventory(items: InventoryItem[], openJournal: () => void
       slot.className = 'orc-item-slot';
       slot.dataset.rarity = item.rarity?.toLowerCase() ?? '';
       slot.setAttribute('aria-pressed', String(item === selected));
-      slot.title = [item.name, item.description].filter(Boolean).join('\n');
+      setTooltip(slot,item.name,item.description,item.rarity);
       const icon = document.createElement('span');
       icon.className = 'orc-item-art';
       icon.setAttribute('aria-hidden', 'true');
@@ -102,7 +121,14 @@ export function desktopInventory(items: InventoryItem[], openJournal: () => void
     grid.replaceChildren(...slots);
     renderDetails();
   };
-  category.onchange = sort.onchange = render;
+  category.onchange = sort.onchange = () => {
+    desktopPreferences.inventoryCategory=category.value;
+    desktopPreferences.inventorySort=sort.value;
+    saveDesktopPreferences();
+    render();
+  };
+  search.oninput=render;
+  if(rarity)rarity.onchange=render;
   render();
   return root;
 }

@@ -1,4 +1,6 @@
 import { illustration, uiArt } from './DesktopHud';
+import { desktopPreferences, saveDesktopPreferences } from './DesktopPreferences';
+import { setTooltip } from './DesktopTooltip';
 
 const buildingSprites = import.meta.glob('../assets/sprites/{chest,farm,mill,quarry,smith,market,tower,hut3,hut5,stockpile}.png', {eager: true, query: '?url', import: 'default'}) as Record<string, string>;
 const buildings: Record<string, string> = {
@@ -23,6 +25,8 @@ export function desktopCatalog(
   kind: 'crafting' | 'construction',
   previous: string | undefined,
   remember: (name: string) => void,
+  query: string,
+  rememberQuery: (query: string) => void,
 ) {
   const rows = Array.from(content.querySelectorAll<HTMLElement>(':scope > article'));
   if (!rows.length) return;
@@ -52,17 +56,22 @@ export function desktopCatalog(
     const state = document.createElement('small');
     const label = action.textContent!;
     state.textContent = action.disabled && label !== 'Built' && label !== 'Owned' ? label + ' · Unavailable' : label;
-    button.title = row.querySelector('p')?.textContent ?? title;
+    const requirements = row.querySelector('p')?.textContent ?? '';
+    setTooltip(button,title,requirements);
+    const searchable = [title,requirements,label].join(' ').toLocaleLowerCase();
     button.append(image, text, state);
-    return {button, row, title, icon};
+    return {button, row, title, icon, searchable};
   });
-  function select(option: typeof options[number]) {
-    remember(option.title);
+  let selected = options.find(option => option.title === previous);
+  function select(option?: typeof options[number]) {
+    selected=option;
+    if(option)remember(option.title);
     for (const choice of options) {
       choice.button.setAttribute('aria-pressed', String(choice === option));
       choice.row.hidden = choice !== option;
     }
-    selectedArt.src = option.icon;
+    selectedArt.hidden=!option;
+    if(option)selectedArt.src=option.icon;
   }
   for (const option of options) option.button.onclick = () => select(option);
   list.append(...options.map(({button}) => button));
@@ -71,8 +80,26 @@ export function desktopCatalog(
     if (catalog.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING) catalog.before(note);
   }
   detail.append(selectedArt, ...rows);
-  catalog.append(list, detail);
-  select(options.find(option => option.title === previous) ?? options[0]);
+  const search = document.createElement('input');
+  search.className='orc-catalog-search';
+  search.type='search';
+  search.placeholder=kind==='crafting'?'Search recipes':'Search building plans';
+  search.setAttribute('aria-label',search.placeholder);
+  search.value=query;
+  const empty=document.createElement('p');
+  empty.className='orc-catalog-empty';
+  empty.textContent='No entries match your search.';
+  const filter=()=>{
+    rememberQuery(search.value);
+    const terms=search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    for(const option of options)option.button.hidden=!terms.every(term=>option.searchable.includes(term));
+    const first=options.find(option=>!option.button.hidden);
+    empty.hidden=!!first;
+    select(selected&&!selected.button.hidden?selected:first);
+  };
+  search.oninput=filter;
+  catalog.append(search,list,detail,empty);
+  filter();
 }
 
 export function desktopMerchant(content: HTMLElement) {
@@ -96,4 +123,87 @@ export function desktopMerchant(content: HTMLElement) {
     if (button) button.setAttribute('aria-label', button.textContent + ' · ' + name);
     card.append(action);
   }
+}
+
+export function desktopChronicle(content: HTMLElement) {
+  const sections = Array.from(content.querySelectorAll<HTMLElement>('[data-layout=chronicle]')).filter(section => {
+    section.hidden = !section.querySelector('p');
+    return !section.hidden;
+  });
+  if (!sections.length) return;
+  const controls = document.createElement('div');
+  controls.className = 'orc-chronicle-controls';
+  const tabs = document.createElement('nav');
+  tabs.setAttribute('aria-label','Chronicle collections');
+  const search = document.createElement('input');
+  search.type='search';
+  search.placeholder='Search records';
+  search.setAttribute('aria-label','Search records');
+  const empty = document.createElement('p');
+  empty.className='orc-chronicle-empty';
+  empty.textContent='No records match your search.';
+  const labels = sections.map(section=>section.querySelector('h3')!.textContent!);
+  if (!labels.includes(desktopPreferences.chronicleSection)) desktopPreferences.chronicleSection='';
+  const buttons = ['',...labels].map(label=>{
+    const tab=document.createElement('button');
+    tab.type='button';
+    tab.textContent=label||'All records';
+    tab.onclick=()=>{
+      desktopPreferences.chronicleSection=label;
+      saveDesktopPreferences();
+      filter();
+    };
+    return {tab,label};
+  });
+  function filter() {
+    const terms=search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+    let count=0;
+    for (const [i,section] of sections.entries()) {
+      const category=labels[i];
+      const active=!desktopPreferences.chronicleSection||desktopPreferences.chronicleSection===category;
+      let matches=0;
+      for(const entry of Array.from(section.querySelectorAll('p'))){
+        const text=(category+' '+entry.textContent).toLocaleLowerCase();
+        entry.hidden=!terms.every(term=>text.includes(term));
+        if(!entry.hidden)matches++;
+      }
+      section.hidden=!active||!matches;
+      if(!section.hidden)count+=matches;
+    }
+    empty.hidden=count>0;
+    for(const {tab,label} of buttons)tab.setAttribute('aria-pressed',String(label===desktopPreferences.chronicleSection));
+  }
+  search.oninput=filter;
+  tabs.append(...buttons.map(({tab})=>tab));
+  controls.append(tabs, search, empty);
+  sections[0].before(controls);
+  filter();
+}
+
+export function desktopConfirm(parent: HTMLElement, title: string, message: string, action: string, confirmed: () => void) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'orc-dialog';
+  dialog.setAttribute('aria-label', title);
+  const heading = document.createElement('h2');
+  heading.textContent=title;
+  const text = document.createElement('p');
+  text.textContent=message;
+  const controls = document.createElement('form');
+  controls.method='dialog';
+  controls.className='orc-dialog-controls';
+  const cancel = document.createElement('button');
+  cancel.value='cancel';
+  cancel.textContent='Cancel';
+  cancel.autofocus=true;
+  const proceed = document.createElement('button');
+  proceed.value='confirm';
+  proceed.textContent=action;
+  controls.append(cancel,proceed);
+  dialog.append(heading,text,controls);
+  parent.append(dialog);
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(dialog.returnValue==='confirm')confirmed();
+  },{once:true});
+  dialog.showModal();
 }

@@ -2,19 +2,25 @@ const gearIcons:Record<string,string>={'../assets/sprites/gear-hood.png':new URL
 import Phaser from 'phaser';
 import { SafeArea } from './SafeArea';
 import {layout,DESIGN} from './ResponsiveLayout';
-import { desktopCatalog, desktopMerchant } from './DesktopWindows';
+import { desktopCatalog, desktopMerchant, desktopChronicle } from './DesktopWindows';
+import { setTooltip } from './DesktopTooltip';
+import { DesktopFeedback, type DesktopNotice } from './DesktopFeedback';
 import { DesktopHud, type DesktopActions, type DesktopDestination, type DesktopHudState, illustration, isMobileLayout } from './DesktopHud';
 function actionKind(action:string):string {const a=action.toUpperCase();if(a.length===1)return 'neutral';if(a.includes('ATTACK')||a.includes('HUNT')||a.includes('GRENADE'))return 'attack';if(a.includes('TALK'))return 'talk';if(a.includes('FISH')||a.includes('NET'))return 'fish';if(a.includes('CHOP'))return 'chop';if(a.includes('MINE'))return 'mine';if(a.includes('HARVEST'))return 'harvest';if(a.includes('BUILD'))return 'build';if(a.includes('ENTER')||a.includes('MANAGE')||a.includes('STORAGE'))return 'enter';return 'collect';}
 function actionLabel(action:string):string {const labels:Record<string,string>={neutral:'Ready',attack:'Attack',talk:'Talk',fish:'Fish',chop:'Chop',mine:'Mine',harvest:'Harvest',build:'Build',enter:'Enter'};return labels[actionKind(action)]??action;}
 export class ResponsiveUIManager {
  private desktop?: DesktopHud;
+ private feedback?: DesktopFeedback;
+ private exiting?: HTMLElement;
+ private catalogQueries = new Map<string,string>();
  private catalogSelection = new Map<string,string>();
  private openShell?: HTMLElement;
  private returnFocus?: HTMLElement;
  private resourceLine?:HTMLElement; private statusLine?:HTMLElement; private actionButton?:HTMLButtonElement; private inventoryButton?:HTMLButtonElement; private villageButton?:HTMLButtonElement; private hudOverlay?:HTMLElement; private questTitle?:HTMLElement; private questGoals?:HTMLElement; private questProgress?:HTMLElement; private survivalButtons?:HTMLElement;
- installHud(eat:()=>void,drink:()=>void,act:()=>void,release:()=>void,village:()=>void,inventory:()=>void,story:()=>void,skills:()=>void,build:()=>void,character:()=>void,desktop:DesktopActions){this.desktop=new DesktopHud(desktop);this.scene.events.once('shutdown',()=>this.desktop?.destroy());const root=document.createElement('div');root.className='orc-readable-hud';const quest=document.createElement('details');quest.className='orc-quest-card';quest.open=false;const title=document.createElement('summary');title.textContent='Active quest';const goals=document.createElement('div');goals.className='orc-quest-goals';const progress=document.createElement('div');progress.className='orc-quest-progress';quest.append(title,goals,progress);const survival=document.createElement('div');survival.className='orc-survival-buttons';for(const [label,fn] of [['Eat',eat],['Drink',drink]] as const){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;survival.append(b);}const resources=document.createElement("div");resources.className="orc-resources";this.resourceLine=resources;document.getElementById("orc-header")?.append(resources);const status=document.createElement("div");status.className="orc-status";this.statusLine=status;const portrait=document.createElement('button');portrait.type='button';portrait.className='orc-character-trigger';portrait.setAttribute('aria-label','Open character sheet');portrait.onclick=()=>{if(document.body.classList.contains('orc-mobile'))character();};survival.prepend(status,portrait);const action=document.createElement("button");action.className="orc-action";action.type="button";let actionPointer:number|null=null;const stop=(e?:PointerEvent)=>{if(e&&e.pointerId!==actionPointer)return;if(actionPointer===null)return;const id=actionPointer;actionPointer=null;if(action.hasPointerCapture(id))action.releasePointerCapture(id);release();};action.onpointerdown=e=>{e.preventDefault();if(actionPointer!==null||action.disabled)return;actionPointer=e.pointerId;action.setPointerCapture(e.pointerId);act();};action.onpointerup=stop;action.onpointercancel=stop;action.onlostpointercapture=stop;const blur=()=>stop();window.addEventListener('blur',blur);window.addEventListener('orc-layout-change',blur);this.scene.events.once('shutdown',()=>{stop();window.removeEventListener('blur',blur);window.removeEventListener('orc-layout-change',blur);});action.onkeydown=e=>{if(e.key==="Enter"&&!e.repeat){e.preventDefault();act();release();}};this.actionButton=action;const villageButton=document.createElement("button");villageButton.className="orc-village";villageButton.textContent="Village";villageButton.onclick=village;this.villageButton=villageButton;const inv=document.createElement("button");inv.className="orc-inventory";inv.textContent="Gruk";inv.onclick=inventory;inv.hidden=true;this.inventoryButton=inv;const nav=document.createElement('nav');nav.className='orc-game-nav';for(const [label,icon,fn] of [['Skills','✦',skills],['Build','⚒',build],['Story','▤',story]] as const){const b=document.createElement('button');b.textContent=label;b.dataset.icon=icon;b.onclick=fn;nav.append(b);}villageButton.dataset.icon='⌂';inv.dataset.icon='▣';inv.textContent='Bag';nav.prepend(inv);nav.append(villageButton);root.append(quest,survival,action,nav);document.body.append(root);this.hudOverlay=root;this.questTitle=title;this.questGoals=goals;this.questProgress=progress;this.survivalButtons=survival;this.scene.events.once('shutdown',()=>{root.remove();resources.remove();});this.positionHud();}
+ installHud(eat:()=>void,drink:()=>void,act:()=>void,release:()=>void,village:()=>void,inventory:()=>void,story:()=>void,skills:()=>void,build:()=>void,character:()=>void,desktop:DesktopActions){this.desktop=new DesktopHud(desktop);this.feedback=new DesktopFeedback();this.scene.events.once('shutdown',()=>{this.desktop?.destroy();this.feedback?.destroy();this.exiting?.remove();});const root=document.createElement('div');root.className='orc-readable-hud';const quest=document.createElement('details');quest.className='orc-quest-card';quest.open=false;const title=document.createElement('summary');title.textContent='Active quest';const goals=document.createElement('div');goals.className='orc-quest-goals';const progress=document.createElement('div');progress.className='orc-quest-progress';quest.append(title,goals,progress);const survival=document.createElement('div');survival.className='orc-survival-buttons';for(const [label,fn] of [['Eat',eat],['Drink',drink]] as const){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;survival.append(b);}const resources=document.createElement("div");resources.className="orc-resources";this.resourceLine=resources;document.getElementById("orc-header")?.append(resources);const status=document.createElement("div");status.className="orc-status";this.statusLine=status;const portrait=document.createElement('button');portrait.type='button';portrait.className='orc-character-trigger';portrait.setAttribute('aria-label','Open character sheet');portrait.onclick=()=>{if(document.body.classList.contains('orc-mobile'))character();};survival.prepend(status,portrait);const action=document.createElement("button");action.className="orc-action";action.type="button";let actionPointer:number|null=null;const stop=(e?:PointerEvent)=>{if(e&&e.pointerId!==actionPointer)return;if(actionPointer===null)return;const id=actionPointer;actionPointer=null;if(action.hasPointerCapture(id))action.releasePointerCapture(id);release();};action.onpointerdown=e=>{e.preventDefault();if(actionPointer!==null||action.disabled)return;actionPointer=e.pointerId;action.setPointerCapture(e.pointerId);act();};action.onpointerup=stop;action.onpointercancel=stop;action.onlostpointercapture=stop;const blur=()=>stop();window.addEventListener('blur',blur);window.addEventListener('orc-layout-change',blur);this.scene.events.once('shutdown',()=>{stop();window.removeEventListener('blur',blur);window.removeEventListener('orc-layout-change',blur);});action.onkeydown=e=>{if(e.key==="Enter"&&!e.repeat){e.preventDefault();act();release();}};this.actionButton=action;const villageButton=document.createElement("button");villageButton.className="orc-village";villageButton.textContent="Village";villageButton.onclick=village;this.villageButton=villageButton;const inv=document.createElement("button");inv.className="orc-inventory";inv.textContent="Gruk";inv.onclick=inventory;inv.hidden=true;this.inventoryButton=inv;const nav=document.createElement('nav');nav.className='orc-game-nav';for(const [label,icon,fn] of [['Skills','✦',skills],['Build','⚒',build],['Story','▤',story]] as const){const b=document.createElement('button');b.textContent=label;b.dataset.icon=icon;b.onclick=fn;nav.append(b);}villageButton.dataset.icon='⌂';inv.dataset.icon='▣';inv.textContent='Bag';nav.prepend(inv);nav.append(villageButton);root.append(quest,survival,action,nav);document.body.append(root);this.hudOverlay=root;this.questTitle=title;this.questGoals=goals;this.questProgress=progress;this.survivalButtons=survival;this.scene.events.once('shutdown',()=>{root.remove();resources.remove();});this.positionHud();}
  private positionHud(){if(!this.hudOverlay)return;const b=this.scene.game.canvas.getBoundingClientRect(),p=document.body.classList.contains('orc-mobile')?{x:0,y:0,width:b.width,height:b.height}:this.safe.segments(this.scene.game.canvas)[0]??{x:0,y:0,width:b.width,height:b.height};Object.assign(this.hudOverlay.style,{left:`${b.left+p.x}px`,top:`${b.top+p.y}px`,width:`${p.width}px`,height:`${p.height}px`});}
  updateHud(name:string,goals:string,food:number,water:number,modal:boolean,region:string,inventory:string[],stats:string,action:string,home:boolean,inventoryUnlocked=false,gold=0){if(!this.hudOverlay||!this.questTitle||!this.questGoals||!this.questProgress||!this.survivalButtons)return;this.hudOverlay.hidden=modal;const displayInventory=document.body.classList.contains('orc-mobile')?[...inventory,`Gold ${gold}`]:inventory;const raw=displayInventory.join(' | ');if(this.resourceLine!.dataset.raw!==raw){this.resourceLine!.dataset.raw=raw;this.resourceLine!.replaceChildren();displayInventory.forEach((item,i)=>{const el=document.createElement('span');el.textContent=(i===4?'G':['🪵','◆','▰','🍎'][i])+' '+item.replace(/^\w+ /,'');el.dataset.value=item.replace(/^\w+ /,'');el.title=item;this.resourceLine!.append(el);});}if(this.statusLine!.dataset.raw!==stats){this.statusLine!.dataset.raw=stats;this.statusLine!.replaceChildren();const info=document.createElement('small');info.textContent=stats.split(' · HP')[0];this.statusLine!.append(info);for(const [key,label] of [['HP','Health'],['STA','Stamina'],['Food','Hunger'],['Water','Thirst']]){const value=Number(stats.match(new RegExp(key+' (\\d+)'))?.[1]??0);const line=document.createElement('div');line.className='orc-meter '+key.toLowerCase();const bar=document.createElement('progress');bar.max=100;bar.value=value;bar.setAttribute('aria-label',label);const text=document.createElement('span');text.textContent=key+' '+value;line.append(bar,text);this.statusLine!.append(line);}}document.getElementById("orc-region")!.textContent=region;const actionText=document.body.classList.contains('orc-mobile')?actionLabel(action):action;if(this.actionButton!.textContent!==actionText)this.actionButton!.textContent=actionText;this.actionButton!.dataset.action=actionKind(action);this.actionButton!.setAttribute('aria-label',actionText);this.actionButton!.disabled=action==="—";this.actionButton!.hidden=!this.touchControls();this.villageButton!.hidden=!home;this.hudOverlay.querySelectorAll<HTMLButtonElement>('.orc-game-nav button').forEach(b=>{if(b.textContent==='Skills'||b.textContent==='Build')b.hidden=!home;});this.inventoryButton!.hidden=!inventoryUnlocked;const title='Quest: '+name;if(this.questTitle.textContent!==title)this.questTitle.textContent=title;if(this.questGoals.textContent!==goals){this.questGoals.textContent=goals;this.questProgress.replaceChildren();for(const m of goals.matchAll(/(\d+)\s*\/\s*(\d+)/g)){const max=Number(m[2]);if(max<=0)continue;const bar=document.createElement('progress');bar.max=max;bar.value=Math.min(max,Number(m[1]));bar.setAttribute('aria-label',`Objective progress ${m[0]}`);this.questProgress.append(bar);}}const buttons=this.survivalButtons.querySelectorAll('button:not(.orc-character-trigger)');buttons[0].textContent=`Eat (${food})`;buttons[1].textContent=`Drink (${water})`; (buttons[0] as HTMLButtonElement).disabled=food<=0;(buttons[1] as HTMLButtonElement).disabled=water<=0;}
+ notify(notice:DesktopNotice) { this.feedback?.show(notice); }
  contextIcon(action: string) { return actionKind(action); }
  updateDesktop(state: DesktopHudState) {
   if (!isMobileLayout()) this.desktop?.update(state);
@@ -29,9 +35,12 @@ export class ResponsiveUIManager {
  modal<T extends Phaser.GameObjects.Container>(o:T):T{return this.register(o);}
  anchor(x:number,y:number){return {x:DESIGN.width*x/3,y:DESIGN.height*y/3};}
  resize(){this.positionHud();const s=this.scene.scale;this.current=layout(s.width,s.height,this.safe.segments(this.scene.game.canvas));const pane=document.body.classList.contains('orc-mobile')?{x:0,y:0,width:s.width,height:s.height}:this.safe.segments(this.scene.game.canvas)[0]??{x:0,y:0,width:s.width,height:s.height};this.ui.setViewport(pane.x,pane.y,pane.width,pane.height);this.ui.setZoom(1);this.ui.setScroll(0,0);const main=this.scene.cameras.main;main.setViewport(pane.x,pane.y,pane.width,pane.height);main.setZoom(Math.max(pane.width/360,pane.height/445));main.setBounds(0,65,360,445);const p=this.current.panel;this.panel.hidden=true;if(p){const b=this.scene.game.canvas.getBoundingClientRect();Object.assign(this.panel.style,{left:`${b.left+p.x}px`,top:`${b.top+p.y}px`,width:`${p.width}px`,height:`${p.height}px`});}}
- openDialog(title: string, close: () => void, destination?: DesktopDestination | 'merchant', journal = false) {
+ openDialog(title: string, close: () => void, destination?: DesktopDestination | 'merchant' | 'conversation', journal = false) {
   window.dispatchEvent(new Event('orc-layout-change'));
   const token = this.scene.add.container(0, 0);
+  this.exiting?.remove();
+  this.exiting = undefined;
+  const continuing = !!this.returnFocus;
   const shell = document.createElement('section');
   shell.className = 'orc-management';
   shell.dataset.view = destination ?? 'context';
@@ -51,7 +60,7 @@ export class ResponsiveUIManager {
   };
   const closeButton = button('Close', close);
   closeButton.className = 'orc-management-close';
-  closeButton.title = 'Close (Esc)';
+  setTooltip(closeButton, 'Close', 'Escape');
   header.append(heading, closeButton);
   const content = document.createElement('div');
   content.className = 'orc-management-content';
@@ -67,19 +76,19 @@ export class ResponsiveUIManager {
    const bounds = this.scene.game.canvas.getBoundingClientRect();
    const desktop = !isMobileLayout();
    if (desktop) gameHeader.querySelector<HTMLDetailsElement>('.orc-settings')!.open = false;
-   this.desktop?.setDialog(desktop ? (destination==='merchant'? 'other':destination??'other') : undefined);
+   this.desktop?.setDialog(desktop ? (destination==='merchant'||destination==='conversation'?'other':destination??'other') : undefined);
    gameHeader.inert = desktop;
    if (desktop) shell.setAttribute('aria-modal','true');
    else shell.removeAttribute('aria-modal');
    if (desktop) {
-    const wide = destination && destination !== 'quests';
+    const wide = destination && destination !== 'quests' && destination !== 'conversation';
     const edge = Math.min(32, Math.max(10, bounds.width * .015));
     const top = bounds.height < 540 ? edge : edge + 16;
     shell.style.cssText = '';
     shell.style.setProperty('--orc-window-top', `${bounds.top + top}px`);
     shell.style.setProperty('--orc-window-center', `${bounds.left + bounds.width / 2}px`);
     shell.style.setProperty('--orc-window-width', `${Math.min(bounds.width - 2 * edge, wide ? Math.min(bounds.width * .76, 1250) : 725)}px`);
-    shell.style.setProperty('--orc-window-height', `${Math.max(100, bounds.height - top - (bounds.height < 540 ? 80 : 115) - edge)}px`);
+    shell.style.setProperty('--orc-window-height', `${Math.max(100, bounds.height - top - (bounds.height < 540 ? 108 : 140) - edge)}px`);
     content.tabIndex = 0;
    } else {
     const width = Math.min(bounds.width, 480);
@@ -90,6 +99,7 @@ export class ResponsiveUIManager {
   position();
   this.scene.scale.on('resize', position);
   window.addEventListener('orc-layout-change', position);
+  window.addEventListener('orc-desktop-preferences', position);
   const trap = (event: KeyboardEvent) => {
    if (event.key !== 'Tab' || isMobileLayout()) return;
    const stops = Array.from(shell.querySelectorAll<HTMLElement>('button:not(:disabled), select, input, [tabindex="0"]')).filter(el => el.getClientRects().length);
@@ -103,9 +113,12 @@ export class ResponsiveUIManager {
   queueMicrotask(() => {
    if (isMobileLayout() || !shell.isConnected) return;
    if (destination === 'crafting' || destination === 'construction') {
-    desktopCatalog(content, destination, this.catalogSelection.get(title), name => this.catalogSelection.set(title,name));
+    desktopCatalog(content, destination, this.catalogSelection.get(title), name => this.catalogSelection.set(title,name),
+     this.catalogQueries.get(title)??'', query=>this.catalogQueries.set(title,query));
    }
    if (destination === 'merchant') desktopMerchant(content);
+   if (destination === 'chronicle') desktopChronicle(content);
+   if (!continuing) shell.classList.add('orc-window-opening');
    if (!shell.contains(document.activeElement)) closeButton.focus({preventScroll: true});
   });
   this.next = close;
@@ -114,12 +127,26 @@ export class ResponsiveUIManager {
    shade.remove();
    this.scene.scale.off('resize', position);
    window.removeEventListener('orc-layout-change', position);
+   window.removeEventListener('orc-desktop-preferences', position);
    this.next = undefined;
    this.openShell = undefined;
    this.desktop?.setDialog();
    gameHeader.inert = false;
    queueMicrotask(() => {
     if (this.openShell) return;
+    if (!isMobileLayout() && !matchMedia('(prefers-reduced-motion: reduce)').matches && this.scene.sys.isActive()) {
+     this.exiting = shell;
+     shell.inert = true;
+     shell.setAttribute('aria-hidden','true');
+     shell.removeAttribute('role');
+     shell.classList.remove('orc-window-opening');
+     shell.classList.add('orc-window-closing');
+     document.body.append(shell);
+     window.setTimeout(()=>{
+      shell.remove();
+      if(this.exiting===shell)this.exiting=undefined;
+     },145);
+    }
     if (!isMobileLayout() && this.returnFocus?.isConnected) this.returnFocus.focus({preventScroll: true});
     this.returnFocus = undefined;
    });
@@ -149,7 +176,12 @@ export class ResponsiveUIManager {
     info.prepend(icon);
    }
    card.classList.toggle('orc-dialog-choice', !name && !detail);
-   card.append(info, button(label, fn, enabled));
+   const action = button(label, fn, enabled);
+   if(name&&detail) {
+    setTooltip(card, name, detail);
+    if(!enabled) setTooltip(action, name, detail);
+   }
+   card.append(info, action);
    parent.append(card);
    return card;
   };
@@ -195,7 +227,7 @@ export class ResponsiveUIManager {
    parent.append(wrap);
    return update;
   };
-  const slots = (items: {id: string; label: string; item: string; rarity?: string; art?: string}[], selected: string, fn: (id: string) => void) => {
+  const slots = (items: {id: string; label: string; item: string; rarity?: string; art?: string; description?: string}[], selected: string, fn: (id: string) => void) => {
    const grid = document.createElement('div');
    grid.className = 'orc-gear-grid';
    for (const item of items) {
@@ -203,7 +235,7 @@ export class ResponsiveUIManager {
     el.dataset.slot = item.id;
     el.dataset.empty = String(item.item === 'Empty');
     if (item.rarity) el.dataset.rarity = item.rarity.toLowerCase();
-    el.title = el.textContent!;
+    setTooltip(el,el.textContent!,item.description??'',item.rarity);
     el.setAttribute('aria-pressed', String(item.id === selected));
     const id = ({head: 'hood', chest: 'chest', legs: 'legs', feet: 'boots', hands: 'gloves', waist: 'belt'} as Record<string,string>)[item.id];
     const url = item.art ?? gearIcons[`../assets/sprites/gear-${id}.png`];
@@ -227,6 +259,7 @@ export class ResponsiveUIManager {
   };
   const npcArt = (id: number) => {
    const el = document.createElement('div');
+   el.className = 'orc-npc-portrait';
    const i = id - 1;
    Object.assign(el.style, {width: '144px', height: '144px', backgroundImage: `url(${import.meta.env.BASE_URL}assets/orcvillage/npc/npc-atlas.png)`, backgroundSize: '1440px 1440px', backgroundPosition: `${-(i % 10) * 144}px ${-Math.floor(i / 10) * 144}px`, imageRendering: 'pixelated', margin: '8px auto'});
    parent.append(el);
@@ -244,6 +277,8 @@ export class ResponsiveUIManager {
    parent.append(portrait);
   };
   return {token, note, row, tabs, progress, slots, fishArt, npcArt, characterPortrait, section,
+   mark: (tone:string, rarity?:string)=>{shell.dataset.tone=tone;if(rarity)shell.dataset.rarity=rarity.toLowerCase();},
+   speakerArt:()=>{const portrait=illustration('gruk-portrait.png');portrait.className='orc-npc-portrait orc-speaker-art';parent.append(portrait);},
    add: (element: HTMLElement) => parent.append(element),
    primary: (fn: () => void) => { this.next = fn; }};
  }
