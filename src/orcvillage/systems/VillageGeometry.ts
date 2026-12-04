@@ -16,3 +16,9 @@ export function safeVillagePosition(x:number,y:number,blocked:(x:number,y:number
  for(let r=2;r<=400;r+=2)for(let dx=-r+2;dx<r;dx+=2)for(const dy of [-r,r]){const nx=x+dx,ny=y+dy;if(nx>=17&&nx<=343&&ny>=101&&ny<=491&&!blocked(nx,ny))return {x:nx,y:ny};}
  return {x:180,y:230};
 }
+export type GateId='north'|'south'|'west'|'east';
+export const gates:Record<GateId,Rect>={north:{x:159,y:100,width:42,height:9},south:{x:159,y:480,width:42,height:9},west:{x:17,y:239,width:9,height:42},east:{x:334,y:239,width:9,height:42}};
+export function nearbyGate(x:number,y:number):GateId|undefined {
+ return (Object.keys(gates) as GateId[]).find(id=>{const r=gates[id];return Math.hypot(x-(r.x+r.width/2),y-(r.y+r.height/2))<32;});
+}
+export function gateBlocked(x:number,y:number,closed:Partial<Record<GateId,boolean>>){return (Object.keys(gates) as GateId[]).some(id=>closed[id]&&inRect(x,y,gates[id]));}
