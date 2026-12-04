@@ -219,6 +219,7 @@ try {
   })()`);
   assert.match(await evaluate("document.querySelector('.orc-preference-status').textContent"),/assigned to Village menu/);
   await click('.orc-desktop-preferences details summary');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.orc-desktop-feedback')).visibility"),'hidden');
   await screenshot('desktop-settings');
   const prior = await readSave('save=>[save.x,save.y]');
   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'d',code:'KeyD',windowsVirtualKeyCode:68});

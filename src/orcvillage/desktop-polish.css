@@ -25,7 +25,8 @@ body:not(.orc-mobile) :is(.orc-management, .orc-dialog, .orc-settings, .orc-desk
 }
 body:not(.orc-mobile) .orc-management input::placeholder { color: #ccb491; opacity: 1; }
 body:not(.orc-mobile) .orc-management input[type=search] { width: min(100%, 26ch); }
-body:not(.orc-mobile) .orc-settings .orc-tools { width: min(330px, calc(100vw - 32px)); max-height: min(720px, calc(var(--orc-visible-height, 100dvh) - 96px)); }
+body:not(.orc-mobile) .orc-settings .orc-tools { width: min(330px, calc(100vw - 32px)); max-height: min(720px, calc(var(--orc-visible-height, 100dvh) - 96px)); scrollbar-color: #9d6936 #231710; }
+body:not(.orc-mobile):has(.orc-settings[open]) .orc-desktop-feedback { visibility: hidden; }
 .orc-desktop-preferences {
   min-width: 0;
   margin: 0;
