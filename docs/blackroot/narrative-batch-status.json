@@ -1,0 +1,2757 @@
+[
+  {
+    "id": "urga.001",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.002",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.003",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.004",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.005",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.006",
+    "status": "blocked",
+    "dependency": "No unique carving or ownership state is implemented."
+  },
+  {
+    "id": "urga.007",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.008",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.009",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.010",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.011",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.012",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.013",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.014",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.015",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.016",
+    "status": "blocked",
+    "dependency": "Children and their yard activity have no gameplay representation."
+  },
+  {
+    "id": "urga.017",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.018",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.019",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.020",
+    "status": "blocked",
+    "dependency": "No persistent record establishes that Gruk has worked since dawn."
+  },
+  {
+    "id": "urga.021",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.022",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.023",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.024",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "urga.025",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.001",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.002",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.003",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.004",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.005",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.006",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.007",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.008",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.009",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.010",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.011",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.012",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.013",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.014",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.015",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.016",
+    "status": "blocked",
+    "dependency": "The current crop harvest event does not expose a reliable first-potato event."
+  },
+  {
+    "id": "gruk.017",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.018",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.019",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.020",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.021",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.022",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.023",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.024",
+    "status": "blocked",
+    "dependency": "Fishing records catches and missed bites but does not distinguish an empty cast."
+  },
+  {
+    "id": "gruk.025",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.026",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.027",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.028",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.029",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.030",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.031",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.032",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.033",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.034",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.035",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.036",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.037",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.038",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.039",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.040",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.041",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.042",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.043",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.044",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.045",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.046",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.047",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.048",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.049",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.050",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.051",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.052",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.053",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.054",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.055",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.056",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.057",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.058",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.059",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.060",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.061",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.062",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.063",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.064",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.065",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.066",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.067",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.068",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.069",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.070",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.071",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.072",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.073",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.074",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "gruk.075",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.001",
+    "status": "blocked",
+    "dependency": "Wheat is not an existing inventory resource."
+  },
+  {
+    "id": "quests.002",
+    "status": "blocked",
+    "dependency": "Revised-recipe testing and bread items are not implemented."
+  },
+  {
+    "id": "quests.003",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.004",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.005",
+    "status": "blocked",
+    "dependency": "No selectable oven site or discussion state is implemented."
+  },
+  {
+    "id": "quests.006",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.007",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.008",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.009",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.010",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.011",
+    "status": "blocked",
+    "dependency": "Catch freshness is not tracked."
+  },
+  {
+    "id": "quests.012",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.013",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.014",
+    "status": "blocked",
+    "dependency": "No safely inspectable fishing-bank snag exists."
+  },
+  {
+    "id": "quests.015",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.016",
+    "status": "blocked",
+    "dependency": "Grognar garden beds have no inspectable conversation target."
+  },
+  {
+    "id": "quests.017",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.018",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.019",
+    "status": "blocked",
+    "dependency": "A proposed garden site cannot be selected."
+  },
+  {
+    "id": "quests.020",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.021",
+    "status": "blocked",
+    "dependency": "The table obstruction and peaceful-resolution interaction do not exist."
+  },
+  {
+    "id": "quests.022",
+    "status": "blocked",
+    "dependency": "Both tavern accounts and tally verification do not exist."
+  },
+  {
+    "id": "quests.023",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.024",
+    "status": "blocked",
+    "dependency": "The inspectable wagon discovery is not placed."
+  },
+  {
+    "id": "quests.025",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.026",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.027",
+    "status": "blocked",
+    "dependency": "The inspectable old-road marker is not placed."
+  },
+  {
+    "id": "quests.028",
+    "status": "blocked",
+    "dependency": "Low-water and safe-bank inspection are not implemented."
+  },
+  {
+    "id": "quests.029",
+    "status": "blocked",
+    "dependency": "The recoverable dry-bank fragment is not placed."
+  },
+  {
+    "id": "quests.030",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.031",
+    "status": "blocked",
+    "dependency": "The hearth discovery and letter item are not placed."
+  },
+  {
+    "id": "quests.032",
+    "status": "blocked",
+    "dependency": "Named survivor giver and inspectable workbench are not implemented."
+  },
+  {
+    "id": "quests.033",
+    "status": "blocked",
+    "dependency": "Named survivor giver and Outer Woods cache are not implemented."
+  },
+  {
+    "id": "quests.034",
+    "status": "blocked",
+    "dependency": "The wagon and its inspectable ledger and wheel are not placed."
+  },
+  {
+    "id": "quests.035",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.036",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.037",
+    "status": "blocked",
+    "dependency": "Named survivor giver Mogra is not implemented."
+  },
+  {
+    "id": "quests.038",
+    "status": "blocked",
+    "dependency": "Named survivor giver and inspectable tracks are not implemented."
+  },
+  {
+    "id": "quests.039",
+    "status": "blocked",
+    "dependency": "Named survivor giver and hollow-rock discovery are not implemented."
+  },
+  {
+    "id": "quests.040",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.041",
+    "status": "blocked",
+    "dependency": "Named survivor giver and safe mine recovery point are not implemented."
+  },
+  {
+    "id": "quests.042",
+    "status": "blocked",
+    "dependency": "Named survivor giver and inspectable banner are not implemented."
+  },
+  {
+    "id": "quests.043",
+    "status": "blocked",
+    "dependency": "Named survivor giver and recoverable letter are not implemented."
+  },
+  {
+    "id": "quests.044",
+    "status": "blocked",
+    "dependency": "Named survivor giver and inspectable shrine are not implemented."
+  },
+  {
+    "id": "quests.045",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.046",
+    "status": "blocked",
+    "dependency": "Named survivor giver is not implemented."
+  },
+  {
+    "id": "quests.047",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "quests.048",
+    "status": "blocked",
+    "dependency": "The roadside cache is not placed."
+  },
+  {
+    "id": "quests.049",
+    "status": "backlog",
+    "dependency": "Deferred to a future implementation milestone; not classified as blocked."
+  },
+  {
+    "id": "quests.050",
+    "status": "blocked",
+    "dependency": "Named survivor giver Mogra is not implemented."
+  },
+  {
+    "id": "riverhaven.001",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.002",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.003",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.004",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.005",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.006",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.007",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.008",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.009",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.010",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.011",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.012",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.013",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.014",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.015",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.016",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.017",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.018",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.019",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.020",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.021",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.022",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.023",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.024",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.025",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.026",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.027",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.028",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.029",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.030",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.031",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.032",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.033",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.034",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.035",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.036",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.037",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.038",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.039",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.040",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.041",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.042",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.043",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.044",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.045",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.046",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.047",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.048",
+    "status": "blocked",
+    "dependency": "Borrowed-tool return tracking is not supported."
+  },
+  {
+    "id": "riverhaven.049",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.050",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.051",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.052",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.053",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.054",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.055",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.056",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.057",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.058",
+    "status": "blocked",
+    "dependency": "No authoritative recent catch context identifies a fish to praise."
+  },
+  {
+    "id": "riverhaven.059",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.060",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.061",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.062",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.063",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.064",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.065",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.066",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.067",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.068",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.069",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.070",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.071",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.072",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.073",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.074",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.075",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.076",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.077",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.078",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.079",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.080",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.081",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.082",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.083",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.084",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.085",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.086",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.087",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.088",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.089",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.090",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.091",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.092",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.093",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.094",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.095",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.096",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.097",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.098",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.099",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.100",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.101",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.102",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.103",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.104",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.105",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.106",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.107",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.108",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.109",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.110",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.111",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.112",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.113",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.114",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.115",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.116",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.117",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.118",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.119",
+    "status": "blocked",
+    "dependency": "No tracked promise to Greta establishes that Gruk kept his word."
+  },
+  {
+    "id": "riverhaven.120",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.121",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.122",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.123",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.124",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.125",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.126",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.127",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.128",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.129",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.130",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.131",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.132",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.133",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.134",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.135",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.136",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.137",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.138",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.139",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.140",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.141",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.142",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.143",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.144",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.145",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.146",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.147",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.148",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.149",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "riverhaven.150",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.001",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.002",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.003",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.004",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.005",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.006",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.007",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.008",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.009",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.010",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.011",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.012",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.013",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.014",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.015",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.016",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.017",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.018",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.019",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.020",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.021",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.022",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.023",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.024",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.025",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.026",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.027",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.028",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.029",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "discoveries.030",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.001",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.002",
+    "status": "blocked",
+    "dependency": "Requires a verified explanation of the clan mark as a community mark, beyond simply possessing the relic."
+  },
+  {
+    "id": "lore.003",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.004",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.005",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.006",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.007",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.008",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.009",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.010",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.011",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.012",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.013",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.014",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.015",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.016",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.017",
+    "status": "blocked",
+    "dependency": "Requires an established communal bench or related village conversation."
+  },
+  {
+    "id": "lore.018",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.019",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.020",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.021",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.022",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.023",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.024",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.025",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.026",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.027",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.028",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.029",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.030",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.031",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.032",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.033",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.034",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.035",
+    "status": "blocked",
+    "dependency": "Requires a discoverable sheltered pass in Ashen Peaks."
+  },
+  {
+    "id": "lore.036",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.037",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.038",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.039",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.040",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.041",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.042",
+    "status": "blocked",
+    "dependency": "Requires a witnessed flood or a documented change to Riverbend?s bank."
+  },
+  {
+    "id": "lore.043",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.044",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.045",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.046",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.047",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.048",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.049",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.050",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.051",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.052",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.053",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.054",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.055",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.056",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.057",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.058",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.059",
+    "status": "blocked",
+    "dependency": "Requires borrowed-tool ownership and return tracking."
+  },
+  {
+    "id": "lore.060",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.061",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.062",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.063",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.064",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.065",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.066",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.067",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.068",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.069",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.070",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.071",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.072",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.073",
+    "status": "blocked",
+    "dependency": "Requires a returning resident and a supported conversation about their return."
+  },
+  {
+    "id": "lore.074",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.075",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.076",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.077",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.078",
+    "status": "blocked",
+    "dependency": "Requires an established alarm bell and shared alarm procedure."
+  },
+  {
+    "id": "lore.079",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.080",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.081",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.082",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.083",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.084",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.085",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.086",
+    "status": "blocked",
+    "dependency": "Requires Urga?s unique carving and its storage in the chest."
+  },
+  {
+    "id": "lore.087",
+    "status": "blocked",
+    "dependency": "Requires the memorial garden to exist or an authored discussion establishing its proposal."
+  },
+  {
+    "id": "lore.088",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.089",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.090",
+    "status": "blocked",
+    "dependency": "Requires children in the rebuilt village and a conversation recording their questions."
+  },
+  {
+    "id": "lore.091",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.092",
+    "status": "blocked",
+    "dependency": "Requires an established elder craftsman and a supported conversation about their knowledge."
+  },
+  {
+    "id": "lore.093",
+    "status": "blocked",
+    "dependency": "Requires a proposed council and its representation to be established."
+  },
+  {
+    "id": "lore.094",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.095",
+    "status": "blocked",
+    "dependency": "Requires an authored village supplies dispute and resolution."
+  },
+  {
+    "id": "lore.096",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.097",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.098",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.099",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "lore.100",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.001",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.002",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.003",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.004",
+    "status": "integrated",
+    "dependency": "Completion passage requires a hall, because collecting stone alone does not establish a finished wall."
+  },
+  {
+    "id": "campaign.005",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.006",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.007",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.008",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.009",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.010",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.011",
+    "status": "blocked",
+    "dependency": "Requires persistent ownership and placement of Urga?s scorched carving; chest construction alone does not establish this."
+  },
+  {
+    "id": "campaign.012",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.013",
+    "status": "partial",
+    "dependency": "Opening requires a tracked account of Urga planting the seed; harvest completion is integrated."
+  },
+  {
+    "id": "campaign.014",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.015",
+    "status": "integrated",
+    "dependency": "Completion passage requires the weapon and all armor slots currently equipped, not merely owned."
+  },
+  {
+    "id": "campaign.016",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.017",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.018",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.019",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.020",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "campaign.021",
+    "status": "integrated",
+    "dependency": ""
+  },
+  {
+    "id": "survivors.001",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.002",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.003",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.004",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.005",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.006",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.007",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.008",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.009",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.010",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.011",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.012",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.013",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.014",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.015",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.016",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.017",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.018",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.019",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.020",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Borgath Stonehand (proposed.borgath); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.021",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.022",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.023",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.024",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.025",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.026",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.027",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.028",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.029",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.030",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.031",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.032",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.033",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.034",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.035",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.036",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.037",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.038",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.039",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.040",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Mogra Ashwalker (proposed.mogra); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.041",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.042",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.043",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.044",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.045",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.046",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.047",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.048",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.049",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.050",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.051",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.052",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.053",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.054",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.055",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.056",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.057",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.058",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.059",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.060",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Vesha Rootkeeper (proposed.vesha); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.061",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.062",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.063",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.064",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.065",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.066",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.067",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.068",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.069",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.070",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.071",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.072",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.073",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.074",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.075",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.076",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.077",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.078",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.079",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.080",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Thokk (proposed.thokk); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.081",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.082",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.083",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.084",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.085",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.086",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.087",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.088",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.089",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.090",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.091",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.092",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.093",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.094",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.095",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.096",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.097",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.098",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.099",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  },
+  {
+    "id": "survivors.100",
+    "status": "blocked",
+    "dependency": "Requires an authoritative recruit identity and recruitment for Durgan Broken-Tusk (proposed.durgan); the visitor generator does not define this resident."
+  }
+]

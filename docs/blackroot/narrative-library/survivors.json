@@ -1,0 +1,902 @@
+[
+  {
+    "id": "survivors.001",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Return",
+    "opening": "I came to see whether the smoke was yours.",
+    "response": "It is. The fire is under better management now.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.002",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Forge",
+    "opening": "The old forge foundation is still square.",
+    "response": "Then we have something to start with.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.003",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Hands",
+    "opening": "My hands shake until I pick up a hammer.",
+    "response": "Mine shake after I put one down.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.004",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Apprentice",
+    "opening": "Give me a patient youngster and I'll teach them.",
+    "response": "I can supply a youngster. Patience may cost extra.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.005",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Old hall",
+    "opening": "The old hall had a beam that always creaked.",
+    "response": "We'll give the new one a different complaint.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.006",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Tools",
+    "opening": "Don't throw away a cracked handle before measuring it.",
+    "response": "A pattern is worth keeping.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.007",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Iron",
+    "opening": "Good iron deserves a good purpose.",
+    "response": "Start with hinges.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.008",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Relic",
+    "opening": "I recognize the clan mark, not the workmanship.",
+    "response": "Then we need someone who does.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.009",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Memory",
+    "opening": "I remember the sound of the mill more than its shape.",
+    "response": "You'll hear it again.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.010",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Grief",
+    "opening": "I lost friends here. I don't want their names lost too.",
+    "response": "We'll keep a record.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.011",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Roof",
+    "opening": "Your roof is not quite level.",
+    "response": "I was waiting for you to notice.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.012",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Trade",
+    "opening": "A smith cannot eat nails.",
+    "response": "I'll arrange supper.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.013",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Repair",
+    "opening": "Bring me the broken tools before the new orders.",
+    "response": "That is a sensible queue.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.014",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Gates",
+    "opening": "A gate is only as strong as its smallest pin.",
+    "response": "I'll check the pins.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.015",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Youth",
+    "opening": "The young think speed is skill.",
+    "response": "We can teach them otherwise.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.016",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Council",
+    "opening": "Ask the people who maintain the buildings what they need.",
+    "response": "I'll put them first on the list.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.017",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Winter",
+    "opening": "Cold makes old joints complain.",
+    "response": "The hearth is yours whenever you need it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.018",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Gift",
+    "opening": "I made a hook for your axe.",
+    "response": "At last it has a home of its own.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.019",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Pride",
+    "opening": "You don't need to do every job yourself.",
+    "response": "I am learning that, slowly.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.020",
+    "character": "Borgath Stonehand",
+    "npc": "proposed.borgath",
+    "topic": "Future",
+    "opening": "Let the next smith improve on my work.",
+    "response": "That is what a village is for.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.021",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Return",
+    "opening": "I saw the new roof from the trees. Thought it was a trap.",
+    "response": "Come inspect it yourself.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.022",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Fear",
+    "opening": "If they came once, they can come again.",
+    "response": "Then we prepare without living in fear.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.023",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Tracks",
+    "opening": "A track tells you direction, not intention.",
+    "response": "I'll remember that.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.024",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Shelter",
+    "opening": "I sleep better where I can see the exit.",
+    "response": "Choose the bed that suits you.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.025",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Hunt",
+    "opening": "Don't chase a wounded animal blindly.",
+    "response": "Good advice for more than hunting.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.026",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Scout",
+    "opening": "I found signs of travel, but no names.",
+    "response": "Mark the place. We'll look together.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.027",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Rain",
+    "opening": "Rain erases tracks and excuses.",
+    "response": "Then we leave early.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.028",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Rabbit",
+    "opening": "You fought the big rabbit? On purpose?",
+    "response": "That is a complicated question.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.029",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Food",
+    "opening": "Take only what the camp can use.",
+    "response": "Agreed.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.030",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Goblins",
+    "opening": "I used to think every goblin was an enemy.",
+    "response": "What changed your mind?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.031",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Evidence",
+    "opening": "I saw a trader help a wounded traveler. Neither was an Orc.",
+    "response": "People can surprise you.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.032",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Watch",
+    "opening": "I can take the first watch.",
+    "response": "And someone else will take the second.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.033",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Children",
+    "opening": "They follow me asking about tracks.",
+    "response": "Teach them which ones to leave alone.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.034",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Road",
+    "opening": "Clear the fallen branches, not the whole forest.",
+    "response": "A path, not a scar.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.035",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Hall",
+    "opening": "Too many people in one room makes me uneasy.",
+    "response": "There's a bench outside.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.036",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Trust",
+    "opening": "You didn't ask me to explain why I stayed away.",
+    "response": "You came back. That is enough.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.037",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Memorial",
+    "opening": "I would rather plant a tree than carve a stone.",
+    "response": "Then choose a good spot.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.038",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Winter",
+    "opening": "The animals are moving lower down.",
+    "response": "We'll plan our stores accordingly.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.039",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Leadership",
+    "opening": "Don't promise that nobody will ever be hurt.",
+    "response": "I can promise we'll look after one another.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.040",
+    "character": "Mogra Ashwalker",
+    "npc": "proposed.mogra",
+    "topic": "Future",
+    "opening": "I think I'll stay this time.",
+    "response": "Good. We need someone who knows the woods.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.041",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Return",
+    "opening": "I recognize the firepit. Not much else.",
+    "response": "We kept what we could.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.042",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Names",
+    "opening": "Write names carefully. A name is not a tally mark.",
+    "response": "I'll ask people how they spell them.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.043",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Herbs",
+    "opening": "A useful plant is not always a safe one.",
+    "response": "Urga has been saying much the same.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.044",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Story",
+    "opening": "A tale changes with every teller.",
+    "response": "Then tell me which parts you remember yourself.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.045",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Relic",
+    "opening": "The old mark was used on many things.",
+    "response": "So we cannot read its purpose from the mark alone.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.046",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Children",
+    "opening": "They want a story about the old village.",
+    "response": "Tell them a funny one first.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.047",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Roots",
+    "opening": "Leave some roots when you harvest.",
+    "response": "So there will be something next year.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.048",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Fire",
+    "opening": "I don't know who started it.",
+    "response": "Neither do I. Not yet.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.049",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Grief",
+    "opening": "You can miss a place while standing in it.",
+    "response": "I've noticed.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.050",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Garden",
+    "opening": "A garden needs a keeper, not a conqueror.",
+    "response": "I'll find a keeper.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.051",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Records",
+    "opening": "Keep the old accounts even when they are incomplete.",
+    "response": "Especially then.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.052",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Winter",
+    "opening": "Dry herbs before the weather turns.",
+    "response": "I'll make a rack.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.053",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Hall",
+    "opening": "A story sounds better when everyone can hear it.",
+    "response": "I'll move the benches closer.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.054",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Tradition",
+    "opening": "Not every old custom deserves keeping.",
+    "response": "Which ones would you keep?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.055",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Welcome",
+    "opening": "Share food before asking a stranger's business.",
+    "response": "A rule worth keeping.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.056",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Dispute",
+    "opening": "Listen to both accounts before deciding.",
+    "response": "Even if one is very long?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.057",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Memory",
+    "opening": "Do not make the dead wiser than they were.",
+    "response": "They were people, not statues.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.058",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Memorial",
+    "opening": "Leave room for the names we have yet to learn.",
+    "response": "Urga said much the same.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.059",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Hope",
+    "opening": "The young will remember this village, not the old one.",
+    "response": "Then we should make it worth remembering.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.060",
+    "character": "Vesha Rootkeeper",
+    "npc": "proposed.vesha",
+    "topic": "Future",
+    "opening": "Write down your own mistakes as well as your victories.",
+    "response": "That may require a larger book.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.061",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Return",
+    "opening": "I can swing an axe!",
+    "response": "Can you stop it where you intend?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.062",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "First lesson",
+    "opening": "I hit the same tree three times.",
+    "response": "Try hitting the same place three times.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.063",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Handle",
+    "opening": "I made a handle. It is a little bent.",
+    "response": "So are your arms. Let's see if it fits.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.064",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Food",
+    "opening": "I brought berries. Urga says not to eat them.",
+    "response": "Then you've brought a lesson.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.065",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Roof",
+    "opening": "Can I climb up and help?",
+    "response": "After we check the ladder.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.066",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Nails",
+    "opening": "I lost a nail.",
+    "response": "Find it before somebody finds it with a foot.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.067",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Fishing",
+    "opening": "I caught a boot.",
+    "response": "Was it your boot?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.068",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Rabbit",
+    "opening": "Is it true the rabbit was taller than you?",
+    "response": "It grows taller with every telling.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.069",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Watch",
+    "opening": "I want to guard the gate.",
+    "response": "Start by learning who belongs here.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.070",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Trade",
+    "opening": "Barnaby gave me bread for carrying a sack.",
+    "response": "A fair day's beginning.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.071",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Forge",
+    "opening": "Borgath says my hammering is too enthusiastic.",
+    "response": "The iron has probably noticed.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.072",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Mistake",
+    "opening": "I cut the board too short.",
+    "response": "Make it into something shorter.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.073",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Map",
+    "opening": "I drew the road to Riverhaven.",
+    "response": "Good. Now mark where you got lost.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.074",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Hall",
+    "opening": "Can I carve my name under a bench?",
+    "response": "Ask the person who made the bench.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.075",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Friend",
+    "opening": "A newcomer doesn't know anyone.",
+    "response": "Then introduce yourself.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.076",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Fear",
+    "opening": "I was scared in the woods.",
+    "response": "Being scared and being careful are compatible.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.077",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Pride",
+    "opening": "I finished the repair without help.",
+    "response": "Show me. Then we'll admire it together.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.078",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Rest",
+    "opening": "Do I have to stop working?",
+    "response": "Yes. Tomorrow needs you too.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.079",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Leadership",
+    "opening": "I want to be like you.",
+    "response": "Be better. It will save us repairs.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.080",
+    "character": "Thokk",
+    "npc": "proposed.thokk",
+    "topic": "Future",
+    "opening": "One day I'll teach someone else.",
+    "response": "That's when you'll know what you've learned.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.081",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Return",
+    "opening": "I should have been here sooner.",
+    "response": "You're here now.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.082",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Watch",
+    "opening": "I can take every night watch.",
+    "response": "No. We need you awake during the day too.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.083",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Guilt",
+    "opening": "I keep thinking of things I could have done.",
+    "response": "Tell me what we can do now.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.084",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Gate",
+    "opening": "The latch needs replacing.",
+    "response": "Good eye. I'll fetch tools.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.085",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Alarm",
+    "opening": "We need a signal everyone recognizes.",
+    "response": "And a practice that doesn't frighten the children.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.086",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Road",
+    "opening": "A patrol should know where the traders walk.",
+    "response": "Ask the traders first.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.087",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Evidence",
+    "opening": "I remember confusion more than faces.",
+    "response": "Then we won't turn confusion into accusations.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.088",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Goblins",
+    "opening": "I don't trust them easily.",
+    "response": "Trust individuals when they earn it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.089",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Training",
+    "opening": "A guard must learn when not to draw a weapon.",
+    "response": "Teach that lesson first.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.090",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Shelter",
+    "opening": "The watch post needs a roof.",
+    "response": "Even guards are allowed to stay dry.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.091",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Food",
+    "opening": "I forgot to eat before my shift.",
+    "response": "The kitchen hasn't forgotten you.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.092",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Children",
+    "opening": "They ask whether the walls are safe.",
+    "response": "Tell them what we do to keep them safe.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.093",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Dispute",
+    "opening": "Two workers are arguing at the gate.",
+    "response": "Separate the argument from the traffic.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.094",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Trust",
+    "opening": "You gave me a key.",
+    "response": "I expect you to use it responsibly.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.095",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Fortress",
+    "opening": "The walls are good. The people matter more.",
+    "response": "Exactly.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.096",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Memory",
+    "opening": "I remember the old bell.",
+    "response": "We'll make a new sound, not pretend it's the old one.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.097",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Rest",
+    "opening": "I slept through dawn.",
+    "response": "Excellent. Someone else was watching.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.098",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Memorial",
+    "opening": "I would like to help with the names.",
+    "response": "We could use your memory.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.099",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Council",
+    "opening": "A guard should answer to the village.",
+    "response": "Then attend the meetings.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "survivors.100",
+    "character": "Durgan Broken-Tusk",
+    "npc": "proposed.durgan",
+    "topic": "Future",
+    "opening": "I think I can stop looking backward now.",
+    "response": "Look back when you need to. Just keep walking.",
+    "status": "proposed narrative content"
+  }
+]

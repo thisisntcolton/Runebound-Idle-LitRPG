@@ -1,0 +1,1352 @@
+[
+  {
+    "id": "riverhaven.001",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Welcome",
+    "opening": "You look like a man who has walked past too many ovens.",
+    "response": "I haven't walked past this one.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.002",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Crust",
+    "opening": "The crust is the best part, provided you retain your teeth.",
+    "response": "A modest condition.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.003",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Blackroot",
+    "opening": "Your timber used to make excellent oven shelves.",
+    "response": "Perhaps it will again.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.004",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Flour",
+    "opening": "Flour gets everywhere. I found some in my boots.",
+    "response": "Try sawdust. It has ambitions.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.005",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Burnt loaf",
+    "opening": "That loaf is not burnt. It is exceptionally well defended.",
+    "response": "Against eating, certainly.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.006",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Wheat",
+    "opening": "A farmer and a baker ought to be friends.",
+    "response": "Especially around supper.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.007",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Salt",
+    "opening": "A pinch makes all the difference.",
+    "response": "How large is your pinch?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.008",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Recipe",
+    "opening": "I write recipes down because my memory favors the successful ones.",
+    "response": "A useful habit for builders too.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.009",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Customers",
+    "opening": "Everyone wants the first loaf of the morning.",
+    "response": "Build two ovens.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.010",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Early rise",
+    "opening": "I get up before the birds.",
+    "response": "Have you considered letting them bake?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.011",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Trade",
+    "opening": "Bring me reliable supplies and I'll remember your name.",
+    "response": "Gruk. Best start now.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.012",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Breadblade",
+    "opening": "Garrick says he could put an edge on yesterday's batch.",
+    "response": "I'd prefer you put butter on today's.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.013",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Apprentice",
+    "opening": "An apprentice must learn to wait for dough.",
+    "response": "A skill I have yet to master.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.014",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Oven",
+    "opening": "The trick is even heat.",
+    "response": "The trick with a roof is even rain. Outside.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.015",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Gift",
+    "opening": "Take a piece for Urga, if she's willing to risk it.",
+    "response": "I'll let her decide which piece.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.016",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Travel",
+    "opening": "Bread goes stale on long journeys.",
+    "response": "Not when I'm carrying it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.017",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Memorial",
+    "opening": "We could bake a loaf for those who never came back.",
+    "response": "And share it with those who did.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.018",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Second oven",
+    "opening": "I've been thinking about another oven.",
+    "response": "Thinking is cheaper than bricks.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.019",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Market",
+    "opening": "People buy with their noses before their purses.",
+    "response": "That explains your open window.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.020",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Rain",
+    "opening": "Rain keeps customers away but not hunger.",
+    "response": "Put a bench under your awning.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.021",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Supper",
+    "opening": "A good meal needs no speech.",
+    "response": "At last, a custom I understand.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.022",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Mistake",
+    "opening": "I mixed up the salt and sugar.",
+    "response": "Did anyone survive breakfast?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.023",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Festival",
+    "opening": "I could bake for a village gathering.",
+    "response": "We'd need to warn the village first.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.024",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Friendship",
+    "opening": "I keep a loaf aside when I see you coming.",
+    "response": "That is a very sound basis for friendship.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.025",
+    "character": "Barnaby Crumbs",
+    "npc": "1",
+    "topic": "Future",
+    "opening": "One day I hope Blackroot smells of bread again.",
+    "response": "That would be a fine improvement on smoke.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.026",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Welcome",
+    "opening": "Put the axe here. Let me see the edge.",
+    "response": "Try not to look disappointed.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.027",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Handle",
+    "opening": "A good blade on a bad handle is a poor tool.",
+    "response": "I know a thing or two about handles.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.028",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Iron",
+    "opening": "Iron tells you when you've hurried.",
+    "response": "Usually by breaking at the worst moment.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.029",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Timber",
+    "opening": "Blackroot wood made sturdy handles.",
+    "response": "We intend to have more of it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.030",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Fire",
+    "opening": "I heard about your village. I won't pretend I know what happened.",
+    "response": "I appreciate that.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.031",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Orders",
+    "opening": "A large order is not evidence of wrongdoing by itself.",
+    "response": "Then what would make it evidence?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.032",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Ledger",
+    "opening": "I keep dates and marks, not guesses.",
+    "response": "May I ask about the old entries?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.033",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Relic",
+    "opening": "A maker's mark tells you who made a thing, not who last carried it.",
+    "response": "That's a distinction worth keeping.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.034",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Repair",
+    "opening": "Repair costs less than replacement if you come early.",
+    "response": "I shall try to arrive before disaster.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.035",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Apprentice",
+    "opening": "My apprentice wants to make swords before nails.",
+    "response": "Give him a roof to build.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.036",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Temper",
+    "opening": "Heat it too much and you've wasted good steel.",
+    "response": "Patience seems to be a trade requirement.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.037",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Armor",
+    "opening": "If you cannot bend in it, you cannot fight in it.",
+    "response": "Or pick up anything useful.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.038",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Coal",
+    "opening": "The forge eats fuel like a hungry mule.",
+    "response": "At least it doesn't kick.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.039",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Rain",
+    "opening": "Wet handles swell.",
+    "response": "Mine has developed a personality.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.040",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Payment",
+    "opening": "Pay for work, not flattery.",
+    "response": "Good. I'm short on flattery.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.041",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Goblins",
+    "opening": "I've sold tools to goblins. Tools aren't crimes.",
+    "response": "Nor is being a goblin.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.042",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Evidence",
+    "opening": "Bring the object, not a description of it.",
+    "response": "I'll see what can be carried.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.043",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Old road",
+    "opening": "The timber road was busy before the fire.",
+    "response": "I remember the wheel ruts.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.044",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Fortress",
+    "opening": "A gate hinge matters more than a fancy crest.",
+    "response": "I'll put that in the plans.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.045",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Nails",
+    "opening": "Nobody praises a nail until it fails.",
+    "response": "Builders praise them quietly.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.046",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Hammer",
+    "opening": "My best hammer is the ugly one.",
+    "response": "That is reassuring.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.047",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Trade",
+    "opening": "I'd rather have steady small orders than one grand promise.",
+    "response": "So would my mill.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.048",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Trust",
+    "opening": "You return borrowed tools. That's rare enough.",
+    "response": "They belong to you.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.049",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Hall",
+    "opening": "If you need brackets for a long table, ask.",
+    "response": "I may need several long tables.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.050",
+    "character": "Garrick Iron-Thumb",
+    "npc": "3",
+    "topic": "Future",
+    "opening": "A village that repairs its tools will outlast one that only buys them.",
+    "response": "Then we'll teach the children to mend.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.051",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Welcome",
+    "opening": "Mind the crates. Fish don't improve when stepped on.",
+    "response": "Neither do feet.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.052",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Freshness",
+    "opening": "Look at the eyes before you buy.",
+    "response": "I generally avoid eye contact with supper.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.053",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "River",
+    "opening": "The river changes its mind after rain.",
+    "response": "So do most people.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.054",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Bait",
+    "opening": "A fish won't eat your confidence.",
+    "response": "I've tested that theory.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.055",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Crate",
+    "opening": "Stack the heavy ones underneath.",
+    "response": "Finally, advice I already know.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.056",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Salt",
+    "opening": "Salt buys time, not immortality.",
+    "response": "I'll eat it promptly.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.057",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Old Whiskers",
+    "opening": "Reed claims the old fish knows his name.",
+    "response": "Perhaps it owes him money.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.058",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Catch",
+    "opening": "That is a respectable fish.",
+    "response": "I shall tell it so.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.059",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Small fish",
+    "opening": "Put the little ones back when you can.",
+    "response": "Let them grow into trouble.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.060",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Big fish",
+    "opening": "A large catch needs a large plan.",
+    "response": "And a larger pan.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.061",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Market",
+    "opening": "Customers ask for bargains before asking what's fresh.",
+    "response": "A curious order of priorities.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.062",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Blackroot",
+    "opening": "A village needs fish as much as timber.",
+    "response": "Timber is less troublesome to store.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.063",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Hooks",
+    "opening": "Check the knot before blaming the fish.",
+    "response": "That sounds personal.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.064",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Net",
+    "opening": "A net catches rubbish as well as dinner.",
+    "response": "Then the river gets a cleaning.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.065",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Flood",
+    "opening": "Never trust a bank that has just been flooded.",
+    "response": "I'll stand well back.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.066",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Smoke",
+    "opening": "Smoked fish travels nicely.",
+    "response": "Provided I don't travel with it hungry.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.067",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Recipe",
+    "opening": "Cook it gently. It has already had a difficult day.",
+    "response": "Fair point.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.068",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Legend",
+    "opening": "Not every strange splash is a monster.",
+    "response": "Some are just me falling in.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.069",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Trade",
+    "opening": "Bring what you can spare, not what your village needs.",
+    "response": "A sensible merchant.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.070",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Weather",
+    "opening": "Wind from the east makes the docks unpleasant.",
+    "response": "The wind has no manners anywhere.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.071",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Competition",
+    "opening": "Reed and I disagree about almost every fish.",
+    "response": "Do the fish get a vote?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.072",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Gift",
+    "opening": "A good catch is worth sharing.",
+    "response": "Urga will agree.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.073",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Patience",
+    "opening": "Sit still long enough and the river forgets you.",
+    "response": "My knees are less forgiving.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.074",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Friendship",
+    "opening": "You listen better than most customers.",
+    "response": "I have learned the cost of ignoring advice.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.075",
+    "character": "Agatha Salt-Pinch",
+    "npc": "18",
+    "topic": "Future",
+    "opening": "I'd like to see Blackroot's fish market someday.",
+    "response": "I'll make sure the crates are stacked properly.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.076",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Welcome",
+    "opening": "Another Orc! Do try not to stand on the flowers.",
+    "response": "I shall negotiate with my boots.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.077",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Flowers",
+    "opening": "People ask why an Orc grows flowers.",
+    "response": "I was about to ask how you grow them.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.078",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Thorns",
+    "opening": "Roses defend themselves perfectly well.",
+    "response": "A respectable arrangement.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.079",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Soil",
+    "opening": "Good soil takes years to make.",
+    "response": "And minutes to trample, apparently.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.080",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Blackroot",
+    "opening": "I heard the news. I'm sorry, cousin.",
+    "response": "Thank you. We are rebuilding.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.081",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Seeds",
+    "opening": "A seed doesn't care who plants it.",
+    "response": "A useful quality in a neighbor.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.082",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Humans",
+    "opening": "Some were surprised to see me here.",
+    "response": "Some are surprised to see me anywhere.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.083",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Peace",
+    "opening": "Peace is work, not the absence of it.",
+    "response": "That sounds like building.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.084",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Water",
+    "opening": "Too much kindness with a watering can kills roots.",
+    "response": "I'll remember that.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.085",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Weeds",
+    "opening": "A weed is often a flower in the wrong place.",
+    "response": "Like a builder in a bakery.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.086",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Memorial",
+    "opening": "Plant something living for those you miss.",
+    "response": "I think I can manage that.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.087",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Color",
+    "opening": "Your village could use a little color.",
+    "response": "Brown is currently winning.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.088",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Bees",
+    "opening": "Leave the bees alone and they generally return the favor.",
+    "response": "A sound treaty.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.089",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Bouquet",
+    "opening": "Flowers can say what people cannot.",
+    "response": "Mine would probably say thank you.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.090",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Roots",
+    "opening": "Roots hold a plant up without being seen.",
+    "response": "Like good foundations.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.091",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Trade",
+    "opening": "I exchange seeds with anyone who tends them well.",
+    "response": "I'll ask Urga what grows at home.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.092",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Winter",
+    "opening": "Not every bare branch is dead.",
+    "response": "A comforting thought.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.093",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Home",
+    "opening": "Home need not be the place you were born.",
+    "response": "But it can be the place you build.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.094",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Fence",
+    "opening": "A low fence keeps feet out without hiding the garden.",
+    "response": "I'll remember that for the village.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.095",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Children",
+    "opening": "Children ask the best questions about flowers.",
+    "response": "Usually whether they can eat them.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.096",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Patience",
+    "opening": "You cannot hurry a blossom by shouting.",
+    "response": "I've tried similar methods with timber.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.097",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Grief",
+    "opening": "Some days I garden because words are too much.",
+    "response": "Some days I chop wood for the same reason.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.098",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Visit",
+    "opening": "Perhaps I'll see your village one day.",
+    "response": "There will be a place at the fire.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.099",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Friendship",
+    "opening": "It is pleasant to talk without explaining my tusks.",
+    "response": "Likewise.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.100",
+    "character": "Grognar the Mild-Mannered",
+    "npc": "68",
+    "topic": "Future",
+    "opening": "Imagine flowers along the old timber road.",
+    "response": "That would be a road worth walking.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.101",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Welcome",
+    "opening": "Axe off the table. Feet off the chairs.",
+    "response": "Anything else before I sit?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.102",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Rules",
+    "opening": "The rules apply to everyone.",
+    "response": "Good. Saves remembering exceptions.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.103",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Turnips",
+    "opening": "No, I don't throw them at every customer.",
+    "response": "A relief to customers and turnips alike.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.104",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Trouble",
+    "opening": "A loud man isn't necessarily a dangerous one.",
+    "response": "Sometimes just a tired one.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.105",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Blackroot",
+    "opening": "People talked about the fire. Most knew nothing.",
+    "response": "Then I'll listen carefully.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.106",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Rumors",
+    "opening": "A rumor gets bigger with every cup.",
+    "response": "I'll ask before the second.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.107",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Travelers",
+    "opening": "I remember faces, but not every face has a story.",
+    "response": "Fair enough.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.108",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Witness",
+    "opening": "Ask what someone saw, not what they think happened.",
+    "response": "That's good advice.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.109",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Debt",
+    "opening": "A promise made at my table is still a promise.",
+    "response": "Even after breakfast.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.110",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Fight",
+    "opening": "I prefer removing trouble to starting it.",
+    "response": "So do I.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.111",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Food",
+    "opening": "Eat before you go looking for arguments.",
+    "response": "A rule for village meetings too.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.112",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Door",
+    "opening": "Keep the doorway clear.",
+    "response": "I build doors for a living. I approve.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.113",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Weather",
+    "opening": "Wet travelers are the grumpiest.",
+    "response": "Wet roofs produce similar results.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.114",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Merchant",
+    "opening": "If a deal sounds too good, read it again.",
+    "response": "And ask who wrote it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.115",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Goblins",
+    "opening": "I've heard plenty of stories. Stories aren't verdicts.",
+    "response": "Nor should they be.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.116",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Quiet",
+    "opening": "Some customers come here to be left alone.",
+    "response": "A service worth offering.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.117",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Lost",
+    "opening": "Someone asking directions may be too proud to admit they're lost.",
+    "response": "I have met that someone in a mirror.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.118",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Guard",
+    "opening": "A good watchman notices the quiet things.",
+    "response": "A broken latch, for instance.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.119",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Trust",
+    "opening": "You keep your word. I notice.",
+    "response": "I hope to keep doing so.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.120",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Celebration",
+    "opening": "A feast needs someone sober enough to count the plates.",
+    "response": "I'll volunteer Urga, from a safe distance.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.121",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Furniture",
+    "opening": "That bench has survived worse than you.",
+    "response": "I won't test it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.122",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Road",
+    "opening": "Travel in daylight when you can.",
+    "response": "The trees look friendlier then.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.123",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Home",
+    "opening": "People return where they feel safe.",
+    "response": "That's what I'm building.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.124",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Friendship",
+    "opening": "You can sit here without buying anything today.",
+    "response": "Then I'll buy something tomorrow.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.125",
+    "character": "Greta Turnip-Chucker",
+    "npc": "8",
+    "topic": "Future",
+    "opening": "If you build a tavern, make the tables sturdy.",
+    "response": "I know just the person to inspect them.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.126",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Welcome",
+    "opening": "Keep your shadow off the water.",
+    "response": "I'll put it somewhere less offensive.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.127",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Whiskers",
+    "opening": "Old Whiskers has been avoiding me for years.",
+    "response": "Perhaps he values his privacy.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.128",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Patience",
+    "opening": "A fish has no appointment with you.",
+    "response": "Neither does a tree, but I manage.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.129",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "River",
+    "opening": "Water remembers the shape of the land.",
+    "response": "Does it remember who crossed it?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.130",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Road",
+    "opening": "There were old paths along this bank.",
+    "response": "I should like to find them.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.131",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Flood",
+    "opening": "The river takes what isn't tied down.",
+    "response": "A lesson for timber merchants.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.132",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Bait",
+    "opening": "Sometimes the bait is wrong. Sometimes the day is wrong.",
+    "response": "And sometimes the fisherman?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.133",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Silence",
+    "opening": "You don't have to fill every quiet moment.",
+    "response": "That's a pleasant rule.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.134",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Blackroot",
+    "opening": "I remember timber floating downstream.",
+    "response": "We hope to send more someday.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.135",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Memory",
+    "opening": "Old stories change when people retell them.",
+    "response": "Then I'll write down what you actually say.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.136",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Stone",
+    "opening": "A carved stone is not always a monument.",
+    "response": "Sometimes it's a very old doorstep.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.137",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Fish",
+    "opening": "A fish caught twice is either foolish or unlucky.",
+    "response": "I sympathize with both possibilities.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.138",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Weather",
+    "opening": "Watch the birds before the clouds.",
+    "response": "They have a better view.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.139",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Knot",
+    "opening": "A knot should hold until you want it not to.",
+    "response": "That is a remarkably precise requirement.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.140",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Boat",
+    "opening": "Never step into a boat with both feet at once.",
+    "response": "I'll practice on dry land.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.141",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Loss",
+    "opening": "The river carries things away. It brings things too.",
+    "response": "I am hoping for the second.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.142",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Relic",
+    "opening": "An old object has more than one history.",
+    "response": "And not all of them are written.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.143",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Map",
+    "opening": "A map is useful until the river moves.",
+    "response": "Then a fisherman is useful.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.144",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Lunch",
+    "opening": "I brought enough for two. The fish declined.",
+    "response": "I accept on their behalf.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.145",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Night",
+    "opening": "The river sounds larger after dark.",
+    "response": "Everything does when you're alone.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.146",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Children",
+    "opening": "Teach a child to fish and they'll ask a thousand questions.",
+    "response": "Better than a thousand complaints.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.147",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Legend",
+    "opening": "A tale can be true without every detail being accurate.",
+    "response": "I'll keep the details separate.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.148",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Friendship",
+    "opening": "You can sit beside me without talking.",
+    "response": "That may be your finest offer.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.149",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Return",
+    "opening": "You look less tired than last time.",
+    "response": "The village has more hands now.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "riverhaven.150",
+    "character": "Old Man River-Reed",
+    "npc": "70",
+    "topic": "Future",
+    "opening": "When Blackroot is finished, come fishing.",
+    "response": "I suspect it will never be finished. I'll come anyway.",
+    "status": "proposed narrative content"
+  }
+]

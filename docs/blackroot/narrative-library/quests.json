@@ -1,0 +1,452 @@
+[
+  {
+    "id": "quests.001",
+    "title": "A Crumb of Friendship",
+    "giver": "Barnaby",
+    "brief": "His morning flour delivery is short.",
+    "objective": "Deliver wheat if available.",
+    "turn_in": "“Now that's a delivery I can rise to.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.002",
+    "title": "The Great Bread Incident",
+    "giver": "Barnaby",
+    "brief": "A loaf has defeated two knives.",
+    "objective": "Help test a revised recipe.",
+    "turn_in": "“It bends! We have made progress.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.003",
+    "title": "An Orcish Appetite",
+    "giver": "Barnaby",
+    "brief": "He wants to learn what Blackroot eats.",
+    "objective": "Ask Urga about a meal and report back.",
+    "turn_in": "“A recipe with a story. My favorite kind.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.004",
+    "title": "Bread Across the River",
+    "giver": "Barnaby",
+    "brief": "He needs a safe delivery route.",
+    "objective": "Inspect the Riverbend road.",
+    "turn_in": "“I'll send bread, not promises.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.005",
+    "title": "A Second Oven",
+    "giver": "Barnaby",
+    "brief": "He dreams of expanding.",
+    "objective": "Discuss a possible site with Gruk.",
+    "turn_in": "“I'll measure twice before buying bricks.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.006",
+    "title": "Iron and Introductions",
+    "giver": "Garrick",
+    "brief": "His handle stock is poor.",
+    "objective": "Bring spare wood.",
+    "turn_in": "“Straight grain. You know your trade.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.007",
+    "title": "An Old Customer",
+    "giver": "Garrick",
+    "brief": "An old trade entry mentions Blackroot.",
+    "objective": "Read the ledger with him.",
+    "turn_in": "“A name remembered is a start.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.008",
+    "title": "A Curious Order",
+    "giver": "Garrick",
+    "brief": "An unfamiliar order needs context.",
+    "objective": "Compare dates with Greta's recollections.",
+    "turn_in": "“Interesting. Not proof, but interesting.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.009",
+    "title": "The Maker's Mark",
+    "giver": "Garrick",
+    "brief": "He wants to inspect the recovered relic.",
+    "objective": "Show it without surrendering it.",
+    "turn_in": "“Keep it safe. We have more to learn.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.010",
+    "title": "Forged in Friendship",
+    "giver": "Garrick",
+    "brief": "Blackroot needs reliable fittings.",
+    "objective": "Discuss future supplies after hall restoration.",
+    "turn_in": "“A fair arrangement beats a fancy contract.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.011",
+    "title": "A Fish Worth Selling",
+    "giver": "Agatha",
+    "brief": "She doubts Gruk's catch handling.",
+    "objective": "Bring an ordinary fresh fish.",
+    "turn_in": "“You've kept it in better shape than most.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.012",
+    "title": "The One That Got Away",
+    "giver": "Agatha",
+    "brief": "Reed's tale has grown absurd.",
+    "objective": "Ask him for his actual account.",
+    "turn_in": "“Only that big? I knew it.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.013",
+    "title": "Scales of Silver",
+    "giver": "Agatha",
+    "brief": "She wants to compare common river species.",
+    "objective": "Bring two distinct ordinary catches.",
+    "turn_in": "“Different fish, different habits.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.014",
+    "title": "Secrets Beneath the Surface",
+    "giver": "Agatha",
+    "brief": "A snag threatens fishing lines.",
+    "objective": "Inspect the bank safely.",
+    "turn_in": "“We'll mark it before someone loses a rod.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.015",
+    "title": "The River's Champion",
+    "giver": "Agatha",
+    "brief": "She values consistency over luck.",
+    "objective": "Demonstrate sustained ordinary fishing.",
+    "turn_in": "“You've earned your supper.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.016",
+    "title": "An Orc Among Flowers",
+    "giver": "Grognar",
+    "brief": "He wants a fellow Orc's opinion of his garden.",
+    "objective": "Visit and discuss the beds.",
+    "turn_in": "“Finally, a visitor who watches his feet.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.017",
+    "title": "Roots and Regrets",
+    "giver": "Grognar",
+    "brief": "He wonders whether leaving home was wrong.",
+    "objective": "Listen to his account.",
+    "turn_in": "“Perhaps leaving and belonging aren't opposites.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.018",
+    "title": "Something Beautiful",
+    "giver": "Grognar",
+    "brief": "He wants a hardy memorial plant.",
+    "objective": "Ask Urga which local plants are suitable.",
+    "turn_in": "“Something that belongs to the soil.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.019",
+    "title": "A Garden for the Lost",
+    "giver": "Grognar",
+    "brief": "Blackroot needs a quiet memorial.",
+    "objective": "Choose a proposed garden site.",
+    "turn_in": "“Leave space for new growth.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.020",
+    "title": "Where We Belong",
+    "giver": "Grognar",
+    "brief": "He is considering a visit.",
+    "objective": "Invite him without requiring relocation.",
+    "turn_in": "“A welcome is better than an obligation.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.021",
+    "title": "A Seat at the Table",
+    "giver": "Greta",
+    "brief": "A visitor is blocking the doorway.",
+    "objective": "Help resolve the obstruction peacefully.",
+    "turn_in": "“You can stay. Your axe stays off the table.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.022",
+    "title": "Trouble at the Tavern",
+    "giver": "Greta",
+    "brief": "Two customers dispute a bill.",
+    "objective": "Hear both accounts and suggest checking the tally.",
+    "turn_in": "“Numbers are quieter than fists.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.023",
+    "title": "Travelers in the Night",
+    "giver": "Greta",
+    "brief": "She recalls travelers before the fire.",
+    "objective": "Ask for firsthand details only.",
+    "turn_in": "“That's all I know. Don't make it more.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.024",
+    "title": "A Rumor Worth Following",
+    "giver": "Greta",
+    "brief": "A story mentions an abandoned wagon.",
+    "objective": "Inspect the wagon and report observations.",
+    "turn_in": "“Good. Facts, not another rumor.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.025",
+    "title": "Friends in Low Places",
+    "giver": "Greta",
+    "brief": "She wants a reliable contact in Blackroot.",
+    "objective": "Agree to exchange verified news.",
+    "turn_in": "“I'll remember who keeps his word.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.026",
+    "title": "The Patient Fisherman",
+    "giver": "Reed",
+    "brief": "He offers a lesson in waiting.",
+    "objective": "Spend a conversation listening.",
+    "turn_in": "“You didn't interrupt once. Remarkable.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.027",
+    "title": "Before Riverhaven",
+    "giver": "Reed",
+    "brief": "He recalls older paths.",
+    "objective": "Inspect an old road marker.",
+    "turn_in": "“The road was here before the docks.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.028",
+    "title": "Stones Beneath the Water",
+    "giver": "Reed",
+    "brief": "A carved stone appears at low water.",
+    "objective": "Examine from the safe bank.",
+    "turn_in": "“A doorstep, perhaps. Not a throne.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.029",
+    "title": "The River Remembers",
+    "giver": "Reed",
+    "brief": "A washed-up record may be useful.",
+    "objective": "Recover the proposed dry-bank fragment.",
+    "turn_in": "“Write down what remains, not what you wish it said.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.030",
+    "title": "One Last Story",
+    "giver": "Reed",
+    "brief": "He wants his memories preserved.",
+    "objective": "Record his account with uncertainties.",
+    "turn_in": "“Now someone else can argue with it.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.031",
+    "title": "The Last Letter",
+    "giver": "Urga",
+    "brief": "A ruined house contains a fragment.",
+    "objective": "Inspect the hearth and return the letter.",
+    "turn_in": "“We can keep it until its owner returns.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.032",
+    "title": "Father's Workbench",
+    "giver": "Borgath",
+    "brief": "An old bench could be repaired; its owner is unknown.",
+    "objective": "Inspect and restore it if feasible.",
+    "turn_in": "“A good bench deserves another generation.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.033",
+    "title": "A Promise Unkept",
+    "giver": "Mogra",
+    "brief": "A traveler left a marked bundle.",
+    "objective": "Investigate the Outer Woods cache.",
+    "turn_in": "“We'll leave word in case they return.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.034",
+    "title": "The Empty Wagon",
+    "giver": "Greta",
+    "brief": "A wagon stands off the road.",
+    "objective": "Inspect its ledger and wheel.",
+    "turn_in": "“A broken axle explains more than a dozen rumors.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.035",
+    "title": "The Missing Hammer",
+    "giver": "Garrick",
+    "brief": "His favorite hammer has vanished.",
+    "objective": "Ask around the forge.",
+    "turn_in": "“Under the bench. Naturally.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.036",
+    "title": "A Fish Named Harold",
+    "giver": "Agatha",
+    "brief": "A customer insists on naming a catch.",
+    "objective": "Hear the story and suggest releasing future catches.",
+    "turn_in": "“Harold can keep his name and his scales.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.037",
+    "title": "The World's Worst Hunter",
+    "giver": "Thokk",
+    "brief": "He cannot identify rabbit tracks.",
+    "objective": "Ask Mogra for a lesson.",
+    "turn_in": "“So those were my own footprints.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.038",
+    "title": "Revenge of the Rabbit",
+    "giver": "Mogra",
+    "brief": "A garden has been raided.",
+    "objective": "Inspect tracks before assigning blame.",
+    "turn_in": "“Ordinary rabbits. Extraordinary appetite.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.039",
+    "title": "The Singing Stone",
+    "giver": "Vesha",
+    "brief": "Wind makes a strange sound in the peaks.",
+    "objective": "Inspect the proposed hollow rock.",
+    "turn_in": "“Even stones have their own music.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.040",
+    "title": "A Debt of Honor",
+    "giver": "Greta",
+    "brief": "Two traders disagree about an old debt.",
+    "objective": "Compare their written accounts.",
+    "turn_in": "“A settlement both can live with.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.041",
+    "title": "Beneath the Mine",
+    "giver": "Borgath",
+    "brief": "A miner's tally lies near the entrance.",
+    "objective": "Recover it without entering unsafe workings.",
+    "turn_in": "“Someone counted every shift.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.042",
+    "title": "The Broken Banner",
+    "giver": "Durgan",
+    "brief": "A damaged banner may hold a clue.",
+    "objective": "Inspect the insignia in Goblin Territory.",
+    "turn_in": "“We know what it looks like. Not who carried it.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.043",
+    "title": "A Bandit's Apology",
+    "giver": "Durgan",
+    "brief": "A discarded note expresses regret.",
+    "objective": "Recover and read it without assuming sincerity.",
+    "turn_in": "“An apology is a beginning, not a pardon.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.044",
+    "title": "The Forgotten Shrine",
+    "giver": "Vesha",
+    "brief": "An old carving needs recording.",
+    "objective": "Inspect the proposed Deep Ironwood shrine.",
+    "turn_in": "“Copy the marks exactly.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.045",
+    "title": "Flowers for the Fallen",
+    "giver": "Urga",
+    "brief": "She wants a place for remembrance.",
+    "objective": "Discuss a memorial with Grognar.",
+    "turn_in": "“Something living. I like that.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.046",
+    "title": "The Lumberjack's Challenge",
+    "giver": "Thokk",
+    "brief": "He wants to learn efficient chopping.",
+    "objective": "Demonstrate an existing woodcutting milestone.",
+    "turn_in": "“Accuracy before speed. I heard you.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.047",
+    "title": "A Proper Orcish Feast",
+    "giver": "Urga",
+    "brief": "Returning residents deserve a meal.",
+    "objective": "Gather spare ordinary food.",
+    "turn_in": "“Sit down, Gruk. That's an order.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.048",
+    "title": "A Merchant's Misfortune",
+    "giver": "Garrick",
+    "brief": "A trader lost a bundle near Riverbend.",
+    "objective": "Inspect the proposed roadside cache.",
+    "turn_in": "“Returned intact. That's worth remembering.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.049",
+    "title": "The Tale of Two Brothers",
+    "giver": "Reed",
+    "brief": "Two names appear on a trail marker.",
+    "objective": "Record the names without inventing their fate.",
+    "turn_in": "“Perhaps someone will recognize them.”",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "quests.050",
+    "title": "Home at Last",
+    "giver": "Mogra",
+    "brief": "A newcomer needs a dry place to sleep.",
+    "objective": "Reach an existing housing milestone.",
+    "turn_in": "“A roof makes tomorrow easier.”",
+    "status": "proposed narrative content"
+  }
+]

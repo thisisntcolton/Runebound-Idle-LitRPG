@@ -1,0 +1,452 @@
+[
+  {
+    "id": "gruk.001",
+    "trigger": "first_tree",
+    "text": "Still swings straight. Mostly.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.002",
+    "trigger": "first_wood",
+    "text": "A pile of possibilities.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.003",
+    "trigger": "first_stone",
+    "text": "Heavy. Reliable. I approve.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.004",
+    "trigger": "first_iron",
+    "text": "Now that is worth carrying.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.005",
+    "trigger": "first_food",
+    "text": "Urga would insist I wash it first.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.006",
+    "trigger": "first_fire",
+    "text": "First light in Blackroot.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.007",
+    "trigger": "first_hut",
+    "text": "The roof is up. The rain may lodge a complaint.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.008",
+    "trigger": "urga_returns",
+    "text": "Two cups. I'd forgotten to make two.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.009",
+    "trigger": "first_hall",
+    "text": "Leave room for everyone.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.010",
+    "trigger": "first_chest",
+    "text": "A place for things that matter.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.011",
+    "trigger": "first_pickaxe",
+    "text": "The rocks have had a comfortable life until now.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.012",
+    "trigger": "first_farm",
+    "text": "Growing supper seems more sensible than chasing it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.013",
+    "trigger": "first_mill",
+    "text": "An axe that works while I do something else. Excellent.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.014",
+    "trigger": "first_quarry",
+    "text": "Someone has finally found a use for all these stones.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.015",
+    "trigger": "first_well",
+    "text": "Water without a walk. Luxury.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.016",
+    "trigger": "first_potato",
+    "text": "Not pretty, but neither am I.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.017",
+    "trigger": "first_granary",
+    "text": "Tomorrow looks a little less hungry.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.018",
+    "trigger": "first_irrigation",
+    "text": "Even the plants have a road now.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.019",
+    "trigger": "first_pole",
+    "text": "A stick with ambitions.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.020",
+    "trigger": "first_fish",
+    "text": "At last, supper that doesn't have legs.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.021",
+    "trigger": "rare_fish",
+    "text": "Agatha will want to see this.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.022",
+    "trigger": "legendary_fish",
+    "text": "I should have brought a witness.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.023",
+    "trigger": "mythic_fish",
+    "text": "Nobody will believe me. Fair enough.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.024",
+    "trigger": "empty_cast",
+    "text": "The river appears to be thinking about it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.025",
+    "trigger": "first_net",
+    "text": "Several fish, one argument.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.026",
+    "trigger": "first_rabbit",
+    "text": "Small opponent. Large opinion of itself.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.027",
+    "trigger": "rabbit_king_win",
+    "text": "Let us agree it was a particularly large rabbit.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.028",
+    "trigger": "rabbit_king_loss",
+    "text": "This stays between me and the rabbit.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.029",
+    "trigger": "first_goblin",
+    "text": "Questions first, if they'll allow it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.030",
+    "trigger": "goblin_king_win",
+    "text": "A victory is not an explanation.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.031",
+    "trigger": "first_bandit",
+    "text": "There are easier ways to earn a living.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.032",
+    "trigger": "low_health",
+    "text": "Perhaps standing farther away would help.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.033",
+    "trigger": "low_hunger",
+    "text": "My stomach has called a meeting.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.034",
+    "trigger": "low_thirst",
+    "text": "Water. Before the next clever idea.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.035",
+    "trigger": "low_stamina",
+    "text": "Even an axe needs setting down.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.036",
+    "trigger": "rest",
+    "text": "The village can survive a short nap.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.037",
+    "trigger": "first_death",
+    "text": "That was a lesson I would rather not repeat.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.038",
+    "trigger": "first_weapon",
+    "text": "A tool for an unpleasant sort of work.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.039",
+    "trigger": "first_armor",
+    "text": "It fits. Breathing remains possible.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.040",
+    "trigger": "full_leather",
+    "text": "I look almost respectable.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.041",
+    "trigger": "first_sale",
+    "text": "Honest coin. A familiar feeling.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.042",
+    "trigger": "first_purchase",
+    "text": "Money is lighter than timber, at least.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.043",
+    "trigger": "riverhaven_arrival",
+    "text": "Hands, not headbutts. Remember that.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.044",
+    "trigger": "meet_barnaby",
+    "text": "The smell alone is unfair.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.045",
+    "trigger": "meet_garrick",
+    "text": "A smith who cares about edges. Good.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.046",
+    "trigger": "meet_agatha",
+    "text": "I suspect the fish are afraid of her.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.047",
+    "trigger": "meet_grognar",
+    "text": "An Orc with flowers. Sensible fellow.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.048",
+    "trigger": "meet_greta",
+    "text": "I shall keep the axe off the furniture.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.049",
+    "trigger": "meet_reed",
+    "text": "He has perfected the art of not moving.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.050",
+    "trigger": "ashen_peaks",
+    "text": "The wind up here has sharp elbows.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.051",
+    "trigger": "deep_ironwood",
+    "text": "These trees were old before our hall was built.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.052",
+    "trigger": "goblin_territory",
+    "text": "Keep eyes open and conclusions to oneself.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.053",
+    "trigger": "hunters_glade",
+    "text": "I have learned to distrust peaceful grass.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.054",
+    "trigger": "riverbend",
+    "text": "A river is a road that refuses to stay still.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.055",
+    "trigger": "abandoned_mine",
+    "text": "Listen before stepping.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.056",
+    "trigger": "outer_woods",
+    "text": "Someone could live here unseen for weeks.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.057",
+    "trigger": "bandit_camp",
+    "text": "A poor choice of neighbors.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.058",
+    "trigger": "all_regions",
+    "text": "A bigger world than I remembered.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.059",
+    "trigger": "scout_pack",
+    "text": "One of ours. Keep looking.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.060",
+    "trigger": "relic_found",
+    "text": "Home, at last. Now tell me why you left.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.061",
+    "trigger": "relic_reexamined",
+    "text": "The mark is ours. The rest is a puzzle.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.062",
+    "trigger": "population_5",
+    "text": "Five mouths. Five pairs of hands.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.063",
+    "trigger": "population_10",
+    "text": "The yard sounds different now.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.064",
+    "trigger": "population_15",
+    "text": "We need a longer table.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.065",
+    "trigger": "population_25",
+    "text": "I no longer know everyone's favorite soup.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.066",
+    "trigger": "population_50",
+    "text": "Half a hundred reasons to keep the gates sound.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.067",
+    "trigger": "population_75",
+    "text": "Someone has started arguing about street names.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.068",
+    "trigger": "population_100",
+    "text": "A hundred. And room for one more.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.069",
+    "trigger": "hall_2",
+    "text": "The benches are filling.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.070",
+    "trigger": "hall_3",
+    "text": "A hall should be useful before it is impressive.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.071",
+    "trigger": "hall_4",
+    "text": "The beams have stopped looking lonely.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.072",
+    "trigger": "hall_5",
+    "text": "I wish the old builders could see this.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.073",
+    "trigger": "fortress",
+    "text": "Good walls. Better neighbors, I hope.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.074",
+    "trigger": "return_home",
+    "text": "There it is. Still standing.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "gruk.075",
+    "trigger": "campaign_complete",
+    "text": "Right. What needs fixing next?",
+    "status": "proposed narrative content"
+  }
+]

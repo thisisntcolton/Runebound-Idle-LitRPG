@@ -1,0 +1,212 @@
+[
+  {
+    "id": "discoveries.001",
+    "region": 4,
+    "title": "Scorched carving",
+    "text": "A small wooden figure has lost its face to the fire. Its base still bears a child's uneven initials.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.002",
+    "region": 4,
+    "title": "Old firepit",
+    "text": "Someone repaired a cracked stone with a careful wedge. Gruk recognizes good work when he sees it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.003",
+    "region": 4,
+    "title": "Bent nail",
+    "text": "The nail has been straightened twice before. Blackroot's builders wasted little.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.004",
+    "region": 4,
+    "title": "Letter fragment",
+    "text": "Only the words “back before winter” remain. There is no signature.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.005",
+    "region": 4,
+    "title": "Hall foundation",
+    "text": "The old foundation is wider than Gruk remembers. He measures it rather than trusting memory.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.006",
+    "region": 7,
+    "title": "Survivor camp",
+    "text": "A shelter of branches faces away from the wind. Whoever made it understood the woods.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.007",
+    "region": 7,
+    "title": "Marked bundle",
+    "text": "A strip of cloth ties a bundle to a branch. Its owner may have intended to return.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.008",
+    "region": 7,
+    "title": "Split trail",
+    "text": "Two sets of old tracks diverge. Neither can be followed far enough to establish a destination.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.009",
+    "region": 1,
+    "title": "Carved stone",
+    "text": "Three shallow marks resemble the clan symbol, though weathering makes certainty impossible.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.010",
+    "region": 1,
+    "title": "Old stump",
+    "text": "The rings show decades of growth before the axe fell. Gruk leaves the nearby sapling untouched.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.011",
+    "region": 1,
+    "title": "Boundary post",
+    "text": "A worn post marks a former timber boundary. The forest has reclaimed both sides.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.012",
+    "region": 2,
+    "title": "Broken banner",
+    "text": "The cloth bears a damaged emblem. It proves that a banner was here, nothing more.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.013",
+    "region": 2,
+    "title": "Empty crate",
+    "text": "The crate has a familiar timber joint. Its contents are long gone.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.014",
+    "region": 2,
+    "title": "Discarded tally",
+    "text": "A series of scratches records quantities without naming what was counted.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.015",
+    "region": 3,
+    "title": "Gnawed stake",
+    "text": "Something has chewed through a sturdy stake. Gruk suspects a rabbit with ambitions.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.016",
+    "region": 3,
+    "title": "Hunter's marker",
+    "text": "A notch points toward a sheltered path. It is practical rather than decorative.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.017",
+    "region": 3,
+    "title": "Lost snare",
+    "text": "An abandoned snare lies tangled and empty. Gruk marks it as a hazard.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.018",
+    "region": 5,
+    "title": "Abandoned wagon",
+    "text": "A broken axle rests beside a weathered ledger. The wagon's fate may have been ordinary misfortune.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.019",
+    "region": 5,
+    "title": "Trade marker",
+    "text": "A faded arrow points toward Riverhaven. The road has outlasted its painter.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.020",
+    "region": 5,
+    "title": "Washed-up board",
+    "text": "A board bears two old initials. The river offers no explanation.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.021",
+    "region": 6,
+    "title": "Miner's tally",
+    "text": "Rows of marks record shifts. The final row is unfinished.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.022",
+    "region": 6,
+    "title": "Old lantern",
+    "text": "Its glass is cracked but its handle is sound. Someone carried it for years.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.023",
+    "region": 6,
+    "title": "Support beam",
+    "text": "A split beam warns against trusting abandoned workings.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.024",
+    "region": 0,
+    "title": "Hollow rock",
+    "text": "Wind passes through a narrow opening and produces a low whistle.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.025",
+    "region": 0,
+    "title": "Cairn",
+    "text": "A stack of stones marks a sheltered route. Its maker is unknown.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.026",
+    "region": 0,
+    "title": "Frozen buckle",
+    "text": "A buckle lies in a crevice. Gruk cannot tell how long it has been there.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.027",
+    "region": 8,
+    "title": "Unsent apology",
+    "text": "A damp note begins with an apology and ends before naming its recipient.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.028",
+    "region": 8,
+    "title": "Discarded purse",
+    "text": "An empty purse has been repaired with careful stitches. Its owner once valued it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.029",
+    "region": 8,
+    "title": "Road sketch",
+    "text": "A rough sketch shows a crossing but no reliable scale.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "discoveries.030",
+    "region": 9,
+    "title": "Dock tally",
+    "text": "A worn board lists cargo marks. One resembles Blackroot's old trading symbol.",
+    "status": "proposed narrative content"
+  }
+]

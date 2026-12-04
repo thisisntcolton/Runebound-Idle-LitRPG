@@ -1,0 +1,227 @@
+[
+  {
+    "id": "urga.001",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Reunion",
+    "opening": "I thought the smoke meant another fire. Then I smelled your cooking.",
+    "response": "That bad, is it?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.002",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Shelter",
+    "opening": "You built the hut before looking for company. Sensible.",
+    "response": "I was expecting company to complain about the hut.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.003",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Foraging",
+    "opening": "If the berries stain your fingers blue, leave them alone until I identify them.",
+    "response": "A rule I would have appreciated yesterday.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.004",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Silence",
+    "opening": "I still wake expecting the old morning bell.",
+    "response": "We can put up a new one when you're ready.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.005",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Survivors",
+    "opening": "I cannot tell you who escaped. I saw too little.",
+    "response": "Then we will look, not guess.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.006",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Carving",
+    "opening": "This survived the fire. Don't ask me how.",
+    "response": "We'll give it a dry place to rest.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.007",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Water",
+    "opening": "Boil it. Clear water can still make you ill.",
+    "response": "You make a persuasive argument for tea.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.008",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Tools",
+    "opening": "Your axe handle is loose.",
+    "response": "I was hoping it would tighten itself.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.009",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Food",
+    "opening": "Take the larger portion. You're going out again.",
+    "response": "Only if you take the larger one tomorrow.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.010",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Scout",
+    "opening": "A missing pack is not a grave.",
+    "response": "Exactly what I was thinking.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.011",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Relic",
+    "opening": "I remember seeing that mark as a child.",
+    "response": "What do you remember about the object itself?",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.012",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Anger",
+    "opening": "You cannot chop your way through every bad memory.",
+    "response": "I know. The trees are grateful.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.013",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Goblins",
+    "opening": "Find out who did it before you decide who deserves blame.",
+    "response": "Aye. Evidence before anger.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.014",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Hall",
+    "opening": "Don't put the benches too close to the hearth.",
+    "response": "You intend to sit there, I take it.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.015",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Newcomers",
+    "opening": "Some of these people never lived here before.",
+    "response": "Then they have fewer bad memories to overcome.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.016",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Children",
+    "opening": "They have started playing in the yard.",
+    "response": "I'll move the woodpile away from their game.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.017",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Garden",
+    "opening": "The first shoots are up. Come and see.",
+    "response": "I thought you would never ask.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.018",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Rabbit",
+    "opening": "I heard about the rabbit.",
+    "response": "Then you heard an exaggerated account.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.019",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Riverhaven",
+    "opening": "Bring back news, not just supplies.",
+    "response": "I'll try to keep the news lighter than the supplies.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.020",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Rest",
+    "opening": "You have been working since dawn.",
+    "response": "That explains why the sun has moved.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.021",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Leadership",
+    "opening": "People wait for your answer now.",
+    "response": "They could stand to offer a few answers of their own.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.022",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Disagreement",
+    "opening": "I think you're wrong about that wall.",
+    "response": "Show me where. I'd rather argue now than rebuild later.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.023",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Memorial",
+    "opening": "We should leave a place for names we cannot yet account for.",
+    "response": "Blank space, then. Not a list of the dead.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.024",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Hundred",
+    "opening": "Do you remember when it was just us?",
+    "response": "I remember how quiet supper was.",
+    "status": "proposed narrative content"
+  },
+  {
+    "id": "urga.025",
+    "character": "Urga",
+    "npc": "urga",
+    "topic": "Future",
+    "opening": "What will you do when everything is finished?",
+    "response": "Find something that needs a smaller hammer.",
+    "status": "proposed narrative content"
+  }
+]
