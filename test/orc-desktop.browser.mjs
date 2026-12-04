@@ -1,0 +1,248 @@
+// Start Vite and a local Chromium with remote debugging and an isolated profile first.
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const debuggerUrl = process.env.BLACKROOT_CHROME ?? 'http://127.0.0.1:9224';
+const gameUrl = process.env.BLACKROOT_URL ?? 'http://127.0.0.1:5173/orcvillage.html';
+const screenshots = process.env.BLACKROOT_SCREENSHOTS;
+if (screenshots) await mkdir(screenshots, {recursive: true});
+
+const version = await fetch(debuggerUrl + '/json/version').then(response => response.json());
+const socket = new WebSocket(version.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.addEventListener('open', resolve, {once: true});
+  socket.addEventListener('error', reject, {once: true});
+});
+let id = 0;
+const pending = new Map();
+const errors = [];
+socket.addEventListener('message', ({data}) => {
+  const message = JSON.parse(data);
+  if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.exception?.description ?? message.params.exceptionDetails.text);
+  const request = pending.get(message.id);
+  if (!request) return;
+  pending.delete(message.id);
+  clearTimeout(request.timer);
+  if (message.error) request.reject(new Error(message.error.message));
+  else request.resolve(message.result);
+});
+function send(method, params = {}, sessionId) {
+  return new Promise((resolve, reject) => {
+    const requestId = ++id;
+    const timer = setTimeout(() => {
+      pending.delete(requestId);
+      reject(new Error('Chrome timed out on ' + method));
+    }, 15000);
+    pending.set(requestId, {resolve, reject, timer});
+    socket.send(JSON.stringify({id: requestId, method, params, sessionId}));
+  });
+}
+
+const {browserContextId} = await send('Target.createBrowserContext');
+try {
+  const {targetId} = await send('Target.createTarget', {url: 'about:blank', browserContextId});
+  const {sessionId} = await send('Target.attachToTarget', {targetId, flatten: true});
+  const cdp = (method, params) => send(method, params, sessionId);
+  await cdp('Runtime.enable');
+  await cdp('Page.enable');
+  const evaluate = async expression => {
+    const result = await cdp('Runtime.evaluate', {expression, returnByValue: true, awaitPromise: true});
+    assert.ok(!result.exceptionDetails, result.exceptionDetails?.exception?.description);
+    return result.result.value;
+  };
+  const waitFor = async (expression, timeout = 14000) => {
+    const deadline = Date.now() + timeout;
+    do {
+      try { if (await evaluate(expression)) return; } catch {}
+      await delay(80);
+    } while (Date.now() < deadline);
+    throw new Error('Timed out waiting for ' + expression + '\n' + await evaluate("document.querySelector('.orc-management')?.innerText") + '\n' + errors.join('\n'));
+  };
+  const inputKey = async (key, code, keyCode) => {
+    await cdp('Input.dispatchKeyEvent', {type: 'keyDown', key, code, windowsVirtualKeyCode: keyCode});
+    await cdp('Input.dispatchKeyEvent', {type: 'keyUp', key, code, windowsVirtualKeyCode: keyCode});
+  };
+  const escape = () => inputKey('Escape', 'Escape', 27);
+  const bounds = selector => evaluate(`(() => {
+    const element = document.querySelector(${JSON.stringify(selector)});
+    if (!element?.getClientRects().length) return null;
+    const {left, right, top, bottom, width, height} = element.getBoundingClientRect();
+    return {left, right, top, bottom, width, height};
+  })()`);
+  const button = (selector, label) => `[...document.querySelectorAll(${JSON.stringify(selector)})].find(button => button.textContent.trim() === ${JSON.stringify(label)})`;
+  const clickElement = async expression => {
+    const rect = await evaluate(`(() => {
+      const element = ${expression};
+      if (!element || element.disabled) return null;
+      element.scrollIntoView({block:'nearest'});
+      const {x,y,width,height}=element.getBoundingClientRect();
+      const hit=document.elementFromPoint(x+width/2,y+height/2);
+      return element.contains(hit)?{x:x+width/2,y:y+height/2}:null;
+    })()`);
+    assert.ok(rect, 'Expected a clickable element: ' + expression);
+    await cdp('Input.dispatchMouseEvent', {type: 'mousePressed', ...rect, button: 'left', clickCount: 1});
+    await cdp('Input.dispatchMouseEvent', {type: 'mouseReleased', ...rect, button: 'left', clickCount: 1});
+  };
+  const click = selector => clickElement(`document.querySelector(${JSON.stringify(selector)})`);
+  const clickLabel = (selector, label) => clickElement(button(selector, label));
+  const screenshot = async name => {
+    if (!screenshots) return;
+    const {data} = await cdp('Page.captureScreenshot', {format: 'png'});
+    await writeFile(join(screenshots, 'shot-' + name + '.png'), Buffer.from(data, 'base64'));
+  };
+  const resize = async (width, height, mobile = false) => {
+    await cdp('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile});
+    await cdp('Emulation.setTouchEmulationEnabled', {enabled: mobile});
+    await waitFor(`innerWidth === ${width} && innerHeight === ${height} && Math.abs(document.querySelector('#game canvas')?.getBoundingClientRect().width - ${width}) < 2`);
+  };
+  const saveKey = 'orc-village-v1';
+  const readSave = expression => evaluate(`(${expression})(JSON.parse(localStorage.getItem('${saveKey}')))`);
+  const stock = {wood: 900, stone: 500, iron: 200, food: 120};
+  const fixture = {
+    version: 1, storage: 900, inventory: 27, x: 151, y: 222, axeLevel: 5, pickaxeLevel: 12,
+    built: ['hut', 'hall', 'chest', 'yard', 'quarry', 'smith'], workers: {wood: 1},
+    story: {introSeen: true, fire: true, huts: 2, hall: 1, urga: true, entries: ['Gruk returns to the Ironwood.']},
+    wild: {
+      region: 4, health: 84, stamina: 62, hunger: 20, thirst: 81, clock: 520, day: 12, water: 8, gold: 250,
+      quest: 9, narrativeEvents: {occurrences: {'gruk.019':1}}, fishBag: {'001-river-minnow':4},
+      campaignDone: Array.from({length:11},(_,i)=>i), tipsOff: true,
+      progression: {xp: {Woodcutting: 6200, Fishing: 5000}, owned: ['club','sword','hood','shield'], equipped: {weapon:'club',head:'hood'}, discoveries: ['Ancient Oak Seed'], recruits:[{id:1,name:'Morga',rarity:'Uncommon',job:'wood',trait:'Steady',relationship:15}], era: 1},
+    },
+  };
+  const seedScript = await cdp('Page.addScriptToEvaluateOnNewDocument', {
+    source: `if (!sessionStorage.getItem('blackroot-browser-fixture')) {
+      sessionStorage.setItem('blackroot-browser-fixture', 'loaded');
+      localStorage.setItem('${saveKey}', JSON.stringify(${JSON.stringify(fixture)}));
+    }`,
+  });
+  await cdp('Page.navigate', {url: gameUrl});
+  const dock = '.orc-desktop-dock';
+  const management = '.orc-management';
+  const close = async () => {
+    await escape();
+    await waitFor(`!document.querySelector('${management}')`);
+  };
+  const open = async (id, title) => {
+    await click(`${dock} [data-destination="${id}"]`);
+    await waitFor(`document.querySelector('${management} h2')?.textContent === ${JSON.stringify(title)}`);
+  };
+  await waitFor(`document.querySelector('${dock}') && !document.querySelector('dialog[open]')`);
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}'))?.version===2`);
+  assert.equal(await readSave('save=>save.inventory.wood'), 27);
+  assert.equal(await readSave('save=>save.wild.progression.equipped.weapon'), 'club');
+  await resize(1600, 900);
+  await screenshot('hud');
+  await open('character', 'Gruk');
+  await clickLabel(management + ' nav button', 'Equipment');
+  await waitFor("document.querySelector('.orc-character-full')");
+  await screenshot('character');
+  await clickLabel(management + ' article button', 'Unequip');
+  assert.equal(await readSave("save=>save.wild.progression.equipped.weapon ?? 'empty'"), 'empty');
+  await close();
+  assert.equal(await evaluate("document.activeElement?.dataset.destination"), 'character');
+  await open('inventory', 'Inventory');
+  await screenshot('inventory');
+  await evaluate("(() => { const select=document.querySelector('.orc-inventory-controls select'); select.value='Gear'; select.dispatchEvent(new Event('change')); })()");
+  assert.equal(await evaluate("document.querySelectorAll('.orc-item-slot').length"), 4);
+  await close();
+  await open('skills', 'Skills');
+  assert.equal(await evaluate("document.querySelectorAll('[data-layout=skill]').length"), 10);
+  await screenshot('skills');
+  await close();
+  await open('crafting', 'Crafting');
+  await waitFor("document.querySelector('.orc-catalog-list button')");
+  await screenshot('crafting');
+  await clickLabel('.orc-catalog-list button span', 'Fishing Pole');
+  await clickLabel('.orc-catalog-detail article:not([hidden]) button', 'Craft');
+  assert.equal(await readSave('save=>save.wild.fishingPole'), true);
+  await close();
+  await open('construction', 'Buildings');
+  await waitFor("document.querySelector('.orc-catalog-list button')");
+  await clickLabel('.orc-catalog-list button span', 'quarry');
+  await screenshot('construction');
+  await close();
+  await open('village', 'Village');
+  await clickLabel(management + ' nav button', 'Workers');
+  await waitFor("document.querySelector('.orc-management h2')?.textContent === 'Workers'");
+  assert.match(await evaluate("document.querySelector('.orc-management-content').innerText"), /Population/);
+  await screenshot('village');
+  await close();
+  await open('quests', 'Quest journal');
+  await clickLabel(management + ' nav button', 'Story archive');
+  assert.match(await evaluate("document.querySelector('.orc-management-content').innerText"), /Gruk returns/);
+  await close();
+  await open('chronicle', 'Chronicle');
+  await screenshot('chronicle');
+  await close();
+  await inputKey('e', 'KeyE', 69);
+  await waitFor("document.querySelector('.orc-management h2')?.textContent === 'Chronicle'");
+  await close();
+  await click('.orc-settings summary');
+  const prior = await readSave('save=>[save.x,save.y]');
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'d',code:'KeyD',windowsVirtualKeyCode:68});
+  await delay(300);
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'d',code:'KeyD',windowsVirtualKeyCode:68});
+  await delay(2100);
+  assert.deepEqual(await readSave('save=>[save.x,save.y]'),prior);
+  await escape();
+  assert.equal(await evaluate("document.querySelector('.orc-settings').open"),false);
+  console.log('PASS desktop navigation, equipment, inventory filters, all skills, crafting, village, journals and Escape');
+
+  for (const [width,height] of [[1280,720],[1366,768],[1600,900],[1920,1080],[2560,1440],[3840,2160],[3440,1440]]) {
+    await resize(width,height);
+    const boxes = await Promise.all(['.orc-desktop-player','.orc-desktop-stock','#orc-header','.orc-desktop-quest',dock].map(bounds));
+    for (const box of boxes) assert.ok(box && box.left >= 0 && box.right <= width && box.top >= 0 && box.bottom <= height);
+    for (const [i,a] of boxes.entries()) for (const b of boxes.slice(i+1)) {
+      assert.ok(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom, `HUD overlap at ${width}×${height}`);
+    }
+    await open('skills','Skills');
+    const dialog = await bounds(management);
+    assert.ok(dialog.left >= 0 && dialog.right <= width && dialog.top >= 0 && dialog.bottom < boxes.at(-1).top, `Clipped dialog at ${width}×${height}`);
+    assert.equal(await evaluate("document.querySelector('.orc-management-content').scrollWidth === document.querySelector('.orc-management-content').clientWidth"), true);
+    await close();
+    console.log(`PASS desktop ${width}×${height}`);
+  }
+
+  await resize(390,844,true);
+  await waitFor("document.body.classList.contains('orc-mobile')");
+  assert.equal(await bounds(dock), null);
+  assert.ok(await bounds('.orc-game-nav'));
+  await click('.orc-game-nav .orc-inventory');
+  await waitFor("document.querySelector('.orc-management')");
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.orc-management')).width"), '390px');
+  await screenshot('mobile-inventory');
+  await click(management + ' header button');
+  await resize(844,390,true);
+  assert.ok(await bounds('.orc-game-nav'));
+  await screenshot('mobile-landscape');
+  await resize(1600,900);
+  await waitFor("!document.body.classList.contains('orc-mobile')");
+  assert.ok(await bounds(dock));
+  assert.equal(await readSave("save=>save.wild.fishingPole"), true);
+  console.log('PASS mobile portrait and landscape, desktop return and save continuity');
+
+  await cdp('Page.removeScriptToEvaluateOnNewDocument', {identifier: seedScript.identifier});
+  // Use a fresh document fixture so the previous document's pagehide autosave cannot replace it.
+  await cdp('Page.addScriptToEvaluateOnNewDocument', {
+    source: `const marketSave=JSON.parse(localStorage.getItem('${saveKey}'));
+      Object.assign(marketSave,{x:176,y:232,inventory:${JSON.stringify(stock)}});
+      marketSave.wild.region=9;marketSave.wild.gold=250;
+      localStorage.setItem('${saveKey}',JSON.stringify(marketSave));`,
+  });
+  await cdp('Page.reload');
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Riverhaven' && document.querySelector('.orc-desktop-prompt')?.innerText.includes('MARKET')");
+  await inputKey(' ', 'Space', 32);
+  await waitFor("document.querySelector('.orc-management h2')?.textContent === 'Market'");
+  assert.equal(await evaluate("document.querySelectorAll('.orc-merchant-card').length"),4);
+  await screenshot('merchant');
+  await clickLabel('.orc-management article button','Sell 1');
+  assert.ok(await readSave('save=>save.wild.gold>250'));
+  await close();
+  assert.deepEqual(errors, []);
+  console.log('PASS Riverhaven merchant opens through Space and persists sale');
+} finally {
+  await send('Target.disposeBrowserContext', {browserContextId});
+  socket.close();
+}

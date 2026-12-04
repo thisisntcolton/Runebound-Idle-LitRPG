@@ -518,6 +518,32 @@ body:not(.orc-mobile) .orc-management[data-view=merchant] .orc-management-conten
 }
 body:not(.orc-mobile) .orc-management[data-view=village] .orc-management-content > :is(p,nav,.orc-menu-meter),
 body:not(.orc-mobile) .orc-management[data-view=merchant] .orc-management-content > :is(p,nav) { grid-column: 1 / -1; }
+.orc-merchant-card { display: contents; }
+body:not(.orc-mobile) .orc-management .orc-merchant-card {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid #76502f;
+  border-radius: 4px;
+  background: linear-gradient(#22160fba, #22160fe8), var(--orc-leather-art) center/cover;
+}
+.orc-merchant-card h3 { display: none; }
+body:not(.orc-mobile) .orc-management .orc-merchant-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+.orc-merchant-card h3 img { width: 32px; height: 32px; object-fit: contain; }
+body:not(.orc-mobile) .orc-management .orc-merchant-card article {
+  border: 0;
+  border-top: 1px solid #67482c;
+  border-radius: 0;
+  margin: 0;
+  padding: 5px 0;
+  background: none;
+}
+body:not(.orc-mobile) .orc-management .orc-merchant-card article strong { display: none; }
+body:not(.orc-mobile) .orc-management .orc-merchant-card article p { margin: 0; }
 body:not(.orc-mobile) .orc-management .orc-row-art { display: block; float: left; width: 35px; height: 35px; object-fit: contain; margin: 0 8px 2px 0; }
 body:not(.orc-mobile) .orc-menu-section[data-layout=chronicle] {
   display: block;

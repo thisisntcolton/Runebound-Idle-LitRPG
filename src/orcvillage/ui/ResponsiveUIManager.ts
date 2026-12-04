@@ -2,7 +2,7 @@ const gearIcons:Record<string,string>={'../assets/sprites/gear-hood.png':new URL
 import Phaser from 'phaser';
 import { SafeArea } from './SafeArea';
 import {layout,DESIGN} from './ResponsiveLayout';
-import { desktopCatalog } from './DesktopWindows';
+import { desktopCatalog, desktopMerchant } from './DesktopWindows';
 import { DesktopHud, type DesktopActions, type DesktopDestination, type DesktopHudState, illustration, isMobileLayout } from './DesktopHud';
 function actionKind(action:string):string {const a=action.toUpperCase();if(a.length===1)return 'neutral';if(a.includes('ATTACK')||a.includes('HUNT')||a.includes('GRENADE'))return 'attack';if(a.includes('TALK'))return 'talk';if(a.includes('FISH')||a.includes('NET'))return 'fish';if(a.includes('CHOP'))return 'chop';if(a.includes('MINE'))return 'mine';if(a.includes('HARVEST'))return 'harvest';if(a.includes('BUILD'))return 'build';if(a.includes('ENTER')||a.includes('MANAGE')||a.includes('STORAGE'))return 'enter';return 'collect';}
 function actionLabel(action:string):string {const labels:Record<string,string>={neutral:'Ready',attack:'Attack',talk:'Talk',fish:'Fish',chop:'Chop',mine:'Mine',harvest:'Harvest',build:'Build',enter:'Enter'};return labels[actionKind(action)]??action;}
@@ -105,6 +105,7 @@ export class ResponsiveUIManager {
    if (destination === 'crafting' || destination === 'construction') {
     desktopCatalog(content, destination, this.catalogSelection.get(title), name => this.catalogSelection.set(title,name));
    }
+   if (destination === 'merchant') desktopMerchant(content);
    if (!shell.contains(document.activeElement)) closeButton.focus({preventScroll: true});
   });
   this.next = close;

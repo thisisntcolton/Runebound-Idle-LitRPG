@@ -50,7 +50,8 @@ export function desktopCatalog(
     const text = document.createElement('span');
     text.textContent = title;
     const state = document.createElement('small');
-    state.textContent = action.disabled ? action.textContent + ' · Unavailable' : action.textContent;
+    const label = action.textContent!;
+    state.textContent = action.disabled && label !== 'Built' && label !== 'Owned' ? label + ' · Unavailable' : label;
     button.title = row.querySelector('p')?.textContent ?? title;
     button.append(image, text, state);
     return {button, row, title, icon};
@@ -66,7 +67,33 @@ export function desktopCatalog(
   for (const option of options) option.button.onclick = () => select(option);
   list.append(...options.map(({button}) => button));
   rows[0].before(catalog);
+  for (const note of Array.from(content.querySelectorAll(':scope > p'))) {
+    if (catalog.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING) catalog.before(note);
+  }
   detail.append(selectedArt, ...rows);
   catalog.append(list, detail);
   select(options.find(option => option.title === previous) ?? options[0]);
+}
+
+export function desktopMerchant(content: HTMLElement) {
+  const cards = new Map<string, HTMLElement>();
+  for (const action of Array.from(content.querySelectorAll<HTMLElement>(':scope > article'))) {
+    const name = action.querySelector('strong')?.textContent;
+    if (!name) continue;
+    let card = cards.get(name);
+    if (!card) {
+      card = document.createElement('section');
+      card.className = 'orc-merchant-card';
+      const heading = document.createElement('h3');
+      const resource = name.toLowerCase();
+      const icon = ['wood', 'stone', 'iron', 'food'].includes(resource) ? `icon-${resource}.png` : 'icon-bag.png';
+      heading.append(illustration(icon), document.createTextNode(name));
+      card.append(heading);
+      action.before(card);
+      cards.set(name, card);
+    }
+    const button = action.querySelector('button');
+    if (button) button.setAttribute('aria-label', button.textContent + ' · ' + name);
+    card.append(action);
+  }
 }
