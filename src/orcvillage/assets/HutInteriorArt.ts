@@ -2,7 +2,7 @@
 import type {Building} from '../systems/Economy';
 /** Procedural placeholder room; geometry and interaction are defined separately. */
 export function drawHutInterior(scene:Phaser.Scene, building?:Building) {
- const g=scene.add.graphics().setDepth(600);
+ const g=scene.add.graphics().setDepth(2000);
  g.fillStyle(0x171b17).fillRect(0,65,360,445);
  g.fillStyle(0x493829).fillRect(58,142,244,304);
  g.fillStyle(0x715638).fillRect(68,165,224,272);
