@@ -1,0 +1,397 @@
+{
+  "status": "design proposal; archive baseline v0.88, current branch unverified",
+  "regions": [
+    {
+      "atlasId": "blackroot",
+      "name": "Blackroot",
+      "territory": "Heartlands",
+      "legacyId": 4,
+      "status": "archived-existing",
+      "purpose": "Rebuild and manage village",
+      "landmark": "Chronicle Monolith",
+      "resourcesProposal": "wood, food",
+      "returnReason": "construction and residents",
+      "geminiInspiration": "Blackroot Basin"
+    },
+    {
+      "atlasId": "riverhaven",
+      "name": "Riverhaven",
+      "territory": "Heartlands",
+      "legacyId": 9,
+      "status": "archived-existing",
+      "purpose": "Trade and relationships",
+      "landmark": "Silversash Bridge",
+      "resourcesProposal": "trade goods",
+      "returnReason": "merchant contracts",
+      "geminiInspiration": "Riverhaven Crossing"
+    },
+    {
+      "atlasId": "riverbend",
+      "name": "Riverbend",
+      "territory": "Heartlands",
+      "legacyId": 5,
+      "status": "archived-existing",
+      "purpose": "Fishing and water",
+      "landmark": "Maiden’s Veil waterfall",
+      "resourcesProposal": "willow, river fish",
+      "returnReason": "rare fish",
+      "geminiInspiration": "Weeping Willow Reach"
+    },
+    {
+      "atlasId": "hunters-glade",
+      "name": "Hunter’s Glade",
+      "territory": "Heartlands",
+      "legacyId": 3,
+      "status": "archived-existing",
+      "purpose": "Hunting and early combat",
+      "landmark": "Standing stones",
+      "resourcesProposal": "meat, hides",
+      "returnReason": "rabbit encounters",
+      "geminiInspiration": "Sun-Dappled Meadows"
+    },
+    {
+      "atlasId": "deep-ironwood",
+      "name": "Deep Ironwood",
+      "territory": "Wilds",
+      "legacyId": 1,
+      "status": "archived-existing",
+      "purpose": "Woodcutting and hunting",
+      "landmark": "Ancient Ironwood",
+      "resourcesProposal": "ironwood, fungi",
+      "returnReason": "Fenrir trophies",
+      "geminiInspiration": "Whisper-Wood"
+    },
+    {
+      "atlasId": "outer-woods",
+      "name": "Outer Woods",
+      "territory": "Wilds",
+      "legacyId": 7,
+      "status": "archived-existing",
+      "purpose": "Exploration and combat",
+      "landmark": "Ruined campsite",
+      "resourcesProposal": "herbs, trophies",
+      "returnReason": "roaming encounters",
+      "geminiInspiration": "Briar-Thorn Thicket (motifs only)"
+    },
+    {
+      "atlasId": "goblin-territory",
+      "name": "Goblin Territory",
+      "territory": "Wilds",
+      "legacyId": 2,
+      "status": "archived-existing",
+      "purpose": "Goblin conflict",
+      "landmark": "Smelting pits",
+      "resourcesProposal": "copper, iron",
+      "returnReason": "existing Goblin King",
+      "geminiInspiration": "Cinder-Scar Hills / Skrag-Krag Ridge"
+    },
+    {
+      "atlasId": "bandit-camp",
+      "name": "Bandit Camp",
+      "territory": "Wilds",
+      "legacyId": 8,
+      "status": "archived-existing",
+      "purpose": "Bandit encounters",
+      "landmark": "Red-Cloak barricades",
+      "resourcesProposal": "salvage, gold",
+      "returnReason": "bandit loot",
+      "geminiInspiration": "Briar-Thorn Thicket"
+    },
+    {
+      "atlasId": "ashen-peaks",
+      "name": "Ashen Peaks",
+      "territory": "Reaches",
+      "legacyId": 0,
+      "status": "archived-existing",
+      "purpose": "Advanced mining",
+      "landmark": "Ember pass",
+      "resourcesProposal": "coal, iron",
+      "returnReason": "mineral routes",
+      "geminiInspiration": "Iron-Tooth Foothills (partial motifs)"
+    },
+    {
+      "atlasId": "abandoned-mine",
+      "name": "Abandoned Mine",
+      "territory": "Reaches",
+      "legacyId": 6,
+      "status": "archived-existing",
+      "purpose": "Dungeon exploration",
+      "landmark": "Collapsed gallery",
+      "resourcesProposal": "ore, crystals",
+      "returnReason": "underground loot",
+      "geminiInspiration": "Glimmer-Vein Caverns (upper galleries)"
+    },
+    {
+      "atlasId": "whispering-bog",
+      "name": "Whispering Bog",
+      "territory": "Reaches",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Wetland fishing and foraging",
+      "landmark": "Sunken Idol of Ghor",
+      "resourcesProposal": "bog iron, fungi",
+      "returnReason": "aquatic collections",
+      "geminiInspiration": "Whispering Bog"
+    },
+    {
+      "atlasId": "amber-coast",
+      "name": "Amber Coast",
+      "territory": "Reaches",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Coastal trade and fishing",
+      "landmark": "Shipwreck cove",
+      "resourcesProposal": "saltwater fish, amber",
+      "returnReason": "tide caves",
+      "geminiInspiration": "Amber Coast"
+    },
+    {
+      "atlasId": "deep-root",
+      "name": "Deep-Root Caverns",
+      "territory": "Shattered",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Ancestral exploration",
+      "landmark": "Root-Warden chamber",
+      "resourcesProposal": "deep iron, cave fish",
+      "returnReason": "ancestral lore",
+      "geminiInspiration": "Deep-Root Caverns"
+    },
+    {
+      "atlasId": "salt-flats",
+      "name": "Sunken Salt-Flats",
+      "territory": "Shattered",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Desert gathering",
+      "landmark": "Leviathan bones",
+      "resourcesProposal": "salt, sulfur",
+      "returnReason": "merchant routes",
+      "geminiInspiration": "Sunken Salt-Flats"
+    },
+    {
+      "atlasId": "ashen-hold",
+      "name": "Ashen-Hold Ruins",
+      "territory": "Shattered",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Ancient history",
+      "landmark": "Basalt citadel",
+      "resourcesProposal": "relics, runestones",
+      "returnReason": "wonder plans",
+      "geminiInspiration": "Ashen-Hold Ruins"
+    },
+    {
+      "atlasId": "blood-fang",
+      "name": "Blood-Fang Bastion",
+      "territory": "Shattered",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Clan diplomacy",
+      "landmark": "Arena",
+      "resourcesProposal": "war-steel",
+      "returnReason": "clan relations",
+      "geminiInspiration": "Blood-Fang Bastion"
+    },
+    {
+      "atlasId": "frost-fang",
+      "name": "Frost-Fang Tundra",
+      "territory": "Frontier",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Arctic survival",
+      "landmark": "Aurora pass",
+      "resourcesProposal": "frost herbs, hides",
+      "returnReason": "rare trophies",
+      "geminiInspiration": "Frost-Fang Tundra"
+    },
+    {
+      "atlasId": "spire-isles",
+      "name": "Shattered Spire Isles",
+      "territory": "Frontier",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Maritime exploration",
+      "landmark": "Storm lighthouse",
+      "resourcesProposal": "storm glass",
+      "returnReason": "island collections",
+      "geminiInspiration": "Shattered Spire Isles"
+    },
+    {
+      "atlasId": "obsidian-maw",
+      "name": "Obsidian Maw",
+      "territory": "Frontier",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Volcanic mastery",
+      "landmark": "Obsidian bridge",
+      "resourcesProposal": "star iron",
+      "returnReason": "lava fishing",
+      "geminiInspiration": "Obsidian Maw"
+    },
+    {
+      "atlasId": "star-fall",
+      "name": "Star-Fall Sanctuary",
+      "territory": "Frontier",
+      "legacyId": null,
+      "status": "proposed",
+      "purpose": "Completionist mastery",
+      "landmark": "Celestial monolith",
+      "resourcesProposal": "star timber",
+      "returnReason": "grandmaster discoveries",
+      "geminiInspiration": "Star-Fall Sanctuary"
+    }
+  ],
+  "connections": [
+    {
+      "a": "ashen-peaks",
+      "b": "deep-ironwood",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "ashen-peaks",
+      "b": "hunters-glade",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "deep-ironwood",
+      "b": "goblin-territory",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "deep-ironwood",
+      "b": "blackroot",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "goblin-territory",
+      "b": "riverbend",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "hunters-glade",
+      "b": "blackroot",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "hunters-glade",
+      "b": "abandoned-mine",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "blackroot",
+      "b": "riverbend",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "blackroot",
+      "b": "outer-woods",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "riverbend",
+      "b": "bandit-camp",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "abandoned-mine",
+      "b": "outer-woods",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "outer-woods",
+      "b": "bandit-camp",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "riverbend",
+      "b": "riverhaven",
+      "status": "archived-existing",
+      "gate": "preserve current behavior"
+    },
+    {
+      "a": "riverbend",
+      "b": "whispering-bog",
+      "status": "proposed",
+      "gate": "survey wetland trail"
+    },
+    {
+      "a": "riverhaven",
+      "b": "amber-coast",
+      "status": "proposed",
+      "gate": "open trade road"
+    },
+    {
+      "a": "blackroot",
+      "b": "deep-root",
+      "status": "proposed",
+      "gate": "restore cellar access"
+    },
+    {
+      "a": "abandoned-mine",
+      "b": "deep-root",
+      "status": "proposed",
+      "gate": "survey underground shortcut"
+    },
+    {
+      "a": "whispering-bog",
+      "b": "salt-flats",
+      "status": "proposed",
+      "gate": "discover raised causeway"
+    },
+    {
+      "a": "ashen-peaks",
+      "b": "ashen-hold",
+      "status": "proposed",
+      "gate": "clear mountain pass"
+    },
+    {
+      "a": "ashen-hold",
+      "b": "blood-fang",
+      "status": "proposed",
+      "gate": "diplomatic access"
+    },
+    {
+      "a": "ashen-peaks",
+      "b": "frost-fang",
+      "status": "proposed",
+      "gate": "prepare cold-weather expedition"
+    },
+    {
+      "a": "amber-coast",
+      "b": "spire-isles",
+      "status": "proposed",
+      "gate": "dockyard and boat"
+    },
+    {
+      "a": "ashen-hold",
+      "b": "obsidian-maw",
+      "status": "proposed",
+      "gate": "heat-safe route"
+    },
+    {
+      "a": "frost-fang",
+      "b": "star-fall",
+      "status": "proposed",
+      "gate": "discover celestial trail"
+    },
+    {
+      "a": "obsidian-maw",
+      "b": "star-fall",
+      "status": "proposed",
+      "gate": "optional mastery shortcut"
+    }
+  ]
+}

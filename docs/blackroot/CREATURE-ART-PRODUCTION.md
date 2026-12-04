@@ -1,0 +1,3 @@
+# Creature artwork production
+
+The accompanying JSON is the technical specification for all 20 non-boss creatures. PNG sheets must have transparent backgrounds, nearest-neighbor pixels, four direction rows and 18 equal cells per row. State columns are idle 0?3, walk 4?7, attack 8?11, hurt 12?13, death 14?17. Large creatures use 64-pixel cells; others use 32-pixel cells. Align feet to the bottom center and leave breathing room within each cell. The current engine uses placeholder art; The loader registers four direction rows and idle, walk, attack, hurt and death state keys. Current gameplay selects directional idle, walk and attack; hurt and death keys are reserved for future gameplay integration. Validate each original sheet before production.

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "wilds.npc.borgath-stonehand",
+    "name": "Borgath Stonehand",
+    "race": "Orc",
+    "role": "blacksmith",
+    "personality": "Gruff perfectionist",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/borgath-stonehand"
+  },
+  {
+    "id": "wilds.npc.mogra-ashwalker",
+    "name": "Mogra Ashwalker",
+    "race": "Orc",
+    "role": "hunter",
+    "personality": "Quiet and observant",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/mogra-ashwalker"
+  },
+  {
+    "id": "wilds.npc.vesha-rootkeeper",
+    "name": "Vesha Rootkeeper",
+    "race": "Orc",
+    "role": "historian",
+    "personality": "Patient and curious",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/vesha-rootkeeper"
+  },
+  {
+    "id": "wilds.npc.thokk",
+    "name": "Thokk",
+    "race": "Orc",
+    "role": "apprentice",
+    "personality": "Eager and accident prone",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/thokk"
+  },
+  {
+    "id": "wilds.npc.durgan-broken-tusk",
+    "name": "Durgan Broken-Tusk",
+    "race": "Orc",
+    "role": "guard",
+    "personality": "Dry humor and loyal",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/durgan-broken-tusk"
+  },
+  {
+    "id": "wilds.npc.gribble-cogsnatch",
+    "name": "Gribble Cogsnatch",
+    "race": "Goblin",
+    "role": "inventor",
+    "personality": "Eccentric neutral tinkerer",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/gribble-cogsnatch"
+  },
+  {
+    "id": "wilds.npc.fenwick-mossfoot",
+    "name": "Fenwick Mossfoot",
+    "race": "Halfling",
+    "role": "merchant",
+    "personality": "Cheerful haggler",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/fenwick-mossfoot"
+  },
+  {
+    "id": "wilds.npc.brunna-deepforge",
+    "name": "Brunna Deepforge",
+    "race": "Dwarf",
+    "role": "smith",
+    "personality": "Proud artisan",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/brunna-deepforge"
+  },
+  {
+    "id": "wilds.npc.silas-crow",
+    "name": "Silas Crow",
+    "race": "Human",
+    "role": "treasure hunter",
+    "personality": "Secretive opportunist",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/silas-crow"
+  },
+  {
+    "id": "wilds.npc.hilda-thornbrew",
+    "name": "Hilda Thornbrew",
+    "race": "Human",
+    "role": "herbalist",
+    "personality": "Practical and blunt",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/hilda-thornbrew"
+  },
+  {
+    "id": "wilds.npc.rakka-flintfoot",
+    "name": "Rakka Flintfoot",
+    "race": "Orc",
+    "role": "miner",
+    "personality": "Stubborn optimist",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/rakka-flintfoot"
+  },
+  {
+    "id": "wilds.npc.norga-reedwalker",
+    "name": "Norga Reedwalker",
+    "race": "Orc",
+    "role": "fisher",
+    "personality": "Patient storyteller",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/norga-reedwalker"
+  },
+  {
+    "id": "wilds.npc.bramble",
+    "name": "Bramble",
+    "race": "Goblin",
+    "role": "scout",
+    "personality": "Nervous defector",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/bramble"
+  },
+  {
+    "id": "wilds.npc.edda-stonecup",
+    "name": "Edda Stonecup",
+    "race": "Dwarf",
+    "role": "cook",
+    "personality": "Generous and competitive",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/edda-stonecup"
+  },
+  {
+    "id": "wilds.npc.tarin-vale",
+    "name": "Tarin Vale",
+    "race": "Human",
+    "role": "cartographer",
+    "personality": "Distracted scholar",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/tarin-vale"
+  },
+  {
+    "id": "wilds.npc.ghor-mudheel",
+    "name": "Ghor Mudheel",
+    "race": "Orc",
+    "role": "farmer",
+    "personality": "Unflappable",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/ghor-mudheel"
+  },
+  {
+    "id": "wilds.npc.sella-mosscloak",
+    "name": "Sella Mosscloak",
+    "race": "Human",
+    "role": "forager",
+    "personality": "Curious naturalist",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/sella-mosscloak"
+  },
+  {
+    "id": "wilds.npc.urzak-longstride",
+    "name": "Urzak Longstride",
+    "race": "Orc",
+    "role": "traveler",
+    "personality": "Restless wanderer",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/urzak-longstride"
+  },
+  {
+    "id": "wilds.npc.pip-copperbutton",
+    "name": "Pip Copperbutton",
+    "race": "Halfling",
+    "role": "trader",
+    "personality": "Incorrigible collector",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/pip-copperbutton"
+  },
+  {
+    "id": "wilds.npc.krag-hearthkeeper",
+    "name": "Krag Hearthkeeper",
+    "race": "Orc",
+    "role": "carpenter",
+    "personality": "Sentimental craftsman",
+    "recruitable": "candidate; verify existing recruitment rules",
+    "artKey": "wilds/npcs/krag-hearthkeeper"
+  }
+]

@@ -1,0 +1,786 @@
+{
+  "status": "artwork required; current in-game sprites are temporary goblin placeholders",
+  "layout": "PNG sprite sheet: one row per state per direction, fixed-size transparent cells; rows ordered south, west, east, north within each state; frames ordered left to right.",
+  "creatures": [
+    {
+      "creatureId": "wilds.creature.wild-boar",
+      "filename": "wild-boar.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.0x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.forest-wolf",
+      "filename": "forest-wolf.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.0x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.venomfang-snake",
+      "filename": "venomfang-snake.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.0x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.giant-forest-spider",
+      "filename": "giant-forest-spider.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.0x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.giant-rat",
+      "filename": "giant-rat.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.0x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.goblin-scout",
+      "filename": "goblin-scout.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.0x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.goblin-warrior",
+      "filename": "goblin-warrior.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.0x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.goblin-archer",
+      "filename": "goblin-archer.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.0x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.goblin-shaman",
+      "filename": "goblin-shaman.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.2x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.goblin-berserker",
+      "filename": "goblin-berserker.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.2x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.bandit-cutthroat",
+      "filename": "bandit-cutthroat.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.2x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.bandit-enforcer",
+      "filename": "bandit-enforcer.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.2x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.black-bear",
+      "filename": "black-bear.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.2x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.dire-wolf",
+      "filename": "dire-wolf.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.2x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.marsh-lurker",
+      "filename": "marsh-lurker.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.2x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.mossback-troll",
+      "filename": "mossback-troll.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.4x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.restless-skeleton",
+      "filename": "restless-skeleton.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.4x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.wandering-spirit",
+      "filename": "wandering-spirit.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.4x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.grave-ghoul",
+      "filename": "grave-ghoul.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.4x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    },
+    {
+      "creatureId": "wilds.creature.corrupted-treant",
+      "filename": "corrupted-treant.png",
+      "destination": "public/assets/blackroot/wilds/creatures/",
+      "nativeSpriteDimensions": "32x32 pixels per frame",
+      "displayScaleRelativeToGruk": "1.4x",
+      "facingDirections": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "animations": [
+        {
+          "state": "idle",
+          "frames": 4
+        },
+        {
+          "state": "walk",
+          "frames": 4
+        },
+        {
+          "state": "attack",
+          "frames": 4
+        },
+        {
+          "state": "hurt",
+          "frames": 2
+        },
+        {
+          "state": "death",
+          "frames": 4
+        }
+      ],
+      "frameDimensions": "32x32 pixels",
+      "origin": "bottom center; feet at the same baseline in every cell",
+      "transparency": "transparent background",
+      "note": "Concept specification; production engine requires a loader and animation mapping before use."
+    }
+  ]
+}

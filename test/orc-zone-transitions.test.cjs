@@ -1,0 +1,3 @@
+﻿const fs=require('fs'),ts=require('typescript'),assert=require('node:assert/strict'),m={};new Function('exports',ts.transpileModule(fs.readFileSync('src/orcvillage/systems/ZoneTransitions.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(m);assert.deepEqual(m.edgeArrival(1,0,344,250,false),{x:25,y:250});assert.deepEqual(m.edgeArrival(-1,0,16,240,true),{x:335,y:260});assert.deepEqual(m.edgeArrival(0,-1,150,100,false),{x:150,y:482});assert.equal(m.futureWhisperingBog.enabled,true);console.log('Legacy region arrivals and enabled future region passed');
+
+assert.equal(m.inEdgeOpening(1,0,344,260),true);assert.equal(m.inEdgeOpening(1,0,344,100),false);assert.deepEqual(m.pairedEdgeArrival(0,1),{x:180,y:110});

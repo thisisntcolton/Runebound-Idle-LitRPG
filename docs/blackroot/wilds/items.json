@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "wilds.item.copper-sword",
+    "name": "Copper Sword",
+    "category": "weapon",
+    "tier": 1,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.copper-battle-axe",
+    "name": "Copper Battle Axe",
+    "category": "weapon",
+    "tier": 1,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.copper-dagger",
+    "name": "Copper Dagger",
+    "category": "weapon",
+    "tier": 1,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.copper-spear",
+    "name": "Copper Spear",
+    "category": "weapon",
+    "tier": 1,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.copper-warhammer",
+    "name": "Copper Warhammer",
+    "category": "weapon",
+    "tier": 1,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.copper-mace",
+    "name": "Copper Mace",
+    "category": "weapon",
+    "tier": 1,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.copper-helm",
+    "name": "Copper Helm",
+    "category": "armor",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-chestguard",
+    "name": "Copper Chestguard",
+    "category": "armor",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-gloves",
+    "name": "Copper Gloves",
+    "category": "armor",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-leggings",
+    "name": "Copper Leggings",
+    "category": "armor",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-boots",
+    "name": "Copper Boots",
+    "category": "armor",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-belt",
+    "name": "Copper Belt",
+    "category": "armor",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-bracers",
+    "name": "Copper Bracers",
+    "category": "armor",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-shoulder-guards",
+    "name": "Copper Shoulder Guards",
+    "category": "armor",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-round-shield",
+    "name": "Copper Round Shield",
+    "category": "shield",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-tower-shield",
+    "name": "Copper Tower Shield",
+    "category": "shield",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-axe",
+    "name": "Copper Axe",
+    "category": "tool",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-pickaxe",
+    "name": "Copper Pickaxe",
+    "category": "tool",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.copper-fishing-rod",
+    "name": "Copper Fishing Rod",
+    "category": "tool",
+    "tier": 1,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-sword",
+    "name": "Iron Sword",
+    "category": "weapon",
+    "tier": 2,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.iron-battle-axe",
+    "name": "Iron Battle Axe",
+    "category": "weapon",
+    "tier": 2,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.iron-dagger",
+    "name": "Iron Dagger",
+    "category": "weapon",
+    "tier": 2,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.iron-spear",
+    "name": "Iron Spear",
+    "category": "weapon",
+    "tier": 2,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.iron-warhammer",
+    "name": "Iron Warhammer",
+    "category": "weapon",
+    "tier": 2,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.iron-mace",
+    "name": "Iron Mace",
+    "category": "weapon",
+    "tier": 2,
+    "rarity": "common",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.iron-helm",
+    "name": "Iron Helm",
+    "category": "armor",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-chestguard",
+    "name": "Iron Chestguard",
+    "category": "armor",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-gloves",
+    "name": "Iron Gloves",
+    "category": "armor",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-leggings",
+    "name": "Iron Leggings",
+    "category": "armor",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-boots",
+    "name": "Iron Boots",
+    "category": "armor",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-belt",
+    "name": "Iron Belt",
+    "category": "armor",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-bracers",
+    "name": "Iron Bracers",
+    "category": "armor",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-shoulder-guards",
+    "name": "Iron Shoulder Guards",
+    "category": "armor",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-round-shield",
+    "name": "Iron Round Shield",
+    "category": "shield",
+    "tier": 2,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-tower-shield",
+    "name": "Iron Tower Shield",
+    "category": "shield",
+    "tier": 2,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-axe",
+    "name": "Iron Axe",
+    "category": "tool",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-pickaxe",
+    "name": "Iron Pickaxe",
+    "category": "tool",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.iron-fishing-rod",
+    "name": "Iron Fishing Rod",
+    "category": "tool",
+    "tier": 2,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-sword",
+    "name": "Steel Sword",
+    "category": "weapon",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.steel-battle-axe",
+    "name": "Steel Battle Axe",
+    "category": "weapon",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.steel-dagger",
+    "name": "Steel Dagger",
+    "category": "weapon",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.steel-spear",
+    "name": "Steel Spear",
+    "category": "weapon",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.steel-warhammer",
+    "name": "Steel Warhammer",
+    "category": "weapon",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.steel-mace",
+    "name": "Steel Mace",
+    "category": "weapon",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.steel-helm",
+    "name": "Steel Helm",
+    "category": "armor",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-chestguard",
+    "name": "Steel Chestguard",
+    "category": "armor",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-gloves",
+    "name": "Steel Gloves",
+    "category": "armor",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-leggings",
+    "name": "Steel Leggings",
+    "category": "armor",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-boots",
+    "name": "Steel Boots",
+    "category": "armor",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-belt",
+    "name": "Steel Belt",
+    "category": "armor",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-bracers",
+    "name": "Steel Bracers",
+    "category": "armor",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-shoulder-guards",
+    "name": "Steel Shoulder Guards",
+    "category": "armor",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-round-shield",
+    "name": "Steel Round Shield",
+    "category": "shield",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-tower-shield",
+    "name": "Steel Tower Shield",
+    "category": "shield",
+    "tier": 3,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-axe",
+    "name": "Steel Axe",
+    "category": "tool",
+    "tier": 3,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-pickaxe",
+    "name": "Steel Pickaxe",
+    "category": "tool",
+    "tier": 3,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.steel-fishing-rod",
+    "name": "Steel Fishing Rod",
+    "category": "tool",
+    "tier": 3,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-sword",
+    "name": "Ironwood Sword",
+    "category": "weapon",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ironwood-battle-axe",
+    "name": "Ironwood Battle Axe",
+    "category": "weapon",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ironwood-dagger",
+    "name": "Ironwood Dagger",
+    "category": "weapon",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ironwood-spear",
+    "name": "Ironwood Spear",
+    "category": "weapon",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ironwood-warhammer",
+    "name": "Ironwood Warhammer",
+    "category": "weapon",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ironwood-mace",
+    "name": "Ironwood Mace",
+    "category": "weapon",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ironwood-helm",
+    "name": "Ironwood Helm",
+    "category": "armor",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-chestguard",
+    "name": "Ironwood Chestguard",
+    "category": "armor",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-gloves",
+    "name": "Ironwood Gloves",
+    "category": "armor",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-leggings",
+    "name": "Ironwood Leggings",
+    "category": "armor",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-boots",
+    "name": "Ironwood Boots",
+    "category": "armor",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-belt",
+    "name": "Ironwood Belt",
+    "category": "armor",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-bracers",
+    "name": "Ironwood Bracers",
+    "category": "armor",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-shoulder-guards",
+    "name": "Ironwood Shoulder Guards",
+    "category": "armor",
+    "tier": 4,
+    "rarity": "rare",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-round-shield",
+    "name": "Ironwood Round Shield",
+    "category": "shield",
+    "tier": 4,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-tower-shield",
+    "name": "Ironwood Tower Shield",
+    "category": "shield",
+    "tier": 4,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-axe",
+    "name": "Ironwood Axe",
+    "category": "tool",
+    "tier": 4,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-pickaxe",
+    "name": "Ironwood Pickaxe",
+    "category": "tool",
+    "tier": 4,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ironwood-fishing-rod",
+    "name": "Ironwood Fishing Rod",
+    "category": "tool",
+    "tier": 4,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-sword",
+    "name": "Ancient Sword",
+    "category": "weapon",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ancient-battle-axe",
+    "name": "Ancient Battle Axe",
+    "category": "weapon",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ancient-dagger",
+    "name": "Ancient Dagger",
+    "category": "weapon",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ancient-spear",
+    "name": "Ancient Spear",
+    "category": "weapon",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ancient-warhammer",
+    "name": "Ancient Warhammer",
+    "category": "weapon",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ancient-mace",
+    "name": "Ancient Mace",
+    "category": "weapon",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "smithing"
+  },
+  {
+    "id": "wilds.item.ancient-helm",
+    "name": "Ancient Helm",
+    "category": "armor",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-chestguard",
+    "name": "Ancient Chestguard",
+    "category": "armor",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-gloves",
+    "name": "Ancient Gloves",
+    "category": "armor",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-leggings",
+    "name": "Ancient Leggings",
+    "category": "armor",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-boots",
+    "name": "Ancient Boots",
+    "category": "armor",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-belt",
+    "name": "Ancient Belt",
+    "category": "armor",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-bracers",
+    "name": "Ancient Bracers",
+    "category": "armor",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-shoulder-guards",
+    "name": "Ancient Shoulder Guards",
+    "category": "armor",
+    "tier": 5,
+    "rarity": "epic",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-round-shield",
+    "name": "Ancient Round Shield",
+    "category": "shield",
+    "tier": 5,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-tower-shield",
+    "name": "Ancient Tower Shield",
+    "category": "shield",
+    "tier": 5,
+    "rarity": "uncommon",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-axe",
+    "name": "Ancient Axe",
+    "category": "tool",
+    "tier": 5,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-pickaxe",
+    "name": "Ancient Pickaxe",
+    "category": "tool",
+    "tier": 5,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.ancient-fishing-rod",
+    "name": "Ancient Fishing Rod",
+    "category": "tool",
+    "tier": 5,
+    "rarity": "common",
+    "source": "crafting"
+  },
+  {
+    "id": "wilds.item.boar-tusk",
+    "name": "Boar Tusk",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.boar-meat",
+    "name": "Boar Meat",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.wolf-pelt",
+    "name": "Wolf Pelt",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.wolf-fang",
+    "name": "Wolf Fang",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.venom-sac",
+    "name": "Venom Sac",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.spider-silk",
+    "name": "Spider Silk",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.rat-tail",
+    "name": "Rat Tail",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.goblin-scrap",
+    "name": "Goblin Scrap",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.goblin-totem",
+    "name": "Goblin Totem",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.stolen-coin-purse",
+    "name": "Stolen Coin Purse",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.bearhide",
+    "name": "Bearhide",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.direwolf-fang",
+    "name": "Direwolf Fang",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.marsh-scale",
+    "name": "Marsh Scale",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.trollbone",
+    "name": "Trollbone",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.ancient-bone",
+    "name": "Ancient Bone",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.spirit-essence",
+    "name": "Spirit Essence",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.cursed-claw",
+    "name": "Cursed Claw",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.living-heartwood",
+    "name": "Living Heartwood",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.white-fang",
+    "name": "White Fang",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.broodmother-silk",
+    "name": "Broodmother Silk",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.warlord-emblem",
+    "name": "Warlord Emblem",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.sentinel-core",
+    "name": "Sentinel Core",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.doom-rabbit-fur",
+    "name": "Doom Rabbit Fur",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.copper-ore",
+    "name": "Copper Ore",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.tin-ore",
+    "name": "Tin Ore",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.silver-ore",
+    "name": "Silver Ore",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.gold-ore",
+    "name": "Gold Ore",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.coal",
+    "name": "Coal",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.quartz",
+    "name": "Quartz",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.amber",
+    "name": "Amber",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.garnet",
+    "name": "Garnet",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.oak-log",
+    "name": "Oak Log",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.birch-log",
+    "name": "Birch Log",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.willow-log",
+    "name": "Willow Log",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.ironwood-log",
+    "name": "Ironwood Log",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.ash-log",
+    "name": "Ash Log",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.yew-log",
+    "name": "Yew Log",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.cedar-log",
+    "name": "Cedar Log",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.ghost-oak-log",
+    "name": "Ghost Oak Log",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.elderwood-log",
+    "name": "Elderwood Log",
+    "category": "material",
+    "tier": 1,
+    "rarity": "common",
+    "source": "gathering or creature loot"
+  },
+  {
+    "id": "wilds.item.wild-mint",
+    "name": "Wild Mint",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.bitterroot",
+    "name": "Bitterroot",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.thyme",
+    "name": "Thyme",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.sage",
+    "name": "Sage",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.rivercress",
+    "name": "Rivercress",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.redcap",
+    "name": "Redcap",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.browncap",
+    "name": "Browncap",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.glowcap",
+    "name": "Glowcap",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.black-truffle",
+    "name": "Black Truffle",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.silverleaf",
+    "name": "Silverleaf",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.moonflower",
+    "name": "Moonflower",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.fire-pepper",
+    "name": "Fire Pepper",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.bog-moss",
+    "name": "Bog Moss",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.sunroot",
+    "name": "Sunroot",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.frostberry",
+    "name": "Frostberry",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.elderberry",
+    "name": "Elderberry",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.blackberry",
+    "name": "Blackberry",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.juniper-berry",
+    "name": "Juniper Berry",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.wild-garlic",
+    "name": "Wild Garlic",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.nettle",
+    "name": "Nettle",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.dusk-orchid",
+    "name": "Dusk Orchid",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.ghost-fern",
+    "name": "Ghost Fern",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.stone-moss",
+    "name": "Stone Moss",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.golden-mushroom",
+    "name": "Golden Mushroom",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.star-blossom",
+    "name": "Star Blossom",
+    "category": "forage",
+    "tier": 1,
+    "rarity": "common",
+    "source": "foraging"
+  },
+  {
+    "id": "wilds.item.white-fang-pendant",
+    "name": "White Fang Pendant",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.lucky-foot-of-doom",
+    "name": "Lucky Foot of Doom",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.sentinel-heart",
+    "name": "Sentinel Heart",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.amber-ring",
+    "name": "Amber Ring",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.copper-ring",
+    "name": "Copper Ring",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.silver-ring",
+    "name": "Silver Ring",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.gold-ring",
+    "name": "Gold Ring",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.wolf-fang-necklace",
+    "name": "Wolf Fang Necklace",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.bear-claw-charm",
+    "name": "Bear Claw Charm",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.spider-silk-sash",
+    "name": "Spider Silk Sash",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.goblin-luck-token",
+    "name": "Goblin Luck Token",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.marsh-amulet",
+    "name": "Marsh Amulet",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.trollbone-band",
+    "name": "Trollbone Band",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.spirit-locket",
+    "name": "Spirit Locket",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.graveward-charm",
+    "name": "Graveward Charm",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.heartwood-brooch",
+    "name": "Heartwood Brooch",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.scout-compass",
+    "name": "Scout Compass",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.hunter-medal",
+    "name": "Hunter Medal",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.river-pearl-pendant",
+    "name": "River Pearl Pendant",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.ancient-seal",
+    "name": "Ancient Seal",
+    "category": "accessory",
+    "tier": 2,
+    "rarity": "rare",
+    "source": "loot or crafting"
+  },
+  {
+    "id": "wilds.item.broken-scout-badge",
+    "name": "Broken Scout Badge",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.carved-boar",
+    "name": "Carved Boar",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.old-copper-coin",
+    "name": "Old Copper Coin",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.goblin-war-banner",
+    "name": "Goblin War Banner",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.bandit-ledger",
+    "name": "Bandit Ledger",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.forgotten-map",
+    "name": "Forgotten Map",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.spider-egg-shell",
+    "name": "Spider Egg Shell",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.ancient-orc-tablet",
+    "name": "Ancient Orc Tablet",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.weathered-rune",
+    "name": "Weathered Rune",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.riverhaven-token",
+    "name": "Riverhaven Token",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.bear-tooth-trophy",
+    "name": "Bear Tooth Trophy",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.wolf-alpha-trophy",
+    "name": "Wolf Alpha Trophy",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.troll-idol",
+    "name": "Troll Idol",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.spirit-lantern",
+    "name": "Spirit Lantern",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.sentinel-fragment",
+    "name": "Sentinel Fragment",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.warlord-standard",
+    "name": "Warlord Standard",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.white-fang-trophy",
+    "name": "White Fang Trophy",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.broodmother-trophy",
+    "name": "Broodmother Trophy",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.rabbit-warning-note",
+    "name": "Rabbit Warning Note",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  },
+  {
+    "id": "wilds.item.doom-rabbit-trophy",
+    "name": "Doom Rabbit Trophy",
+    "category": "collectible",
+    "tier": 1,
+    "rarity": "uncommon",
+    "source": "discovery or loot"
+  }
+]

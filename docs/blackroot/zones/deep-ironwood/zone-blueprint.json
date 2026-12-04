@@ -1,0 +1,303 @@
+{
+  "status": "proposal",
+  "coordinateSystem": "normalized 0..1, north up; not engine coordinates",
+  "points": [
+    {
+      "id": "entrance",
+      "name": "Entrance clearing",
+      "x": 0.5,
+      "y": 0.88,
+      "role": "safe"
+    },
+    {
+      "id": "camp",
+      "name": "Hunter’s camp",
+      "x": 0.19,
+      "y": 0.75,
+      "role": "safe"
+    },
+    {
+      "id": "mushrooms",
+      "name": "Mushroom grove",
+      "x": 0.75,
+      "y": 0.8,
+      "role": "gather"
+    },
+    {
+      "id": "boars",
+      "name": "Boar territory",
+      "x": 0.18,
+      "y": 0.65,
+      "role": "combat"
+    },
+    {
+      "id": "ironwood",
+      "name": "Ancient Ironwood",
+      "x": 0.47,
+      "y": 0.575,
+      "role": "gather"
+    },
+    {
+      "id": "spiders",
+      "name": "Spider Hollow",
+      "x": 0.81,
+      "y": 0.5875,
+      "role": "combat"
+    },
+    {
+      "id": "cabin",
+      "name": "Abandoned cabin",
+      "x": 0.19,
+      "y": 0.375,
+      "role": "explore"
+    },
+    {
+      "id": "shrine",
+      "name": "Forgotten Orc shrine",
+      "x": 0.5,
+      "y": 0.4,
+      "role": "explore"
+    },
+    {
+      "id": "wolves",
+      "name": "Wolf den",
+      "x": 0.81,
+      "y": 0.3625,
+      "role": "combat"
+    },
+    {
+      "id": "waterfall",
+      "name": "Hidden waterfall",
+      "x": 0.28,
+      "y": 0.1375,
+      "role": "gather"
+    },
+    {
+      "id": "corruption",
+      "name": "Corrupted grove",
+      "x": 0.5,
+      "y": 0.1625,
+      "role": "combat"
+    },
+    {
+      "id": "fenrir",
+      "name": "Fenrir’s hunting grounds",
+      "x": 0.79,
+      "y": 0.1125,
+      "role": "boss"
+    }
+  ],
+  "links": [
+    {
+      "a": "entrance",
+      "b": "ironwood"
+    },
+    {
+      "a": "entrance",
+      "b": "camp"
+    },
+    {
+      "a": "entrance",
+      "b": "mushrooms"
+    },
+    {
+      "a": "camp",
+      "b": "boars"
+    },
+    {
+      "a": "boars",
+      "b": "cabin"
+    },
+    {
+      "a": "boars",
+      "b": "ironwood"
+    },
+    {
+      "a": "mushrooms",
+      "b": "spiders"
+    },
+    {
+      "a": "spiders",
+      "b": "ironwood"
+    },
+    {
+      "a": "spiders",
+      "b": "wolves"
+    },
+    {
+      "a": "cabin",
+      "b": "shrine"
+    },
+    {
+      "a": "shrine",
+      "b": "wolves"
+    },
+    {
+      "a": "ironwood",
+      "b": "shrine"
+    },
+    {
+      "a": "cabin",
+      "b": "waterfall"
+    },
+    {
+      "a": "shrine",
+      "b": "corruption"
+    },
+    {
+      "a": "corruption",
+      "b": "fenrir"
+    }
+  ],
+  "entrance": "entrance",
+  "externalConnections": "Resolve existing region exits before changes",
+  "discoveries": [
+    {
+      "id": "ironwood.discovery.01",
+      "point": "ironwood",
+      "title": "Rings of the Ancients",
+      "text": "Countless seasons etched into a fallen trunk."
+    },
+    {
+      "id": "ironwood.discovery.02",
+      "point": "cabin",
+      "title": "The Last Hunt",
+      "text": "A journal describes a hunter who never returned."
+    },
+    {
+      "id": "ironwood.discovery.03",
+      "point": "shrine",
+      "title": "Old Oath",
+      "text": "A weathered carving records a promise to protect the forest."
+    },
+    {
+      "id": "ironwood.discovery.04",
+      "point": "waterfall",
+      "title": "Silver Curtain",
+      "text": "A hidden pool behind the falling water."
+    },
+    {
+      "id": "ironwood.discovery.05",
+      "point": "boars",
+      "title": "Rooted Trails",
+      "text": "Boar tracks reveal a natural gathering route."
+    },
+    {
+      "id": "ironwood.discovery.06",
+      "point": "spiders",
+      "title": "Silken Warning",
+      "text": "Webs mark the boundary of a spider territory."
+    },
+    {
+      "id": "ironwood.discovery.07",
+      "point": "wolves",
+      "title": "White Tracks",
+      "text": "Unusually large pawprints lead north."
+    },
+    {
+      "id": "ironwood.discovery.08",
+      "point": "camp",
+      "title": "Cold Embers",
+      "text": "A campfire recently abandoned by a traveler."
+    },
+    {
+      "id": "ironwood.discovery.09",
+      "point": "corruption",
+      "title": "Blackened Sap",
+      "text": "Dark sap seeps from a twisted tree."
+    },
+    {
+      "id": "ironwood.discovery.10",
+      "point": "fenrir",
+      "title": "The White Fang",
+      "text": "Discover the northern hunting grounds."
+    }
+  ],
+  "secrets": [
+    {
+      "id": "ironwood.secret.01",
+      "point": "cabin",
+      "title": "Loose floorboard",
+      "description": "Inspect a damaged floorboard for a one-time cache."
+    },
+    {
+      "id": "ironwood.secret.02",
+      "point": "waterfall",
+      "title": "Behind the falls",
+      "description": "Follow a visible side trail to a secluded fishing spot."
+    },
+    {
+      "id": "ironwood.secret.03",
+      "point": "shrine",
+      "title": "Moss-covered inscription",
+      "description": "Inspect the back of the shrine for optional lore."
+    },
+    {
+      "id": "ironwood.secret.04",
+      "point": "mushrooms",
+      "title": "Fairy ring",
+      "description": "Find a rare fungus cluster at night, if time conditions are supported."
+    },
+    {
+      "id": "ironwood.secret.05",
+      "point": "ironwood",
+      "title": "Hollow root",
+      "description": "Inspect a hollow root for a one-time collectible."
+    }
+  ],
+  "encounters": [
+    {
+      "id": "ironwood.encounter.01",
+      "point": "camp",
+      "title": "Traveling hunter",
+      "description": "Offer trade or a hunting task; use existing NPC interaction."
+    },
+    {
+      "id": "ironwood.encounter.02",
+      "point": "boars",
+      "title": "Disturbed herd",
+      "description": "Optional temporary boar encounter; no mandatory interruption."
+    },
+    {
+      "id": "ironwood.encounter.03",
+      "point": "cabin",
+      "title": "Lost traveler",
+      "description": "Offer directions or supplies; recruitment only if supported."
+    },
+    {
+      "id": "ironwood.encounter.04",
+      "point": "wolves",
+      "title": "Night patrol",
+      "description": "Additional wolf encounter after dark, subject to spawn cap."
+    },
+    {
+      "id": "ironwood.encounter.05",
+      "point": "waterfall",
+      "title": "Unusual ripples",
+      "description": "Hint at a rare fish; use existing fishing registry."
+    }
+  ],
+  "creatureTerritories": {
+    "boars": [
+      "Wild Boar"
+    ],
+    "wolves": [
+      "Forest Wolf"
+    ],
+    "spiders": [
+      "Giant Forest Spider"
+    ],
+    "cabin": [
+      "Giant Rat"
+    ],
+    "mushrooms": [
+      "Venomfang Snake"
+    ],
+    "corruption": [
+      "Corrupted Treant (proposed relocation)"
+    ],
+    "fenrir": [
+      "Fenrir (deferred boss)"
+    ]
+  }
+}

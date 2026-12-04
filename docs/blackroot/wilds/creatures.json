@@ -1,0 +1,526 @@
+[
+  {
+    "id": "wilds.creature.wild-boar",
+    "name": "Wild Boar",
+    "boss": false,
+    "tier": 1,
+    "habitat": "forest",
+    "loot": [
+      {
+        "itemId": "wilds.item.boar-tusk",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/wild-boar",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.forest-wolf",
+    "name": "Forest Wolf",
+    "boss": false,
+    "tier": 1,
+    "habitat": "forest",
+    "loot": [
+      {
+        "itemId": "wilds.item.wolf-pelt",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/forest-wolf",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.venomfang-snake",
+    "name": "Venomfang Snake",
+    "boss": false,
+    "tier": 1,
+    "habitat": "forest",
+    "loot": [
+      {
+        "itemId": "wilds.item.venom-sac",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/venomfang-snake",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.giant-forest-spider",
+    "name": "Giant Forest Spider",
+    "boss": false,
+    "tier": 1,
+    "habitat": "forest",
+    "loot": [
+      {
+        "itemId": "wilds.item.spider-silk",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/giant-forest-spider",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.giant-rat",
+    "name": "Giant Rat",
+    "boss": false,
+    "tier": 1,
+    "habitat": "forest",
+    "loot": [
+      {
+        "itemId": "wilds.item.rat-tail",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/giant-rat",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.goblin-scout",
+    "name": "Goblin Scout",
+    "boss": false,
+    "tier": 1,
+    "habitat": "goblin territory",
+    "loot": [
+      {
+        "itemId": "wilds.item.goblin-scrap",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/goblin-scout",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.goblin-warrior",
+    "name": "Goblin Warrior",
+    "boss": false,
+    "tier": 1,
+    "habitat": "goblin territory",
+    "loot": [
+      {
+        "itemId": "wilds.item.goblin-scrap",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/goblin-warrior",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.goblin-archer",
+    "name": "Goblin Archer",
+    "boss": false,
+    "tier": 1,
+    "habitat": "goblin territory",
+    "loot": [
+      {
+        "itemId": "wilds.item.goblin-scrap",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/goblin-archer",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.goblin-shaman",
+    "name": "Goblin Shaman",
+    "boss": false,
+    "tier": 2,
+    "habitat": "goblin territory",
+    "loot": [
+      {
+        "itemId": "wilds.item.goblin-totem",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/goblin-shaman",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.goblin-berserker",
+    "name": "Goblin Berserker",
+    "boss": false,
+    "tier": 2,
+    "habitat": "goblin territory",
+    "loot": [
+      {
+        "itemId": "wilds.item.goblin-totem",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/goblin-berserker",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.bandit-cutthroat",
+    "name": "Bandit Cutthroat",
+    "boss": false,
+    "tier": 2,
+    "habitat": "roads",
+    "loot": [
+      {
+        "itemId": "wilds.item.stolen-coin-purse",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/bandit-cutthroat",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.bandit-enforcer",
+    "name": "Bandit Enforcer",
+    "boss": false,
+    "tier": 2,
+    "habitat": "roads",
+    "loot": [
+      {
+        "itemId": "wilds.item.stolen-coin-purse",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/bandit-enforcer",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.black-bear",
+    "name": "Black Bear",
+    "boss": false,
+    "tier": 2,
+    "habitat": "wilderness",
+    "loot": [
+      {
+        "itemId": "wilds.item.bearhide",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/black-bear",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.dire-wolf",
+    "name": "Dire Wolf",
+    "boss": false,
+    "tier": 2,
+    "habitat": "wilderness",
+    "loot": [
+      {
+        "itemId": "wilds.item.direwolf-fang",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/dire-wolf",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.marsh-lurker",
+    "name": "Marsh Lurker",
+    "boss": false,
+    "tier": 2,
+    "habitat": "wilderness",
+    "loot": [
+      {
+        "itemId": "wilds.item.marsh-scale",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/marsh-lurker",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.mossback-troll",
+    "name": "Mossback Troll",
+    "boss": false,
+    "tier": 3,
+    "habitat": "wilderness",
+    "loot": [
+      {
+        "itemId": "wilds.item.trollbone",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/mossback-troll",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.restless-skeleton",
+    "name": "Restless Skeleton",
+    "boss": false,
+    "tier": 3,
+    "habitat": "ruins or night",
+    "loot": [
+      {
+        "itemId": "wilds.item.ancient-bone",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/restless-skeleton",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.wandering-spirit",
+    "name": "Wandering Spirit",
+    "boss": false,
+    "tier": 3,
+    "habitat": "ruins or night",
+    "loot": [
+      {
+        "itemId": "wilds.item.spirit-essence",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/wandering-spirit",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.grave-ghoul",
+    "name": "Grave Ghoul",
+    "boss": false,
+    "tier": 3,
+    "habitat": "ruins or night",
+    "loot": [
+      {
+        "itemId": "wilds.item.cursed-claw",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/grave-ghoul",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.corrupted-treant",
+    "name": "Corrupted Treant",
+    "boss": false,
+    "tier": 3,
+    "habitat": "ruins or night",
+    "loot": [
+      {
+        "itemId": "wilds.item.living-heartwood",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/corrupted-treant",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.fenrir-the-white-fang",
+    "name": "Fenrir the White Fang",
+    "boss": true,
+    "tier": 4,
+    "habitat": "dedicated encounter",
+    "loot": [
+      {
+        "itemId": "wilds.item.white-fang",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      },
+      {
+        "itemId": "wilds.item.white-fang-pendant",
+        "chance": 0.05,
+        "quantity": [
+          1,
+          1
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/fenrir-the-white-fang",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.silkmaw-the-broodmother",
+    "name": "Silkmaw the Broodmother",
+    "boss": true,
+    "tier": 4,
+    "habitat": "dedicated encounter",
+    "loot": [
+      {
+        "itemId": "wilds.item.broodmother-silk",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/silkmaw-the-broodmother",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.grashnak-the-headsplitter",
+    "name": "Grashnak the Headsplitter",
+    "boss": true,
+    "tier": 4,
+    "habitat": "dedicated encounter",
+    "loot": [
+      {
+        "itemId": "wilds.item.warlord-emblem",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/grashnak-the-headsplitter",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.the-forgotten-sentinel",
+    "name": "The Forgotten Sentinel",
+    "boss": true,
+    "tier": 4,
+    "habitat": "dedicated encounter",
+    "loot": [
+      {
+        "itemId": "wilds.item.sentinel-core",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      },
+      {
+        "itemId": "wilds.item.sentinel-heart",
+        "chance": 0.05,
+        "quantity": [
+          1,
+          1
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/the-forgotten-sentinel",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  },
+  {
+    "id": "wilds.creature.the-unreasonably-angry-rabbit",
+    "name": "The Unreasonably Angry Rabbit",
+    "boss": true,
+    "tier": 4,
+    "habitat": "dedicated encounter",
+    "loot": [
+      {
+        "itemId": "wilds.item.doom-rabbit-fur",
+        "chance": 1,
+        "quantity": [
+          1,
+          2
+        ]
+      },
+      {
+        "itemId": "wilds.item.lucky-foot-of-doom",
+        "chance": 0.05,
+        "quantity": [
+          1,
+          1
+        ]
+      }
+    ],
+    "behavior": "existing compatible melee AI",
+    "artKey": "wilds/creatures/the-unreasonably-angry-rabbit",
+    "notes": "Resolve habitat and balance against actual game registry; no new AI required for initial integration."
+  }
+]

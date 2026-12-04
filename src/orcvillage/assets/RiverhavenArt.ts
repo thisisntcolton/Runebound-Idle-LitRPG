@@ -1,8 +1,9 @@
+import {zoneDecorations} from './ZoneEnvironment';
 import Phaser from 'phaser';
 import {buildings,venues} from '../systems/Riverhaven';
 import {paintTerrain} from './Terrain';
 export function riverhavenArt(s:Phaser.Scene):Phaser.GameObjects.GameObject[]{
- const out:Phaser.GameObjects.GameObject[]=[paintTerrain(s,9)];const g=s.add.graphics().setDepth(2);out.push(g);const rng=new Phaser.Math.RandomDataGenerator(['riverhaven']);
+ const out:Phaser.GameObjects.GameObject[]=[paintTerrain(s,9),...zoneDecorations(s,9)];const g=s.add.graphics().setDepth(2);out.push(g);const rng=new Phaser.Math.RandomDataGenerator(['riverhaven']);
  const rect=(x:number,y:number,w:number,h:number,c:number)=>g.fillStyle(c).fillRect(x,y,w,h);
  for(let y=95;y<495;y+=2){const x=165+Math.round(Math.sin(y/35)*8);rect(x-23,y,46,2,0x80714c);}
  rect(0,240,290,42,0x80714c);rect(75,225,155,100,0x80714c);rect(25,390,265,35,0x80714c);

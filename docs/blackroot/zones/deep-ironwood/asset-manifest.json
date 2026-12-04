@@ -1,0 +1,370 @@
+[
+  {
+    "id": "ironwood.grass",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/grass.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.grass-dark",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/grass-dark.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.moss",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/moss.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.dirt",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/dirt.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.root-ground",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/root-ground.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.gravel",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/gravel.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.leaf-litter",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/leaf-litter.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.mud",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/mud.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.grass-dirt-edge",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/grass-dirt-edge.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.moss-rock-edge",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/moss-rock-edge.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.shore-edge",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/shore-edge.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.cliff-edge",
+    "category": "terrain",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/cliff-edge.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.ironwood-mature",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/ironwood-mature.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.ironwood-young",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/ironwood-young.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.oak",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/oak.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.pine",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/pine.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.dead-tree",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/dead-tree.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.hollow-tree",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/hollow-tree.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.fern",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/fern.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.bramble",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/bramble.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.mushroom-common",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/mushroom-common.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.mushroom-rare",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/mushroom-rare.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.wildflowers",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/wildflowers.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.reeds",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/reeds.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.fallen-log",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/fallen-log.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.stump",
+    "category": "vegetation",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/stump.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.hunter-cabin",
+    "category": "structures",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/hunter-cabin.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.tent",
+    "category": "structures",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/tent.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.campfire",
+    "category": "structures",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/campfire.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.shrine",
+    "category": "structures",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/shrine.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.wooden-bridge",
+    "category": "structures",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/wooden-bridge.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.fence",
+    "category": "structures",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/fence.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.signpost",
+    "category": "structures",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/signpost.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.chest",
+    "category": "structures",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/chest.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.ironwood-node",
+    "category": "resources",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/ironwood-node.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.oak-node",
+    "category": "resources",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/oak-node.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.stone-node",
+    "category": "resources",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/stone-node.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.herb-node",
+    "category": "resources",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/herb-node.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.mushroom-node",
+    "category": "resources",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/mushroom-node.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.fishing-pool",
+    "category": "resources",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/fishing-pool.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.water-surface",
+    "category": "effects",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/water-surface.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.waterfall",
+    "category": "effects",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/waterfall.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.fireflies",
+    "category": "effects",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/fireflies.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.fog",
+    "category": "effects",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/fog.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.campfire-flame",
+    "category": "effects",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/campfire-flame.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  },
+  {
+    "id": "ironwood.leaf-drift",
+    "category": "effects",
+    "proposedPath": "public/assets/blackroot/zones/deep-ironwood/leaf-drift.png",
+    "status": "required-not-created",
+    "nativeSize": null,
+    "frames": null
+  }
+]

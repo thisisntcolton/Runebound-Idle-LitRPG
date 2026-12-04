@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "wilds.creature.wild-boar",
+      "filename": "wild-boar.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.forest-wolf",
+      "filename": "forest-wolf.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.venomfang-snake",
+      "filename": "venomfang-snake.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.giant-forest-spider",
+      "filename": "giant-forest-spider.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.giant-rat",
+      "filename": "giant-rat.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.goblin-scout",
+      "filename": "goblin-scout.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.goblin-warrior",
+      "filename": "goblin-warrior.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.goblin-archer",
+      "filename": "goblin-archer.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.goblin-shaman",
+      "filename": "goblin-shaman.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.goblin-berserker",
+      "filename": "goblin-berserker.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.bandit-cutthroat",
+      "filename": "bandit-cutthroat.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.bandit-enforcer",
+      "filename": "bandit-enforcer.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.black-bear",
+      "filename": "black-bear.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1.4,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.dire-wolf",
+      "filename": "dire-wolf.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1.4,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.marsh-lurker",
+      "filename": "marsh-lurker.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1.4,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.mossback-troll",
+      "filename": "mossback-troll.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1.4,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.restless-skeleton",
+      "filename": "restless-skeleton.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.wandering-spirit",
+      "filename": "wandering-spirit.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.grave-ghoul",
+      "filename": "grave-ghoul.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    },
+    {
+      "id": "wilds.creature.corrupted-treant",
+      "filename": "corrupted-treant.png",
+      "destination": "src/orcvillage/assets/sprites/wilds/",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "collision": "feet-centered circle; provisional radius 12 world units",
+      "displayScaleRelativeToGruk": 1.4,
+      "flip": "Use supplied directional rows; east/west mirroring is acceptable only for symmetric artwork.",
+      "status": "requested; no sprite sheet supplied"
+    }
+  ]
+}
