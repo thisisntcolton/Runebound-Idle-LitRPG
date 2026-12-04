@@ -72,3 +72,13 @@ npm run build
 - `data-deep-ironwood.ts`, `data-chronicle.ts`, `systems/NarrativeEvents.ts`, `systems/NarrativeTransaction.ts`, `systems/SideQuests.ts` and `systems/SaveSystem.ts`: exploration and persistent narrative integration.
 - `data-wilds.ts`, `systems/WildLoot.ts`, `systems/Progression.ts` and `assets/Art.ts`: creature, equipment, loot and sprite-loading integration.
 - `systems/AmbientAudio.ts`: procedural ambient audio and independent preferences.
+
+## Great World Remake continuation — 2026-12-03
+
+The remake remains **under reconstruction**. No region meets the functional reconstruction standard yet. A first, replaceable village ground-detail pass in `assets/VillageGround.ts` draws burned foundations, a restored camp clearing, paths, communal paving and fortress threshold details from the existing fire, hut, hall and fortress state. It does not add collision, unlocks or save fields. It is automated-checks-only and awaits manual stabilization; artwork is placeholder. The existing menu-based hut view is not a physical interior.
+
+Historical inspection: Blackroot Village originates in `f00c12c`; the original wilderness expansion appears in `632e4f8`. Determine the individual initial wilderness region order from that commit's definitions before selecting the next region, rather than assuming the current list order.
+
+Exact next task: author the village's physical layout and collision around existing fixed resource and building positions, including safe relocation for old saves and accessible entrances, then implement physical hut interiors and exits without removing management menus. Existing production buildings use build-order-dependent slots in `refreshBuildings`; preserve their functionality and address coordinate migration before changing them. Follow with progression-linked structures and the remaining region remakes. All five Deep Ironwood encounters and the outstanding secret interactions remain unfinished. Existing artwork archives are still untracked and were not integrated in this pass.
+
+Validation for this pass: all `test/orc-*.test.cjs` scripts, `npm run typecheck:orc` and `npm run build` passed. Build retains Vite chunk/dynamic-import warnings. No manual gameplay or device verification was performed. Checkpoint remains `4356418`; this pass is uncommitted and must be preserved with the existing untracked artwork files.
