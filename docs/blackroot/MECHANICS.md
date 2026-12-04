@@ -38,6 +38,10 @@ Pole 75 wood, level 1. Active cast costs 2 stamina, random bite 4–10s, 3s reac
 
 Normalize eligible species weights; Old Man of River .001%, Abyssal River Kraken-Eel .009% base. Fish atlas 1024×640, 100 frames of 100×64. See FISH-CATALOG.md. No confirmed weights-as-item-properties, pole upgrades or fishing achievements.
 
+## Culinary expansion
+
+The historical entries above describe the original survival food behavior. Prepared food, ingredient sources, recipe discovery, and the Cooking milestones are covered in the [Culinary handoff](CULINARY-HANDOFF.md).
+
 ## Skill bonuses (per level above 1)
 Woodcutting/mining: .25% speed, .10% extra resource chance. Hunting: .25% extra pelt chance, .10% lower stamina cost. Combat: .25% damage, .10% lower stamina cost. Leatherworking/smithing: .15% material saving chance. Construction: .10% wood refund chance. Cooking: .25% hunger recovery, temporary 5 XP eating. Fishing: .25% speed, .01s extra reaction time. Farming: .25% faster growth, .15% extra food chance; new plant times only. Verify coverage; selected actions only in initial implementation.
 

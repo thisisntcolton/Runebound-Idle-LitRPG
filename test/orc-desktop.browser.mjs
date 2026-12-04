@@ -302,7 +302,7 @@ try {
   await screenshot('skill-level-up');
   console.log('PASS Riverhaven merchant and skill feedback, scale and shortcut persistence');
   await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:marketScript.identifier});
-  await cdp('Page.addScriptToEvaluateOnNewDocument',{
+  const deathScript=await cdp('Page.addScriptToEvaluateOnNewDocument',{
     source:`const defeated=JSON.parse(localStorage.getItem('${saveKey}'));
       defeated.wild.pendingDeath={cause:'Goblin',body:'Gruk needs a moment.',lost:'None'};
       localStorage.setItem('${saveKey}',JSON.stringify(defeated));`,
@@ -320,6 +320,114 @@ try {
   assert.equal(await readSave('save=>!!save.wild.pendingDeath'),false);
   assert.deepEqual(errors,[]);
   console.log('PASS desktop confirmation, cancellation and respawn');
+
+  await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:deathScript.identifier});
+  let kitchenLoad=0;
+  const loadKitchen=async source=>{
+    const token=++kitchenLoad;
+    const script=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:
+      `{const saved=JSON.parse(localStorage.getItem('${saveKey}')); ${source}
+        localStorage.setItem('${saveKey}',JSON.stringify(saved));window.blackrootKitchenLoad=${token};}`});
+    await cdp('Page.reload');
+    await waitFor(`window.blackrootKitchenLoad===${token}&&document.querySelector('.orc-desktop-dock')&&!document.querySelector('dialog[open], .orc-desktop-death, .orc-management')`);
+    await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:script.identifier});
+  };
+  const openCookbook=async ()=>{
+    await open('character','Gruk');
+    await clickLabel('.orc-management article button','Open cookbook');
+    await waitFor("document.querySelector('.orc-management h2')?.textContent==='Blackroot Cookbook'");
+  };
+  const queryRecipe=async name=>{
+    await evaluate("document.querySelector('.orc-cookbook-filters input').value=''");
+    await type('.orc-cookbook-filters input',name);
+    assert.equal(await evaluate("document.querySelectorAll('.orc-cookbook-list button').length"),1);
+  };
+  await loadKitchen(`
+    Object.assign(saved,{x:151,y:222});
+    saved.wild.region=4; saved.wild.culinary={produce:{berries:12,herbs:8}};
+    saved.wild.narrativeEvents.pending=saved.wild.narrativeEvents.pending.filter(id=>id!=='dev.reward-fixture');
+    saved.wild.narrativeEvents.lastShown['dev.reward-fixture']=Date.now()+120000;
+    saved.wild.progression.xp.Cooking=0; saved.inventory.food=40;
+  `);
+  await openCookbook();
+  await clickLabel('.orc-cookbook nav button','Recipes');
+  assert.equal(await evaluate("document.querySelectorAll('.orc-cookbook-list button').length"),200);
+  await screenshot('culinary-cookbook');
+  await queryRecipe('emberside bites');
+  await click('.orc-cookbook-details button');
+  assert.equal(await readSave("save=>save.wild.culinary.meals['emberside-bites']"),1);
+  assert.equal(await readSave("save=>save.inventory.food"),38);
+  assert.ok(await readSave("save=>save.wild.progression.xp.Cooking")>0);
+  await queryRecipe('berry skillet');
+  await clickLabel('.orc-cookbook-details button','Experiment');
+  assert.equal(await readSave("save=>save.wild.culinary.learned.includes('berry-skillet')"),true);
+  assert.equal(await readSave("save=>save.wild.culinary.produce.berries"),10);
+  await clickLabel('.orc-cookbook nav button','Packed meals');
+  await queryRecipe('berry skillet');
+  await clickLabel('.orc-cookbook-details button','Eat serving');
+  await close();
+  await waitFor("document.querySelector('.orc-desktop-effects').textContent.includes('Berry Skillet')");
+  assert.equal(await readSave("save=>save.wild.culinary.active.id"),'berry-skillet');
+  await screenshot('culinary-hud');
+  await loadKitchen('saved.wild.culinary.active.endsAt=Date.now()+1400;');
+  await waitFor("document.querySelector('.orc-desktop-effects').textContent.includes('Berry Skillet')");
+  await waitFor("!document.querySelector('.orc-desktop-effects').textContent.includes('Berry Skillet')");
+  await open('chronicle','Chronicle');
+  assert.match(await evaluate("document.querySelector('.orc-management-content').innerText"), /recipes discovered/);
+  await clickLabel('.orc-management article button','Browse recipes');
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Blackroot Cookbook'");
+  await close();
+  await resize(390,844,true);
+  await click('.orc-character-trigger');
+  await clickLabel('.orc-management article button','Open cookbook');
+  await waitFor("document.querySelector('.orc-cookbook')");
+  await screenshot('culinary-mobile');
+  assert.equal(await evaluate("document.querySelector('.orc-cookbook').getBoundingClientRect().width>0"),false);
+  assert.ok((await bounds('.orc-cookbook-details')).right<=390);
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('.orc-cookbook-filters label[hidden]')).display"),'none');
+  await click('.orc-management header button');
+  await resize(1600,900);
+  await loadKitchen(`
+    saved.x=130;saved.y=266;saved.wild.region=9;saved.wild.gold=250;
+  `);
+  await waitFor("document.querySelector('.orc-desktop-prompt')?.innerText.includes('BAKERY')");
+  await inputKey(' ','Space',32);
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Bakery'");
+  await clickLabel('.orc-management article button','Browse');
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Bakery Recipe Folios'");
+  await queryRecipe('barnaby hearth loaf');
+  await clickLabel('.orc-cookbook-details button','Buy recipe');
+  assert.equal(await readSave("save=>save.wild.gold"),222);
+  assert.equal(await readSave("save=>save.wild.culinary.learned.includes('barnaby-hearth')"),true);
+  await loadKitchen(`
+    saved.x=151;saved.y=222;saved.wild.region=4;
+    saved.wild.progression.xp.Cooking=10000000;
+    (saved.wild.fishBag??={})['099-abyssal-river-kraken-eel']=2;
+    (saved.wild.fishCaught??={})['099-abyssal-river-kraken-eel']=2;
+    saved.wild.culinary.produce['crop:pumpkin']=8;
+    saved.wild.culinary.produce['crop:wheat']=8;
+    saved.wild.culinary.readyAt=0;
+  `);
+  await openCookbook();
+  await clickLabel('.orc-cookbook nav button','Recipes');
+  await queryRecipe('feast beneath the river');
+  await click('.orc-cookbook-details button');
+  await click('.orc-cookbook-details button');
+  assert.equal(await readSave("save=>save.wild.culinary.meals['meal-beneath-river']"),2);
+  assert.equal(await readSave("save=>save.wild.fishBag['099-abyssal-river-kraken-eel']"),0);
+  assert.equal(await readSave("save=>save.wild.fishCaught['099-abyssal-river-kraken-eel']"),2);
+  await clickLabel('.orc-cookbook nav button','Packed meals');
+  await clickLabel('.orc-cookbook-details button','Eat serving');
+  assert.equal(await evaluate("document.querySelector('.orc-cookbook-details button').disabled"),true);
+  await waitFor("!document.querySelector('.orc-cookbook-details button').disabled");
+  await clickLabel('.orc-cookbook-details button','Eat serving');
+  assert.deepEqual(await readSave("save=>save.wild.culinary.legacies"),['meal-beneath-river']);
+  await close();
+  assert.equal(await evaluate("document.querySelector('[data-vital=health] progress').max"),101);
+  assert.deepEqual(errors,[]);
+  console.log('PASS mythical cooking, serving cooldown and one-time reward');
+  console.log('PASS 200 recipes, cooking, experimentation, meal expiration after reload, Chronicle, mobile cookbook and merchant recipes');
+
 } finally {
   await send('Target.disposeBrowserContext', {browserContextId});
   socket.close();

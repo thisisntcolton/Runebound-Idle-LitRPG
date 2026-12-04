@@ -217,10 +217,11 @@ export class ResponsiveUIManager {
    bar.max = max;
    bar.setAttribute('aria-label', label);
    bar.style.width = '100%';
-   const update = (next: number) => {
-    const caption = `${label}: ${next}/${max}`;
+   const update = (next: number, limit=max) => {
+    if(bar.max!==limit)bar.max=limit;
+    const caption = `${label}: ${next}/${limit}`;
     if (text.textContent !== caption) text.textContent = caption;
-    bar.value = Math.min(next, max);
+    bar.value = Math.min(next,limit);
    };
    update(value);
    wrap.append(text, bar);

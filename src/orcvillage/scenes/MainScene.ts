@@ -366,7 +366,7 @@ export class MainScene extends Phaser.Scene {
   if(tab===0){
    ui.section('overview',()=>{
    ui.characterPortrait();ui.note('Gruk • Blackroot clan');
-   const meters=[ui.progress('Health',Math.ceil(this.wild.health),100),ui.progress('Stamina',Math.ceil(this.wild.stamina??100),100),ui.progress('Food',Math.ceil(this.wild.hunger),100),ui.progress('Water',Math.ceil(this.wild.thirst),100)];const updateMeters=()=>{const values=[this.wild.health,this.wild.stamina??100,this.wild.hunger,this.wild.thirst];meters.forEach((update,i)=>update(Math.ceil(values[i])));};this.events.on('update',updateMeters);ui.token.once('destroy',()=>this.events.off('update',updateMeters));
+   const caps=this.foodCaps();const meters=[ui.progress('Health',Math.ceil(this.wild.health),caps.health),ui.progress('Stamina',Math.ceil(this.wild.stamina??100),caps.stamina),ui.progress('Food',Math.ceil(this.wild.hunger),100),ui.progress('Water',Math.ceil(this.wild.thirst),100)];const updateMeters=()=>{const values=[this.wild.health,this.wild.stamina??100,this.wild.hunger,this.wild.thirst];const limits=this.foodCaps();meters.forEach((update,i)=>update(Math.ceil(values[i]),i===0?limits.health:i===1?limits.stamina:100));};this.events.on('update',updateMeters);ui.token.once('destroy',()=>this.events.off('update',updateMeters));
    ui.note(`Armor ${armor(p)} • Weapon damage ${p.equipped.weapon?weapon(p).damage:Math.max(5,this.player.axeLevel*2)}`);
    ui.note(`Era ${p.era}: ${['Age of Ashes','Age of Settlement','Age of Iron'][p.era-1]}`);
    ui.note(`Axe level ${this.player.axeLevel} • Pickaxe ${this.player.pickaxeLevel?'level '+this.player.pickaxeLevel:'not owned'}`);
