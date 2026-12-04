@@ -2,10 +2,12 @@ import Phaser from 'phaser';
 import { MainScene } from './scenes/MainScene';
 import './style.css';
 import './mobile.css';
+import './desktop.css';
 import { installMobilePreferences } from './ui/MobilePreferences';
 import { installSettingsPosition } from './ui/SettingsPosition';
 import { ViewportHeight } from './ui/ViewportHeight';
 import { resizeGameToParent } from './ui/ResizeGame';
+import { isMobileLayout } from './ui/DesktopHud';
 
 const parent = document.getElementById('game')!;
 const viewportHeight = new ViewportHeight();
@@ -55,4 +57,15 @@ const gameplayTarget=(target:EventTarget|null)=>target instanceof Element && !!t
 const suppress=(event:Event)=>{if(gameplayTarget(event.target))event.preventDefault();};
 document.addEventListener('selectstart',suppress);
 document.addEventListener('contextmenu',suppress);
-game.events.once(Phaser.Core.Events.DESTROY,()=>{document.removeEventListener('selectstart',suppress);document.removeEventListener('contextmenu',suppress);});
+// Phaser also listens for presses on window. Keep desktop DOM controls out of world hit tests.
+const isolateDesktopPress = (event: Event) => {
+  if (!isMobileLayout() && event.target !== game.canvas) event.stopPropagation();
+};
+document.addEventListener('mousedown', isolateDesktopPress);
+document.addEventListener('touchstart', isolateDesktopPress);
+game.events.once(Phaser.Core.Events.DESTROY,()=>{
+  document.removeEventListener('selectstart',suppress);
+  document.removeEventListener('contextmenu',suppress);
+  document.removeEventListener('mousedown',isolateDesktopPress);
+  document.removeEventListener('touchstart',isolateDesktopPress);
+});

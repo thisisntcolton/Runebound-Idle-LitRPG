@@ -1,0 +1,230 @@
+const artwork = import.meta.env.BASE_URL + 'assets/blackroot/ui/';
+
+export function uiArt(filename: string) {
+  return artwork + filename;
+}
+
+export const isMobileLayout = () => document.body.classList.contains('orc-mobile');
+
+export function illustration(filename: string) {
+  const image = document.createElement('img');
+  image.src = uiArt(filename);
+  image.alt = '';
+  image.draggable = false;
+  return image;
+}
+
+function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
+  const el = document.createElement(tag);
+  el.className = className;
+  if (text) el.textContent = text;
+  return el;
+}
+
+const resources = [
+  ['Wood', 'icon-wood.png'], ['Stone', 'icon-stone.png'], ['Iron', 'icon-iron.png'],
+  ['Food', 'icon-food.png'], ['Gold', 'icon-coin.png'],
+] as const;
+
+const meters = [['Health', 'health'], ['Stamina', 'stamina'], ['Hunger', 'hunger'], ['Thirst', 'thirst']] as const;
+
+const destinations = [
+  ['inventory', 'Inventory', 'icon-bag.png'],
+  ['character', 'Character', 'gruk-portrait.png'],
+  ['skills', 'Skills', 'menus/skill-combat.png'],
+  ['crafting', 'Crafting', 'icon-craft.png'],
+  ['construction', 'Construction', 'icon-build.png'],
+  ['village', 'Village', 'icon-tribe.png'],
+  ['quests', 'Quests', 'icon-story.png'],
+  ['chronicle', 'Chronicle', 'menus/skill-farming.png'],
+] as const;
+
+export type DesktopDestination = typeof destinations[number][0];
+export type DesktopActions = Record<DesktopDestination | 'eat' | 'drink' | 'rest', () => void>;
+
+export interface DesktopHudState {
+  quest: string;
+  goals: string;
+  food: number;
+  water: number;
+  gold: number;
+  carried: readonly number[];
+  stored: readonly number[];
+  vitals: readonly number[];
+  day: number;
+  time: string;
+  night: boolean;
+  combat: boolean;
+  effect: string;
+  home: boolean;
+  inventoryUnlocked: boolean;
+  rest: boolean;
+  context: string;
+  contextIcon: string;
+  fishing: string;
+  notice: string;
+}
+
+const actionIcons: Record<string, string> = {
+  attack: 'icon-attack.png', fish: 'icon-fish.png', mine: 'icon-mine.png',
+  chop: 'icon-chop.png', build: 'icon-build.png', harvest: 'icon-food.png',
+};
+
+function setText(el: HTMLElement, text: string) {
+  if (el.textContent !== text) el.textContent = text;
+}
+
+function control(label: string, icon: string, action: () => void, shortcut?: string) {
+  const button = element('button', 'orc-desktop-button');
+  button.type = 'button';
+  button.append(illustration(icon), element('span', '', label));
+  if (shortcut) button.append(element('kbd', '', shortcut));
+  button.onclick = action;
+  return button;
+}
+
+export class DesktopHud {
+  private root = element('div', 'orc-desktop-hud');
+  private amount = resources.map(([label, icon]) => {
+    const entry = element('div', 'orc-desktop-resource');
+    const count = element('strong', '', '0');
+    entry.append(illustration(icon), element('span', '', label), count);
+    return {entry, count};
+  });
+  private vitals = meters.map(([label, id]) => {
+    const meter = element('div', 'orc-desktop-meter');
+    meter.dataset.vital = id;
+    const bar = document.createElement('progress');
+    bar.max = 100;
+    bar.setAttribute('aria-label', label);
+    const value = element('span', '', '0');
+    meter.append(element('span', '', label), bar, value);
+    return {meter, bar, value};
+  });
+  private quest = element('details', 'orc-desktop-quest orc-desktop-frame');
+  private questTitle = element('strong', '');
+  private questGoals = element('p', '');
+  private questProgress = element('div', 'orc-desktop-quest-progress');
+  private clock = element('span', 'orc-desktop-clock');
+  private effects = element('div', 'orc-desktop-effects');
+  private prompt = element('div', 'orc-desktop-prompt orc-desktop-frame');
+  private promptText = element('span', '');
+  private promptKey = element('kbd', '', 'Space');
+  private promptIcon = illustration('icon-interact.png');
+  private notice = element('div', 'orc-desktop-notice orc-desktop-frame');
+  private dock = element('nav', 'orc-desktop-dock orc-desktop-frame');
+  private player = element('section', 'orc-desktop-player orc-desktop-frame');
+  private supplies: HTMLButtonElement[];
+  private buttons: Map<DesktopDestination, HTMLButtonElement>;
+  private lastQuest = '';
+  private lastNotice = '';
+
+  constructor(actions: DesktopActions) {
+    const portrait = control('Gruk', 'gruk-portrait.png', actions.character);
+    portrait.classList.add('orc-desktop-portrait');
+    portrait.title = 'Open character sheet';
+    this.player.setAttribute('aria-label', 'Gruk and survival');
+    const grid = element('div', 'orc-desktop-vitals');
+    grid.append(...this.vitals.map(({meter}) => meter));
+    const supplies = element('div', 'orc-desktop-supplies');
+    this.supplies = [
+      control('Eat', 'icon-eat.png', actions.eat, 'F'),
+      control('Drink', 'icon-drink.png', actions.drink),
+      control('Rest', 'icon-interact.png', actions.rest),
+    ];
+    supplies.append(...this.supplies);
+    this.player.append(portrait, grid, this.effects, supplies);
+
+    const stock = element('section', 'orc-desktop-stock orc-desktop-frame');
+    stock.setAttribute('aria-label', 'Carried resources and gold');
+    stock.append(...this.amount.map(({entry}) => entry));
+
+    const summary = element('summary', '');
+    summary.append(element('span', '', 'Active quest'), this.questTitle);
+    const journal = control('Open journal', 'icon-story.png', actions.quests);
+    this.quest.open = true;
+    this.quest.append(summary, this.questGoals, this.questProgress, journal);
+    this.prompt.append(this.promptIcon, this.promptText, this.promptKey);
+    this.notice.setAttribute('role', 'status');
+    this.notice.hidden = true;
+    this.dock.setAttribute('aria-label', 'Game navigation');
+    this.buttons = new Map(destinations.map(([id, label, icon]) => {
+      const button = control(label, icon, actions[id], id === 'village' ? 'E' : undefined);
+      button.dataset.destination = id;
+      button.title = label;
+      this.dock.append(button);
+      return [id, button];
+    }));
+    this.root.append(this.player, stock, this.quest, this.notice, this.prompt, this.dock);
+    document.getElementById('orc-region')?.after(this.clock);
+    document.body.append(this.root);
+  }
+
+  destroy() {
+    this.root.remove();
+    this.clock.remove();
+  }
+
+  setDialog(destination?: DesktopDestination | 'other') {
+    const opened = destination !== undefined;
+    this.root.classList.toggle('has-dialog', opened);
+    this.root.inert = opened;
+    for (const [id, button] of this.buttons) button.setAttribute('aria-pressed', String(id === destination));
+  }
+
+  update(state: DesktopHudState) {
+    for (const [i, {entry, count}] of this.amount.entries()) {
+      const label = resources[i][0];
+      const value = i === 4 ? state.gold : state.carried[i];
+      setText(count, value.toLocaleString());
+      entry.title = i === 4 ? `Gold: ${value.toLocaleString()}` : `${label} carried: ${value.toLocaleString()} · Stored in Blackroot: ${state.stored[i].toLocaleString()}`;
+    }
+    for (const [i, {meter, bar, value}] of this.vitals.entries()) {
+      const current = Math.ceil(state.vitals[i]);
+      if (bar.value !== current) bar.value = current;
+      meter.classList.toggle('is-low', current < 25);
+      setText(value, String(current));
+    }
+    setText(this.clock, `${state.night ? '☾' : '☀'}  Day ${state.day} · ${state.time}`);
+    setText(this.effects, [state.combat && 'In combat', state.effect].filter(Boolean).join(' · '));
+    this.effects.hidden = !this.effects.textContent;
+    for (const [i, amount] of [state.food, state.water].entries()) {
+      setText(this.supplies[i].querySelector('span')!, `${i ? 'Drink' : 'Eat'} ${amount}`);
+      this.supplies[i].disabled = !amount || state.combat;
+    }
+    this.supplies[2].hidden = !state.rest;
+    this.supplies[2].disabled = state.combat;
+    for (const id of ['crafting', 'construction', 'village', 'chronicle'] as const) {
+      const button = this.buttons.get(id)!;
+      button.disabled = !state.home;
+      button.title = state.home ? button.querySelector('span')!.textContent! : 'Available in Blackroot';
+    }
+    const bag = this.buttons.get('inventory')!;
+    bag.disabled = !state.inventoryUnlocked;
+    bag.title = bag.disabled ? 'Build the wooden chest to unlock inventory' : 'Inventory';
+
+    setText(this.questTitle, state.quest);
+    if (this.lastQuest !== state.goals) {
+      this.lastQuest = state.goals;
+      this.questGoals.textContent = state.goals;
+      this.questProgress.replaceChildren();
+      for (const match of state.goals.matchAll(/(\d+)\s*\/\s*([1-9]\d*)/g)) {
+        const bar = document.createElement('progress');
+        bar.max = Number(match[2]);
+        bar.value = Number(match[1]);
+        bar.setAttribute('aria-label', `Objective progress ${match[0]}`);
+        this.questProgress.append(bar);
+      }
+    }
+    this.prompt.hidden = !state.fishing && state.context === '—';
+    this.promptKey.hidden = !!state.fishing;
+    const icon = uiArt(actionIcons[state.contextIcon] ?? 'icon-interact.png');
+    if (this.promptIcon.getAttribute('src') !== icon) this.promptIcon.src = icon;
+    setText(this.promptText, state.fishing || state.context);
+    if (state.notice !== this.lastNotice) {
+      this.lastNotice = state.notice;
+      this.notice.hidden = !state.notice;
+      this.notice.textContent = state.notice;
+    }
+  }
+}
