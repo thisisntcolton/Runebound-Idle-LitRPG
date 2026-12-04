@@ -54,6 +54,7 @@ export interface DesktopHudState {
   carried: readonly number[];
   stored: readonly number[];
   vitals: readonly number[];
+  caps?:readonly number[];
   day: number;
   time: string;
   night: boolean;
@@ -223,8 +224,10 @@ export class DesktopHud {
     }
     for (const [i, {meter, bar, value}] of this.vitals.entries()) {
       const current = Math.ceil(state.vitals[i]);
+      const max=state.caps?.[i]??100;
+      if(bar.max!==max)bar.max=max;
       if (bar.value !== current) bar.value = current;
-      meter.classList.toggle('is-low', current < 25);
+      meter.classList.toggle('is-low', current < max*.25);
       setText(value, String(current));
     }
     setText(this.clock, `${state.night ? '☾' : '☀'}  Day ${state.day} · ${state.time}`);

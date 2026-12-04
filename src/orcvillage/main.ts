@@ -4,6 +4,7 @@ import './style.css';
 import './mobile.css';
 import './desktop.css';
 import './desktop-polish.css';
+import './cookbook.css';
 import { installDesktopPreferences } from './ui/DesktopPreferences';
 import { installDesktopTooltip } from './ui/DesktopTooltip';
 import { installMobilePreferences } from './ui/MobilePreferences';

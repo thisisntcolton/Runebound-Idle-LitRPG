@@ -1,0 +1,45 @@
+.orc-cookbook {
+ display:grid;
+ grid-template-columns:minmax(185px,43%) minmax(0,1fr);
+ gap:7px 12px;
+ align-items:start;
+}
+.orc-cookbook > :is(.orc-cookbook-stats,.orc-cookbook-milestone,nav,.orc-cookbook-filters,.orc-cookbook-feedback) { grid-column:1 / -1; }
+.orc-cookbook-stats { color:#f1cb83 !important; font:700 1.08em Georgia,serif; }
+.orc-cookbook-filters { display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; }
+.orc-cookbook-filters label { display:inline-flex; align-items:center; gap:4px; min-width:0; }
+.orc-cookbook-filters :is(input,select) { max-width:100%; padding:6px; border:1px solid #a17649; border-radius:3px; background:#281b14; color:#fff0ca; font:inherit; color-scheme:dark; }
+.orc-cookbook-filters input { width:min(100%,24ch); }
+.orc-cookbook-feedback:empty { display:none; }
+.orc-cookbook-feedback { padding:6px 8px; border-left:2px solid #c99552; }
+.orc-cookbook-list {
+ max-height:clamp(150px,47vh,580px);
+ overflow:auto;
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+ scrollbar-color:#9d6936 #231710;
+ padding:3px 4px;
+}
+.orc-cookbook-list button { display:flex; flex:none; justify-content:space-between; align-items:center; gap:8px; text-align:left; }
+.orc-cookbook-list button strong { color:var(--orc-rarity,#ffe5b0); }
+.orc-cookbook-list button small { color:#e1cba3; font-size:.8em; }
+.orc-cookbook-details {
+ padding:12px;
+ border:1px solid #8a6039;
+ background:linear-gradient(#281b13b9,#21160fdf),url('/assets/blackroot/ui/menus/texture-leather.png') center/cover;
+ border-radius:4px;
+ overflow-wrap:anywhere;
+ min-width:0;
+}
+.orc-cookbook-details h3 { margin-top:4px; color:var(--orc-rarity,#ffe5b0) !important; font:700 1.28em Georgia,serif; }
+.orc-cookbook-art { float:right; width:clamp(45px,8vw,108px); height:auto; margin:0 0 6px 8px; }
+.orc-cookbook-ingredients { padding-left:18px; margin:8px 0; }
+.orc-cookbook-ingredients .is-short { color:#ffb593; }
+body.orc-mobile .orc-cookbook,.orc-menu-section[data-layout=cookbook-link] { display:contents; }
+body.orc-mobile .orc-cookbook-list { max-height:28dvh; }
+body.orc-mobile .orc-cookbook-details { margin-top:7px; }
+@media (max-width:650px) {
+ .orc-cookbook { grid-template-columns:1fr; }
+ .orc-cookbook-list { max-height:25dvh; }
+}
