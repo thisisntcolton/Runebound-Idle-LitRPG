@@ -1,10 +1,10 @@
 ﻿/** Village barriers are authored separately from their appearance. Gaps at the cardinal roads remain open. */
 export interface Rect {x:number;y:number;width:number;height:number}
 export const palisade:Rect[]=[
- {x:19,y:115,width:9,height:350},{x:19,y:555,width:9,height:350},
- {x:692,y:115,width:9,height:350},{x:692,y:555,width:9,height:350},
- {x:25,y:102,width:280,height:9},{x:415,y:102,width:280,height:9},
- {x:25,y:925,width:280,height:9},{x:415,y:925,width:280,height:9}
+ {x:19,y:102,width:9,height:370},{x:19,y:548,width:9,height:386},
+ {x:692,y:102,width:9,height:370},{x:692,y:548,width:9,height:386},
+ {x:19,y:102,width:303,height:9},{x:398,y:102,width:303,height:9},
+ {x:19,y:925,width:303,height:9},{x:398,y:925,width:303,height:9}
 ];
 export function inRect(x:number,y:number,r:Rect){return x>=r.x&&x<=r.x+r.width&&y>=r.y&&y<=r.y+r.height;}
 export function villageBarrierBlocked(x:number,y:number,fortified:boolean){return fortified&&palisade.some(r=>inRect(x,y,r));}
@@ -12,12 +12,17 @@ export function villageBarrierBlocked(x:number,y:number,fortified:boolean){retur
 export function safeVillagePosition(x:number,y:number,blocked:(x:number,y:number)=>boolean){
  x=Math.max(17,Math.min(703,x));y=Math.max(101,Math.min(936,y));
  if(!blocked(x,y))return {x,y};
- for(let r=2;r<=1000;r+=2)for(let dy=-r;dy<=r;dy+=2)for(const dx of [-r,r]){const nx=x+dx,ny=y+dy;if(nx>=17&&nx<=703&&ny>=101&&ny<=936&&!blocked(nx,ny))return {x:nx,y:ny};}
- for(let r=2;r<=1000;r+=2)for(let dx=-r+2;dx<r;dx+=2)for(const dy of [-r,r]){const nx=x+dx,ny=y+dy;if(nx>=17&&nx<=703&&ny>=101&&ny<=936&&!blocked(nx,ny))return {x:nx,y:ny};}
+ const available=(dx:number,dy:number)=>{const nx=x+dx,ny=y+dy;return nx>=17&&nx<=703&&ny>=101&&ny<=936&&!blocked(nx,ny)?{x:nx,y:ny}:undefined;};
+ for(let r=2;r<=840;r+=2){
+  for(let d=-r;d<=r;d+=2){
+   const found=available(-r,d)??available(r,d)??available(d,-r)??available(d,r);
+   if(found)return found;
+  }
+ }
  return {x:360,y:450};
 }
 export type GateId='north'|'south'|'west'|'east';
-export const gates:Record<GateId,Rect>={north:{x:339,y:100,width:42,height:9},south:{x:339,y:925,width:42,height:9},west:{x:17,y:489,width:9,height:42},east:{x:694,y:489,width:9,height:42}};
+export const gates:Record<GateId,Rect>={north:{x:322,y:102,width:76,height:9},south:{x:322,y:925,width:76,height:9},west:{x:19,y:472,width:9,height:76},east:{x:692,y:472,width:9,height:76}};
 export function nearbyGate(x:number,y:number):GateId|undefined {
  return (Object.keys(gates) as GateId[]).find(id=>{const r=gates[id];return Math.hypot(x-(r.x+r.width/2),y-(r.y+r.height/2))<32;});
 }

@@ -1,6 +1,7 @@
 ﻿import type {Building} from './Economy';
 /** Stable plot identity prevents existing buildings from moving when construction order differs. */
 export const VILLAGE={width:720,height:890,top:65,left:16,right:704,north:100,south:937,centerX:360,centerY:510,offsetX:180,offsetY:220} as const;
+export const villageCommons={fire:{x:360,y:410},stock:{x:415,y:375},visitor:{x:298,y:438},urga:{x:317,y:396}} as const;
 export const villageProductionPlots:Record<Exclude<Building,'hut'|'chest'>,{x:number;y:number;district:'industrial'|'civic'|'agricultural'}>={
  yard:{x:490,y:300,district:'industrial'},mill:{x:570,y:300,district:'industrial'},quarry:{x:650,y:300,district:'industrial'},
  smith:{x:490,y:380,district:'industrial'},stockpile:{x:570,y:380,district:'industrial'},farm:{x:580,y:570,district:'agricultural'},
