@@ -1,5 +1,6 @@
 import {joystickVector} from './JoystickMath';
-﻿import {ResponsiveUIManager} from './ResponsiveUIManager';
+import {floatingJoystickPosition} from './MobileControls';
+import type {ResponsiveUIManager} from './ResponsiveUIManager';
 import Phaser from 'phaser';
 
 export class Joystick {
@@ -16,7 +17,16 @@ export class Joystick {
   const move=(e:PointerEvent)=>{if(e.pointerId!==this.pointer)return;e.preventDefault();const r=base.getBoundingClientRect(),radius=r.width*.34,dx=(e.clientX-r.left-r.width/2)/radius,dy=(e.clientY-r.top-r.height/2)/radius;const v=joystickVector(dx,dy,document.body.classList.contains('orc-mobile')?Number(document.documentElement.dataset.orcDeadZone??12)/100:0);this.vector.set(v.x,v.y);base.style.setProperty('--jx',`${this.vector.x*radius}px`);base.style.setProperty('--jy',`${this.vector.y*radius}px`);};
   const begin=(e:PointerEvent,target:HTMLElement)=>{if(!this.visible||this.pointer!==null)return;this.pointer=e.pointerId;this.capture=target;target.setPointerCapture(e.pointerId);move(e);};
   const fixed=(e:PointerEvent)=>{if(document.body.classList.contains('orc-mobile')&&document.documentElement.dataset.orcJoystick==='floating')return;e.preventDefault();begin(e,base);};
-  const floating=(e:PointerEvent)=>{if(!document.body.classList.contains('orc-mobile')||document.querySelector('.orc-settings[open],.orc-management,dialog[open]')||e.pointerType!=='touch'||document.documentElement.dataset.orcJoystick!=='floating'||!this.visible||this.pointer!==null)return;const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const cx=Number(document.documentElement.dataset.orcJoyX??.16)*r.width,cy=Number(document.documentElement.dataset.orcJoyY??.75)*r.height;if(Math.abs(x-cx)>r.width*.23||Math.abs(y-cy)>r.height*.28)return;if(s.input.hitTestPointer(s.input.activePointer).length)return;e.preventDefault();const gr=game.getBoundingClientRect(),size=base.getBoundingClientRect(),left=Math.max(0,Math.min(gr.width-size.width,e.clientX-gr.left-size.width/2)),top=Math.max(0,Math.min(gr.height-size.height,e.clientY-gr.top-size.height/2));base.style.left=`${left}px`;base.style.top=`${top}px`;base.style.bottom='auto';base.classList.add('orc-joystick-active');begin(e,canvas);};
+  const floating=(e:PointerEvent)=>{
+   if(!document.body.classList.contains('orc-mobile')||document.querySelector('.orc-settings[open],.orc-management,dialog[open]')||e.pointerType!=='touch'||document.documentElement.dataset.orcJoystick!=='floating'||!this.visible||this.pointer!==null)return;
+   const r=canvas.getBoundingClientRect(),size=base.getBoundingClientRect();
+   if(Math.abs(e.clientX-size.left-size.width/2)>r.width*.23||Math.abs(e.clientY-size.top-size.height/2)>r.height*.28)return;
+   if(s.input.hitTestPointer(s.input.activePointer).length)return;
+   const position=floatingJoystickPosition(canvas,e.clientX,e.clientY,size.width);
+   if(!position)return;
+   e.preventDefault();base.style.left=position.left+'px';base.style.top=position.top+'px';
+   base.classList.add('orc-joystick-active');begin(e,canvas);
+  };
   const end=(e:PointerEvent)=>{if(e.pointerId===this.pointer)this.reset();};
   base.addEventListener('pointerdown',fixed);canvas.addEventListener('pointerdown',floating);
   for(const el of [base,canvas] as HTMLElement[]){el.addEventListener('pointermove',move);el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);}

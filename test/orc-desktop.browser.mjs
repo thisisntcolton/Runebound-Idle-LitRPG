@@ -578,6 +578,110 @@ try {
   assert.deepEqual(errors,[]);
   console.log('PASS mobile touch entry and exit in the expanded residential district');
 
+  const setInsets=async (top,right,bottom,left)=>evaluate(`(() => {
+   for(const [edge,value] of Object.entries(${JSON.stringify({top,right,bottom,left})}))
+    document.documentElement.style.setProperty('--orc-inset-'+edge,value+'px');
+   window.dispatchEvent(new Event('orientationchange'));
+  })()`);
+  const verifyMobileHud=async (safe,viewport)=>{
+   const elements=['#orc-header','.orc-quest-card','.orc-status','.orc-character-trigger','[data-consume=eat]','[data-consume=drink]','.orc-joystick','.orc-action','.orc-game-nav'];
+   const safeBox={left:Math.max(safe.left,viewport.left),top:Math.max(safe.top,viewport.top),
+    right:Math.min(viewport.right,viewport.layoutWidth-safe.right),bottom:Math.min(viewport.bottom,viewport.layoutHeight-safe.bottom)};
+   const boxExpected=JSON.stringify(safeBox);
+   await waitFor(`(() => {
+    const s=${boxExpected}, rects=${JSON.stringify(elements)}.map(selector=>document.querySelector(selector)?.getBoundingClientRect());
+    const inside=r=>r && r.width>0 && r.height>0 && r.left>=s.left-1&&r.top>=s.top-1&&r.right<=s.right+1&&r.bottom<=s.bottom+1;
+    const separate=(a,b)=>a.right<=b.left+.5||a.left>=b.right-.5||a.bottom<=b.top+.5||a.top>=b.bottom-.5;
+    return rects.every(inside)&&rects.every((a,i)=>rects.slice(i+1).every((b,j)=>(i===2&&j===0)||separate(a,b)));
+   })()`);
+   const canvas=await bounds('#game canvas');
+   for (const edge of ['left','top','right','bottom']) assert.ok(Math.abs(canvas[edge]-viewport[edge])<2,'canvas '+edge);
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('.orc-game-nav button:not([hidden])')].map(b=>b.textContent)"),['Bag','Skills','Build','Story','Village']);
+   assert.equal(await evaluate("getComputedStyle(document.querySelector('.orc-character-trigger')).backgroundImage"),'none');
+   assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-consume=eat]')).backgroundImage.includes('icon-eat.png')"),true);
+  };
+  const fullViewport=(width,height)=>({left:0,top:0,right:width,bottom:height,layoutWidth:width,layoutHeight:height});
+  await evaluate(`(() => {
+   Object.defineProperty(navigator,'standalone',{configurable:true,value:true});
+   const prefs=JSON.parse(localStorage.getItem('orc-display-preferences')||'{}');
+   const crowded={joystick:{x:.98,y:.08,size:144},action:{x:.98,y:.08,size:104},opacity:85,hand:'left'};
+   localStorage.setItem('orc-display-preferences',JSON.stringify({...prefs,mode:'Auto',joystick:'fixed',layouts:{
+    compactPortrait:crowded,expandedPortrait:crowded,expandedLandscape:crowded
+   }}));
+  })()`);
+  const inject=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
+   Object.defineProperty(navigator,'standalone',{configurable:true,value:true});
+   const saved=JSON.parse(localStorage.getItem('${saveKey}'));
+   saved.wild.water=3;saved.wild.thirst=40;saved.wild.drinkReadyAt=0;saved.wild.combatUntil=0;
+   localStorage.setItem('${saveKey}',JSON.stringify(saved));
+  }`});
+  await cdp('Page.reload');
+  await waitFor("document.documentElement.dataset.orcJoystick==='fixed' && document.querySelector('.orc-game-nav')");
+  await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:inject.identifier});
+  const preferences=await evaluate("localStorage.getItem('orc-display-preferences')");
+  for(const [w,h,safe] of [
+   [390,844,{top:47,right:0,bottom:34,left:0}],
+   [844,390,{top:0,right:58,bottom:21,left:58}],
+   [667,320,{top:0,right:38,bottom:15,left:38}],
+   [280,653,{top:28,right:0,bottom:20,left:0}],
+   [720,900,{top:25,right:0,bottom:24,left:0}],
+   [1050,940,{top:25,right:0,bottom:24,left:0}],
+  ]){
+   await resize(w,h,true);
+   await setInsets(safe.top,safe.right,safe.bottom,safe.left);
+   await verifyMobileHud(safe,fullViewport(w,h));
+  }
+  assert.equal(await evaluate("localStorage.getItem('orc-display-preferences')"),preferences);
+  await resize(844,390,true);
+  await cdp('Emulation.setDeviceMetricsOverride',{width:844,height:390,deviceScaleFactor:3,mobile:true});
+  await waitFor('devicePixelRatio===3');
+  const edge={top:0,right:58,bottom:21,left:58};
+  await setInsets(edge.top,edge.right,edge.bottom,edge.left);
+  await evaluate(`(() => {
+   for(const [key,value] of Object.entries({width:810,offsetLeft:13,offsetTop:4,height:374}))
+    Object.defineProperty(visualViewport,key,{value,configurable:true});
+   window.dispatchEvent(new Event('pageshow'));
+  })()`);
+  await waitFor("document.querySelector('#game canvas').getBoundingClientRect().left===13");
+  await verifyMobileHud(edge,{left:13,top:4,right:823,bottom:378,layoutWidth:844,layoutHeight:390});
+  await evaluate(`(() => {
+   for(const key of ['width','offsetLeft','offsetTop','height'])delete visualViewport[key];
+   window.dispatchEvent(new Event('pageshow'));
+  })()`);
+  await waitFor("document.querySelector('#game canvas').getBoundingClientRect().left===0");
+  const beforeFood=await readSave('save=>save.inventory.food');
+  await tap('[data-consume=eat]');
+  assert.equal(await readSave('save=>save.inventory.food'),beforeFood-1);
+  await tap('[data-consume=drink]');
+  assert.equal(await readSave('save=>save.wild.water'),2);
+  const fixedJoy=await bounds('.orc-joystick');
+  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:fixedJoy.left+fixedJoy.width*.7,y:fixedJoy.top+fixedJoy.height/2}]});
+  await waitFor("parseFloat(document.querySelector('.orc-joystick').style.getPropertyValue('--jx'))>0");
+  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await waitFor("document.querySelector('.orc-joystick').style.getPropertyValue('--jx')==='0px'");
+  await tap('#orc-header .orc-settings summary');
+  await evaluate(`(() => {
+   const mode=document.querySelector('[aria-label="Joystick mode"]');
+   mode.value='floating';mode.dispatchEvent(new Event('change'));
+   document.querySelector('.orc-settings').open=false;
+  })()`);
+  await waitFor("document.documentElement.dataset.orcJoystick==='floating'");
+  const joy=await bounds('.orc-joystick');
+  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:joy.left+joy.width/2,y:joy.top+joy.height/2}]});
+  await waitFor("document.querySelector('.orc-joystick').classList.contains('orc-joystick-active')");
+  await evaluate("Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'))");
+  await waitFor("!document.querySelector('.orc-joystick').classList.contains('orc-joystick-active')");
+  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await evaluate("delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('pageshow'))");
+  await verifyMobileHud(edge,fullViewport(844,390));
+  await tap('#orc-header .orc-settings summary');
+  await clickLabel('.orc-display-settings button','Edit Control Layout');
+  await waitFor("getComputedStyle(document.querySelector('.orc-joystick')).pointerEvents==='auto'");
+  await clickLabel('.orc-layout-toolbar button','Cancel');
+  await tap('.orc-game-nav .orc-inventory');
+  await waitFor("document.querySelector('.orc-management nav [aria-pressed=true]')?.textContent==='Inventory'");
+  assert.deepEqual(errors,[]);
+  console.log('PASS simulated iOS standalone, safe-area canvas and HUD, saved controls, rotation, resume and Bag navigation');
 
 } finally {
   await send('Target.disposeBrowserContext', {browserContextId});

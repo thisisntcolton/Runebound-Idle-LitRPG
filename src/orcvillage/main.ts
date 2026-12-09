@@ -9,7 +9,7 @@ import { installDesktopPreferences } from './ui/DesktopPreferences';
 import { installDesktopTooltip } from './ui/DesktopTooltip';
 import { installMobilePreferences } from './ui/MobilePreferences';
 import { installSettingsPosition } from './ui/SettingsPosition';
-import { ViewportHeight } from './ui/ViewportHeight';
+import { mobileViewport, ViewportHeight } from './ui/ViewportHeight';
 import { resizeGameToParent } from './ui/ResizeGame';
 
 const parent = document.getElementById('game')!;
@@ -19,6 +19,16 @@ function measureViewport() {
   const viewport = window.visualViewport;
   const result = viewportHeight.measure(window.innerWidth,window.innerHeight,viewport?.height,viewport?.scale,performance.now());
   if(result.height>0)document.documentElement.style.setProperty('--orc-visible-height', `${result.height}px`);
+  if (window.innerWidth>0 && window.innerHeight>0 && result.height>0) {
+    const box=mobileViewport(window.innerWidth,window.innerHeight,result.height,viewport??undefined);
+    const style=document.documentElement.style;
+    style.setProperty('--orc-mobile-left',`${box.left}px`);
+    style.setProperty('--orc-mobile-top',`${box.top}px`);
+    style.setProperty('--orc-mobile-width',`${box.width}px`);
+    style.setProperty('--orc-mobile-height',`${box.height}px`);
+    style.setProperty('--orc-mobile-right-gap',`${window.innerWidth-box.left-box.width}px`);
+    style.setProperty('--orc-mobile-bottom-gap',`${window.innerHeight-box.top-box.height}px`);
+  }
   if(retryTimer)clearTimeout(retryTimer);
   retryTimer=result.retry?window.setTimeout(scheduleResize,260):0;
 }
@@ -40,13 +50,18 @@ function scheduleResize() {
     measureViewport();
     window.dispatchEvent(new Event('orc-layout-change'));
     resizeGameToParent(game,parent);
+    if (game.isBooted && document.body.classList.contains('orc-mobile')) game.scale.updateBounds();
   });
 }
 const observer = new ResizeObserver(scheduleResize);
 observer.observe(parent);
 window.addEventListener('resize', scheduleResize);
 window.addEventListener('orientationchange', scheduleResize);
+window.addEventListener('pageshow', scheduleResize);
+const resumeLayout = () => { if (!document.hidden) scheduleResize(); };
+document.addEventListener('visibilitychange', resumeLayout);
 window.visualViewport?.addEventListener('resize', scheduleResize);
+window.visualViewport?.addEventListener('scroll', scheduleResize);
 game.events.once(Phaser.Core.Events.DESTROY, () => {
   disposePreferences(); observer.disconnect(); cancelAnimationFrame(frame); if(retryTimer)clearTimeout(retryTimer);
   disposeSettingsPosition();
@@ -54,7 +69,10 @@ game.events.once(Phaser.Core.Events.DESTROY, () => {
   disposeDesktopTooltip();
   window.removeEventListener('resize', scheduleResize);
   window.removeEventListener('orientationchange', scheduleResize);
+  window.removeEventListener('pageshow', scheduleResize);
+  document.removeEventListener('visibilitychange', resumeLayout);
   window.visualViewport?.removeEventListener('resize', scheduleResize);
+  window.visualViewport?.removeEventListener('scroll', scheduleResize);
 });
 
 document.querySelector(".orc-tools")?.addEventListener("click",(event)=>{if (!(event.target instanceof HTMLButtonElement) || event.target.closest('.orc-desktop-preferences')) return;const settings=document.querySelector<HTMLDetailsElement>(".orc-settings");if(settings)settings.open=false;});

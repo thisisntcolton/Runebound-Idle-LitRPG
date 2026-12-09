@@ -11,4 +11,7 @@ assert.deepEqual(v.measure(844,390,390,1,470),{height:390,retry:false});
 assert.deepEqual(v.measure(844,0,0,1,480),{height:390,retry:false});
 assert.deepEqual(v.measure(844,390,undefined,1,490),{height:390,retry:false});
 assert.deepEqual(v.measure(844,390,190,2,500),{height:390,retry:false});
+assert.deepEqual(api.mobileViewport(844,390,365,{offsetLeft:31,offsetTop:12,width:793,scale:1}),{left:31,top:12,width:793,height:365});
+assert.deepEqual(api.mobileViewport(844,390,390,{offsetLeft:31,offsetTop:12,width:650,scale:2}),{left:0,top:0,width:844,height:390});
+assert.deepEqual(api.mobileViewport(390,844,844),{left:0,top:0,width:390,height:844});
 console.log('Viewport transient and stable resize assertions passed');
