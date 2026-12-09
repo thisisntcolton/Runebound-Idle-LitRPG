@@ -156,9 +156,15 @@ export class ResponsiveUIManager {
   });
 
   let parent: HTMLElement = content;
-  const note = (value: string) => {
+  const note = (value: string, portrait?: string) => {
    const line = document.createElement('p');
    line.textContent = value;
+   if(portrait){
+    const image=document.createElement('img');
+    image.className='orc-creature-portrait';
+    image.src=portrait;image.alt='';image.loading='lazy';
+    line.prepend(image);
+   }
    const skill = value.match(/^(Woodcutting|Mining|Hunting|Combat|Leatherworking|Smithing|Construction|Cooking|Fishing|Farming) .*Level /);
    if (skill) line.dataset.skill = skill[1].toLowerCase();
    parent.append(line);

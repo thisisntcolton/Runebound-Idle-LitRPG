@@ -1,0 +1,274 @@
+[
+  {
+    "name": "rabbit",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/rabbit.png"
+  },
+  {
+    "name": "red-fox",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/red-fox.png"
+  },
+  {
+    "name": "deer",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/deer.png"
+  },
+  {
+    "name": "wild-boar",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/wild-boar.png"
+  },
+  {
+    "name": "forest-wolf",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/forest-wolf.png"
+  },
+  {
+    "name": "giant-rat",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/giant-rat.png"
+  },
+  {
+    "name": "cave-spider",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/cave-spider.png"
+  },
+  {
+    "name": "giant-hornet",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/giant-hornet.png"
+  },
+  {
+    "name": "forest-slime",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/forest-slime.png"
+  },
+  {
+    "name": "young-treant",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/young-treant.png"
+  },
+  {
+    "name": "restless-skeleton",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/restless-skeleton.png"
+  },
+  {
+    "name": "goblin-scout",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "origin": [
+      0.5,
+      0.9375
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/goblin-scout.png"
+  },
+  {
+    "name": "bristleback",
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "origin": [
+      0.5,
+      0.9583333333333334
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/bristleback.png"
+  },
+  {
+    "name": "broodmother",
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "origin": [
+      0.5,
+      0.9583333333333334
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/broodmother.png"
+  },
+  {
+    "name": "copperback-guardian",
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "origin": [
+      0.5,
+      0.9583333333333334
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/copperback-guardian.png"
+  },
+  {
+    "name": "forgotten-sentinel",
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "origin": [
+      0.5,
+      0.9583333333333334
+    ],
+    "rows": [
+      "idle bob",
+      "movement bob",
+      "attack recoil"
+    ],
+    "frames": 4,
+    "animationQuality": "procedural pose offsets, not articulated gait",
+    "path": "creatures/forgotten-sentinel.png"
+  }
+]

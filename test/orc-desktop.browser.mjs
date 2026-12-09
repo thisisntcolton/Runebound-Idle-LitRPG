@@ -1,6 +1,6 @@
 // Start Vite and a local Chromium with remote debugging and an isolated profile first.
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -140,6 +140,19 @@ try {
       localStorage.setItem('${saveKey}', JSON.stringify(${JSON.stringify(fixture)}));
     }`,
   });
+  await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
+   window.blackrootAudioStarts=[];
+   const start=AudioBufferSourceNode.prototype.start;
+   AudioBufferSourceNode.prototype.start=function(...args){
+    if(this.buffer)window.blackrootAudioStarts.push({duration:this.buffer.duration,loop:this.loop,state:this.context.state});
+    return start.apply(this,args);
+   };
+  }`});
+  const heardAsset=async(file,loop=false)=>{
+   const wav=await readFile('public/assets/blackroot/beyond/audio/'+file+'.wav');
+   const duration=wav.readUInt32LE(40)/wav.readUInt32LE(28);
+   await waitFor(`window.blackrootAudioStarts.some(sound=>Math.abs(sound.duration-${duration})<.002&&sound.loop===${loop}&&sound.state==='running')`);
+  };
   await cdp('Page.navigate', {url: gameUrl});
   const dock = '.orc-desktop-dock';
   const management = '.orc-management';
@@ -152,6 +165,8 @@ try {
     await waitFor(`document.querySelector('${management} h2')?.textContent === ${JSON.stringify(title)}`);
   };
   await waitFor(`document.querySelector('${dock}') && !document.querySelector('dialog[open]')`);
+  await waitFor("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/creatures/')&&entry.name.endsWith('-motion.png')).length===14");
+  assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/(rabbit|goblin-scout)-motion\\.png$/.test(entry.name))"),false);
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}'))?.version===2`);
   assert.equal(await readSave('save=>save.inventory.wood'), 27);
   assert.equal(await readSave('save=>save.wild.progression.equipped.weapon'), 'club');
@@ -595,9 +610,13 @@ try {
   await waitFor("document.querySelector('#orc-region')?.textContent==='Copper Creek'");
   assert.equal(await readSave('save=>save.wild.region'),5);
   await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=135;saved.y=260;saved.wild.respawns['wilds:5']=Date.now()+60000;`);
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
   await walk('D',740);
   await evaluate("window.dispatchEvent(new Event('pagehide'))");
   assert.ok(await readSave('save=>save.x>205'));
+  await heardAsset('ambience-creek',true);
+  await heardAsset('footstep-grass');
   await screenshot('frontier-copper-creek');
   await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=910;`);
   await walk('S',480);
@@ -646,6 +665,7 @@ try {
   await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=99;saved.y=347;
    saved.wild.wildsActive[5]='wilds.creature.forest-slime';saved.axeLevel=8;`);
   await prompt('ATTACK');
+  await screenshot('beyond-slime');
   for(let i=0;i<2;i++){await space();await delay(1100);}
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.slime-gel']"),1);
   assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-slime']"),1);
@@ -657,6 +677,7 @@ try {
   await waitFor("document.querySelector('.orc-management h2')?.textContent==='The Forgotten Sentinel'");
   await clickLabel('.orc-management article button','Select');
   await prompt('ATTACK');
+  await screenshot('beyond-sentinel');
   for(let i=0;i<2;i++){await space();await delay(1100);}
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.sentinel-core']"),1);
   assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Forgotten Sentinel defeated')"));
@@ -690,6 +711,10 @@ try {
   assert.equal(await readSave("save=>save.wild.sideQuests['frontier.meadow'].counts.task"),1);
   await open('chronicle','Chronicle');
   await waitFor("document.querySelector('.orc-management')?.innerText.includes('The Forgotten Sentinel')");
+  await clickLabel('.orc-management button','Bestiary');
+  await waitFor("[...document.querySelectorAll('.orc-creature-portrait')].some(img=>img.src.endsWith('forgotten-sentinel.png'))");
+  await evaluate("[...document.querySelectorAll('.orc-creature-portrait')].find(img=>img.src.endsWith('forgotten-sentinel.png')).scrollIntoView()");
+  await waitFor("[...document.querySelectorAll('.orc-creature-portrait')].some(img=>img.src.endsWith('forgotten-sentinel.png')&&img.naturalWidth===96&&getComputedStyle(img).imageRendering==='pixelated')");
   await close();
   console.log('PASS frontier harvesting, contract tracking, discovery, foe and boss loot, recruitment, crafting and reload');
 
@@ -797,6 +822,15 @@ try {
   await waitFor("document.querySelector('.orc-management nav [aria-pressed=true]')?.textContent==='Inventory'");
   assert.deepEqual(errors,[]);
   console.log('PASS simulated iOS standalone, safe-area canvas and HUD, saved controls, rotation, resume and Bag navigation');
+  await cdp('Page.reload');
+  await waitFor("document.body.classList.contains('orc-mobile')&&document.querySelector('.orc-game-nav .orc-inventory:not([hidden])')");
+  assert.equal(await evaluate('window.blackrootAudioStarts.length'),0);
+  await tap('.orc-game-nav .orc-inventory');
+  await waitFor("document.querySelector('.orc-management nav [aria-pressed=true]')?.textContent==='Inventory'");
+  await tap('.orc-management header button');
+  await waitFor("!document.querySelector('.orc-management')");
+  await heardAsset('ui-click');
+  console.log('PASS packed sheets, nearest-neighbor bestiary art and gesture-unlocked audio in desktop and touch flows');
 
 } finally {
   await send('Target.disposeBrowserContext', {browserContextId});

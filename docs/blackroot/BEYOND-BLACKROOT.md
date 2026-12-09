@@ -15,7 +15,11 @@ The frontier has 42 managed harvest sites with 40 distinct named node materials,
 
 ## Consolidated artwork manifest
 
-Existing atlas art and native pixel graphics provide gameplay placeholders. Preserve the physics footprints and numeric world coordinates when replacing assets. Export transparent sRGB PNGs, use hard pixel edges and render with nearest-neighbor filtering.
+Batch 1 is installed under `public/assets/blackroot/beyond/`. Its manifest describes 16 creature portraits and 16 companion motion sheets. Fourteen motion sheets are used in encounters where the game had substitute art. The existing rabbit and Goblin Scout animation paths remain active, and the supplied stills appear in the Chronicle. Meadow Deer uses the `deer` sheet and Copperback Guardian uses `copperback-guardian`. Phaser applies nearest-neighbor filtering and uses the manifest origins. The three animation rows provide idle, movement and attack pose effects. Movement, attack contact, enemy tracking and saved positions continue to use the existing systems.
+
+The pack also includes four short synthesized regional loops and 12 effects. The loops play over the existing ambience bed using the existing volume and mute controls. Effects play through Phaser sound after input unlock. Existing procedural gathering audio remains available when a clip cannot play. The pack contains no music or environment tiles.
+
+Existing atlas art and native pixel graphics still provide placeholders for the categories below. Preserve the physics footprints and numeric world coordinates when replacing assets. Export transparent sRGB PNGs, use hard pixel edges and render with nearest-neighbor filtering.
 
 | Art | Proposed file | Technical specification |
 | --- | --- | --- |
@@ -27,4 +31,4 @@ Existing atlas art and native pixel graphics provide gameplay placeholders. Pres
 | Harvest nodes and items | `frontier/resources.png`, `frontier/items.png` | 32×32 cells for node variants and 32×32 inventory icons. Separate healthy and depleted silhouettes where useful. Trees can use 48×64 sprites at a ground-center pivot. Keep named resources distinguishable without relying on tint alone. |
 | Ten survivors | `frontier/survivors.png` | 28×28 grounded frames matching the existing NPC atlas. Use distinct clothing or tools for each profession. Dialogue portraits can use separate 96×96 transparent exports. |
 
-The field bosses use distinct windups, ranges and movement rules. Placeholder sprites still share some animation sets. The ruin refuge uses a material-evidence rescue rather than a scripted escort. Additional dedicated quests, exotic equipment rarities, and full first-hour balance on clean saves are follow-up playtesting and content work.
+The field bosses use distinct windups, ranges and movement rules. Articulated directional cycles and dedicated hurt and defeat frames remain production work. The ruin refuge uses a material turn-in. Additional dedicated quests, exotic equipment rarities, and full first-hour balance on clean saves are follow-up playtesting and content work.
