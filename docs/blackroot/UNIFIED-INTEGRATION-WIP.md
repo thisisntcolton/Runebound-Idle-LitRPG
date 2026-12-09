@@ -2,6 +2,8 @@
 
 Branch: `feature/blackroot-unified-development`. The merge combines culinary checkpoint `8486bc4` (which includes desktop UI `76d8205`) with village checkpoint `6f21cfb`. Use `git log -1 --oneline` to identify the exact checkpoint; a commit cannot contain its own hash. This is a development checkpoint, not a production release.
 
+The continuation from this checkpoint is recorded in the [village reconstruction handoff](VILLAGE-COMPLETION-HANDOFF.md).
+
 ## Included work and limitations
 
 The candidate combines the desktop HUD and menus, culinary recipes and progression, and the village's expanded 720-by-890 coordinates, stable building plots, gates, farm sites, relocation and versioned legacy-coordinate migration. `Player.move` combines variable bounds and meal movement effects; save loading retains culinary state and recognizes expanded village coordinates. Existing save key `orc-village-v1` is unchanged.

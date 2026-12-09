@@ -5,7 +5,7 @@ import {roomFixtures,roomStations} from '../systems/HutInterior';
 export function drawHutInterior(scene:Phaser.Scene,building?:Building) {
  const g=scene.add.graphics().setDepth(2000);
  const stone=building==='smith'||building==='quarry'||building==='fortress'||building==='tower';
- g.fillStyle(0x171912).fillRect(0,65,360,445);
+ g.fillStyle(0x171912).fillRect(-1000,-1000,2720,2720);
  g.fillStyle(0x32271e).fillRect(55,138,250,310);
  g.fillStyle(stone?0x62594b:0x705033).fillRect(67,159,226,276);
  for(let y=169;y<433;y+=9)for(let x=70-(Math.floor(y/9)%2?0:9);x<289;x+=stone?15:32){

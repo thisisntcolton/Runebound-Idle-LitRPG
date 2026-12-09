@@ -11,6 +11,23 @@ const profiles:Partial<Record<Building,readonly [number,number,number]>>={
 };
 
 export interface VillageRoof {image:Phaser.GameObjects.Image; building:PlacedBuilding}
+
+export function encampmentShelter(scene:Phaser.Scene){
+ const key='village-encampment-shelter';
+ if(!scene.textures.exists(key)){
+  const g=scene.make.graphics({x:0,y:0});
+  g.fillStyle(0x3c2e24).fillEllipse(24,31,47,9);
+  g.fillStyle(0x4b3729).fillRect(5,14,3,19).fillRect(40,13,3,20);
+  g.fillStyle(0x766341).fillTriangle(1,24,24,1,48,24);
+  g.fillStyle(0xa68b56).fillTriangle(2,22,24,2,25,22);
+  g.fillStyle(0x87754e).fillTriangle(26,22,24,3,46,22);
+  g.fillStyle(0x3e3328).fillTriangle(15,28,24,12,32,28);
+  g.lineStyle(1,0xc2a86f).lineBetween(2,23,24,2).lineBetween(24,2,46,23);
+  g.generateTexture(key,49,36);g.destroy();
+ }
+ return key;
+}
+
 export function modularVillageBuilding(scene:Phaser.Scene,sprite:Phaser.GameObjects.Sprite,kind:Building,level=1):VillageRoof{
  const f=buildingFootprints[kind],w=f.halfWidth*2,h=f.back+f.front,roofHeight=kind==='tower'?37:civic.has(kind)?30:23;
  const wallKey=`village-wall-v2-${kind}-${level}`,roofKey=`village-roof-v2-${kind}-${level}`;

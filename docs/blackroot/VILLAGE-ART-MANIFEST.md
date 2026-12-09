@@ -1,0 +1,34 @@
+# Blackroot village artwork production
+
+The current village uses seeded native pixel terrain, authored geometry and procedural replacement art. The artwork below can be delivered independently. Keep the authored plots, walkable wall profiles, entrances, and exits as the alignment reference.
+
+## Buildings
+
+Put the two PNGs for each building in `public/assets/orcvillage/village/buildings/`. Each is RGBA, exported at the listed size and displayed at 1 world pixel per image pixel. Use transparent pixels outside the roof silhouette and in the bottom three or four pixels of the open door recess. Keep the doorway centered. The render pivot is centered horizontally. A wall’s vertical anchor is its back distance divided by the sum of its back and front distances. A roof’s pivot is bottom center, at world `y - back + 5` with depth `building y + 0.2`. Walls use depth `building y`. Keep shadows on their own layer below the wall. Roofs and walls are static PNGs. Chimney smoke and forge sparks run separately.
+
+| Priority and building | Exact filenames | Native and displayed wall, roof | Collision half-width, back, front, door half-width | Appearance |
+| --- | --- | --- | --- | --- |
+| P1 Residence | `hut-wall.png`, `hut-roof.png` | 42×28, 54×23 | 21, 23, 5, 7 | Hide and timber shelter with a thatched roof. Distinct repair details by level may reuse the silhouette. |
+| P1 Great Hall | `hall-wall.png`, `hall-roof.png` | 60×31, 72×30 | 30, 25, 6, 10 | Long timber hall with ash-dark beams, paired banners and a clear public doorway. |
+| P1 Smithy | `smith-wall.png`, `smith-roof.png` | 46×27, 58×23 | 23, 22, 5, 8 | Masonry forge, slate roof and a chimney at the right rear. |
+| P1 Lumber Yard | `yard-wall.png`, `yard-roof.png` | 44×23, 56×23 | 22, 18, 5, 8 | Open-front timber shelter with braced corner posts and a log rack. |
+| P1 Lumber Mill | `mill-wall.png`, `mill-roof.png` | 46×25, 58×23 | 23, 20, 5, 8 | Shingled workshop with a saw emblem and timber under the eaves. |
+| P2 Quarry | `quarry-wall.png`, `quarry-roof.png` | 44×25, 56×23 | 22, 20, 5, 7 | Rubble stone shed with stonecutting tools and a slate canopy. |
+| P2 Stockpile | `stockpile-wall.png`, `stockpile-roof.png` | 44×22, 56×23 | 22, 17, 5, 9 | Wide warehouse entrance and timber supports. Supply crates belong inside the footprint. |
+| P2 Farm | `farm-wall.png`, `farm-roof.png` | 48×25, 60×23 | 24, 20, 5, 8 | Barn with green-gray trim, a faded farm symbol and a pitched roof. |
+| P2 Tower | `tower-wall.png`, `tower-roof.png` | 28×23, 40×37 | 14, 18, 5, 6 | Raised watchtower with masonry supports and an unusually tall roof. |
+| P2 Barracks | `barracks-wall.png`, `barracks-roof.png` | 46×26, 58×30 | 23, 21, 5, 8 | Stout communal building with an Orc clan banner and a covered entrance. |
+| P2 Fortress | `fortress-wall.png`, `fortress-roof.png` | 52×30, 64×30 | 26, 24, 6, 9 | Reinforced stone gatehouse with a heavy roof and a broad approach. |
+
+## Terrain, interiors, and settlement life
+
+| Priority and asset | Exact destination and filename | Native and displayed dimensions, transparency | Origin, layer, collision, animation and appearance |
+| --- | --- | --- | --- |
+| P2 Encampment shelter | `public/assets/orcvillage/village/buildings/encampment-shelter.png` | 49×36 RGBA, 1:1. Transparent above and below the structure. | Bottom-center origin on the original hut plot and depth at that plot’s y position. Use the existing hut collision. Static. Show a soot-colored hide lean-to on simple poles. |
+| P1 Surface tiles | `public/assets/orcvillage/village/terrain/terrain-atlas.png` | 256×128 RGBA PNG, 16×16 tiles at 1:1. Solid surfaces opaque and edge transitions transparent. | Top-left origin, ground depth 0. Passable. Five variations each of forest grass, swept dirt, wet mud, gravel, stone slabs, furrows, and ash. Include corners and irregular transitions. Static. |
+| P1 Room floor and walls | `public/assets/orcvillage/village/interiors/floors-and-walls.png` | 256×256 RGBA PNG, 16×16 tiles at 1:1. Wall tops and cut edges use alpha. | Top-left origin in the room background, depth 2000. Outer walkable bounds are x72–288, y172–430. Include plank and flagstone floors, masonry and timber walls, beams, and south entrance trim. Static. |
+| P1 Workstations | `public/assets/orcvillage/village/interiors/forge.png`, `stove.png`, `hall-map-table.png`, `sawbench.png`, `stockpile-crates.png` | RGBA PNGs at 61×76, 54×58, 61×76, 61×76 and 61×76 respectively, shown at 1:1. Transparent background. | Top-left placement matches the fixture rectangle in `systems/HutInterior.ts` at depth 2000. Do not draw feet or obstacles into the station’s walkable strip. Static furniture with optional separate flames or sparks. |
+| P2 Room furnishings | `public/assets/orcvillage/village/interiors/furnishings-atlas.png` | 512×256 RGBA. Sixteen 64×64 frames. Clip each object to its authored fixture bounds at 1:1. | Top-left fixture origin, depth 2000. Beds for huts or barracks, sacks, barrels, ore baskets, tables, weapons racks, personal belongings, and clan banners. Static, collisions from the matching fixture. |
+| P2 Palisade gates | `public/assets/orcvillage/village/defences/gate-horizontal.png`, `gate-vertical.png` | RGBA sheets of 80×20 and 20×80 frames respectively. Two frames per sheet, open then closed, at 1:1. | Anchor near the post line. Gate collision is 76×9 horizontally and 9×76 vertically when closed. Gate art at defence depth. Preserve a clear visual gap in the open frame. |
+| P2 Settlement effects | `public/assets/orcvillage/village/effects/settlement-fx.png` | 192×64 RGBA, six 32×32 frames per row. Render 8–24 px. | Center origin, above roofs or at motivated ground sources. No collision. First row smoke, second row lantern pulse, well ripples and forge sparks. Short looping animation with transparent margins. |
+| P3 Residents | `public/assets/orcvillage/village/residents/urga.png`, `worker-actions.png` | Urga sheet 128×128 RGBA with 32×32 cells. Worker sheet 256×128 RGBA with 32×32 cells. Show characters at roughly 24–28 world px. | Bottom-center foot pivot, depth at actor feet. Idle and short walk or work poses. Keep visible identities consistent with existing dialogue. Current stand-ins reuse the Gruk sprite. |

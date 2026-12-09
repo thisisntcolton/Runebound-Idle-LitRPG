@@ -65,6 +65,13 @@ try {
     await cdp('Input.dispatchKeyEvent', {type: 'keyUp', key, code, windowsVirtualKeyCode: keyCode});
   };
   const escape = () => inputKey('Escape', 'Escape', 27);
+  const space = () => inputKey(' ', 'Space', 32);
+  const walk = async (key, milliseconds) => {
+    const event={key:key.toLowerCase(),code:'Key'+key,windowsVirtualKeyCode:key.charCodeAt(0)};
+    await cdp('Input.dispatchKeyEvent',{type:'keyDown',...event});
+    await delay(milliseconds);
+    await cdp('Input.dispatchKeyEvent',{type:'keyUp',...event});
+  };
   const bounds = selector => evaluate(`(() => {
     const element = document.querySelector(${JSON.stringify(selector)});
     if (!element?.getClientRects().length) return null;
@@ -72,16 +79,22 @@ try {
     return {left, right, top, bottom, width, height};
   })()`);
   const button = (selector, label) => `[...document.querySelectorAll(${JSON.stringify(selector)})].find(button => button.textContent.trim() === ${JSON.stringify(label)})`;
-  const clickElement = async expression => {
-    const rect = await evaluate(`(() => {
+  const clickElement = async (expression,touch=false) => {
+    const rect = await evaluate(`(async () => {
       const element = ${expression};
       if (!element || element.disabled) return null;
       element.scrollIntoView({block:'nearest'});
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       const {x,y,width,height}=element.getBoundingClientRect();
       const hit=document.elementFromPoint(x+width/2,y+height/2);
       return element.contains(hit)?{x:x+width/2,y:y+height/2}:null;
     })()`);
     assert.ok(rect, 'Expected a clickable element: ' + expression);
+    if(touch){
+      await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[rect]});
+      await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      return;
+    }
     await cdp('Input.dispatchMouseEvent', {type: 'mousePressed', ...rect, button: 'left', clickCount: 1});
     await cdp('Input.dispatchMouseEvent', {type: 'mouseReleased', ...rect, button: 'left', clickCount: 1});
   };
@@ -105,7 +118,7 @@ try {
   const resize = async (width, height, mobile = false) => {
     await cdp('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile});
     await cdp('Emulation.setTouchEmulationEnabled', {enabled: mobile});
-    await waitFor(`innerWidth === ${width} && innerHeight === ${height} && Math.abs(document.querySelector('#game canvas')?.getBoundingClientRect().width - ${width}) < 2`);
+    await waitFor(`innerWidth === ${width} && innerHeight === ${height} && Math.abs(document.querySelector('#game canvas')?.getBoundingClientRect().width - ${width}) < 2 && document.body.classList.contains('orc-mobile') === ${mobile}`);
   };
   const saveKey = 'orc-village-v1';
   const readSave = expression => evaluate(`(${expression})(JSON.parse(localStorage.getItem('${saveKey}')))`);
@@ -343,7 +356,7 @@ try {
     assert.equal(await evaluate("document.querySelectorAll('.orc-cookbook-list button').length"),1);
   };
   await loadKitchen(`
-    Object.assign(saved,{x:151,y:222});
+    Object.assign(saved,{x:331,y:442});
     saved.wild.region=4; saved.wild.culinary={produce:{berries:12,herbs:8}};
     saved.wild.narrativeEvents.pending=saved.wild.narrativeEvents.pending.filter(id=>id!=='dev.reward-fixture');
     saved.wild.narrativeEvents.lastShown['dev.reward-fixture']=Date.now()+120000;
@@ -378,8 +391,9 @@ try {
   await waitFor("document.querySelector('.orc-management h2')?.textContent==='Blackroot Cookbook'");
   await close();
   await resize(390,844,true);
-  await click('.orc-character-trigger');
-  await clickLabel('.orc-management article button','Open cookbook');
+  await clickElement("document.querySelector('.orc-character-trigger')",true);
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Gruk'");
+  await clickElement(button('.orc-management article button','Open cookbook'),true);
   await waitFor("document.querySelector('.orc-cookbook')");
   await screenshot('culinary-mobile');
   assert.equal(await evaluate("document.querySelector('.orc-cookbook').getBoundingClientRect().width>0"),false);
@@ -400,7 +414,7 @@ try {
   assert.equal(await readSave("save=>save.wild.gold"),222);
   assert.equal(await readSave("save=>save.wild.culinary.learned.includes('barnaby-hearth')"),true);
   await loadKitchen(`
-    saved.x=151;saved.y=222;saved.wild.region=4;
+    saved.x=331;saved.y=442;saved.wild.region=4;
     saved.wild.progression.xp.Cooking=10000000;
     (saved.wild.fishBag??={})['099-abyssal-river-kraken-eel']=2;
     (saved.wild.fishCaught??={})['099-abyssal-river-kraken-eel']=2;
@@ -427,6 +441,143 @@ try {
   assert.deepEqual(errors,[]);
   console.log('PASS mythical cooking, serving cooldown and one-time reward');
   console.log('PASS 200 recipes, cooking, experimentation, meal expiration after reload, Chronicle, mobile cookbook and merchant recipes');
+
+  const prompt = async text => waitFor(`document.querySelector('.orc-desktop-prompt')?.innerText.includes(${JSON.stringify(text)})`);
+  const villageFixture = `
+    saved.wild.region=4;saved.wild.quest=10;saved.wild.campaignDone=Array.from({length:11},(_,i)=>i);
+    saved.wild.narrativeEvents.pending=[];
+    saved.wild.culinary.active=undefined;saved.wild.combatUntil=0;
+    saved.wild.health=100;saved.wild.stamina=100;saved.wild.hunger=100;
+    saved.axeLevel=70;saved.inventory.food=100;
+    saved.storage={wood:50000,stone:20000,iron:5000,food:1200};
+  `;
+  const established = villageFixture+`
+    saved.built=['hut','chest','hall','tower','yard','mill','quarry','smith','stockpile','farm','barracks','fortress'];
+    saved.story.fire=true;saved.story.hall=3;saved.story.huts=7;saved.story.urga=true;
+    saved.wild.huts=[3,2,2,1,1,1,1];saved.wild.well=true;
+    saved.workers={wood:2,stone:1,iron:1,food:1};
+  `;
+  await loadKitchen(villageFixture+`
+    saved.x=360;saved.y=436;saved.built=[];saved.story.fire=false;saved.story.hall=0;saved.story.huts=0;
+    saved.story.urga=false;saved.wild.huts=[];saved.wild.well=false;
+    saved.wild.farmPlots=[];saved.wild.farmSites=[];
+  `);
+  await prompt('CAMPFIRE');
+  await screenshot('village-ruins');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Campfire'");
+  await clickLabel('.orc-management article button','Select');
+  assert.equal(await readSave("save=>save.story.fire"),true);
+  assert.equal(await readSave("save=>save.storage.wood"),49990);
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('First light in Blackroot.')");
+  await clickLabel('.orc-management article button','Continue');
+  await waitFor("!document.querySelector('.orc-management')");
+  await screenshot('village-encampment');
+  await loadKitchen(established+`saved.x=360;saved.y=318;`);
+  await prompt('ENTER BUILDING');
+  await screenshot('village-commons');
+  await space();
+  await prompt('LEAVE BUILDING');
+  await screenshot('village-great-hall');
+  await walk('D',535);
+  await walk('W',1400);
+  await prompt('COOKBOOK');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Blackroot Cookbook'");
+  await queryRecipe('emberside bites');
+  const carried=await readSave('save=>save.inventory.food');
+  await click('.orc-cookbook-details button');
+  assert.ok(await readSave('save=>save.inventory.food')<carried);
+  assert.equal(await readSave('save=>save.y'),318);
+  await close();
+  await walk('S',1400);
+  await walk('A',535);
+  await prompt('LEAVE BUILDING');
+  await space();
+  await prompt('ENTER BUILDING');
+  assert.equal(await readSave('save=>save.y'),318);
+  console.log('PASS ruin and hearth stages, Great Hall entry, stove cooking and exterior return');
+
+  await loadKitchen(established+`saved.x=490;saved.y=395;`);
+  await prompt('ENTER BUILDING');
+  await screenshot('village-workshops');
+  await space();
+  await prompt('LEAVE BUILDING');
+  await screenshot('village-smithy');
+  await walk('A',500);
+  await walk('W',1280);
+  await prompt('WORK STATION');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='SMITHY'");
+  await clickLabel('.orc-management article button','Select');
+  await close();
+
+  await loadKitchen(established+`
+    saved.x=441;saved.y=726;
+    saved.wild.farmPlots=[Date.now()-1000,Date.now()+60000,0,0];
+    saved.wild.farmKinds=['potato','carrot'];saved.wild.farmSites=[{x:450,y:710,width:80,height:30}];
+  `);
+  await prompt('MANAGE FARM');
+  await screenshot('village-farmland');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Agriculture'");
+  const growing=await readSave('save=>save.wild.farmPlots[1]');
+  const potatoes=await readSave("save=>save.wild.culinary.produce['crop:potato']??0");
+  await clickLabel('.orc-management article button','Harvest');
+  assert.equal(await readSave('save=>save.wild.farmPlots[0]'),0);
+  assert.equal(await readSave('save=>save.wild.farmPlots[1]'),growing);
+  assert.equal(await readSave("save=>save.wild.culinary.produce['crop:potato']"),potatoes+1);
+  await close();
+  await open('village','Village');
+  await clickLabel('.orc-management nav button','Workers');
+  await clickElement("[...document.querySelectorAll('.orc-management article')].find(article=>article.querySelector('strong')?.textContent==='food')?.querySelector('button')");
+  assert.equal(await readSave('save=>save.workers.food'),2);
+  await close();
+  console.log('PASS smithy work station, crop harvest, preserved timers and worker assignment');
+
+  await loadKitchen(established+`saved.x=360;saved.y=128;`);
+  await prompt('GATE');
+  await space();
+  await waitFor("document.querySelector('.orc-desktop-notice')?.textContent==='Gate closed.'");
+  await walk('W',420);
+  assert.equal(await evaluate("document.querySelector('#orc-region').textContent"),'Blackroot');
+  await screenshot('village-fortified-gate');
+  await space();
+  await waitFor("document.querySelector('.orc-desktop-notice')?.textContent==='Gate opened.'");
+  await walk('W',520);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Deep Ironwood'");
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('These trees were old')");
+  await clickLabel('.orc-management article button','Continue');
+  await waitFor("!document.querySelector('.orc-management')");
+  await walk('W',250);
+  await walk('S',650);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Blackroot'");
+
+  await loadKitchen(established+`saved.x=225;saved.y=371;saved.wild.respawns={};`);
+  await prompt('CHOP');
+  const wood=await readSave('save=>save.inventory.wood');
+  for(let i=0;i<4;i++){await space();await delay(690);}
+  assert.ok(await readSave('save=>save.inventory.wood')>wood);
+  console.log('PASS fortress gate blocking, two-way regional travel and live tree gathering');
+
+  await loadKitchen(established+`saved.x=80;saved.y=355;`);
+  await resize(390,844,true);
+  const tap=async selector=>{
+   const rect=await bounds(selector);
+   assert.ok(rect);
+   const touchPoints=[{x:(rect.left+rect.right)/2,y:(rect.top+rect.bottom)/2}];
+   await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints});
+   await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  };
+  await waitFor("document.querySelector('.orc-action')?.getAttribute('aria-label')==='Enter'");
+  await tap('.orc-action');
+  await waitFor("document.querySelector('.orc-action')?.getAttribute('aria-label')==='Leave'");
+  await screenshot('village-mobile-hut');
+  await tap('.orc-action');
+  await waitFor("document.querySelector('.orc-action')?.getAttribute('aria-label')==='Enter'");
+  assert.deepEqual(errors,[]);
+  console.log('PASS mobile touch entry and exit in the expanded residential district');
+
 
 } finally {
   await send('Target.disposeBrowserContext', {browserContextId});
