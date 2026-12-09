@@ -1,7 +1,5 @@
-﻿const ts=require('typescript'),fs=require('fs'),assert=require('node:assert/strict');
-const m={exports:{}};
-new Function('exports',ts.transpileModule(fs.readFileSync('src/orcvillage/systems/Progression.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(m.exports);
-const {gear,freshProgression,restoreProgression,equip,armor,weapon}=m.exports;
+const assert=require('node:assert/strict');
+const {gear,freshProgression,restoreProgression,equip,armor,weapon}=require('./load-orc-typescript.cjs')('src/orcvillage/systems/Progression.ts');
 const p=freshProgression(); p.owned=gear.map(g=>g.id); const owned=[...p.owned];
 for(const [slot,id] of Object.entries({head:'hood',chest:'chest',hands:'gloves',legs:'legs',feet:'boots',waist:'belt',weapon:'sword',offhand:'shield'})){
  equip(p,id);assert.equal(p.equipped[slot],id);equip(p,id);assert.equal(p.equipped[slot],undefined);equip(p,id);assert.equal(p.equipped[slot],id);
