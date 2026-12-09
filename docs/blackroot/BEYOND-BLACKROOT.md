@@ -1,0 +1,30 @@
+# Blackroot v0.12 — Beyond Blackroot
+
+The feature branch starts from production `2523897` through mobile stabilization `cbdfdc9`. The gameplay save key is still `orc-village-v1`. The regions reuse the original numeric IDs, connected edges, campaign references and legacy harvesting coordinates. A save whose position is now inside a wall or water moves to nearby walkable ground on entry.
+
+| ID | Existing region | Expanded area | What to do |
+| --- | --- | --- | --- |
+| 3 | Hunter’s Glade | Sun-Dappled Meadows | Gather berries, herbs and hive materials, hunt, fish at Stillwater Pond, and find a survivor camp. |
+| 5 | Riverbend | Copper Creek | Cross either bridge, prospect for flint, copper and tin, fish at the creek, and investigate two optional lairs. |
+| 6 | Abandoned Mine | Forgotten Ruins | Enter the watch court through its southern gateway, investigate caches and inscriptions, look for a survivor, and challenge the Sentinel. |
+| 7 | Outer Woods | Briarwood Forest | Follow the trails to the cabin and shrine, harvest resin and fungi, and track Bristleback. |
+
+Frontier contracts are in the Chronicle and desktop Side quests tab. Accept a contract before gathering its objective. Craft frontier equipment under Crafting → Gear and equip it in the existing character or inventory interface. Named forage substitutes for herbs and berries in the existing cookbook. The original recipes, cooking XP curve and base inventory remain in place. Riverhaven can buy frontier materials. Survivor requests are tracked in the Chronicle and use existing housing and jobs at Blackroot.
+
+The frontier has 42 managed harvest sites with 40 distinct named node materials, 25 authored discoveries, 8 contracts, and 10 survivor requests. Three discoveries require reading a related trail clue first. The four maps have 23 regular creature types when legacy inhabitants are included. Four optional bosses join the existing Rabbit King. Frontier crafting and bosses provide 15 new equippable items. The early item catalogue includes 29 implemented gear pieces, 60 distinct frontier materials or trophies, and 20 starter fish species. That combined total is 109 and includes existing gear and fish.
+
+## Consolidated artwork manifest
+
+Existing atlas art and native pixel graphics provide gameplay placeholders. Preserve the physics footprints and numeric world coordinates when replacing assets. Export transparent sRGB PNGs, use hard pixel edges and render with nearest-neighbor filtering.
+
+| Art | Proposed file | Technical specification |
+| --- | --- | --- |
+| Meadow camp, hives and pond vegetation | `frontier/meadow-props.png` | Atlas of 32×32 tiles. Bedroll and hive use grounded center-bottom pivot. Pond vegetation stays outside the water footprint or in a purely decorative layer. |
+| Copper Creek cave mouth, sluice and bridge | `frontier/creek-props.png` | 16×16 tile atlas. Mouth uses four 32×32 cells with a separate foreground lintel. Bridge deck must cover the 70×28 and 70×24 walkable footprints. Water overlays stay behind the deck. |
+| Briarwood cabin, resin logs and shrine | `frontier/briarwood-props.png` | 32×32 tile atlas. Cabin base and roof in separate layers. Roof may extend beyond the 47×22 collision footprint. Resin log and shrine pivots at ground center. |
+| Ruin walls, doorway, cistern and caches | `frontier/ruins-tiles.png` | 16×16 tile atlas with upright wall bases and separate cap tiles. Keep the watch court’s south opening at world X 262–286 and leave its player lane clear. |
+| Species and boss sprites | `frontier/creatures/<id>.png` | 32×32 per frame for regular fauna, 64×64 for bosses. Four facing directions with at least idle 2, walk 4, telegraph 3, attack 4, hurt 2 and defeat 4 frames. Ground-center pivot. Keep the attack contact frame separate from the telegraph. |
+| Harvest nodes and items | `frontier/resources.png`, `frontier/items.png` | 32×32 cells for node variants and 32×32 inventory icons. Separate healthy and depleted silhouettes where useful. Trees can use 48×64 sprites at a ground-center pivot. Keep named resources distinguishable without relying on tint alone. |
+| Ten survivors | `frontier/survivors.png` | 28×28 grounded frames matching the existing NPC atlas. Use distinct clothing or tools for each profession. Dialogue portraits can use separate 96×96 transparent exports. |
+
+The field bosses use distinct windups, ranges and movement rules. Placeholder sprites still share some animation sets. The ruin refuge uses a material-evidence rescue rather than a scripted escort. Additional dedicated quests, exotic equipment rarities, and full first-hour balance on clean saves are follow-up playtesting and content work.

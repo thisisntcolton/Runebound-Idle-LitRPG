@@ -91,6 +91,11 @@ export const frontierFinds=[
   ['The Refuge Alcove',241,453,'The empty water bottle is new. Someone sheltered here very recently.'],
  ]),
 ];
+export const frontierClues:Readonly<Record<string,{requires:string;hint:string}>>={
+ 'The Hidden Brambles':{requires:'A Feather on the Fence',hint:'A row of bent stakes leads back to a trail marker. Look for a feather on the fence.'},
+ 'Blue Light Under Bark':{requires:'The Listening Log',hint:'The glimmer vanishes between the roots. Follow the hollow log to find the gap.'},
+ 'The Refuge Alcove':{requires:'The Bell Ledger',hint:'Three carved bells mark the stones. Find the ledger to learn which bell marked the sheltered door.'},
+};
 
 export const frontierSurvivors = [
  {id:12001,region:3,x:50,y:181,name:'Talla Reedhand',job:'food',trait:'Forager',request:'wildflower',need:2,
@@ -101,6 +106,18 @@ export const frontierSurvivors = [
   intro:'Brok wants flint to finish the creek marker before he leaves the crossing.'},
  {id:12004,region:6,x:243,y:449,name:'Morga Bellkeeper',job:'iron',trait:'Salvager',request:'old-copper-coin',need:1,
   intro:'Morga kept the refuge open while the watch failed. She asks you to recover a toll coin as evidence of who used it.'},
+ {id:12005,region:3,x:300,y:360,name:'Brena Waxhand',job:'food',trait:'Beekeeper',request:'beeswax',need:2,
+  intro:'Brena keeps one hand in her sleeve where the hornets stung her. Salvaged wax will let her seal the travel hive.'},
+ {id:12006,region:3,x:147,y:411,name:'Rusk Thornbinder',job:'wood',trait:'Hedge layer',request:'fiber',need:3,
+  intro:'Rusk has been weaving a fence a little at a time. A fresh length of fiber will free the last gate from the thorns.'},
+ {id:12007,region:5,x:118,y:436,name:'Drega Reedcutter',job:'food',trait:'Creek tender',request:'reeds',need:3,
+  intro:'Drega is sheltering on the west bank. She needs dry reeds to recover the seed basket she dropped in the shallows.'},
+ {id:12008,region:7,x:164,y:429,name:'Korr Mosswise',job:'food',trait:'Mushroom keeper',request:'chanterelle',need:2,
+  intro:'Korr can identify a mushroom by its stem alone, though he insists on checking twice. Bring a pair for his traveling culture.'},
+ {id:12009,region:7,x:310,y:327,name:'Nara Splitbark',job:'wood',trait:'Cabin carpenter',request:'cedar-log',need:2,
+  intro:'Nara is dismantling a dry door one peg at a time. Cedar will protect the tools inside her travel chest.'},
+ {id:12010,region:6,x:144,y:385,name:'Thorn Stonewake',job:'stone',trait:'Ruin surveyor',request:'stone-moss',need:2,
+  intro:'Thorn is making a charcoal rubbing before the rain hits. Stone moss will pad the fragments and keep their edges from chipping.'},
 ] as const;
 
 export type FrontierGear = {id:string;name:string;slot:string;armor:number;skill:Skill;rarity:string;use:string;weapon?:{damage:number;interval:number;stamina:number};perk?:readonly [Skill,number];recipe?:readonly (readonly [string,number])[];level?:number};

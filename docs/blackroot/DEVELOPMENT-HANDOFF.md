@@ -1,5 +1,7 @@
 # Blackroot development handoff
 
+The v0.12 feature branch adds four playable frontier expansions. See the [Beyond Blackroot handoff](BEYOND-BLACKROOT.md) for routes, player systems, and the consolidated artwork manifest. The sections below describe earlier checkpoints.
+
 ## Start here
 
 - Development worktree: `C:/Users/colha/Documents/dev/blackroot-production-candidate`.

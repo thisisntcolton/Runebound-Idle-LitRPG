@@ -34,6 +34,12 @@ assert.ok(!data.frontierBlocked(5,180,260));
 assert.ok(!data.frontierBlocked(5,180,384));
 assert.ok(data.frontierBlocked(6,231,340));
 assert.ok(!data.frontierBlocked(6,273,412));
+assert.ok(!data.frontierLineClear(5,141,200,217,200));
+assert.ok(data.frontierLineClear(5,141,260,217,260));
+assert.ok(!data.frontierLineClear(6,220,340,250,340));
+const discoveries=new Set(data.frontierFinds.map(item=>item.name));
+for(const [name,clue] of Object.entries(data.frontierClues))
+ assert.ok(discoveries.has(name)&&discoveries.has(clue.requires)&&name!==clue.requires);
 
 const nodeTypes = new Set(data.frontierNodes.map(node=>node.id));
 const drops = new Set([...frontierCreatures,...frontierBosses].flatMap(c=>rollFrontierLoot(c,()=>0).drops.map(d=>d.id)));

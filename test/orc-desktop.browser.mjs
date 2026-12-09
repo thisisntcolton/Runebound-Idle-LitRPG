@@ -578,6 +578,121 @@ try {
   assert.deepEqual(errors,[]);
   console.log('PASS mobile touch entry and exit in the expanded residential district');
 
+  await resize(1600,900);
+  const quietFrontier=`saved.wild.respawns={};saved.wild.combatUntil=0;saved.wild.boss=false;
+   saved.wild.kills=0;saved.wild.wildsActive={};saved.wild.progression.equipped={};
+   saved.wild.pendingDeath=undefined;saved.wild.narrativeEvents.pending=[];`;
+  await loadKitchen(established+quietFrontier+`saved.x=45;saved.y=510;`);
+  await walk('A',410);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Sun-Dappled Meadows'");
+  assert.equal(await readSave('save=>save.wild.region'),3);
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=180;saved.y=478;`);
+  await walk('S',390);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Forgotten Ruins'");
+  assert.equal(await readSave('save=>save.wild.region'),6);
+  await loadKitchen(established+quietFrontier+`saved.x=680;saved.y=510;`);
+  await walk('D',440);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Copper Creek'");
+  assert.equal(await readSave('save=>save.wild.region'),5);
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=135;saved.y=260;saved.wild.respawns['wilds:5']=Date.now()+60000;`);
+  await walk('D',740);
+  await evaluate("window.dispatchEvent(new Event('pagehide'))");
+  assert.ok(await readSave('save=>save.x>205'));
+  await screenshot('frontier-copper-creek');
+  await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=910;`);
+  await walk('S',480);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Briarwood Forest'");
+  assert.equal(await readSave('save=>save.wild.region'),7);
+  console.log('PASS travel through existing links to all four frontier maps and across the Copper Creek bridge');
+
+  const frontierRow=name=>`[...document.querySelectorAll('.orc-management article')].find(row=>row.querySelector('strong')?.textContent===${JSON.stringify(name)})?.querySelector('button')`;
+  await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;`);
+  await open('chronicle','Chronicle');
+  await clickElement(frontierRow('A Basket for the Road'));
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}'))?.wild.sideQuests['frontier.meadow']?.status==='active'`);
+  await close();
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=239;saved.y=199;`);
+  await prompt('GATHER');
+  for(let i=0;i<3;i++){await space();await delay(1100);}
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.blueberry']"),1);
+  assert.equal(await readSave("save=>save.wild.sideQuests['frontier.meadow'].counts.task"),1);
+  assert.ok(await readSave("save=>save.wild.respawns['3:239:222']>Date.now()"));
+  await screenshot('frontier-meadow');
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=303;saved.y=238;`);
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='The Honey Run'");
+  assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Honey Run')"));
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.honey']"),1);
+  await close();
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=306;saved.y=427;`);
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('Look for a feather')");
+  assert.equal(await readSave("save=>save.wild.progression.discoveries.includes('The Hidden Brambles')"),false);
+  await close();
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=253;saved.y=270;`);
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='A Feather on the Fence'");
+  await close();
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=306;saved.y=427;`);
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('Recovered Blackberry')");
+  assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Hidden Brambles')"));
+  await close();
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=99;saved.y=347;
+   saved.wild.wildsActive[5]='wilds.creature.forest-slime';saved.axeLevel=8;`);
+  await prompt('ATTACK');
+  for(let i=0;i<2;i++){await space();await delay(1100);}
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.slime-gel']"),1);
+  assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-slime']"),1);
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=6;saved.x=273;saved.y=414;
+   saved.wild.respawns['wilds:6']=Date.now()+60000;`);
+  await prompt('CHALLENGE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='The Forgotten Sentinel'");
+  await clickLabel('.orc-management article button','Select');
+  await prompt('ATTACK');
+  for(let i=0;i<2;i++){await space();await delay(1100);}
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.sentinel-core']"),1);
+  assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Forgotten Sentinel defeated')"));
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=48;saved.y=376;
+   saved.wild.respawns['wilds:7']=Date.now()+60000;saved.wild.wildsLoot['wilds.item.resin']=3;`);
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Vasha Pitchbinder'");
+  await clickLabel('.orc-management article button','Select');
+  assert.ok(await readSave("save=>save.wild.progression.recruits.some(r=>r.name==='Vasha Pitchbinder')"));
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.resin']"),1);
+
+  await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;saved.wild.progression.xp.Smithing=500;
+   Object.assign(saved.wild.wildsLoot,{'wilds.item.flint':3,'wilds.item.oak-log':2,'wilds.item.fiber':2});`);
+  await open('crafting','Crafting');
+  await clickLabel('.orc-management nav button','Gear');
+  await clickElement(frontierRow('Flint Hand Axe'));
+  assert.ok(await readSave("save=>save.wild.progression.owned.includes('wilds.item.stone-handaxe')"));
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.flint']"),0);
+  await close();
+  await open('character','Gruk');
+  await clickLabel(management + ' nav button','Equipment');
+  await clickElement(frontierRow('Flint Hand Axe [Common]'));
+  assert.equal(await readSave("save=>save.wild.progression.equipped.weapon"),'wilds.item.stone-handaxe');
+  await loadKitchen(established+quietFrontier.replace('saved.wild.progression.equipped={};','')+`saved.x=360;saved.y=442;`);
+  assert.ok(await readSave("save=>save.wild.progression.owned.includes('wilds.item.stone-handaxe')"));
+  assert.equal(await readSave("save=>save.wild.progression.equipped.weapon"),'wilds.item.stone-handaxe');
+  assert.ok(await readSave("save=>save.wild.progression.recruits.some(r=>r.name==='Vasha Pitchbinder')"));
+  assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Honey Run')"));
+  assert.equal(await readSave("save=>save.wild.sideQuests['frontier.meadow'].counts.task"),1);
+  await open('chronicle','Chronicle');
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('The Forgotten Sentinel')");
+  await close();
+  console.log('PASS frontier harvesting, contract tracking, discovery, foe and boss loot, recruitment, crafting and reload');
+
   const setInsets=async (top,right,bottom,left)=>evaluate(`(() => {
    for(const [edge,value] of Object.entries(${JSON.stringify({top,right,bottom,left})}))
     document.documentElement.style.setProperty('--orc-inset-'+edge,value+'px');
