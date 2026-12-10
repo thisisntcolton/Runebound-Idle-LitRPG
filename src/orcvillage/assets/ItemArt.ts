@@ -1,4 +1,5 @@
 import {frontierItem} from '../data-frontier';
+import {warGearById} from '../data-combat';
 
 // Only existing item IDs and UI resource keys are mapped here. The rest of the pack is a library.
 const icons = new Map<string, string>([
@@ -49,6 +50,8 @@ export function itemArt(id: string): string | undefined {
 const leatherEquipment = import.meta.glob('./sprites/gear-*.png', {eager: true, query: '?url', import: 'default'}) as Record<string, string>;
 
 export function equipmentArt(id: string): string | undefined {
+  const warArt=warGearById.get(id)?.art;
+  if(warArt)return `${import.meta.env.BASE_URL}assets/blackroot/beyond/icons/${warArt}.png`;
   return itemArt(id) ?? leatherEquipment[`./sprites/gear-${id}.png`];
 }
 
