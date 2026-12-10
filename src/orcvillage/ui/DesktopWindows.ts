@@ -1,6 +1,7 @@
 import { illustration, uiArt } from './DesktopHud';
 import { desktopPreferences, saveDesktopPreferences } from './DesktopPreferences';
 import { setTooltip } from './DesktopTooltip';
+import { itemIcon } from './ItemIcon';
 
 const buildingSprites = import.meta.glob('../assets/sprites/{chest,farm,mill,quarry,smith,market,tower,hut3,hut5,stockpile}.png', {eager: true, query: '?url', import: 'default'}) as Record<string, string>;
 const buildings: Record<string, string> = {
@@ -46,18 +47,18 @@ export function desktopCatalog(
   const options = rows.map(row => {
     const title = row.querySelector('strong')!.textContent!;
     const action = row.querySelector('button')!;
-    const icon = recipeArt(kind, title);
+    const icon = row.querySelector<HTMLImageElement>('.orc-row-art')?.src ?? recipeArt(kind, title);
     const button = document.createElement('button');
     button.type = 'button';
-    const image = illustration('icon-craft.png');
-    image.src = icon;
+    if (row.dataset.rarity) button.dataset.rarity = row.dataset.rarity;
+    const image = itemIcon(icon);
     const text = document.createElement('span');
     text.textContent = title;
     const state = document.createElement('small');
     const label = action.textContent!;
     state.textContent = action.disabled && label !== 'Built' && label !== 'Owned' ? label + ' · Unavailable' : label;
     const requirements = row.querySelector('p')?.textContent ?? '';
-    setTooltip(button,title,requirements);
+    setTooltip(button,title,requirements,row.dataset.tipRarity);
     const searchable = [title,requirements,label].join(' ').toLocaleLowerCase();
     button.append(image, text, state);
     return {button, row, title, icon, searchable};
@@ -114,7 +115,10 @@ export function desktopMerchant(content: HTMLElement) {
       const heading = document.createElement('h3');
       const resource = name.toLowerCase();
       const icon = ['wood', 'stone', 'iron', 'food'].includes(resource) ? `icon-${resource}.png` : 'icon-bag.png';
-      heading.append(illustration(icon), document.createTextNode(name));
+      const art = action.querySelector<HTMLElement>('.orc-row-art')?.cloneNode() as HTMLElement | undefined;
+      art?.classList.remove('orc-row-art');
+      if (action.dataset.rarity) card.dataset.rarity = action.dataset.rarity;
+      heading.append(art ?? illustration(icon), document.createTextNode(name));
       card.append(heading);
       action.before(card);
       cards.set(name, card);

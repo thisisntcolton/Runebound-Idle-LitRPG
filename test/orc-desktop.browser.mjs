@@ -108,6 +108,8 @@ try {
     await cdp('Input.insertText',{text});
   };
   const click = selector => clickElement(`document.querySelector(${JSON.stringify(selector)})`);
+  const loadedIcon = (selector, file) => waitFor(`[...document.querySelectorAll(${JSON.stringify(selector)})].some(img=>
+    img.src.endsWith('/beyond/icons/${file}.png')&&img.naturalWidth===32&&getComputedStyle(img).imageRendering==='pixelated')`);
   const clickLabel = (selector, label) => clickElement(button(selector, label));
   const screenshot = async name => {
     if (!screenshots) return;
@@ -201,6 +203,7 @@ try {
   await close();
   assert.equal(await evaluate("document.activeElement?.dataset.destination"), 'character');
   await open('inventory', 'Inventory');
+  await waitFor("[...document.querySelectorAll('.orc-item-art')].some(icon=>icon.style.backgroundImage.includes('/beyond/icons/resources/wood.png')&&getComputedStyle(icon).imageRendering==='pixelated')");
   await screenshot('inventory');
   await type('.orc-inventory-controls input','river minnow');
   assert.equal(await evaluate("document.querySelectorAll('.orc-item-slot').length"),1);
@@ -223,6 +226,7 @@ try {
   await type('.orc-catalog-search','riverbend fishing');
   assert.equal(await evaluate("document.querySelectorAll('.orc-catalog-list button:not([hidden])').length"),1);
   await clickLabel('.orc-catalog-list button span', 'Fishing Pole');
+  await loadedIcon('.orc-catalog-preview','weapons-tools/fishing-rod');
   await clickLabel('.orc-catalog-detail article:not([hidden]) button', 'Craft');
   assert.equal(await readSave('save=>save.wild.fishingPole'), true);
   await waitFor("document.querySelector('.orc-desktop-toast strong')?.textContent==='Fishing pole crafted'");
@@ -330,6 +334,7 @@ try {
   await inputKey(' ', 'Space', 32);
   await waitFor("document.querySelector('.orc-management h2')?.textContent === 'Market'");
   assert.equal(await evaluate("document.querySelectorAll('.orc-merchant-card').length"),4);
+  await loadedIcon('.orc-merchant-card h3 img','resources/wood');
   await screenshot('merchant');
   await clickLabel('.orc-management article button','Sell 1');
   assert.ok(await readSave('save=>save.wild.gold>250'));
@@ -396,12 +401,17 @@ try {
   await clickLabel('.orc-cookbook nav button','Recipes');
   assert.equal(await evaluate("document.querySelectorAll('.orc-cookbook-list button').length"),200);
   await screenshot('culinary-cookbook');
+  assert.equal(await evaluate(`new Set(['common','uncommon','rare','epic','legendary','mythical'].map(rarity=>{
+    const card=document.querySelector('.orc-cookbook-list [data-rarity='+rarity+']');
+    return card&&getComputedStyle(card).boxShadow;
+  }).filter(style=>style&&style!=='none')).size`),6);
   await queryRecipe('emberside bites');
   await click('.orc-cookbook-details button');
   assert.equal(await readSave("save=>save.wild.culinary.meals['emberside-bites']"),1);
   assert.equal(await readSave("save=>save.inventory.food"),38);
   assert.ok(await readSave("save=>save.wild.progression.xp.Cooking")>0);
   await queryRecipe('berry skillet');
+  await loadedIcon('.orc-cookbook-ingredients img','resources/berries');
   await clickLabel('.orc-cookbook-details button','Experiment');
   assert.equal(await readSave("save=>save.wild.culinary.learned.includes('berry-skillet')"),true);
   assert.equal(await readSave("save=>save.wild.culinary.produce.berries"),10);
@@ -675,6 +685,7 @@ try {
   await screenshot('frontier-meadow');
   for(let i=0;i<3;i++){await space();await delay(1100);}
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.blueberry']"),1);
+  await loadedIcon('.orc-desktop-toast img','resources/berries');
   assert.equal(await readSave("save=>save.wild.sideQuests['frontier.meadow'].counts.task"),1);
   assert.ok(await readSave("save=>save.wild.respawns['3:239:222']>Date.now()"));
   await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=303;saved.y=238;`);
@@ -752,6 +763,7 @@ try {
    Object.assign(saved.wild.wildsLoot,{'wilds.item.flint':3,'wilds.item.oak-log':2,'wilds.item.fiber':2});`);
   await open('crafting','Crafting');
   await clickLabel('.orc-management nav button','Gear');
+  await loadedIcon('[data-layout=crafting] .orc-row-art','weapons-tools/hatchet');
   await clickElement(frontierRow('Flint Hand Axe'));
   assert.ok(await readSave("save=>save.wild.progression.owned.includes('wilds.item.stone-handaxe')"));
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.flint']"),0);
@@ -760,6 +772,7 @@ try {
   await clickLabel(management + ' nav button','Equipment');
   await clickElement(frontierRow('Flint Hand Axe [Common]'));
   assert.equal(await readSave("save=>save.wild.progression.equipped.weapon"),'wilds.item.stone-handaxe');
+  await loadedIcon('.orc-gear-grid [data-slot=weapon] img','weapons-tools/hatchet');
   await loadKitchen(established+quietFrontier.replace('saved.wild.progression.equipped={};','')+`saved.x=360;saved.y=442;`);
   assert.ok(await readSave("save=>save.wild.progression.owned.includes('wilds.item.stone-handaxe')"));
   assert.equal(await readSave("save=>save.wild.progression.equipped.weapon"),'wilds.item.stone-handaxe');
@@ -768,6 +781,9 @@ try {
   assert.equal(await readSave("save=>save.wild.sideQuests['frontier.meadow'].counts.task"),1);
   await open('chronicle','Chronicle');
   await waitFor("document.querySelector('.orc-management')?.innerText.includes('The Forgotten Sentinel')");
+  await clickLabel('.orc-management button','Discoveries');
+  await evaluate("[...document.querySelectorAll('.orc-item-inline')].find(img=>img.src.endsWith('/honey.png')).scrollIntoView()");
+  await loadedIcon('[data-layout=chronicle] .orc-item-inline','resources/honey');
   await clickLabel('.orc-management button','Bestiary');
   await waitFor("[...document.querySelectorAll('.orc-creature-portrait')].some(img=>img.src.endsWith('forgotten-sentinel.png'))");
   await evaluate("[...document.querySelectorAll('.orc-creature-portrait')].find(img=>img.src.endsWith('forgotten-sentinel.png')).scrollIntoView()");

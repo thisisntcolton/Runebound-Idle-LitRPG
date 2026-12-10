@@ -27,6 +27,10 @@ Batch 3 lives under `public/assets/blackroot/beyond/survivors/`. Talla Reedhand 
 
 Eight workstation props appear as scenery at frontier work sites and beside completed village buildings. Detached pixels above the cookfire and workbench are cropped during rendering. The original smithy art remains in use because the forge cutout has a stray line across its chimney. No prop adds an interaction or changes collision. Gruk, Urga, and established NPC artwork keep their previous art and animations.
 
+Batch 4 adds 149 transparent 32×32 RGBA icons and their manifest under `public/assets/blackroot/beyond/icons/`. Active art is matched to existing IDs in `src/orcvillage/assets/ItemArt.ts`. Inventory, equipment, crafting, the cookbook, Riverhaven trades, desktop gathering and loot notices, and Chronicle discoveries reuse the same mappings. Item rarity stays in the UI and supplies the border color independently of the PNG. Existing leather equipment, fish atlas artwork, and the original provisions and iron icons remain in use. The remaining files are an artwork library for future content.
+
+The source sheet left disconnected fragments, alien outlines and parts of neighboring labels in some crops. Active cutouts with visible fragments were cleaned. For replacement art, deliver centered 32×32 RGBA PNGs with transparent padding, complete hard-edged silhouettes and no baked frames or labels. Species-specific berries, fungi and forage, dedicated shields, and frontier materials that have no clear equivalent still need that treatment.
+
 Existing atlas art and native pixel graphics still provide placeholders for the categories below. Preserve the physics footprints and numeric world coordinates when replacing assets. Export transparent sRGB PNGs, use hard pixel edges and render with nearest-neighbor filtering.
 
 | Art | Proposed file | Technical specification |

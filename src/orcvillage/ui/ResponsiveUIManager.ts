@@ -4,6 +4,7 @@ import { SafeArea } from './SafeArea';
 import {layout,DESIGN} from './ResponsiveLayout';
 import { desktopCatalog, desktopMerchant, desktopChronicle } from './DesktopWindows';
 import { setTooltip } from './DesktopTooltip';
+import { itemIcon } from './ItemIcon';
 import { DesktopFeedback, type DesktopNotice } from './DesktopFeedback';
 import { DesktopHud, type DesktopActions, type DesktopDestination, type DesktopHudState, illustration, isMobileLayout } from './DesktopHud';
 function actionKind(action:string):string {const a=action.toUpperCase();if(a==='ENTER BUILDING'||a==='LEAVE BUILDING'||a==='LEAVE HUT'||a==='WORK STATION')return 'enter';if(a.length===1)return 'neutral';if(a.includes('ATTACK')||a.includes('HUNT')||a.includes('GRENADE'))return 'attack';if(a.includes('TALK'))return 'talk';if(a.includes('FISH')||a.includes('NET'))return 'fish';if(a.includes('CHOP'))return 'chop';if(a.includes('MINE'))return 'mine';if(a.includes('HARVEST'))return 'harvest';if(a.includes('BUILD'))return 'build';if(a.includes('ENTER')||a.includes('MANAGE')||a.includes('STORAGE'))return 'enter';return 'collect';}
@@ -156,21 +157,23 @@ export class ResponsiveUIManager {
   });
 
   let parent: HTMLElement = content;
-  const note = (value: string, portrait?: string) => {
+  const note = (value: string, art?: string, item = false) => {
    const line = document.createElement('p');
    line.textContent = value;
-   if(portrait){
-    const image=document.createElement('img');
-    image.className='orc-creature-portrait';
-    image.src=portrait;image.alt='';image.loading='lazy';
+   if(art){
+    const image=itemIcon(art);
+    image.className=item?'orc-item-inline':'orc-creature-portrait';
+    image.loading='lazy';
     line.prepend(image);
    }
    const skill = value.match(/^(Woodcutting|Mining|Hunting|Combat|Leatherworking|Smithing|Construction|Cooking|Fishing|Farming) .*Level /);
    if (skill) line.dataset.skill = skill[1].toLowerCase();
    parent.append(line);
   };
-  const row = (name: string, detail: string, label: string, fn: () => void, enabled = true, art?: string) => {
+  const itemNote = (value: string, art?: string) => note(value, art, true);
+  const row = (name: string, detail: string, label: string, fn: () => void, enabled = true, art?: string | HTMLElement, rarity?: string) => {
    const card = document.createElement('article');
+   if (rarity) card.dataset.rarity = rarity.toLowerCase();
    const info = document.createElement('div');
    const title = document.createElement('strong');
    title.textContent = name;
@@ -178,17 +181,15 @@ export class ResponsiveUIManager {
    body.textContent = detail;
    info.append(title, body);
    if (art) {
-    const icon = document.createElement('img');
-    icon.className = 'orc-row-art';
-    icon.src = art;
-    icon.alt = '';
+    const icon = typeof art === 'string' ? itemIcon(art) : art;
+    icon.classList.add('orc-row-art');
     info.prepend(icon);
    }
    card.classList.toggle('orc-dialog-choice', !name && !detail);
    const action = button(label, fn, enabled);
    if(name&&detail) {
-    setTooltip(card, name, detail);
-    if(!enabled) setTooltip(action, name, detail);
+    setTooltip(card, name, detail, rarity);
+    if(!enabled) setTooltip(action, name, detail, rarity);
    }
    card.append(info, action);
    parent.append(card);
@@ -285,7 +286,7 @@ export class ResponsiveUIManager {
    };
    parent.append(portrait);
   };
-  return {token, note, row, tabs, progress, slots, fishArt, npcArt, characterPortrait, section,
+  return {token, note, itemNote, row, tabs, progress, slots, fishArt, npcArt, characterPortrait, section,
    mark: (tone:string, rarity?:string)=>{shell.dataset.tone=tone;if(rarity)shell.dataset.rarity=rarity.toLowerCase();},
    speakerArt:()=>{const portrait=illustration('gruk-portrait.png');portrait.className='orc-npc-portrait orc-speaker-art';parent.append(portrait);},
    add: (element: HTMLElement) => parent.append(element),
