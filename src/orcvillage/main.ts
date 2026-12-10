@@ -37,6 +37,13 @@ const disposePreferences = installMobilePreferences();
 const disposeSettingsPosition = installSettingsPosition();
 const disposeDesktopPreferences = installDesktopPreferences();
 const disposeDesktopTooltip = installDesktopTooltip();
+const commentary=document.createElement('input');
+commentary.type='checkbox';commentary.id='orc-ambient-commentary';
+try{commentary.checked=localStorage.getItem('orc-ambient-commentary')!=='off';}catch{commentary.checked=true;}
+commentary.addEventListener('change',()=>{try{localStorage.setItem('orc-ambient-commentary',commentary.checked?'on':'off');}catch{}});
+const commentaryLabel=document.createElement('label');
+commentaryLabel.append(commentary,' Ambient Gruk commentary');
+document.querySelector('.orc-tools')?.append(commentaryLabel);
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent, width: 360, height: 640,
   pixelArt: true, backgroundColor: '#283322',

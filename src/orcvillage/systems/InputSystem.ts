@@ -1,11 +1,12 @@
 import type { Shortcut } from '../ui/DesktopPreferences';
 
 interface InputOptions {
+ gameplayFocus: () => void;
  blocked: () => boolean;
  menu: () => boolean;
  menuSurface: () => HTMLElement | undefined;
  act: () => void;
- release: () => void;
+ release: (completedPress?:boolean) => void;
  resetMovement: () => void;
  block?: (held:boolean) => void;
  close: () => void;
@@ -31,7 +32,7 @@ export function installGameInput(options: InputOptions) {
  const physicallyDown = new Set<string>();
  const suppressed = new Set<string>();
  const moving = new Set<string>();
- const release = () => { interactionKey = undefined; options.release(); };
+ const release = (completedPress=false) => { interactionKey = undefined; options.release(completedPress); };
  const settings = () => document.querySelector<HTMLDetailsElement>('.orc-settings[open]');
  const modal = () => document.documentElement.dataset.orcEditing === 'true' || !!document.querySelector('dialog[open]') || options.blocked();
  const current = (): Surface => document.body.classList.contains('orc-mobile') ? 'mobile' :
@@ -41,7 +42,8 @@ export function installGameInput(options: InputOptions) {
   const next = current();
   const shell = next === 'menu' ? options.menuSurface() : undefined;
   if (surface === next && shell === menuShell) return next;
-  if (surface !== undefined) {
+  const previous=surface;
+  if (previous !== undefined) {
    for (const code of physicallyDown) suppressed.add(code);
    reset();
   }
@@ -49,6 +51,7 @@ export function installGameInput(options: InputOptions) {
   opener = undefined;
   surface = next;
   menuShell = shell;
+  if(next==='game'&&previous&&previous!=='game')options.gameplayFocus();
   return next;
  };
  const consume = (event: KeyboardEvent) => { event.preventDefault(); event.stopImmediatePropagation(); };
@@ -118,6 +121,10 @@ export function installGameInput(options: InputOptions) {
    }
    return;
   }
+  if(target?.closest('.orc-management, .orc-tools')&&(code==='Space'||code==='Enter')){
+   options.gameplayFocus();
+   if(code==='Enter'){consume(event);return;}
+  }
   if ((code === 'Space' || code === 'Enter') && keyboardNavigation && target?.closest(controlSelector)) return;
   if (code === 'Enter' && target?.closest(controlSelector)) { consume(event); return; }
   if (movementKeys.has(code)) {
@@ -141,7 +148,8 @@ export function installGameInput(options: InputOptions) {
   const heldShield=event.code===shieldKey;
   if ((suppressed.delete(event.code) || heldInteraction||heldShield) && surface !== 'mobile') consume(event);
   if(heldShield){shieldKey=undefined;options.block?.(false);}
-  if (heldInteraction || (surface === 'mobile' && event.code === 'Space' && !interactionKey)) release();
+  if (heldInteraction)release(true);
+  else if(surface==='mobile'&&event.code==='Space'&&!interactionKey)release();
  };
  const pointer = () => { keyboardNavigation = false; };
  const clear = () => { physicallyDown.clear(); suppressed.clear(); keyboardNavigation = false; reset(); };

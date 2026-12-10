@@ -1,5 +1,13 @@
 import type { CombatStats, DamageType } from './systems/CombatResolver';
 
+export const gatheringAxeCombat={damage:4,interval:1450,stamina:2,maxDamage:6,levelsPerDamage:12} as const;
+export const crudeClubCombat={damage:5,interval:1150,stamina:2} as const;
+export const earlyLegacyCombat={
+ rabbit:{health:16,armor:0,damage:0,attackMs:0},
+ goblin:{health:65,armor:7,damage:6,attackMs:1900},
+ bandit:{health:76,armor:6,damage:6,attackMs:1950},
+} as const;
+
 export const weaponFamilies = {
  dagger:{range:58,arc:68,stamina:2,critical:.10,mastery:'hamstring'},
  sword:{range:70,arc:100,stamina:3,critical:.02,mastery:'heavy'},

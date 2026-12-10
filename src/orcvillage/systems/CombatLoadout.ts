@@ -1,4 +1,4 @@
-import {ability,legacyFamilies,warGear,warGearById,weaponFamilies,type AbilityId,type GearSource,type WeaponFamily} from '../data-combat';
+import {ability,gatheringAxeCombat,legacyFamilies,warGear,warGearById,weaponFamilies,type AbilityId,type GearSource,type WeaponFamily} from '../data-combat';
 import {armor,level,weapon,type Progression} from './Progression';
 import {freshCombat,hasStatus,masteryBonus,type Variant} from './CombatProgress';
 import {bounded,swingInterval,type CombatStats,type DamageType} from './CombatResolver';
@@ -12,7 +12,8 @@ export function combatLoadout(progress:Progression,axeLevel:number,now:number,da
  const item=warGearById.get(id);
  const family=equippedWeaponFamily(id);
  const definition=weaponFamilies[family];
- const current=weapon(progress);
+ const axe=gatheringAxeCombat;
+ const current=id?weapon(progress):{...axe,damage:Math.min(axe.maxDamage,axe.damage+Math.floor((bounded(axeLevel,70,1,1)-1)/axe.levelsPerDamage))};
  const state=progress.combat;
  const bonus=state?masteryBonus(state,family):0;
  const active=(status:Parameters<typeof hasStatus>[1])=>!!state&&hasStatus(state,status,now);
@@ -36,7 +37,7 @@ export function combatLoadout(progress:Progression,axeLevel:number,now:number,da
  if(active('warCry'))stats.power=(stats.power??0)+.15;
  if(active('rage')){stats.haste=(stats.haste??0)+.30;stats.vulnerability=.15;}
  return {family,stats,range:definition.range,arc:definition.arc,type:item?.element??'physical' as const,
-  damage:id?current.damage:Math.max(5,axeLevel*2),interval:swingInterval(current.interval,stats.haste),stamina:current.stamina};
+  damage:current.damage,baseInterval:current.interval,interval:swingInterval(current.interval,stats.haste),stamina:current.stamina};
 }
 
 export function combatProgress(progress:Progression){return progress.combat??=freshCombat();}

@@ -79,7 +79,7 @@ export class VillageLife {
    g.fillStyle(0x4c3627).fillRect(x-10,y-18,20,12).fillRect(x-8,y-7,2,8).fillRect(x+6,y-7,2,8);
    g.fillStyle(0xc39e64).fillRect(x-7,y-16,7,7).fillRect(x+2,y-15,5,6);
   }
-  if(state.urga){
+  if(state.fire){
    const {x,y}=villageCommons.urga;
    this.residents.push(this.actor(x,y,0xc79b94));
   }

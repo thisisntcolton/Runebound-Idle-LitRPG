@@ -44,6 +44,16 @@ export function swingInterval(interval:number,haste:number|undefined){
  return Math.max(combatBalance.minimumSwing,Math.round(bounded(interval,6000,1000,1)/(1+bounded(haste,combatBalance.maxHaste))));
 }
 
+export function averageStrike(attacker:CombatStats,defender:CombatStats,damage:number,type:DamageType='physical'){
+ const onHit=(criticalRoll:number)=>{
+  const rolls=[0,criticalRoll,.5];
+  return resolveStrike(attacker,{...defender,block:0},{damage,type},()=>rolls.shift()??.5).damage;
+ };
+ const crit=criticalChance(attacker);
+ const block=bounded(defender.block,.65)*bounded(defender.blockStrength,.80,.5);
+ return hitChance(attacker,defender)*(onHit(1)*(1-crit)+onHit(0)*crit)*(1-block);
+}
+
 export function resolveStrike(attacker:CombatStats,defender:CombatStats,strike:Strike,random:()=>number=Math.random):StrikeResult{
  const roll=()=>bounded(random(),1,.5);
  const avoided=(outcome:'miss'|'dodge'):StrikeResult=>({outcome,damage:0,critical:false,resisted:0,healing:0,stagger:0});

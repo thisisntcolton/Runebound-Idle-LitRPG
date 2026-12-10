@@ -93,12 +93,15 @@ export function desktopCatalog(
   const filter=()=>{
     rememberQuery(search.value);
     const terms=search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    for(const option of options)option.button.hidden=!terms.every(term=>option.searchable.includes(term));
+    const status=content.querySelector<HTMLSelectElement>('.orc-building-filter')?.value??'all';
+    for(const option of options)option.button.hidden=!terms.every(term=>option.searchable.includes(term))||
+      (status!=='all'&&!option.row.dataset.buildingStatus?.split(' ').includes(status));
     const first=options.find(option=>!option.button.hidden);
     empty.hidden=!!first;
     select(selected&&!selected.button.hidden?selected:first);
   };
   search.oninput=filter;
+  content.querySelector('.orc-building-filter')?.addEventListener('change',filter);
   catalog.append(search,list,detail,empty);
   filter();
 }

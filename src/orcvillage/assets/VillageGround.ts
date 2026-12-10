@@ -1,13 +1,52 @@
 import Phaser from 'phaser';
 import type {Building} from '../systems/Economy';
 import {farmhouseBeds, settlementStage, villageRoads, villageThresholds} from '../systems/VillageDistricts';
-import {VILLAGE, hutPlot, villageCommons, villageProductionPlots} from '../systems/VillageLayout';
+import {VILLAGE, hutPlot, villageCommons, villageProductionPlots, homeResourcePosition} from '../systems/VillageLayout';
+import {environmentTexture} from './FrontierEnvironment';
 
 const {width,height,top}=VILLAGE;
 const pigments = {
  road:['#524b35','#89744a','#b29a63'], stone:['#595141','#8e8264','#b9a57b'],
  gravel:['#5c513e','#81755b','#ae9c74'], farm:['#554931','#806b41','#a58c54'],
 } as const;
+
+const resourcePlots=[[45,125],[310,130],[55,225],[305,235],[45,335],[310,340],[100,420],[250,430],[70,270],[290,285],
+ [35,180],[325,185],[70,390],[325,405],[35,465],[120,110],[235,110],[180,455]].map(([x,y])=>homeResourcePosition(x,y));
+const reserved=[...Object.values(villageCommons),...Object.values(villageProductionPlots),
+ ...Array.from({length:13},(_,index)=>hutPlot(index)),...resourcePlots,{x:410,y:666},{x:325,y:605},{x:395,y:605}];
+function canPlant(x:number,y:number,padding:number){
+ if(x<25||x>width-25||y<top+45||y>top+height-20||
+   reserved.some(plot=>Math.abs(x-plot.x)<26+padding&&Math.abs(y-plot.y)<24+padding)||
+   farmhouseBeds.some(plot=>x>plot.x-padding&&x<plot.x+plot.width+padding&&y>plot.y-padding&&y<plot.y+plot.height+padding))return false;
+ return !villageRoads.some(road=>road.points.slice(1).some(([bx,by],index)=>{
+  const [ax,ay]=road.points[index],dx=bx-ax,dy=by-ay;
+  const t=Phaser.Math.Clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),0,1);
+  return Math.hypot(x-ax-t*dx,y-ay-t*dy)<road.width/2+padding+4;
+ }));
+}
+
+function paintVillageFoliage(scene:Phaser.Scene,c:CanvasRenderingContext2D,rng:Phaser.Math.RandomDataGenerator){
+ const art=['grass-tuft','grass-tuft','grass-tuft','yellow-flowers','purple-flowers','blue-flowers',
+  'berry-bush','pale-mushrooms','orange-mushrooms','tree2','logs','vine','stone'];
+ const centers=[[75,146],[248,160],[486,170],[650,207],[60,286],[240,300],[390,237],[640,351],[65,440],[167,489],[675,459],
+  [81,550],[190,560],[282,573],[461,557],[669,557],[65,661],[183,683],[281,734],[667,685],[65,837],[194,872],[322,823],[372,922],[676,894]];
+ c.imageSmoothingEnabled=false;
+ for(const [cx,cy] of centers){
+  for(let n=0;n<24;n++){
+   const x=cx+rng.between(-35,35),y=cy+rng.between(-33,33),name=art[rng.between(0,art.length-1)];
+   const size= name==='tree2'?18:name==='berry-bush'?13:rng.between(6,12);
+   if(!canPlant(x,y,Math.ceil(size*.67)))continue;
+   const texture=environmentTexture(name);
+   if(scene.textures.exists(texture)){
+    const source=scene.textures.get(texture).getSourceImage();
+    if(source instanceof HTMLImageElement||source instanceof HTMLCanvasElement)
+     c.drawImage(source,Math.round(x-size/2),y-size-top,size,size);
+   }
+   c.fillStyle=n%4===0?'#8b7750':'#526d3c';
+   c.fillRect(x+4,y-top+2,2,1);c.fillRect(x+6,y-top+3,1,2);
+  }
+ }
+}
 
 /** Native-resolution ground. Paths and planted borders share the world layout. */
 export function paintVillageTerrain(scene:Phaser.Scene) {
@@ -54,6 +93,7 @@ export function paintVillageTerrain(scene:Phaser.Scene) {
     }
    }
   }
+  paintVillageFoliage(scene,c,rng);
   texture.refresh();
  }
  return scene.add.image(0,top,key).setOrigin(0).setDepth(0);

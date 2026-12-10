@@ -309,3 +309,5 @@ body.orc-mobile .orc-game-nav button { flex-basis: 44px; }
   body.orc-mobile .orc-top-hud { grid-template-columns: minmax(0, 1fr) minmax(0, 318px); }
   body.orc-mobile .orc-top-hud .orc-survival-buttons { grid-column: 2; }
 }
+.orc-trade-row select, .orc-building-filter { background: #34271d; color: #f4dfba; border: 1px solid #9b7450; padding: 5px; }
+.orc-trade-row { flex-wrap: wrap; column-gap: 6px; }

@@ -1,6 +1,6 @@
 import {Resource,Stock,spend} from './Economy';
 import {frontierGear,frontierItem} from '../data-frontier';
-import {warGear,warGearById} from '../data-combat';
+import {crudeClubCombat,warGear,warGearById} from '../data-combat';
 import {restoreCombat,type CombatProgress} from './CombatProgress';
 export const skills=['Woodcutting','Mining','Hunting','Combat','Leatherworking','Smithing','Construction','Cooking','Fishing','Farming'] as const;
 export type Skill=typeof skills[number];
@@ -31,5 +31,5 @@ export function restoreProgression(raw?:Progression):Progression{const p=freshPr
 export const twoHanded=(id:string|undefined)=>id==='battleaxe'||!!(id&&warGearById.get(id)?.twoHanded);
 export function equip(p:Progression,id:string){const g=gear.find(g=>g.id===id);if(!g||!p.owned.includes(id))return;if(p.equipped[g.slot]===id){delete p.equipped[g.slot];return;}if(g.slot==='offhand'&&twoHanded(p.equipped.weapon))delete p.equipped.weapon;if(twoHanded(id))delete p.equipped.offhand;p.equipped[g.slot]=id;}
 export function armor(p:Progression){return gear.reduce((a,g)=>a+(p.equipped[g.slot]===g.id?g.armor:0),0);}
-export function weapon(p:Progression){return warGearById.get(p.equipped.weapon)?.weapon ?? frontierGear.find(item=>frontierItem(item.id)===p.equipped.weapon)?.weapon ?? (p.equipped.weapon==='wilds.item.ironwood-sword'?{damage:10,interval:950,stamina:3}:p.equipped.weapon==='wilds.item.ancient-sword'?{damage:14,interval:1100,stamina:4}:p.equipped.weapon==='sword'?{damage:12,interval:900,stamina:3}:p.equipped.weapon==='battleaxe'?{damage:24,interval:1600,stamina:5}:p.equipped.weapon==='club'?{damage:5,interval:1000,stamina:2}:{damage:5,interval:1000,stamina:2});}
+export function weapon(p:Progression){return warGearById.get(p.equipped.weapon)?.weapon ?? frontierGear.find(item=>frontierItem(item.id)===p.equipped.weapon)?.weapon ?? (p.equipped.weapon==='wilds.item.ironwood-sword'?{damage:10,interval:950,stamina:3}:p.equipped.weapon==='wilds.item.ancient-sword'?{damage:14,interval:1100,stamina:4}:p.equipped.weapon==='sword'?{damage:12,interval:900,stamina:3}:p.equipped.weapon==='battleaxe'?{damage:24,interval:1600,stamina:5}:p.equipped.weapon==='club'?crudeClubCombat:{damage:5,interval:1000,stamina:2});}
 export function visitor(now:number):Recruit{const r=Math.random(),rarity=r<.0005?'Legendary':r<.005?'Epic':r<.03?'Rare':r<.15?'Uncommon':'Common';return {id:now,name:rarity==='Legendary'?'Gromm Ironhand':['Krag','Morga','Thrak','Vasha','Brok'][Math.floor(Math.random()*5)]+' '+['Oakbreaker','Stonehand','Ashwalker','Ironroot'][Math.floor(Math.random()*4)],rarity,job:'wood',trait:rarity==='Common'?'Steady':rarity==='Legendary'?'Ancestral knowledge':'Hardworking',relationship:0};}
