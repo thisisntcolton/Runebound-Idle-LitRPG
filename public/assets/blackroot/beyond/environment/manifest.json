@@ -1,0 +1,620 @@
+[
+  {
+    "name": "oak",
+    "path": "public/assets/blackroot/beyond/environment/oak.png",
+    "kind": "prop",
+    "width": 38,
+    "height": 44,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "autumn-tree",
+    "path": "public/assets/blackroot/beyond/environment/autumn-tree.png",
+    "kind": "prop",
+    "width": 38,
+    "height": 44,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "blossom-tree",
+    "path": "public/assets/blackroot/beyond/environment/blossom-tree.png",
+    "kind": "prop",
+    "width": 38,
+    "height": 44,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "pine",
+    "path": "public/assets/blackroot/beyond/environment/pine.png",
+    "kind": "prop",
+    "width": 31,
+    "height": 45,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "blue-pine",
+    "path": "public/assets/blackroot/beyond/environment/blue-pine.png",
+    "kind": "prop",
+    "width": 28,
+    "height": 44,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "dead-tree",
+    "path": "public/assets/blackroot/beyond/environment/dead-tree.png",
+    "kind": "prop",
+    "width": 46,
+    "height": 44,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "pink-tree",
+    "path": "public/assets/blackroot/beyond/environment/pink-tree.png",
+    "kind": "prop",
+    "width": 32,
+    "height": 41,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "vine",
+    "path": "public/assets/blackroot/beyond/environment/vine.png",
+    "kind": "prop",
+    "width": 19,
+    "height": 42,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "shrub",
+    "path": "public/assets/blackroot/beyond/environment/shrub.png",
+    "kind": "prop",
+    "width": 32,
+    "height": 26,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "berry-bush",
+    "path": "public/assets/blackroot/beyond/environment/berry-bush.png",
+    "kind": "prop",
+    "width": 32,
+    "height": 28,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "purple-flowers",
+    "path": "public/assets/blackroot/beyond/environment/purple-flowers.png",
+    "kind": "prop",
+    "width": 22,
+    "height": 30,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "yellow-flowers",
+    "path": "public/assets/blackroot/beyond/environment/yellow-flowers.png",
+    "kind": "prop",
+    "width": 19,
+    "height": 26,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "blue-flowers",
+    "path": "public/assets/blackroot/beyond/environment/blue-flowers.png",
+    "kind": "prop",
+    "width": 20,
+    "height": 22,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "orange-mushrooms",
+    "path": "public/assets/blackroot/beyond/environment/orange-mushrooms.png",
+    "kind": "prop",
+    "width": 18,
+    "height": 20,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "red-mushrooms",
+    "path": "public/assets/blackroot/beyond/environment/red-mushrooms.png",
+    "kind": "prop",
+    "width": 20,
+    "height": 24,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "pale-mushrooms",
+    "path": "public/assets/blackroot/beyond/environment/pale-mushrooms.png",
+    "kind": "prop",
+    "width": 21,
+    "height": 20,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "pink-reeds",
+    "path": "public/assets/blackroot/beyond/environment/pink-reeds.png",
+    "kind": "prop",
+    "width": 21,
+    "height": 22,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "grass-tuft",
+    "path": "public/assets/blackroot/beyond/environment/grass-tuft.png",
+    "kind": "prop",
+    "width": 22,
+    "height": 27,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "signpost",
+    "path": "public/assets/blackroot/beyond/environment/signpost.png",
+    "kind": "prop",
+    "width": 32,
+    "height": 36,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "lantern-post",
+    "path": "public/assets/blackroot/beyond/environment/lantern-post.png",
+    "kind": "prop",
+    "width": 28,
+    "height": 36,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "campfire",
+    "path": "public/assets/blackroot/beyond/environment/campfire.png",
+    "kind": "prop",
+    "width": 28,
+    "height": 32,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "tent",
+    "path": "public/assets/blackroot/beyond/environment/tent.png",
+    "kind": "prop",
+    "width": 57,
+    "height": 40,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "barrels",
+    "path": "public/assets/blackroot/beyond/environment/barrels.png",
+    "kind": "prop",
+    "width": 34,
+    "height": 26,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "mine-cart",
+    "path": "public/assets/blackroot/beyond/environment/mine-cart.png",
+    "kind": "prop",
+    "width": 42,
+    "height": 33,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "blue-crystal",
+    "path": "public/assets/blackroot/beyond/environment/blue-crystal.png",
+    "kind": "prop",
+    "width": 24,
+    "height": 34,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "copper-crystal",
+    "path": "public/assets/blackroot/beyond/environment/copper-crystal.png",
+    "kind": "prop",
+    "width": 46,
+    "height": 26,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "well",
+    "path": "public/assets/blackroot/beyond/environment/well.png",
+    "kind": "prop",
+    "width": 41,
+    "height": 46,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "stump",
+    "path": "public/assets/blackroot/beyond/environment/stump.png",
+    "kind": "prop",
+    "width": 28,
+    "height": 22,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "logs",
+    "path": "public/assets/blackroot/beyond/environment/logs.png",
+    "kind": "prop",
+    "width": 38,
+    "height": 28,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "rune-stone",
+    "path": "public/assets/blackroot/beyond/environment/rune-stone.png",
+    "kind": "prop",
+    "width": 28,
+    "height": 50,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "brazier",
+    "path": "public/assets/blackroot/beyond/environment/brazier.png",
+    "kind": "prop",
+    "width": 28,
+    "height": 50,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "ruin-arch",
+    "path": "public/assets/blackroot/beyond/environment/ruin-arch.png",
+    "kind": "prop",
+    "width": 52,
+    "height": 38,
+    "origin": [
+      0.5,
+      1
+    ],
+    "source": "sheet extraction; provisional mask"
+  },
+  {
+    "name": "meadows-ground-1",
+    "path": "public/assets/blackroot/beyond/environment/meadows-ground-1.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "meadows-ground-2",
+    "path": "public/assets/blackroot/beyond/environment/meadows-ground-2.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "meadows-ground-3",
+    "path": "public/assets/blackroot/beyond/environment/meadows-ground-3.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "meadows-ground-4",
+    "path": "public/assets/blackroot/beyond/environment/meadows-ground-4.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "briarwood-ground-1",
+    "path": "public/assets/blackroot/beyond/environment/briarwood-ground-1.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "briarwood-ground-2",
+    "path": "public/assets/blackroot/beyond/environment/briarwood-ground-2.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "briarwood-ground-3",
+    "path": "public/assets/blackroot/beyond/environment/briarwood-ground-3.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "briarwood-ground-4",
+    "path": "public/assets/blackroot/beyond/environment/briarwood-ground-4.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "copper-creek-ground-1",
+    "path": "public/assets/blackroot/beyond/environment/copper-creek-ground-1.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "copper-creek-ground-2",
+    "path": "public/assets/blackroot/beyond/environment/copper-creek-ground-2.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "copper-creek-ground-3",
+    "path": "public/assets/blackroot/beyond/environment/copper-creek-ground-3.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "copper-creek-ground-4",
+    "path": "public/assets/blackroot/beyond/environment/copper-creek-ground-4.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "forgotten-ruins-ground-1",
+    "path": "public/assets/blackroot/beyond/environment/forgotten-ruins-ground-1.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "forgotten-ruins-ground-2",
+    "path": "public/assets/blackroot/beyond/environment/forgotten-ruins-ground-2.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "forgotten-ruins-ground-3",
+    "path": "public/assets/blackroot/beyond/environment/forgotten-ruins-ground-3.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "forgotten-ruins-ground-4",
+    "path": "public/assets/blackroot/beyond/environment/forgotten-ruins-ground-4.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "water",
+    "path": "public/assets/blackroot/beyond/environment/water.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "water-flow",
+    "path": "public/assets/blackroot/beyond/environment/water-flow.png",
+    "kind": "animation",
+    "width": 256,
+    "height": 32,
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "frames": 8,
+    "fps": 6,
+    "source": "procedural scrolling texture"
+  },
+  {
+    "name": "path",
+    "path": "public/assets/blackroot/beyond/environment/path.png",
+    "kind": "tile",
+    "width": 32,
+    "height": 32,
+    "tileSize": 32,
+    "source": "procedural pixel texture"
+  },
+  {
+    "name": "waterfall",
+    "path": "public/assets/blackroot/beyond/environment/waterfall.png",
+    "kind": "animation",
+    "width": 256,
+    "height": 48,
+    "frameWidth": 32,
+    "frameHeight": 48,
+    "frames": 8,
+    "fps": 8,
+    "source": "procedural pixel effect"
+  },
+  {
+    "name": "fire",
+    "path": "public/assets/blackroot/beyond/environment/fire.png",
+    "kind": "animation",
+    "width": 256,
+    "height": 48,
+    "frameWidth": 32,
+    "frameHeight": 48,
+    "frames": 8,
+    "fps": 8,
+    "source": "procedural pixel effect"
+  },
+  {
+    "name": "rune-glow",
+    "path": "public/assets/blackroot/beyond/environment/rune-glow.png",
+    "kind": "animation",
+    "width": 256,
+    "height": 48,
+    "frameWidth": 32,
+    "frameHeight": 48,
+    "frames": 8,
+    "fps": 8,
+    "source": "procedural pixel effect"
+  },
+  {
+    "name": "waterfall",
+    "path": "public/assets/blackroot/beyond/environment/waterfall.wav",
+    "kind": "audio",
+    "seconds": 6,
+    "loop": true,
+    "source": "original synthesized noise"
+  },
+  {
+    "name": "campfire",
+    "path": "public/assets/blackroot/beyond/environment/campfire.wav",
+    "kind": "audio",
+    "seconds": 6,
+    "loop": true,
+    "source": "original synthesized noise"
+  },
+  {
+    "name": "forest-wind",
+    "path": "public/assets/blackroot/beyond/environment/forest-wind.wav",
+    "kind": "audio",
+    "seconds": 6,
+    "loop": true,
+    "source": "original synthesized noise"
+  }
+]

@@ -142,14 +142,25 @@ try {
   });
   await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
    window.blackrootAudioStarts=[];
+   window.blackrootSpatialPan=[];
    const start=AudioBufferSourceNode.prototype.start;
    AudioBufferSourceNode.prototype.start=function(...args){
     if(this.buffer)window.blackrootAudioStarts.push({duration:this.buffer.duration,loop:this.loop,state:this.context.state});
     return start.apply(this,args);
    };
+   const createPanner=AudioContext.prototype.createStereoPanner;
+   AudioContext.prototype.createStereoPanner=function(...args){
+    const panner=createPanner.apply(this,args);
+    const target=panner.pan.setTargetAtTime;
+    panner.pan.setTargetAtTime=function(value,...args){
+     window.blackrootSpatialPan.push(value);
+     return target.call(this,value,...args);
+    };
+    return panner;
+   };
   }`});
-  const heardAsset=async(file,loop=false)=>{
-   const wav=await readFile('public/assets/blackroot/beyond/audio/'+file+'.wav');
+  const heardAsset=async(file,loop=false,folder='audio')=>{
+   const wav=await readFile('public/assets/blackroot/beyond/'+folder+'/'+file+'.wav');
    const duration=wav.readUInt32LE(40)/wav.readUInt32LE(28);
    await waitFor(`window.blackrootAudioStarts.some(sound=>Math.abs(sound.duration-${duration})<.002&&sound.loop===${loop}&&sound.state==='running')`);
   };
@@ -166,6 +177,8 @@ try {
   };
   await waitFor(`document.querySelector('${dock}') && !document.querySelector('dialog[open]')`);
   await waitFor("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/creatures/')&&entry.name.endsWith('-motion.png')).length===14");
+  for(const file of ['manifest.json','meadows-ground-1.png','briarwood-ground-1.png','copper-creek-ground-1.png','forgotten-ruins-ground-1.png','water-flow.png','waterfall.png','fire.png','rune-glow.png'])
+   assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/environment/${file}')&&entry.responseStatus!==404)`),file);
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/(rabbit|goblin-scout)-motion\\.png$/.test(entry.name))"),false);
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}'))?.version===2`);
   assert.equal(await readSave('save=>save.inventory.wood'), 27);
@@ -623,6 +636,20 @@ try {
   await waitFor("document.querySelector('#orc-region')?.textContent==='Briarwood Forest'");
   assert.equal(await readSave('save=>save.wild.region'),7);
   console.log('PASS travel through existing links to all four frontier maps and across the Copper Creek bridge');
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=147;saved.y=148;saved.wild.respawns['wilds:5']=Date.now()+60000;`);
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await heardAsset('waterfall',true,'environment');
+  await waitFor('window.blackrootSpatialPan.some(value=>value>.25)');
+  await screenshot('frontier-waterfall');
+  await walk('W',310);
+  await evaluate("window.dispatchEvent(new Event('pagehide'))");
+  assert.ok(await readSave('save=>save.y>100&&save.y<122'), 'Headwater approach should remain walkable');
+  await walk('D',720);
+  await waitFor('window.blackrootSpatialPan.some(value=>value<-.15)');
+  await evaluate("window.dispatchEvent(new Event('pagehide'))");
+  assert.equal(await readSave('save=>save.wild.region'),5);
+  console.log('PASS waterfall audio decoded and panned across the creek using the ambience mixer');
 
   const frontierRow=name=>`[...document.querySelectorAll('.orc-management article')].find(row=>row.querySelector('strong')?.textContent===${JSON.stringify(name)})?.querySelector('button')`;
   await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;`);
@@ -632,11 +659,11 @@ try {
   await close();
   await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=239;saved.y=199;`);
   await prompt('GATHER');
+  await screenshot('frontier-meadow');
   for(let i=0;i<3;i++){await space();await delay(1100);}
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.blueberry']"),1);
   assert.equal(await readSave("save=>save.wild.sideQuests['frontier.meadow'].counts.task"),1);
   assert.ok(await readSave("save=>save.wild.respawns['3:239:222']>Date.now()"));
-  await screenshot('frontier-meadow');
   await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=303;saved.y=238;`);
   await prompt('EXPLORE');
   await space();
@@ -684,6 +711,7 @@ try {
 
   await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=48;saved.y=376;
    saved.wild.respawns['wilds:7']=Date.now()+60000;saved.wild.wildsLoot['wilds.item.resin']=3;`);
+  await screenshot('frontier-briarwood');
   await prompt('EXPLORE');
   await space();
   await waitFor("document.querySelector('.orc-management h2')?.textContent==='Vasha Pitchbinder'");

@@ -19,6 +19,10 @@ Batch 1 is installed under `public/assets/blackroot/beyond/`. Its manifest descr
 
 The pack also includes four short synthesized regional loops and 12 effects. The loops play over the existing ambience bed using the existing volume and mute controls. Effects play through Phaser sound after input unlock. Existing procedural gathering audio remains available when a clip cannot play. The pack contains no music or environment tiles.
 
+Batch 2 is installed under `public/assets/blackroot/beyond/environment/`. The four regions use separate ground tile families. Paths, water, bridges, and foreground walls still follow the existing map geometry. Water tiles animate within the water footprint, with the bridge decks drawn above them. The creek has a waterfall, camps and lamps have fire effects, and the forest shrine and ruin court have rune effects. Named berry, mushroom, reed, resin, and mineral nodes reuse their existing positions, pointer targets, rewards and respawn timers.
+
+The Batch 2 waterfall, campfire and wind recordings use distance falloff and stereo panning within the existing ambience mixer. They share its volume, mute and gesture unlock. The four Batch 1 regional loops remain the background beds. Extracted large trees, the brazier and the ruin arch have visible matte residue or clipped edges. Those placements retain the existing cleaner tree, cabin, camp and ruin silhouettes. The complete source manifest and pack are available for future art passes.
+
 Existing atlas art and native pixel graphics still provide placeholders for the categories below. Preserve the physics footprints and numeric world coordinates when replacing assets. Export transparent sRGB PNGs, use hard pixel edges and render with nearest-neighbor filtering.
 
 | Art | Proposed file | Technical specification |
