@@ -911,9 +911,12 @@ try {
   await waitFor("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value===88");
   await screenshot('batch5-guardian-impact');
   await prompt('ATTACK');
-  await space();
-  await delay(1100);
-  if(!await readSave("save=>save.wild.wildsKills?.['wilds.creature.copperback']"))await space();
+  // The fist staggers Gruk for up to 220 ms before the next swing.
+  await delay(250);
+  for(let i=0;i<3&&!await readSave("save=>save.wild.wildsKills?.['wilds.creature.copperback']");i++){
+   await space();
+   await delay(1100);
+  }
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.wildsKills?.['wilds.creature.copperback']===1`);
   await heardFinal('copper-creek');
   await waitFor(`${await finalVoices('boss')}.every(voice=>voice.ended)`);
