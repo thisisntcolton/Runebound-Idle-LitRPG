@@ -160,9 +160,6 @@ export class DesktopHud {
 
     const summary = element('summary', '');
     summary.append(element('span', '', 'Active quest'), this.questTitle);
-    summary.addEventListener('click', event => {
-      if (event.detail > 0) summary.blur();
-    });
     const journal = control('Open journal', 'icon-story.png', actions.quests);
     this.quest.open = desktopPreferences.questOpen;
     this.quest.ontoggle=()=>{desktopPreferences.questOpen=this.quest.open;saveDesktopPreferences();};

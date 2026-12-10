@@ -16,6 +16,7 @@ export class ResponsiveUIManager {
  private catalogQueries = new Map<string,string>();
  private catalogSelection = new Map<string,string>();
  private openShell?: HTMLElement;
+ activeDialog() { return this.openShell; }
  private returnFocus?: HTMLElement;
  private worldBounds={x:0,y:65,width:360,height:445};
  private fitRoom=false;

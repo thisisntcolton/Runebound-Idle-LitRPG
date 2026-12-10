@@ -3,8 +3,10 @@ import type { Shortcut } from '../ui/DesktopPreferences';
 interface InputOptions {
  blocked: () => boolean;
  menu: () => boolean;
+ menuSurface: () => HTMLElement | undefined;
  act: () => void;
  release: () => void;
+ resetMovement: () => void;
  close: () => void;
  open: () => void;
  eat: () => void;
@@ -13,53 +15,154 @@ interface InputOptions {
 }
 
 const defaultKeys: Record<string, Shortcut> = {Space: 'interact', KeyE: 'camp', KeyF: 'eat'};
+const movementKeys = new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowLeft','ArrowDown','ArrowRight']);
+const controlSelector = 'button, a, summary, [role="button"]';
+type Surface = 'game' | 'menu' | 'settings' | 'modal' | 'mobile';
 
-/** One owner for gameplay keyboard commands. */
-export function installGameInput(options: InputOptions): () => void {
+/** Routes desktop key strokes by surface and keeps them with their original owner until release. */
+export function installGameInput(options: InputOptions) {
  let interactionKey: string | undefined;
+ let keyboardNavigation = false;
+ let surface: Surface | undefined;
+ let menuShell: HTMLElement | undefined;
+ let opener: {shortcut: Shortcut; view: string | undefined} | undefined;
+ const physicallyDown = new Set<string>();
+ const suppressed = new Set<string>();
+ const moving = new Set<string>();
  const release = () => { interactionKey = undefined; options.release(); };
- const down = (event: KeyboardEvent) => {
-  if (document.documentElement.dataset.orcEditing === 'true' || document.querySelector('dialog[open]') || options.blocked()) return;
-  const desktop = !document.body.classList.contains('orc-mobile');
-  const settings = document.querySelector<HTMLDetailsElement>('.orc-settings[open]');
-  const target = event.target instanceof HTMLElement ? event.target : undefined;
-  if (event.code === 'Escape') {
-   event.preventDefault();
-   event.stopImmediatePropagation();
-   if (event.repeat) return;
-   release();
-   if (options.menu()) options.close();
-   else if (desktop && settings) settings.open = false;
-   else if (!desktop) document.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(details => details.open = false);
-   return;
+ const settings = () => document.querySelector<HTMLDetailsElement>('.orc-settings[open]');
+ const modal = () => document.documentElement.dataset.orcEditing === 'true' || !!document.querySelector('dialog[open]') || options.blocked();
+ const current = (): Surface => document.body.classList.contains('orc-mobile') ? 'mobile' :
+  modal() ? 'modal' : options.menu() ? 'menu' : settings() ? 'settings' : 'game';
+ const reset = () => { moving.clear(); release(); options.resetMovement(); };
+ const sync = () => {
+  const next = current();
+  const shell = next === 'menu' ? options.menuSurface() : undefined;
+  if (surface === next && shell === menuShell) return next;
+  if (surface !== undefined) {
+   for (const code of physicallyDown) suppressed.add(code);
+   reset();
   }
-  if (settings && desktop || target?.matches('input,textarea,select') || target?.isContentEditable ||
-      event.altKey || event.ctrlKey || event.metaKey) return;
-  if (options.menu() || desktop && event.code === 'Space' && target?.closest('button, a, summary')) return;
-  const shortcut = desktop && options.desktopShortcuts
-   ? (Object.keys(options.desktopShortcuts) as Shortcut[]).find(id => options.desktopShortcuts![id] === event.code)
-   : defaultKeys[event.code];
-  if (!shortcut) return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  if (event.repeat) return;
-  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-  if (shortcut === 'interact') {
-   interactionKey = event.code;
-   options.act();
-  } else if (shortcut === 'camp') options.open();
+  keyboardNavigation = false;
+  opener = undefined;
+  surface = next;
+  menuShell = shell;
+  return next;
+ };
+ const consume = (event: KeyboardEvent) => { event.preventDefault(); event.stopImmediatePropagation(); };
+ const runShortcut = (shortcut: Shortcut, code: string) => {
+  if (shortcut === 'interact') { interactionKey = code; options.act(); }
+  else if (shortcut === 'camp') options.open();
   else if (shortcut === 'eat') options.eat();
   else options.navigate?.(shortcut);
  };
- const up = (event: KeyboardEvent) => {
-  if (event.code === interactionKey || event.code === 'Space' && !interactionKey) release();
+ const down = (event: KeyboardEvent) => {
+  const mode = sync();
+  const code = event.code;
+  const target = event.target instanceof HTMLElement ? event.target : undefined;
+  const editing = target?.matches('input,textarea,select') || target?.isContentEditable;
+  const modified = event.altKey || event.ctrlKey || event.metaKey;
+  if (mode === 'mobile') {
+   if (modal()) return;
+   if (code === 'Escape') {
+    consume(event);
+    if (event.repeat) return;
+    release();
+    if (options.menu()) options.close();
+    else document.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(details => details.open = false);
+   } else if (!editing && !modified && !options.menu() && defaultKeys[code]) {
+    consume(event);
+    if (!event.repeat) {
+     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+     runShortcut(defaultKeys[code], code);
+    }
+   }
+   return;
+  }
+
+  physicallyDown.add(code);
+  if (suppressed.has(code)) { consume(event); return; }
+  if (mode === 'modal') return;
+  if (code === 'Tab') {
+   if (mode === 'game' && !keyboardNavigation) {
+    for (const held of physicallyDown) if (held !== 'Tab') suppressed.add(held);
+    reset();
+   }
+   keyboardNavigation = true;
+   return;
+  }
+  if (code === 'Escape') {
+   consume(event);
+   if (event.repeat) return;
+   reset();
+   keyboardNavigation = false;
+   if (mode === 'menu') options.close();
+   else if (mode === 'settings') settings()!.open = false;
+   sync();
+   return;
+  }
+  if (editing || modified) return;
+  const shortcut = options.desktopShortcuts
+   ? (Object.keys(options.desktopShortcuts) as Shortcut[]).find(id => options.desktopShortcuts![id] === code)
+   : defaultKeys[code];
+  if (mode !== 'game') {
+   if (mode === 'menu' && shortcut && code !== 'Space') {
+    const view = menuShell?.dataset.view;
+    if (shortcut === view || shortcut === 'camp' && view === 'village' || opener?.shortcut === shortcut && opener.view === view) {
+     consume(event);
+     if (!event.repeat) { options.close(); sync(); }
+    }
+   }
+   return;
+  }
+  if ((code === 'Space' || code === 'Enter') && keyboardNavigation && target?.closest(controlSelector)) return;
+  if (code === 'Enter' && target?.closest(controlSelector)) { consume(event); return; }
+  if (movementKeys.has(code)) {
+   consume(event);
+   keyboardNavigation = false;
+   if (!event.repeat) moving.add(code);
+   return;
+  }
+  if (!shortcut && code !== 'Space') return;
+  consume(event);
+  if (!shortcut || event.repeat) return;
+  keyboardNavigation = false;
+  runShortcut(shortcut, code);
+  if (sync() === 'menu') opener = {shortcut, view: menuShell?.dataset.view};
  };
+ const up = (event: KeyboardEvent) => {
+  sync();
+  physicallyDown.delete(event.code);
+  moving.delete(event.code);
+  const heldInteraction = event.code === interactionKey;
+  if ((suppressed.delete(event.code) || heldInteraction) && surface !== 'mobile') consume(event);
+  if (heldInteraction || (surface === 'mobile' && event.code === 'Space' && !interactionKey)) release();
+ };
+ const pointer = () => { keyboardNavigation = false; };
+ const clear = () => { physicallyDown.clear(); suppressed.clear(); keyboardNavigation = false; reset(); };
+ const visibility = () => { if (document.hidden) clear(); };
+ const observe = new MutationObserver(sync);
+ observe.observe(document.body, {childList: true});
+ observe.observe(document.documentElement, {attributes: true, attributeFilter: ['open','data-orc-editing'], subtree: true});
  window.addEventListener('keydown', down, true);
  window.addEventListener('keyup', up, true);
- window.addEventListener('blur', release);
- return () => {
-  window.removeEventListener('keydown', down, true);
-  window.removeEventListener('keyup', up, true);
-  window.removeEventListener('blur', release);
+ window.addEventListener('pointerdown', pointer, true);
+ window.addEventListener('blur', clear);
+ window.addEventListener('orc-layout-change', sync);
+ document.addEventListener('visibilitychange', visibility);
+ const axis = (positive: string, arrow: string) => Number(moving.has(positive) || moving.has(arrow));
+ return {
+  movement: () => sync() === 'game'
+   ? {x: axis('KeyD','ArrowRight')-axis('KeyA','ArrowLeft'), y: axis('KeyS','ArrowDown')-axis('KeyW','ArrowUp')}
+   : {x: 0, y: 0},
+  dispose: () => {
+   observe.disconnect();
+   window.removeEventListener('keydown', down, true);
+   window.removeEventListener('keyup', up, true);
+   window.removeEventListener('pointerdown', pointer, true);
+   window.removeEventListener('blur', clear);
+   window.removeEventListener('orc-layout-change', sync);
+   document.removeEventListener('visibilitychange', visibility);
+  },
  };
 }

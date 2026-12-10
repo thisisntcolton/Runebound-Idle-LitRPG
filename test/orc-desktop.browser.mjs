@@ -543,6 +543,7 @@ try {
   `);
   await prompt('CAMPFIRE');
   await screenshot('village-ruins');
+  await inputKey('Tab', 'Tab', 9);
   const questOpen = await evaluate(`(() => {
     const tracker = document.querySelector('.orc-desktop-quest');
     tracker.querySelector('summary').focus();
@@ -553,7 +554,6 @@ try {
   assert.equal(await evaluate("document.activeElement === document.querySelector('.orc-desktop-quest summary')"), true);
   await click('.orc-desktop-quest summary');
   await waitFor(`document.querySelector('.orc-desktop-quest').open === ${questOpen}`);
-  assert.equal(await evaluate("document.activeElement === document.querySelector('.orc-desktop-quest summary')"), false);
   await space();
   await waitFor("document.querySelector('.orc-management h2')?.textContent==='Campfire'");
   await clickLabel('.orc-management article button','Select');
@@ -563,6 +563,84 @@ try {
   await clickLabel('.orc-management article button','Continue');
   await waitFor("!document.querySelector('.orc-management')");
   await screenshot('village-encampment');
+
+  const closeByButton=async()=>{
+   await click('.orc-management-close');
+   await waitFor("!document.querySelector('.orc-management')");
+  };
+  const moveWithoutClick=async (key='W')=>{
+   await evaluate("window.dispatchEvent(new Event('pagehide'))");
+   const before=await readSave('save=>[save.x,save.y]');
+   await walk(key,90);
+   await evaluate("window.dispatchEvent(new Event('pagehide'))");
+   const after=await readSave('save=>[save.x,save.y]');
+   assert.ok(Math.hypot(after[0]-before[0],after[1]-before[1])>=3, 'Movement did not resume after a menu');
+  };
+  const assertCampfireRecovery=async()=>{
+   const y=await readSave('save=>save.y');
+   await moveWithoutClick(y<=424?'S':'W');
+   await prompt('CAMPFIRE');
+   await space();
+   await waitFor("document.querySelector('.orc-management h2')?.textContent==='Campfire'");
+   await close();
+  };
+  await loadKitchen(established+`saved.x=360;saved.y=424;`);
+  for(const [destination,title] of [['inventory','Inventory'],['character','Gruk'],['skills','Skills'],['crafting','Crafting'],['construction','Buildings'],['village','Village'],['quests','Quest journal'],['chronicle','Chronicle']]){
+   await open(destination,title);
+   if(destination==='character')await clickLabel('.orc-management nav button','Equipment');
+   if(destination==='inventory'){
+    await type('.orc-inventory-controls input','wood');
+    const spaceText={key:' ',code:'Space',windowsVirtualKeyCode:32};
+    await cdp('Input.dispatchKeyEvent',{type:'keyDown',...spaceText,text:' ',unmodifiedText:' '});
+    await cdp('Input.dispatchKeyEvent',{type:'keyUp',...spaceText});
+    await cdp('Input.insertText',{text:'stone'});
+    assert.equal(await evaluate("document.querySelector('.orc-inventory-controls input').value"),'wood stone');
+   }
+   if(destination==='crafting'){
+    await inputKey('r','KeyR',82);
+    await waitFor("!document.querySelector('.orc-management')");
+   }else if(destination==='skills'||destination==='quests')await close();
+   else await closeByButton();
+   await assertCampfireRecovery();
+  }
+  await openCookbook();
+  await closeByButton();
+  await assertCampfireRecovery();
+  await click('#orc-header .orc-settings summary');
+  await escape();
+  await assertCampfireRecovery();
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await assertCampfireRecovery();
+
+  const physicalSpace={key:' ',code:'Space',windowsVirtualKeyCode:32};
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',...physicalSpace});
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Campfire'");
+  await close();
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',autoRepeat:true,...physicalSpace});
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',...physicalSpace});
+  assert.equal(await evaluate("!!document.querySelector('.orc-management')"),false);
+  await assertCampfireRecovery();
+  await loadKitchen(established+`saved.x=317;saved.y=407;saved.wild.narrative.completed={};`);
+  await prompt('TALK TO URGA');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent.includes('Urga')");
+  await closeByButton();
+  await moveWithoutClick('W');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent.includes('Urga')");
+  await close();
+  await loadKitchen(established+`saved.wild.region=9;saved.x=176;saved.y=232;`);
+  await prompt('MARKET');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Market'");
+  await closeByButton();
+  await moveWithoutClick('S');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Market'");
+  await close();
+  console.log('PASS gameplay Space and movement recover after desktop menus, shortcuts, settings, dialogue, and trade');
+
   await loadKitchen(established+`saved.x=360;saved.y=318;`);
   assert.deepEqual(await evaluate("[...document.querySelectorAll('.orc-audio-settings input[type=range]')].map(el=>Number(el.value))"),[.3,.25,.65]);
   await prompt('ENTER BUILDING');
