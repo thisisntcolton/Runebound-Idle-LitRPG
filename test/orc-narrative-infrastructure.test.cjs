@@ -1,5 +1,4 @@
-const ts=require('typescript'),fs=require('fs'),assert=require('node:assert/strict');
-function moduleAt(file){const out={};new Function('exports','require',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText)(out,id=>{if(id==='./Progression')return moduleAt('src/orcvillage/systems/Progression.ts');throw Error(id);});return out;}
+const assert=require('node:assert/strict'); const moduleAt=require('./load-orc-typescript.cjs');
 const {commitNarrativeTransaction:commit}=moduleAt('src/orcvillage/systems/NarrativeTransaction.ts');
 const base={flags:{},receipts:{},resources:{wood:5,stone:0,iron:0,food:0},relationships:{'1':10},objectives:{quest:{talk:0}}};
 const effects=[{kind:'resource',resource:'wood',amount:3},{kind:'relationship',npc:1,amount:5},{kind:'quest',id:'quest',objective:'talk',amount:1},{kind:'flag',id:'done',value:true}];

@@ -1,0 +1,396 @@
+{
+  "status": "provisional art; role mapping not canonical",
+  "assets": [
+    {
+      "role": "herbalist",
+      "sprite": "herbalist.png",
+      "portrait": "herbalist-portrait.png",
+      "sheet": "herbalist-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "role": "miner",
+      "sprite": "miner.png",
+      "portrait": "miner-portrait.png",
+      "sheet": "miner-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "role": "cook",
+      "sprite": "cook.png",
+      "portrait": "cook-portrait.png",
+      "sheet": "cook-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "role": "scout",
+      "sprite": "scout.png",
+      "portrait": "scout-portrait.png",
+      "sheet": "scout-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "role": "crafter",
+      "sprite": "crafter.png",
+      "portrait": "crafter-portrait.png",
+      "sheet": "crafter-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "role": "woodcutter",
+      "sprite": "woodcutter.png",
+      "portrait": "woodcutter-portrait.png",
+      "sheet": "woodcutter-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "role": "fisher",
+      "sprite": "fisher.png",
+      "portrait": "fisher-portrait.png",
+      "sheet": "fisher-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "role": "farmer",
+      "sprite": "farmer.png",
+      "portrait": "farmer-portrait.png",
+      "sheet": "farmer-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "role": "guard",
+      "sprite": "guard.png",
+      "portrait": "guard-portrait.png",
+      "sheet": "guard-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "role": "tinkerer",
+      "sprite": "tinkerer.png",
+      "portrait": "tinkerer-portrait.png",
+      "sheet": "tinkerer-motion.png",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "origin": [
+        0.5,
+        0.9625
+      ],
+      "animations": {
+        "idle": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "walk_proxy": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "work_proxy": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "interact_proxy": [
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    }
+  ],
+  "props": [
+    "forge",
+    "workbench",
+    "cookfire",
+    "farm-plot",
+    "lumberyard",
+    "mine-setup",
+    "fish-rack",
+    "alchemy-table",
+    "tannery"
+  ]
+}

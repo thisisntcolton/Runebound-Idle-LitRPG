@@ -1,8 +1,10 @@
-import {cookingCategories,cookingRarities,cookingRecipes,ingredientName,type Recipe} from '../data-cooking';
+import {cookingCategories,cookingFish,cookingRarities,cookingRecipes,ingredientName,type Recipe} from '../data-cooking';
+import {breadArt,itemArt,stewArt} from '../assets/ItemArt';
 import {activeFood,effectText,ingredientAmount,learnedRecipe,mealReason,nextBatch,preparationReason,type KitchenFacts,type KitchenPack} from '../systems/Cooking';
 import {regions} from '../systems/Wilderness';
 import {illustration} from './DesktopHud';
 import {setTooltip} from './DesktopTooltip';
+import {fishIcon,itemIcon} from './ItemIcon';
 
 export type CookbookPage='recipes'|'meals'|'merchant';
 export interface CookbookContext {pack:KitchenPack;facts:KitchenFacts;station:boolean;blocked:boolean;venue?:string;}
@@ -132,7 +134,8 @@ export function cookbook(actions:CookbookActions,initial:CookbookPage){
  function show(recipe:Recipe,context:CookbookContext,now:number){
   const {pack,facts,station,blocked}=context;
   const known=learnedRecipe(recipe,pack.state,facts);
-  const preview=illustration(recipe.category==='Fish dishes'?'icon-fish.png':recipe.category==='Beverages'?'icon-drink.png':'menus/skill-cooking.png');
+  const preview=recipe.category==='Breads'?itemIcon(breadArt):recipe.category==='Stews'?itemIcon(stewArt):
+   illustration(recipe.category==='Fish dishes'?'icon-fish.png':recipe.category==='Beverages'?'icon-drink.png':'menus/skill-cooking.png');
   preview.className='orc-cookbook-art';
   const title=node('h3',recipe.name);
   title.dataset.rarity=recipe.rarity.toLowerCase();
@@ -146,6 +149,10 @@ export function cookbook(actions:CookbookActions,initial:CookbookPage){
   for(const [key,amount] of batch.ingredients){
    const have=ingredientAmount(pack,key);
    const line=node('li',`${ingredientName(key)} · ${have}/${amount}`);
+   const fish=cookingFish(key);
+   const art=itemArt(key);
+   const icon=fish?fishIcon(fish.frame,24):art?itemIcon(art):undefined;
+   if(icon){icon.classList.add('orc-item-inline');line.prepend(icon);}
    line.classList.toggle('is-short',have<amount);
    ingredients.append(line);
   }

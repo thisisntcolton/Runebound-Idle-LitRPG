@@ -13,3 +13,12 @@ export class ViewportHeight {
   return {height:next,retry:false};
  }
 }
+
+/** Intersect the unzoomed visual viewport with the layout space available to the page. */
+export function mobileViewport(width:number,height:number,visibleHeight:number,visual?:Pick<VisualViewport,'width'|'offsetLeft'|'offsetTop'|'scale'>) {
+ const unzoomed=visual&&Math.abs(visual.scale-1)<.01;
+ const left=unzoomed?Math.min(width-1,Math.max(0,visual.offsetLeft||0)):0;
+ const top=unzoomed?Math.min(height-1,Math.max(0,visual.offsetTop||0)):0;
+ const availableWidth=unzoomed&&visual.width>0?Math.min(width-left,visual.width):width;
+ return {left,top,width:Math.floor(availableWidth),height:Math.floor(Math.min(height-top,visibleHeight))};
+}

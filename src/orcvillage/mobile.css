@@ -82,6 +82,7 @@ body.orc-mobile .orc-action{left:var(--orc-act-x,84%);top:var(--orc-act-y,72%);r
 body.orc-mobile .orc-action:active{transform:translate(-50%,-50%) scale(.96);}
 html[data-orc-joystick=floating] body.orc-mobile .orc-joystick.orc-joystick-active{transform:none;}
 html[data-orc-editing=true] .orc-joystick,html[data-orc-editing=true] .orc-action{outline:3px dashed #f7d68a;outline-offset:4px;opacity:var(--orc-control-opacity,.85);pointer-events:auto;touch-action:none;}
+html[data-orc-joystick=floating][data-orc-editing=true] body.orc-mobile .orc-joystick{opacity:var(--orc-control-opacity,.85);pointer-events:auto}
 html[data-orc-editing=true] .orc-readable-hud>*:not(.orc-action){pointer-events:none;}
 .orc-layout-toolbar{position:fixed;z-index:100;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);display:flex;gap:6px;padding:6px;background:#20291f;border:1px solid #a98c59;border-radius:8px;color:#fff0c9;}
 .orc-layout-toolbar button{min-height:44px;padding:6px 12px;color:#fff0c9;background:#514128;border:1px solid #a98c59;border-radius:5px;}
@@ -111,8 +112,6 @@ body.orc-mobile .orc-meter.water progress::-webkit-progress-value{background:#23
 body.orc-mobile .orc-quest-card{background:url('/assets/blackroot/ui/quest-panel.png') center/100% 100% no-repeat;border:0;box-shadow:none;padding:6px 12px 6px 27px}
 body.orc-mobile .orc-quest-card[open]{background:#20180fee;border:1px solid #a57442}
 body.orc-mobile .orc-survival-buttons button{width:48px;height:48px;padding:2px;color:#fff4d8;text-shadow:0 1px 3px #000;background:center/contain no-repeat;border:0;align-self:center}
-body.orc-mobile .orc-survival-buttons button:first-of-type{background-image:url('/assets/blackroot/ui/icon-eat.png')}
-body.orc-mobile .orc-survival-buttons button:last-of-type{background-image:url('/assets/blackroot/ui/icon-drink.png')}
 body.orc-mobile .orc-joystick{background:url('/assets/blackroot/ui/joystick-base-empty.png') center/100% 100% no-repeat;border:0;box-shadow:none}
 body.orc-mobile .orc-joystick::before,body.orc-mobile .orc-joystick::after{content:none}
 body.orc-mobile .orc-joystick span{background:url('/assets/blackroot/ui/joystick-thumb.png') center/contain no-repeat;box-shadow:none}
@@ -178,6 +177,12 @@ body.orc-mobile .orc-layout-toolbar{background:#211713 url('/assets/blackroot/ui
 
 /* The portrait remains visually unchanged; this transparent button provides its touch target. */
 .orc-character-trigger{display:none}
+.orc-creature-portrait{width:48px;height:48px;object-fit:contain;vertical-align:middle;margin-inline-end:8px;image-rendering:pixelated}
+.orc-audio-settings{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;margin:4px 0;padding:8px;border:1px solid #997344}
+.orc-audio-settings label{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:32px}
+.orc-audio-settings input{accent-color:#d59a51;max-width:100%;touch-action:pan-x}
+.orc-audio-settings input[type=range]{width:100%;margin:0}
+.orc-survivor-portrait{display:block;width:clamp(72px,18vmin,128px);aspect-ratio:1;object-fit:contain;image-rendering:pixelated;margin:8px auto}
 body.orc-mobile .orc-survival-buttons .orc-character-trigger{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:64px;height:64px;min-width:44px;min-height:44px;z-index:1;padding:0;border:0;background:transparent;touch-action:manipulation;cursor:pointer}
 body.orc-mobile .orc-character-trigger:focus-visible{outline:3px solid #ffe7a1;outline-offset:2px}
 body.orc-mobile .orc-character-sheet .orc-character-portrait{width:min(130px,45%);aspect-ratio:1;margin:8px auto;background:url('/assets/blackroot/ui/gruk-portrait.png') center/contain no-repeat}
@@ -192,3 +197,105 @@ body.orc-mobile .orc-management-content p[data-skill=leatherworking]{background-
 body.orc-mobile .orc-management-content p[data-skill=smithing]{background-image:url('/assets/blackroot/ui/menus/skill-smithing.png')}
 body.orc-mobile .orc-management-content p[data-skill=construction]{background-image:url('/assets/blackroot/ui/menus/skill-construction.png')}
 body.orc-mobile .orc-management-content p[data-skill=cooking]{background-image:url('/assets/blackroot/ui/menus/skill-cooking.png')}
+
+/* Keep the world edge to edge. Only interactive elements use the safe rectangle. */
+body.orc-mobile {
+  -webkit-text-size-adjust: 100%;
+  --orc-safe-top: max(0px, calc(var(--orc-inset-top, env(safe-area-inset-top, 0px)) - var(--orc-mobile-top, 0px)));
+  --orc-safe-right: max(0px, calc(var(--orc-inset-right, env(safe-area-inset-right, 0px)) - var(--orc-mobile-right-gap, 0px)));
+  --orc-safe-bottom: max(0px, calc(var(--orc-inset-bottom, env(safe-area-inset-bottom, 0px)) - var(--orc-mobile-bottom-gap, 0px)));
+  --orc-safe-left: max(0px, calc(var(--orc-inset-left, env(safe-area-inset-left, 0px)) - var(--orc-mobile-left, 0px)));
+}
+body.orc-mobile #game {
+  inset: auto;
+  left: var(--orc-mobile-left, 0px);
+  top: var(--orc-mobile-top, 0px);
+  width: var(--orc-mobile-width, 100%);
+  height: 100vh;
+  height: var(--orc-mobile-height, 100dvh);
+}
+body.orc-mobile #orc-header {
+  top: calc(var(--orc-mobile-top, 0px) + var(--orc-safe-top));
+  left: calc(var(--orc-mobile-left, 0px) + var(--orc-safe-left));
+  right: calc(var(--orc-mobile-right-gap, 0px) + var(--orc-safe-right));
+}
+body.orc-mobile .orc-back,
+body.orc-mobile .orc-settings summary { min-width: 44px; min-height: 44px; }
+body.orc-mobile .orc-resources span::before { width: clamp(12px, 4vw, 22px); height: clamp(12px, 4vw, 22px); }
+
+body.orc-mobile .orc-readable-hud {
+  padding: var(--orc-safe-top) var(--orc-safe-right) var(--orc-safe-bottom) var(--orc-safe-left);
+}
+body.orc-mobile .orc-top-hud {
+  position: absolute;
+  top: calc(var(--orc-safe-top) + var(--orc-mobile-header-height, 48px) + 4px);
+  left: calc(var(--orc-safe-left) + 4px);
+  right: calc(var(--orc-safe-right) + 4px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  align-items: start;
+}
+body.orc-mobile .orc-top-hud .orc-quest-card {
+  position: static;
+  margin: 0;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  max-height: min(104px, 24cqh);
+}
+body.orc-mobile .orc-top-hud .orc-survival-buttons {
+  position: relative;
+  grid-row: 1;
+  justify-self: end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px 48px;
+  width: min(100%, 318px);
+  max-width: none;
+  inset: auto;
+  margin: 0;
+  gap: 4px;
+  pointer-events: none;
+}
+body.orc-mobile .orc-top-hud .orc-status {
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  padding: 5px 8px 5px 50px;
+}
+body.orc-mobile .orc-top-hud .orc-status::before { width: 48px; height: 48px; }
+body.orc-mobile .orc-top-hud .orc-character-trigger {
+  width: 48px;
+  height: 48px;
+  pointer-events: auto;
+}
+body.orc-mobile .orc-survival-buttons [data-consume] {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0 2px 5px;
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+  background-size: 100% 100%;
+  pointer-events: auto;
+}
+body.orc-mobile .orc-survival-buttons [data-consume=eat] { background-image: url('/assets/blackroot/ui/icon-eat.png'); }
+body.orc-mobile .orc-survival-buttons [data-consume=drink] { background-image: url('/assets/blackroot/ui/icon-drink.png'); }
+body.orc-mobile .orc-survival-buttons [data-consume]:disabled { opacity: .65; }
+body.orc-mobile .orc-game-nav {
+  inset: auto calc(var(--orc-safe-right) + 4px) calc(var(--orc-safe-bottom) + 4px) calc(var(--orc-safe-left) + 4px);
+  transform: none;
+  width: auto;
+  max-width: 360px;
+  margin-inline: auto;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+body.orc-mobile .orc-game-nav button { flex-basis: 44px; }
+@container (min-width: 600px) {
+  body.orc-mobile .orc-top-hud { grid-template-columns: minmax(0, 1fr) minmax(0, 318px); }
+  body.orc-mobile .orc-top-hud .orc-survival-buttons { grid-column: 2; }
+}

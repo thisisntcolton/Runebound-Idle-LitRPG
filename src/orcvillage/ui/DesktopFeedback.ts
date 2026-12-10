@@ -1,9 +1,11 @@
 import { illustration, isMobileLayout } from './DesktopHud';
+import { itemIcon } from './ItemIcon';
 
 export interface DesktopNotice {
   title: string;
   detail?: string;
   icon?: string;
+  itemArt?: string;
   rarity?: string;
 }
 
@@ -18,7 +20,7 @@ export class DesktopFeedback {
     document.body.append(this.root);
   }
 
-  show({title, detail, icon = 'icon-story.png', rarity}: DesktopNotice) {
+  show({title, detail, icon = 'icon-story.png', itemArt, rarity}: DesktopNotice) {
     if (isMobileLayout()) return;
     if (this.root.lastElementChild?.querySelector('strong')?.textContent === title &&
        this.root.lastElementChild?.querySelector('p')?.textContent === (detail ?? '')) return;
@@ -32,7 +34,7 @@ export class DesktopFeedback {
     const body = document.createElement('p');
     body.textContent = detail ?? '';
     text.append(heading, body);
-    card.append(illustration(icon), text);
+    card.append(itemArt ? itemIcon(itemArt) : illustration(icon), text);
     this.root.append(card);
     this.timers.set(card, window.setTimeout(() => this.dismiss(card), 4400));
   }

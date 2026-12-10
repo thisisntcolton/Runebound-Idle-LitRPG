@@ -1,0 +1,296 @@
+[
+  {
+    "id": "village",
+    "path": "public/assets/blackroot/beyond/audio7/village.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 22.857
+  },
+  {
+    "id": "meadows",
+    "path": "public/assets/blackroot/beyond/audio7/meadows.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 19.2
+  },
+  {
+    "id": "briarwood",
+    "path": "public/assets/blackroot/beyond/audio7/briarwood.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 25.263
+  },
+  {
+    "id": "copper-creek",
+    "path": "public/assets/blackroot/beyond/audio7/copper-creek.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 20.87
+  },
+  {
+    "id": "forgotten-ruins",
+    "path": "public/assets/blackroot/beyond/audio7/forgotten-ruins.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 27.429
+  },
+  {
+    "id": "exploration",
+    "path": "public/assets/blackroot/beyond/audio7/exploration.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 20.0
+  },
+  {
+    "id": "combat",
+    "path": "public/assets/blackroot/beyond/audio7/combat.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 14.545
+  },
+  {
+    "id": "boss",
+    "path": "public/assets/blackroot/beyond/audio7/boss.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 13.333
+  },
+  {
+    "id": "campfire",
+    "path": "public/assets/blackroot/beyond/audio7/campfire.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 29.091
+  },
+  {
+    "id": "home-again",
+    "path": "public/assets/blackroot/beyond/audio7/home-again.ogg",
+    "kind": "music",
+    "loop": true,
+    "duration": 21.818
+  },
+  {
+    "id": "meadow-birds",
+    "path": "public/assets/blackroot/beyond/audio7/meadow-birds.ogg",
+    "kind": "ambience",
+    "loop": true,
+    "duration": 16.0
+  },
+  {
+    "id": "forest-night",
+    "path": "public/assets/blackroot/beyond/audio7/forest-night.ogg",
+    "kind": "ambience",
+    "loop": true,
+    "duration": 16.0
+  },
+  {
+    "id": "creek-flow",
+    "path": "public/assets/blackroot/beyond/audio7/creek-flow.ogg",
+    "kind": "ambience",
+    "loop": true,
+    "duration": 16.0
+  },
+  {
+    "id": "ruins-wind",
+    "path": "public/assets/blackroot/beyond/audio7/ruins-wind.ogg",
+    "kind": "ambience",
+    "loop": true,
+    "duration": 16.0
+  },
+  {
+    "id": "village-day",
+    "path": "public/assets/blackroot/beyond/audio7/village-day.ogg",
+    "kind": "ambience",
+    "loop": true,
+    "duration": 16.0
+  },
+  {
+    "id": "village-night",
+    "path": "public/assets/blackroot/beyond/audio7/village-night.ogg",
+    "kind": "ambience",
+    "loop": true,
+    "duration": 16.0
+  },
+  {
+    "id": "rain",
+    "path": "public/assets/blackroot/beyond/audio7/rain.ogg",
+    "kind": "ambience",
+    "loop": true,
+    "duration": 16.0
+  },
+  {
+    "id": "forge-room",
+    "path": "public/assets/blackroot/beyond/audio7/forge-room.ogg",
+    "kind": "ambience",
+    "loop": true,
+    "duration": 16.0
+  },
+  {
+    "id": "door-open",
+    "path": "public/assets/blackroot/beyond/audio7/door-open.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.35
+  },
+  {
+    "id": "door-close",
+    "path": "public/assets/blackroot/beyond/audio7/door-close.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.51
+  },
+  {
+    "id": "hammer",
+    "path": "public/assets/blackroot/beyond/audio7/hammer.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.67
+  },
+  {
+    "id": "saw",
+    "path": "public/assets/blackroot/beyond/audio7/saw.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.83
+  },
+  {
+    "id": "forge-strike",
+    "path": "public/assets/blackroot/beyond/audio7/forge-strike.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.99
+  },
+  {
+    "id": "build",
+    "path": "public/assets/blackroot/beyond/audio7/build.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.35
+  },
+  {
+    "id": "item-pickup",
+    "path": "public/assets/blackroot/beyond/audio7/item-pickup.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.51
+  },
+  {
+    "id": "coin",
+    "path": "public/assets/blackroot/beyond/audio7/coin.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.67
+  },
+  {
+    "id": "quest-complete",
+    "path": "public/assets/blackroot/beyond/audio7/quest-complete.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.83
+  },
+  {
+    "id": "recruit",
+    "path": "public/assets/blackroot/beyond/audio7/recruit.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.99
+  },
+  {
+    "id": "heal",
+    "path": "public/assets/blackroot/beyond/audio7/heal.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.35
+  },
+  {
+    "id": "drink",
+    "path": "public/assets/blackroot/beyond/audio7/drink.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.51
+  },
+  {
+    "id": "buff",
+    "path": "public/assets/blackroot/beyond/audio7/buff.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.67
+  },
+  {
+    "id": "debuff",
+    "path": "public/assets/blackroot/beyond/audio7/debuff.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.83
+  },
+  {
+    "id": "trap",
+    "path": "public/assets/blackroot/beyond/audio7/trap.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.99
+  },
+  {
+    "id": "magic-cast",
+    "path": "public/assets/blackroot/beyond/audio7/magic-cast.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.35
+  },
+  {
+    "id": "ui-confirm",
+    "path": "public/assets/blackroot/beyond/audio7/ui-confirm.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.51
+  },
+  {
+    "id": "ui-error",
+    "path": "public/assets/blackroot/beyond/audio7/ui-error.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.67
+  },
+  {
+    "id": "inventory",
+    "path": "public/assets/blackroot/beyond/audio7/inventory.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.83
+  },
+  {
+    "id": "victory",
+    "path": "public/assets/blackroot/beyond/audio7/victory.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.99
+  },
+  {
+    "id": "boss-alert",
+    "path": "public/assets/blackroot/beyond/audio7/boss-alert.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.35
+  },
+  {
+    "id": "discovery",
+    "path": "public/assets/blackroot/beyond/audio7/discovery.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.51
+  },
+  {
+    "id": "level-up",
+    "path": "public/assets/blackroot/beyond/audio7/level-up.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.67
+  },
+  {
+    "id": "campfire-crackle",
+    "path": "public/assets/blackroot/beyond/audio7/campfire-crackle.ogg",
+    "kind": "sfx",
+    "loop": false,
+    "duration": 0.83
+  }
+]

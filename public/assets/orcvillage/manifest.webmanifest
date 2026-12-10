@@ -1,0 +1,17 @@
+{
+  "id": "/orcvillage.html",
+  "name": "Blackroot",
+  "short_name": "Blackroot",
+  "start_url": "/orcvillage.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#20291d",
+  "theme_color": "#20291d",
+  "icons": [
+    {
+      "src": "../blackroot/ui/gruk-portrait.png",
+      "sizes": "264x226",
+      "type": "image/png"
+    }
+  ]
+}

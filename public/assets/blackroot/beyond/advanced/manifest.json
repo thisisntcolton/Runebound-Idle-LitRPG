@@ -1,0 +1,267 @@
+{
+  "animations": [
+    {
+      "file": "public/assets/blackroot/beyond/advanced/forest-wolf-walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 8,
+      "fps": 6,
+      "loop": true,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/wild-boar-walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/cave-spider-walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/deer-walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/goblin-archer-walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 5,
+      "fps": 6,
+      "loop": true,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/bandit-walk.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/bristleback-special.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "frames": 3,
+      "fps": 5,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/broodmother-special.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "frames": 3,
+      "fps": 5,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/copperback-guardian-special.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "frames": 3,
+      "fps": 5,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/forgotten-sentinel-special.png",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "frames": 3,
+      "fps": 5,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/forest-wolf-attack.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/forest-wolf-hurt.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 2,
+      "fps": 6,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/forest-wolf-death.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 2,
+      "fps": 4,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/vfx-slash.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/vfx-impact.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/vfx-dust.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/vfx-rocks.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/vfx-poison.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/vfx-dark-magic.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/vfx-web.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    },
+    {
+      "file": "public/assets/blackroot/beyond/advanced/vfx-rune-circle.png",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 6,
+      "fps": 12,
+      "loop": false,
+      "origin": [
+        0.5,
+        0.9375
+      ]
+    }
+  ],
+  "audio": [
+    "public/assets/blackroot/beyond/advanced/wolf-lunge.wav",
+    "public/assets/blackroot/beyond/advanced/boar-charge.wav",
+    "public/assets/blackroot/beyond/advanced/spider-strike.wav",
+    "public/assets/blackroot/beyond/advanced/guardian-slam.wav",
+    "public/assets/blackroot/beyond/advanced/sentinel-cast.wav",
+    "public/assets/blackroot/beyond/advanced/web-cast.wav",
+    "public/assets/blackroot/beyond/advanced/rune-pulse.wav",
+    "public/assets/blackroot/beyond/advanced/rock-impact.wav"
+  ],
+  "status": "candidate; extracted poses, provisional masks, not runtime tested"
+}

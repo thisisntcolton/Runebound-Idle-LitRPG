@@ -1,0 +1,1045 @@
+[
+  {
+    "id": "wood",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/wood.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "oak-wood",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/oak-wood.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "cedar-wood",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/cedar-wood.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "birch-wood",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/birch-wood.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "stone",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/stone.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "slate",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/slate.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "iron-ore",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/iron-ore.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "copper-ore",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/copper-ore.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "tin-ore",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/tin-ore.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "silver-ore",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/silver-ore.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "gold-ore",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/gold-ore.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "coal",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/coal.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "crystal-shard",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/crystal-shard.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "saltpeter",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/saltpeter.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "clay",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/clay.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "sand",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/sand.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "flint",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/flint.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "fiber",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/fiber.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "hemp",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/hemp.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "linen",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/linen.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "herbs",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/herbs.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "dreamleaf",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/dreamleaf.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "mushroom",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/mushroom.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "berries",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/berries.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "root",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/root.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "honey",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/honey.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "beeswax",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/beeswax.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "hide",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/hide.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "leather",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/leather.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "bone",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/bone.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "antler",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/antler.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "feather",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/feather.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "tooth",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/tooth.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "scale",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/scale.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "spider-silk",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/spider-silk.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "resin",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/resin.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "sap",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/sap.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "moss",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/moss.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "lichen",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/lichen.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "water-vial",
+    "category": "resources",
+    "path": "public/assets/blackroot/beyond/icons/resources/water-vial.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "dagger",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/dagger.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "short-sword",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/short-sword.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "long-sword",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/long-sword.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "greatsword",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/greatsword.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "axe",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/axe.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "battle-axe",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/battle-axe.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "mace",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/mace.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "warhammer",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/warhammer.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "spear",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/spear.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "halberd",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/halberd.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "bow",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/bow.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "crossbow",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/crossbow.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "staff",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/staff.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "wand",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/wand.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "sickle",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/sickle.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "scythe",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/scythe.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "pickaxe",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/pickaxe.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "hatchet",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/hatchet.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "fishing-rod",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/fishing-rod.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "hunting-knife",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/hunting-knife.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "hammer",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/hammer.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "saw",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/saw.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "shovel",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/shovel.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "hoe",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/hoe.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "rake",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/rake.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "tongs",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/tongs.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "anvil",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/anvil.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "mining-pick",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/mining-pick.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "logging-axe",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/logging-axe.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "skinning-knife",
+    "category": "weapons-tools",
+    "path": "public/assets/blackroot/beyond/icons/weapons-tools/skinning-knife.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "cloth-hood",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/cloth-hood.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "leather-cap",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/leather-cap.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "iron-helm",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/iron-helm.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "steel-helm",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/steel-helm.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "cloak",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/cloak.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "travel-cloak",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/travel-cloak.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "leather-armor",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/leather-armor.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "chainmail",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/chainmail.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "plate-armor",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/plate-armor.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "robe",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/robe.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "tunic",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/tunic.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "gambeson",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/gambeson.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "travel-pack",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/travel-pack.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "gloves",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/gloves.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "bracers",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/bracers.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "boots",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/boots.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "travel-boots",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/travel-boots.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "greaves",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/greaves.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "belt",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/belt.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "shoulder-guard",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/shoulder-guard.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "kilt",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/kilt.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "wraps",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/wraps.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "arming-vest",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/arming-vest.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "fur-cloak",
+    "category": "armor",
+    "path": "public/assets/blackroot/beyond/icons/armor/fur-cloak.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "ring",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/ring.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "signet-ring",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/signet-ring.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "band-ring",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/band-ring.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "amulet",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/amulet.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "pendant",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/pendant.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "charm",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/charm.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "talisman",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/talisman.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "brooch",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/brooch.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "belt-charm",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/belt-charm.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "earring",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/earring.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "necklace",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/necklace.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "runestone",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/runestone.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "relic",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/relic.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "totem",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/totem.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "warding-charm",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/warding-charm.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "lucky-coin",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/lucky-coin.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "compass",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/compass.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "spyglass",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/spyglass.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "pouch",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/pouch.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "lantern",
+    "category": "accessories",
+    "path": "public/assets/blackroot/beyond/icons/accessories/lantern.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "wolf-pelt",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/wolf-pelt.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "boar-tusk",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/boar-tusk.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "spider-silk",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/spider-silk.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "spider-venom",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/spider-venom.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "goblin-cloth",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/goblin-cloth.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "goblin-token",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/goblin-token.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "specter-essence",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/specter-essence.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "wraith-shards",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/wraith-shards.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "vampire-fang",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/vampire-fang.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "belt-ichor",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/belt-ichor.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "ancient-bone",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/ancient-bone.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "rune-fragment",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/rune-fragment.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "corrupted-crystal",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/corrupted-crystal.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "fey-dust",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/fey-dust.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "mysterious-relic",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/mysterious-relic.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "torn-tome",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/torn-tome.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "cursed-idol",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/cursed-idol.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "boss-heart",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/boss-heart.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "monster-eye",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/monster-eye.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "scale-plate",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/scale-plate.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "carapace-piece",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/carapace-piece.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "chitin",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/chitin.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "claw",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/claw.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "mandible",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/mandible.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "abyssal-shard",
+    "category": "loot",
+    "path": "public/assets/blackroot/beyond/icons/loot/abyssal-shard.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "health-potion",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/health-potion.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "stamina-potion",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/stamina-potion.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "focus-potion",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/focus-potion.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "antidote",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/antidote.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "healing-salve",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/healing-salve.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "ration",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/ration.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "bread",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/bread.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "stew",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/stew.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "trail-ration",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/trail-ration.png",
+    "width": 32,
+    "height": 32
+  },
+  {
+    "id": "elixir",
+    "category": "consumables",
+    "path": "public/assets/blackroot/beyond/icons/consumables/elixir.png",
+    "width": 32,
+    "height": 32
+  }
+]

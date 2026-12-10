@@ -1,6 +1,6 @@
 // Start Vite and a local Chromium with remote debugging and an isolated profile first.
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -108,6 +108,8 @@ try {
     await cdp('Input.insertText',{text});
   };
   const click = selector => clickElement(`document.querySelector(${JSON.stringify(selector)})`);
+  const loadedIcon = (selector, file) => waitFor(`[...document.querySelectorAll(${JSON.stringify(selector)})].some(img=>
+    img.src.endsWith('/beyond/icons/${file}.png')&&img.naturalWidth===32&&getComputedStyle(img).imageRendering==='pixelated')`);
   const clickLabel = (selector, label) => clickElement(button(selector, label));
   const screenshot = async name => {
     if (!screenshots) return;
@@ -140,6 +142,46 @@ try {
       localStorage.setItem('${saveKey}', JSON.stringify(${JSON.stringify(fixture)}));
     }`,
   });
+  await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
+   window.blackrootAudioStarts=[];
+   window.blackrootSpatialPan=[];
+   const audioFiles=new WeakMap();
+   const decode=AudioContext.prototype.decodeAudioData;
+   AudioContext.prototype.decodeAudioData=function(data,success,failure){
+    const view=new DataView(data);
+    const serial=view.byteLength>=18&&view.getUint32(0)===0x4f676753?view.getUint32(14,true):undefined;
+    return decode.call(this,data,success&&function(buffer){audioFiles.set(buffer,serial);success(buffer);},failure);
+   };
+   const start=AudioBufferSourceNode.prototype.start;
+   AudioBufferSourceNode.prototype.start=function(...args){
+    if(this.buffer){
+     const voice={duration:this.buffer.duration,loop:this.loop,state:this.context.state,context:this.context,serial:audioFiles.get(this.buffer),ended:false};
+     this.addEventListener('ended',()=>{voice.ended=true;},{once:true});
+     window.blackrootAudioStarts.push(voice);
+    }
+    return start.apply(this,args);
+   };
+   const createPanner=AudioContext.prototype.createStereoPanner;
+   AudioContext.prototype.createStereoPanner=function(...args){
+    const panner=createPanner.apply(this,args);
+    const target=panner.pan.setTargetAtTime;
+    panner.pan.setTargetAtTime=function(value,...args){
+     window.blackrootSpatialPan.push(value);
+     return target.call(this,value,...args);
+    };
+    return panner;
+   };
+  }`});
+  const heardAsset=async(file,loop=false,folder='audio')=>{
+   const wav=await readFile('public/assets/blackroot/beyond/'+folder+'/'+file+'.wav');
+   const duration=wav.readUInt32LE(40)/wav.readUInt32LE(28);
+   await waitFor(`window.blackrootAudioStarts.some(sound=>Math.abs(sound.duration-${duration})<.002&&sound.loop===${loop}&&sound.state==='running')`);
+  };
+  const finalVoices=async file=>{
+   const ogg=await readFile(`public/assets/blackroot/beyond/audio7/${file}.ogg`);
+   return `window.blackrootAudioStarts.filter(voice=>voice.serial===${ogg.readUInt32LE(14)})`;
+  };
+  const heardFinal=async file=>waitFor(`${await finalVoices(file)}.some(voice=>voice.state==='running')`);
   await cdp('Page.navigate', {url: gameUrl});
   const dock = '.orc-desktop-dock';
   const management = '.orc-management';
@@ -152,12 +194,41 @@ try {
     await waitFor(`document.querySelector('${management} h2')?.textContent === ${JSON.stringify(title)}`);
   };
   await waitFor(`document.querySelector('${dock}') && !document.querySelector('dialog[open]')`);
+  await waitFor("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/creatures/')&&entry.name.endsWith('-motion.png')).length===14");
+  for(const file of ['manifest.json','meadows-ground-1.png','briarwood-ground-1.png','copper-creek-ground-1.png','forgotten-ruins-ground-1.png','water-flow.png','waterfall.png','fire.png','rune-glow.png'])
+   assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/environment/${file}')&&entry.responseStatus!==404)`),file);
+  for(const file of ['reviewed/goblin-archer.png','reviewed/forest-wolf-combat.png','vfx-slash.png','vfx-impact.png','vfx-dust.png','vfx-rocks.png'])
+   assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/advanced/${file}')&&entry.responseStatus!==404)`),file);
+  for(const file of ['reviewed/town-hall-roof.png','reviewed/town-hall-wall.png','reviewed/quarry-office-roof.png','reviewed/farmstead-wall.png','bed.png','floor-stone.png','floor-wood.png'])
+   assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/buildings/${file}')&&entry.responseStatus===200)`),file);
+  assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/advanced\\/(?:forest-wolf-walk|vfx-web|forgotten-sentinel-special)\\.png$/.test(entry.name))"),false);
+  assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/(rabbit|goblin-scout)-motion\\.png$/.test(entry.name))"),false);
+  assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/')&&entry.name.endsWith('-motion.png')).length"),7);
+  assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/prop-')).length"),8);
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}'))?.version===2`);
   assert.equal(await readSave('save=>save.inventory.wood'), 27);
   assert.equal(await readSave('save=>save.wild.progression.equipped.weapon'), 'club');
   await resize(1600, 900);
   await screenshot('hud');
+  assert.equal(await evaluate('window.blackrootAudioStarts.length'),0);
   await click('.orc-desktop-quest summary');
+  await heardFinal('village');
+  await heardFinal('village-day');
+  const villageVoices=await finalVoices('village');
+  await evaluate(`(() => {
+   const values={Music:'.3',Ambience:'.25','Sound effects':'.65'};
+   for(const label of document.querySelectorAll('.orc-audio-settings label')){
+    const range=label.querySelector('input[type=range]');
+    if(range){range.value=values[label.textContent.trim().replace(/ volume$/,'')];range.dispatchEvent(new Event('input'));}
+   }
+  })()`);
+  assert.deepEqual(await evaluate("JSON.parse(localStorage.getItem('blackroot-audio'))"),{music:{volume:.3,muted:false},effects:{volume:.65,muted:false}});
+  assert.deepEqual(await evaluate("JSON.parse(localStorage.getItem('blackroot-ambience'))"),{volume:.25,muted:false});
+  await evaluate("Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'))");
+  await waitFor(`${villageVoices}[0].context.state==='suspended'`);
+  await evaluate("delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))");
+  await waitFor(`${villageVoices}[0].context.state==='running'`);
+  assert.equal(await evaluate(`${villageVoices}.length`),1);
   await waitFor("JSON.parse(localStorage.getItem('orc-desktop-preferences')).questOpen === false");
   await click('.orc-survival-toggle');
   assert.equal(await evaluate("document.querySelector('.orc-survival-toggle').getAttribute('aria-expanded')"),'false');
@@ -171,6 +242,7 @@ try {
   await close();
   assert.equal(await evaluate("document.activeElement?.dataset.destination"), 'character');
   await open('inventory', 'Inventory');
+  await waitFor("[...document.querySelectorAll('.orc-item-art')].some(icon=>icon.style.backgroundImage.includes('/beyond/icons/resources/wood.png')&&getComputedStyle(icon).imageRendering==='pixelated')");
   await screenshot('inventory');
   await type('.orc-inventory-controls input','river minnow');
   assert.equal(await evaluate("document.querySelectorAll('.orc-item-slot').length"),1);
@@ -193,6 +265,7 @@ try {
   await type('.orc-catalog-search','riverbend fishing');
   assert.equal(await evaluate("document.querySelectorAll('.orc-catalog-list button:not([hidden])').length"),1);
   await clickLabel('.orc-catalog-list button span', 'Fishing Pole');
+  await loadedIcon('.orc-catalog-preview','weapons-tools/fishing-rod');
   await clickLabel('.orc-catalog-detail article:not([hidden]) button', 'Craft');
   assert.equal(await readSave('save=>save.wild.fishingPole'), true);
   await waitFor("document.querySelector('.orc-desktop-toast strong')?.textContent==='Fishing pole crafted'");
@@ -300,6 +373,7 @@ try {
   await inputKey(' ', 'Space', 32);
   await waitFor("document.querySelector('.orc-management h2')?.textContent === 'Market'");
   assert.equal(await evaluate("document.querySelectorAll('.orc-merchant-card').length"),4);
+  await loadedIcon('.orc-merchant-card h3 img','resources/wood');
   await screenshot('merchant');
   await clickLabel('.orc-management article button','Sell 1');
   assert.ok(await readSave('save=>save.wild.gold>250'));
@@ -366,12 +440,17 @@ try {
   await clickLabel('.orc-cookbook nav button','Recipes');
   assert.equal(await evaluate("document.querySelectorAll('.orc-cookbook-list button').length"),200);
   await screenshot('culinary-cookbook');
+  assert.equal(await evaluate(`new Set(['common','uncommon','rare','epic','legendary','mythical'].map(rarity=>{
+    const card=document.querySelector('.orc-cookbook-list [data-rarity='+rarity+']');
+    return card&&getComputedStyle(card).boxShadow;
+  }).filter(style=>style&&style!=='none')).size`),6);
   await queryRecipe('emberside bites');
   await click('.orc-cookbook-details button');
   assert.equal(await readSave("save=>save.wild.culinary.meals['emberside-bites']"),1);
   assert.equal(await readSave("save=>save.inventory.food"),38);
   assert.ok(await readSave("save=>save.wild.progression.xp.Cooking")>0);
   await queryRecipe('berry skillet');
+  await loadedIcon('.orc-cookbook-ingredients img','resources/berries');
   await clickLabel('.orc-cookbook-details button','Experiment');
   assert.equal(await readSave("save=>save.wild.culinary.learned.includes('berry-skillet')"),true);
   assert.equal(await readSave("save=>save.wild.culinary.produce.berries"),10);
@@ -485,10 +564,16 @@ try {
   await waitFor("!document.querySelector('.orc-management')");
   await screenshot('village-encampment');
   await loadKitchen(established+`saved.x=360;saved.y=318;`);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.orc-audio-settings input[type=range]')].map(el=>Number(el.value))"),[.3,.25,.65]);
   await prompt('ENTER BUILDING');
   await screenshot('village-commons');
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await evaluate('document.activeElement.blur()');
+  await heardFinal('village');
   await space();
   await prompt('LEAVE BUILDING');
+  await heardFinal('door-open');
   await screenshot('village-great-hall');
   await walk('D',535);
   await walk('W',1400);
@@ -506,14 +591,19 @@ try {
   await prompt('LEAVE BUILDING');
   await space();
   await prompt('ENTER BUILDING');
+  await heardFinal('door-close');
   assert.equal(await readSave('save=>save.y'),318);
   console.log('PASS ruin and hearth stages, Great Hall entry, stove cooking and exterior return');
 
   await loadKitchen(established+`saved.x=490;saved.y=395;`);
   await prompt('ENTER BUILDING');
   await screenshot('village-workshops');
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await evaluate('document.activeElement.blur()');
   await space();
   await prompt('LEAVE BUILDING');
+  await heardFinal('forge-room');
   await screenshot('village-smithy');
   await walk('A',500);
   await walk('W',1280);
@@ -589,6 +679,351 @@ try {
   assert.deepEqual(errors,[]);
   console.log('PASS mobile touch entry and exit in the expanded residential district');
 
+  await resize(1600,900);
+  const quietFrontier=`saved.wild.respawns={};saved.wild.combatUntil=0;saved.wild.boss=false;
+   saved.wild.kills=0;saved.wild.wildsActive={};saved.wild.progression.equipped={};
+   saved.wild.pendingDeath=undefined;saved.wild.narrativeEvents.pending=[];`;
+  await loadKitchen(established+quietFrontier+`saved.x=45;saved.y=510;`);
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await heardFinal('village');
+  await walk('A',410);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Sun-Dappled Meadows'");
+  assert.equal(await readSave('save=>save.wild.region'),3);
+  await heardFinal('meadows');
+  await waitFor(`${villageVoices}.every(voice=>voice.ended)`);
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=180;saved.y=478;`);
+  await walk('S',390);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Forgotten Ruins'");
+  assert.equal(await readSave('save=>save.wild.region'),6);
+  await loadKitchen(established+quietFrontier+`saved.x=680;saved.y=510;`);
+  await walk('D',440);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Copper Creek'");
+  assert.equal(await readSave('save=>save.wild.region'),5);
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=135;saved.y=260;saved.wild.respawns['wilds:5']=Date.now()+60000;`);
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await walk('D',740);
+  await evaluate("window.dispatchEvent(new Event('pagehide'))");
+  assert.ok(await readSave('save=>save.x>205'));
+  await heardAsset('ambience-creek',true);
+  await heardAsset('footstep-grass');
+  await screenshot('frontier-copper-creek');
+  await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=910;`);
+  await walk('S',480);
+  await waitFor("document.querySelector('#orc-region')?.textContent==='Briarwood Forest'");
+  assert.equal(await readSave('save=>save.wild.region'),7);
+  console.log('PASS travel through existing links to all four frontier maps and across the Copper Creek bridge');
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=147;saved.y=148;saved.wild.respawns['wilds:5']=Date.now()+60000;`);
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await heardAsset('waterfall',true,'environment');
+  await waitFor('window.blackrootSpatialPan.some(value=>value>.25)');
+  await screenshot('frontier-waterfall');
+  await walk('W',310);
+  await evaluate("window.dispatchEvent(new Event('pagehide'))");
+  assert.ok(await readSave('save=>save.y>100&&save.y<122'), 'Headwater approach should remain walkable');
+  await walk('D',720);
+  await waitFor('window.blackrootSpatialPan.some(value=>value<-.15)');
+  await evaluate("window.dispatchEvent(new Event('pagehide'))");
+  assert.equal(await readSave('save=>save.wild.region'),5);
+  console.log('PASS waterfall audio decoded and panned across the creek using the ambience mixer');
+
+  const frontierRow=name=>`[...document.querySelectorAll('.orc-management article')].find(row=>row.querySelector('strong')?.textContent===${JSON.stringify(name)})?.querySelector('button')`;
+  await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;`);
+  await open('chronicle','Chronicle');
+  await clickElement(frontierRow('A Basket for the Road'));
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}'))?.wild.sideQuests['frontier.meadow']?.status==='active'`);
+  await close();
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=239;saved.y=199;`);
+  await prompt('GATHER');
+  await screenshot('frontier-meadow');
+  for(let i=0;i<3;i++){await space();await delay(1100);}
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.blueberry']"),1);
+  await loadedIcon('.orc-desktop-toast img','resources/berries');
+  assert.equal(await readSave("save=>save.wild.sideQuests['frontier.meadow'].counts.task"),1);
+  assert.ok(await readSave("save=>save.wild.respawns['3:239:222']>Date.now()"));
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=303;saved.y=238;`);
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='The Honey Run'");
+  assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Honey Run')"));
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.honey']"),1);
+  await close();
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=306;saved.y=427;`);
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('Look for a feather')");
+  assert.equal(await readSave("save=>save.wild.progression.discoveries.includes('The Hidden Brambles')"),false);
+  await close();
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=253;saved.y=270;`);
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='A Feather on the Fence'");
+  await close();
+  await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=306;saved.y=427;`);
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('Recovered Blackberry')");
+  assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Hidden Brambles')"));
+  await close();
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=99;saved.y=347;
+   saved.wild.wildsActive[5]='wilds.creature.forest-slime';saved.axeLevel=8;`);
+  await prompt('ATTACK');
+  await screenshot('beyond-slime');
+  for(let i=0;i<2;i++){await space();await delay(1100);}
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.slime-gel']"),1);
+  assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-slime']"),1);
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=6;saved.x=273;saved.y=414;
+   saved.wild.respawns['wilds:6']=Date.now()+60000;`);
+  await prompt('CHALLENGE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='The Forgotten Sentinel'");
+  await clickLabel('.orc-management article button','Select');
+  await prompt('ATTACK');
+  await screenshot('beyond-sentinel');
+  for(let i=0;i<2;i++){await space();await delay(1100);}
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.sentinel-core']"),1);
+  assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Forgotten Sentinel defeated')"));
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=230;saved.y=170;saved.axeLevel=11;
+   saved.wild.progression.xp.Combat=0;saved.wild.enemyHealth={};
+   delete (saved.wild.wildsKills??={})['wilds.creature.forest-wolf'];
+   delete (saved.wild.wildsLoot??={})['wilds.item.wolf-pelt'];
+   saved.wild.wildsActive[7]='wilds.creature.forest-wolf';`);
+  await prompt('ATTACK');
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await heardAsset('wolf-lunge',false,'advanced');
+  await heardFinal('combat');
+  const health = () => evaluate("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value");
+  const wolfDamage = 100 - await health();
+  assert.ok(wolfDamage>0 && wolfDamage%6===0, `Expected six damage per wolf hit, saw ${wolfDamage} total`);
+  await evaluate('document.activeElement.blur()');
+  await delay(750);
+  await space();
+  assert.equal(await readSave("save=>save.wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']"),20);
+  await screenshot('batch5-wolf-hurt');
+  await delay(1050);
+  await space();
+  await screenshot('batch5-wolf-defeat');
+  assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-wolf']"),1);
+  assert.ok([1,2].includes(await readSave("save=>save.wild.wildsLoot['wilds.item.wolf-pelt']")));
+  await heardFinal('briarwood');
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=258;saved.y=281;saved.wild.enemyHealth={};
+   saved.wild.wildsActive[7]='wilds.creature.goblin-archer';`);
+  await prompt('ATTACK');
+  await screenshot('batch5-goblin-archer');
+  await waitFor("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value<100");
+  assert.equal((100-await health())%4,0);
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=279;saved.y=431;saved.wild.enemyHealth={};
+   saved.wild.respawns['wilds:5']=Date.now()+60000;`);
+  await prompt('CHALLENGE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Copperback Guardian'");
+  await clickLabel('.orc-management article button','Select');
+  await heardFinal('boss');
+  await heardAsset('guardian-slam',false,'advanced');
+  await waitFor("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value===88");
+  await screenshot('batch5-guardian-impact');
+  await prompt('ATTACK');
+  await space();
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.wildsKills?.['wilds.creature.copperback']===1`);
+  await heardFinal('copper-creek');
+  await waitFor(`${await finalVoices('boss')}.every(voice=>voice.ended)`);
+  console.log('PASS village, wilderness, combat and boss score transitions, audio settings and suspension');
+  console.log('PASS Batch 5 wolf and Guardian contact audio, unchanged attack damage, and wolf defeat and loot');
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=48;saved.y=376;
+   saved.wild.respawns['wilds:7']=Date.now()+60000;saved.wild.wildsLoot['wilds.item.resin']=3;`);
+  await screenshot('frontier-briarwood');
+  await prompt('EXPLORE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Vasha Pitchbinder'");
+  await clickLabel('.orc-management article button','Select');
+  assert.ok(await readSave("save=>save.wild.progression.recruits.some(r=>r.name==='Vasha Pitchbinder')"));
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.resin']"),1);
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=265;saved.y=108;
+   saved.wild.respawns['wilds:5']=Date.now()+60000;saved.wild.wildsLoot['wilds.item.flint']=2;`);
+  await prompt('EXPLORE');
+  await screenshot('batch3-brok-world');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Brok Flintthumb'");
+  await waitFor("(()=>{const art=document.querySelector('.orc-management .orc-survivor-portrait');return art?.src.endsWith('/miner-portrait.png')&&art.naturalWidth===80&&getComputedStyle(art).imageRendering==='pixelated'})()");
+  await screenshot('batch3-brok-dialogue');
+  await clickLabel('.orc-management article button','Select');
+  assert.ok(await readSave("save=>save.wild.progression.recruits.some(r=>r.id===12003&&r.name==='Brok Flintthumb'&&r.job==='stone')"));
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.flint']"),0);
+  await loadKitchen(established+quietFrontier+`saved.x=648;saved.y=343;`);
+  assert.ok(await readSave("save=>save.wild.progression.recruits.some(r=>r.id===12003&&r.job==='stone')"));
+  await screenshot('batch3-quarry-worker');
+  console.log('PASS survivor assets, named portrait, recruitment and saved worker assignment');
+
+  await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;saved.wild.progression.xp.Smithing=500;
+   Object.assign(saved.wild.wildsLoot,{'wilds.item.flint':3,'wilds.item.oak-log':2,'wilds.item.fiber':2});`);
+  await open('crafting','Crafting');
+  await clickLabel('.orc-management nav button','Gear');
+  await loadedIcon('[data-layout=crafting] .orc-row-art','weapons-tools/hatchet');
+  await clickElement(frontierRow('Flint Hand Axe'));
+  assert.ok(await readSave("save=>save.wild.progression.owned.includes('wilds.item.stone-handaxe')"));
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.flint']"),0);
+  await close();
+  await open('character','Gruk');
+  await clickLabel(management + ' nav button','Equipment');
+  await clickElement(frontierRow('Flint Hand Axe [Common]'));
+  assert.equal(await readSave("save=>save.wild.progression.equipped.weapon"),'wilds.item.stone-handaxe');
+  await loadedIcon('.orc-gear-grid [data-slot=weapon] img','weapons-tools/hatchet');
+  await loadKitchen(established+quietFrontier.replace('saved.wild.progression.equipped={};','')+`saved.x=360;saved.y=442;`);
+  assert.ok(await readSave("save=>save.wild.progression.owned.includes('wilds.item.stone-handaxe')"));
+  assert.equal(await readSave("save=>save.wild.progression.equipped.weapon"),'wilds.item.stone-handaxe');
+  assert.ok(await readSave("save=>save.wild.progression.recruits.some(r=>r.name==='Vasha Pitchbinder')"));
+  assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Honey Run')"));
+  assert.equal(await readSave("save=>save.wild.sideQuests['frontier.meadow'].counts.task"),1);
+  await open('chronicle','Chronicle');
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('The Forgotten Sentinel')");
+  await clickLabel('.orc-management button','Discoveries');
+  await evaluate("[...document.querySelectorAll('.orc-item-inline')].find(img=>img.src.endsWith('/honey.png')).scrollIntoView()");
+  await loadedIcon('[data-layout=chronicle] .orc-item-inline','resources/honey');
+  await clickLabel('.orc-management button','Bestiary');
+  await waitFor("[...document.querySelectorAll('.orc-creature-portrait')].some(img=>img.src.endsWith('forgotten-sentinel.png'))");
+  await evaluate("[...document.querySelectorAll('.orc-creature-portrait')].find(img=>img.src.endsWith('forgotten-sentinel.png')).scrollIntoView()");
+  await waitFor("[...document.querySelectorAll('.orc-creature-portrait')].some(img=>img.src.endsWith('forgotten-sentinel.png')&&img.naturalWidth===96&&getComputedStyle(img).imageRendering==='pixelated')");
+  await close();
+  console.log('PASS frontier harvesting, contract tracking, discovery, foe and boss loot, recruitment, crafting and reload');
+
+  const setInsets=async (top,right,bottom,left)=>evaluate(`(() => {
+   for(const [edge,value] of Object.entries(${JSON.stringify({top,right,bottom,left})}))
+    document.documentElement.style.setProperty('--orc-inset-'+edge,value+'px');
+   window.dispatchEvent(new Event('orientationchange'));
+  })()`);
+  const verifyMobileHud=async (safe,viewport)=>{
+   const elements=['#orc-header','.orc-quest-card','.orc-status','.orc-character-trigger','[data-consume=eat]','[data-consume=drink]','.orc-joystick','.orc-action','.orc-game-nav'];
+   const safeBox={left:Math.max(safe.left,viewport.left),top:Math.max(safe.top,viewport.top),
+    right:Math.min(viewport.right,viewport.layoutWidth-safe.right),bottom:Math.min(viewport.bottom,viewport.layoutHeight-safe.bottom)};
+   const boxExpected=JSON.stringify(safeBox);
+   await waitFor(`(() => {
+    const s=${boxExpected}, rects=${JSON.stringify(elements)}.map(selector=>document.querySelector(selector)?.getBoundingClientRect());
+    const inside=r=>r && r.width>0 && r.height>0 && r.left>=s.left-1&&r.top>=s.top-1&&r.right<=s.right+1&&r.bottom<=s.bottom+1;
+    const separate=(a,b)=>a.right<=b.left+.5||a.left>=b.right-.5||a.bottom<=b.top+.5||a.top>=b.bottom-.5;
+    return rects.every(inside)&&rects.every((a,i)=>rects.slice(i+1).every((b,j)=>(i===2&&j===0)||separate(a,b)));
+   })()`);
+   const canvas=await bounds('#game canvas');
+   for (const edge of ['left','top','right','bottom']) assert.ok(Math.abs(canvas[edge]-viewport[edge])<2,'canvas '+edge);
+   assert.deepEqual(await evaluate("[...document.querySelectorAll('.orc-game-nav button:not([hidden])')].map(b=>b.textContent)"),['Bag','Skills','Build','Story','Village']);
+   assert.equal(await evaluate("getComputedStyle(document.querySelector('.orc-character-trigger')).backgroundImage"),'none');
+   assert.equal(await evaluate("getComputedStyle(document.querySelector('[data-consume=eat]')).backgroundImage.includes('icon-eat.png')"),true);
+  };
+  const fullViewport=(width,height)=>({left:0,top:0,right:width,bottom:height,layoutWidth:width,layoutHeight:height});
+  await evaluate(`(() => {
+   Object.defineProperty(navigator,'standalone',{configurable:true,value:true});
+   const prefs=JSON.parse(localStorage.getItem('orc-display-preferences')||'{}');
+   const crowded={joystick:{x:.98,y:.08,size:144},action:{x:.98,y:.08,size:104},opacity:85,hand:'left'};
+   localStorage.setItem('orc-display-preferences',JSON.stringify({...prefs,mode:'Auto',joystick:'fixed',layouts:{
+    compactPortrait:crowded,expandedPortrait:crowded,expandedLandscape:crowded
+   }}));
+  })()`);
+  const inject=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
+   Object.defineProperty(navigator,'standalone',{configurable:true,value:true});
+   const saved=JSON.parse(localStorage.getItem('${saveKey}'));
+   saved.wild.water=3;saved.wild.thirst=40;saved.wild.drinkReadyAt=0;saved.wild.combatUntil=0;
+   localStorage.setItem('${saveKey}',JSON.stringify(saved));
+  }`});
+  await cdp('Page.reload');
+  await waitFor("document.documentElement.dataset.orcJoystick==='fixed' && document.querySelector('.orc-game-nav')");
+  await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:inject.identifier});
+  const preferences=await evaluate("localStorage.getItem('orc-display-preferences')");
+  for(const [w,h,safe] of [
+   [390,844,{top:47,right:0,bottom:34,left:0}],
+   [844,390,{top:0,right:58,bottom:21,left:58}],
+   [667,320,{top:0,right:38,bottom:15,left:38}],
+   [280,653,{top:28,right:0,bottom:20,left:0}],
+   [720,900,{top:25,right:0,bottom:24,left:0}],
+   [1050,940,{top:25,right:0,bottom:24,left:0}],
+  ]){
+   await resize(w,h,true);
+   await setInsets(safe.top,safe.right,safe.bottom,safe.left);
+   await verifyMobileHud(safe,fullViewport(w,h));
+  }
+  assert.equal(await evaluate("localStorage.getItem('orc-display-preferences')"),preferences);
+  await resize(844,390,true);
+  await cdp('Emulation.setDeviceMetricsOverride',{width:844,height:390,deviceScaleFactor:3,mobile:true});
+  await waitFor('devicePixelRatio===3');
+  const edge={top:0,right:58,bottom:21,left:58};
+  await setInsets(edge.top,edge.right,edge.bottom,edge.left);
+  await evaluate(`(() => {
+   for(const [key,value] of Object.entries({width:810,offsetLeft:13,offsetTop:4,height:374}))
+    Object.defineProperty(visualViewport,key,{value,configurable:true});
+   window.dispatchEvent(new Event('pageshow'));
+  })()`);
+  await waitFor("document.querySelector('#game canvas').getBoundingClientRect().left===13");
+  await verifyMobileHud(edge,{left:13,top:4,right:823,bottom:378,layoutWidth:844,layoutHeight:390});
+  await evaluate(`(() => {
+   for(const key of ['width','offsetLeft','offsetTop','height'])delete visualViewport[key];
+   window.dispatchEvent(new Event('pageshow'));
+  })()`);
+  await waitFor("document.querySelector('#game canvas').getBoundingClientRect().left===0");
+  const beforeFood=await readSave('save=>save.inventory.food');
+  await tap('[data-consume=eat]');
+  assert.equal(await readSave('save=>save.inventory.food'),beforeFood-1);
+  await tap('[data-consume=drink]');
+  assert.equal(await readSave('save=>save.wild.water'),2);
+  const fixedJoy=await bounds('.orc-joystick');
+  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:fixedJoy.left+fixedJoy.width*.7,y:fixedJoy.top+fixedJoy.height/2}]});
+  await waitFor("parseFloat(document.querySelector('.orc-joystick').style.getPropertyValue('--jx'))>0");
+  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await waitFor("document.querySelector('.orc-joystick').style.getPropertyValue('--jx')==='0px'");
+  await tap('#orc-header .orc-settings summary');
+  await evaluate(`(() => {
+   const mode=document.querySelector('[aria-label="Joystick mode"]');
+   mode.value='floating';mode.dispatchEvent(new Event('change'));
+   document.querySelector('.orc-settings').open=false;
+  })()`);
+  await waitFor("document.documentElement.dataset.orcJoystick==='floating'");
+  const joy=await bounds('.orc-joystick');
+  await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:joy.left+joy.width/2,y:joy.top+joy.height/2}]});
+  await waitFor("document.querySelector('.orc-joystick').classList.contains('orc-joystick-active')");
+  await evaluate("Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'))");
+  await waitFor("!document.querySelector('.orc-joystick').classList.contains('orc-joystick-active')");
+  await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await evaluate("delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('pageshow'))");
+  await verifyMobileHud(edge,fullViewport(844,390));
+  await tap('#orc-header .orc-settings summary');
+  await clickLabel('.orc-display-settings button','Edit Control Layout');
+  await waitFor("getComputedStyle(document.querySelector('.orc-joystick')).pointerEvents==='auto'");
+  await clickLabel('.orc-layout-toolbar button','Cancel');
+  await tap('.orc-game-nav .orc-inventory');
+  await waitFor("document.querySelector('.orc-management nav [aria-pressed=true]')?.textContent==='Inventory'");
+  assert.deepEqual(errors,[]);
+  console.log('PASS simulated iOS standalone, safe-area canvas and HUD, saved controls, rotation, resume and Bag navigation');
+  await cdp('Page.reload');
+  await waitFor("document.body.classList.contains('orc-mobile')&&document.querySelector('.orc-game-nav .orc-inventory:not([hidden])')");
+  assert.equal(await evaluate('window.blackrootAudioStarts.length'),0);
+  await tap('.orc-game-nav .orc-inventory');
+  await waitFor("document.querySelector('.orc-management nav [aria-pressed=true]')?.textContent==='Inventory'");
+  await tap('.orc-management header button');
+  await waitFor("!document.querySelector('.orc-management')");
+  await heardAsset('ui-click');
+  console.log('PASS packed sheets, nearest-neighbor bestiary art and gesture-unlocked audio in desktop and touch flows');
+
+  const fallback=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
+   const nativeCanPlay=HTMLMediaElement.prototype.canPlayType;
+   HTMLMediaElement.prototype.canPlayType=function(type){return type.includes('ogg')?'':nativeCanPlay.call(this,type);};
+  }`});
+  await loadKitchen(established+`saved.wild.clock=20;saved.x=360;saved.y=445;`);
+  assert.equal(await evaluate('window.blackrootAudioStarts.length'),0);
+  await tap('#orc-header .orc-settings summary');
+  for(const file of ['village','village-night']){
+   await waitFor(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/audio7/aac/${file}.m4a')&&entry.responseStatus!==404)`);
+  }
+  await waitFor("window.blackrootAudioStarts.some(voice=>voice.loop&&Math.abs(voice.duration-22.857)<.04&&voice.state==='running')");
+  await waitFor("window.blackrootAudioStarts.some(voice=>voice.loop&&Math.abs(voice.duration-16)<.04&&voice.state==='running')");
+  await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:fallback.identifier});
+  console.log('PASS mobile gesture unlock with Vorbis disabled and AAC village music and nighttime ambience');
 
 } finally {
   await send('Target.disposeBrowserContext', {browserContextId});

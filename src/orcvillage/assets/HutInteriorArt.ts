@@ -1,25 +1,37 @@
 import Phaser from 'phaser';
 import type {Building} from '../systems/Economy';
-import {roomFixtures,roomStations} from '../systems/HutInterior';
+import {roomFixtures,roomStations,type RoomFurniture} from '../systems/HutInterior';
+import {villagePackKey} from './VillagePackArt';
+
+const furnishings: Partial<Record<RoomFurniture,string>> = {
+ bed:'bed', dresser:'bookcase', table:'table', banners:'banner', barrels:'barrel-pair',
+};
 
 export function drawHutInterior(scene:Phaser.Scene,building?:Building) {
- const g=scene.add.graphics().setDepth(2000);
+ const room=scene.add.container(0,0).setDepth(2000);
+ const background=scene.add.graphics();
+ room.add(background);
  const stone=building==='smith'||building==='quarry'||building==='fortress'||building==='tower';
- g.fillStyle(0x171912).fillRect(-1000,-1000,2720,2720);
- g.fillStyle(0x32271e).fillRect(55,138,250,310);
- g.fillStyle(stone?0x62594b:0x705033).fillRect(67,159,226,276);
- for(let y=169;y<433;y+=9)for(let x=70-(Math.floor(y/9)%2?0:9);x<289;x+=stone?15:32){
+ background.fillStyle(0x171912).fillRect(-1000,-1000,2720,2720);
+ background.fillStyle(0x32271e).fillRect(55,138,250,310);
+ background.fillStyle(stone?0x62594b:0x705033).fillRect(67,159,226,276);
+ const floor=villagePackKey(stone?'floor-stone':'floor-wood');
+ if(scene.textures.exists(floor))room.add(scene.add.tileSprite(67,159,226,276,floor).setOrigin(0,0).setTint(0xdfd3bf));
+ else for(let y=169;y<433;y+=9)for(let x=70-(Math.floor(y/9)%2?0:9);x<289;x+=stone?15:32){
   const start=Math.max(68,x),end=Math.min(292,x+(stone?14:31));
-  g.fillStyle((stone?[0x756b58,0x82745f,0x6a6254]:[0x83603d,0x775335,0x946b43])[(x+y)%3]).fillRect(start,y,end-start,8);
-  g.fillStyle(0x47362a,.46).fillRect(start+4,y+4,Math.max(0,end-start-9),1);
+  background.fillStyle((stone?[0x756b58,0x82745f,0x6a6254]:[0x83603d,0x775335,0x946b43])[(x+y)%3]).fillRect(start,y,end-start,8);
+  background.fillStyle(0x47362a,.46).fillRect(start+4,y+4,Math.max(0,end-start-9),1);
  }
+ const rug=villagePackKey('rug'), hasRug=scene.textures.exists(rug);
+ if(hasRug&&(building==='hall'||building==='fortress'||!building))room.add(scene.add.image(179,220,rug).setScale(.77));
+ const g=scene.add.graphics();room.add(g);
  g.fillStyle(0x3d3026).fillRect(58,138,244,24).fillRect(58,150,10,290).fillRect(292,150,10,290);
  g.fillStyle(0x846745).fillRect(60,144,240,4).fillRect(61,147,3,286).fillRect(296,147,3,286);
  for(const x of [94,180,266]){
   g.fillStyle(0xeeb564,.105).fillCircle(x,163,29).fillCircle(x,163,19);
   g.fillStyle(0x473122).fillRect(x-3,151,6,15).fillStyle(0xffbf67).fillRect(x-2,150,4,7);
  }
- if(building==='hall'||building==='fortress'||!building){
+ if(!hasRug&&(building==='hall'||building==='fortress'||!building)){
   g.fillStyle(0x58382f).fillRect(155,186,48,68);
   g.lineStyle(1,0xb08a53).strokeRect(158,189,42,62);
   for(let y=195;y<250;y+=12)g.fillStyle(0x9b6544).fillTriangle(170,y,180,y+7,190,y);
@@ -28,6 +40,16 @@ export function drawHutInterior(scene:Phaser.Scene,building?:Building) {
  for(const item of roomFixtures(building)){
   const {x,y,width:w,height:h,kind}=item;
   g.fillStyle(0x262118,.65).fillRect(x+2,y+3,w-1,h-1);
+  const prop=furnishings[kind];
+  if(prop){
+   const key=villagePackKey(prop);
+   if(scene.textures.exists(key)){
+    const {width,height}=scene.textures.getFrame(key);
+    const scale=Math.min(1,(w-4)/width,(h-5)/height);
+    room.add(scene.add.image(x+w/2,y+h-3,key).setOrigin(.5,1).setScale(scale));
+    continue;
+   }
+  }
   if(kind==='bed'){
    g.fillStyle(0x523521).fillRect(x+1,y,w-3,h-2);
    g.fillStyle(0xc3a884).fillRect(x+6,y+5,w-13,h-10);
@@ -59,7 +81,11 @@ export function drawHutInterior(scene:Phaser.Scene,building?:Building) {
    g.fillStyle(0x483324).fillRect(x+1,y+2,w-3,h-4);
    g.fillStyle(0x8f673e).fillRect(x+3,y+3,w-7,h-10);
    for(let i=8;i<h-8;i+=8)g.fillStyle(0x6a482d,.75).fillRect(x+4,y+i,w-9,1);
-   if(kind==='map')g.fillStyle(0xbda176).fillRect(x+8,y+10,w-17,h-26).lineStyle(1,0x7a623e).lineBetween(x+13,y+18,x+w-14,y+h-22);
+   if(kind==='map'){
+    const key=villagePackKey('map');
+    if(scene.textures.exists(key))room.add(scene.add.image(x+w/2,y+h*.43,key).setScale(.86));
+    else g.fillStyle(0xbda176).fillRect(x+8,y+10,w-17,h-26).lineStyle(1,0x7a623e).lineBetween(x+13,y+18,x+w-14,y+h-22);
+   }
    if(kind==='saw'||kind==='anvil'||kind==='rack'||kind==='workbench')for(let i=1;i<=3;i++)g.fillStyle(0x898b81).fillRect(x+7+i*7,y+9+i*3,4,h*.39);
    if(kind==='crates')g.lineStyle(3,0x513824).lineBetween(x+4,y+4,x+w-5,y+h-6).lineBetween(x+w-5,y+4,x+4,y+h-6);
    if(kind==='banners')g.fillStyle(0x8d4639).fillRect(x+8,y+5,w-15,h-12).fillStyle(0xd0a45b).fillRect(x+13,y+11,w-25,5);
@@ -67,5 +93,5 @@ export function drawHutInterior(scene:Phaser.Scene,building?:Building) {
  }
  g.fillStyle(0x34291f).fillRect(151,430,58,12).fillStyle(0xb59463).fillRect(158,430,44,4);
  g.fillStyle(0x71583e).fillRect(163,422,34,5);
- return g;
+ return room;
 }

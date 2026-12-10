@@ -1,5 +1,6 @@
 import {cookingFish,cookingRecipes,cookingRarities,ingredientName,type FoodEffect,type Ingredient,type Recipe} from '../data-cooking';
 import {crops} from './Farming';
+import {frontierForage,frontierItem} from '../data-frontier';
 
 export interface CulinaryState {
  learned:string[];
@@ -66,14 +67,25 @@ export function ingredientAmount(pack:KitchenPack,id:Ingredient):number {
  if(species)return numeric(pack.fish[species.id]);
  if(id==='boar')return numeric(pack.loot['wilds.item.boar-meat']);
  if(id==='food'||id==='wood'||id==='water')return numeric(pack[id]);
- return numeric(pack.state.produce[id]);
+ const ordinary=numeric(pack.state.produce[id]);
+ return id==='herbs'||id==='berries'?frontierForage[id].reduce((total,item)=>total+numeric(pack.loot[frontierItem(item)]),ordinary):ordinary;
 }
 function deduct(pack:KitchenPack,id:Ingredient,amount:number){
  const species=cookingFish(id);
  if(species)pack.fish[species.id]-=amount;
  else if(id==='boar')pack.loot['wilds.item.boar-meat']-=amount;
  else if(id==='food'||id==='wood'||id==='water')pack[id]-=amount;
- else pack.state.produce[id]=ingredientAmount(pack,id)-amount;
+ else if(id==='herbs'||id==='berries'){
+  const ordinary=Math.min(numeric(pack.state.produce[id]),amount);
+  pack.state.produce[id]=numeric(pack.state.produce[id])-ordinary;
+  let remaining=amount-ordinary;
+  for(const item of frontierForage[id]){
+   const key=frontierItem(item),taken=Math.min(numeric(pack.loot[key]),remaining);
+   if(taken)pack.loot[key]-=taken;
+   remaining-=taken;
+   if(!remaining)break;
+  }
+ }else pack.state.produce[id]=ingredientAmount(pack,id)-amount;
 }
 
 export function nextBatch(recipe:Recipe,state:CulinaryState,level:number){
