@@ -1,9 +1,12 @@
 import Phaser from 'phaser';
 import type {Building,Stock} from '../systems/Economy';
+import type {Recruit} from '../systems/Progression';
+import {survivorArtRoles} from '../data-survivor-art';
 import {villageFeatures} from '../systems/VillageDistricts';
 import {villageCommons,villageProductionPlots} from '../systems/VillageLayout';
+import {addSurvivorSprite,addWorkstationProp,playSurvivorPose} from './SurvivorArt';
 
-type Props={visible:boolean;fire:boolean;urga:boolean;hall:number;well:boolean;built:readonly Building[];workers:Stock};
+type Props={visible:boolean;fire:boolean;urga:boolean;hall:number;well:boolean;built:readonly Building[];workers:Stock;recruits:readonly Recruit[]};
 const work = [
  {kind:'wood',at:'yard',tint:0xcdbc89},{kind:'stone',at:'quarry',tint:0xc0b2a0},
  {kind:'iron',at:'smith',tint:0xcc9275},{kind:'food',at:'farm',tint:0xb1bd79},
@@ -14,19 +17,23 @@ export class VillageLife {
  private props?:Phaser.GameObjects.Graphics;
  private ambient?:Phaser.GameObjects.Graphics;
  private residents:Phaser.GameObjects.Sprite[]=[];
+ private workstations:Phaser.GameObjects.Image[]=[];
  private signature='';
  constructor(private scene:Phaser.Scene) {}
 
  update(now:number,night:boolean,state:Props){
-  const signature=[state.fire,state.urga,state.hall,state.well,...state.built,...Object.values(state.workers)].join('/');
+  const recruited=state.recruits.filter(person=>survivorArtRoles[person.id]);
+  const signature=[state.fire,state.urga,state.hall,state.well,...state.built,...Object.values(state.workers),...recruited.map(person=>person.id+':'+person.job)].join('/');
   if(!state.visible){
    this.props?.setVisible(false);this.ambient?.setVisible(false);
    this.residents.forEach(sprite=>sprite.setVisible(false));
+   this.workstations.forEach(sprite=>sprite.setVisible(false));
    return;
   }
-  if(this.signature!==signature){this.signature=signature;this.refresh(state);}
+  if(this.signature!==signature){this.signature=signature;this.refresh(state,recruited);}
   this.props?.setVisible(true);this.ambient?.setVisible(true);
   this.residents.forEach(sprite=>sprite.setVisible(true));
+  this.workstations.forEach(sprite=>sprite.setVisible(true));
   const g=this.ambient!.clear();
   if(state.fire){
    this.smoke(g,now,360,393,0);
@@ -55,7 +62,7 @@ export class VillageLife {
   }
  }
 
- private refresh(state:Props){
+ private refresh(state:Props,recruited:readonly Recruit[]){
   this.destroy();
   const scene=this.scene;
   const g=scene.add.graphics().setDepth(8);
@@ -76,14 +83,29 @@ export class VillageLife {
    const {x,y}=villageCommons.urga;
    this.residents.push(this.actor(x,y,0xc79b94));
   }
+  const stations:readonly [Building,string,number,number][]= [
+   ['yard','workbench',465,313],['mill','lumberyard',543,322],
+   ['smith','tannery',520,397],['farm','farm-plot',611,588],['hall','cookfire',385,324],
+  ];
+  for(const [building,art,x,y] of stations)if(state.built.includes(building)){
+   const prop=addWorkstationProp(scene,art,x,y);
+   if(prop)this.workstations.push(prop);
+  }
   for(const job of work){
    if(!state.workers[job.kind])continue;
    const kind=job.at==='yard'&&state.built.includes('mill')?'mill':job.at;
    if(!state.built.includes(kind))continue;
    const plot=villageProductionPlots[kind];
-   const sprite=this.actor(plot.x-11,plot.y+21,job.tint);
+   const left=plot.x-11,right=plot.x+12,y=plot.y+21;
+   const recruit=recruited.find(person=>person.job===job.kind);
+   const named=recruit&&addSurvivorSprite(scene,recruit.id,left,y);
+   const sprite=named||this.actor(left,y,job.tint);
    this.residents.push(sprite);
-   scene.tweens.add({targets:sprite,x:plot.x+12,yoyo:true,repeat:-1,duration:2400,hold:1800,repeatDelay:1500,
+   if(named&&recruit){
+    playSurvivorPose(named,recruit.id,'work_proxy');
+    scene.tweens.add({targets:named,x:right,yoyo:true,repeat:-1,duration:2400,hold:1800,repeatDelay:1500,
+     onUpdate:()=>playSurvivorPose(named,recruit.id,named.x-left<1||right-named.x<1?'work_proxy':'walk_proxy')});
+   }else scene.tweens.add({targets:sprite,x:right,yoyo:true,repeat:-1,duration:2400,hold:1800,repeatDelay:1500,
     onYoyo:()=>sprite.setFrame(12),onRepeat:()=>sprite.setFrame(20)});
   }
  }
@@ -101,5 +123,6 @@ export class VillageLife {
   this.props?.destroy();this.ambient?.destroy();
   for(const sprite of this.residents){this.scene.tweens.killTweensOf(sprite);sprite.destroy();}
   this.residents=[];
+  this.workstations.forEach(prop=>prop.destroy());this.workstations=[];
  }
 }

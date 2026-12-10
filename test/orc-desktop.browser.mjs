@@ -180,6 +180,8 @@ try {
   for(const file of ['manifest.json','meadows-ground-1.png','briarwood-ground-1.png','copper-creek-ground-1.png','forgotten-ruins-ground-1.png','water-flow.png','waterfall.png','fire.png','rune-glow.png'])
    assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/environment/${file}')&&entry.responseStatus!==404)`),file);
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/(rabbit|goblin-scout)-motion\\.png$/.test(entry.name))"),false);
+  assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/')&&entry.name.endsWith('-motion.png')).length"),7);
+  assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/prop-')).length"),8);
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}'))?.version===2`);
   assert.equal(await readSave('save=>save.inventory.wood'), 27);
   assert.equal(await readSave('save=>save.wild.progression.equipped.weapon'), 'club');
@@ -718,6 +720,22 @@ try {
   await clickLabel('.orc-management article button','Select');
   assert.ok(await readSave("save=>save.wild.progression.recruits.some(r=>r.name==='Vasha Pitchbinder')"));
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.resin']"),1);
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=265;saved.y=108;
+   saved.wild.respawns['wilds:5']=Date.now()+60000;saved.wild.wildsLoot['wilds.item.flint']=2;`);
+  await prompt('EXPLORE');
+  await screenshot('batch3-brok-world');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Brok Flintthumb'");
+  await waitFor("(()=>{const art=document.querySelector('.orc-management .orc-survivor-portrait');return art?.src.endsWith('/miner-portrait.png')&&art.naturalWidth===80&&getComputedStyle(art).imageRendering==='pixelated'})()");
+  await screenshot('batch3-brok-dialogue');
+  await clickLabel('.orc-management article button','Select');
+  assert.ok(await readSave("save=>save.wild.progression.recruits.some(r=>r.id===12003&&r.name==='Brok Flintthumb'&&r.job==='stone')"));
+  assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.flint']"),0);
+  await loadKitchen(established+quietFrontier+`saved.x=648;saved.y=343;`);
+  assert.ok(await readSave("save=>save.wild.progression.recruits.some(r=>r.id===12003&&r.job==='stone')"));
+  await screenshot('batch3-quarry-worker');
+  console.log('PASS survivor assets, named portrait, recruitment and saved worker assignment');
 
   await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;saved.wild.progression.xp.Smithing=500;
    Object.assign(saved.wild.wildsLoot,{'wilds.item.flint':3,'wilds.item.oak-log':2,'wilds.item.fiber':2});`);

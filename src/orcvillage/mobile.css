@@ -178,6 +178,7 @@ body.orc-mobile .orc-layout-toolbar{background:#211713 url('/assets/blackroot/ui
 /* The portrait remains visually unchanged; this transparent button provides its touch target. */
 .orc-character-trigger{display:none}
 .orc-creature-portrait{width:48px;height:48px;object-fit:contain;vertical-align:middle;margin-inline-end:8px;image-rendering:pixelated}
+.orc-survivor-portrait{display:block;width:clamp(72px,18vmin,128px);aspect-ratio:1;object-fit:contain;image-rendering:pixelated;margin:8px auto}
 body.orc-mobile .orc-survival-buttons .orc-character-trigger{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:64px;height:64px;min-width:44px;min-height:44px;z-index:1;padding:0;border:0;background:transparent;touch-action:manipulation;cursor:pointer}
 body.orc-mobile .orc-character-trigger:focus-visible{outline:3px solid #ffe7a1;outline-offset:2px}
 body.orc-mobile .orc-character-sheet .orc-character-portrait{width:min(130px,45%);aspect-ratio:1;margin:8px auto;background:url('/assets/blackroot/ui/gruk-portrait.png') center/contain no-repeat}
