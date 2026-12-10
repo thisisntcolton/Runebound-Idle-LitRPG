@@ -761,6 +761,8 @@ try {
   const quietFrontier=`saved.wild.respawns={};saved.wild.combatUntil=0;saved.wild.boss=false;
    saved.wild.kills=0;saved.wild.wildsActive={};saved.wild.progression.equipped={};
    saved.wild.pendingDeath=undefined;saved.wild.narrativeEvents.pending=[];`;
+  // Stay near a neutral combat roll while giving Phaser enough entropy for texture UUIDs.
+  const neutralCombat='const random=Math.random;Math.random=()=>.4875+random()*.025;';
   await loadKitchen(established+quietFrontier+`saved.x=45;saved.y=510;`);
   await click('#orc-header .orc-settings summary');
   await click('#orc-header .orc-settings summary');
@@ -846,7 +848,7 @@ try {
   assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Hidden Brambles')"));
   await close();
 
-  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=99;saved.y=347;
+  await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=5;saved.x=99;saved.y=347;
    saved.wild.wildsActive[5]='wilds.creature.forest-slime';saved.axeLevel=8;`);
   await prompt('ATTACK');
   await screenshot('beyond-slime');
@@ -854,7 +856,7 @@ try {
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.slime-gel']"),1);
   assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-slime']"),1);
 
-  await loadKitchen(established+quietFrontier+`saved.wild.region=6;saved.x=273;saved.y=414;
+  await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=6;saved.x=273;saved.y=414;
    saved.wild.respawns['wilds:6']=Date.now()+60000;`);
   await prompt('CHALLENGE');
   await space();
@@ -866,7 +868,7 @@ try {
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.sentinel-core']"),1);
   assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Forgotten Sentinel defeated')"));
 
-  await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=230;saved.y=170;saved.axeLevel=11;
+  await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=7;saved.x=230;saved.y=170;saved.axeLevel=11;
    saved.wild.progression.xp.Combat=0;saved.wild.enemyHealth={};
    delete (saved.wild.wildsKills??={})['wilds.creature.forest-wolf'];
    delete (saved.wild.wildsLoot??={})['wilds.item.wolf-pelt'];
@@ -891,14 +893,14 @@ try {
   assert.ok([1,2].includes(await readSave("save=>save.wild.wildsLoot['wilds.item.wolf-pelt']")));
   await heardFinal('briarwood');
 
-  await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=258;saved.y=281;saved.wild.enemyHealth={};
+  await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=7;saved.x=258;saved.y=281;saved.wild.enemyHealth={};
    saved.wild.wildsActive[7]='wilds.creature.goblin-archer';`);
   await prompt('ATTACK');
   await screenshot('batch5-goblin-archer');
   await waitFor("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value<100");
   assert.equal((100-await health())%4,0);
 
-  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=279;saved.y=431;saved.wild.enemyHealth={};
+  await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=5;saved.x=279;saved.y=431;saved.wild.enemyHealth={};
    saved.wild.respawns['wilds:5']=Date.now()+60000;`);
   await prompt('CHALLENGE');
   await space();
@@ -909,12 +911,17 @@ try {
   await waitFor("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value===88");
   await screenshot('batch5-guardian-impact');
   await prompt('ATTACK');
-  await space();
+  // The fist staggers Gruk for up to 220 ms before the next swing.
+  await delay(250);
+  for(let i=0;i<3&&!await readSave("save=>save.wild.wildsKills?.['wilds.creature.copperback']");i++){
+   await space();
+   await delay(1100);
+  }
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.wildsKills?.['wilds.creature.copperback']===1`);
   await heardFinal('copper-creek');
   await waitFor(`${await finalVoices('boss')}.every(voice=>voice.ended)`);
   console.log('PASS village, wilderness, combat and boss score transitions, audio settings and suspension');
-  console.log('PASS Batch 5 wolf and Guardian contact audio, unchanged attack damage, and wolf defeat and loot');
+  console.log('PASS wolf and Guardian telegraphs, contact audio, neutral-roll damage, and boss and wolf loot');
 
   await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=48;saved.y=376;
    saved.wild.respawns['wilds:7']=Date.now()+60000;saved.wild.wildsLoot['wilds.item.resin']=3;`);
@@ -973,6 +980,59 @@ try {
   await waitFor("[...document.querySelectorAll('.orc-creature-portrait')].some(img=>img.src.endsWith('forgotten-sentinel.png')&&img.naturalWidth===96&&getComputedStyle(img).imageRendering==='pixelated')");
   await close();
   console.log('PASS frontier harvesting, contract tracking, discovery, foe and boss loot, recruitment, crafting and reload');
+
+  const beforeWarTests=await readSave('save=>save');
+  await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;saved.wild.progression.xp.Smithing=6200;
+   (saved.wild.materials??={}).leather=30;`);
+  await open('crafting','Crafting');
+  await clickLabel('.orc-management nav button','Gear');
+  const beforeCraft=await readSave('save=>save.wild.materials.leather');
+  await clickElement(frontierRow('Willow Shortbow'));
+  assert.equal(await readSave('save=>save.wild.materials.leather'),beforeCraft-2);
+  assert.equal(await readSave("save=>save.wild.progression.owned.filter(id=>id==='war.willow-shortbow').length"),1);
+  await close();
+  const wolfTraining=established+quietFrontier+neutralCombat+`
+   saved.wild.region=7;saved.x=230;saved.y=171;saved.axeLevel=1;
+   saved.wild.progression.xp.Combat=6200;saved.wild.wildsActive[7]='wilds.creature.forest-wolf';
+   saved.wild.enemyHealth={};saved.wild.progression.combat={arrows:4,loadout:['heavy','stance','wind']};
+   saved.wild.progression.equipped={weapon:'war.willow-shortbow'};
+  `;
+  await loadKitchen(wolfTraining);
+  await prompt('ATTACK');
+  await waitFor("document.querySelector('.orc-combat-hud:not([hidden]) .orc-combat-target')?.textContent.includes('Forest Wolf')");
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.progression.combat.arrows===3`);
+  await delay(250);
+  assert.equal(await readSave('save=>save.wild.progression.combat.arrows'),3);
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.progression.combat.arrows===2`);
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']===26`);
+  await inputKey('y','KeyY',89);
+  await waitFor("document.querySelector('.orc-combat-target')?.textContent==='Target cleared'");
+  await inputKey('t','KeyT',84);
+  await waitFor("document.querySelector('.orc-combat-target')?.textContent.includes('Forest Wolf')");
+  await resize(390,844,true);
+  const dodgeButton="document.querySelector('.orc-combat-hud:not([hidden]) [data-combat=dodge]')";
+  await waitFor(`!!${dodgeButton} && !${dodgeButton}.disabled`);
+  await clickElement(dodgeButton,true);
+  assert.ok(await readSave('save=>save.wild.progression.combat.cooldowns.dodge>Date.now()'));
+  assert.ok(await readSave('save=>save.wild.progression.combat.statuses.evade>Date.now()-400'));
+  await resize(844,390,true);
+  await waitFor("document.querySelector('.orc-combat-hud:not([hidden])')");
+  await resize(1366,768);
+  await loadKitchen(neutralCombat+`
+   saved.wild.region=3;saved.x=180;saved.y=299;
+   saved.wild.boss=false;saved.wild.bossKills=1;saved.wild.combatUntil=0;
+   saved.wild.respawns={};saved.wild.enemyHealth={};saved.wild.wildsActive={};
+  `);
+  await prompt('CHALLENGE RABBIT KING');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Rabbit King'");
+  await clickLabel('.orc-management article button','Select');
+  await waitFor("document.querySelector('.orc-combat-target')?.textContent.includes('Rabbit King')");
+  assert.ok(await readSave('save=>save.wild.boss&&save.wild.bossKills===1'));
+  await loadKitchen(`Object.assign(saved,${JSON.stringify(beforeWarTests)});`);
+  console.log('PASS Art of War crafting, bow collision, hold cadence, target reset, mobile touch dodge and repeat Rabbit King');
 
   const setInsets=async (top,right,bottom,left)=>evaluate(`(() => {
    for(const [edge,value] of Object.entries(${JSON.stringify({top,right,bottom,left})}))

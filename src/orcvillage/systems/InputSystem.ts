@@ -7,6 +7,7 @@ interface InputOptions {
  act: () => void;
  release: () => void;
  resetMovement: () => void;
+ block?: (held:boolean) => void;
  close: () => void;
  open: () => void;
  eat: () => void;
@@ -22,6 +23,7 @@ type Surface = 'game' | 'menu' | 'settings' | 'modal' | 'mobile';
 /** Routes desktop key strokes by surface and keeps them with their original owner until release. */
 export function installGameInput(options: InputOptions) {
  let interactionKey: string | undefined;
+ let shieldKey: string | undefined;
  let keyboardNavigation = false;
  let surface: Surface | undefined;
  let menuShell: HTMLElement | undefined;
@@ -34,7 +36,7 @@ export function installGameInput(options: InputOptions) {
  const modal = () => document.documentElement.dataset.orcEditing === 'true' || !!document.querySelector('dialog[open]') || options.blocked();
  const current = (): Surface => document.body.classList.contains('orc-mobile') ? 'mobile' :
   modal() ? 'modal' : options.menu() ? 'menu' : settings() ? 'settings' : 'game';
- const reset = () => { moving.clear(); release(); options.resetMovement(); };
+ const reset = () => { moving.clear(); release(); shieldKey=undefined;options.block?.(false);options.resetMovement(); };
  const sync = () => {
   const next = current();
   const shell = next === 'menu' ? options.menuSurface() : undefined;
@@ -54,6 +56,7 @@ export function installGameInput(options: InputOptions) {
   if (shortcut === 'interact') { interactionKey = code; options.act(); }
   else if (shortcut === 'camp') options.open();
   else if (shortcut === 'eat') options.eat();
+  else if(shortcut==='block'){shieldKey=code;options.block?.(true);}
   else options.navigate?.(shortcut);
  };
  const down = (event: KeyboardEvent) => {
@@ -135,7 +138,9 @@ export function installGameInput(options: InputOptions) {
   physicallyDown.delete(event.code);
   moving.delete(event.code);
   const heldInteraction = event.code === interactionKey;
-  if ((suppressed.delete(event.code) || heldInteraction) && surface !== 'mobile') consume(event);
+  const heldShield=event.code===shieldKey;
+  if ((suppressed.delete(event.code) || heldInteraction||heldShield) && surface !== 'mobile') consume(event);
+  if(heldShield){shieldKey=undefined;options.block?.(false);}
   if (heldInteraction || (surface === 'mobile' && event.code === 'Space' && !interactionKey)) release();
  };
  const pointer = () => { keyboardNavigation = false; };
@@ -148,6 +153,7 @@ export function installGameInput(options: InputOptions) {
  window.addEventListener('keyup', up, true);
  window.addEventListener('pointerdown', pointer, true);
  window.addEventListener('blur', clear);
+ window.addEventListener('orientationchange', clear);
  window.addEventListener('orc-layout-change', sync);
  document.addEventListener('visibilitychange', visibility);
  const axis = (positive: string, arrow: string) => Number(moving.has(positive) || moving.has(arrow));
@@ -161,6 +167,7 @@ export function installGameInput(options: InputOptions) {
    window.removeEventListener('keyup', up, true);
    window.removeEventListener('pointerdown', pointer, true);
    window.removeEventListener('blur', clear);
+   window.removeEventListener('orientationchange', clear);
    window.removeEventListener('orc-layout-change', sync);
    document.removeEventListener('visibilitychange', visibility);
   },

@@ -2,11 +2,14 @@ export const shortcutLabels = {
   interact: 'Interact', camp: 'Village menu', eat: 'Eat', inventory: 'Inventory',
   character: 'Character', skills: 'Skills', crafting: 'Crafting', construction: 'Construction',
   quests: 'Quests', chronicle: 'Chronicle',
+  ability1: 'Combat ability 1', ability2: 'Combat ability 2', ability3: 'Combat ability 3',
+  dodge: 'Dodge', block: 'Hold shield', target: 'Select target', clearTarget: 'Clear target',
 };
 export type Shortcut = keyof typeof shortcutLabels;
 const defaults: Record<Shortcut, string> = {
   interact: 'Space', camp: 'KeyE', eat: 'KeyF', inventory: 'KeyI', character: 'KeyC',
   skills: 'KeyK', crafting: 'KeyR', construction: 'KeyB', quests: 'KeyJ', chronicle: 'KeyL',
+  ability1: 'KeyQ', ability2: 'KeyZ', ability3: 'KeyX', dodge: 'KeyV', block: 'KeyG', target: 'KeyT', clearTarget: 'KeyY',
 };
 const choices = ['', 'Space', ...'BCEFGHIJKLMNOPQRTUVXYZ'.split('').map(key => 'Key' + key)];
 const scales = [85, 100, 115, 130];
@@ -30,7 +33,14 @@ function restore(): Preferences {
     const code = raw.shortcuts?.[id];
     if (typeof code === 'string' && choices.includes(code)) shortcuts[id] = code;
   }
-  if (new Set(Object.values(shortcuts).filter(Boolean)).size < Object.values(shortcuts).filter(Boolean).length) Object.assign(shortcuts, defaults);
+  const assigned=new Set<string>();
+  // Existing controls take precedence over new defaults on a migrated profile.
+  for(const id of Object.keys(shortcuts) as Shortcut[]){
+    const code=shortcuts[id];
+    if(!code)continue;
+    if(assigned.has(code))shortcuts[id]='';
+    else assigned.add(code);
+  }
   return {
     scale: scales.includes(raw.scale ?? 0) ? raw.scale! : 100,
     shortcuts, questOpen: raw.questOpen !== false, survivalOpen: raw.survivalOpen !== false,
