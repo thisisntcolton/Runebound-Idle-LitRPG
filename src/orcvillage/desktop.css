@@ -512,7 +512,7 @@ body:not(.orc-mobile) .orc-management .orc-catalog-list button {
   gap: 1px 7px;
   text-align: left;
 }
-.orc-catalog-list button img { grid-row: span 2; width: 32px; height: 32px; object-fit: contain; }
+.orc-catalog-list button img { grid-row: span 2; width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
 .orc-catalog-list button small { color: #d0b590; font-size: .8em; }
 .orc-catalog-preview { display: block; width: min(100%, 130px); height: 128px; object-fit: contain; margin: 0 auto 8px; image-rendering: pixelated; }
 body:not(.orc-mobile) .orc-catalog-detail article[hidden] { display: none; }

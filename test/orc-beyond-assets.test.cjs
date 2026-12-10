@@ -54,4 +54,41 @@ for(const entry of advanced.audio){
 assert.equal(advancedFiles.size,29);
 assert.deepEqual(dimensions('advanced/reviewed/goblin-archer.png'),[192,64]);
 assert.deepEqual(dimensions('advanced/reviewed/forest-wolf-combat.png'),[256,64]);
-console.log('Batch 1 and Batch 5 RGBA PNG dimensions and PCM WAV files verified');
+
+const buildings=JSON.parse(readFileSync(join(root,'buildings/manifest.json')));
+assert.equal(buildings.length,40);
+for(const {id,path,width,height} of buildings){
+ assert.equal(path,`${root}/buildings/${id}.png`);
+ assert.deepEqual(dimensions('buildings/'+id+'.png'),[width,height]);
+}
+for(const [name,width,roof,wall] of [['town-hall',147,48,41],['quarry-office',107,38,37],['farmstead',139,33,28]]){
+ assert.deepEqual(dimensions(`buildings/reviewed/${name}-roof.png`),[width,roof]);
+ assert.deepEqual(dimensions(`buildings/reviewed/${name}-wall.png`),[width,wall]);
+}
+assert.deepEqual(dimensions('buildings/reviewed/barrel-pair.png'),[42,45]);
+
+const finalAudio=JSON.parse(readFileSync(join(root,'audio7/manifest.json')));
+assert.equal(finalAudio.length,42);
+for(const {id,path,kind,loop,duration} of finalAudio){
+ assert.equal(path,`${root}/audio7/${id}.ogg`);
+ assert.equal(readFileSync(path).toString('ascii',0,4),'OggS');
+ assert.equal(loop,kind!=='sfx');
+ assert.ok(duration>0);
+}
+const fallbackNames=readdirSync(join(root,'audio7/aac')).sort();
+assert.equal(fallbackNames.length,19);
+for(const name of fallbackNames){
+ assert.ok(finalAudio.some(entry=>entry.id+'.m4a'===name));
+ assert.equal(readFileSync(join(root,'audio7/aac',name)).toString('ascii',4,8),'ftyp');
+}
+const load=require('./load-orc-typescript.cjs');
+const {musicFor,ambienceFor}=load('src/orcvillage/systems/AudioProfile.ts');
+assert.deepEqual([4,9,3,5,6,7,10].map(region=>musicFor(region,false,false)),['village','village','meadows','copper-creek','forgotten-ruins','briarwood','exploration']);
+assert.equal(musicFor(5,true,false),'combat');
+assert.equal(musicFor(5,true,true),'boss');
+assert.equal(musicFor(5,false,true),'boss');
+assert.equal(ambienceFor(4,false,false),'village-day');
+assert.equal(ambienceFor(4,true,false),'village-night');
+assert.equal(ambienceFor(7,true,false),'forest-night');
+assert.equal(ambienceFor(4,true,true),'forge-room');
+console.log('Beyond artwork dimensions, audio formats, and regional audio profiles verified');

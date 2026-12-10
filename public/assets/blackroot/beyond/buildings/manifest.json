@@ -1,0 +1,442 @@
+[
+  {
+    "id": "town-hall",
+    "path": "public/assets/blackroot/beyond/buildings/town-hall.png",
+    "width": 147,
+    "height": 89,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "workshop",
+    "path": "public/assets/blackroot/beyond/buildings/workshop.png",
+    "width": 120,
+    "height": 84,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "forge",
+    "path": "public/assets/blackroot/beyond/buildings/forge.png",
+    "width": 107,
+    "height": 93,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "smelter",
+    "path": "public/assets/blackroot/beyond/buildings/smelter.png",
+    "width": 111,
+    "height": 92,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "cookhouse",
+    "path": "public/assets/blackroot/beyond/buildings/cookhouse.png",
+    "width": 138,
+    "height": 85,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "lumberyard",
+    "path": "public/assets/blackroot/beyond/buildings/lumberyard.png",
+    "width": 135,
+    "height": 85,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "quarry-office",
+    "path": "public/assets/blackroot/beyond/buildings/quarry-office.png",
+    "width": 107,
+    "height": 85,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "mine-entrance",
+    "path": "public/assets/blackroot/beyond/buildings/mine-entrance.png",
+    "width": 118,
+    "height": 84,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "farmstead",
+    "path": "public/assets/blackroot/beyond/buildings/farmstead.png",
+    "width": 139,
+    "height": 79,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "herbalist-hut",
+    "path": "public/assets/blackroot/beyond/buildings/herbalist-hut.png",
+    "width": 135,
+    "height": 79,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "tinkerer-shop",
+    "path": "public/assets/blackroot/beyond/buildings/tinkerer-shop.png",
+    "width": 104,
+    "height": 82,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "storage",
+    "path": "public/assets/blackroot/beyond/buildings/storage.png",
+    "width": 113,
+    "height": 83,
+    "kind": "exterior",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "bed",
+    "path": "public/assets/blackroot/beyond/buildings/bed.png",
+    "width": 65,
+    "height": 55,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "bookcase",
+    "path": "public/assets/blackroot/beyond/buildings/bookcase.png",
+    "width": 56,
+    "height": 50,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "table",
+    "path": "public/assets/blackroot/beyond/buildings/table.png",
+    "width": 59,
+    "height": 39,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "chair",
+    "path": "public/assets/blackroot/beyond/buildings/chair.png",
+    "width": 41,
+    "height": 54,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "barrel",
+    "path": "public/assets/blackroot/beyond/buildings/barrel.png",
+    "width": 47,
+    "height": 55,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "barrel-pair",
+    "path": "public/assets/blackroot/beyond/buildings/barrel-pair.png",
+    "width": 42,
+    "height": 60,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "rug",
+    "path": "public/assets/blackroot/beyond/buildings/rug.png",
+    "width": 67,
+    "height": 49,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "banner",
+    "path": "public/assets/blackroot/beyond/buildings/banner.png",
+    "width": 42,
+    "height": 60,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "shelf",
+    "path": "public/assets/blackroot/beyond/buildings/shelf.png",
+    "width": 61,
+    "height": 54,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "fireplace",
+    "path": "public/assets/blackroot/beyond/buildings/fireplace.png",
+    "width": 74,
+    "height": 64,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "plant",
+    "path": "public/assets/blackroot/beyond/buildings/plant.png",
+    "width": 39,
+    "height": 75,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "map",
+    "path": "public/assets/blackroot/beyond/buildings/map.png",
+    "width": 44,
+    "height": 34,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "roof-red",
+    "path": "public/assets/blackroot/beyond/buildings/roof-red.png",
+    "width": 69,
+    "height": 43,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "roof-blue",
+    "path": "public/assets/blackroot/beyond/buildings/roof-blue.png",
+    "width": 68,
+    "height": 42,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "roof-green",
+    "path": "public/assets/blackroot/beyond/buildings/roof-green.png",
+    "width": 57,
+    "height": 41,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "wall-stone",
+    "path": "public/assets/blackroot/beyond/buildings/wall-stone.png",
+    "width": 43,
+    "height": 44,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "arch",
+    "path": "public/assets/blackroot/beyond/buildings/arch.png",
+    "width": 52,
+    "height": 60,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "window-dark",
+    "path": "public/assets/blackroot/beyond/buildings/window-dark.png",
+    "width": 44,
+    "height": 59,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "window-lit",
+    "path": "public/assets/blackroot/beyond/buildings/window-lit.png",
+    "width": 39,
+    "height": 58,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "window-barred",
+    "path": "public/assets/blackroot/beyond/buildings/window-barred.png",
+    "width": 36,
+    "height": 58,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "wood-door",
+    "path": "public/assets/blackroot/beyond/buildings/wood-door.png",
+    "width": 63,
+    "height": 44,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "fence",
+    "path": "public/assets/blackroot/beyond/buildings/fence.png",
+    "width": 45,
+    "height": 45,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "lantern",
+    "path": "public/assets/blackroot/beyond/buildings/lantern.png",
+    "width": 52,
+    "height": 49,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "stairs",
+    "path": "public/assets/blackroot/beyond/buildings/stairs.png",
+    "width": 68,
+    "height": 47,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "stone-block",
+    "path": "public/assets/blackroot/beyond/buildings/stone-block.png",
+    "width": 56,
+    "height": 40,
+    "kind": "modular",
+    "anchor": [
+      0.5,
+      1
+    ]
+  },
+  {
+    "id": "floor-wood",
+    "path": "public/assets/blackroot/beyond/buildings/floor-wood.png",
+    "width": 32,
+    "height": 32,
+    "kind": "tile",
+    "anchor": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "floor-stone",
+    "path": "public/assets/blackroot/beyond/buildings/floor-stone.png",
+    "width": 32,
+    "height": 32,
+    "kind": "tile",
+    "anchor": [
+      0,
+      0
+    ]
+  },
+  {
+    "id": "floor-earth",
+    "path": "public/assets/blackroot/beyond/buildings/floor-earth.png",
+    "width": 32,
+    "height": 32,
+    "kind": "tile",
+    "anchor": [
+      0,
+      0
+    ]
+  }
+]

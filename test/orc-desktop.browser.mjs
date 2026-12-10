@@ -145,9 +145,20 @@ try {
   await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
    window.blackrootAudioStarts=[];
    window.blackrootSpatialPan=[];
+   const audioFiles=new WeakMap();
+   const decode=AudioContext.prototype.decodeAudioData;
+   AudioContext.prototype.decodeAudioData=function(data,success,failure){
+    const view=new DataView(data);
+    const serial=view.byteLength>=18&&view.getUint32(0)===0x4f676753?view.getUint32(14,true):undefined;
+    return decode.call(this,data,success&&function(buffer){audioFiles.set(buffer,serial);success(buffer);},failure);
+   };
    const start=AudioBufferSourceNode.prototype.start;
    AudioBufferSourceNode.prototype.start=function(...args){
-    if(this.buffer)window.blackrootAudioStarts.push({duration:this.buffer.duration,loop:this.loop,state:this.context.state});
+    if(this.buffer){
+     const voice={duration:this.buffer.duration,loop:this.loop,state:this.context.state,context:this.context,serial:audioFiles.get(this.buffer),ended:false};
+     this.addEventListener('ended',()=>{voice.ended=true;},{once:true});
+     window.blackrootAudioStarts.push(voice);
+    }
     return start.apply(this,args);
    };
    const createPanner=AudioContext.prototype.createStereoPanner;
@@ -166,6 +177,11 @@ try {
    const duration=wav.readUInt32LE(40)/wav.readUInt32LE(28);
    await waitFor(`window.blackrootAudioStarts.some(sound=>Math.abs(sound.duration-${duration})<.002&&sound.loop===${loop}&&sound.state==='running')`);
   };
+  const finalVoices=async file=>{
+   const ogg=await readFile(`public/assets/blackroot/beyond/audio7/${file}.ogg`);
+   return `window.blackrootAudioStarts.filter(voice=>voice.serial===${ogg.readUInt32LE(14)})`;
+  };
+  const heardFinal=async file=>waitFor(`${await finalVoices(file)}.some(voice=>voice.state==='running')`);
   await cdp('Page.navigate', {url: gameUrl});
   const dock = '.orc-desktop-dock';
   const management = '.orc-management';
@@ -183,6 +199,8 @@ try {
    assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/environment/${file}')&&entry.responseStatus!==404)`),file);
   for(const file of ['reviewed/goblin-archer.png','reviewed/forest-wolf-combat.png','vfx-slash.png','vfx-impact.png','vfx-dust.png','vfx-rocks.png'])
    assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/advanced/${file}')&&entry.responseStatus!==404)`),file);
+  for(const file of ['reviewed/town-hall-roof.png','reviewed/town-hall-wall.png','reviewed/quarry-office-roof.png','reviewed/farmstead-wall.png','bed.png','floor-stone.png','floor-wood.png'])
+   assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/buildings/${file}')&&entry.responseStatus===200)`),file);
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/advanced\\/(?:forest-wolf-walk|vfx-web|forgotten-sentinel-special)\\.png$/.test(entry.name))"),false);
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/(rabbit|goblin-scout)-motion\\.png$/.test(entry.name))"),false);
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/')&&entry.name.endsWith('-motion.png')).length"),7);
@@ -192,7 +210,25 @@ try {
   assert.equal(await readSave('save=>save.wild.progression.equipped.weapon'), 'club');
   await resize(1600, 900);
   await screenshot('hud');
+  assert.equal(await evaluate('window.blackrootAudioStarts.length'),0);
   await click('.orc-desktop-quest summary');
+  await heardFinal('village');
+  await heardFinal('village-day');
+  const villageVoices=await finalVoices('village');
+  await evaluate(`(() => {
+   const values={Music:'.3',Ambience:'.25','Sound effects':'.65'};
+   for(const label of document.querySelectorAll('.orc-audio-settings label')){
+    const range=label.querySelector('input[type=range]');
+    if(range){range.value=values[label.textContent.trim().replace(/ volume$/,'')];range.dispatchEvent(new Event('input'));}
+   }
+  })()`);
+  assert.deepEqual(await evaluate("JSON.parse(localStorage.getItem('blackroot-audio'))"),{music:{volume:.3,muted:false},effects:{volume:.65,muted:false}});
+  assert.deepEqual(await evaluate("JSON.parse(localStorage.getItem('blackroot-ambience'))"),{volume:.25,muted:false});
+  await evaluate("Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'))");
+  await waitFor(`${villageVoices}[0].context.state==='suspended'`);
+  await evaluate("delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))");
+  await waitFor(`${villageVoices}[0].context.state==='running'`);
+  assert.equal(await evaluate(`${villageVoices}.length`),1);
   await waitFor("JSON.parse(localStorage.getItem('orc-desktop-preferences')).questOpen === false");
   await click('.orc-survival-toggle');
   assert.equal(await evaluate("document.querySelector('.orc-survival-toggle').getAttribute('aria-expanded')"),'false');
@@ -528,10 +564,16 @@ try {
   await waitFor("!document.querySelector('.orc-management')");
   await screenshot('village-encampment');
   await loadKitchen(established+`saved.x=360;saved.y=318;`);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('.orc-audio-settings input[type=range]')].map(el=>Number(el.value))"),[.3,.25,.65]);
   await prompt('ENTER BUILDING');
   await screenshot('village-commons');
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await evaluate('document.activeElement.blur()');
+  await heardFinal('village');
   await space();
   await prompt('LEAVE BUILDING');
+  await heardFinal('door-open');
   await screenshot('village-great-hall');
   await walk('D',535);
   await walk('W',1400);
@@ -549,14 +591,19 @@ try {
   await prompt('LEAVE BUILDING');
   await space();
   await prompt('ENTER BUILDING');
+  await heardFinal('door-close');
   assert.equal(await readSave('save=>save.y'),318);
   console.log('PASS ruin and hearth stages, Great Hall entry, stove cooking and exterior return');
 
   await loadKitchen(established+`saved.x=490;saved.y=395;`);
   await prompt('ENTER BUILDING');
   await screenshot('village-workshops');
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await evaluate('document.activeElement.blur()');
   await space();
   await prompt('LEAVE BUILDING');
+  await heardFinal('forge-room');
   await screenshot('village-smithy');
   await walk('A',500);
   await walk('W',1280);
@@ -637,9 +684,14 @@ try {
    saved.wild.kills=0;saved.wild.wildsActive={};saved.wild.progression.equipped={};
    saved.wild.pendingDeath=undefined;saved.wild.narrativeEvents.pending=[];`;
   await loadKitchen(established+quietFrontier+`saved.x=45;saved.y=510;`);
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await heardFinal('village');
   await walk('A',410);
   await waitFor("document.querySelector('#orc-region')?.textContent==='Sun-Dappled Meadows'");
   assert.equal(await readSave('save=>save.wild.region'),3);
+  await heardFinal('meadows');
+  await waitFor(`${villageVoices}.every(voice=>voice.ended)`);
   await loadKitchen(established+quietFrontier+`saved.wild.region=3;saved.x=180;saved.y=478;`);
   await walk('S',390);
   await waitFor("document.querySelector('#orc-region')?.textContent==='Forgotten Ruins'");
@@ -745,6 +797,7 @@ try {
   await click('#orc-header .orc-settings summary');
   await click('#orc-header .orc-settings summary');
   await heardAsset('wolf-lunge',false,'advanced');
+  await heardFinal('combat');
   const health = () => evaluate("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value");
   const wolfDamage = 100 - await health();
   assert.ok(wolfDamage>0 && wolfDamage%6===0, `Expected six damage per wolf hit, saw ${wolfDamage} total`);
@@ -758,6 +811,7 @@ try {
   await screenshot('batch5-wolf-defeat');
   assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-wolf']"),1);
   assert.ok([1,2].includes(await readSave("save=>save.wild.wildsLoot['wilds.item.wolf-pelt']")));
+  await heardFinal('briarwood');
 
   await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=258;saved.y=281;saved.wild.enemyHealth={};
    saved.wild.wildsActive[7]='wilds.creature.goblin-archer';`);
@@ -772,9 +826,16 @@ try {
   await space();
   await waitFor("document.querySelector('.orc-management h2')?.textContent==='Copperback Guardian'");
   await clickLabel('.orc-management article button','Select');
+  await heardFinal('boss');
   await heardAsset('guardian-slam',false,'advanced');
   await waitFor("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value===88");
   await screenshot('batch5-guardian-impact');
+  await prompt('ATTACK');
+  await space();
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.wildsKills?.['wilds.creature.copperback']===1`);
+  await heardFinal('copper-creek');
+  await waitFor(`${await finalVoices('boss')}.every(voice=>voice.ended)`);
+  console.log('PASS village, wilderness, combat and boss score transitions, audio settings and suspension');
   console.log('PASS Batch 5 wolf and Guardian contact audio, unchanged attack damage, and wolf defeat and loot');
 
   await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=48;saved.y=376;
@@ -948,6 +1009,21 @@ try {
   await waitFor("!document.querySelector('.orc-management')");
   await heardAsset('ui-click');
   console.log('PASS packed sheets, nearest-neighbor bestiary art and gesture-unlocked audio in desktop and touch flows');
+
+  const fallback=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
+   const nativeCanPlay=HTMLMediaElement.prototype.canPlayType;
+   HTMLMediaElement.prototype.canPlayType=function(type){return type.includes('ogg')?'':nativeCanPlay.call(this,type);};
+  }`});
+  await loadKitchen(established+`saved.wild.clock=20;saved.x=360;saved.y=445;`);
+  assert.equal(await evaluate('window.blackrootAudioStarts.length'),0);
+  await tap('#orc-header .orc-settings summary');
+  for(const file of ['village','village-night']){
+   await waitFor(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/audio7/aac/${file}.m4a')&&entry.responseStatus!==404)`);
+  }
+  await waitFor("window.blackrootAudioStarts.some(voice=>voice.loop&&Math.abs(voice.duration-22.857)<.04&&voice.state==='running')");
+  await waitFor("window.blackrootAudioStarts.some(voice=>voice.loop&&Math.abs(voice.duration-16)<.04&&voice.state==='running')");
+  await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:fallback.identifier});
+  console.log('PASS mobile gesture unlock with Vorbis disabled and AAC village music and nighttime ambience');
 
 } finally {
   await send('Target.disposeBrowserContext', {browserContextId});

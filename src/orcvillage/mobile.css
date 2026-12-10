@@ -178,6 +178,10 @@ body.orc-mobile .orc-layout-toolbar{background:#211713 url('/assets/blackroot/ui
 /* The portrait remains visually unchanged; this transparent button provides its touch target. */
 .orc-character-trigger{display:none}
 .orc-creature-portrait{width:48px;height:48px;object-fit:contain;vertical-align:middle;margin-inline-end:8px;image-rendering:pixelated}
+.orc-audio-settings{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;margin:4px 0;padding:8px;border:1px solid #997344}
+.orc-audio-settings label{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:32px}
+.orc-audio-settings input{accent-color:#d59a51;max-width:100%;touch-action:pan-x}
+.orc-audio-settings input[type=range]{width:100%;margin:0}
 .orc-survivor-portrait{display:block;width:clamp(72px,18vmin,128px);aspect-ratio:1;object-fit:contain;image-rendering:pixelated;margin:8px auto}
 body.orc-mobile .orc-survival-buttons .orc-character-trigger{display:block;position:absolute;left:0;top:50%;transform:translateY(-50%);width:64px;height:64px;min-width:44px;min-height:44px;z-index:1;padding:0;border:0;background:transparent;touch-action:manipulation;cursor:pointer}
 body.orc-mobile .orc-character-trigger:focus-visible{outline:3px solid #ffe7a1;outline-offset:2px}

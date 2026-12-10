@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type {Building} from '../systems/Economy';
 import {buildingFootprints, type PlacedBuilding} from '../systems/VillageBuildings';
+import {reviewedExteriors,villagePackKey} from './VillagePackArt';
 
 const masonry = new Set<Building>(['smith','quarry','tower','fortress']);
 const civic = new Set<Building>(['hall','fortress','barracks']);
@@ -30,6 +31,18 @@ export function encampmentShelter(scene:Phaser.Scene){
 
 export function modularVillageBuilding(scene:Phaser.Scene,sprite:Phaser.GameObjects.Sprite,kind:Building,level=1):VillageRoof{
  const f=buildingFootprints[kind],w=f.halfWidth*2,h=f.back+f.front,roofHeight=kind==='tower'?37:civic.has(kind)?30:23;
+ const building={kind,x:sprite.x,y:sprite.y};
+ const reviewed=reviewedExteriors[kind];
+ if(reviewed){
+  const wall=villagePackKey(reviewed.id+'-wall'),roof=villagePackKey(reviewed.id+'-roof');
+  if(scene.textures.exists(wall)&&scene.textures.exists(roof)){
+   const {doorX,scale}=reviewed,{width,height}=scene.textures.getFrame(wall);
+   const baseY=height*scale-f.front;
+   sprite.setTexture(wall).setOrigin(doorX/width,baseY/(height*scale)).setScale(scale);
+   const image=scene.add.image(sprite.x,sprite.y-baseY,roof).setOrigin(doorX/width,1).setScale(scale).setDepth(sprite.y+.2);
+   return {image,building};
+  }
+ }
  const wallKey=`village-wall-v2-${kind}-${level}`,roofKey=`village-roof-v2-${kind}-${level}`;
  if(!scene.textures.exists(wallKey)){
   const g=scene.make.graphics({x:0,y:0});
@@ -85,8 +98,10 @@ export function modularVillageBuilding(scene:Phaser.Scene,sprite:Phaser.GameObje
   }
   g.generateTexture(roofKey,rw,roofHeight);
   g.destroy();
+  scene.textures.get(wallKey).setFilter(Phaser.Textures.FilterMode.NEAREST);
+  scene.textures.get(roofKey).setFilter(Phaser.Textures.FilterMode.NEAREST);
  }
  sprite.setTexture(wallKey).setOrigin(.5,f.back/h);
  const image=scene.add.image(sprite.x,sprite.y-f.back+5,roofKey).setOrigin(.5,1).setDepth(sprite.y+.2);
- return {image,building:{kind,x:sprite.x,y:sprite.y}};
+ return {image,building};
 }
