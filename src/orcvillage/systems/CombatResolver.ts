@@ -9,7 +9,7 @@ export interface CombatStats {
  level?:number; power?:number; accuracy?:number; evasion?:number; critical?:number;
  criticalMultiplier?:number; haste?:number; armor?:number; penetration?:number;
  resistance?:Partial<Record<DamageType,number>>; block?:number; blockStrength?:number;
- lifeSteal?:number; tenacity?:number; guard?:number;
+ lifeSteal?:number; tenacity?:number; guard?:number; vulnerability?:number;
 }
 
 export interface Strike {
@@ -55,7 +55,7 @@ export function resolveStrike(attacker:CombatStats,defender:CombatStats,strike:S
   *(critical?criticalMultiplier(attacker):1)*(1+combatBalance.variation*(roll()*2-1));
  const mitigated=type==='physical'?armorMitigation(defender.armor,attacker.penetration):0;
  const resistance=bounded(defender.resistance?.[type],combatBalance.maxResistance);
- const protectedDamage=raw*(1-mitigated)*(1-resistance)*(1-bounded(defender.guard,.50));
+ const protectedDamage=raw*(1-mitigated)*(1-resistance)*(1-bounded(defender.guard,.50))*(1+bounded(defender.vulnerability,.25));
  const block=bounded(defender.block,.65);
  const blocked=block>0&&roll()<block;
  const damage=raw===0?0:Math.max(1,Math.round(protectedDamage*(1-(blocked?bounded(defender.blockStrength,.80,.5):0))));

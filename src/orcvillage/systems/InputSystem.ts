@@ -153,6 +153,7 @@ export function installGameInput(options: InputOptions) {
  window.addEventListener('keyup', up, true);
  window.addEventListener('pointerdown', pointer, true);
  window.addEventListener('blur', clear);
+ window.addEventListener('orientationchange', clear);
  window.addEventListener('orc-layout-change', sync);
  document.addEventListener('visibilitychange', visibility);
  const axis = (positive: string, arrow: string) => Number(moving.has(positive) || moving.has(arrow));
@@ -166,6 +167,7 @@ export function installGameInput(options: InputOptions) {
    window.removeEventListener('keyup', up, true);
    window.removeEventListener('pointerdown', pointer, true);
    window.removeEventListener('blur', clear);
+   window.removeEventListener('orientationchange', clear);
    window.removeEventListener('orc-layout-change', sync);
    document.removeEventListener('visibilitychange', visibility);
   },

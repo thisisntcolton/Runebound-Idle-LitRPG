@@ -97,14 +97,14 @@ const armorRows:readonly [string,string,GearSlot,string,number,number,number,Gea
  ['emerald-coil','Emerald Coil','ring','ring',0,28,3,'rare',{resistance:{venom:.16}}],
  ['sentinel-sealring','Sentinel Sealring','ring','signet-ring',2,36,4,'forgotten-sentinel',{penetration:6}],
  ['sinew-collar','Sinew Collar','necklace','necklace',0,5,0,'craft',{tenacity:.04}],
- ['wolf-fang-necklace','Wolf Fang Necklace','necklace','necklace',0,13,1,'wild',{critical:.04}],
+ ['wolf-fang-necklace','Braided Wolf Fang Necklace','necklace','necklace',0,13,1,'wild',{critical:.04}],
  ['creekglass-pendant','Creekglass Pendant','necklace','pendant',1,21,2,'craft',{resistance:{fire:.10}}],
  ['widows-thread','Widow’s Thread','necklace','amulet',1,29,3,'broodmother',{resistance:{venom:.18}}],
  ['antler-diadem','Antler Diadem','necklace','necklace',2,38,4,'rare',{accuracy:6,evasion:4}],
  ['cairn-token','Cairn Token','trinket','totem',0,5,0,'craft',{armor:1}],
  ['trail-compass','Trail Compass','trinket','compass',0,14,1,'wild',{accuracy:3}],
  ['forgekeepers-charm','Forgekeeper’s Charm','trinket','warding-charm',1,22,2,'craft',{tenacity:.11}],
- ['lucky-foot-of-doom','Lucky Foot of Doom','trinket','charm',0,30,4,'rabbit-king',{critical:.10}],
+ ['lucky-foot-of-doom','Kingslayer’s Lucky Foot','trinket','charm',0,30,4,'rabbit-king',{critical:.10}],
  ['heart-of-the-watch','Heart of the Watch','trinket','runestone',3,45,5,'forgotten-sentinel',{lifeSteal:.07}],
 ];
 

@@ -38,6 +38,17 @@ export function enemyProfile(id:string):EnemyProfile{
 export interface BossPattern {name:string; shape:'arc'|'circle'; range:number; angle:number; windup:number; recovery:number; power:number; type?:DamageType; status?:'slow'|'venom'}
 const pattern=(name:string,shape:BossPattern['shape'],range:number,angle:number,windup:number,recovery:number,power:number,type?:DamageType,status?:BossPattern['status']):BossPattern=>
  ({name,shape,range,angle,windup,recovery,power,type,status});
+const creaturePatterns:readonly [RegExp,BossPattern][]=[
+ [/wolf|fenrir/,pattern('Lunge','arc',45,95,420,650,1)],
+ [/boar/,pattern('Tusk Charge','arc',53,52,600,680,1)],
+ [/spider/,pattern('Venom Fang','arc',39,90,520,630,1,'venom','venom')],
+ [/slime/,pattern('Acid Splash','circle',24,360,620,780,1,'venom','slow')],
+ [/skeleton/,pattern('Overhead Cut','arc',46,82,640,700,1)],
+ [/treant/,pattern('Grasping Roots','circle',27,360,650,770,1,undefined,'slow')],
+ [/golem/,pattern('Quake','circle',32,360,790,880,1)],
+ [/goblin-archer/,pattern('Arrow Shot','arc',78,34,650,950,1)],
+];
+export function creaturePattern(id:string){return creaturePatterns.find(([match])=>match.test(id))?.[1];}
 export const bossPatterns:Record<string,readonly BossPattern[]>= {
  bristleback:[pattern('Tusk Sweep','arc',44,95,650,630,.92),pattern('Bristle Charge','arc',66,52,850,740,1.19),pattern('Wild Trample','circle',48,360,780,780,1.18)],
  broodmother:[pattern('Fang Lunge','arc',47,72,690,620,.9,'venom','venom'),pattern('Web Trap','circle',35,360,900,700,.68,'venom','slow'),pattern('Brood Venom','circle',44,360,830,820,1.15,'venom','venom')],
