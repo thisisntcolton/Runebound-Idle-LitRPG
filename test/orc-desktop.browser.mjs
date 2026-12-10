@@ -464,6 +464,17 @@ try {
   `);
   await prompt('CAMPFIRE');
   await screenshot('village-ruins');
+  const questOpen = await evaluate(`(() => {
+    const tracker = document.querySelector('.orc-desktop-quest');
+    tracker.querySelector('summary').focus();
+    return tracker.open;
+  })()`);
+  await space();
+  await waitFor(`document.querySelector('.orc-desktop-quest').open === ${!questOpen}`);
+  assert.equal(await evaluate("document.activeElement === document.querySelector('.orc-desktop-quest summary')"), true);
+  await click('.orc-desktop-quest summary');
+  await waitFor(`document.querySelector('.orc-desktop-quest').open === ${questOpen}`);
+  assert.equal(await evaluate("document.activeElement === document.querySelector('.orc-desktop-quest summary')"), false);
   await space();
   await waitFor("document.querySelector('.orc-management h2')?.textContent==='Campfire'");
   await clickLabel('.orc-management article button','Select');
