@@ -181,6 +181,9 @@ try {
   await waitFor("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/creatures/')&&entry.name.endsWith('-motion.png')).length===14");
   for(const file of ['manifest.json','meadows-ground-1.png','briarwood-ground-1.png','copper-creek-ground-1.png','forgotten-ruins-ground-1.png','water-flow.png','waterfall.png','fire.png','rune-glow.png'])
    assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/environment/${file}')&&entry.responseStatus!==404)`),file);
+  for(const file of ['reviewed/goblin-archer.png','reviewed/forest-wolf-combat.png','vfx-slash.png','vfx-impact.png','vfx-dust.png','vfx-rocks.png'])
+   assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/advanced/${file}')&&entry.responseStatus!==404)`),file);
+  assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/advanced\\/(?:forest-wolf-walk|vfx-web|forgotten-sentinel-special)\\.png$/.test(entry.name))"),false);
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/(rabbit|goblin-scout)-motion\\.png$/.test(entry.name))"),false);
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/')&&entry.name.endsWith('-motion.png')).length"),7);
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/prop-')).length"),8);
@@ -732,6 +735,47 @@ try {
   for(let i=0;i<2;i++){await space();await delay(1100);}
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.sentinel-core']"),1);
   assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Forgotten Sentinel defeated')"));
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=230;saved.y=170;saved.axeLevel=11;
+   saved.wild.progression.xp.Combat=0;saved.wild.enemyHealth={};
+   delete (saved.wild.wildsKills??={})['wilds.creature.forest-wolf'];
+   delete (saved.wild.wildsLoot??={})['wilds.item.wolf-pelt'];
+   saved.wild.wildsActive[7]='wilds.creature.forest-wolf';`);
+  await prompt('ATTACK');
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
+  await heardAsset('wolf-lunge',false,'advanced');
+  const health = () => evaluate("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value");
+  const wolfDamage = 100 - await health();
+  assert.ok(wolfDamage>0 && wolfDamage%6===0, `Expected six damage per wolf hit, saw ${wolfDamage} total`);
+  await evaluate('document.activeElement.blur()');
+  await delay(750);
+  await space();
+  assert.equal(await readSave("save=>save.wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']"),20);
+  await screenshot('batch5-wolf-hurt');
+  await delay(1050);
+  await space();
+  await screenshot('batch5-wolf-defeat');
+  assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-wolf']"),1);
+  assert.ok([1,2].includes(await readSave("save=>save.wild.wildsLoot['wilds.item.wolf-pelt']")));
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=258;saved.y=281;saved.wild.enemyHealth={};
+   saved.wild.wildsActive[7]='wilds.creature.goblin-archer';`);
+  await prompt('ATTACK');
+  await screenshot('batch5-goblin-archer');
+  await waitFor("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value<100");
+  assert.equal((100-await health())%4,0);
+
+  await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=279;saved.y=431;saved.wild.enemyHealth={};
+   saved.wild.respawns['wilds:5']=Date.now()+60000;`);
+  await prompt('CHALLENGE');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Copperback Guardian'");
+  await clickLabel('.orc-management article button','Select');
+  await heardAsset('guardian-slam',false,'advanced');
+  await waitFor("document.querySelector('.orc-desktop-meter[data-vital=health] progress').value===88");
+  await screenshot('batch5-guardian-impact');
+  console.log('PASS Batch 5 wolf and Guardian contact audio, unchanged attack damage, and wolf defeat and loot');
 
   await loadKitchen(established+quietFrontier+`saved.wild.region=7;saved.x=48;saved.y=376;
    saved.wild.respawns['wilds:7']=Date.now()+60000;saved.wild.wildsLoot['wilds.item.resin']=3;`);

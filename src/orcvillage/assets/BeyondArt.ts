@@ -52,9 +52,9 @@ export function beyondCreatureArt(scene:Phaser.Scene,id:string) {
  if (art) return {texture,origin:art.origin,scale:art.frameWidth===96?.76:.56};
 }
 
-export function playBeyondPose(sprite:Phaser.GameObjects.Sprite,pose:Pose) {
- if (!sprite.texture.key.startsWith('beyond-creature-')) return false;
- sprite.play(sprite.texture.key+'-'+pose,true);
+export function playBeyondPose(sprite:Phaser.GameObjects.Sprite,pose:Pose,texture=sprite.texture.key) {
+ if (!texture.startsWith('beyond-creature-')) return false;
+ sprite.play(texture+'-'+pose,true);
  return true;
 }
 
