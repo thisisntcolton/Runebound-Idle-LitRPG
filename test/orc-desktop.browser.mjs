@@ -145,6 +145,12 @@ try {
   await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
    window.blackrootAudioStarts=[];
    window.blackrootSpatialPan=[];
+   window.blackrootOscillators=[];
+   const startOscillator=OscillatorNode.prototype.start;
+   OscillatorNode.prototype.start=function(...args){
+    window.blackrootOscillators.push(this.frequency.value);
+    return startOscillator.apply(this,args);
+   };
    const audioFiles=new WeakMap();
    const decode=AudioContext.prototype.decodeAudioData;
    AudioContext.prototype.decodeAudioData=function(data,success,failure){
@@ -873,10 +879,20 @@ try {
   await walk('S',390);
   await waitFor("document.querySelector('#orc-region')?.textContent==='Forgotten Ruins'");
   assert.equal(await readSave('save=>save.wild.region'),6);
-  await loadKitchen(established+quietFrontier+`saved.x=680;saved.y=510;`);
+  await loadKitchen(established+quietFrontier+`saved.x=680;saved.y=510;saved.wild.clock=520;
+   for(const vital of ['health','stamina','hunger','thirst'])saved.wild[vital]=100;`);
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
   await walk('D',440);
   await waitFor("document.querySelector('#orc-region')?.textContent==='Copper Creek'");
   assert.equal(await readSave('save=>save.wild.region'),5);
+  await heardAsset('ambience-creek',true);
+  assert.ok(await readSave("save=>['health','stamina','hunger','thirst'].every(vital=>save.wild[vital]>=99)"));
+  assert.deepEqual(await evaluate('window.blackrootOscillators.filter(frequency=>frequency>=1000)'),[]);
+  const waterfall=await readFile('public/assets/blackroot/beyond/environment/waterfall.wav');
+  const waterfallSeconds=waterfall.readUInt32LE(40)/waterfall.readUInt32LE(28);
+  const waterfallVoices=`window.blackrootAudioStarts.filter(voice=>voice.loop&&Math.abs(voice.duration-${waterfallSeconds})<.002)`;
+  assert.equal(await evaluate(waterfallVoices+'.length'),0);
   await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=135;saved.y=260;saved.wild.respawns['wilds:5']=Date.now()+60000;`);
   await click('#orc-header .orc-settings summary');
   await click('#orc-header .orc-settings summary');
@@ -902,9 +918,15 @@ try {
   assert.ok(await readSave('save=>save.y>100&&save.y<122'), 'Headwater approach should remain walkable');
   await walk('D',720);
   await waitFor('window.blackrootSpatialPan.some(value=>value<-.15)');
+  assert.equal(await evaluate(waterfallVoices+'.length'),1);
+  await walk('D',1040);
+  await waitFor(waterfallVoices+'[0]?.ended');
   await evaluate("window.dispatchEvent(new Event('pagehide'))");
   assert.equal(await readSave('save=>save.wild.region'),5);
-  console.log('PASS waterfall audio decoded and panned across the creek using the ambience mixer');
+  await walk('A',870);
+  await waitFor(waterfallVoices+'.length===2');
+  assert.equal(await evaluate(waterfallVoices+'.filter(voice=>!voice.ended).length'),1);
+  console.log('PASS eastbound ambience has no whine and the waterfall pans, fades out of range, and restarts once on return');
 
   const frontierRow=name=>`[...document.querySelectorAll('.orc-management article')].find(row=>row.querySelector('strong')?.textContent===${JSON.stringify(name)})?.querySelector('button')`;
   await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;`);
@@ -965,7 +987,7 @@ try {
   const slimeStarted=Date.now();
   await click(combatAttack);
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:5:wilds.creature.forest-slime']===26`,1200);
-  assert.ok(await evaluate(`!document.activeElement.closest('.orc-desktop-combat')&&document.querySelector('${combatAttack}').disabled&&parseFloat(document.querySelector('${combatAttack}').style.getPropertyValue('--orc-recovery'))>0`));
+  await waitFor(`!document.activeElement.closest('.orc-desktop-combat')&&document.querySelector('${combatAttack}').disabled&&parseFloat(document.querySelector('${combatAttack}').style.getPropertyValue('--orc-recovery'))>0`,1000);
   await space();
   assert.equal(await readSave("save=>save.wild.enemyHealth['frontier:5:wilds.creature.forest-slime']"),26);
   const afterStrike=await bounds(combatBar);
@@ -1313,6 +1335,7 @@ try {
   }
   await waitFor("window.blackrootAudioStarts.some(voice=>voice.loop&&Math.abs(voice.duration-22.857)<.04&&voice.state==='running')");
   await waitFor("window.blackrootAudioStarts.some(voice=>voice.loop&&Math.abs(voice.duration-16)<.04&&voice.state==='running')");
+  assert.deepEqual(await evaluate('window.blackrootOscillators.filter(frequency=>frequency>=1000)'),[]);
   await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:fallback.identifier});
   console.log('PASS mobile gesture unlock with Vorbis disabled and AAC village music and nighttime ambience');
 

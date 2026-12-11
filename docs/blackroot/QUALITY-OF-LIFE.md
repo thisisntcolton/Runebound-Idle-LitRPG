@@ -89,3 +89,11 @@ The frontier Bandit Cutthroat has 89 HP, 4 armor, 8 physical contact damage, and
 ## Verification
 
 The batch covers 41 Blackroot regression suites, 14 responsive viewport cases and a simulated hinge, the Blackroot TypeScript check, and the production build. Chrome browser scenarios include menu dismissal by Escape, close button and dock, old-save level-5 chopping, fishing with an existing net, held purchases, bulk sales, campfire restoration, Urga recruitment and both authored dialogue segments, a rest past 30 seconds, village traversal, and the existing combat HUD checks. Mobile checks use Chrome touch and standalone emulation.
+
+## Objective 13 — Eastbound ambience
+
+The Chrome replay started on the central village road at world position (360, 510), with all four survival stats full. No positional sample starts during the village leg. The campfire layer is proximity-gated within 75 world units of the hearth, and the forge room track requires entering the smithy interior. The route passes the storage and production district without triggering a workstation sound. Footsteps begin in the frontier and use the effects bus.
+
+Crossing east into Copper Creek introduced a continuous 2,200 Hz procedural tone on the ambience bus. The frequency bin was about 36 dB above a nearby bin with ambience soloed and the waterfall out of range. Music and effects did not carry the tone. A separate after-dark replay identified the same generator producing 1,250 Hz in the village. The fix removes the generator’s high-pitched carriers and retains the quiet daytime village tone, the recorded ambience, and the fire and wind beds.
+
+Copper Creek’s only positional emitter is the waterfall at (188, 134), with a 112-unit radius. Its existing quadratic distance falloff and horizontal stereo pan remain. Positional recordings now start only in range, fade and stop after 0.4 seconds out of range, and maintain one voice during a short edge crossing. Returning to range after retirement starts one fresh loop. The browser regression checks the eastbound crossing, both pan directions, out-of-range retirement, re-entry, and the nighttime AAC fallback.
