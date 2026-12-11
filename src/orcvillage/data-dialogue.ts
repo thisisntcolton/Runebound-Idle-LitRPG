@@ -1,5 +1,5 @@
-﻿import {DialogueDefinition} from './systems/Dialogue';
-const intro=(id:string,npc:string,text:string,answer:string):DialogueDefinition=>({id:`${id}.intro`,npc,priority:10,once:true,entry:'greeting',nodes:[{id:'greeting',speaker:'npc',text,responses:[{id:'reply',text:answer,next:'reply'}]},{id:'reply',speaker:'gruk',text:answer,responses:[{id:'finish',text:'Continue'},...(['1','3','18','8'].includes(npc)?[{id:'trade',text:'Trade',action:'merchant' as const}]:[])]}]});
+import {DialogueDefinition} from './systems/Dialogue';
+const intro=(id:string,npc:string,text:string,answer:string):DialogueDefinition=>({id:`${id}.intro`,npc,priority:10,once:true,entry:'greeting',nodes:[{id:'greeting',speaker:'npc',text,responses:[{id:'reply',text:'Continue',next:'reply'}]},{id:'reply',speaker:'gruk',text:answer,responses:[{id:'finish',text:'Finish'},...(['1','3','18','8'].includes(npc)?[{id:'trade',text:'Trade',action:'merchant' as const}]:[])]}]});
 export const dialogues:DialogueDefinition[]=[
  intro('urga','urga','The fire is lit. We can build from here, Gruk.','One beam at a time. We will make it home.'),
  {...intro('urga.001','urga','I thought the smoke meant another fire. Then I smelled your cooking.','That bad, is it?'),id:'urga.001',conditions:[{kind:'completed',id:'urga.intro',value:true},{kind:'story',field:'urga',minimum:1}]},

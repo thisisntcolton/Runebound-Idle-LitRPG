@@ -254,7 +254,7 @@ body:not(.orc-mobile) .orc-management progress::-moz-progress-bar { background: 
 .orc-desktop-prompt img { width: 25px; height: 25px; }
 .orc-desktop-notice { top: calc(var(--orc-edge) + 74px); max-width: min(45vw, 600px); padding: 2px 10px; }
 .orc-desktop-hud.has-dialog > :not(.orc-desktop-dock) { visibility: hidden; }
-.orc-desktop-hud.has-dialog .orc-desktop-dock { pointer-events: none; }
+.orc-desktop-hud.has-dialog .orc-desktop-dock button[aria-pressed=true] { pointer-events: auto; }
 
 @media (max-width: 920px) {
   .orc-desktop-stock { top: calc(var(--orc-edge) + 148px); left: var(--orc-edge); transform: none; width: min(410px, calc(100% - 2 * var(--orc-edge))); }

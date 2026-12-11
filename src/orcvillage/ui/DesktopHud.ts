@@ -169,7 +169,13 @@ export class DesktopHud {
     this.notice.hidden = true;
     this.dock.setAttribute('aria-label', 'Game navigation');
     this.buttons = new Map(destinations.map(([id, label, icon]) => {
-      const button = control(label, icon, actions[id], ' ');
+      const button = control(label, icon, () => {
+        if(button.getAttribute('aria-pressed')==='true'){
+          window.dispatchEvent(new Event('orc-dismiss-window'));
+          return;
+        }
+        actions[id]();
+      }, ' ');
       button.dataset.destination = id;
       setTooltip(button,label);
       this.dock.append(button);
@@ -202,8 +208,11 @@ export class DesktopHud {
   setDialog(destination?: DesktopDestination | 'other') {
     const opened = destination !== undefined;
     this.root.classList.toggle('has-dialog', opened);
-    this.root.inert = opened;
-    for (const [id, button] of this.buttons) button.setAttribute('aria-pressed', String(id === destination));
+    for(const child of Array.from(this.root.children))if(child instanceof HTMLElement&&child!==this.dock)child.inert=opened;
+    for (const [id, button] of this.buttons) {
+      button.setAttribute('aria-pressed',String(id===destination));
+      button.inert=opened&&id!==destination;
+    }
   }
 
   update(state: DesktopHudState) {

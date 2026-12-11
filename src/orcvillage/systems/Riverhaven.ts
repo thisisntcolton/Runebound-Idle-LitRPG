@@ -5,3 +5,9 @@ export const venues=[...buildings.filter(b=>b.name!=='Cottages').map(b=>({name:b
 export function villageBlocked(x:number,y:number){return (x>290&&!(y>=240&&y<=278))||buildings.some(b=>x>b.x-4&&x<b.x+b.w+4&&y>b.y+b.h*.45&&y<b.y+b.h+4);}
 export const fishPrices:Record<string,number>={Common:5,Uncommon:15,Rare:50,Exotic:150,Legendary:1000,Mythic:10000};
 export function tradeAmount(owned:number,gold:number,budget:number,price:number,quantity:number,buy:boolean){if(![owned,gold,budget,price,quantity].every(Number.isSafeInteger)||Math.min(owned,gold,budget)<0||price<=0||quantity<=0)return 0;return Math.min(quantity,buy?Math.floor(gold/price):Math.min(owned,Math.floor(budget/price)));}
+export function tradeQuote(owned:number,gold:number,account:{stock:number;funds:number},price:number,quantity:number,buy:boolean){
+ if(!Number.isSafeInteger(account.stock)||account.stock<0||!Number.isSafeInteger(account.funds)||account.funds<0)return 0;
+ const room=buy?Math.min(account.stock,Number.MAX_SAFE_INTEGER-owned,Math.floor((Number.MAX_SAFE_INTEGER-account.funds)/price)):
+  Math.floor((Number.MAX_SAFE_INTEGER-gold)/price);
+ return tradeAmount(owned,gold,account.funds,price,Math.min(quantity,room),buy);
+}

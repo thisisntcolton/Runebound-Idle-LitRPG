@@ -145,6 +145,12 @@ try {
   await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`{
    window.blackrootAudioStarts=[];
    window.blackrootSpatialPan=[];
+   window.blackrootOscillators=[];
+   const startOscillator=OscillatorNode.prototype.start;
+   OscillatorNode.prototype.start=function(...args){
+    window.blackrootOscillators.push(this.frequency.value);
+    return startOscillator.apply(this,args);
+   };
    const audioFiles=new WeakMap();
    const decode=AudioContext.prototype.decodeAudioData;
    AudioContext.prototype.decodeAudioData=function(data,success,failure){
@@ -181,7 +187,19 @@ try {
    const ogg=await readFile(`public/assets/blackroot/beyond/audio7/${file}.ogg`);
    return `window.blackrootAudioStarts.filter(voice=>voice.serial===${ogg.readUInt32LE(14)})`;
   };
-  const heardFinal=async file=>waitFor(`${await finalVoices(file)}.some(voice=>voice.state==='running')`);
+  const heardFinal=async file=>{
+   const voices=await finalVoices(file);
+   try{
+    await waitFor(`${voices}.some(voice=>voice.state==='running'||!voice.ended&&voice.context.state==='running')`);
+   }catch(error){
+    const audio=await evaluate(`({
+      requested:performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/audio7/')&&entry.name.includes('/${file}.')).map(entry=>[entry.name,entry.responseStatus]),
+      voices:${voices}.map(({state,context,ended})=>({state,current:context.state,ended})),
+      visibility:document.visibilityState
+    })`);
+    throw new Error(error.message+'\n'+JSON.stringify(audio));
+   }
+  };
   await cdp('Page.navigate', {url: gameUrl});
   const dock = '.orc-desktop-dock';
   const management = '.orc-management';
@@ -240,7 +258,7 @@ try {
   await clickLabel(management + ' article button', 'Unequip');
   assert.equal(await readSave("save=>save.wild.progression.equipped.weapon ?? 'empty'"), 'empty');
   await close();
-  assert.equal(await evaluate("document.activeElement?.dataset.destination"), 'character');
+  assert.equal(await evaluate("document.activeElement===document.querySelector('#game canvas')"),true);
   await open('inventory', 'Inventory');
   await waitFor("[...document.querySelectorAll('.orc-item-art')].some(icon=>icon.style.backgroundImage.includes('/beyond/icons/resources/wood.png')&&getComputedStyle(icon).imageRendering==='pixelated')");
   await screenshot('inventory');
@@ -272,7 +290,7 @@ try {
   await close();
   await open('construction', 'Buildings');
   await waitFor("document.querySelector('.orc-catalog-list button')");
-  await clickLabel('.orc-catalog-list button span', 'quarry');
+  await clickLabel('.orc-catalog-list button span', 'Quarry');
   await screenshot('construction');
   await close();
   await open('village', 'Village');
@@ -378,6 +396,26 @@ try {
   await clickLabel('.orc-management article button','Sell 1');
   assert.ok(await readSave('save=>save.wild.gold>250'));
   await waitFor("document.querySelector('.orc-desktop-toast strong')?.textContent.startsWith('Sold')");
+  const banked=await readSave('save=>save.wild.gold');
+  const quote=".orc-merchant-card:has(h3 img[src*='/wood']) select[aria-label='Sell quantity for wood']";
+  await evaluate(`(() => {const el=document.querySelector(${JSON.stringify(quote)});el.value='5';el.dispatchEvent(new Event('change'));})()`);
+  await clickLabel('.orc-management article button','Sell 5');
+  assert.equal(await readSave('save=>save.wild.gold'),banked+5);
+  const buyWood='.orc-trade-row button[aria-label="Buy 1 · wood"]';
+  const buyBox=await bounds(buyWood);
+  assert.ok(buyBox);
+  const buyPoint={x:(buyBox.left+buyBox.right)/2,y:(buyBox.top+buyBox.bottom)/2,button:'left',clickCount:1};
+  const heldBuyBefore=await readSave('save=>({wood:save.inventory.wood,gold:save.wild.gold})');
+  await cdp('Input.dispatchMouseEvent',{type:'mouseMoved',x:buyPoint.x,y:buyPoint.y});
+  await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...buyPoint});
+  await delay(960);
+  await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...buyPoint});
+  const heldBuyAfter=await readSave('save=>({wood:save.inventory.wood,gold:save.wild.gold})');
+  const purchased=heldBuyAfter.wood-heldBuyBefore.wood;
+  assert.ok(purchased>=2&&purchased<=3);
+  assert.equal(heldBuyBefore.gold-heldBuyAfter.gold,2*purchased);
+  await delay(350);
+  assert.equal(await readSave('save=>save.inventory.wood'),heldBuyAfter.wood);
   await screenshot('merchant-transaction');
   await close();
   assert.equal(await evaluate("document.body.style.getPropertyValue('--orc-user-scale')"),'1.3');
@@ -556,7 +594,8 @@ try {
   await waitFor(`document.querySelector('.orc-desktop-quest').open === ${questOpen}`);
   await space();
   await waitFor("document.querySelector('.orc-management h2')?.textContent==='Campfire'");
-  await clickLabel('.orc-management article button','Select');
+  assert.ok(await evaluate("document.querySelector('.orc-management')?.innerText.includes('50000 / 10 stored wood')"));
+  await clickLabel('.orc-management article button','Restore');
   assert.equal(await readSave("save=>save.story.fire"),true);
   assert.equal(await readSave("save=>save.storage.wood"),49990);
   await waitFor("document.querySelector('.orc-management')?.innerText.includes('First light in Blackroot.')");
@@ -599,6 +638,13 @@ try {
    if(destination==='crafting'){
     await inputKey('r','KeyR',82);
     await waitFor("!document.querySelector('.orc-management')");
+   }else if(destination==='construction'){
+    const statuses=await evaluate("[...document.querySelectorAll('.orc-catalog-list button span')].map(el=>el.textContent)");
+    assert.ok(statuses.includes('Hut')&&statuses.includes('Great Hall')&&statuses.includes('Fortress')&&statuses.includes('Village well'));
+    await evaluate("(() => {const el=document.querySelector('.orc-building-filter');el.value='constructed';el.dispatchEvent(new Event('change'));})()");
+    assert.ok(await evaluate("document.querySelectorAll('.orc-catalog-list button:not([hidden])').length")<statuses.length);
+    await click('[data-destination=construction]');
+    await waitFor("!document.querySelector('.orc-management') && document.activeElement===document.querySelector('#game canvas')");
    }else if(destination==='skills'||destination==='quests')await close();
    else await closeByButton();
    await assertCampfireRecovery();
@@ -625,11 +671,28 @@ try {
   await prompt('TALK TO URGA');
   await space();
   await waitFor("document.querySelector('.orc-management h2')?.textContent.includes('Urga')");
-  await closeByButton();
+  await clickLabel('.orc-management article button','Continue');
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('One beam at a time')");
+  await clickLabel('.orc-management article button','Finish');
+  assert.ok(await readSave("save=>save.wild.narrative.completed['urga.intro']===true"));
+  await waitFor("!document.querySelector('.orc-management')");
   await moveWithoutClick('W');
   await space();
   await waitFor("document.querySelector('.orc-management h2')?.textContent.includes('Urga')");
   await close();
+  await loadKitchen(established+`saved.story.urga=false;saved.wild.narrative.completed={};
+   delete (saved.wild.narrativeReceipts??={})['dialogue:urga.intro'];saved.x=317;saved.y=407;`);
+  await prompt('TALK TO URGA');
+  await space();
+  await waitFor("document.querySelector('.orc-management')?.innerText.includes('Blackroot’s forager')");
+  const recruitmentWood=await readSave('save=>save.storage.wood');
+  await clickLabel('.orc-management article button','Recruit');
+  assert.ok(await readSave('save=>save.story.urga'));
+  assert.equal(await readSave('save=>save.storage.wood'),recruitmentWood-50);
+  await clickLabel('.orc-management article button','Continue');
+  await clickLabel('.orc-management article button','Finish');
+  assert.ok(await readSave("save=>save.wild.narrative.completed['urga.intro']"));
+  console.log('PASS Urga guidance, recruitment transaction and authored introduction progression');
   await loadKitchen(established+`saved.wild.region=9;saved.x=176;saved.y=232;`);
   await prompt('MARKET');
   await space();
@@ -739,6 +802,44 @@ try {
   assert.ok(await readSave('save=>save.inventory.wood')>wood);
   console.log('PASS fortress gate blocking, two-way regional travel and live tree gathering');
 
+  const gatheringFixture=established+`saved.x=225;saved.y=371;saved.axeLevel=1;saved.wild.respawns={};
+   saved.wild.health=100;saved.wild.stamina=100;saved.wild.narrativeEvents={occurrences:{},lastShown:{},pending:[]};`;
+  await loadKitchen(gatheringFixture+'saved.wild.progression.xp.Woodcutting=0;');
+  await prompt('CHOP');
+  const lowWood=await readSave('save=>save.inventory.wood');
+  const heldSpace={key:' ',code:'Space',windowsVirtualKeyCode:32};
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',...heldSpace});
+  await delay(2200);
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',...heldSpace});
+  assert.equal(await readSave('save=>save.inventory.wood'),lowWood);
+  await loadKitchen(gatheringFixture+'saved.wild.progression.xp.Woodcutting=1000;');
+  await prompt('CHOP');
+  const highWood=await readSave('save=>save.inventory.wood');
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',...heldSpace});
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).inventory.wood>${highWood}`);
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',...heldSpace});
+  const releasedWood=await readSave('save=>save.inventory.wood');
+  await delay(1300);
+  assert.equal(await readSave('save=>save.inventory.wood'),releasedWood);
+  assert.equal(await evaluate("!!document.querySelector('.orc-management')"),false);
+  console.log('PASS level-gated continuous chopping, existing skill XP, release, and non-blocking gathering commentary');
+
+  await loadKitchen(established+`saved.x=360;saved.y=424;saved.wild.health=98;saved.wild.stamina=98;saved.wild.hunger=80;saved.wild.thirst=80;`);
+  await prompt('CAMPFIRE');
+  await space();
+  await clickElement("[...document.querySelectorAll('.orc-management article')].find(row=>row.querySelector('strong')?.textContent==='Rest')?.querySelector('button')");
+  await prompt('STOP REST');
+  await delay(31_200);
+  await prompt('STOP REST');
+  for(const vital of ['health','stamina']){
+   const cap=await evaluate(`document.querySelector('.orc-desktop-meter[data-vital=${vital}] progress').max`);
+   assert.equal(await readSave(`save=>save.wild.${vital}`),cap);
+  }
+  assert.ok(await readSave('save=>save.wild.thirst<80'));
+  await walk('S',110);
+  await waitFor("!document.querySelector('.orc-desktop-prompt')?.innerText.includes('STOP REST')");
+  console.log('PASS continuous resting past 30 seconds, capped recovery, survival decay and movement cancellation');
+
   await loadKitchen(established+`saved.x=80;saved.y=355;`);
   await resize(390,844,true);
   const tap=async selector=>{
@@ -763,6 +864,20 @@ try {
    saved.wild.pendingDeath=undefined;saved.wild.narrativeEvents.pending=[];`;
   // Stay near a neutral combat roll while giving Phaser enough entropy for texture UUIDs.
   const neutralCombat='const random=Math.random;Math.random=()=>.4875+random()*.025;';
+  await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=5;saved.x=147;saved.y=148;
+   saved.wild.respawns['wilds:5']=Date.now()+60000;saved.wild.fishingPole=true;saved.wild.fishingNet=true;
+   saved.wild.progression.xp.Fishing=1000;saved.wild.fishCaught={};`);
+  await prompt('NET');
+  await space();
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='Copper Creek'");
+  assert.ok(await evaluate("[...document.querySelectorAll('.orc-management button')].some(button=>button.textContent==='Use net')"));
+  await close();
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',...heldSpace});
+  await waitFor("document.querySelector('.orc-management h2')?.textContent==='New Fish Discovered!'");
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',...heldSpace});
+  assert.ok(await readSave('save=>Object.values(save.wild.fishCaught).some(count=>count===1)'));
+  await close();
+  console.log('PASS high-level fishing tap retains net actions and hold casts through the normal bite window');
   await loadKitchen(established+quietFrontier+`saved.x=45;saved.y=510;`);
   await click('#orc-header .orc-settings summary');
   await click('#orc-header .orc-settings summary');
@@ -776,16 +891,29 @@ try {
   await walk('S',390);
   await waitFor("document.querySelector('#orc-region')?.textContent==='Forgotten Ruins'");
   assert.equal(await readSave('save=>save.wild.region'),6);
-  await loadKitchen(established+quietFrontier+`saved.x=680;saved.y=510;`);
+  await loadKitchen(established+quietFrontier+`saved.x=680;saved.y=510;saved.wild.clock=520;
+   for(const vital of ['health','stamina','hunger','thirst'])saved.wild[vital]=100;`);
+  await click('#orc-header .orc-settings summary');
+  await click('#orc-header .orc-settings summary');
   await walk('D',440);
   await waitFor("document.querySelector('#orc-region')?.textContent==='Copper Creek'");
   assert.equal(await readSave('save=>save.wild.region'),5);
+  await heardAsset('ambience-creek',true);
+  assert.ok(await readSave("save=>['health','stamina','hunger','thirst'].every(vital=>save.wild[vital]>=99)"));
+  assert.deepEqual(await evaluate('window.blackrootOscillators.filter(frequency=>frequency>=1000)'),[]);
+  const waterfall=await readFile('public/assets/blackroot/beyond/environment/waterfall.wav');
+  const waterfallSeconds=waterfall.readUInt32LE(40)/waterfall.readUInt32LE(28);
+  const waterfallVoices=`window.blackrootAudioStarts.filter(voice=>voice.loop&&Math.abs(voice.duration-${waterfallSeconds})<.002)`;
+  assert.equal(await evaluate(waterfallVoices+'.length'),0);
   await loadKitchen(established+quietFrontier+`saved.wild.region=5;saved.x=135;saved.y=260;saved.wild.respawns['wilds:5']=Date.now()+60000;`);
   await click('#orc-header .orc-settings summary');
   await click('#orc-header .orc-settings summary');
   await walk('D',740);
   await evaluate("window.dispatchEvent(new Event('pagehide'))");
   assert.ok(await readSave('save=>save.x>205'));
+  await walk('A',740);
+  await evaluate("window.dispatchEvent(new Event('pagehide'))");
+  assert.ok(await readSave('save=>save.x<155'),'Gruk can cross the bridge back to the west bank');
   await heardAsset('ambience-creek',true);
   await heardAsset('footstep-grass');
   await screenshot('frontier-copper-creek');
@@ -805,9 +933,31 @@ try {
   assert.ok(await readSave('save=>save.y>100&&save.y<122'), 'Headwater approach should remain walkable');
   await walk('D',720);
   await waitFor('window.blackrootSpatialPan.some(value=>value<-.15)');
+  assert.equal(await evaluate(waterfallVoices+'.length'),1);
+  await walk('D',1040);
+  await waitFor(waterfallVoices+'[0]?.ended');
   await evaluate("window.dispatchEvent(new Event('pagehide'))");
   assert.equal(await readSave('save=>save.wild.region'),5);
-  console.log('PASS waterfall audio decoded and panned across the creek using the ambience mixer');
+  await walk('A',870);
+  await waitFor(waterfallVoices+'.length===2');
+  assert.equal(await evaluate(waterfallVoices+'.filter(voice=>!voice.ended).length'),1);
+  await delay(waterfallSeconds*1000+250);
+  assert.equal(await evaluate(waterfallVoices+'.filter(voice=>!voice.ended).length'),1);
+  assert.equal(await evaluate(waterfallVoices+'.length'),2,'Looping the waterfall must reuse the same voice');
+  await walk('D',870);
+  await waitFor(waterfallVoices+'[1]?.ended');
+  console.log('PASS eastbound ambience has no whine and the waterfall pans, fades out of range, and restarts once on return');
+
+  await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=5;saved.x=134;saved.y=300;
+   saved.wild.wildsActive[5]='wilds.creature.marsh-lurker';
+   saved.wild.enemyHealth={'wilds.creature.marsh-lurker':50};
+   saved.wild.progression.owned.push('club');saved.wild.progression.equipped={weapon:'club'};
+   saved.wild.progression.combat={variants:{5:{id:'wilds.creature.marsh-lurker',variant:'named'}}};`);
+  await prompt('ATTACK');
+  await space();
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['wilds.creature.marsh-lurker']<50`);
+  assert.equal(await readSave('save=>save.wild.progression.combat.variants[5].variant'),'named');
+  console.log('PASS Copper Creek’s saved named Marsh Lurker spawns on reachable ground with its remaining health');
 
   const frontierRow=name=>`[...document.querySelectorAll('.orc-management article')].find(row=>row.querySelector('strong')?.textContent===${JSON.stringify(name)})?.querySelector('button')`;
   await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;`);
@@ -848,15 +998,59 @@ try {
   assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Hidden Brambles')"));
   await close();
 
-  await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=5;saved.x=99;saved.y=347;
-   saved.wild.wildsActive[5]='wilds.creature.forest-slime';saved.axeLevel=8;`);
+  const slimeTraining=established+quietFrontier+neutralCombat+`saved.wild.region=5;saved.x=99;saved.y=347;
+   saved.wild.wildsActive[5]='wilds.creature.forest-slime';saved.axeLevel=1;
+   saved.wild.health=100;saved.wild.stamina=100;saved.wild.enemyHealth={};saved.wild.progression.xp.Combat=0;
+   saved.wild.progression.owned.push('club','shield');saved.wild.progression.equipped={weapon:'club',offhand:'shield'};
+   delete (saved.wild.wildsKills??={})['wilds.creature.forest-slime'];`;
+  await loadKitchen(slimeTraining);
   await prompt('ATTACK');
   await screenshot('beyond-slime');
-  for(let i=0;i<2;i++){await space();await delay(1100);}
+  const combatBar='.orc-desktop-combat:not([hidden])';
+  const combatAttack=combatBar+' [data-combat=attack]';
+  await waitFor(`document.querySelector('${combatAttack}')?.title.includes('2 STA')`);
+  const center=await bounds(combatBar);
+  const viewport=await evaluate('({width:innerWidth,height:innerHeight})');
+  assert.ok(center.top>viewport.height*.60&&center.top<viewport.height*.80);
+  assert.ok(Math.abs((center.left+center.right)/2-viewport.width/2)<2);
+  assert.ok(await evaluate(`document.querySelector('${combatBar} [data-combat=heavy]').disabled`));
+  assert.equal(await evaluate(`document.querySelector('${combatAttack} kbd').textContent`),'Space');
+  const slimeStarted=Date.now();
+  await click(combatAttack);
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:5:wilds.creature.forest-slime']===26`,1200);
+  await waitFor(`!document.activeElement.closest('.orc-desktop-combat')&&document.querySelector('${combatAttack}').disabled&&parseFloat(document.querySelector('${combatAttack}').style.getPropertyValue('--orc-recovery'))>0`,1000);
+  await space();
+  assert.equal(await readSave("save=>save.wild.enemyHealth['frontier:5:wilds.creature.forest-slime']"),26);
+  const afterStrike=await bounds(combatBar);
+  assert.deepEqual({left:afterStrike.left,top:afterStrike.top},{left:center.left,top:center.top});
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.wildsKills['wilds.creature.forest-slime']===1`);
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
+  const slimeSeconds=(Date.now()-slimeStarted)/1000;
+  assert.ok(slimeSeconds>=6&&slimeSeconds<=10,`Starter club Slime took ${slimeSeconds.toFixed(1)} seconds`);
+  await waitFor(`!document.querySelector('${combatBar}')`);
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.slime-gel']"),1);
   assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-slime']"),1);
+  console.log(`PASS desktop contextual combat bar, click-to-Space focus, no duplicate strike, and starter Slime (${slimeSeconds.toFixed(1)}s)`);
+
+  await loadKitchen(slimeTraining);
+  await prompt('ATTACK');
+  await open('character','Gruk');
+  await waitFor(`!document.querySelector('${combatBar}')`);
+  await close();
+  const blockSelector=combatBar+' [data-combat=block]';
+  await waitFor(`document.querySelector('${blockSelector}')?.disabled===false`);
+  const blockBox=await bounds(blockSelector);
+  const blockPoint={x:(blockBox.left+blockBox.right)/2,y:(blockBox.top+blockBox.bottom)/2,button:'left',clickCount:1};
+  await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...blockPoint});
+  await waitFor(`document.querySelector('${blockSelector}')?.getAttribute('aria-pressed')==='true'`);
+  await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...blockPoint});
+  await waitFor(`document.querySelector('${blockSelector}')?.getAttribute('aria-pressed')==='false'`);
+  console.log('PASS desktop combat bar hides for menus, restores, and releases a held shield');
 
   await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=6;saved.x=273;saved.y=414;
+   saved.wild.progression.owned.push('war.sentinels-greatblade');saved.wild.progression.equipped={weapon:'war.sentinels-greatblade'};
+   saved.wild.enemyHealth={};
    saved.wild.respawns['wilds:6']=Date.now()+60000;`);
   await prompt('CHALLENGE');
   await space();
@@ -864,12 +1058,13 @@ try {
   await clickLabel('.orc-management article button','Select');
   await prompt('ATTACK');
   await screenshot('beyond-sentinel');
-  for(let i=0;i<2;i++){await space();await delay(1100);}
+  for(let i=0;i<5&&!await readSave("save=>save.wild.wildsKills?.['wilds.creature.forgotten-sentinel']");i++){await space();await delay(1700);}
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.sentinel-core']"),1);
   assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Forgotten Sentinel defeated')"));
 
   await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=7;saved.x=230;saved.y=170;saved.axeLevel=11;
    saved.wild.progression.xp.Combat=0;saved.wild.enemyHealth={};
+   saved.wild.progression.owned.push('battleaxe');saved.wild.progression.equipped={weapon:'battleaxe'};
    delete (saved.wild.wildsKills??={})['wilds.creature.forest-wolf'];
    delete (saved.wild.wildsLoot??={})['wilds.item.wolf-pelt'];
    saved.wild.wildsActive[7]='wilds.creature.forest-wolf';`);
@@ -884,10 +1079,14 @@ try {
   await evaluate('document.activeElement.blur()');
   await delay(750);
   await space();
-  assert.equal(await readSave("save=>save.wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']"),20);
+  assert.ok([24,25].includes(await readSave("save=>save.wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']")));
   await screenshot('batch5-wolf-hurt');
-  await delay(1050);
+  await delay(1650);
   await space();
+  if(!await readSave("save=>save.wild.wildsKills['wilds.creature.forest-wolf']")){
+   await delay(1650);
+   await space();
+  }
   await screenshot('batch5-wolf-defeat');
   assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-wolf']"),1);
   assert.ok([1,2].includes(await readSave("save=>save.wild.wildsLoot['wilds.item.wolf-pelt']")));
@@ -901,6 +1100,7 @@ try {
   assert.equal((100-await health())%4,0);
 
   await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=5;saved.x=279;saved.y=431;saved.wild.enemyHealth={};
+   saved.wild.progression.owned.push('war.sentinels-greatblade');saved.wild.progression.equipped={weapon:'war.sentinels-greatblade'};
    saved.wild.respawns['wilds:5']=Date.now()+60000;`);
   await prompt('CHALLENGE');
   await space();
@@ -913,9 +1113,9 @@ try {
   await prompt('ATTACK');
   // The fist staggers Gruk for up to 220 ms before the next swing.
   await delay(250);
-  for(let i=0;i<3&&!await readSave("save=>save.wild.wildsKills?.['wilds.creature.copperback']");i++){
+  for(let i=0;i<5&&!await readSave("save=>save.wild.wildsKills?.['wilds.creature.copperback']");i++){
    await space();
-   await delay(1100);
+   await delay(1750);
   }
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.wildsKills?.['wilds.creature.copperback']===1`);
   await heardFinal('copper-creek');
@@ -991,22 +1191,27 @@ try {
   assert.equal(await readSave('save=>save.wild.materials.leather'),beforeCraft-2);
   assert.equal(await readSave("save=>save.wild.progression.owned.filter(id=>id==='war.willow-shortbow').length"),1);
   await close();
+  const beforeCombatKeys=await evaluate("localStorage.getItem('orc-desktop-preferences')");
   const wolfTraining=established+quietFrontier+neutralCombat+`
    saved.wild.region=7;saved.x=230;saved.y=171;saved.axeLevel=1;
    saved.wild.progression.xp.Combat=6200;saved.wild.wildsActive[7]='wilds.creature.forest-wolf';
    saved.wild.enemyHealth={};saved.wild.progression.combat={arrows:4,loadout:['heavy','stance','wind']};
    saved.wild.progression.equipped={weapon:'war.willow-shortbow'};
+   const savedKeys=JSON.parse(localStorage.getItem('orc-desktop-preferences')||'{}');
+   savedKeys.shortcuts={...savedKeys.shortcuts,interact:'KeyN'};
+   localStorage.setItem('orc-desktop-preferences',JSON.stringify(savedKeys));
   `;
   await loadKitchen(wolfTraining);
   await prompt('ATTACK');
   await waitFor("document.querySelector('.orc-combat-hud:not([hidden]) .orc-combat-target')?.textContent.includes('Forest Wolf')");
-  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});
+  assert.equal(await evaluate(`document.querySelector('${combatAttack} kbd').textContent`),'N');
+  await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'n',code:'KeyN',windowsVirtualKeyCode:78});
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.progression.combat.arrows===3`);
   await delay(250);
   assert.equal(await readSave('save=>save.wild.progression.combat.arrows'),3);
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.progression.combat.arrows===2`);
-  await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
-  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']===26`);
+  await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'n',code:'KeyN',windowsVirtualKeyCode:78});
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']===32`);
   await inputKey('y','KeyY',89);
   await waitFor("document.querySelector('.orc-combat-target')?.textContent==='Target cleared'");
   await inputKey('t','KeyT',84);
@@ -1021,6 +1226,7 @@ try {
   await waitFor("document.querySelector('.orc-combat-hud:not([hidden])')");
   await resize(1366,768);
   await loadKitchen(neutralCombat+`
+   ${beforeCombatKeys===null?"localStorage.removeItem('orc-desktop-preferences');":"localStorage.setItem('orc-desktop-preferences',"+JSON.stringify(beforeCombatKeys)+");"}
    saved.wild.region=3;saved.x=180;saved.y=299;
    saved.wild.boss=false;saved.wild.bossKills=1;saved.wild.combatUntil=0;
    saved.wild.respawns={};saved.wild.enemyHealth={};saved.wild.wildsActive={};
@@ -1160,6 +1366,7 @@ try {
   }
   await waitFor("window.blackrootAudioStarts.some(voice=>voice.loop&&Math.abs(voice.duration-22.857)<.04&&voice.state==='running')");
   await waitFor("window.blackrootAudioStarts.some(voice=>voice.loop&&Math.abs(voice.duration-16)<.04&&voice.state==='running')");
+  assert.deepEqual(await evaluate('window.blackrootOscillators.filter(frequency=>frequency>=1000)'),[]);
   await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:fallback.identifier});
   console.log('PASS mobile gesture unlock with Vorbis disabled and AAC village music and nighttime ambience');
 

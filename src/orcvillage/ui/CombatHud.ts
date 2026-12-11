@@ -1,29 +1,41 @@
-import { desktopPreferences, keyLabel } from './DesktopPreferences';
+import { desktopPreferences, keyLabel, type Shortcut } from './DesktopPreferences';
 import { isMobileLayout } from './DesktopHud';
 import { findTouchPosition } from './TouchLayout';
 
 export const combatCommands=['ability1','ability2','ability3','dodge','block','target','clearTarget'] as const;
-export type CombatCommand=typeof combatCommands[number];
+export type CombatCommand=typeof combatCommands[number]|'attack';
 type ControlState={label:string;available:boolean;cooldown?:number};
+export type DesktopCombatControl={
+ id:string;label:string;command?:CombatCommand;shortcut?:Shortcut;stamina?:string;issue?:string;remaining?:number;duration?:number;
+};
+type DesktopButton={button:HTMLButtonElement;label:HTMLElement;key:HTMLElement;detail:HTMLElement};
+type ScreenDanger={x:number;y:number;radius:number};
 
 export class CombatHud {
  private root=document.createElement('section');
  private title=document.createElement('p');
- private controls=new Map<CombatCommand,HTMLButtonElement>();
+ private controls=new Map<typeof combatCommands[number],HTMLButtonElement>();
+ private desktop=document.createElement('section');
+ private desktopTitle=document.createElement('p');
+ private desktopGrid=document.createElement('div');
+ private desktopButtons=new Map<string,DesktopButton>();
+ private desktopOrder='';
  private releaseShield=()=>this.shield(false);
  private visible=false;
  private positionedAt=0;
 
- constructor(private canvas:HTMLCanvasElement,perform:(command:CombatCommand)=>void,private shield:(held:boolean)=>void){
+ constructor(private canvas:HTMLCanvasElement,private perform:(command:CombatCommand)=>void,private shield:(held:boolean)=>void){
+  this.desktop.className='orc-combat-hud orc-desktop-combat';
+  this.desktop.setAttribute('aria-label','Combat controls');this.desktop.hidden=true;
+  this.desktopTitle.className='orc-combat-target';this.desktopGrid.className='orc-desktop-combat-actions';
+  this.desktop.append(this.desktopTitle,this.desktopGrid);document.body.append(this.desktop);
   this.root.className='orc-combat-hud';this.root.setAttribute('aria-label','Combat controls');this.root.hidden=true;
   this.title.className='orc-combat-target';this.root.append(this.title);
   const grid=document.createElement('div');grid.className='orc-combat-buttons';this.root.append(grid);
   for(const command of combatCommands){
    const button=document.createElement('button');button.type='button';button.dataset.combat=command;
-   if(command==='block'){
-    button.onpointerdown=event=>{if(event.button!==0||button.disabled)return;button.setPointerCapture(event.pointerId);this.shield(true);};
-    button.onpointerup=this.releaseShield;button.onpointercancel=this.releaseShield;button.onlostpointercapture=this.releaseShield;
-   }else button.onclick=()=>perform(command);
+   if(command==='block')this.bindBlock(button);
+   else button.onclick=()=>this.perform(command);
    this.controls.set(command,button);grid.append(button);
   }
   document.body.append(this.root);
@@ -32,8 +44,69 @@ export class CombatHud {
   document.addEventListener('visibilitychange',this.releaseShield);
  }
 
- update(target:string,status:string,controls:Record<CombatCommand,ControlState>,blocking:boolean){
+ private bindBlock(button:HTMLButtonElement){
+  button.onpointerdown=event=>{if(event.button!==0||button.disabled)return;button.setPointerCapture(event.pointerId);this.shield(true);};
+  button.onpointerup=this.releaseShield;button.onpointercancel=this.releaseShield;button.onlostpointercapture=this.releaseShield;
+ }
+
+ private makeDesktopButton(id:string,command?:CombatCommand){
+  const button=document.createElement('button'),label=document.createElement('strong'),key=document.createElement('kbd'),detail=document.createElement('small');
+  button.type='button';button.dataset.combat=id;button.append(label,key,detail);
+  // Preserve Tab navigation while pointer actions keep keyboard ownership in the world.
+  button.onmousedown=event=>event.preventDefault();
+  if(id==='block'){
+   this.bindBlock(button);
+   const guardKey=(event:KeyboardEvent)=>event.key===' '||event.key==='Enter';
+   button.onkeydown=event=>{if(guardKey(event)){event.preventDefault();if(!event.repeat)this.shield(true);}};
+   button.onkeyup=event=>{if(guardKey(event)){event.preventDefault();this.releaseShield();}};
+   button.onblur=this.releaseShield;
+  }else if(command)button.onclick=()=>this.perform(command);
+  return {button,label,key,detail};
+ }
+
+ updateDesktop(target:string,status:string,controls:readonly DesktopCombatControl[],blocking:boolean,danger?:ScreenDanger){
+  this.root.hidden=true;this.visible=true;
+  this.desktop.hidden=false;
+  const title=target+(status?' · '+status:'');
+  if(this.desktopTitle.textContent!==title)this.desktopTitle.textContent=title;
+  const order=controls.map(control=>control.id).join('/');
+  if(order!==this.desktopOrder){
+   this.desktopOrder=order;this.desktopButtons.clear();
+   this.desktopGrid.replaceChildren(...controls.map(({id,command})=>{
+    const row=this.makeDesktopButton(id,command);
+    this.desktopButtons.set(id,row);
+    return row.button;
+   }));
+  }
+  for(const control of controls){
+   const {button,label,key,detail}=this.desktopButtons.get(control.id)!;
+   const bound=control.shortcut&&desktopPreferences.shortcuts[control.shortcut];
+   const keyText=bound?keyLabel(bound):'';
+   const left=Math.max(0,control.remaining??0);
+   const detailText=[control.stamina,left>0?(left/1000).toFixed(1)+'s':control.issue].filter(Boolean).join(' · ');
+   if(label.textContent!==control.label)label.textContent=control.label;
+   if(key.textContent!==keyText)key.textContent=keyText;
+   key.hidden=!keyText;
+   if(detail.textContent!==detailText)detail.textContent=detailText;
+   const description=[control.label,keyText,control.stamina,control.issue].filter(Boolean).join(' · ');
+   if(button.title!==description){button.title=description;button.setAttribute('aria-label',description);}
+   button.disabled=!!control.issue||left>0;
+   button.style.setProperty('--orc-recovery',Math.min(100,left/Math.max(1,control.duration??1)*100)+'%');
+   if(control.id==='block')button.setAttribute('aria-pressed',String(blocking));
+  }
+  const overlaps=!!danger&&this.dangerOverlap(danger);
+  this.desktop.toggleAttribute('data-ground-warning',overlaps);
+ }
+
+ private dangerOverlap(danger:ScreenDanger){
+  const {left,right,top,bottom}=this.desktop.getBoundingClientRect();
+  const nearestX=Math.max(left,Math.min(right,danger.x)),nearestY=Math.max(top,Math.min(bottom,danger.y));
+  return Math.hypot(nearestX-danger.x,nearestY-danger.y)<danger.radius;
+ }
+
+ update(target:string,status:string,controls:Record<typeof combatCommands[number],ControlState>,blocking:boolean){
   if(!target){this.hide();return;}
+  this.desktop.hidden=true;
   const title=target+(status?' · '+status:'');
   if(this.title.textContent!==title)this.title.textContent=title;
   for(const [id,button] of this.controls){
@@ -52,12 +125,13 @@ export class CombatHud {
   else if(isMobileLayout()&&performance.now()-this.positionedAt>=400)this.layout();
  }
 
- hide(){if(this.visible){this.visible=false;this.root.hidden=true;this.releaseShield();}}
+ hide(){if(this.visible){this.visible=false;this.root.hidden=true;this.desktop.hidden=true;this.releaseShield();}}
 
  private layout=()=>{
   if(!this.visible)return;
   this.positionedAt=performance.now();
-  if(!isMobileLayout()){this.root.hidden=false;return;}
+  if(!isMobileLayout()){this.root.hidden=true;return;}
+  this.desktop.hidden=true;
   const canvas=this.canvas.getBoundingClientRect(),size=198,ratio=size/122;
   const action=document.querySelector('.orc-action')?.getBoundingClientRect();
   const obstacles=Array.from(document.querySelectorAll('#orc-header,.orc-quest-card,.orc-survival-buttons,.orc-game-nav,.orc-action,.orc-joystick'))
@@ -73,7 +147,7 @@ export class CombatHud {
  };
 
  destroy(){
-  this.releaseShield();this.root.remove();window.removeEventListener('orc-layout-change',this.layout);
+  this.releaseShield();this.root.remove();this.desktop.remove();window.removeEventListener('orc-layout-change',this.layout);
   window.removeEventListener('blur',this.releaseShield);document.removeEventListener('visibilitychange',this.releaseShield);
  }
 }

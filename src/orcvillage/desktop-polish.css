@@ -174,3 +174,64 @@ body:not(.orc-mobile) .orc-npc-portrait { border: 3px solid #9a7042; border-radi
   body:not(.orc-mobile) :is(.orc-window-opening, .orc-window-closing, .orc-dialog[open], .orc-desktop-death-card, .orc-desktop-toast) { animation: none; }
   body:not(.orc-mobile) :is(.orc-management button, .orc-desktop-button) { transition: none; }
 }
+.orc-combat-hud.orc-desktop-combat {
+  left: 50%;
+  right: auto;
+  top: min(72%, calc(100% - 176px));
+  bottom: auto;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  padding: 4px 6px 6px;
+  color: #f4dfba;
+  border: 1px solid #a47d50;
+  border-radius: 6px;
+  background: linear-gradient(#30251def, #19130fed);
+  box-shadow: inset 0 0 0 1px #443221, 0 3px 12px #0d090778;
+}
+body.orc-mobile .orc-desktop-combat { display: none; }
+.orc-desktop-combat[data-ground-warning]:not(:hover):not(:focus-within) { opacity: .38; }
+.orc-desktop-combat .orc-combat-target {
+  max-width: min(76vw, 600px);
+  margin: 0 auto 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #dfc49a;
+  font: 600 12px var(--orc-serif, Georgia, serif);
+}
+.orc-desktop-combat-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 3px; }
+.orc-desktop-combat-actions button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-items: center;
+  align-items: center;
+  gap: 1px 4px;
+  width: clamp(88px, 9vw, 114px);
+  height: 51px;
+  padding: 3px 5px 5px;
+  color: inherit;
+  border: 1px solid #8f6b45;
+  border-radius: 3px;
+  background: linear-gradient(#543c29, #35251a);
+  cursor: pointer;
+}
+.orc-desktop-combat-actions button[data-combat=attack] { background: linear-gradient(#69492c, #44301f); }
+.orc-desktop-combat-actions button:focus-visible { outline: 2px solid #f4cb8b; outline-offset: 1px; }
+.orc-desktop-combat-actions button:not(:disabled):hover,
+.orc-desktop-combat-actions button[aria-pressed=true] { background: linear-gradient(#785735, #49311f); }
+.orc-desktop-combat-actions button:not(:disabled):active { background: #3c2a1d; }
+.orc-desktop-combat-actions button:disabled { color: #c7ad8d; border-color: #685340; background: #2d251d; cursor: default; }
+.orc-desktop-combat-actions button::after {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: var(--orc-recovery, 0%);
+  height: 3px;
+  content: '';
+  pointer-events: none;
+  background: #ce9b58;
+}
+.orc-desktop-combat-actions strong { font: 700 13px/1.06 var(--orc-serif, Georgia, serif); }
+.orc-desktop-combat-actions small { grid-column: 1 / -1; color: #dbc49f; font-size: 10px; line-height: 1.1; }
+.orc-desktop-combat-actions kbd { padding: 0 3px; border: 1px solid #97764d; border-radius: 3px; font-size: 10px; }

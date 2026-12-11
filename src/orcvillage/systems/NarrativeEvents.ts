@@ -3,6 +3,21 @@ export type NarrativeEvent = 'campfire'|'hut'|'fish-caught'|'riverhaven-arrival'
 export interface ReactionChoice {id:string; label:string; effects:TransactionEffect[]}
 export interface Reaction {choices?:ReactionChoice[]; id:string; event:NarrativeEvent; text:string; priority:number; once:boolean; cooldownMs:number; weight?:number; region?:number; requiresUrga?:boolean; minHuts?:number}
 export interface ReactionState {occurrences:Record<string,number>; lastShown:Record<string,number>; pending?:string[]}
+const ambientIds=new Set(['gruk.001','gruk.002','gruk.003','gruk.004','gruk.005','gruk.020','gruk.032','gruk.033','gruk.034','gruk.035','gruk.036','gruk.041','gruk.042']);
+export const isAmbientReaction=(id:string)=>ambientIds.has(id);
+const ambientRecentlyShown=(state:ReactionState,now:number)=>
+ [...ambientIds].some(candidate=>state.lastShown[candidate]!==undefined&&now-state.lastShown[candidate]<300000);
+export function takeAmbientReaction(state:ReactionState,now:number,enabled:boolean){
+ const pending=state.pending??=[];
+ const id=pending.find(isAmbientReaction);
+ if(!id)return;
+ state.pending=pending.filter(candidate=>!isAmbientReaction(candidate));
+ if(!enabled||ambientRecentlyShown(state,now)||
+  (state.lastShown[id]!==undefined&&now-state.lastShown[id]<1800000))return;
+ state.occurrences[id]=(state.occurrences[id]??0)+1;
+ state.lastShown[id]=now;
+ return authoredReactions.find(reaction=>reaction.id===id);
+}
 /** The queue is transient: only displayed messages receive persistent occurrence records. */
 export class NarrativeEventDispatcher {
  private queue:Reaction[]=[];
@@ -114,7 +129,10 @@ export function restoreReactionState(raw:unknown):ReactionState {
 export interface ReactionContext {region?:number;urga?:boolean;huts?:number}
 export function queueReaction(state:ReactionState,event:NarrativeEvent,now:number,context:ReactionContext={},random:()=>number=Math.random){
  const pending=state.pending??=[];
- const eligible=authoredReactions.filter(d=>d.event===event&&!pending.includes(d.id)&&!(d.once&&state.occurrences[d.id])&&!(state.lastShown[d.id]!==undefined&&now-state.lastShown[d.id]<d.cooldownMs)&&(d.region===undefined||d.region===context.region)&&(!d.requiresUrga||context.urga===true)&&(d.minHuts===undefined||(context.huts??0)>=d.minHuts)&&Number.isFinite(d.weight??1)&&(d.weight??1)>0);
+ const eligible=authoredReactions.filter(d=>d.event===event&&!pending.includes(d.id)&&
+  !(isAmbientReaction(d.id)&&ambientRecentlyShown(state,now))&&!(d.once&&state.occurrences[d.id])&&
+  !(state.lastShown[d.id]!==undefined&&now-state.lastShown[d.id]<Math.max(d.cooldownMs,isAmbientReaction(d.id)?1800000:0))&&
+  (d.region===undefined||d.region===context.region)&&(!d.requiresUrga||context.urga===true)&&(d.minHuts===undefined||(context.huts??0)>=d.minHuts)&&Number.isFinite(d.weight??1)&&(d.weight??1)>0);
  if(!eligible.length)return;
  const priority=Math.max(...eligible.map(d=>d.priority));const choices=eligible.filter(d=>d.priority===priority);const total=choices.reduce((n,d)=>n+(d.weight??1),0);let pick=Math.max(0,Math.min(.999999999,random()))*total;for(const d of choices){pick-=d.weight??1;if(pick<0){pending.push(d.id);return;}}
 }

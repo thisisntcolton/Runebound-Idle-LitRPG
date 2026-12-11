@@ -10,7 +10,9 @@ export interface EnvironmentalSound {
  volume:number;
 }
 type Listener={x:number;y:number};
-type SpatialVoice={site:EnvironmentalSound;source:AudioBufferSourceNode;gain:GainNode;pan?:StereoPannerNode};
+type SpatialVoice={source:AudioBufferSourceNode;gain:GainNode;pan?:StereoPannerNode};
+type SpatialEmitter={site:EnvironmentalSound;voice?:SpatialVoice;quietSince?:number};
+const spatialFadeSeconds=.4;
 
 export function environmentalMix(site:Pick<EnvironmentalSound,'x'|'y'|'radius'|'volume'>,listener:Listener) {
  const offsetX=site.x-listener.x,offsetY=site.y-listener.y;
@@ -31,7 +33,7 @@ function readChannel(raw:Partial<Channel>|undefined,volume:number):Channel{
 export class AmbientAudio {
  private context?:AudioContext; private output?:GainNode; private voices:AudioNode[]=[];
  private musicOutput?:GainNode; private music?:MusicMix; private fireGain?:GainNode; private nearFire=false;
- private spatialRegion?:number; private spatialVoices:SpatialVoice[]=[]; private spatialUpdateAt=0;
+ private spatialRegion?:number; private spatialEmitters:SpatialEmitter[]=[]; private spatialUpdateAt=0;
  private profile=''; private controls?:HTMLElement; private pageActive=true;
  private ambienceSettings=readChannel(undefined,.15);
  private musicSettings=readChannel(undefined,.20);
@@ -123,37 +125,59 @@ export class AmbientAudio {
    source.connect(gain).connect(this.output);source.onended=()=>{source.disconnect();gain.disconnect();};source.start();this.voices.push(source,gain);
   }
   this.fireGain=layer(1600,nearFire?.035:0,'highpass');
-  // Soft tonal wildlife and distant activity, modulated continuously rather than scheduled timers.
-  const osc=ctx.createOscillator(), tremolo=ctx.createOscillator(),depth=ctx.createGain(),g=ctx.createGain();osc.type='sine';osc.frequency.value=night?1250:kind==='swamp'?1800:kind==='village'?230:2200;tremolo.frequency.value=night?4:kind==='village'?1.5:3;depth.gain.value=.012;g.gain.value=.012;tremolo.connect(depth).connect(g.gain);osc.connect(g).connect(this.output);osc.onended=()=>{osc.disconnect();tremolo.disconnect();depth.disconnect();g.disconnect();};osc.start();tremolo.start();this.voices.push(g,osc,tremolo);
+  // Keep the low daytime village tone. Recorded ambience and the noise bed
+  // supply the wilderness and nighttime sound without a continuous high note.
+  if(kind==='village'&&!night){
+   const osc=ctx.createOscillator(),tremolo=ctx.createOscillator(),depth=ctx.createGain(),g=ctx.createGain();
+   osc.frequency.value=230;tremolo.frequency.value=1.5;depth.gain.value=.012;g.gain.value=.012;
+   tremolo.connect(depth).connect(g.gain);osc.connect(g).connect(this.output);
+   osc.onended=()=>{osc.disconnect();tremolo.disconnect();depth.disconnect();g.disconnect();};
+   osc.start();tremolo.start();this.voices.push(g,osc,tremolo);
+  }
  }
  private updateSpatial(region:number,listener:Listener,ctx:AudioContext,output:GainNode){
   const now=ctx.currentTime;
   if(this.spatialRegion!==region){
-   for(const {source,gain} of this.spatialVoices){
-    gain.gain.cancelScheduledValues(now);
-    gain.gain.setTargetAtTime(0,now,.09);
-    source.stop(now+.4);
+   for(const emitter of this.spatialEmitters){
+    if(!emitter.voice)continue;
+    const {source,gain}=emitter.voice;
+    gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(0,now,.09);
+    source.stop(now+spatialFadeSeconds);
    }
    this.spatialRegion=region;
-   this.spatialVoices=(this.soundsForRegion?.(region)??[]).map(site=>{
-    const source=ctx.createBufferSource(),gain=ctx.createGain();
-    const pan=typeof ctx.createStereoPanner==='function'?ctx.createStereoPanner():undefined;
-    source.buffer=site.buffer;source.loop=true;gain.gain.value=0;
-    source.connect(gain);
-    if(pan)gain.connect(pan).connect(output);else gain.connect(output);
-    source.onended=()=>{source.disconnect();gain.disconnect();pan?.disconnect();};
-    source.start();
-    return {site,source,gain,pan};
-   });
+   this.spatialEmitters=this.soundsForRegion(region).map(site=>({site}));
    this.spatialUpdateAt=0;
   }
-  if(now<this.spatialUpdateAt||!this.spatialVoices.length)return;
+  if(now<this.spatialUpdateAt||!this.spatialEmitters.length)return;
   this.spatialUpdateAt=now+.075;
-  for(const {site,gain,pan} of this.spatialVoices){
-   const mix=environmentalMix(site,listener);
+  for(const emitter of this.spatialEmitters){
+   const mix=environmentalMix(emitter.site,listener);
+   if(mix.gain>0){
+    emitter.quietSince=undefined;
+    emitter.voice??=this.startSpatial(emitter.site,mix.pan,ctx,output);
+   }else if(emitter.voice){
+    emitter.quietSince??=now;
+    if(now-emitter.quietSince>=spatialFadeSeconds){
+     emitter.voice.source.stop();
+     emitter.voice=undefined;
+    }
+   }
+   if(!emitter.voice)continue;
+   const {gain,pan}=emitter.voice;
    gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(mix.gain,now,.08);
    if(pan){pan.pan.cancelScheduledValues(now);pan.pan.setTargetAtTime(mix.pan,now,.08);}
   }
+ }
+ private startSpatial(site:EnvironmentalSound,initialPan:number,ctx:AudioContext,output:GainNode):SpatialVoice{
+  const source=ctx.createBufferSource(),gain=ctx.createGain();
+  const pan=typeof ctx.createStereoPanner==='function'?ctx.createStereoPanner():undefined;
+  source.buffer=site.buffer;source.loop=true;gain.gain.value=0;
+  source.connect(gain);
+  if(pan){pan.pan.value=initialPan;gain.connect(pan).connect(output);}
+  else gain.connect(output);
+  source.onended=()=>{source.disconnect();gain.disconnect();pan?.disconnect();};
+  source.start();
+  return {source,gain,pan};
  }
  destroy(){
   document.removeEventListener('visibilitychange',this.syncVisibility);
