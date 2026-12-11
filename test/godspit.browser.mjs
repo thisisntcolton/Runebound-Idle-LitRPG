@@ -70,18 +70,6 @@ try {
     await cdp('Page.navigate', { url: new URL(path, url).href });
     await waitFor('document.readyState === "complete" && location.href === ' + JSON.stringify(new URL(path, url).href));
   }
-  async function verifyGame() {
-    if (process.env.GODSPIT_PRODUCTION === '1') {
-      await open('/index.html');
-      await waitFor('document.querySelectorAll(".game-card").length === 4');
-      await open(url);
-      assert.equal(await evaluate('document.querySelector("#game").hidden'), true);
-      assert.equal(await evaluate('document.querySelector("#unavailable").hidden'), false);
-      console.log('Passed production preview gate.');
-      return;
-    }
-    await verifyDuel();
-  }
   async function verifyDuel() {
     if (!preview) {
       await cdp('Page.addScriptToEvaluateOnNewDocument', {
@@ -274,7 +262,7 @@ try {
     assert.deepEqual(errors, []);
     console.log('Passed arena WebGL, five viewports, matchups, gear upgrades, fallback, pending replay and exactly-once reload payout.');
   }
-  await verifyGame();
+  await verifyDuel();
 } finally {
   await send('Target.disposeBrowserContext', { browserContextId });
   socket.close();

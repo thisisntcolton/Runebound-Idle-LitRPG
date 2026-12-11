@@ -29,7 +29,7 @@ if (godsPitEnabled) games.push({
   symbol: '⚔',
   key: SAVE_KEY,
   adapter: godsPit,
-  version: '0.1 preview'
+  version: '0.1'
 });
 export function savesForGames(storage) { return Object.fromEntries(games.map(game => [game.id, game.adapter(readSave(game.key, storage))])); }
 export const featuredGame = games.find(game => game.featured) ?? games[0];
