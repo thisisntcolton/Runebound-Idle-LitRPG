@@ -7,7 +7,9 @@ import { setTimeout as delay } from 'node:timers/promises';
 const debuggerUrl = process.env.BLACKROOT_CHROME ?? 'http://127.0.0.1:9224';
 const gameUrl = process.env.BLACKROOT_URL ?? 'http://127.0.0.1:5173/orcvillage.html';
 const screenshots = process.env.BLACKROOT_SCREENSHOTS;
+const combatScreenshots = process.env.BLACKROOT_COMBAT_SCREENSHOTS ?? screenshots;
 if (screenshots) await mkdir(screenshots, {recursive: true});
+if (combatScreenshots && combatScreenshots !== screenshots) await mkdir(combatScreenshots, {recursive: true});
 
 const version = await fetch(debuggerUrl + '/json/version').then(response => response.json());
 const socket = new WebSocket(version.webSocketDebuggerUrl);
@@ -111,11 +113,11 @@ try {
   const loadedIcon = (selector, file) => waitFor(`[...document.querySelectorAll(${JSON.stringify(selector)})].some(img=>
     img.src.endsWith('/beyond/icons/${file}.png')&&img.naturalWidth===32&&getComputedStyle(img).imageRendering==='pixelated')`);
   const clickLabel = (selector, label) => clickElement(button(selector, label));
-  const screenshot = async name => {
-    if (!screenshots) return;
+  const screenshot = async (name, directory=screenshots) => {
+    if (!directory) return;
     await waitFor("!document.getAnimations().some(animation => animation.playState === 'running' && animation.effect?.target?.matches('.orc-management,.orc-desktop-toast'))");
     const {data} = await cdp('Page.captureScreenshot', {format: 'png'});
-    await writeFile(join(screenshots, 'shot-' + name + '.png'), Buffer.from(data, 'base64'));
+    await writeFile(join(directory, 'shot-' + name + '.png'), Buffer.from(data, 'base64'));
   };
   const resize = async (width, height, mobile = false) => {
     await cdp('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile});
@@ -559,7 +561,7 @@ try {
   console.log('PASS mythical cooking, serving cooldown and one-time reward');
   console.log('PASS 200 recipes, cooking, experimentation, meal expiration after reload, Chronicle, mobile cookbook and merchant recipes');
 
-  const prompt = async text => waitFor(`document.querySelector('.orc-desktop-prompt')?.innerText.includes(${JSON.stringify(text)})`);
+  const prompt = async text => waitFor(`document.querySelector('.orc-desktop-prompt')?.textContent.includes(${JSON.stringify(text)})`);
   const villageFixture = `
     saved.wild.region=4;saved.wild.quest=10;saved.wild.campaignDone=Array.from({length:11},(_,i)=>i);
     saved.wild.narrativeEvents.pending=[];
@@ -1010,9 +1012,9 @@ try {
   const combatAttack=combatBar+' [data-combat=attack]';
   await waitFor(`document.querySelector('${combatAttack}')?.title.includes('2 STA')`);
   const center=await bounds(combatBar);
-  const viewport=await evaluate('({width:innerWidth,height:innerHeight})');
-  assert.ok(center.top>viewport.height*.60&&center.top<viewport.height*.80);
-  assert.ok(Math.abs((center.left+center.right)/2-viewport.width/2)<2);
+  const viewport=await bounds('#game canvas');
+  assert.ok(Math.abs((center.top+center.bottom)/2-(viewport.top+viewport.height*.70))<2);
+  assert.ok(Math.abs((center.left+center.right)/2-(viewport.left+viewport.width/2))<2);
   assert.ok(await evaluate(`document.querySelector('${combatBar} [data-combat=heavy]').disabled`));
   assert.equal(await evaluate(`document.querySelector('${combatAttack} kbd').textContent`),'Space');
   const slimeStarted=Date.now();
@@ -1047,6 +1049,39 @@ try {
   await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...blockPoint});
   await waitFor(`document.querySelector('${blockSelector}')?.getAttribute('aria-pressed')==='false'`);
   console.log('PASS desktop combat bar hides for menus, restores, and releases a held shield');
+
+  const skilledCombat=slimeTraining+`saved.wild.region=7;saved.x=194;saved.y=205;
+   saved.wild.wildsActive[7]='wilds.creature.forest-wolf';saved.wild.progression.xp.Combat=65000;
+   saved.wild.progression.combat={loadout:['heavy','stance','cleave']};`;
+  for(const [width,height] of [[1280,720],[1920,1080],[2560,1440],[3440,1440]]){
+   await resize(width,height);
+   await loadKitchen(skilledCombat);
+   await prompt('ATTACK');
+   await waitFor(`document.querySelectorAll('${combatBar} .orc-desktop-combat-icon').length===6&&
+    [...document.querySelectorAll('${combatBar} img')].every(img=>img.complete&&img.naturalWidth>0)`);
+   const panel=await bounds(combatBar),world=await bounds('#game canvas');
+   assert.ok(Math.abs((panel.left+panel.right)/2-(world.left+world.width/2))<2);
+   assert.ok(Math.abs((panel.top+panel.bottom)/2-(world.top+world.height*.70))<2);
+   const cards=await evaluate(`[...document.querySelectorAll('${combatBar} .orc-desktop-combat-actions button')].map(button=>{
+    const {top,width,height}=button.getBoundingClientRect();const label=button.querySelector('strong');
+    return [top,Math.round(width),height,label.scrollWidth<=label.clientWidth];
+   })`);
+   assert.equal(cards.length,6);
+   assert.ok(cards.every(([top,w,h,fits])=>top===cards[0][0]&&Math.abs(w-cards[0][1])<=1&&h===cards[0][2]&&fits),JSON.stringify(cards));
+   assert.equal(await evaluate("getComputedStyle(document.querySelector('.orc-desktop-prompt')).display"),'none');
+   await click(combatBar+' [data-combat=heavy]');
+   await waitFor(`parseFloat(document.querySelector('${combatBar} [data-combat=heavy]')?.style.getPropertyValue('--orc-recovery'))>0`);
+   assert.equal(await evaluate("document.activeElement.matches('#game canvas')"),true);
+   await walk('W',100);
+   const moved=await bounds(combatBar);
+   assert.deepEqual([moved.left,moved.top],[panel.left,panel.top]);
+   if(combatScreenshots){
+    await waitFor(`document.querySelector('${combatBar}')?.getAttribute('data-ground-warning')===null`);
+    await screenshot('combat-hud-'+width+'x'+height,combatScreenshots);
+   }
+  }
+  await resize(1600,900);
+  console.log('PASS desktop combat HUD stays centered and on one row during combat at all four visual acceptance resolutions');
 
   await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=6;saved.x=273;saved.y=414;
    saved.wild.progression.owned.push('war.sentinels-greatblade');saved.wild.progression.equipped={weapon:'war.sentinels-greatblade'};
@@ -1203,7 +1238,7 @@ try {
   `;
   await loadKitchen(wolfTraining);
   await prompt('ATTACK');
-  await waitFor("document.querySelector('.orc-combat-hud:not([hidden]) .orc-combat-target')?.textContent.includes('Forest Wolf')");
+  await waitFor(`document.querySelector('${combatBar} .orc-combat-target')?.textContent.includes('Forest Wolf')`);
   assert.equal(await evaluate(`document.querySelector('${combatAttack} kbd').textContent`),'N');
   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'n',code:'KeyN',windowsVirtualKeyCode:78});
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.progression.combat.arrows===3`);
@@ -1213,9 +1248,9 @@ try {
   await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'n',code:'KeyN',windowsVirtualKeyCode:78});
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']===32`);
   await inputKey('y','KeyY',89);
-  await waitFor("document.querySelector('.orc-combat-target')?.textContent==='Target cleared'");
+  await waitFor(`document.querySelector('${combatBar} .orc-combat-target')?.textContent==='Target cleared'`);
   await inputKey('t','KeyT',84);
-  await waitFor("document.querySelector('.orc-combat-target')?.textContent.includes('Forest Wolf')");
+  await waitFor(`document.querySelector('${combatBar} .orc-combat-target')?.textContent.includes('Forest Wolf')`);
   await resize(390,844,true);
   const dodgeButton="document.querySelector('.orc-combat-hud:not([hidden]) [data-combat=dodge]')";
   await waitFor(`!!${dodgeButton} && !${dodgeButton}.disabled`);
