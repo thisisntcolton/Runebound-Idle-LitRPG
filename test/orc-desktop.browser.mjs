@@ -187,7 +187,19 @@ try {
    const ogg=await readFile(`public/assets/blackroot/beyond/audio7/${file}.ogg`);
    return `window.blackrootAudioStarts.filter(voice=>voice.serial===${ogg.readUInt32LE(14)})`;
   };
-  const heardFinal=async file=>waitFor(`${await finalVoices(file)}.some(voice=>voice.state==='running')`);
+  const heardFinal=async file=>{
+   const voices=await finalVoices(file);
+   try{
+    await waitFor(`${voices}.some(voice=>voice.state==='running'||!voice.ended&&voice.context.state==='running')`);
+   }catch(error){
+    const audio=await evaluate(`({
+      requested:performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/audio7/')&&entry.name.includes('/${file}.')).map(entry=>[entry.name,entry.responseStatus]),
+      voices:${voices}.map(({state,context,ended})=>({state,current:context.state,ended})),
+      visibility:document.visibilityState
+    })`);
+    throw new Error(error.message+'\n'+JSON.stringify(audio));
+   }
+  };
   await cdp('Page.navigate', {url: gameUrl});
   const dock = '.orc-desktop-dock';
   const management = '.orc-management';
@@ -899,6 +911,9 @@ try {
   await walk('D',740);
   await evaluate("window.dispatchEvent(new Event('pagehide'))");
   assert.ok(await readSave('save=>save.x>205'));
+  await walk('A',740);
+  await evaluate("window.dispatchEvent(new Event('pagehide'))");
+  assert.ok(await readSave('save=>save.x<155'),'Gruk can cross the bridge back to the west bank');
   await heardAsset('ambience-creek',true);
   await heardAsset('footstep-grass');
   await screenshot('frontier-copper-creek');
@@ -926,7 +941,23 @@ try {
   await walk('A',870);
   await waitFor(waterfallVoices+'.length===2');
   assert.equal(await evaluate(waterfallVoices+'.filter(voice=>!voice.ended).length'),1);
+  await delay(waterfallSeconds*1000+250);
+  assert.equal(await evaluate(waterfallVoices+'.filter(voice=>!voice.ended).length'),1);
+  assert.equal(await evaluate(waterfallVoices+'.length'),2,'Looping the waterfall must reuse the same voice');
+  await walk('D',870);
+  await waitFor(waterfallVoices+'[1]?.ended');
   console.log('PASS eastbound ambience has no whine and the waterfall pans, fades out of range, and restarts once on return');
+
+  await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=5;saved.x=134;saved.y=300;
+   saved.wild.wildsActive[5]='wilds.creature.marsh-lurker';
+   saved.wild.enemyHealth={'wilds.creature.marsh-lurker':50};
+   saved.wild.progression.owned.push('club');saved.wild.progression.equipped={weapon:'club'};
+   saved.wild.progression.combat={variants:{5:{id:'wilds.creature.marsh-lurker',variant:'named'}}};`);
+  await prompt('ATTACK');
+  await space();
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['wilds.creature.marsh-lurker']<50`);
+  assert.equal(await readSave('save=>save.wild.progression.combat.variants[5].variant'),'named');
+  console.log('PASS Copper Creek’s saved named Marsh Lurker spawns on reachable ground with its remaining health');
 
   const frontierRow=name=>`[...document.querySelectorAll('.orc-management article')].find(row=>row.querySelector('strong')?.textContent===${JSON.stringify(name)})?.querySelector('button')`;
   await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=442;`);

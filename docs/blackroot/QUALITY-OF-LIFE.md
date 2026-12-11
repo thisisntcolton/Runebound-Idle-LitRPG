@@ -88,7 +88,7 @@ The frontier Bandit Cutthroat has 89 HP, 4 armor, 8 physical contact damage, and
 
 ## Verification
 
-The batch covers 41 Blackroot regression suites, 14 responsive viewport cases and a simulated hinge, the Blackroot TypeScript check, and the production build. Chrome browser scenarios include menu dismissal by Escape, close button and dock, old-save level-5 chopping, fishing with an existing net, held purchases, bulk sales, campfire restoration, Urga recruitment and both authored dialogue segments, a rest past 30 seconds, village traversal, and the existing combat HUD checks. Mobile checks use Chrome touch and standalone emulation.
+The batch covers 42 Blackroot regression suites, 14 responsive viewport cases and a simulated hinge, the Blackroot TypeScript check, and the production build. Chrome browser scenarios include menu dismissal by Escape, close button and dock, old-save level-5 chopping, fishing with an existing net, held purchases, bulk sales, campfire restoration, Urga recruitment and both authored dialogue segments, a rest past 30 seconds, village traversal, and the existing combat HUD checks. Mobile checks use Chrome touch and standalone emulation.
 
 ## Objective 13 — Eastbound ambience
 
@@ -97,3 +97,15 @@ The Chrome replay started on the central village road at world position (360, 51
 Crossing east into Copper Creek introduced a continuous 2,200 Hz procedural tone on the ambience bus. The frequency bin was about 36 dB above a nearby bin with ambience soloed and the waterfall out of range. Music and effects did not carry the tone. A separate after-dark replay identified the same generator producing 1,250 Hz in the village. The fix removes the generator’s high-pitched carriers and retains the quiet daytime village tone, the recorded ambience, and the fire and wind beds.
 
 Copper Creek’s only positional emitter is the waterfall at (188, 134), with a 112-unit radius. Its existing quadratic distance falloff and horizontal stereo pan remain. Positional recordings now start only in range, fade and stop after 0.4 seconds out of range, and maintain one voice during a short edge crossing. Returning to range after retirement starts one fresh loop. The browser regression checks the eastbound crossing, both pan directions, out-of-range retirement, re-entry, and the nighttime AAC fallback.
+
+A follow-up spectral check sampled both recorded water loops across their full lengths. The eight-second creek bed and six-second waterfall lacked a sustained narrowband peak comparable to the original 2,200 Hz oscillator. Both recordings remain in use. The browser regression also checks that playback outlasts one full waterfall cycle with the same voice, then retires that voice after a second departure.
+
+## Objective 14 — Creature navigation
+
+Copper Creek is region 5. Its legacy Marsh Lurker could spawn at (180, 300), in the channel between the two bridges. The Goblin Scavenger belongs to the Forgotten Ruins roster. The Copper Creek tests use the normal Marsh Lurker spawn and exercise an existing Goblin profile on the same geometry as a browser fixture.
+
+Ground creatures now validate their feet at spawn and along the full movement segment. Paths use existing terrain footprints and bridge openings, with room for larger specimens. Gathering nodes occupy their existing ground footprints. Pursuit routes around obstacles, gives up on unreachable targets, and returns to the creature’s validated territory. Recovery moves the existing actor to nearby clear ground and cancels its pending strike while keeping remaining health, rare variant, and loot identity. The Hornet can fly over water. No current enemy has a separate swimming behavior.
+
+The same safeguards apply to original wilderness enemies, frontier creatures, bosses, and reinforcements. Melee contact checks the terrain between both actors. Ranged line and projectile rules, player collision, creature populations, and save data remain compatible.
+
+The targeted Chrome replay crossed both Copper Creek bridges with the Goblin, forced an unreachable target, and recovered both the named Marsh Lurker and the named Goblin in place. Gruk could land a normal Space attack after recovery. The navigation regression also covers blocked melee at the riverbank and ruin wall, the Whispering Bog bridge, and a disconnected route with return and reacquisition.
