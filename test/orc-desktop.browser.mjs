@@ -714,6 +714,8 @@ try {
   await click('#orc-header .orc-settings summary');
   await evaluate('document.activeElement.blur()');
   await heardFinal('village');
+  // An unbound key reaches Phaser's effects unlock listener before Space is routed to gameplay.
+  await inputKey('m','KeyM',77);
   await space();
   await prompt('LEAVE BUILDING');
   await heardFinal('door-open');
