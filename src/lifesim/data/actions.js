@@ -1,11 +1,11 @@
 // ============================================================
-// LINEAGE — Yearly Energy Actions & Preset Routines
-// Each action costs Energy, grants immediate/end-of-year payoffs,
+// LINEAGE — Seasonal Activities & Preset Routines
+// Each action costs activity points, grants immediate/end-of-year payoffs,
 // and secretly adjusts Strain (positive = wear, negative = recovery)
 // or nextYearBonus!
 // ============================================================
 
-export const ENERGY_ACTIONS = [
+export const ACTIVITIES = [
   // -------------------- BABY (Ages 0 - 4) --------------------
   {
     id: 'baby_explore',
@@ -47,7 +47,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Child'],
     icon: '📖',
     name: 'Hit the Books',
-    cost: 2,
+    cost: 1,
     tag: '+Smarts, Academic progress',
     desc: 'Read ahead in schoolbooks and practice math drills.',
     effects: { smarts: 3 },
@@ -59,7 +59,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Child'],
     icon: '🛝',
     name: 'Neighborhood Play',
-    cost: 2,
+    cost: 1,
     tag: '+Happiness, Social bond',
     desc: 'Ride bikes and invent backyard games until dusk.',
     effects: { happiness: 4, health: 1 },
@@ -71,7 +71,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Child'],
     icon: '⚽',
     name: 'Rec League Sports',
-    cost: 2,
+    cost: 1,
     tag: '+Health, -Strain',
     desc: 'Run drills on the grass field Saturday mornings.',
     effects: { health: 3, looks: 1 },
@@ -82,7 +82,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Child'],
     icon: '🧹',
     name: 'Allowance Chores',
-    cost: 2,
+    cost: 1,
     tag: '+$25, work habit',
     desc: 'Mow lawns, rake leaves, and wash dishes for pocket money.',
     effects: { money: 25, happiness: -1 },
@@ -95,7 +95,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Teen'],
     icon: '📚',
     name: 'Study & Exam Prep',
-    cost: 2,
+    cost: 1,
     tag: '+Smarts, Exam boost',
     desc: 'Review notes at the library for upcoming exams.',
     effects: { smarts: 3 },
@@ -107,7 +107,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Teen'],
     icon: '☕',
     name: 'All-Nighter Cram',
-    cost: 3,
+    cost: 1,
     tag: '++Smarts, Heavy Strain',
     desc: ' Drink way too much coffee and memorize textbooks past 2 AM.',
     effects: { smarts: 6, happiness: -2, health: -1 },
@@ -119,7 +119,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Teen'],
     icon: '🍕',
     name: 'Socialize / Date',
-    cost: 2,
+    cost: 1,
     tag: '+Happiness, Relationships',
     desc: 'Grab late-night pizza, hang out, or go on casual dates.',
     effects: { happiness: 4, looks: 1 },
@@ -131,7 +131,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Teen'],
     icon: '🎉',
     name: 'Wild Weekend Party',
-    cost: 2,
+    cost: 1,
     tag: '++Happiness, +Strain',
     desc: 'Sneak out for loud music and chaotic stories.',
     effects: { happiness: 6, health: -2 },
@@ -143,7 +143,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Teen'],
     icon: '🍔',
     name: 'After-School Shifts',
-    cost: 2,
+    cost: 1,
     tag: '+$240, +Strain',
     desc: 'Clock shifts flipping burgers or stocking shelves.',
     effects: { money: 240, happiness: -1 },
@@ -155,7 +155,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Teen'],
     icon: '🏃',
     name: 'Workout & Conditioning',
-    cost: 2,
+    cost: 1,
     tag: '+Health, +Looks, -Strain',
     desc: 'Hit the track or weight room to blow off steam.',
     effects: { health: 3, looks: 2 },
@@ -168,7 +168,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Adult'],
     icon: '💼',
     name: 'Work Overtime',
-    cost: 3,
+    cost: 1,
     maxPerYear: 3,
     tag: '+$$$, Promotion progress, +Strain',
     desc: 'Take on extra projects and late nights to pad pay and climb the ladder.',
@@ -181,7 +181,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Adult'],
     icon: '🎓',
     name: 'Study & Upskill',
-    cost: 2,
+    cost: 1,
     tag: '+Smarts, Career edge',
     desc: 'Read technical books, take seminars, and sharpen your mind.',
     effects: { smarts: 3 },
@@ -193,7 +193,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Adult'],
     icon: '🥂',
     name: 'Socialize or Date',
-    cost: 2,
+    cost: 1,
     tag: '+Happiness, Relationships',
     desc: 'Host dinner with friends, nurture romance, or meet someone new.',
     effects: { happiness: 4, money: -90 },
@@ -205,7 +205,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Adult'],
     icon: '🏋️',
     name: 'Exercise',
-    cost: 2,
+    cost: 1,
     tag: '+Health, +Looks, -Strain',
     desc: 'Lift weights, swim laps, or run trails to stay sharp and resilient.',
     effects: { health: 3, looks: 2 },
@@ -216,7 +216,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Adult'],
     icon: '🛠️',
     name: 'Side Hustle / Hobby',
-    cost: 2,
+    cost: 1,
     tag: '+$680 & Skill mastery',
     desc: 'Freelance, craft, or build a passion project on evenings and weekends.',
     effects: { money: 680, smarts: 1, happiness: 1 },
@@ -228,7 +228,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Adult'],
     icon: '🍸',
     name: 'Nightlife Binge',
-    cost: 2,
+    cost: 1,
     tag: '++Happiness, -$220, +Strain',
     desc: 'Burn the candle at both ends in crowded bars until sunrise.',
     effects: { happiness: 6, health: -2, money: -220 },
@@ -240,13 +240,12 @@ export const ENERGY_ACTIONS = [
     stages: ['Adult', 'Teen', 'Elder'],
     icon: '🧘',
     name: 'Mindfulness & Breathwork',
-    cost: 2,
+    cost: 1,
     maxPerYear: 2,
-    tag: 'Deep Strain relief, +1 Next Yr Energy',
+    tag: 'Deep Strain relief',
     desc: 'Unplug, quiet your mind, and reset your nervous system.',
     effects: { happiness: 3, health: 1 },
     strain: -15,
-    nextEnergyBonus: 1,
   },
   {
     id: 'vacation',
@@ -256,11 +255,10 @@ export const ENERGY_ACTIONS = [
     cost: 2,
     maxPerYear: 1,
     minMoney: 900,
-    tag: '-$900, Huge Recovery, +1 Next Yr Energy',
+    tag: '-$900, Huge Recovery',
     desc: 'Step away from everything for two sun-drenched weeks.',
     effects: { money: -900, happiness: 7, health: 2 },
     strain: -22,
-    nextEnergyBonus: 1,
   },
 
   // -------------------- ELDER (Ages 65+) --------------------
@@ -269,7 +267,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Elder'],
     icon: '🚶',
     name: 'Morning Walks & Tai Chi',
-    cost: 2,
+    cost: 1,
     tag: '+Health, -Strain',
     desc: 'Keep joints limber and lungs clear in the morning air.',
     effects: { health: 4, happiness: 2 },
@@ -280,7 +278,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Elder'],
     icon: '🍲',
     name: 'Host Family & Friends',
-    cost: 2,
+    cost: 1,
     tag: '+Happiness, Bonds',
     desc: 'Cook big Sunday pots and pass down stories around the table.',
     effects: { happiness: 5, money: -80 },
@@ -292,7 +290,7 @@ export const ENERGY_ACTIONS = [
     stages: ['Elder'],
     icon: '🎨',
     name: 'Craft, Consulting & Memoirs',
-    cost: 2,
+    cost: 1,
     tag: '+Smarts, +$380',
     desc: 'Woodworking, light consulting, or writing down family history.',
     effects: { smarts: 3, happiness: 2, money: 380 },
@@ -307,7 +305,7 @@ export const ENERGY_ACTIONS = [
     icon: '🛋️',
     name: 'Rest & Unwind',
     cost: 1,
-    tag: '-Strain, +Happiness (Unspent energy auto-rests!)',
+    tag: '-Strain, +Happiness',
     desc: 'Slow down, sleep in, and let your body and mind recover.',
     effects: { happiness: 2, health: 1 },
     strain: -9,
@@ -325,7 +323,7 @@ export const PRESET_ROUTINES = {
     },
     {
       id: 'balanced',
-      name: '⚖️ Balanced Year',
+      name: '⚖️ Balanced Season',
       desc: 'Overtime, exercise, socialize, and study — sustainable growth',
       seq: ['work_overtime', 'exercise', 'socialize', 'study', 'rest'],
     },
@@ -368,11 +366,13 @@ export const PRESET_ROUTINES = {
   ],
 };
 
+const activityById = new Map(ACTIVITIES.map(activity => [activity.id, activity]));
+
 export function getActionById(id) {
-  return ENERGY_ACTIONS.find(a => a.id === id) || null;
+  return activityById.get(id) || null;
 }
 
 export function getActionsForCharacter(c) {
   if (!c) return [];
-  return ENERGY_ACTIONS.filter(a => a.stages.includes(c.stage));
+  return ACTIVITIES.filter(a => a.stages.includes(c.stage));
 }

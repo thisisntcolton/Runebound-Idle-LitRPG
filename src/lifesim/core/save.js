@@ -1,4 +1,6 @@
-import {migrateProgression} from '../systems/paths.js';
+import { initializeCalendar } from './calendar.js';
+import { eventById } from '../systems/events.js';
+import { migrateCommitments } from '../systems/commitments.js';
 import { initLife } from '../systems/life.js';
 // ============================================================
 // LINEAGE — Isolated Local Save / Export / Import
@@ -8,21 +10,47 @@ import { state, replaceState, defaultState, SAVE_VERSION } from './state.js';
 
 export const LS_SAVE_KEY = 'lifesim-save-v1';
 
+let storedSnapshot;
+
+export const LEGACY_BACKUP_KEY = 'lifesim-save-v1-before-v5';
+
+function backUpLegacy(raw, parsed) {
+  if ((parsed.version || 0) < SAVE_VERSION && !localStorage.getItem(LEGACY_BACKUP_KEY)) {
+    localStorage.setItem(LEGACY_BACKUP_KEY, raw);
+  }
+}
+
+export function isSaveCurrent() {
+  try {
+    return storedSnapshot === undefined || localStorage.getItem(LS_SAVE_KEY) === storedSnapshot;
+  } catch {
+    return false;
+  }
+}
+
 export function saveGame() {
   try {
+    if (!isSaveCurrent()) return false;
     state.lastSeen = Date.now();
-    localStorage.setItem(LS_SAVE_KEY, JSON.stringify(state));
+    const raw = JSON.stringify(state);
+    localStorage.setItem(LS_SAVE_KEY, raw);
+    storedSnapshot = raw;
+    return true;
   } catch (err) {
     console.warn('[Lineage] save failed:', err);
+    return false;
   }
 }
 
 export function loadGame() {
   try {
     const raw = localStorage.getItem(LS_SAVE_KEY);
+    storedSnapshot = raw;
     if (!raw) return false;
     const parsed = JSON.parse(raw);
+    backUpLegacy(raw, parsed);
     replaceState(migrateSave(parsed));
+    if ((parsed.version || 0) < SAVE_VERSION) saveGame();
     return true;
   } catch (err) {
     console.warn('[Lineage] load failed, starting fresh:', err);
@@ -31,6 +59,9 @@ export function loadGame() {
 }
 
 export function migrateSave(data) {
+  if (!data || !['create', 'live', 'dead'].includes(data.mode)
+      || (data.version || 0) > SAVE_VERSION) throw new Error('Unsupported Lineage save');
+  data = structuredClone(data);
   const base = defaultState();
   const merged = {
     ...base,
@@ -42,9 +73,10 @@ export function migrateSave(data) {
   if (merged.character) {
     const c = merged.character;
     c.strain = Number.isFinite(c.strain) ? c.strain : 0;
-    c.nextEnergyBonus = Number.isFinite(c.nextEnergyBonus) ? c.nextEnergyBonus : 0;
-    c.energyMax = Number.isFinite(c.energyMax) ? c.energyMax : (c.age <= 4 ? 3 : c.age <= 12 ? 6 : 10);
-    c.energy = Number.isFinite(c.energy) ? c.energy : c.energyMax;
+    initializeCalendar(c, (data.version || 0) < SAVE_VERSION);
+    for (const id of [...merged.recentEvents, ...Object.keys(merged.seenOnce)]) {
+      c.eventHistory[id] ??= { count: 1, last: -100 };
+    }
     c.yearActions = Array.isArray(c.yearActions) ? c.yearActions : [];
     c.lastRoutine = Array.isArray(c.lastRoutine) ? c.lastRoutine : [];
     c.progress = {
@@ -56,7 +88,11 @@ export function migrateSave(data) {
       ...(c.progress || {}),
     };
   }
-  if(merged.character) {initLife(merged.character);migrateProgression(merged.character);}
+  if (merged.character) {
+    initLife(merged.character, true);
+    merged.pendingEvents = merged.pendingEvents.filter(id => eventById(id));
+    migrateCommitments(merged.character);
+  }
   return merged;
 }
 
@@ -68,8 +104,15 @@ export function importSaveString(str) {
   try {
     const parsed = JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
     if (!parsed || typeof parsed !== 'object' || !parsed.mode) return false;
-    replaceState(migrateSave(parsed));
-    saveGame();
+    const migrated = migrateSave(parsed);
+    const current = localStorage.getItem(LS_SAVE_KEY);
+    if (current) backUpLegacy(current, JSON.parse(current));
+    backUpLegacy(JSON.stringify(parsed), parsed);
+    if (!isSaveCurrent()) return false;
+    const raw = JSON.stringify(migrated);
+    localStorage.setItem(LS_SAVE_KEY, raw);
+    storedSnapshot = raw;
+    replaceState(migrated);
     return true;
   } catch {
     return false;
@@ -78,5 +121,6 @@ export function importSaveString(str) {
 
 export function resetAllData() {
   localStorage.removeItem(LS_SAVE_KEY);
+  storedSnapshot = null;
   replaceState(defaultState());
 }

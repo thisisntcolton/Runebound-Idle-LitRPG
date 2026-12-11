@@ -1,6 +1,6 @@
 // ============================================================
 // LINEAGE — Starting Traits, Family Backgrounds & Name Pools
-// Traits modify starting stats, yearly drift, AND the Energy & Strain pool!
+// Traits modify starting stats, yearly drift, and stress!
 // ============================================================
 
 export const FIRST_NAMES = [
@@ -23,10 +23,9 @@ export const TRAITS = [
     passive: {
       incomeMult: 1.18,
       happyBaseline: -5,
-      energyBonus: 1,
       strainGainMult: 1.28,
     },
-    effectsSummary: '+1 Max Energy · +18% Adult Income · Builds Strain 28% faster · -5 Happiness baseline',
+    effectsSummary: '+18% Adult Income · Builds Strain 28% faster · -5 Happiness baseline',
   },
   {
     id: 'laid_back',
@@ -35,11 +34,10 @@ export const TRAITS = [
     mods: { happiness: 5 },
     passive: {
       happyBaseline: 5,
-      energyBonus: -1,
       strainGainMult: 0.75,
       strainRecoveryMult: 1.40,
     },
-    effectsSummary: '-1 Max Energy cap · Recovers Strain 40% faster & builds 25% less · +5 Happiness baseline',
+    effectsSummary: 'Recovers Strain 40% faster & builds 25% less · +5 Happiness baseline',
   },
   {
     id: 'curious',
@@ -54,8 +52,8 @@ export const TRAITS = [
     name: '🥊 Scrappy',
     desc: 'Tough constitution and stubborn grit.',
     mods: { health: 7 },
-    passive: { healthLossMult: 0.75, riskBonus: 0.06, energyBonus: 1 },
-    effectsSummary: '+1 Max Energy · +7 Starting Health · -25% Health loss · +6% risky odds',
+    passive: { healthLossMult: 0.75, riskBonus: 0.06 },
+    effectsSummary: '+7 Starting Health · -25% Health loss · +6% risky odds',
   },
   {
     id: 'sunny',
@@ -94,8 +92,8 @@ export const TRAITS = [
     name: '🥀 Delicate',
     desc: 'Catches every winter cold, yet deeply observant.',
     mods: { health: -8, smarts: 6 },
-    passive: { healthLossMult: 1.2, smartsGainMult: 1.15, energyBonus: -1 },
-    effectsSummary: '-1 Max Energy · -8 Health, +6 Smarts · +20% Health loss · +15% Smarts gains',
+    passive: { healthLossMult: 1.2, smartsGainMult: 1.15 },
+    effectsSummary: '-8 Health, +6 Smarts · +20% Health loss · +15% Smarts gains',
   },
   {"id": "disciplined", "name": "Disciplined", "desc": "Disciplined temperament.", "mods": {}, "passive": {"smartsGainMult": 1.15, "strainRecoveryMult": 0.9}, "effectsSummary": "smartsGainMult: 1.15 \u00b7 strainRecoveryMult: 0.9"},
   {"id": "creative", "name": "Creative", "desc": "Creative temperament.", "mods": {}, "passive": {"happyBaseline": 4, "strainGainMult": 1.1}, "effectsSummary": "happyBaseline: 4 \u00b7 strainGainMult: 1.1"},

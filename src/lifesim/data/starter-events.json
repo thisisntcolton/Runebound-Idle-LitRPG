@@ -1,0 +1,1484 @@
+[
+  {
+    "id": "lwl_0001",
+    "stages": [
+      "Child"
+    ],
+    "minAge": 5,
+    "maxAge": 12,
+    "once": true,
+    "title": "A borrowed bicycle",
+    "prompt": "A neighbor offers you a bicycle that needs repairs.",
+    "choices": [
+      {
+        "label": "Learn to repair it",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0001_pursued",
+        "log": "A borrowed bicycle: Learn to repair it."
+      },
+      {
+        "label": "Ask an adult for help",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A borrowed bicycle: Ask an adult for help."
+      }
+    ],
+    "category": "childhood"
+  },
+  {
+    "id": "lwl_0002",
+    "stages": [
+      "Child"
+    ],
+    "minAge": 5,
+    "maxAge": 12,
+    "once": true,
+    "title": "The lost lunchbox",
+    "prompt": "You find a lunchbox with a name you recognize.",
+    "choices": [
+      {
+        "label": "Return it personally",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0002_pursued",
+        "log": "The lost lunchbox: Return it personally."
+      },
+      {
+        "label": "Hand it to the school office",
+        "effects": {
+          "smarts": 2
+        },
+        "log": "The lost lunchbox: Hand it to the school office."
+      }
+    ],
+    "category": "childhood"
+  },
+  {
+    "id": "lwl_0003",
+    "stages": [
+      "Child"
+    ],
+    "minAge": 5,
+    "maxAge": 12,
+    "once": true,
+    "title": "A backyard garden",
+    "prompt": "Someone offers you a patch of soil to grow vegetables.",
+    "choices": [
+      {
+        "label": "Plant and tend it",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0003_pursued",
+        "log": "A backyard garden: Plant and tend it."
+      },
+      {
+        "label": "Spend the afternoon playing instead",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A backyard garden: Spend the afternoon playing instead."
+      }
+    ],
+    "category": "childhood"
+  },
+  {
+    "id": "lwl_0004",
+    "stages": [
+      "Child"
+    ],
+    "minAge": 5,
+    "maxAge": 12,
+    "once": true,
+    "title": "The new neighbor",
+    "prompt": "A child moves in next door and seems lonely.",
+    "choices": [
+      {
+        "label": "Invite them to play",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0004_pursued",
+        "log": "The new neighbor: Invite them to play."
+      },
+      {
+        "label": "Give them space",
+        "effects": {
+          "strain": -2
+        },
+        "log": "The new neighbor: Give them space."
+      }
+    ],
+    "category": "childhood"
+  },
+  {
+    "id": "lwl_0005",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "A difficult subject",
+    "prompt": "Your latest assignment exposes a gap in your understanding.",
+    "choices": [
+      {
+        "label": "Ask for tutoring",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0005_pursued",
+        "log": "A difficult subject: Ask for tutoring."
+      },
+      {
+        "label": "Work through practice problems alone",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A difficult subject: Work through practice problems alone."
+      }
+    ],
+    "category": "education"
+  },
+  {
+    "id": "lwl_0006",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "The science exhibition",
+    "prompt": "Your school invites students to demonstrate a project.",
+    "choices": [
+      {
+        "label": "Build an experiment",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0006_pursued",
+        "log": "The science exhibition: Build an experiment."
+      },
+      {
+        "label": "Help organize the exhibition",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "The science exhibition: Help organize the exhibition."
+      }
+    ],
+    "category": "education"
+  },
+  {
+    "id": "lwl_0007",
+    "stages": [
+      "Adult"
+    ],
+    "minAge": 18,
+    "maxAge": 40,
+    "once": true,
+    "title": "Evening classes",
+    "prompt": "A local school offers a course outside your normal schedule.",
+    "choices": [
+      {
+        "label": "Enroll in the course",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0007_pursued",
+        "log": "Evening classes: Enroll in the course."
+      },
+      {
+        "label": "Study independently",
+        "effects": {
+          "strain": -2
+        },
+        "log": "Evening classes: Study independently."
+      }
+    ],
+    "category": "education"
+  },
+  {
+    "id": "lwl_0008",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "A scholarship essay",
+    "prompt": "A scholarship committee asks what you hope to accomplish.",
+    "choices": [
+      {
+        "label": "Write a personal essay",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0008_pursued",
+        "log": "A scholarship essay: Write a personal essay."
+      },
+      {
+        "label": "Ask a teacher to review a draft",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A scholarship essay: Ask a teacher to review a draft."
+      }
+    ],
+    "category": "education"
+  },
+  {
+    "id": "lwl_0009",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "A changing friendship",
+    "prompt": "A longtime friend starts spending time with a different group.",
+    "choices": [
+      {
+        "label": "Talk about the change",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0009_pursued",
+        "log": "A changing friendship: Talk about the change."
+      },
+      {
+        "label": "Make new friends",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A changing friendship: Make new friends."
+      }
+    ],
+    "category": "teenage"
+  },
+  {
+    "id": "lwl_0010",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "The school performance",
+    "prompt": "A student production needs another volunteer.",
+    "choices": [
+      {
+        "label": "Try performing",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0010_pursued",
+        "log": "The school performance: Try performing."
+      },
+      {
+        "label": "Help backstage",
+        "effects": {
+          "smarts": 2
+        },
+        "log": "The school performance: Help backstage."
+      }
+    ],
+    "category": "teenage"
+  },
+  {
+    "id": "lwl_0011",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "Peer pressure",
+    "prompt": "A group wants you to break a school rule to prove yourself.",
+    "choices": [
+      {
+        "label": "Refuse openly",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0011_pursued",
+        "log": "Peer pressure: Refuse openly."
+      },
+      {
+        "label": "Leave quietly",
+        "effects": {
+          "strain": -2
+        },
+        "log": "Peer pressure: Leave quietly."
+      }
+    ],
+    "category": "teenage"
+  },
+  {
+    "id": "lwl_0012",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "First earnings",
+    "prompt": "A neighbor offers a small paid chore.",
+    "choices": [
+      {
+        "label": "Accept the chore",
+        "effects": {
+          "money": 20
+        },
+        "setFlag": "lwl_0012_pursued",
+        "log": "First earnings: Accept the chore."
+      },
+      {
+        "label": "Keep the weekend free",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "First earnings: Keep the weekend free."
+      }
+    ],
+    "category": "teenage"
+  },
+  {
+    "id": "lwl_0013",
+    "stages": [
+      "Adult"
+    ],
+    "minAge": 18,
+    "maxAge": 64,
+    "once": true,
+    "title": "A difficult interview",
+    "prompt": "An employer asks you to explain a mistake you learned from.",
+    "choices": [
+      {
+        "label": "Describe the mistake honestly",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0013_pursued",
+        "log": "A difficult interview: Describe the mistake honestly."
+      },
+      {
+        "label": "Focus on how you improved",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A difficult interview: Focus on how you improved."
+      }
+    ],
+    "category": "careers"
+  },
+  {
+    "id": "lwl_0014",
+    "stages": [
+      "Adult"
+    ],
+    "minAge": 18,
+    "maxAge": 64,
+    "once": true,
+    "title": "A professional workshop",
+    "prompt": "A community organization offers training in a useful workplace skill.",
+    "choices": [
+      {
+        "label": "Attend the workshop",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0014_pursued",
+        "log": "A professional workshop: Attend the workshop."
+      },
+      {
+        "label": "Practice the skill at home",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A professional workshop: Practice the skill at home."
+      }
+    ],
+    "category": "careers"
+  },
+  {
+    "id": "lwl_0015",
+    "stages": [
+      "Adult"
+    ],
+    "minAge": 18,
+    "maxAge": 64,
+    "once": true,
+    "title": "A career crossroads",
+    "prompt": "You notice a field of work you have never considered before.",
+    "choices": [
+      {
+        "label": "Research entry requirements",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0015_pursued",
+        "log": "A career crossroads: Research entry requirements."
+      },
+      {
+        "label": "Talk to someone in the field",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A career crossroads: Talk to someone in the field."
+      }
+    ],
+    "category": "careers"
+  },
+  {
+    "id": "lwl_0016",
+    "stages": [
+      "Adult"
+    ],
+    "minAge": 18,
+    "maxAge": 64,
+    "once": true,
+    "title": "The networking invitation",
+    "prompt": "A local professional group invites newcomers to a meeting.",
+    "choices": [
+      {
+        "label": "Introduce yourself to several people",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0016_pursued",
+        "log": "The networking invitation: Introduce yourself to several people."
+      },
+      {
+        "label": "Listen and learn quietly",
+        "effects": {
+          "smarts": 2
+        },
+        "log": "The networking invitation: Listen and learn quietly."
+      }
+    ],
+    "category": "careers"
+  },
+  {
+    "id": "lwl_0017",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A chance introduction",
+    "prompt": "Someone at a community gathering strikes up a conversation.",
+    "choices": [
+      {
+        "label": "Ask about their interests",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0017_pursued",
+        "log": "A chance introduction: Ask about their interests."
+      },
+      {
+        "label": "Keep the conversation brief",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A chance introduction: Keep the conversation brief."
+      }
+    ],
+    "category": "relationships"
+  },
+  {
+    "id": "lwl_0018",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "An old acquaintance",
+    "prompt": "Someone you once knew sends a friendly message.",
+    "choices": [
+      {
+        "label": "Arrange a catch-up",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0018_pursued",
+        "log": "An old acquaintance: Arrange a catch-up."
+      },
+      {
+        "label": "Reply with a short note",
+        "effects": {
+          "strain": -2
+        },
+        "log": "An old acquaintance: Reply with a short note."
+      }
+    ],
+    "category": "relationships"
+  },
+  {
+    "id": "lwl_0019",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "A misunderstanding",
+    "prompt": "A peer misinterprets something you said.",
+    "choices": [
+      {
+        "label": "Explain what you meant",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0019_pursued",
+        "log": "A misunderstanding: Explain what you meant."
+      },
+      {
+        "label": "Give them time to cool off",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A misunderstanding: Give them time to cool off."
+      }
+    ],
+    "category": "relationships"
+  },
+  {
+    "id": "lwl_0020",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "An invitation for coffee",
+    "prompt": "An acquaintance invites you to spend time together.",
+    "choices": [
+      {
+        "label": "Accept the invitation",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0020_pursued",
+        "log": "An invitation for coffee: Accept the invitation."
+      },
+      {
+        "label": "Politely decline",
+        "effects": {
+          "strain": -2
+        },
+        "log": "An invitation for coffee: Politely decline."
+      }
+    ],
+    "category": "relationships"
+  },
+  {
+    "id": "lwl_0021",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "Family stories",
+    "prompt": "A relative offers to share stories about earlier generations.",
+    "choices": [
+      {
+        "label": "Record the stories with permission",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0021_pursued",
+        "log": "Family stories: Record the stories with permission."
+      },
+      {
+        "label": "Listen without recording",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "Family stories: Listen without recording."
+      }
+    ],
+    "category": "family"
+  },
+  {
+    "id": "lwl_0022",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A family gathering",
+    "prompt": "Relatives are discussing plans for a reunion.",
+    "choices": [
+      {
+        "label": "Offer to help organize",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0022_pursued",
+        "log": "A family gathering: Offer to help organize."
+      },
+      {
+        "label": "Attend without organizing",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A family gathering: Attend without organizing."
+      }
+    ],
+    "category": "family"
+  },
+  {
+    "id": "lwl_0023",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A treasured recipe",
+    "prompt": "A relative offers to teach you a family recipe.",
+    "choices": [
+      {
+        "label": "Learn it together",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0023_pursued",
+        "log": "A treasured recipe: Learn it together."
+      },
+      {
+        "label": "Ask for a written copy",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A treasured recipe: Ask for a written copy."
+      }
+    ],
+    "category": "family"
+  },
+  {
+    "id": "lwl_0024",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A difficult boundary",
+    "prompt": "A relative asks for more of your time than you can spare.",
+    "choices": [
+      {
+        "label": "Explain your limits",
+        "effects": {
+          "strain": -2
+        },
+        "setFlag": "lwl_0024_pursued",
+        "log": "A difficult boundary: Explain your limits."
+      },
+      {
+        "label": "Offer a smaller commitment",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A difficult boundary: Offer a smaller commitment."
+      }
+    ],
+    "category": "family"
+  },
+  {
+    "id": "lwl_0025",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A suspicious offer",
+    "prompt": "A stranger offers unusually easy money for a questionable favor.",
+    "choices": [
+      {
+        "label": "Decline and leave",
+        "effects": {
+          "strain": -2
+        },
+        "setFlag": "lwl_0025_pursued",
+        "log": "A suspicious offer: Decline and leave."
+      },
+      {
+        "label": "Report the suspicious approach",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A suspicious offer: Report the suspicious approach."
+      }
+    ],
+    "category": "crime"
+  },
+  {
+    "id": "lwl_0026",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A missing wallet",
+    "prompt": "You discover that your wallet is missing after a public outing.",
+    "choices": [
+      {
+        "label": "Report the loss",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0026_pursued",
+        "log": "A missing wallet: Report the loss."
+      },
+      {
+        "label": "Retrace your steps",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A missing wallet: Retrace your steps."
+      }
+    ],
+    "category": "crime"
+  },
+  {
+    "id": "lwl_0027",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A misleading message",
+    "prompt": "A message demands payment for a debt you do not recognize.",
+    "choices": [
+      {
+        "label": "Verify through official channels",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0027_pursued",
+        "log": "A misleading message: Verify through official channels."
+      },
+      {
+        "label": "Seek consumer assistance",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A misleading message: Seek consumer assistance."
+      }
+    ],
+    "category": "crime"
+  },
+  {
+    "id": "lwl_0028",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "A damaged window",
+    "prompt": "You witness someone damaging public property.",
+    "choices": [
+      {
+        "label": "Tell a trusted adult",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0028_pursued",
+        "log": "A damaged window: Tell a trusted adult."
+      },
+      {
+        "label": "Avoid confrontation and leave",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A damaged window: Avoid confrontation and leave."
+      }
+    ],
+    "category": "crime"
+  },
+  {
+    "id": "lwl_0029",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A routine checkup",
+    "prompt": "A clinic offers an appointment for preventive care.",
+    "choices": [
+      {
+        "label": "Schedule a visit",
+        "effects": {
+          "health": 3
+        },
+        "setFlag": "lwl_0029_pursued",
+        "log": "A routine checkup: Schedule a visit."
+      },
+      {
+        "label": "Review your health habits",
+        "effects": {
+          "smarts": 2
+        },
+        "log": "A routine checkup: Review your health habits."
+      }
+    ],
+    "category": "health"
+  },
+  {
+    "id": "lwl_0030",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "Poor sleep",
+    "prompt": "Several restless nights leave you feeling tired.",
+    "choices": [
+      {
+        "label": "Establish a bedtime routine",
+        "effects": {
+          "health": 3
+        },
+        "setFlag": "lwl_0030_pursued",
+        "log": "Poor sleep: Establish a bedtime routine."
+      },
+      {
+        "label": "Reduce evening commitments",
+        "effects": {
+          "strain": -2
+        },
+        "log": "Poor sleep: Reduce evening commitments."
+      }
+    ],
+    "category": "health"
+  },
+  {
+    "id": "lwl_0031",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A walking group",
+    "prompt": "A local group invites beginners to join regular walks.",
+    "choices": [
+      {
+        "label": "Join the group",
+        "effects": {
+          "health": 3
+        },
+        "setFlag": "lwl_0031_pursued",
+        "log": "A walking group: Join the group."
+      },
+      {
+        "label": "Walk independently",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A walking group: Walk independently."
+      }
+    ],
+    "category": "health"
+  },
+  {
+    "id": "lwl_0032",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "An overwhelming week",
+    "prompt": "Your commitments leave you feeling exhausted.",
+    "choices": [
+      {
+        "label": "Ask for support",
+        "effects": {
+          "strain": -2
+        },
+        "setFlag": "lwl_0032_pursued",
+        "log": "An overwhelming week: Ask for support."
+      },
+      {
+        "label": "Set aside time to recover",
+        "effects": {
+          "health": 2
+        },
+        "log": "An overwhelming week: Set aside time to recover."
+      }
+    ],
+    "category": "health"
+  },
+  {
+    "id": "lwl_0033",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "An unexpected refund",
+    "prompt": "A small refund arrives from an earlier purchase.",
+    "choices": [
+      {
+        "label": "Save the money",
+        "effects": {
+          "money": 20
+        },
+        "setFlag": "lwl_0033_pursued",
+        "log": "An unexpected refund: Save the money."
+      },
+      {
+        "label": "Use it for everyday needs",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "An unexpected refund: Use it for everyday needs."
+      }
+    ],
+    "category": "finances"
+  },
+  {
+    "id": "lwl_0034",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A budgeting workshop",
+    "prompt": "A free workshop explains household budgeting.",
+    "choices": [
+      {
+        "label": "Attend and make a plan",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0034_pursued",
+        "log": "A budgeting workshop: Attend and make a plan."
+      },
+      {
+        "label": "Review your own spending",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A budgeting workshop: Review your own spending."
+      }
+    ],
+    "category": "finances"
+  },
+  {
+    "id": "lwl_0035",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A tempting sale",
+    "prompt": "A shop advertises a discount on something you do not need.",
+    "choices": [
+      {
+        "label": "Walk away",
+        "effects": {
+          "strain": -2
+        },
+        "setFlag": "lwl_0035_pursued",
+        "log": "A tempting sale: Walk away."
+      },
+      {
+        "label": "Compare prices before deciding",
+        "effects": {
+          "smarts": 2
+        },
+        "log": "A tempting sale: Compare prices before deciding."
+      }
+    ],
+    "category": "finances"
+  },
+  {
+    "id": "lwl_0036",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A financial record cleanup",
+    "prompt": "Your paperwork has become difficult to navigate.",
+    "choices": [
+      {
+        "label": "Organize your records",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0036_pursued",
+        "log": "A financial record cleanup: Organize your records."
+      },
+      {
+        "label": "Create a simpler tracking system",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A financial record cleanup: Create a simpler tracking system."
+      }
+    ],
+    "category": "finances"
+  },
+  {
+    "id": "lwl_0037",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A community choir",
+    "prompt": "A choir welcomes people without performance experience.",
+    "choices": [
+      {
+        "label": "Attend a rehearsal",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0037_pursued",
+        "log": "A community choir: Attend a rehearsal."
+      },
+      {
+        "label": "Listen to a concert",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A community choir: Listen to a concert."
+      }
+    ],
+    "category": "hobbies"
+  },
+  {
+    "id": "lwl_0038",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A library challenge",
+    "prompt": "The library invites readers to explore unfamiliar genres.",
+    "choices": [
+      {
+        "label": "Join the challenge",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0038_pursued",
+        "log": "A library challenge: Join the challenge."
+      },
+      {
+        "label": "Choose a favorite genre",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A library challenge: Choose a favorite genre."
+      }
+    ],
+    "category": "hobbies",
+    "trigger": "player",
+    "pointCost": 1,
+    "actionLabel": "Take the library challenge"
+  },
+  {
+    "id": "lwl_0039",
+    "stages": [
+      "Teen"
+    ],
+    "minAge": 13,
+    "maxAge": 17,
+    "once": true,
+    "title": "A photography walk",
+    "prompt": "A community group plans a photography outing.",
+    "choices": [
+      {
+        "label": "Try taking photographs",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0039_pursued",
+        "log": "A photography walk: Try taking photographs."
+      },
+      {
+        "label": "Help choose interesting locations",
+        "effects": {
+          "smarts": 2
+        },
+        "log": "A photography walk: Help choose interesting locations."
+      }
+    ],
+    "category": "hobbies"
+  },
+  {
+    "id": "lwl_0040",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A repair cafe",
+    "prompt": "Volunteers teach people to repair everyday objects.",
+    "choices": [
+      {
+        "label": "Learn a repair skill",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0040_pursued",
+        "log": "A repair cafe: Learn a repair skill."
+      },
+      {
+        "label": "Help welcome visitors",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A repair cafe: Help welcome visitors."
+      }
+    ],
+    "category": "hobbies"
+  },
+  {
+    "id": "lwl_0041",
+    "stages": [
+      "Elder"
+    ],
+    "minAge": 65,
+    "maxAge": 100,
+    "once": true,
+    "title": "A new routine",
+    "prompt": "You consider how to spend your mornings as you grow older.",
+    "choices": [
+      {
+        "label": "Build a gentle exercise routine",
+        "effects": {
+          "health": 3
+        },
+        "setFlag": "lwl_0041_pursued",
+        "log": "A new routine: Build a gentle exercise routine."
+      },
+      {
+        "label": "Make time for a creative hobby",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A new routine: Make time for a creative hobby."
+      }
+    ],
+    "category": "retirement"
+  },
+  {
+    "id": "lwl_0042",
+    "stages": [
+      "Elder"
+    ],
+    "minAge": 65,
+    "maxAge": 100,
+    "once": true,
+    "title": "Passing on knowledge",
+    "prompt": "A younger person asks to learn a skill you have practiced.",
+    "choices": [
+      {
+        "label": "Teach them in person",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0042_pursued",
+        "log": "Passing on knowledge: Teach them in person."
+      },
+      {
+        "label": "Write down useful lessons",
+        "effects": {
+          "smarts": 2
+        },
+        "log": "Passing on knowledge: Write down useful lessons."
+      }
+    ],
+    "category": "retirement"
+  },
+  {
+    "id": "lwl_0043",
+    "stages": [
+      "Elder"
+    ],
+    "minAge": 65,
+    "maxAge": 100,
+    "once": true,
+    "title": "A neighborhood project",
+    "prompt": "Volunteers are improving a shared public space.",
+    "choices": [
+      {
+        "label": "Join at your own pace",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0043_pursued",
+        "log": "A neighborhood project: Join at your own pace."
+      },
+      {
+        "label": "Offer advice from experience",
+        "effects": {
+          "smarts": 2
+        },
+        "log": "A neighborhood project: Offer advice from experience."
+      }
+    ],
+    "category": "retirement"
+  },
+  {
+    "id": "lwl_0044",
+    "stages": [
+      "Elder"
+    ],
+    "minAge": 65,
+    "maxAge": 100,
+    "once": true,
+    "title": "Sorting keepsakes",
+    "prompt": "A collection of old belongings brings back memories.",
+    "choices": [
+      {
+        "label": "Create a memory album",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0044_pursued",
+        "log": "Sorting keepsakes: Create a memory album."
+      },
+      {
+        "label": "Give meaningful items to loved ones",
+        "effects": {
+          "strain": -2
+        },
+        "log": "Sorting keepsakes: Give meaningful items to loved ones."
+      }
+    ],
+    "category": "retirement"
+  },
+  {
+    "id": "lwl_0045",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A sudden power outage",
+    "prompt": "Your neighborhood loses power for the evening.",
+    "choices": [
+      {
+        "label": "Check on neighbors",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0045_pursued",
+        "log": "A sudden power outage: Check on neighbors."
+      },
+      {
+        "label": "Make a quiet evening of it",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A sudden power outage: Make a quiet evening of it."
+      }
+    ],
+    "category": "unexpected"
+  },
+  {
+    "id": "lwl_0046",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A cancelled journey",
+    "prompt": "A planned trip is cancelled at short notice.",
+    "choices": [
+      {
+        "label": "Explore somewhere nearby",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0046_pursued",
+        "log": "A cancelled journey: Explore somewhere nearby."
+      },
+      {
+        "label": "Enjoy the free time at home",
+        "effects": {
+          "strain": -2
+        },
+        "log": "A cancelled journey: Enjoy the free time at home."
+      }
+    ],
+    "category": "unexpected"
+  },
+  {
+    "id": "lwl_0047",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "minAge": 18,
+    "maxAge": 85,
+    "once": true,
+    "title": "A found photograph",
+    "prompt": "An old photograph turns up among donated books.",
+    "choices": [
+      {
+        "label": "Try to locate its owner",
+        "effects": {
+          "smarts": 3
+        },
+        "setFlag": "lwl_0047_pursued",
+        "log": "A found photograph: Try to locate its owner.",
+        "schedule": {
+          "id": "lwl_photo_returned",
+          "after": 2
+        }
+      },
+      {
+        "label": "Leave it with the shop staff",
+        "effects": {
+          "happiness": 2
+        },
+        "log": "A found photograph: Leave it with the shop staff."
+      }
+    ],
+    "category": "unexpected"
+  },
+  {
+    "id": "lwl_0048",
+    "stages": [
+      "Child"
+    ],
+    "minAge": 5,
+    "maxAge": 12,
+    "once": true,
+    "title": "A surprise snow day",
+    "prompt": "School closes because of the weather.",
+    "choices": [
+      {
+        "label": "Play outside safely",
+        "effects": {
+          "happiness": 3
+        },
+        "setFlag": "lwl_0048_pursued",
+        "log": "A surprise snow day: Play outside safely."
+      },
+      {
+        "label": "Spend the day reading",
+        "effects": {
+          "smarts": 2
+        },
+        "log": "A surprise snow day: Spend the day reading."
+      }
+    ],
+    "category": "unexpected",
+    "seasons": [
+      "Winter"
+    ]
+  },
+  {
+    "id": "lwl_photo_returned",
+    "trigger": "scheduled",
+    "once": true,
+    "reqFlag": "lwl_0047_pursued",
+    "title": "A photograph comes home",
+    "prompt": "The family recognized the photograph and invited you to hear the story behind it.",
+    "choices": [
+      {
+        "label": "Listen to their story",
+        "effects": {
+          "happiness": 3
+        },
+        "log": "Heard the story behind the photograph I returned."
+      },
+      {
+        "label": "Send a note",
+        "effects": {
+          "happiness": 1
+        },
+        "log": "Sent a note to the family after returning their photograph."
+      }
+    ]
+  },
+  {
+    "id": "lineage_market_wallet",
+    "stages": [
+      "Adult",
+      "Elder"
+    ],
+    "once": true,
+    "weight": 0.4,
+    "requirements": {
+      "minMoney": 250
+    },
+    "title": "A wallet gone missing",
+    "prompt": "You reach for your wallet after a crowded market trip and find an empty pocket. Replacing your cards will cost $45.",
+    "choices": [
+      {
+        "label": "Report it and replace the cards",
+        "effects": {
+          "money": -45
+        },
+        "setFlag": "market_wallet_reported",
+        "log": "Reported a missing wallet and paid $45 to replace the cards."
+      },
+      {
+        "label": "Replace the cards and ask the market to watch for it",
+        "effects": {
+          "money": -45,
+          "happiness": -2
+        },
+        "setFlag": "market_wallet_missing",
+        "log": "Paid $45 to replace the cards in a wallet lost at the market."
+      }
+    ]
+  }
+]

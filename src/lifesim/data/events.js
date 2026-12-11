@@ -817,16 +817,16 @@ export const LIFE_EVENTS = [
     choices: [
       {
         label: 'Take out loans for university',
-        hint: '-$4,500, +Smarts, higher future pay',
-        effects: { money: -4500, smarts: 9, happiness: 2 },
-        setFlag: 'degree',
+        hint: 'Four-year computing degree, paid through student loans',
+        effects: { smarts: 9, happiness: 2 },
+        startCommitment: 'degree:computing',
         log: 'Enrolled in university, betting on higher earnings down the road.',
       },
       {
         label: 'Apprentice in a skilled trade right away',
-        hint: '+$2,200, +Health, steady pay',
+        hint: 'Two years of trade school and a $2,200 stipend',
         effects: { money: 2200, smarts: 4, health: 3 },
-        setFlag: 'trade_cert',
+        startCommitment: 'degree:trade',
         log: 'Started a paid trade apprenticeship right out of school.',
       },
       {

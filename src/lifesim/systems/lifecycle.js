@@ -1,22 +1,12 @@
 import { startEncounter } from './dialogue.js';
 import {paths,netWorth,refreshAchievements} from './paths.js';
-import { initLife, finance, annualLife, lifeOptions, syncChildren } from './life.js';
-// ============================================================
-// LINEAGE — 3-Beat Yearly Flow, Energy Pool, Hidden Strain & Routines
-//
-// Beat 1 (Start of Year): Age advances, next year's Energy pool is
-//   computed from Age + Health + Strain + Recovery + Traits, and 1–2
-//   start-of-year events land.
-// Beat 2 (Spend Energy): Player spends Energy on actions (or triggers a
-//   1-click Routine / Repeat Last Year).
-// Beat 3 (End of Year): Unspent energy automatically converts into Rest,
-//   milestones (promotions, honors, burnout, side-hustle mastery) resolve,
-//   a clean summary writes to the Life Log, and the next year begins!
-// ============================================================
+import { initLife, finance, annualLife, seasonalFinance, financialRecovery, lifeOptions, syncChildren } from './life.js';
 import { state, stageForAge, clampStat } from '../core/state.js';
-import { saveGame } from '../core/save.js';
+import { isSaveCurrent, saveGame } from '../core/save.js';
 import { getBackground, getTrait, rollDraftCharacter, FIRST_NAMES, pickRandom } from '../data/traits.js';
-import { LIFE_EVENTS } from '../data/events.js';
+import { ACTIVITY_POINTS, SEASONS, initializeCalendar, npcAge } from '../core/calendar.js';
+import { COMMITMENTS, canStartCommitment, startCommitment, progressCommitments } from './commitments.js';
+import { drawSeasonEvent, eventById, scheduleEventConsequences, triggerEvent } from './events.js';
 import { getActionById, getActionsForCharacter } from '../data/actions.js';
 
 export function ensureDraft(overrides = {}) {
@@ -47,7 +37,6 @@ export function traitPassives(c) {
     incomeMult: 1,
     incomeBonus: 0,
     smartsFloor: 0,
-    energyBonus: 0,
     strainGainMult: 1,
     strainRecoveryMult: 1,
   };
@@ -63,7 +52,6 @@ export function traitPassives(c) {
     if (p.incomeMult) agg.incomeMult *= p.incomeMult;
     if (p.incomeBonus) agg.incomeBonus += p.incomeBonus;
     if (p.smartsFloor) agg.smartsFloor = Math.max(agg.smartsFloor, p.smartsFloor);
-    if (p.energyBonus) agg.energyBonus += p.energyBonus;
     if (p.strainGainMult) agg.strainGainMult *= p.strainGainMult;
     if (p.strainRecoveryMult) agg.strainRecoveryMult *= p.strainRecoveryMult;
   }
@@ -72,66 +60,11 @@ export function traitPassives(c) {
 
 // Qualitative hint of hidden Strain (the raw 0-100 meter stays hidden under the hood!)
 export function strainOutlook(c) {
-  const s = c?.strain || 0;
-  if (s >= 80) return { label: '🔥 Frayed to the Bone', tone: 'danger', tip: 'Severe hidden strain is slashing your yearly energy and risking burnout! Rest, exercise, or take a vacation.' };
-  if (s >= 58) return { label: '😮‍💨 Worn Thin', tone: 'warn', tip: 'Heavy workload is eating into next year’s energy pool (-2 Energy).' };
-  if (s >= 35) return { label: '⚡ Stretched', tone: 'mild', tip: 'Starting to feel the grind (-1 Energy next year unless you unwind).' };
-  if (s <= 10) return { label: '🌿 Fresh & Rested', tone: 'good', tip: 'Well-recovered and clear-headed!' };
-  return { label: '🙂 Steady', tone: 'ok', tip: 'Pace is sustainable.' };
+  return c.strain >= 75
+    ? { label: 'Stressed', tone: 'warn', tip: 'Rest and treatment can help you recover.' }
+    : { label: 'Managing well', tone: 'good', tip: 'Rest is available every season.' };
 }
 
-// Compute a character's Energy pool + transparent breakdown for the new year
-export function computeYearEnergyPool(c) {
-  const p = traitPassives(c);
-  const age = c.age;
-
-  // Age curve: Baby sparse, Child growing, Teen high, Prime Adult peaks at 10, Elder tapers
-  let ageBase = 10;
-  if (age === 0) ageBase = 2;
-  else if (age <= 4) ageBase = 3;
-  else if (age <= 8) ageBase = 5;
-  else if (age <= 12) ageBase = 6;
-  else if (age <= 17) ageBase = 8;
-  else if (age <= 52) ageBase = 10;
-  else if (age <= 64) ageBase = 9;
-  else if (age <= 75) ageBase = 8;
-  else if (age <= 85) ageBase = 6;
-  else ageBase = 5;
-
-  // Low Health shrinks the pool; vibrant Health (88%+) doesn't inflate past cap
-  let healthMod = 0;
-  if (c.stats.health < 25) healthMod = -3;
-  else if (c.stats.health < 45) healthMod = -2;
-  else if (c.stats.health < 62) healthMod = -1;
-
-  // Hidden Strain penalty ("grind, grind, grind -> burn out")
-  const strain = c.strain || 0;
-  let strainMod = 0;
-  if (strain >= 85) strainMod = -4;
-  else if (strain >= 65) strainMod = -3;
-  else if (strain >= 45) strainMod = -2;
-  else if (strain >= 30) strainMod = -1;
-
-  // Recovery carry-over bonus from Vacation / Mindfulness / deep rest
-  const recoveryMod = Math.min(2, c.nextEnergyBonus || 0);
-
-  // Trait modifier (scaled gently for babies so infants don't get weird numbers)
-  const traitMod = age <= 4 ? 0 : p.energyBonus;
-
-  const minFloor = age <= 4 ? 2 : 3;
-  const total = Math.max(minFloor, ageBase + healthMod + strainMod + recoveryMod + traitMod);
-
-  return {
-    total,
-    ageBase,
-    healthMod,
-    strainMod,
-    recoveryMod,
-    traitMod,
-  };
-}
-
-// Apply a stat delta with trait scaling + diminishing returns near the cap
 export function applyStatDelta(c, key, rawDelta) {
   if (!rawDelta || !(key in c.stats)) return 0;
   const p = traitPassives(c);
@@ -215,12 +148,7 @@ export function startLifeFromDraft(custom = {}) {
     traits: d.traits || [],
     flags: d.inheritedHome ? { homeowner: true } : {},
     children: [],
-    // Energy & Strain fields
     strain: 0,
-    nextEnergyBonus: 0,
-    energyMax: 2,
-    energy: 2,
-    energyBreakdown: { total: 2, ageBase: 2, healthMod: 0, strainMod: 0, recoveryMod: 0, traitMod: 0 },
     yearActions: [],
     lastRoutine: [],
     lastRoutineStage: 'Baby',
@@ -235,10 +163,7 @@ export function startLifeFromDraft(custom = {}) {
 
   initLife(state.character);
   if (d.inheritedAssets) Object.assign(state.character.life, d.inheritedAssets);
-  const pool = computeYearEnergyPool(state.character);
-  state.character.energyMax = pool.total;
-  state.character.energy = pool.total;
-  state.character.energyBreakdown = pool;
+  initializeCalendar(state.character);
 
   if (!state.dynasty.familyName) {
     state.dynasty.familyName = state.character.lastName;
@@ -252,6 +177,7 @@ export function startLifeFromDraft(custom = {}) {
     {
       age: 0,
       year: state.character.year,
+      season: state.character.season,
       stage: 'Baby',
       tone: 'milestone',
       text: `Born into the ${state.character.lastName} family (${bg.name}).${inheritedCash > 0 ? ` Inherited $${inheritedCash.toLocaleString()} from the family estate.` : ''}`,
@@ -267,6 +193,7 @@ export function addLog(text, tone = 'neutral') {
   state.log.unshift({
     age: c.age,
     year: c.year,
+    season: c.season,
     stage: c.stage,
     tone,
     text,
@@ -278,14 +205,15 @@ export function yearlyCashDelta(c) {
   return finance(c, traitPassives(c)).net;
 }
 
-// Spend Energy on a single action during Beat 2
+// Check availability before spending activity points.
 export function canPerformAction(c, action) {
   if (!c || !c.alive || !action) return { ok: false, reason: 'Unavailable' };
   if (state.pendingEvents.length > 0 || c.encounter) return { ok: false, reason: 'Resolve event first' };
   if(c.paths?.sentence) return {ok:false,reason:'In prison'};
   if (action.id === "work_overtime" && !initLife(c).job) return {ok:false,reason:"Requires job"};
+  if (action.seasons && !action.seasons.includes(SEASONS[c.season])) return { ok: false, reason: 'Wrong season' };
   if (!action.stages.includes(c.stage)) return { ok: false, reason: 'Wrong life stage' };
-  if (c.energy < action.cost) return { ok: false, reason: `Needs ${action.cost}⚡` };
+  if (c.activityPoints < action.cost) return { ok: false, reason: `Needs ${action.cost}⚡` };
   if (action.minMoney && c.money < action.minMoney) return { ok: false, reason: `Needs $${action.minMoney}` };
   if (action.maxPerYear) {
     const count = (c.yearActions || []).filter(id => id === action.id).length;
@@ -294,15 +222,16 @@ export function canPerformAction(c, action) {
   return { ok: true };
 }
 
-export function performEnergyAction(actionId) {
+export function performActivity(actionId, persist = true) {
   const c = state.character;
   const action = getActionById(actionId);
   const check = canPerformAction(c, action);
   if (!check.ok) return null;
 
-  c.energy -= action.cost;
+  c.activityPoints -= action.cost;
   c.yearActions = c.yearActions || [];
   c.yearActions.push(action.id);
+  c.seasonActions.push(action.id);
 
   const deltas = {};
   for (const [k, v] of Object.entries(action.effects || {})) {
@@ -310,6 +239,8 @@ export function performEnergyAction(actionId) {
       c.money += v;
       deltas.money = (deltas.money || 0) + v;
       if (c.money > c.peakMoney) c.peakMoney = c.money;
+    } else if (k === 'strain') {
+      applyStrainDelta(c, v);
     } else if (k in c.stats) {
       const actual = applyStatDelta(c, k, v);
       if (actual !== 0) deltas[k] = (deltas[k] || 0) + actual;
@@ -320,9 +251,6 @@ export function performEnergyAction(actionId) {
   if(action.progress?.school && c.age<18) l.education.grade=clampStat(l.education.grade+5*action.progress.school);
   if(l.job && action.progress?.career) l.job.performance=clampStat(l.job.performance+12*action.progress.career);
   if (action.strain) applyStrainDelta(c, action.strain);
-  if (action.nextEnergyBonus) {
-    c.nextEnergyBonus = Math.min(2, (c.nextEnergyBonus || 0) + action.nextEnergyBonus);
-  }
 
   if (action.progress) {
     c.progress = c.progress || { career: 0, promotions: 0, school: 0, social: 0, hustle: 0 };
@@ -335,7 +263,7 @@ export function performEnergyAction(actionId) {
     finalizeDeath('Collapsed from severe exhaustion and failing health');
   }
 
-  saveGame();
+  if (persist) saveGame();
   return { deltas, action };
 }
 
@@ -350,14 +278,14 @@ export function runActionRoutine(seq = []) {
   for (const actId of seq) {
     const before={...c.stats,money:c.money};
     let res;
-    if(getActionById(actId)) res=performEnergyAction(actId);
+    if(getActionById(actId)) res=performActivity(actId);
     else { if(startEncounter(actId)) break; if(performLifeOption(actId)) res={deltas:Object.fromEntries(Object.entries(before).map(([k,v])=>[k,(k==='money'?c.money:c.stats[k])-v]))}; }
     if (!res) continue;
     executed += 1;
     for (const [k, v] of Object.entries(res.deltas || {})) {
       combinedDeltas[k] = (combinedDeltas[k] || 0) + v;
     }
-    if (!c.alive || c.encounter || c.energy <= 0) break;
+    if (!c.alive || c.encounter) break;
   }
 
   saveGame();
@@ -366,14 +294,14 @@ export function runActionRoutine(seq = []) {
 
 export function saveCurrentAsRoutine(name) {
   const c = state.character;
-  if (!c || !c.yearActions?.length) return false;
+  if (!c || !c.seasonActions?.length) return false;
   const cleanName = (name || '').trim().slice(0, 28) || `${c.stage} Routine`;
   state.customRoutines = state.customRoutines || [];
   state.customRoutines.push({
     id: 'rt_' + Date.now().toString(36),
     name: cleanName,
     stage: c.stage,
-    seq: [...c.yearActions],
+    seq: c.seasonActions.filter(id => getActionById(id) || c.actionLabels?.[id]),
   });
   saveGame();
   return true;
@@ -384,139 +312,76 @@ export function deleteCustomRoutine(id) {
   saveGame();
 }
 
-// ============================================================
-// BEAT 3 -> BEAT 1 TRANSITION: Finish Current Year & Advance Age
-// ============================================================
-export function finishYearAndAgeUp() {
+export function advanceSeason(expectedTick = state.character?.seasonTick) {
   const c = state.character;
-  if (!c || !c.alive || c.encounter || state.pendingEvents.length > 0) return null;
+  if (!c?.alive || c.seasonTick !== expectedTick || !isSaveCurrent() || c.encounter || state.pendingEvents.length) return null;
 
+  const summary = [];
   const deltas = {};
-  const summaryParts = [];
-  const chosenActions = [...(c.yearActions || [])];
-
-  // Save routine memory if the player actively picked actions this year
-  if (chosenActions.length > 0) {
-    c.lastRoutine = [...chosenActions];
+  const beforeCash = c.money;
+  const actions = [...c.seasonActions];
+  if (actions.length) {
+    c.lastRoutine = actions.filter(id => getActionById(id) || c.actionLabels?.[id]);
     c.lastRoutineStage = c.stage;
   }
+  applyStrainDelta(c, c.activityPoints > 0 ? -6 * c.activityPoints : -4);
 
-  // 1. Unspent Energy Rule: leftover energy automatically converts into Rest!
-  const unspent = c.energy || 0;
-  if (unspent > 0) {
-    // Each unspent point relieves Strain (-6) and every 2 points gently lifts Happiness/Health
-    applyStrainDelta(c, -6 * unspent);
-    const happyGain = Math.floor((unspent + 1) / 2);
-    if (happyGain > 0) {
-      const actualH = applyStatDelta(c, 'happiness', Math.min(4, happyGain));
-      if (actualH) deltas.happiness = (deltas.happiness || 0) + actualH;
-    }
-    if (unspent >= 4) {
-      const actualHp = applyStatDelta(c, 'health', 1);
-      if (actualHp) deltas.health = (deltas.health || 0) + actualHp;
-      // Taking a genuinely light year grants +1 recovery energy next year!
-      c.nextEnergyBonus = Math.min(2, (c.nextEnergyBonus || 0) + 1);
-    }
-    c.energy = 0;
-  } else {
-    // Natural overnight recovery baseline (-4 strain) when spending every single drop
-    applyStrainDelta(c, -4);
+  const commitmentCosts = progressCommitments(c, summary);
+  const statement = seasonalFinance(c, traitPassives(c), commitmentCosts);
+  if (c.money < -5000) financialRecovery(c, summary);
+
+  const winter = c.season === SEASONS.length - 1;
+  if (winter) annualLife(c, summary, applyStatDelta);
+  const adjustment = c.money - beforeCash - statement.net;
+  if (adjustment) {
+    statement.adjustments = adjustment;
+    statement.net += adjustment;
   }
-
-  // 2. Summarize Beat 2 actions & resolve end-of-year milestones (promotions, honors, burnout!)
-  if (chosenActions.length > 0) {
-    const counts = {};
-    for (const id of chosenActions) counts[id] = (counts[id] || 0) + 1;
-    const labels = Object.entries(counts).map(([id, n]) => {
-      const a = getActionById(id);
-      return a ? (n > 1 ? `${a.name} ×${n}` : a.name) : (c.actionLabels?.[id]||id);
-    });
-    summaryParts.push(`Spent the year on ${labels.join(', ')}${unspent > 0 ? ` (+${unspent}⚡ auto-rested)` : ''}.`);
-  } else if (unspent > 0) {
-    summaryParts.push(`Took an unhurried, restful year (${unspent}⚡ auto-rested).`);
-  }
-
-  // Check Career Promotion threshold (every 3 career progress points -> promotion!)
-  c.progress = c.progress || { career: 0, promotions: 0, school: 0, social: 0, hustle: 0 };
-  // Check School Honors milestone in Child/Teen years
-  if ((c.stage === 'Child' || c.stage === 'Teen') && c.progress.school >= 5 && !c.flags.honor_scholar) {
+  if (['Child', 'Teen'].includes(c.stage) && c.progress.school >= 5 && !c.flags.honor_scholar) {
     c.flags.honor_scholar = true;
     applyStatDelta(c, 'smarts', 4);
-    summaryParts.push(`🎖️ Named Top Honor Scholar after years of dedicated study!`);
+    summary.push('Named Top Honor Scholar.');
   }
-
-  // Check Social Circle milestone (strong social bonds cushion Happiness & spark romance)
   if (c.progress.social >= 4 && !c.flags.strong_circle) {
     c.flags.strong_circle = true;
     applyStatDelta(c, 'happiness', 4);
-    summaryParts.push(`🤝 Built a Ride-or-Die Circle of close friends.`);
+    summary.push('Built a circle of close friends.');
   }
-
-  // Check Burnout Crash if Strain pushed past 88 at year-end!
-  let burnedOut = false;
-  if ((c.strain || 0) >= 88) {
-    burnedOut = true;
-    const hpHit = applyStatDelta(c, 'health', -10);
-    const hapHit = applyStatDelta(c, 'happiness', -8);
-    if (hpHit) deltas.health = (deltas.health || 0) + hpHit;
-    if (hapHit) deltas.happiness = (deltas.happiness || 0) + hapHit;
-    // Crash forces rest, dropping strain somewhat, though next year's pool will still sting
-    c.strain = 68;
-    summaryParts.push(`⚠️ Burnout crash! Pushing non-stop took a heavy toll on your health and spirits.`);
-  }
-
-  const beforeCash=c.money;
-  annualLife(c,summaryParts,applyStatDelta,traitPassives(c));
-  deltas.money=(deltas.money||0)+c.money-beforeCash;
-  c.peakMoney=Math.max(c.peakMoney,c.money);
-  // Write Beat 3 End-of-Year Summary to the Life Log (for the year just completed)
-  if (summaryParts.length > 0) {
-    const tone = burnedOut ? 'bad' : summaryParts.some(s => s.includes('🏆') || s.includes('🎖️')) ? 'milestone' : 'neutral';
-    addLog(summaryParts.join(' '), tone);
-  }
-
+  summary.forEach(message => addLog(message, 'milestone'));
+  deltas.money = c.money - beforeCash;
+  c.peakMoney = Math.max(c.peakMoney, c.money);
   if (c.stats.health <= 0) {
-    finalizeDeath('Collapsed from chronic burnout and failing health');
+    finalizeDeath('Complications from failing health');
     saveGame();
     return { died: true, deltas };
   }
 
-  // ==========================================================
-  // ADVANCE TO NEXT YEAR — BEAT 1 (Start of New Year)
-  // ==========================================================
-  c.age += 1;
-  c.year += 1;
-  c.stage = stageForAge(c.age);
-  c.yearActions = [];
-
-  // Natural yearly stat drift
-  applyYearlyDrift(c, deltas);
-
-  // Check mortality
-  if (checkDeath(c)) {
-    saveGame();
-    return { died: true, deltas };
+  c.seasonTick++;
+  c.season = (c.season + 1) % SEASONS.length;
+  c.activityPoints = ACTIVITY_POINTS;
+  c.seasonActions = [];
+  if (winter) {
+    const previousStage = c.stage;
+    c.age++;
+    c.year++;
+    c.stage = stageForAge(c.age);
+    c.yearActions = [];
+    applyYearlyDrift(c, deltas);
+    if (c.stage !== previousStage) addLog('Entered ' + c.stage.toLowerCase() + ' life at age ' + c.age + '.', 'milestone');
+    if (c.age % 10 === 0) addLog('Celebrated birthday ' + c.age + '.', 'milestone');
+    if (checkDeath(c)) {
+      saveGame();
+      return { died: true, deltas };
+    }
   }
 
-  // Compute this new year's Energy Pool (consumes nextEnergyBonus)
-  const pool = computeYearEnergyPool(c);
-  c.energyMax = pool.total;
-  c.energy = pool.total;
-  c.energyBreakdown = pool;
-  c.nextEnergyBonus = 0;
-
-  // Draw 1–2 Start-of-Year Event Cards
-  const drawn = drawEventsForYear(c);
-  if (drawn.length > 0) {
-    state.pendingEvents.push(...drawn);
-  }
-
+  runRecurringRoutines(c);
+  if (c.alive) drawSeasonEvent(state, c);
   saveGame();
-  return { died: false, deltas };
+  return { died: !c.alive, deltas };
 }
 
-// Keep `ageUp` export aliased for compatibility
-export const ageUp = finishYearAndAgeUp;
+export const ageUp = advanceSeason;
 
 function applyYearlyDrift(c, deltas) {
   const p = traitPassives(c);
@@ -588,7 +453,7 @@ function checkDeath(c) {
 
 export function finalizeDeath(cause) {
   const c = state.character;
-  if (!c) return;
+  if (!c?.alive) return;
   c.alive = false;
   c.causeOfDeath = cause;
   state.pendingEvents = [];
@@ -600,6 +465,8 @@ export function finalizeDeath(cause) {
     name: `${c.firstName} ${c.lastName}`,
     birthYear: c.birthYear,
     deathYear: c.year,
+    deathSeason: c.season,
+    biography: state.log,
     age: c.age,
     money: c.money,
     cause,
@@ -611,64 +478,18 @@ export function finalizeDeath(cause) {
   if (c.flags.wrote_memoirs) state.dynasty.legacyFlags.memoirs = true;
 }
 
-function filterEligibleEvents(c, ignoreRecent = false) {
-  const gen = state.dynasty.generation || 1;
-  return LIFE_EVENTS.filter(ev => {
-    if (ev.bgId && ev.bgId !== c.backgroundId) return false;
-    if (ev.stages && !ev.stages.includes(c.stage)) return false;
-    if (ev.minAge !== undefined && c.age < ev.minAge) return false;
-    if (ev.maxAge !== undefined && c.age > ev.maxAge) return false;
-    if (ev.once && state.seenOnce[ev.id]) return false;
-    if (ev.reqFlag && !c.flags[ev.reqFlag]) return false;
-    if (ev.notFlag && c.flags[ev.notFlag]) return false;
-    if (ev.reqGeneration && gen < ev.reqGeneration) return false;
-    if (!ignoreRecent && state.recentEvents.includes(ev.id)) return false;
-    return true;
-  });
-}
-
-function drawEventsForYear(c) {
-  let eligible = filterEligibleEvents(c, false);
-  if (eligible.length === 0) {
-    eligible = filterEligibleEvents(c, true);
-  }
-  if (eligible.length === 0) return [];
-
-  const milestone = eligible.find(e => e.id === 'adult_crossroads_18');
-  if (!milestone && Math.random() < 0.08) {
-    return [];
-  }
-
-  const bgEvents = eligible.filter(e => e.bgId === c.backgroundId);
-  let first;
-  if (milestone) {
-    first = milestone;
-  } else if (bgEvents.length > 0 && Math.random() < 0.65) {
-    first = pickRandom(bgEvents);
-  } else {
-    first = pickRandom(eligible);
-  }
-
-  const picked = [first];
-
-  // 22% chance a second event lands at the start of the year
-  if ((c.stage === 'Teen' || c.stage === 'Adult') && Math.random() < 0.22) {
-    const rest = eligible.filter(e => e.id !== first.id);
-    if (rest.length > 0) picked.push(pickRandom(rest));
-  }
-
-  for (const ev of picked) {
-    if (ev.once) state.seenOnce[ev.id] = true;
-    state.recentEvents.push(ev.id);
-    if (state.recentEvents.length > 6) state.recentEvents.shift();
-  }
-
-  return picked.map(ev => ev.id);
+export function startPlayerEvent(id) {
+  const c = state.character;
+  const event = eventById(id);
+  const cost = event?.pointCost ?? 0;
+  if (!c?.alive || c.paths?.sentence || c.activityPoints < cost || !triggerEvent(state, c, id, "player")) return false;
+  c.activityPoints -= cost;
+  saveGame();
+  return true;
 }
 
 export function getActiveEvent() {
-  if (!state.pendingEvents.length) return null;
-  return LIFE_EVENTS.find(e => e.id === state.pendingEvents[0]) || null;
+  return eventById(state.pendingEvents[0]) || null;
 }
 
 export function resolveChoice(choiceIdx) {
@@ -677,12 +498,12 @@ export function resolveChoice(choiceIdx) {
   if (!c || !ev) return null;
 
   const choice = ev.choices[choiceIdx];
-  if (!choice) return null;
+  if (!choice || choice.startCommitment && !canStartCommitment(c, choice.startCommitment)) return null;
 
   state.pendingEvents.shift();
   const p = traitPassives(c);
 
-  // Studying in Beat 2 boosts exam/academic event odds!
+  // Academic progress improves exam odds.
   const schoolBoost = (ev.id.includes('exam') || ev.id.includes('spelling')) && (c.progress?.school || 0) >= 2 ? 0.12 : 0;
 
   let outcome = choice;
@@ -699,12 +520,17 @@ export function resolveChoice(choiceIdx) {
       c.money += v;
       deltas.money = (deltas.money || 0) + v;
       if (c.money > c.peakMoney) c.peakMoney = c.money;
+    } else if (k === "strain") {
+      applyStrainDelta(c, v);
     } else if (k in c.stats) {
       const actual = applyStatDelta(c, k, v);
       if (actual !== 0) deltas[k] = (deltas[k] || 0) + actual;
     }
   }
 
+  const commitment = outcome.startCommitment || choice.startCommitment;
+  if (commitment && startCommitment(c, commitment)) addLog('Started ' + COMMITMENTS[commitment].label + '.', 'milestone');
+  scheduleEventConsequences(c, choice, outcome);
   if (choice.setFlag) c.flags[choice.setFlag] = true;
   if (outcome.setFlag) c.flags[outcome.setFlag] = true;
 
@@ -714,6 +540,7 @@ export function resolveChoice(choiceIdx) {
       firstName: childName,
       lastName: c.lastName,
       birthYear: c.year,
+      birthSeason: c.season,
     });
     addLog(`${childName} ${c.lastName} was born!`, 'milestone');
   }
@@ -753,7 +580,7 @@ export function continueAsHeir(childIdx = 0) {
     inheritedHome: Boolean(prev.flags.homeowner),
     inheritedAssets: {home:prev.life.home,mortgage:prev.life.mortgage,investment:prev.life.investment,loan:prev.life.loan,car:prev.life.car,ambition: {...prev.life.ambition,skills:{},followers:0,views:0,posts:0,viral:0,creatorIncome:0}},
   });
-  const heir=state.character;heir.year=prev.year;heir.age=Math.max(0,prev.year-child.birthYear);heir.stage=stageForAge(heir.age);heir.inheritedWorth=Math.max(0,netWorth(prev));heir.life.education.credentials=heir.age>=18?['highschool']:[];for(const [id,r] of Object.entries(paths(prev).active))if(+id>=81&&+id<=120)paths(heir).active[id]={...r};const pool=computeYearEnergyPool(heir);heir.energy=heir.energyMax=pool.total;heir.energyBreakdown=pool;state.log=[];addLog('Inherited the family estate at age '+heir.age,'milestone');saveGame();
+  const heir=state.character;heir.year=prev.year;heir.age=npcAge(prev,child);heir.stage=stageForAge(heir.age);heir.inheritedWorth=Math.max(0,netWorth(prev));heir.life.education.credentials=heir.age>=18?['highschool']:[];for(const [id,r] of Object.entries(paths(prev).active))if(+id>=81&&+id<=120)paths(heir).active[id]={...r};heir.season=prev.season;heir.seasonTick=heir.age*4+heir.season;state.log=[];addLog('Inherited the family estate at age '+heir.age,'milestone');saveGame();
   return true;
 }
 
@@ -773,4 +600,65 @@ export function beginNewDynasty() {
 
 export { getActionsForCharacter };
 
-export function performLifeOption(id){const c=state.character;if(!c?.alive||c.encounter||state.pendingEvents.length)return false;const a=lifeOptions(c).find(x=>x.id===id);if(!a?.ok)return false;c.energy-=a.cost;c.money-=a.cash;a.run();refreshAchievements(c);const recovery=/^(time:|talk:|gift:|prison:4|clinic:)/.test(id);const intense=/^(crime:|path-act:.*:3|media:4)/.test(id);applyStrainDelta(c,recovery?-a.cost*2:intense?a.cost*4:a.cost*2);c.peakMoney=Math.max(c.peakMoney,c.money);(c.actionLabels??={})[id]=a.label;c.yearActions.push(id);saveGame();return true;}
+export function performLifeOption(id, persist = true) {
+  const c = state.character;
+  if (!c?.alive || c.encounter || state.pendingEvents.length) return false;
+  const option = lifeOptions(c).find(item => item.id === id);
+  if (!option?.ok) return false;
+  const previousChildren = c.children.length;
+  const previousJob = c.life.job?.id;
+  const discoveries = Object.keys(paths(c).discovered).length;
+  c.activityPoints -= option.cost;
+  c.money -= option.cash;
+  option.run();
+  refreshAchievements(c);
+  if (Object.keys(paths(c).discovered).length > discoveries) addLog('Unlocked a life path through ' + option.label + '.', 'milestone');
+  if (c.life.job?.id !== previousJob && c.life.job) addLog('Started work as ' + c.life.job.name + '.', 'milestone');
+  for (const child of c.children.slice(previousChildren)) addLog(child.firstName + ' was born!', 'milestone');
+  if (/^(?:course:|marry:|date:|divorce:|clinic:|home:|business:|recovery:bankruptcy|retire$)/.test(id)) addLog(option.label, 'milestone');
+  c.peakMoney = Math.max(c.peakMoney, c.money);
+  (c.actionLabels ??= {})[id] = option.label;
+  c.yearActions.push(id);
+  c.seasonActions.push(id);
+  if (option.cooldownKey !== id) c.seasonActions.push(option.cooldownKey);
+  if (persist) saveGame();
+  return true;
+}
+
+const recurringOptions = new Set(['invest']);
+const recurringInteractive = /^(?:skill:|time:)/;
+
+export function routineChoices(c) {
+  return [
+    ...getActionsForCharacter(c).map(action => ({ id: action.id, label: action.name })),
+    ...lifeOptions(c).filter(option => recurringOptions.has(option.id) || recurringInteractive.test(option.id)),
+  ];
+}
+
+export function configureRoutine(id, action) {
+  const c = state.character;
+  if (!c?.alive || c.encounter || state.pendingEvents.length) return false;
+  const routine = c.routines.find(item => item.id === id);
+  if (action === 'cancel' && routine) c.routines = c.routines.filter(item => item !== routine);
+  else if (action === 'pause' && routine) routine.paused = !routine.paused;
+  else if (action === 'priority' && routine) c.routines = [routine, ...c.routines.filter(item => item !== routine)];
+  else if (action === 'add' && !routine && routineChoices(c).some(item => item.id === id)) {
+    c.routines.push({ id, paused: false, status: '' });
+  } else return false;
+  saveGame();
+  return true;
+}
+
+function runRecurringRoutines(c) {
+  for (const routine of c.routines) {
+    if (routine.paused || !c.alive || routine.lastTick === c.seasonTick) continue;
+    routine.lastTick = c.seasonTick;
+    const action = getActionById(routine.id);
+    const availability = action ? canPerformAction(c, action)
+      : lifeOptions(c).find(option => option.id === routine.id);
+    routine.status = availability?.ok ? 'Completed this season' : availability?.reason || 'Unavailable this season';
+    if (!availability?.ok) continue;
+    if (action) performActivity(routine.id, false);
+    else performLifeOption(routine.id, false);
+  }
+}

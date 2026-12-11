@@ -1,8 +1,8 @@
 // ============================================================
-// LINEAGE — Core State, Energy Pool & Dynasty Tree
+// LINEAGE — Core State & Dynasty Tree
 // ============================================================
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
 export function stageForAge(age) {
   if (age <= 4) return 'Baby';

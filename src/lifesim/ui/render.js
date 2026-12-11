@@ -1,3 +1,6 @@
+import { canStartCommitment } from '../systems/commitments.js';
+import { ACTIVITY_POINTS, SEASONS, calendarLabel, npcAge } from '../core/calendar.js';
+import { seasonalOverview, seasonalPlans, handleSeasonPlan, opportunitiesPanel } from './season.js';
 import { creationScreen } from './creation.js';
 import {pathType,requirement} from '../data/progression.js';
 import {PATHS} from '../data/paths.js';
@@ -16,25 +19,24 @@ import { performLifeOption, traitPassives } from '../systems/lifecycle.js';
 import { HOMES, CONDITIONS } from '../data/life.js';
 let lifeTab='life', pathQuery='', pathCategory='all', pathStatus='all';
 // ============================================================
-// LINEAGE — DOM Renderer & Event Delegation (3-Beat Energy System)
+// LINEAGE — DOM Renderer & Event Delegation
 // ============================================================
 import { state, stageForAge } from '../core/state.js';
-import { exportSaveString, importSaveString, resetAllData } from '../core/save.js';
+import { isSaveCurrent, loadGame, exportSaveString, importSaveString, resetAllData } from '../core/save.js';
 import { getBackground, getTrait } from '../data/traits.js';
-import { PRESET_ROUTINES, getActionById } from '../data/actions.js';
+import { PRESET_ROUTINES } from '../data/actions.js';
 import {
   ensureDraft,
   rerollDraft,
   startLifeFromDraft,
-  finishYearAndAgeUp,
-  performEnergyAction,
+  advanceSeason,
+  performActivity,
   canPerformAction,
   runActionRoutine,
   saveCurrentAsRoutine,
   deleteCustomRoutine,
   getActionsForCharacter,
   strainOutlook,
-  computeYearEnergyPool,
   getActiveEvent,
   resolveChoice,
   yearlyCashDelta,
@@ -107,7 +109,7 @@ function renderNavigation(){
  const ready=!!(c?.alive && state.mode!=='create' && !getActiveEvent() && !c.encounter);
  const active=['life','activities','people','assets'].includes(lifeTab)?lifeTab:'activities';
  if(nav){nav.hidden=!ready;nav.innerHTML=ready? [['life','Life'],['activities','Activities'],['people','People'],['assets','Assets']].map(([id,label])=>`<button data-act="life-tab" data-id="${id}" aria-current="${active===id?'page':'false'}">${label}</button>`).join(''):'';}
- if(dock){dock.hidden=!ready;dock.innerHTML=ready?`<span>Energy ${c.energy}/${c.energyMax} | Age ${c.age}</span><button class="age-up-btn" data-act="age-up">+ AGE UP <small>Advance to age ${c.age+1}</small></button>`:'';}
+ if(dock){dock.hidden=!ready;dock.innerHTML=ready?`<span>${c.activityPoints}/${ACTIVITY_POINTS} activity points</span><button class="age-up-btn" data-act="age-up" data-tick="${c.seasonTick}">Advance Season <small>${SEASONS[(c.season + 1) % 4]}${c.season === 3 ? " " + (c.year + 1) : ""}</small></button>`:'';}
 }
 function pathCollection(c){const p=paths(c);const rows=PATHS.filter(d=>(pathCategory==='all'||d.category===pathCategory)&&(pathStatus==='all'||(p.discovered[d.id]!==undefined)===(pathStatus==='earned'))&&d.name.toLowerCase().includes(pathQuery.toLowerCase()));return `<section class="life-panel"><h2>Life Path Collection</h2><p>${Object.keys(p.discovered).length} / ${PATHS.length} discovered</p><div class="path-filters"><label>Search<input id="path-query" value="${esc(pathQuery)}" placeholder="Find a life path"></label><label>Category<select id="path-category">${['all',...new Set(PATHS.map(d=>d.category))].map(k=>`<option value="${k}" ${k===pathCategory?'selected':''}>${esc(k)}</option>`).join('')}</select></label><label>Status<select id="path-status">${['all','earned','undiscovered'].map(k=>`<option ${k===pathStatus?'selected':''}>${k}</option>`).join('')}</select></label></div><p>${rows.length} results</p><div class="path-results">${rows.map(d=>`<article><b>${p.discovered[d.id]!==undefined?'✓':'○'} ${esc(d.name)}</b><small>${esc(pathType(d))} · ${esc(requirement(d))}</small></article>`).join('')}</div></section>`;}
 function characterDashboard(c){const a=ambition(c),l=initLife(c);return `<section class="life-panel"><h2>Character development</h2><p>${esc(l.job?.name||'No current job')} · ${esc(l.education.credentials.join(', ')||'No qualifications')}</p><div class="district-grid"><button data-act="life-tab" data-id="paths" class="ls-btn ls-btn-ghost">Life paths</button><button data-act="life-tab" data-id="education" class="ls-btn ls-btn-ghost">Train skills</button><button data-act="life-tab" data-id="career" class="ls-btn ls-btn-ghost">Career</button></div><h3>Skills</h3><div class="skill-grid">${SKILLS.map(k=>[k,level(a,k)]).sort((x,y)=>y[1]-x[1]).map(([k,n])=>`<article>${esc(k)} <b>Lv. ${n}</b></article>`).join('')}</div></section>`;}
@@ -122,8 +124,8 @@ function renderTopbar() {
   }
   el.innerHTML = `
     <span class="ls-pill gen">Gen ${gen} · ${esc(c.lastName)} Family</span>
-    <span class="ls-pill">📅 ${c.year} · Age ${c.age} (${esc(c.stage)})</span>
-    <span class="ls-pill energy-header-pill" aria-label="Energy remaining">⚡ <strong>${c.energy ?? 0}/${c.energyMax ?? 0}</strong> Energy</span>
+    <span class="ls-pill">📅 ${calendarLabel(c)} · Age ${c.age} (${esc(c.stage)})</span>
+    <span class="ls-pill energy-header-pill" aria-label="Activity points remaining">⚡ <strong>${c.activityPoints ?? 0}/${ACTIVITY_POINTS}</strong> AP</span>
     <span class="ls-pill money">💵 ${fmtMoney(c.money)}</span>
   `;
 }
@@ -138,7 +140,7 @@ function renderSidebar() {
       <div class="ls-panel-header"><span>👤 CHARACTER</span></div>
       <p style="font-size:13.5px;color:var(--text-dim);line-height:1.55;">
         Roll or customize your founder in the center panel to begin Generation 1.
-        Hover any trait or family background to inspect how it affects your stats, yearly Energy pool, and Strain recovery.
+        Hover any trait or family background to inspect how it affects stats and stress recovery.
       </p>
     `;
     return;
@@ -148,7 +150,7 @@ function renderSidebar() {
   const cashDelta = yearlyCashDelta(c);
   const outlook = strainOutlook(c);
   const bars = [
-    { key: 'health', label: '❤️ Health', val: c.stats.health, tip: 'Low Health shrinks your yearly Energy pool; 0% is fatal.' },
+    { key: 'health', label: '❤️ Health', val: c.stats.health, tip: 'Health at 0% is fatal.' },
     { key: 'happiness', label: '😊 Happiness', val: c.stats.happiness, tip: 'Drifts gently toward your personal baseline (~64% ± traits & milestones).' },
     { key: 'smarts', label: '🧠 Smarts', val: c.stats.smarts, tip: 'Boosts adult income & exam odds. Diminishing returns above 75%; exceptional scores require yearly maintenance.' },
     { key: 'strain', label: '⚡ Strain', val: c.strain || 0, tip: outlook.tip },
@@ -184,7 +186,7 @@ function renderSidebar() {
     </div>
     <div class="char-header">${avatar(c.age,c.appearance)}
       <div class="char-name">${esc(c.firstName)} ${esc(c.lastName)}</div>
-      <div class="char-meta">Age ${c.age} | Generation ${state.dynasty?.generation || 1}</div><button class="ls-btn ls-btn-ghost ls-btn-sm" data-act="life-tab" data-id="character">View profile</button>
+      <div class="char-meta">${lifeTab === "life" ? "" : calendarLabel(c) + " · "}Age ${c.age} · Gen ${state.dynasty?.generation || 1}</div><button class="ls-btn ls-btn-ghost ls-btn-sm" data-act="life-tab" data-id="character">View profile</button>
       <span class="stage-badge">${esc(c.stage)}</span>
     </div>
 
@@ -199,7 +201,7 @@ function renderSidebar() {
     </div>
 
     <div class="stat-list">
-      ${bars.map(b => `
+      ${bars.filter(bar => bar.key !== "strain" || lifeTab === "character").map(b => `
         <div title="${esc(b.tip)}">
           <div class="stat-row-top">
             <span>${b.label}</span>
@@ -236,19 +238,10 @@ function renderSidebar() {
   `;
 }
 
-function formatBreakdown(bd) {
-  if (!bd) return '';
-  const parts = [`Age base ${bd.ageBase}`];
-  if (bd.traitMod) parts.push(`${bd.traitMod > 0 ? '+' : ''}${bd.traitMod} Traits`);
-  if (bd.healthMod) parts.push(`${bd.healthMod} Low Health`);
-  if (bd.strainMod) parts.push(`${bd.strainMod} Strain wear`);
-  if (bd.recoveryMod) parts.push(`+${bd.recoveryMod} Recovery bonus`);
-  return parts.join(' · ');
-}
-
 function renderStage() {
   const st = document.getElementById('ls-stage');
   if (!st) return;
+  const plansOpen = st.querySelector(".season-plans")?.open || false;
 
   // -------------------- CHARACTER CREATION --------------------
   if (state.mode === 'create' || !state.character) {
@@ -322,7 +315,6 @@ function renderStage() {
     return;
   }
 
-  // -------------------- BEAT 1: START-OF-YEAR EVENT CARD --------------------
   const ev = getActiveEvent();
   if (ev) {
     const isBgEvent = Boolean(ev.bgId);
@@ -330,16 +322,16 @@ function renderStage() {
     st.innerHTML = `
       <div class="event-card">
         <div class="event-kicker">
-          <span>⚡ BEAT 1 · START OF YEAR ${c.year} (AGE ${c.age})</span>
+          <span> START OF YEAR ${c.year} (AGE ${c.age})</span>
           ${isBgEvent
             ? `<span class="event-bg-tag">🏛️ ${esc(bgName)}</span>`
-            : `<span>${state.pendingEvents.length > 1 ? `Event 1 of ${state.pendingEvents.length}` : 'Start-of-Year Event'}</span>`}
+            : `<span>${state.pendingEvents.length > 1 ? `Event 1 of ${state.pendingEvents.length}` : 'Life event'}</span>`}
         </div>
         <div class="story-scene" aria-hidden="true">☁️ <span>🌳 🏡 🌳</span> ☀️</div><h2 class="event-title">${esc(ev.title)}</h2>
         <p class="event-prompt">${esc(ev.prompt)}</p>
         <div class="choice-list">
           ${ev.choices.map((ch, i) => `
-            <button class="choice-btn" data-act="choose" data-idx="${i}">
+            <button class="choice-btn" data-act="choose" data-idx="${i}" ${ch.startCommitment && !canStartCommitment(c, ch.startCommitment) ? "disabled" : ""}>
               <span class="choice-label">${i + 1}. ${esc(ch.label)}</span>
               ${ch.hint ? `<span class="choice-hint">${esc(ch.hint)}</span>` : ''}
             </button>
@@ -350,66 +342,33 @@ function renderStage() {
     return;
   }
 
-  // -------------------- BEAT 2 & BEAT 3: SPEND ENERGY & FINISH YEAR --------------------
-  const maxE = c.energyMax ?? computeYearEnergyPool(c).total;
-  const curE = c.energy ?? maxE;
-  const bd = c.energyBreakdown || computeYearEnergyPool(c);
-  const outlook = strainOutlook(c);
   const actions = getActionsForCharacter(c);
   const presets = PRESET_ROUTINES[c.stage] || [];
   const customForStage = (state.customRoutines || []).filter(r => r.stage === c.stage);
-  const canRepeatLast = c.lastRoutine?.length > 0 && c.lastRoutineStage === c.stage && curE > 0;
-
-  const pipsHtml = Array.from({ length: maxE }, (_, idx) =>
-    `<span class="energy-pip ${idx < curE ? 'filled' : ''}"></span>`
-  ).join('');
-
-  const chosenSummary = (c.yearActions || []).length
-    ? (() => {
-        const counts = {};
-        for (const id of c.yearActions) counts[id] = (counts[id] || 0) + 1;
-        return Object.entries(counts)
-          .map(([id, n]) => {
-            const a = getActionById(id);
-            return a ? `${a.icon} ${a.name}${n > 1 ? ` ×${n}` : ''}` : esc(c.actionLabels?.[id]||id);
-          })
-          .join(' · ');
-      })()
-    : 'None yet — pick actions below, run a routine, or finish early to auto-rest!';
+  const canRepeatLast = c.lastRoutine?.length > 0 && c.lastRoutineStage === c.stage;
 
   st.innerHTML = `
-    <details class="life-panel"><summary>Life journal · ${journal(c).history.length} memories</summary>${SAGAS.filter(s=>eligible(c,s)).map(s=>{const a=journal(c).arcs[s[0]];return `<p><b>${esc(s[1])}</b> · ${a?`${a.step}/${s[4].length} chapters`: 'Undiscovered'} ${!a||a.step<s[4].length&&a.due<=c.year?`<button class="ls-btn ls-btn-ghost" data-act="${a?'saga-open':'saga-start'}" data-id="${s[0]}">${a?'Continue':'Discover'}</button>`:a.step<s[4].length?` · Next chapter ${a.due}`:' · Complete'}</p>`}).join('')}${journal(c).history.slice().reverse().map(m=>`<p>${m.year} · ${esc(m.title)} — ${esc(m.result)}</p>`).join('')}</details>
+    ${lifeTab === "life" ? seasonalOverview(c, esc, fmtMoney) : ""}
+    ${["life", "activities"].includes(lifeTab) ? opportunitiesPanel(c, esc) : ""}
+    <details class="life-panel"><summary>Story chapters · ${journal(c).history.length} memories</summary>${SAGAS.filter(s=>eligible(c,s)).map(s=>{const a=journal(c).arcs[s[0]];return `<p><b>${esc(s[1])}</b> · ${a?`${a.step}/${s[4].length} chapters`: 'Undiscovered'} ${!a||a.step<s[4].length&&a.due<=c.year?`<button class="ls-btn ls-btn-ghost" data-act="${a?'saga-open':'saga-start'}" data-id="${s[0]}">${a?'Continue':'Discover'}</button>`:a.step<s[4].length?` · Next chapter ${a.due}`:' · Complete'}</p>`}).join('')}${journal(c).history.slice().reverse().map(m=>`<p>${m.season == null ? m.year : calendarLabel(m)} · ${esc(m.title)} — ${esc(m.result)}</p>`).join('')}</details>
     ${dueThread(c)?`<section class="life-panel"><h3>Ongoing chapters</h3><p>${esc(dueThread(c).title)} — someone is waiting to hear from you.</p><button class="ls-btn ls-btn-primary" data-act="open-thread">Continue story</button></section>`:''}
-    <details class="year-tools"><summary>Yearly Energy · ${curE}/${maxE} · routines &amp; pace</summary><div class="energy-banner energy-${curE === 0 ? 'empty' : curE / Math.max(1,maxE) <= .25 ? 'low' : curE / Math.max(1,maxE) <= .5 ? 'medium' : 'high'}">
-      <div class="energy-top-row">
-        <div>
-          <div class="energy-heading">⚡ Your Energy to Spend</div>
-          <div class="energy-subheading">Available this year · Age ${c.age} · ${c.year}</div>
-        </div>
-        <div class="energy-count">${curE}<span> / ${maxE}</span></div>
-      </div>
-      <div class="energy-pips" role="meter" aria-label="Energy remaining" aria-valuemin="0" aria-valuemax="${maxE}" aria-valuenow="${curE}" title="${curE} of ${maxE} Energy available">${pipsHtml}</div>
-      <div class="energy-message">${curE === 0 ? 'All Energy spent this year.' : curE / Math.max(1,maxE) <= .25 ? 'Low Energy — choose your remaining activities carefully.' : `${curE} Energy remaining for activities.`}</div>
-      <div class="energy-detail">Pool: ${esc(formatBreakdown(bd))}</div>
-      <div class="energy-outlook energy-outlook-${esc(outlook.tone)}"><strong>${esc(outlook.label)}</strong> · ${esc(outlook.tip)}</div>
-      ${curE > 0 ? '<div class="energy-detail">Unspent Energy becomes rest when you finish the year.</div>' : ''}
-
+    <details class="year-tools"><summary>Saved routines</summary>
       ${(canRepeatLast || presets.length > 0 || customForStage.length > 0) ? `
         <div class="routine-bar">
           <span style="font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Quick Routines:</span>
           ${canRepeatLast ? `
-            <button class="routine-chip repeat" data-act="repeat-last" title="Replay last year's action sequence">
-              🔁 Repeat Last Year
+            <button class="routine-chip repeat" data-act="repeat-last" title="Replay last season’s action sequence">
+              🔁 Repeat last season
             </button>
           ` : ''}
           ${presets.map(rt => `
-            <button class="routine-chip" data-act="run-preset" data-id="${esc(rt.id)}" title="${esc(rt.desc)}" ${curE <= 0 ? 'disabled' : ''}>
+            <button class="routine-chip" data-act="run-preset" data-id="${esc(rt.id)}" title="${esc(rt.desc)}" >
               ${esc(rt.name)}
             </button>
           `).join('')}
           ${customForStage.map(rt => `
             <span style="display:inline-flex;align-items:center;gap:2px;">
-              <button class="routine-chip" data-act="run-custom" data-id="${esc(rt.id)}" ${curE <= 0 ? 'disabled' : ''}>
+              <button class="routine-chip" data-act="run-custom" data-id="${esc(rt.id)}" >
                 ⭐ ${esc(rt.name)}
               </button>
               <button class="ls-btn-sm" data-act="del-custom" data-id="${esc(rt.id)}" title="Delete saved routine" style="color:var(--text-faint);padding:2px 5px;">✕</button>
@@ -417,25 +376,19 @@ function renderStage() {
           `).join('')}
         </div>
       ` : ''}
-    </div>
-
-    </details><div class="spent-strip">
-      <div><b style="color:var(--text-dim);">This Year:</b> <span>${esc(chosenSummary)}</span></div>
-      ${(c.yearActions || []).length >= 2 ? `
-        <button class="ls-btn ls-btn-ghost ls-btn-sm" data-act="save-routine">💾 Save as Routine</button>
-      ` : ''}
-    </div>
-
-    ${lifeTab==='activities'?`<section class="life-panel"><h2>Activities</h2><p>Choose how to spend your year.</p><div class="action-grid">${actions.map(a=>{const check=canPerformAction(c,a);return `<button class="action-card" data-act="spend-energy" data-id="${esc(a.id)}" ${check.ok?'':'disabled'}><span>${esc(a.name)} - ${a.cost} Energy</span><small>${esc(check.ok?a.desc:check.reason)}</small></button>`}).join('')}</div><h3>Explore more</h3><div class="district-grid">${Object.entries({year:'Everyday activities',school:'Education',career:'Career',clinic:'Health',...districts,map:'Explore town',character:'Character profile',paths:'Life paths'}).map(([id,n])=>`<button class="ls-btn ls-btn-ghost" data-act="life-tab" data-id="${id}">${esc(n)}</button>`).join('')}</div></section>`:lifeTab==='map'?townMap(lifeTab,esc,townAvailability(c,actions)):lifeTab==='year'?homeScene(homeRoom,homeObject,actions,a=>canPerformAction(c,a),esc,c.life.home):['life','character','paths','people','assets'].includes(lifeTab)?'':districts[lifeTab]?`<section class="life-panel"><h2>${esc(districts[lifeTab])}</h2><button class="ls-btn ls-btn-ghost" data-act="life-tab" data-id="map">← Town map</button></section>`:locationScene(lifeTab,esc,townAvailability(c,actions))}
-    ${lifeTab==='map'?`<section class="life-panel"><h3>Explore Lineage</h3><div class="district-grid">${Object.entries({year:'🏠 Home',career:'💼 Work',people:'👥 People',school:'🎓 School',clinic:'❤️ Health',assets:'🛍 Marketplace',...districts}).map(([id,n])=>`<button class="ls-btn ls-btn-ghost" data-act="life-tab" data-id="${id}">${esc(n)}</button>`).join('')}</div></section>`:''}
+      ${c.seasonActions.length ? '<button class="ls-btn ls-btn-ghost" data-act="save-routine">Save this season’s actions</button>' : ''}
+    </details>
+    ${lifeTab === "activities" ? seasonalPlans(c, esc, plansOpen) : ""}
+    ${lifeTab==='activities'?`<section class="life-panel"><h2>Activities</h2><p>Choose an activity for this season.</p><div class="action-grid">${actions.map(a=>{const check=canPerformAction(c,a);return `<button class="action-card" data-act="spend-activity" data-id="${esc(a.id)}" ${check.ok?'':'disabled'}><span>${esc(a.name)} - ${a.cost} AP</span><small>${esc(check.ok?a.desc:check.reason)}</small></button>`}).join('')}</div><h3>Explore more</h3><div class="district-grid">${Object.entries({year:'Everyday activities',...(c.age >= 5 ? {school:'Education'} : {}),...(c.age >= 18 ? {career:'Career'} : {}),...(Object.keys(c.life.conditions).length ? {clinic:'Health'} : {}),...availableDistricts(c),map:'Explore town',character:'Character profile',paths:'Life paths'}).map(([id,n])=>`<button class="ls-btn ls-btn-ghost" data-act="life-tab" data-id="${id}">${esc(n)}</button>`).join('')}</div></section>`:lifeTab==='map'?townMap(lifeTab,esc,townAvailability(c,actions)):lifeTab==='year'?homeScene(homeRoom,homeObject,actions,a=>canPerformAction(c,a),esc,c.life.home):['life','character','paths','people','assets'].includes(lifeTab)?'':districts[lifeTab]?`<section class="life-panel"><h2>${esc(districts[lifeTab])}</h2><button class="ls-btn ls-btn-ghost" data-act="life-tab" data-id="map">← Town map</button></section>`:locationScene(lifeTab,esc,townAvailability(c,actions))}
+    ${lifeTab==='map'?`<section class="life-panel"><h3>Explore Lineage</h3><div class="district-grid">${Object.entries({year:'🏠 Home',career:'💼 Work',people:'👥 People',school:'🎓 School',clinic:'❤️ Health',assets:'🛍 Marketplace',...availableDistricts(c)}).map(([id,n])=>`<button class="ls-btn ls-btn-ghost" data-act="life-tab" data-id="${id}">${esc(n)}</button>`).join('')}</div></section>`:''}
     ${lifeTab==='year'?`<details class="home-all"><summary>All available activities</summary><div class="action-grid">
       ${actions.map(act => {
         const chk = canPerformAction(c, act);
         return `
-          <button class="action-card" data-act="spend-energy" data-id="${esc(act.id)}" ${chk.ok ? '' : 'disabled'}>
+          <button class="action-card" data-act="spend-activity" data-id="${esc(act.id)}" ${chk.ok ? '' : 'disabled'}>
             <div class="action-card-top">
               <span class="action-name">${esc(act.icon)} ${esc(act.name)}</span>
-              <span class="action-cost">${chk.ok ? `${act.cost} ⚡` : esc(chk.reason)}</span>
+              <span class="action-cost">${chk.ok ? `${act.cost} AP` : esc(chk.reason)}</span>
             </div>
             <div class="action-tag">${esc(act.tag)}</div>
             <div class="action-desc">${esc(act.desc)}</div>
@@ -445,22 +398,18 @@ function renderStage() {
     </div>
 
     </details>`:lifeTab==='map'||lifeTab==='activities'?'':lifeTab==='character'?characterDashboard(c):lifeTab==='paths'?pathCollection(c):lifeTab==='life'?'':renderLifePanel(c)}
-    <div class="finish-year-bar">
-      <div>
-        <div style="font-weight:700;font-size:14px;">
-          ${curE > 0
-            ? `🛋️ ${curE} unspent Energy will automatically count as Rest (-Strain, +Happiness)`
-            : `✅ All Energy spent for Year ${c.year} (${esc(outlook.label)})`}
-        </div>
-        <div style="font-size:12px;color:var(--text-faint);margin-top:2px;">
-          Shortcut: Press <b>Space</b> to finish the year &amp; advance to Age ${c.age + 1} (or <b>R</b> to repeat last routine)
-        </div>
-      </div>
-      <button class="age-up-btn" style="padding:12px 28px;font-size:16px;" data-act="age-up">
-        ${curE > 0 ? `⏭️ Rest (${curE}⚡) &amp; Next Year` : `⏭️ Finish Year &amp; Age Up`}
-      </button>
-    </div>
   `;
+}
+
+const districtPatterns={realty:/^(home:|property:|sellproperty:)/,auto:/^(vehicle:|sellvehicle)/,bank:/^(invest$|withdraw$|recovery:)/,wealth:/^recovery:/,recovery:/^recovery:/,business:/^(business:|upgrade:|sellbusiness:)/,creative:/^(project:|develop:|publish-independent:|submit-novel:|accept-novel:)/,social:/^media:/,fitness:/^gym:/,crime:/^(crime:|prison:)/,love:/^(romance:|date:|marry:|divorce:)/,family:/^(baby:|time:|talk:)/,lifestyle:/^lifestyle:/,assets:/^(lifestyle:|skill:)/,education:/^(course:|skill:)/};
+
+function availableDistricts(c) {
+  const options = lifeOptions(c);
+  return Object.fromEntries(Object.entries(districts).filter(([id]) => {
+    if (id === 'paths') return true;
+    const pattern = districtPatterns[id];
+    return pattern && options.some(option => pattern.test(option.id) && (option.ok || option.reason !== 'Requirements unmet'));
+  }));
 }
 
 function renderLog() {
@@ -474,11 +423,10 @@ function renderLog() {
   if (count) count.textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
 
   if (!entries.length) {
-    list.innerHTML = `<div style="color:var(--text-faint);font-size:13px;">Your life story will unfold here year by year…</div>`;
+    list.innerHTML = `<div style="color:var(--text-faint);font-size:13px;">Your life story will unfold here.</div>`;
     return;
   }
 
-  const stageIcons = { Baby: '🍼', Child: '🎒', Teen: '⚡', Adult: '💼', Elder: '🌿' };
   const htmlParts = [];
 
   for (let i = 0; i < entries.length; i++) {
@@ -495,7 +443,7 @@ function renderLog() {
     htmlParts.push(`
       <div class="log-item ${esc(cur.tone || 'neutral')}">
 
-        <span>${esc(cur.text)}</span>
+        <time>${cur.season == null ? esc(cur.year) : esc(calendarLabel(cur))}</time> <span>${esc(cur.text)}</span>
       </div>
     `);
   }
@@ -554,7 +502,7 @@ function openSettingsModal() {
       <button class="ls-btn ls-btn-ghost ls-btn-sm" data-act="close-modal">✕</button>
     </div>
     <p style="font-size:13px;color:var(--text-dim);margin-bottom:10px;">
-      Lineage autosaves after every action and year. Copy the string below to back up your dynasty, or wipe to roll a fresh character.
+      Lineage autosaves after every action and season. Copy the string below to back up your dynasty, or wipe to roll a fresh character.
     </p>
     <textarea id="ls-save-box" rows="4" style="width:100%;background:#0c111c;border:1px solid var(--border);border-radius:8px;padding:8px;font-family:var(--font-mono);font-size:11.5px;margin-bottom:12px;">${esc(exported)}</textarea>
     <div class="ls-btn-row">
@@ -581,7 +529,10 @@ export function bindEvents() {
     if (act === 'customize-draft') { document.querySelector('.creation-dialog')?.showModal(); return; }
     if (act === 'close-customize') { const d=ensureDraft(); for(const [key,id] of [['firstName','inp-first'],['lastName','inp-last'],['birthYear','inp-year']]) d[key]=document.getElementById(id)?.value || d[key]; document.querySelector('.creation-dialog')?.close(); renderAll(); return; }
 
-    if(state.character?.encounter && act!=='dialogue-choice')return; if(state.character?.paths?.sentence&&['spend-energy','run-routine'].includes(act))return; if(act==='dialogue-choice'){chooseEncounter(Number(btn.dataset.idx));if(!state.character?.encounter)document.getElementById('ls-modal-backdrop').classList.add('hidden');renderAll();}else if(act==='saga-start'||act==='saga-open'){(act==='saga-start'?startSaga:openSaga)(btn.dataset.id);renderAll();}else if(act==='open-thread'){openThread();renderAll();}else if(act==='home-room'){homeRoom=btn.dataset.id;homeObject='';renderAll();} else if(act==='home-object'){homeObject=btn.dataset.id;renderAll();} else if (act === 'life-tab') { lifeTab=btn.dataset.id; renderAll(); } else if(act==='life-option'){if(!startEncounter(btn.dataset.id))performLifeOption(btn.dataset.id);renderAll();} else if (act === 'reroll-traits' || act === 'reroll-all') {
+    if(state.character?.encounter && act!=='dialogue-choice')return; if(state.character?.paths?.sentence&&['spend-activity','run-routine'].includes(act))return; if (act === 'player-event' || act.startsWith('routine-') || act.startsWith('commitment-')) {
+      handleSeasonPlan(act, btn.dataset.id || document.getElementById('ls-routine-choice')?.value);
+      renderAll();
+    } else if(act==='dialogue-choice'){chooseEncounter(Number(btn.dataset.idx));if(!state.character?.encounter)document.getElementById('ls-modal-backdrop').classList.add('hidden');renderAll();}else if(act==='saga-start'||act==='saga-open'){(act==='saga-start'?startSaga:openSaga)(btn.dataset.id);renderAll();}else if(act==='open-thread'){openThread();renderAll();}else if(act==='home-room'){homeRoom=btn.dataset.id;homeObject='';renderAll();} else if(act==='home-object'){homeObject=btn.dataset.id;renderAll();} else if (act === 'life-tab') { lifeTab=btn.dataset.id; renderAll(); } else if(act==='life-option'){if(!startEncounter(btn.dataset.id))performLifeOption(btn.dataset.id);renderAll();} else if (act === 'reroll-traits' || act === 'reroll-all') {
       const firstName = document.getElementById('inp-first')?.value;
       const lastName = document.getElementById('inp-last')?.value;
       const birthYear = Number(document.getElementById('inp-year')?.value) || 1995;
@@ -598,8 +549,8 @@ export function bindEvents() {
       const birthYear = Math.max(1900, Math.min(2025, Number(document.getElementById('inp-year')?.value) || 1995));
       startLifeFromDraft({ firstName, lastName, birthYear });
       renderAll();
-    } else if (act === 'spend-energy') {
-      const res = performEnergyAction(btn.dataset.id);
+    } else if (act === 'spend-activity') {
+      const res = performActivity(btn.dataset.id);
       if (res?.deltas) showDeltas(res.deltas);
       renderAll();
     } else if (act === 'repeat-last') {
@@ -634,7 +585,9 @@ export function bindEvents() {
       deleteCustomRoutine(btn.dataset.id);
       renderAll();
     } else if (act === 'age-up') {
-      const res = finishYearAndAgeUp();
+      if (e.detail > 1) return;
+      if (!isSaveCurrent()) { loadGame(); renderAll(); return; }
+      const res = advanceSeason(Number(btn.dataset.tick));
       if (res?.deltas) showDeltas(res.deltas);
       renderAll();
     } else if (act === 'choose') {
@@ -673,19 +626,20 @@ export function bindEvents() {
   });
 
   document.addEventListener('keydown', e => {
-    if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+    if (e.repeat || ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'SUMMARY', 'A'].includes(document.activeElement?.tagName)) return;
     if (!document.getElementById('ls-modal-backdrop')?.classList.contains('hidden')) return;
 
     if (state.mode === 'live' && state.character?.alive) {
       const ev = getActiveEvent();
       if (!ev && e.code === 'Space') {
         e.preventDefault();
-        const res = finishYearAndAgeUp();
+        if (!isSaveCurrent()) { loadGame(); renderAll(); return; }
+        const res = advanceSeason();
         if (res?.deltas) showDeltas(res.deltas);
         renderAll();
       } else if (!ev && (e.key === 'r' || e.key === 'R')) {
         const c = state.character;
-        if (c?.lastRoutine?.length && c.lastRoutineStage === c.stage && c.energy > 0) {
+        if (c?.lastRoutine?.length && c.lastRoutineStage === c.stage && c.activityPoints > 0) {
           e.preventDefault();
           const res = runActionRoutine(c.lastRoutine);
           if (res?.deltas) showDeltas(res.deltas);
@@ -720,14 +674,13 @@ function townAvailability(c, actions) {
   };
   return Object.fromEntries(Object.entries(groups).map(([id,[items,locked,label,reason]]) => [id,{count:items.length,min:items.length?Math.min(...items.map(a=>a.cost)):0,locked,label,reason,alert:id==='clinic'&&Object.keys(c.life.conditions).length>0}]));
 }
-function renderLifePanel(c){const l=initLife(c),e=l.education;const options=lifeOptions(c);const buttons=xs=>xs.map(a=>`<button class="ls-btn ls-btn-ghost" data-act="life-option" data-id="${esc(a.id)}" ${a.ok?'':'disabled'}>${esc(a.label)} · ${a.cost}⚡ ${a.cash?esc(fmtMoney(a.cash)):''}</button>`).join(' ');const actions=ids=>getActionsForCharacter(c).filter(a=>ids.includes(a.id)).map(a=>`<button class="ls-btn ls-btn-ghost" data-act="spend-energy" data-id="${esc(a.id)}" ${canPerformAction(c,a).ok?'':'disabled'}>${esc(a.name)} · ${a.cost}⚡</button>`).join(' ');
+function renderLifePanel(c){const l=initLife(c),e=l.education;const options=lifeOptions(c);const buttons=xs=>xs.map(a=>`<button class="ls-btn ls-btn-ghost" data-act="life-option" data-id="${esc(a.id)}" ${a.ok?'':'disabled'} title="${esc(a.reason)}">${esc(a.label)} · ${a.cost ? a.cost + ' AP' : 'Free'} ${a.cash?esc(fmtMoney(a.cash)):''}</button>`).join(' ');const actions=ids=>getActionsForCharacter(c).filter(a=>ids.includes(a.id)).map(a=>`<button class="ls-btn ls-btn-ghost" data-act="spend-activity" data-id="${esc(a.id)}" ${canPerformAction(c,a).ok?'':'disabled'}>${esc(a.name)} · ${a.cost} AP</button>`).join(' ');
 const p=paths(c);const pathRows=cat=>PATHS.filter(d=>d.category===cat).map(d=>{const r=p.active[d.id];const opts=options.filter(o=>o.id==='path-start:'+d.id||o.id.startsWith('path-act:'+d.id+':'));return `<details><summary>${esc(d.name)} ${r?' · Rank '+r.rank:''}</summary>${buttons(opts)}${!opts.length?esc(requirement(d)):''}</details>`}).join('');
-const districtPatterns={realty:/^(home:|property:|sellproperty:)/,auto:/^(vehicle:|sellvehicle)/,bank:/^(invest$|withdraw$|recovery:)/,wealth:/^recovery:/,recovery:/^recovery:/,business:/^(business:|upgrade:|sellbusiness:)/,creative:/^(project:|develop:|publish-independent:|submit-novel:|accept-novel:)/,social:/^media:/,fitness:/^gym:/,crime:/^(crime:|prison:)/,love:/^(romance:|date:|marry:|divorce:)/,family:/^(baby:|time:|talk:)/,lifestyle:/^lifestyle:/,assets:/^(lifestyle:|skill:)/,education:/^(course:|skill:)/};
 if(p.sentence)return `<section class="life-panel"><h3>Prison · ${p.sentence} years remaining</h3>${buttons(options)}</section>`;
 if(lifeTab==='paths')return `<section class="life-panel"><h3>${Object.keys(p.discovered).length}/500 discovered</h3><p>Net worth ${fmtMoney(netWorth(c))}</p>${PATHS.map(d=>`<p>${p.discovered[d.id]!==undefined?'✓':'○'} ${d.id}. ${esc(d.name)} · ${esc(pathType(d))} · ${esc(requirement(d))}</p>`).join('')}</section>`;
 if(districts[lifeTab] && lifeTab!=='assets'){const re=districtPatterns[lifeTab];return `<section class="life-panel"><h3>${esc(districts[lifeTab]||'Marketplace')}</h3>${lifeTab==='crime'?`<p>Organization ${esc(p.organization?.name||"Independent")} · Rank ${p.organization?["Associate","Member","Enforcer","Lieutenant","Underboss","Boss","Crime lord"][p.organization.rank]:"None"} · Members ${p.organization?.members||0} · Loyalty ${p.organization?.loyalty||0} · Influence ${p.organization?.influence||0} · Prison years ${p.sentence} · Police attention ${p.heat}/100 · Criminal XP ${p.crimeXP} · Convictions ${p.convictions} · Criminal earnings ${fmtMoney(p.crimeCash)}</p>`:''}${lifeTab==='fitness'?`<p>Strength ${p.strength} · Endurance ${p.endurance}</p>`:''}${lifeTab==='bank'||lifeTab==='wealth'?`<p>Net worth ${fmtMoney(netWorth(c))}</p>${Object.entries(finance(c,traitPassives(c))).map(([k,v])=>`<p>${esc(k)}: ${fmtMoney(v)}</p>`).join('')}`:''}${lifeTab==='creative'?ambition(c).projects.map(p=>`<p>${esc(PROJECTS[p.id][0])} · ${p.progress}% · ${p.copies||0} copies</p>`).join(''):''}${lifeTab==='social'?`<p>${ambition(c).followers} followers · ${ambition(c).views} views</p>`:''}${re?buttons(options.filter(o=>re.test(o.id))):''}${pathRows(lifeTab)}${lifeTab==='crime'?p.record.slice(-15).map(r=>`<p>${esc(r.text)}</p>`).join(''):''}</section>`;}
-if(lifeTab==='career')return `<section class="life-panel"><h3>${esc(l.job?.name||'Unemployed')}</h3><p>${l.job?fmtMoney(l.job.salary)+'/year · Performance '+l.job.performance:''}</p>${buttons(options.filter(o=>o.id==='retire'))}${pathRows('career')}</section>`;
+if(lifeTab==='career')return `<section class="life-panel"><h3>${esc(l.job?.name||'Unemployed')}</h3><p>${l.job?fmtMoney(l.job.salary)+'/year · Performance '+l.job.performance:''}</p>${actions(['work_overtime'])}${buttons(options.filter(o=>o.id==='retire'))}${pathRows('career')}</section>`;
 if(lifeTab==='school'||lifeTab==='career')return `<section class="life-panel">${lifeTab==='school'?`<h3>Education</h3><p>Grade: ${e.grade}/100 · Credentials: ${esc(e.credentials.join(', ')||'None')} · ${esc(e.course||'Not enrolled')} (${e.years} years)</p>${actions(['child_study','teen_study','study'])}<div>${buttons(options.filter(a=>a.id.startsWith('course:')))}</div>`:`<h3>Career</h3><p>${l.job?esc(`${l.job.name} · ${fmtMoney(l.job.salary)}/yr · Performance ${l.job.performance}/100 · ${l.job.years} years`):l.retired?'Retired':'Unemployed'}</p>${actions(['work_overtime'])}<h4>Job Board</h4>${buttons(options.filter(a=>a.id.startsWith('job:')||a.id==='retire'))}`}</section>`;
-if(lifeTab==='people')return `<section class="life-panel"><h3>Relationships</h3>${buttons(options.filter(a=>a.id==='friend'))}${l.people.map(n=>`<article><b>${esc(n.name)} · ${esc(n.role)}</b> — Age ${c.year-n.birthYear} · ${esc(n.status)}<div><progress max="100" value="${n.score}"></progress> ${n.score}/100</div>${buttons(options.filter(a=>a.id.endsWith(':'+n.id)))}</article>`).join('')}</section>`;
+if(lifeTab==='people')return `<section class="life-panel"><h3>Relationships</h3>${buttons(options.filter(a=>a.id==='friend'))}${l.people.map(n=>`<article><b>${esc(n.name)} · ${esc(n.role)}</b> — Age ${npcAge(c,n)} · ${esc(n.status)}<div><progress max="100" value="${n.score}"></progress> ${n.score}/100</div>${buttons(options.filter(a=>a.id.endsWith(':'+n.id)))}</article>`).join('')}</section>`;
 if(lifeTab==='clinic')return `<section class="life-panel"><h3>Welcome to the clinic</h3><p>${esc(Object.keys(l.conditions).map(k=>CONDITIONS[k][0]).join(', ')||'No diagnosed conditions')}</p>${buttons(options.filter(a=>a.id.startsWith('clinic:')))}</section>`;
 const hc=housingCosts(l), f=finance(c,traitPassives(c)), a=ambition(c), x=extraFinance(c); const cards=(title,rows)=>`<details open class="market-section"><summary>${title}</summary><div class="market-grid">${rows.map(([id,name,price,art,desc])=>{const o=options.find(v=>v.id===id);return `<article class="market-card">${art?picture(art):''}<div><h4>${esc(name)}</h4><strong>${fmtMoney(price)}</strong><p>${esc(desc)}</p>${o?buttons([o]):'<small>Unavailable</small>'}</div></article>`}).join('')}</div></details>`; const group=(title,re)=>`<details open><summary>${title}</summary><div class="ambition-actions">${buttons(options.filter(o=>re.test(o.id)))}</div></details>`;return `<section class="life-panel"><h3>Projected annual finances</h3>${Object.entries(f).map(([k,v])=>`<div>${esc(k)}: ${esc(fmtMoney(v))}</div>`).join('')}<p>Housing breakdown: ${fmtMoney(hc.mortgage.payment)} mortgage · ${fmtMoney(hc.upkeep)} rent/upkeep · ${fmtMoney(hc.propertyTax)} property tax · ${fmtMoney(hc.insurance)} insurance / year</p><h3>Assets</h3><p>${esc(HOMES.find(h=>h[0]===l.home)?.[1])} · Mortgage ${esc(fmtMoney(l.mortgage))} · Student debt ${esc(fmtMoney(l.loan))} · Investments ${esc(fmtMoney(l.investment))} · Car: ${l.car?'Owned':'None'}</p><p>Net worth: ${fmtMoney(netWorth(c))}</p><p>Rental income ${fmtMoney(x.rentals)} · Business profit ${fmtMoney(x.business)} · Royalties ${fmtMoney(x.royalties)} · Creator income ${fmtMoney(x.creator)}</p><p>Vehicle: ${a.vehicle?esc(CARS[a.vehicle.id][0]):'None'} · Lifestyle: ${esc(LIFESTYLES[a.lifestyle][0])}</p>${cards('Shire Realty — homes',HOMES.filter(h=>h[0]!=='family').map(([id,n,p,cost])=>['home:'+id,n,p,id==='rent'?null:id,p?fmtMoney(p*.2)+' down · '+fmtMoney(housingCosts({home:id,mortgage:p*.8}).total)+'/yr total housing':fmtMoney(cost)+'/yr rent']))}${cards('Investment properties',PROPERTIES.map(([n,p,r],i)=>['property:'+i,n,p,i===0?'starter':null,fmtMoney(r*.65)+'/yr initial net rent']))}${group('Banking & property sales',/^(invest$|withdraw$|sellproperty:)/)}${cards('AutoShire dealership',CARS.map(([n,p,cost],i)=>['vehicle:'+i,n,p,['beater','sedan'][i],fmtMoney(cost)+'/yr running costs']))}${group('Sell vehicle',/^sellvehicle$/)}${group('Lifestyle',/^lifestyle:/)}<h3>Business park</h3>${a.businesses.map(b=>`<p>${esc(BUSINESSES[b.id][0])} · Rank ${b.rank}/10</p>`).join('')}${cards('Start a business',BUSINESSES.map(([n,p],i)=>['business:'+i,n,p,i===5?'cafe':null,'Business skill '+Math.max(0,i*4-4)+' required']))}${group('Manage businesses',/^(upgrade:|sellbusiness:)/)}<h3>Creator studio</h3><p>${a.followers.toLocaleString()} followers · ${a.views.toLocaleString()} views · ${a.posts} posts · ${a.viral} viral hits</p>${group('Social media',/^post$/)}${a.projects.map(p=>`<p>${esc(PROJECTS[p.id][0])} · ${p.done?'Published · '+fmtMoney(p.royalty)+'/yr':p.progress+'%'}</p>`).join('')}${group('Personal projects',/^(project:|develop:)/)}${group('Train skills — XP requirements increase with level',/^skill:/)}</section>`;}
