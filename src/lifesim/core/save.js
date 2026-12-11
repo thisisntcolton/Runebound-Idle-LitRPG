@@ -1,3 +1,4 @@
+import { expansion } from '../systems/expansion.js';
 import { initializeCalendar } from './calendar.js';
 import { eventById } from '../systems/events.js';
 import { migrateCommitments } from '../systems/commitments.js';
@@ -15,9 +16,9 @@ let storedSnapshot;
 export const LEGACY_BACKUP_KEY = 'lifesim-save-v1-before-v5';
 
 function backUpLegacy(raw, parsed) {
-  if ((parsed.version || 0) < SAVE_VERSION && !localStorage.getItem(LEGACY_BACKUP_KEY)) {
-    localStorage.setItem(LEGACY_BACKUP_KEY, raw);
-  }
+  const version = parsed.version || 0;
+  const backupKey = version < 5 ? LEGACY_BACKUP_KEY : LS_SAVE_KEY + "-before-v6";
+  if (version < SAVE_VERSION && !localStorage.getItem(backupKey)) localStorage.setItem(backupKey, raw);
 }
 
 export function isSaveCurrent() {
@@ -73,7 +74,7 @@ export function migrateSave(data) {
   if (merged.character) {
     const c = merged.character;
     c.strain = Number.isFinite(c.strain) ? c.strain : 0;
-    initializeCalendar(c, (data.version || 0) < SAVE_VERSION);
+    initializeCalendar(c, (data.version || 0) < 5);
     for (const id of [...merged.recentEvents, ...Object.keys(merged.seenOnce)]) {
       c.eventHistory[id] ??= { count: 1, last: -100 };
     }
@@ -90,6 +91,7 @@ export function migrateSave(data) {
   }
   if (merged.character) {
     initLife(merged.character, true);
+    expansion(merged.character);
     merged.pendingEvents = merged.pendingEvents.filter(id => eventById(id));
     migrateCommitments(merged.character);
   }

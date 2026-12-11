@@ -1,3 +1,4 @@
+import { validateExpansion } from './validate-lineage-expansion.mjs';
 import { readFile } from 'node:fs/promises';
 import { ACTIVITIES } from '../src/lifesim/data/actions.js';
 import { CAREERS } from '../src/lifesim/data/specialties.js';
@@ -14,6 +15,7 @@ for (const filename of process.argv.slice(2)) {
 }
 const failures = [
   ...validateEvents(events),
+  ...validateExpansion(events),
   ...validateDefinitions({ activities: ACTIVITIES, commitments: COMMITMENTS, careers: CAREERS, skills: SKILLS }),
 ];
 if (failures.length) {

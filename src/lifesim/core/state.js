@@ -2,7 +2,7 @@
 // LINEAGE — Core State & Dynasty Tree
 // ============================================================
 
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 6;
 
 export function stageForAge(age) {
   if (age <= 4) return 'Baby';

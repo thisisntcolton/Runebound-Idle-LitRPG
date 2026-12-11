@@ -1,3 +1,5 @@
+import { expansion, progressExpansion, applyHouseholdFinances } from './expansion.js';
+import { pilotChoiceQuote, applyPilotChoice } from './pilot.js';
 import { startEncounter } from './dialogue.js';
 import {paths,netWorth,refreshAchievements} from './paths.js';
 import { initLife, finance, annualLife, seasonalFinance, financialRecovery, lifeOptions, syncChildren } from './life.js';
@@ -104,7 +106,7 @@ export function applyStrainDelta(c, rawStrain) {
   c.strain = Math.max(0, Math.min(100, Math.round((c.strain || 0) + scaled)));
 }
 
-export function startLifeFromDraft(custom = {}) {
+export function startLifeFromDraft(custom = {}, persist = true) {
   const d = { ...(state.draft || rollDraftCharacter()), ...custom };
   const bg = getBackground(d.backgroundId);
 
@@ -164,6 +166,7 @@ export function startLifeFromDraft(custom = {}) {
   initLife(state.character);
   if (d.inheritedAssets) Object.assign(state.character.life, d.inheritedAssets);
   initializeCalendar(state.character);
+  expansion(state.character);
 
   if (!state.dynasty.familyName) {
     state.dynasty.familyName = state.character.lastName;
@@ -184,7 +187,7 @@ export function startLifeFromDraft(custom = {}) {
     },
   ];
   state.draft = null;
-  saveGame();
+  if (persist) saveGame();
 }
 
 export function addLog(text, tone = 'neutral') {
@@ -316,6 +319,7 @@ export function advanceSeason(expectedTick = state.character?.seasonTick) {
   const c = state.character;
   if (!c?.alive || c.seasonTick !== expectedTick || !isSaveCurrent() || c.encounter || state.pendingEvents.length) return null;
 
+  const previousSentence = c.paths?.sentence;
   const summary = [];
   const deltas = {};
   const beforeCash = c.money;
@@ -328,10 +332,12 @@ export function advanceSeason(expectedTick = state.character?.seasonTick) {
 
   const commitmentCosts = progressCommitments(c, summary);
   const statement = seasonalFinance(c, traitPassives(c), commitmentCosts);
+  applyHouseholdFinances(c, statement, message => summary.push(message));
   if (c.money < -5000) financialRecovery(c, summary);
 
   const winter = c.season === SEASONS.length - 1;
   if (winter) annualLife(c, summary, applyStatDelta);
+  progressExpansion(c, previousSentence);
   const adjustment = c.money - beforeCash - statement.net;
   if (adjustment) {
     statement.adjustments = adjustment;
@@ -377,6 +383,15 @@ export function advanceSeason(expectedTick = state.character?.seasonTick) {
 
   runRecurringRoutines(c);
   if (c.alive) drawSeasonEvent(state, c);
+  const incident = getActiveEvent()?.pilot;
+  const roll = incident && expansion(c).arcs[incident.arc]?.roll;
+  if (incident?.incident === 'assault' && roll < 0.002 || incident?.incident === 'disaster' && roll < 0.001) {
+    const tracker = expansion(c).arcs[incident.arc];
+    tracker.status = 'ended';
+    tracker.reason = 'Fatal incident';
+    tracker.ended = c.seasonTick;
+    finalizeDeath(incident.incident === 'assault' ? 'Fatal injuries after an assault' : 'Fatal injuries during a household disaster');
+  }
   saveGame();
   return { died: !c.alive, deltas };
 }
@@ -467,6 +482,8 @@ export function finalizeDeath(cause) {
     deathYear: c.year,
     deathSeason: c.season,
     biography: state.log,
+    estatePlanned: expansion(c).arcs.a23?.beat === 2,
+    decisions: expansion(c).history,
     age: c.age,
     money: c.money,
     cause,
@@ -495,9 +512,10 @@ export function getActiveEvent() {
 export function resolveChoice(choiceIdx) {
   const c = state.character;
   const ev = getActiveEvent();
-  if (!c || !ev) return null;
+  if (!c || !ev || !isSaveCurrent()) return null;
 
   const choice = ev.choices[choiceIdx];
+  if (choice && !pilotChoiceQuote(c, ev, choice).ok) return null;
   if (!choice || choice.startCommitment && !canStartCommitment(c, choice.startCommitment)) return null;
 
   state.pendingEvents.shift();
@@ -530,6 +548,7 @@ export function resolveChoice(choiceIdx) {
 
   const commitment = outcome.startCommitment || choice.startCommitment;
   if (commitment && startCommitment(c, commitment)) addLog('Started ' + COMMITMENTS[commitment].label + '.', 'milestone');
+  applyPilotChoice(c, ev, choice, choiceIdx);
   scheduleEventConsequences(c, choice, outcome);
   if (choice.setFlag) c.flags[choice.setFlag] = true;
   if (outcome.setFlag) c.flags[outcome.setFlag] = true;
@@ -558,13 +577,15 @@ export function resolveChoice(choiceIdx) {
   return { deltas };
 }
 
-export function continueAsHeir(childIdx = 0) {
+export function continueAsHeir(childIdx) {
   const prev = state.character;
-  if (!prev || prev.alive || !prev.children?.length) return false;
-  const child = prev.children[childIdx] || prev.children[0];
+  if (!prev || prev.alive || !prev.children?.length || !isSaveCurrent()) return false;
+  const preferred = prev.children.find(child => child.npcId && child.npcId === expansion(prev).beneficiary);
+  const child = prev.children[childIdx] || preferred || prev.children[0];
 
   const estateRate = prev.flags.estate_trust ? 0.9 : 0.7;
-  const inheritedMoney = prev.money > 0 ? Math.floor(prev.money * estateRate) : 0;
+  const distributable = Math.max(0, prev.money + expansion(prev).savings - expansion(prev).arrears);
+  const inheritedMoney = Math.floor(distributable * estateRate);
 
   state.dynasty.generation += 1;
   const rolled = rollDraftCharacter({
@@ -579,8 +600,14 @@ export function continueAsHeir(childIdx = 0) {
     inheritedMoney,
     inheritedHome: Boolean(prev.flags.homeowner),
     inheritedAssets: {home:prev.life.home,mortgage:prev.life.mortgage,investment:prev.life.investment,loan:prev.life.loan,car:prev.life.car,ambition: {...prev.life.ambition,skills:{},followers:0,views:0,posts:0,viral:0,creatorIncome:0}},
-  });
-  const heir=state.character;heir.year=prev.year;heir.age=npcAge(prev,child);heir.stage=stageForAge(heir.age);heir.inheritedWorth=Math.max(0,netWorth(prev));heir.life.education.credentials=heir.age>=18?['highschool']:[];for(const [id,r] of Object.entries(paths(prev).active))if(+id>=81&&+id<=120)paths(heir).active[id]={...r};heir.season=prev.season;heir.seasonTick=heir.age*4+heir.season;state.log=[];addLog('Inherited the family estate at age '+heir.age,'milestone');saveGame();
+  }, false);
+  const heir=state.character;heir.year=prev.year;heir.age=npcAge(prev,child);heir.stage=stageForAge(heir.age);heir.inheritedWorth=Math.max(0,netWorth(prev));heir.life.education.credentials=heir.age>=18?['highschool']:[];for(const [id,r] of Object.entries(paths(prev).active))if(+id>=81&&+id<=120)paths(heir).active[id]={...r};heir.season=prev.season;heir.seasonTick=heir.age*4+heir.season;state.log=[];addLog('Inherited the family estate at age '+heir.age,'milestone');
+  if (expansion(prev).arcs.a23?.beat === 2) {
+    const receipt = { event: 'a23_4', season: heir.seasonTick, fromGeneration: state.dynasty.generation - 1, inheritedMoney };
+    expansion(heir).history.push(receipt);
+    addLog('The family estate plan was settled at inheritance.', 'milestone');
+  }
+  saveGame();
   return true;
 }
 

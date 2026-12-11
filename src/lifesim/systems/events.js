@@ -1,3 +1,5 @@
+import { pilotEventDefinitions } from '../data/pilot-arcs.js';
+import { pilotEligible, beginPilotEvent, closeInvalidPilot } from './pilot.js';
 import { LIFE_EVENTS } from '../data/events.js';
 import starterEvents from '../data/starter-events.json' with { type: 'json' };
 import { SEASONS } from '../core/calendar.js';
@@ -6,7 +8,7 @@ export const STAGES = ['Baby', 'Child', 'Teen', 'Adult', 'Elder'];
 export const STAGE_AGES = [[0, 4], [5, 12], [13, 17], [18, 64], [65, Infinity]];
 export const EVENT_EFFECTS = ['money', 'health', 'happiness', 'smarts', 'looks', 'strain'];
 export const TRIGGERS = ['random', 'scheduled', 'player', 'npc', 'world'];
-export const eventCatalog = [...LIFE_EVENTS, ...starterEvents];
+export const eventCatalog = [...LIFE_EVENTS, ...starterEvents, ...pilotEventDefinitions()];
 
 export function buildEventIndex(events) {
   const ids = new Map();
@@ -33,6 +35,7 @@ export const eventById = id => index.ids.get(id);
 
 export function eligibleEvent(event, state, c, npcId) {
   const { requirements: r = {} } = event;
+  if (!event || !pilotEligible(c, event)) return false;
   const history = c.eventHistory[event.id];
   return (!event.once || !state.seenOnce[event.id] && !history?.count)
     && (!history || c.seasonTick - history.last >= (event.cooldown ?? 6))
@@ -59,6 +62,7 @@ function enqueue(state, c, event, npcId) {
   if (event.once) state.seenOnce[event.id] = true;
   state.recentEvents = [...state.recentEvents, event.id].slice(-6);
   c.eventNpcId = npcId ?? null;
+  beginPilotEvent(c, event);
   state.pendingEvents.push(event.id);
 }
 
@@ -76,7 +80,7 @@ export function triggerEvent(state, c, id, trigger, npcId) {
 }
 
 export function drawSeasonEvent(state, c, random = Math.random) {
-  c.scheduledEvents = c.scheduledEvents.filter(item => item.expires >= c.seasonTick);
+  c.scheduledEvents = c.scheduledEvents.filter(item => !closeInvalidPilot(c, eventById(item.id), item.expires < c.seasonTick));
   const due = c.scheduledEvents.find(item => item.due <= c.seasonTick &&
     triggerEvent(state, c, item.id, 'scheduled', item.npcId));
   if (due) {
@@ -89,14 +93,18 @@ export function drawSeasonEvent(state, c, random = Math.random) {
     return;
   }
   if (random() < 0.70) return;
-  const candidates = index.buckets.get(c.stage + SEASONS[c.season]) || [];
+  const picked = pickSeasonEvent(index, state, c, random);
+  if (picked) enqueue(state, c, picked);
+}
+
+export function pickSeasonEvent(eventIndex, state, c, random = Math.random) {
+  const candidates = eventIndex.buckets.get(c.stage + SEASONS[c.season]) || [];
   const eligible = candidates.filter(event => eligibleEvent(event, state, c));
   const unseen = eligible.filter(event => !c.eventHistory[event.id]);
   const pool = unseen.length ? unseen : eligible;
   const weight = event => (event.weight ?? 1) * (event.bgId ? 2 : 1);
   let roll = random() * pool.reduce((total, event) => total + weight(event), 0);
-  const picked = pool.find(event => (roll -= weight(event)) < 0);
-  if (picked) enqueue(state, c, picked);
+  return pool.find(event => (roll -= weight(event)) < 0);
 }
 
 export function scheduleEventConsequences(c, choice, outcome) {

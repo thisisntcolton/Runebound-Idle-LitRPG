@@ -1,7 +1,11 @@
+import { projectTypes } from '../data/expanded-projects.js';
 import { COURSES } from '../data/life.js';
 import { train } from './ambition.js';
 
 export const COMMITMENTS = Object.fromEntries([
+  ...Object.entries(projectTypes).map(([id, [label, duration, rewardSkill, rewardXP]]) => ['pilot:' + id, {
+    label, duration, rewardSkill, rewardXP, minAge: 5, progress: 1, investment: 1, project: id,
+  }]),
   ...COURSES.map(([id, label, years, tuition]) => [`degree:${id}`, {
     label, duration: years * 4, seasonalDebt: tuition / 4, credential: id,
     minAge: 18, requiresCredential: 'highschool', progress: 1,
@@ -15,7 +19,8 @@ export const COMMITMENTS = Object.fromEntries([
 export function commitmentIssue(c, id) {
   const definition = COMMITMENTS[id];
   if (!definition) return 'This commitment is unavailable.';
-  if (c.paths?.sentence) return 'Unavailable while incarcerated.';
+  if (definition.project && c.life.conditions.bone) return 'Paused during injury recovery.';
+  if (c.paths?.sentence && definition.project !== 'reintegration') return 'Unavailable while incarcerated.';
   if (c.age < definition.minAge) return 'Age requirement unmet.';
   if (definition.requiresCredential && !c.life.education.credentials.includes(definition.requiresCredential)) return 'Qualification required.';
   return '';
@@ -84,6 +89,10 @@ export function progressCommitments(c, summary) {
     cancelCommitment(c, item.id);
     if (definition.credential) c.life.education.credentials.push(definition.credential);
     if (definition.rewardSkill) train(c, definition.rewardSkill, definition.rewardXP);
+    if (definition.project && c.expansion) {
+      c.expansion.projects[definition.project] = { done: true, completed: c.seasonTick };
+      if (definition.project === 'renovation') c.expansion.damage = 0;
+    }
     summary.push(`Completed ${definition.label}.`);
   }
   return spending;

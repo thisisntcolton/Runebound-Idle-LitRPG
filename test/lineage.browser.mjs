@@ -107,10 +107,14 @@ try {
     })()
   `);
   await cdp('Page.reload');
-  await waitFor(local + '?.version === 5');
+  await waitFor(local + '?.version === 6');
   assert.equal(await evaluate("JSON.parse(localStorage.getItem('lifesim-save-v1-before-v5')).version"), 4);
   assert.equal(await character('age'), 28);
   await click(action('life-tab', 'activities'));
+  await evaluate("document.querySelector('#ls-expanded-category').value = 'Finance'; document.querySelector('#ls-expanded-category').dispatchEvent(new Event('change', {bubbles:true}));");
+  await click(action('expanded-action', 'save'));
+  assert.equal(await character('expansion.savings'), 100);
+  assert.equal(await evaluate("document.querySelector('[data-act=expanded-action][data-id=save]').disabled"), true);
   await click('.season-plans summary');
   await click(action('commitment-start', 'writing-workshop'));
   await click(action('commitment-invest', 'writing-workshop'));
@@ -155,6 +159,21 @@ try {
   await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
   await waitFor(local + '.character.season === 0');
   assert.equal(await character('age'), 29);
+  await evaluate(`
+    (() => {
+      const save = ${local};
+      save.pendingEvents = ['a06_1'];
+      save.character.expansion.arcs.a06 = { beat: 0, status: 'active', roll: 0.5, receipts: [] };
+      localStorage.setItem('lifesim-save-v1', JSON.stringify(save));
+    })()
+  `);
+  await cdp('Page.reload');
+  await waitFor("Boolean(document.querySelector('[data-act=choose]'))");
+  const quotedCost = await evaluate("document.querySelector('[data-act=choose]').textContent");
+  assert.match(quotedCost, /1 AP/);
+  await click(action('choose'));
+  assert.equal(await character('activityPoints'), 2);
+  assert.equal(await character('expansion.arcs.a06.receipts.length'), 1);
   assert.deepEqual(errors, []);
   console.log('Lineage desktop and mobile emulation passed: creation, seasonal clock, migration, routines, commitments, finance, opportunity, reload, touch, keyboard, and resize.');
 } finally {

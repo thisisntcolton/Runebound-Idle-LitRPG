@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { defaultState, replaceState, stageForAge, state } from '../src/lifesim/core/state.js';
+import { defaultState, replaceState, stageForAge, state, SAVE_VERSION } from '../src/lifesim/core/state.js';
 import { ACTIVITY_POINTS, npcAge } from '../src/lifesim/core/calendar.js';
 import { LEGACY_BACKUP_KEY, LS_SAVE_KEY, loadGame, migrateSave, saveGame } from '../src/lifesim/core/save.js';
 import { COURSES } from '../src/lifesim/data/life.js';
@@ -153,7 +153,7 @@ test('v4 migration is deterministic and preserves the original and existing prog
   storage.set(LS_SAVE_KEY, serialized);
   assert.ok(loadGame());
   assert.equal(storage.get(LEGACY_BACKUP_KEY), serialized);
-  assert.equal(JSON.parse(storage.get(LS_SAVE_KEY)).version, 5);
+  assert.equal(JSON.parse(storage.get(LS_SAVE_KEY)).version, SAVE_VERSION);
 });
 
 test('adult chain, source validation and seasonal eligibility', () => {
