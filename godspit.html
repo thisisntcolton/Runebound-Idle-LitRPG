@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151217">
+  <title>God's Pit | Idle Realms</title>
+  <link rel="stylesheet" href="/src/godspit/godspit.css">
+</head>
+<body>
+  <header><a href="./index.html#games">← Idle Realms</a><span>Game 5 · Preview</span></header>
+  <main>
+    <div class="intro"><h1>God's Pit</h1><span id="record"></span></div>
+    <p id="unavailable" role="status">God's Pit is available in the development preview.</p>
+    <p id="notice" role="status" hidden></p>
+    <div id="game" class="layout" hidden>
+      <section class="panel arena" aria-label="Duel arena">
+        <div class="arena-head">
+          <div>
+            <small>YOUR CHAMPION</small><h2 id="playerName"></h2>
+            <progress id="playerHP" aria-label="Champion health"></progress><small id="playerHPText"></small>
+          </div>
+          <b>VS</b>
+          <div class="enemy">
+            <small>CHALLENGER</small><h2 id="enemyName"></h2>
+            <progress id="enemyHP" aria-label="Challenger health"></progress><small id="enemyHPText"></small>
+          </div>
+        </div>
+        <canvas id="arena" aria-label="Two animated 3D gladiators">The arena requires WebGL.</canvas>
+        <div class="arena-foot">
+          <span id="phase" role="status"></span>
+          <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        </div>
+        <button id="fight" class="primary" type="button">Enter the Pit</button>
+      </section>
+      <details id="quarters" class="panel side">
+        <summary>Champion quarters</summary>
+        <div class="stats">
+          <div>LEVEL<strong id="level"></strong></div>
+          <div>GOLD<strong id="gold"></strong></div>
+          <div>XP<strong id="xp"></strong></div>
+        </div>
+        <label>Starting archetype
+          <select id="class"><option value="berserker">Orc Berserker</option><option value="knight">Human Knight</option></select>
+        </label>
+        <label>Champion name <input id="name" maxlength="60"></label>
+        <button id="create" type="button">Create champion</button>
+        <label>Combat stance
+          <select id="stance"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="defensive">Defensive</option></select>
+        </label>
+        <p class="hint" id="skills"></p>
+        <button id="weapon" type="button">Upgrade weapon</button>
+        <button id="armor" type="button">Upgrade armor</button>
+      </details>
+      <details class="panel log"><summary>Combat chronicle</summary><div id="log">Awaiting the war horns.</div></details>
+    </div>
+  </main>
+  <script type="module" src="/src/godspit/main.js"></script>
+</body>
+</html>

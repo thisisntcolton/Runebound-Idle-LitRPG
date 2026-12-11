@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "human-knight",
+      "triangles": 3284,
+      "vertices": 3072,
+      "drawGroups": 41,
+      "nodes": 21
+    },
+    {
+      "id": "orc-berserker",
+      "triangles": 5348,
+      "vertices": 3968,
+      "drawGroups": 41,
+      "nodes": 21
+    },
+    {
+      "id": "sword-tier1",
+      "triangles": 144,
+      "vertices": 162,
+      "drawGroups": 4,
+      "nodes": 1
+    },
+    {
+      "id": "sword-tier2",
+      "triangles": 224,
+      "vertices": 204,
+      "drawGroups": 5,
+      "nodes": 1
+    },
+    {
+      "id": "axe-tier1",
+      "triangles": 188,
+      "vertices": 242,
+      "drawGroups": 5,
+      "nodes": 1
+    },
+    {
+      "id": "axe-tier2",
+      "triangles": 268,
+      "vertices": 284,
+      "drawGroups": 6,
+      "nodes": 1
+    },
+    {
+      "id": "shield-tier1",
+      "triangles": 140,
+      "vertices": 150,
+      "drawGroups": 3,
+      "nodes": 1
+    },
+    {
+      "id": "shield-tier2",
+      "triangles": 220,
+      "vertices": 192,
+      "drawGroups": 4,
+      "nodes": 1
+    },
+    {
+      "id": "knight-armor-tier2",
+      "triangles": 132,
+      "vertices": 138,
+      "drawGroups": 4,
+      "nodes": 1
+    },
+    {
+      "id": "orc-armor-tier2",
+      "triangles": 132,
+      "vertices": 138,
+      "drawGroups": 4,
+      "nodes": 1
+    }
+  ],
+  "equipment": {
+    "knight": {
+      "weapon": "sword",
+      "offhand": "shield"
+    },
+    "berserker": {
+      "weapon": "axe"
+    }
+  },
+  "note": "Rigid joint hierarchies; no skin weights or embedded clips. Runtime animation provided separately."
+}

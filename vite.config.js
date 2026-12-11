@@ -9,11 +9,15 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 // Vercel exposes the commit it is building from; locally there is none, and
 // "local" is a more honest answer than a stale SHA.
 const commit = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || 'local';
+const godsPitPreview = process.env.VERCEL_ENV
+  ? ['preview', 'development'].includes(process.env.VERCEL_ENV)
+  : !process.env.VERCEL;
 
 export default defineConfig({
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    __GODS_PIT_PREVIEW__: JSON.stringify(godsPitPreview),
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
     __BUILD_COMMIT__: JSON.stringify(commit),
   },
@@ -23,6 +27,7 @@ export default defineConfig({
       input: {
         orcvillage: resolve(__dirname, 'orcvillage.html'),
         hub: resolve(__dirname, 'index.html'),
+        godspit: resolve(__dirname, 'godspit.html'),
         runebound: resolve(__dirname, 'runebound.html'),
         lifesim: resolve(__dirname, 'lifesim.html'),
         adventurersguild: resolve(__dirname, 'adventurersguild.html'),

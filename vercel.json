@@ -21,7 +21,11 @@
       "destination": "/orcvillage.html"
     },
     {
-      "source": "/((?!api/|runebound\\.html|lifesim\\.html|adventurersguild\\.html|orcvillage\\.html|assets/).*)",
+      "source": "/godspit",
+      "destination": "/godspit.html"
+    },
+    {
+      "source": "/((?!api/|runebound\\.html|lifesim\\.html|adventurersguild\\.html|orcvillage\\.html|godspit\\.html|assets/).*)",
       "destination": "/index.html"
     }
   ],
