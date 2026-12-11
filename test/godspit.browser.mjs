@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
-import { Duel } from '../src/godspit/duel.ts';
+import { resumeDuel } from '../src/godspit/versioned-duel.ts';
 import { begin, fresh, settle } from '../src/godspit/progression.ts';
 
 const chrome = process.env.GODSPIT_CHROME || 'http://127.0.0.1:9336';
@@ -38,7 +38,7 @@ function send(method, params = {}, session) {
 }
 const cdp = (method, params) => send(method, params, sessionId);
 const evaluate = async expression => {
-  const response = await cdp('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+  const response = await cdp('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true, userGesture: true });
   assert.ok(!response.exceptionDetails, response.exceptionDetails?.exception?.description);
   return response.result.value;
 };
@@ -86,6 +86,12 @@ try {
     if (!preview) {
       await cdp('Page.addScriptToEvaluateOnNewDocument', {
         source: `window.indexedDraws = 0;
+          window.combatCues = 0;
+          const startAudio = AudioBufferSourceNode.prototype.start;
+          AudioBufferSourceNode.prototype.start = function (...args) {
+            window.combatCues++;
+            return startAudio.apply(this, args);
+          };
           window.bufferAllocations = 0;
           const createBuffer = WebGLRenderingContext.prototype.createBuffer;
           WebGLRenderingContext.prototype.createBuffer = function () {
@@ -111,7 +117,10 @@ try {
     await waitFor('Boolean(document.querySelector("#playerName")?.textContent)');
     const gl = await evaluate('Boolean(document.querySelector("canvas").getContext("webgl"))');
     assert.ok(gl, await evaluate('document.querySelector("#notice").textContent'));
-    if (!preview) await waitFor('indexedDraws > 80');
+    if (!preview) {
+      await waitFor('indexedDraws > 80');
+      assert.equal(await evaluate('getComputedStyle(document.querySelector("#effects")).backgroundColor'), 'rgba(0, 0, 0, 0)');
+    }
     const allocated = await evaluate('window.bufferAllocations ?? 0');
     for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [844, 390], [1440, 900]]) {
       await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 900 });
@@ -135,6 +144,22 @@ try {
     const pending = await evaluate(state + '.pending');
     assert.equal(pending.player.name, 'Aster');
     assert.equal(pending.player.classId, 'knight');
+    if (!preview) {
+      assert.equal(pending.engineVersion, 2);
+      assert.equal(await evaluate('document.querySelector("#sound").getAttribute("aria-pressed")'), 'false');
+      await evaluate('document.querySelector("#sound").click()');
+      await waitFor('document.querySelector("#sound").getAttribute("aria-pressed") === "true"');
+      await waitFor('performance.getEntriesByType("resource").filter(entry => entry.name.endsWith(".wav")).length === 8');
+      await waitFor('document.querySelector("#playerAbility").textContent.includes("windup")');
+      await screenshot('arena-windup');
+      await waitFor('document.querySelector("#log").textContent.includes("damage")');
+      await screenshot('arena-impact');
+      await waitFor(`document.querySelector("#log").textContent.match(/Guard|Evade|Parry/)`);
+      await screenshot('arena-defense');
+      await waitFor('combatCues > 0');
+      await evaluate('document.querySelector("#sound").click()');
+      assert.equal(await evaluate('document.querySelector("#sound").getAttribute("aria-pressed")'), 'false');
+    }
     await waitFor('document.querySelector("#log").childElementCount > 0');
     assert.equal(await evaluate('window.bufferAllocations ?? 0'), allocated);
     await screenshot('arena-combat');
@@ -165,7 +190,16 @@ try {
     assert.equal(paid.nextMatch, 2);
     assert.equal(paid.wins + paid.losses + paid.draws, 1);
     assert.ok(paid.gold > 0 && paid.xp > 0);
+    if (!preview) {
+      assert.equal(await evaluate('document.querySelectorAll("#battleStats tbody tr").length'), 8);
+      await evaluate('document.querySelector("#battleReport").open = true');
+      await delay(600);
+    }
     await screenshot('arena-result');
+    if (!preview) {
+      await evaluate('document.querySelector("#battleReport").scrollIntoView({ block: "center", behavior: "instant" })');
+      await screenshot('arena-battle-report');
+    }
     await cdp('Page.reload');
     await waitFor('document.querySelector("#phase")?.textContent === "Ready for battle"');
     assert.deepEqual(await evaluate(state), paid);
@@ -178,8 +212,8 @@ try {
         profile.champion.armor = 3;
         const fixture = begin(profile);
         fixture.pending.enemy = { ...fresh(enemyClass).champion, weapon: 2, armor: 1 };
-        const { seed, player, enemy } = fixture.pending;
-        const expected = settle(fixture, seed, new Duel(player, enemy, seed).run().outcome);
+        if (classId === 'knight') delete fixture.pending.engineVersion;
+        const expected = settle(fixture, fixture.pending.seed, resumeDuel(fixture.pending).run().outcome);
         await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify(fixture))})`);
         await cdp('Page.reload');
         await waitFor('indexedDraws > 80 && document.querySelector("#phase")?.textContent === "Combat in progress"');
@@ -204,6 +238,14 @@ try {
       await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify(paid))})`);
       await open('/index.html');
       await waitFor('document.querySelector(".continue-card[href*=godspit]")?.textContent.includes("Aster")');
+      await open(url);
+      const unsupported = JSON.stringify({ ...paid, pending: { ...pending, engineVersion: 99 } });
+      await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(unsupported)})`);
+      await cdp('Page.reload');
+      await waitFor('document.querySelector("#phase")?.textContent === "Champion save unavailable"');
+      assert.equal(await evaluate('document.querySelector("#fight").disabled && document.querySelector("#create").hidden'), true);
+      assert.equal(await evaluate(`localStorage.getItem(${JSON.stringify(key)})`), unsupported);
+      await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify(paid))})`);
       const failAssets = await cdp('Page.addScriptToEvaluateOnNewDocument', {
         source: `const fetchAsset = window.fetch;
           window.fetch = (url, options) => String(url).endsWith('/human-knight.json')

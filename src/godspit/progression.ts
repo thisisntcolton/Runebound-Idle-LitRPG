@@ -1,5 +1,16 @@
 import { CLASSES, type ClassId, type FighterSpec, type Outcome, type Stance } from './duel.ts';
 export const SAVE_KEY = 'idle-realms:gods-pit:v1';
+export const ENGINE_VERSION = 2;
+export type PendingDuel = {
+    seed: number;
+    player: FighterSpec;
+    enemy: FighterSpec;
+    engineVersion?: 1 | typeof ENGINE_VERSION;
+};
+
+export function supportedEngine(version: unknown): version is PendingDuel['engineVersion'] {
+    return version === undefined || version === 1 || version === ENGINE_VERSION;
+}
 export const REWARDS = {
     player: { xp: 35, gold: 25 },
     enemy: { xp: 12, gold: 8 },
@@ -18,11 +29,7 @@ export type Save = {
     draws: number;
     nextMatch: number;
     lastSeen?: number;
-    pending: {
-        seed: number;
-        player: FighterSpec;
-        enemy: FighterSpec;
-    } | null;
+    pending: PendingDuel | null;
 };
 export const fresh = (classId: ClassId = 'berserker'): Save => ({ version: 1, champion: { name: CLASSES[classId].title, classId, level: 1, weapon: 0, armor: 0, stance: 'balanced' }, xp: 0, gold: 0, wins: 0, losses: 0, draws: 0, nextMatch: 1, pending: null });
 const integer = (x: unknown, min = 0, max = 1e9): x is number => typeof x === 'number' && Number.isInteger(x) && x >= min && x <= max;
@@ -35,7 +42,7 @@ function fighter(x: unknown): x is FighterSpec {
 export function decode(raw: string | null): Save | null {
     try {
         const s = JSON.parse(raw ?? 'null');
-        if (!s || s.version !== 1 || !fighter(s.champion) || !['xp', 'gold', 'wins', 'losses', 'draws'].every(k => integer(s[k])) || !integer(s.nextMatch, 1) || !(s.pending === null || (integer(s.pending?.seed, 0, 0xffffffff) && fighter(s.pending.player) && fighter(s.pending.enemy))))
+        if (!s || s.version !== 1 || !fighter(s.champion) || !['xp', 'gold', 'wins', 'losses', 'draws'].every(k => integer(s[k])) || !integer(s.nextMatch, 1) || !(s.pending === null || (integer(s.pending?.seed, 0, 0xffffffff) && fighter(s.pending.player) && fighter(s.pending.enemy) && supportedEngine(s.pending.engineVersion))))
             return null;
         return s as Save;
     }
@@ -51,7 +58,7 @@ export function opponent(s: Save): FighterSpec {
 export function begin(s: Save): Save {
     if (s.pending)
         return s;
-    return { ...s, pending: { seed: Math.imul(s.nextMatch, 2654435761) >>> 0, player: { ...s.champion }, enemy: opponent(s) } };
+    return { ...s, pending: { engineVersion: ENGINE_VERSION, seed: Math.imul(s.nextMatch, 2654435761) >>> 0, player: { ...s.champion }, enemy: opponent(s) } };
 }
 export function settle(s: Save, seed: number, outcome: Outcome): Save {
     if (!s.pending || s.pending.seed !== seed)

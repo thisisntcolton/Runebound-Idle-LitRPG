@@ -1,4 +1,6 @@
 // Dependency-free WebGL1 asset adapter. Render-only; never modifies simulation snapshots.
+import { twoHandGrip } from './grip.js';
+
 const I = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 function mul(a, b) {
     const r = Array(16).fill(0);
@@ -168,6 +170,7 @@ export class CharacterAssets {
         this.gl = gl;
         this.assets = assets;
         this.gpu = {};
+        this.weaponRoots = {};
         try {
             for (const id of ASSET_IDS) {
                 const a = validateAsset(assets[id]);
@@ -222,6 +225,7 @@ export class CharacterAssets {
     }
     drawFighter(f, pose, loc, { floor = .17, z = 0, yaw = f.side === 'player' ? Math.PI / 2 : -Math.PI / 2 } = {}) {
         const orc = f.classId === 'berserker', id = orc ? 'orc-berserker' : 'human-knight', root = chain(T(f.x, floor, z), Y(yaw)), m = worldMatrices(this.assets[id], pose, root), tier = f.weapon > 0 ? 2 : 1;
+        const solvedAxe = orc && pose.grip ? twoHandGrip(this.assets[id], m, pose.grip) : null;
         this.drawAsset(id, m, loc);
         if (f.armor > 0) {
             const armor = (orc ? 'orc' : 'knight') + '-armor-tier2';
@@ -229,8 +233,9 @@ export class CharacterAssets {
         }
         const weapon = (orc ? 'axe' : 'sword') + '-tier' + tier;
         const weaponRoot = orc
-            ? axeGrip(m['socket.hand.R'], m['socket.hand.L'], m.chest)
+            ? solvedAxe ?? axeGrip(m['socket.hand.R'], m['socket.hand.L'], m.chest)
             : chain(m['socket.hand.R'], X(.98));
+        this.weaponRoots[f.side] = weaponRoot;
         this.drawAsset(weapon, worldMatrices(this.assets[weapon], {}, weaponRoot), loc);
         if (!orc) {
             const shield = 'shield-tier' + (f.armor > 0 ? 2 : 1);

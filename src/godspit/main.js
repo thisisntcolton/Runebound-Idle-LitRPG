@@ -1,4 +1,8 @@
-import { Duel, CLASSES, TICK_MS } from './duel.ts';
+import { CLASSES, TICK_MS } from './duel.ts';
+import { DuelV2 } from './duel-v2.ts';
+import { resumeDuel } from './versioned-duel.ts';
+import { interpolate } from './presentation.js';
+import { CombatAudio } from './audio.js';
 import { fresh, decode, SAVE_KEY, begin, settle, upgrade, opponent, REWARDS } from './progression.ts';
 import { ArenaRenderer } from './renderer.js';
 import { loadAssets } from './character-assets.js';
@@ -10,8 +14,11 @@ function mount() {
   const el = id => document.getElementById(id);
   const canvas = el('arena');
   const quarters = el('quarters');
+  const assetBase = new URL(import.meta.env.BASE_URL + 'assets/godspit/', document.baseURI);
+  const audio = new CombatAudio(new URL('audio/gp002/', assetBase).href);
   let save, renderer, duel, previous, current;
-  let frameId = 0, last = null, accumulator = 0, visualTime = 0, finishing = 0;
+  let frameId = 0, last = null, accumulator = 0, visualTime = 0;
+  let version = 2, readOnly = false, storedRaw;
   let assetsPromise, resultAnimationUntil = 0;
   let saveWarning = '', graphicsWarning = '';
 
@@ -23,28 +30,44 @@ function mount() {
     el('notice').hidden = !text;
   }
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    save = decode(raw);
-    if (raw && !save) saveWarning = 'The local champion save could not be read. Create a champion to start again.';
+    storedRaw = localStorage.getItem(SAVE_KEY);
+    save = decode(storedRaw);
+    if (storedRaw && !save) {
+      readOnly = true;
+      saveWarning = 'This champion save could not be opened. Its data is preserved. Reopen the build that created it or restore a compatible backup.';
+    }
   } catch {
     saveWarning = 'Local storage is unavailable. Progress lasts for this session.';
   }
   quarters.open = !save || matchMedia('(min-width: 821px)').matches;
 
   function persist(next) {
-    save = { ...next, lastSeen: Date.now() };
+    if (readOnly) return false;
+    const candidate = { ...next, lastSeen: Date.now() };
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+      if (storedRaw !== undefined && localStorage.getItem(SAVE_KEY) !== storedRaw) {
+        readOnly = true;
+        duel = null;
+        saveWarning = 'Champion progress changed in another tab. Reload this page to continue.';
+        showWarnings();
+        updateControls();
+        return false;
+      }
+      const raw = JSON.stringify(candidate);
+      localStorage.setItem(SAVE_KEY, raw);
+      storedRaw = raw;
       saveWarning = '';
     } catch {
       saveWarning = 'Progress could not be saved. Keep this page open to retain this session.';
     }
+    save = candidate;
     showWarnings();
+    return true;
   }
 
   function updateControls() {
     const champion = save?.champion;
-    const locked = Boolean(duel || save?.pending);
+    const locked = Boolean(readOnly || duel || save?.pending);
     el('record').textContent = save ? `${save.wins} W / ${save.losses} L / ${save.draws} D` : '';
     el('level').textContent = champion?.level ?? '—';
     el('gold').textContent = save?.gold ?? '—';
@@ -53,10 +76,10 @@ function mount() {
       el('class').value = champion.classId;
       el('name').value = champion.name;
     }
-    el('class').disabled = Boolean(save);
+    el('class').disabled = Boolean(save) || readOnly;
     el('name').disabled = locked;
     el('stance').disabled = locked;
-    el('create').hidden = Boolean(save);
+    el('create').hidden = Boolean(save) || readOnly;
     el('fight').disabled = !renderer || !save || locked;
     for (const slot of ['weapon', 'armor']) {
       const rank = champion?.[slot] ?? 0;
@@ -75,6 +98,14 @@ function mount() {
       bar.max = fighter.maxHp;
       bar.value = fighter.hp;
       el(side + 'HPText').textContent = `${fighter.hp} / ${fighter.maxHp} HP`;
+      const skills = CLASSES[fighter.classId].abilities;
+      const status = fighter.hp === 0 ? 'Fallen'
+        : fighter.stagger ? 'Staggered'
+        : fighter.action ? fighter.action.label + ' · windup'
+        : fighter.skillCooldown ? `Ability cooldown ${(fighter.skillCooldown / 10).toFixed(1)}s`
+        : `Ability charge ${Math.min(fighter.energy, version === 2 ? 75 : 100)}/${version === 2 ? 75 : 100}`;
+      const passive = fighter.classId === 'knight' ? skills[1] : fighter.frenzy ? 'Frenzy active' : 'Frenzy below 50% HP';
+      el(side + 'Ability').textContent = `${status} · ${passive}`;
     }
   }
 
@@ -88,10 +119,14 @@ function mount() {
   }
   function ready() {
     resultAnimationUntil = 0;
+    version = 2;
+    visualTime = 0;
+    el('battleReport').hidden = true;
+    el('battleReport').open = false;
     const profile = save ?? fresh(el('class').value);
     el('skills').textContent = CLASSES[profile.champion.classId].abilities.join(' · ');
-    el('phase').textContent = save ? 'Ready for battle' : 'Create your champion to enter';
-    current = new Duel(profile.champion, opponent(profile), 0).snapshot();
+    el('phase').textContent = readOnly ? 'Champion save unavailable' : save ? 'Ready for battle' : 'Create your champion to enter';
+    current = new DuelV2(profile.champion, opponent(profile), 0).snapshot();
     previous = current;
     renderer?.reset();
     updateHealth();
@@ -99,16 +134,18 @@ function mount() {
     requestFrame();
   }
   function start() {
-    if (!renderer || !save || duel) return;
-    if (!save.pending) persist(begin(save));
-    const { player, enemy, seed } = save.pending;
-    duel = new Duel(player, enemy, seed);
+    if (!renderer || !save || duel || readOnly) return;
+    if (!save.pending && !persist(begin(save))) return;
+    version = save.pending.engineVersion ?? 1;
+    duel = resumeDuel(save.pending);
     previous = current = duel.snapshot();
-    accumulator = finishing = 0;
+    accumulator = visualTime = 0;
     resultAnimationUntil = 0;
     last = null;
     renderer.reset();
     el('log').replaceChildren();
+    el('battleReport').hidden = true;
+    el('battleReport').open = false;
     el('phase').textContent = 'Combat in progress';
     if (matchMedia('(max-width: 820px)').matches) quarters.open = false;
     updateHealth();
@@ -118,7 +155,8 @@ function mount() {
   function logEvent(event) {
     const line = document.createElement('div');
     const name = current[event.side].name;
-    line.textContent = `${(event.tick / 10).toFixed(1)}s · ${name} · ${event.label}${event.amount ? ' · ' + event.amount + ' damage' : ''}`;
+    const detail = event.kind === 'windup' ? ' winds up' : event.amount ? ' · ' + event.amount + ' damage' : '';
+    line.textContent = `${(event.tick / 10).toFixed(1)}s · ${name} · ${event.label}${detail}`;
     const log = el('log');
     log.append(line);
     if (log.children.length > 60) log.firstChild.remove();
@@ -128,12 +166,40 @@ function mount() {
     const before = save;
     const outcome = current.outcome;
     const next = settle(before, before.pending.seed, outcome);
-    persist(next);
+    if (!persist(next)) {
+      el('phase').textContent = 'Reload to see your saved progress';
+      return;
+    }
     duel = null;
     const result = { player: 'Victory', enemy: 'Defeat', draw: 'Draw' }[outcome];
     const levelUp = next.champion.level > before.champion.level ? ` · Level ${next.champion.level}` : '';
     el('phase').textContent = `${result} · +${REWARDS[outcome].xp} XP · +${next.gold - before.gold} gold${levelUp}`;
+    if (outcome === 'player') audio.play('victory');
+    showReport();
     updateControls();
+  }
+  function showReport() {
+    const stats = current.stats;
+    const table = el('battleStats');
+    const body = table.tBodies[0];
+    body.replaceChildren();
+    table.hidden = !stats;
+    el('battleTime').textContent = `${(current.tick / 10).toFixed(1)}s · ${stats ? 'Duel statistics' : 'Statistics unavailable for legacy duels'}`;
+    if (stats) {
+      for (const [key, label] of [
+        ['damageDealt', 'Damage dealt'], ['damagePrevented', 'Damage prevented'], ['blocks', 'Blocks'],
+        ['parries', 'Parries'], ['dodges', 'Dodges'], ['misses', 'Misses'], ['criticalHits', 'Critical hits'], ['skills', 'Abilities used']
+      ]) {
+        const row = body.insertRow();
+        const heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.textContent = label;
+        row.append(heading);
+        row.insertCell().textContent = stats.player[key];
+        row.insertCell().textContent = stats.enemy[key];
+      }
+    }
+    el('battleReport').hidden = false;
   }
   function frame(now) {
     frameId = 0;
@@ -147,33 +213,35 @@ function mount() {
         accumulator -= TICK_MS;
         previous = current;
         current = duel.step();
-        const eventTime = visualTime - accumulator / 1000;
-        if (current.outcome) resultAnimationUntil = eventTime + 1.95;
+        const eventTime = current.tick * TICK_MS / 1000;
+        if (current.outcome) {
+          visualTime = eventTime;
+          resultAnimationUntil = eventTime + 1.95;
+        }
         for (const event of current.events) {
-          renderer.event(event, eventTime);
+          renderer.event(event, eventTime, version);
+          audio.event(event, speed);
           logEvent(event);
         }
+        if (current.tick % 4 === 0 && speed < 4 && [current.player, current.enemy].some(f => ['advance', 'strafe', 'retreat'].includes(f.motion))) audio.play('step');
         updateHealth();
       }
     }
     const alpha = duel && !current.outcome ? accumulator / TICK_MS : 1;
-    const interpolate = side => ({
-      ...current[side],
-      x: previous[side].x + (current[side].x - previous[side].x) * alpha,
-      moving: previous[side].x !== current[side].x && !current.outcome
-    });
-    renderer.render({ ...current, player: interpolate('player'), enemy: interpolate('enemy') }, visualTime);
-    if (duel && current.outcome) {
-      finishing += delta;
-      if (finishing >= 700) finish();
+    const visible = interpolate(previous, current, alpha);
+    visible.engineVersion = version;
+    for (const side of ['player', 'enemy']) {
+      visible[side].moving = !current.outcome && (previous[side].x !== current[side].x || previous[side].z !== current[side].z);
     }
+    renderer.render(visible, visualTime);
+    if (duel && current.outcome) finish();
     if (duel || visualTime < resultAnimationUntil) requestFrame();
     else last = null;
   }
 
   async function loadCharacters(arena) {
     try {
-      assetsPromise ??= loadAssets(new URL(import.meta.env.BASE_URL + 'assets/godspit/gp001/', document.baseURI).href);
+      assetsPromise ??= loadAssets(new URL('gp001/', assetBase).href);
       const assets = await assetsPromise;
       if (renderer !== arena) return;
       arena.setCharacterAssets(assets);
@@ -188,7 +256,7 @@ function mount() {
 
   function mountRenderer() {
     try {
-      renderer = new ArenaRenderer(canvas);
+      renderer = new ArenaRenderer(canvas, el('effects'));
       graphicsWarning = '';
       void loadCharacters(renderer);
     } catch {
@@ -200,7 +268,7 @@ function mount() {
   }
 
   el('create').onclick = () => {
-    if (save) return;
+    if (save || readOnly) return;
     const profile = fresh(el('class').value);
     profile.champion.name = el('name').value.trim() || profile.champion.name;
     profile.champion.stance = el('stance').value;
@@ -229,6 +297,12 @@ function mount() {
     };
   }
   el('fight').onclick = start;
+  el('sound').onclick = async () => {
+    if (audio.enabled) audio.disable();
+    else await audio.enable();
+    el('sound').textContent = audio.enabled ? 'Sound on' : 'Sound off';
+    el('sound').setAttribute('aria-pressed', String(audio.enabled));
+  };
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     stopFrame();
@@ -242,11 +316,15 @@ function mount() {
   const resize = new ResizeObserver(requestFrame);
   resize.observe(canvas);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stopFrame();
+    if (document.hidden) {
+      stopFrame();
+      audio.stop();
+    }
     else requestFrame();
   });
   window.addEventListener('pagehide', () => {
     stopFrame();
+    audio.stop();
     resize.disconnect();
     renderer?.dispose();
     renderer = duel = null;

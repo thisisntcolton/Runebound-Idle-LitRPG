@@ -20,3 +20,24 @@ canvas{height:clamp(190px,47dvh,500px);aspect-ratio:auto}
   .arena-head h2{margin:0}
   canvas{height:clamp(120px,36dvh,155px)}
 }
+
+.arena-stage{position:relative;background:#100f14}
+#effects{position:absolute;inset:0;width:100%;height:100%;background:transparent;pointer-events:none}
+.health{position:relative;min-height:22px;margin-top:5px}
+.health progress{display:block;width:100%;height:22px;appearance:none;border:1px solid #ffffff29;background:#32282e;border-radius:4px;overflow:hidden}
+.health progress::-webkit-progress-bar{background:#32282e}
+.health progress::-webkit-progress-value{background:#3a6149}
+.health progress::-moz-progress-bar{background:#3a6149}
+.enemy .health progress::-webkit-progress-value{background:#874b46}
+.enemy .health progress::-moz-progress-bar{background:#874b46}
+.health small{position:absolute;inset:0;text-align:center;align-content:center;color:#fff5df;font-weight:700;text-shadow:0 1px 2px #131116}
+.ability{display:block;line-height:1.35;margin-top:4px;color:#e6c59b}
+.playback{display:flex;align-items:center;gap:6px}
+#sound{white-space:nowrap;width:auto;margin:0;font-size:.78rem}
+.arena-foot{flex-wrap:wrap}
+.battle-report{padding:0 16px 12px;border-top:1px solid var(--line)}
+.battle-report p{margin:0 0 8px}
+.battle-report table{width:100%;border-collapse:collapse;font-size:.83rem}
+.battle-report :is(td,th){padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
+.battle-report td{font-variant-numeric:tabular-nums}
+@media(max-height:430px) and (orientation:landscape){.ability{font-size:.65rem}.arena-foot{gap:3px}}

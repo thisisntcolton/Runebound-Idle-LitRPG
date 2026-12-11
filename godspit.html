@@ -18,20 +18,36 @@
         <div class="arena-head">
           <div>
             <small>YOUR CHAMPION</small><h2 id="playerName"></h2>
-            <progress id="playerHP" aria-label="Champion health"></progress><small id="playerHPText"></small>
+            <div class="health"><progress id="playerHP" aria-label="Champion health"></progress><small id="playerHPText"></small></div>
+            <small id="playerAbility" class="ability"></small>
           </div>
           <b>VS</b>
           <div class="enemy">
             <small>CHALLENGER</small><h2 id="enemyName"></h2>
-            <progress id="enemyHP" aria-label="Challenger health"></progress><small id="enemyHPText"></small>
+            <div class="health"><progress id="enemyHP" aria-label="Challenger health"></progress><small id="enemyHPText"></small></div>
+            <small id="enemyAbility" class="ability"></small>
           </div>
         </div>
-        <canvas id="arena" aria-label="Two animated 3D gladiators">The arena requires WebGL.</canvas>
+        <div class="arena-stage">
+          <canvas id="arena" aria-label="Two animated 3D gladiators">The arena requires WebGL.</canvas>
+          <canvas id="effects" aria-hidden="true"></canvas>
+        </div>
         <div class="arena-foot">
           <span id="phase" role="status"></span>
-          <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+          <div class="playback">
+            <button id="sound" type="button" aria-pressed="false">Sound off</button>
+            <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+          </div>
         </div>
         <button id="fight" class="primary" type="button">Enter the Pit</button>
+        <details id="battleReport" class="battle-report" hidden>
+          <summary>Battle report</summary>
+          <p id="battleTime"></p>
+          <table id="battleStats">
+            <thead><tr><th scope="col">Stat</th><th scope="col">Champion</th><th scope="col">Rival</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
       </section>
       <details id="quarters" class="panel side">
         <summary>Champion quarters</summary>
