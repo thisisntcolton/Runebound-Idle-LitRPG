@@ -14,9 +14,11 @@
 
 ## Desktop combat bar
 
-The bar opens in weapon range or during engagement with a nearby opponent. Its position is fixed below the usual camera center. Its width and control positions stay stable while healing, taking damage, or waiting on a cooldown. It dims over a ground telegraph and hides for dialogue, menus, fishing, or the end of an engagement.
+The bar opens in weapon range or during engagement with a nearby opponent. Its center sits at the horizontal midpoint and 70% down the gameplay viewport. The screen-space frame stays in place as Gruk moves and the camera scrolls. It uses the desktop leather panel and bronze border, dims where it would cover a ground telegraph, and hides for dialogue, menus, fishing, or the end of an engagement. The standalone desktop Attack prompt is hidden while the combat panel supplies that action.
 
-Attack uses the configured Interact binding. Heavy Strike uses its equipped slot’s binding and shows an unavailable state when outside the loadout. Block, Dodge, and the other equipped actions show their assigned bindings. A meter and timer show recovery, and each action shows its stamina cost and eligibility. Pointer clicks leave movement and Interact under the gameplay keyboard handler. Tab still reaches the enabled controls. The mobile HUD retains its layout and control preferences.
+Attack uses the configured Interact binding. Heavy Strike uses its equipped slot’s binding and shows an unavailable state when outside the loadout. Block, Dodge, and the equipped actions share a single row of equal-size cards with pixel icons, shortcut keycaps, stamina, and recovery. Target and Clear sit alongside the encounter details in the same panel. Pointer clicks return focus to the game canvas. Tab still reaches enabled controls. The mobile HUD retains its layout and control preferences.
+
+Chrome combat captures for visual review at [1280×720](combat-hud-screenshots/shot-combat-hud-1280x720.png), [1920×1080](combat-hud-screenshots/shot-combat-hud-1920x1080.png), [2560×1440](combat-hud-screenshots/shot-combat-hud-2560x1440.png), and [3440×1440](combat-hud-screenshots/shot-combat-hud-3440x1440.png).
 
 ## Combat formulas and starter weapons
 

@@ -1,15 +1,21 @@
 import { desktopPreferences, keyLabel, type Shortcut } from './DesktopPreferences';
 import { isMobileLayout } from './DesktopHud';
 import { findTouchPosition } from './TouchLayout';
+import type { AbilityId } from '../data-combat';
 
 export const combatCommands=['ability1','ability2','ability3','dodge','block','target','clearTarget'] as const;
 export type CombatCommand=typeof combatCommands[number]|'attack';
 type ControlState={label:string;available:boolean;cooldown?:number};
 export type DesktopCombatControl={
- id:string;label:string;command?:CombatCommand;shortcut?:Shortcut;stamina?:string;issue?:string;remaining?:number;duration?:number;
+ id:string;label:string;ability?:AbilityId;command?:CombatCommand;shortcut?:Shortcut;stamina?:string;issue?:string;remaining?:number;duration?:number;
 };
 type DesktopButton={button:HTMLButtonElement;label:HTMLElement;key:HTMLElement;detail:HTMLElement};
 type ScreenDanger={x:number;y:number;radius:number};
+const combatIcons:Partial<Record<AbilityId,string>>={
+ heavy:'weapons-tools/battle-axe',dodge:'armor/travel-boots',cleave:'weapons-tools/greatsword',
+ cry:'loot/boar-tusk',hamstring:'weapons-tools/dagger',execute:'weapons-tools/long-sword',
+ rage:'loot/claw',wind:'resources/feather',fury:'weapons-tools/warhammer',
+};
 
 export class CombatHud {
  private root=document.createElement('section');
@@ -17,6 +23,7 @@ export class CombatHud {
  private controls=new Map<typeof combatCommands[number],HTMLButtonElement>();
  private desktop=document.createElement('section');
  private desktopTitle=document.createElement('p');
+ private desktopTargeting=document.createElement('div');
  private desktopGrid=document.createElement('div');
  private desktopButtons=new Map<string,DesktopButton>();
  private desktopOrder='';
@@ -25,10 +32,13 @@ export class CombatHud {
  private positionedAt=0;
 
  constructor(private canvas:HTMLCanvasElement,private perform:(command:CombatCommand)=>void,private shield:(held:boolean)=>void){
-  this.desktop.className='orc-combat-hud orc-desktop-combat';
+  this.desktop.className='orc-desktop-combat';
   this.desktop.setAttribute('aria-label','Combat controls');this.desktop.hidden=true;
-  this.desktopTitle.className='orc-combat-target';this.desktopGrid.className='orc-desktop-combat-actions';
-  this.desktop.append(this.desktopTitle,this.desktopGrid);document.body.append(this.desktop);
+  const header=document.createElement('header');
+  this.desktopTitle.className='orc-combat-target';this.desktopTargeting.className='orc-desktop-combat-targeting';
+  this.desktopGrid.className='orc-desktop-combat-actions';
+  header.append(this.desktopTitle,this.desktopTargeting);
+  this.desktop.append(header,this.desktopGrid);canvas.parentElement!.append(this.desktop);
   this.root.className='orc-combat-hud';this.root.setAttribute('aria-label','Combat controls');this.root.hidden=true;
   this.title.className='orc-combat-target';this.root.append(this.title);
   const grid=document.createElement('div');grid.className='orc-combat-buttons';this.root.append(grid);
@@ -44,23 +54,38 @@ export class CombatHud {
   document.addEventListener('visibilitychange',this.releaseShield);
  }
 
- private bindBlock(button:HTMLButtonElement){
-  button.onpointerdown=event=>{if(event.button!==0||button.disabled)return;button.setPointerCapture(event.pointerId);this.shield(true);};
+ private bindBlock(button:HTMLButtonElement,focusWorld?:()=>void){
+  button.onpointerdown=event=>{if(event.button!==0||button.disabled)return;focusWorld?.();button.setPointerCapture(event.pointerId);this.shield(true);};
   button.onpointerup=this.releaseShield;button.onpointercancel=this.releaseShield;button.onlostpointercapture=this.releaseShield;
  }
 
- private makeDesktopButton(id:string,command?:CombatCommand){
+ private makeDesktopButton({id,command,ability}:DesktopCombatControl){
   const button=document.createElement('button'),label=document.createElement('strong'),key=document.createElement('kbd'),detail=document.createElement('small');
-  button.type='button';button.dataset.combat=id;button.append(label,key,detail);
+  button.type='button';button.dataset.combat=id;
+  if(id==='target'||id==='clearTarget')button.append(label,key);
+  else{
+   const icon=document.createElement('span');icon.className='orc-desktop-combat-icon';icon.setAttribute('aria-hidden','true');
+   const file=ability&&combatIcons[ability];
+   if(file||id==='attack'){
+    const art=document.createElement('img');art.alt='';art.draggable=false;
+    art.src=import.meta.env.BASE_URL+(file?'assets/blackroot/beyond/icons/'+file+'.png':'assets/blackroot/ui/icon-attack.png');
+    icon.append(art);
+   }else icon.classList.add('orc-combat-shield-icon');
+   button.append(icon,label,key,detail);
+  }
   // Preserve Tab navigation while pointer actions keep keyboard ownership in the world.
+  const focusWorld=()=>this.canvas.focus({preventScroll:true});
   button.onmousedown=event=>event.preventDefault();
   if(id==='block'){
-   this.bindBlock(button);
+   this.bindBlock(button,focusWorld);
    const guardKey=(event:KeyboardEvent)=>event.key===' '||event.key==='Enter';
    button.onkeydown=event=>{if(guardKey(event)){event.preventDefault();if(!event.repeat)this.shield(true);}};
    button.onkeyup=event=>{if(guardKey(event)){event.preventDefault();this.releaseShield();}};
    button.onblur=this.releaseShield;
-  }else if(command)button.onclick=()=>this.perform(command);
+  }else if(command){
+   button.onpointerdown=event=>{if(event.button===0)focusWorld();};
+   button.onclick=()=>this.perform(command);
+  }
   return {button,label,key,detail};
  }
 
@@ -69,14 +94,17 @@ export class CombatHud {
   this.desktop.hidden=false;
   const title=target+(status?' · '+status:'');
   if(this.desktopTitle.textContent!==title)this.desktopTitle.textContent=title;
-  const order=controls.map(control=>control.id).join('/');
+  const order=controls.map(control=>control.id+':'+(control.ability??'')).join('/');
   if(order!==this.desktopOrder){
    this.desktopOrder=order;this.desktopButtons.clear();
-   this.desktopGrid.replaceChildren(...controls.map(({id,command})=>{
-    const row=this.makeDesktopButton(id,command);
-    this.desktopButtons.set(id,row);
-    return row.button;
-   }));
+   const actions:HTMLButtonElement[]=[],targeting:HTMLButtonElement[]=[];
+   for(const control of controls){
+    const row=this.makeDesktopButton(control);
+    this.desktopButtons.set(control.id,row);
+    (control.id==='target'||control.id==='clearTarget'?targeting:actions).push(row.button);
+   }
+   this.desktop.style.setProperty('--orc-combat-cards',String(actions.length));
+   this.desktopGrid.replaceChildren(...actions);this.desktopTargeting.replaceChildren(...targeting);
   }
   for(const control of controls){
    const {button,label,key,detail}=this.desktopButtons.get(control.id)!;

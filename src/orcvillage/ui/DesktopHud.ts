@@ -272,6 +272,7 @@ export class DesktopHud {
       }
     }
     this.prompt.hidden = !state.fishing && state.context === '—';
+    this.prompt.toggleAttribute('data-combat-action',!state.fishing && state.context === 'ATTACK');
     this.promptKey.hidden = !!state.fishing || !desktopPreferences.shortcuts.interact;
     const icon = uiArt(actionIcons[state.contextIcon] ?? 'icon-interact.png');
     if (this.promptIcon.getAttribute('src') !== icon) this.promptIcon.src = icon;

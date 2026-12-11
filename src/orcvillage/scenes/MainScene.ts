@@ -662,7 +662,7 @@ export class MainScene extends Phaser.Scene {
   const abilityControl=(id:AbilityId,command:'ability1'|'ability2'|'ability3'|'dodge'):DesktopCombatControl=>{
    const entry=ability(id),recovery=Math.max(0,(state.cooldowns[id]??0)-now),strikes=entry.coefficient>0;
    const issue=abilityIssue(state,id,kit.stats.level??1,shield,now,stamina);
-   return {id:id==='heavy'?'heavy':command,label:entry.name,command,shortcut:command,stamina:this.staminaLabel(entry.stamina*tireless),
+   return {id:id==='heavy'?'heavy':command,ability:id,label:entry.name,command,shortcut:command,stamina:this.staminaLabel(entry.stamina*tireless),
     issue:issue==='Ability is recovering.'?undefined:issue??(strikes?strikeIssue(id):nearby?undefined:'Out of range'),
     remaining:Math.max(recovery,strikes?swing:0),duration:recovery>=swing?weaponAbilityRecovery(this.prog,kit.family,id):kit.interval};
   };
@@ -672,7 +672,7 @@ export class MainScene extends Phaser.Scene {
   this.combatHud.updateDesktop(target,[status,this.targetCleared?null:this.enemyDifficulty(kit,support)].filter(Boolean).join(" · "),[
    {id:'attack',label:'Attack',command:'attack',shortcut:'interact',stamina:this.staminaLabel(cost),
     issue:strikeIssue('basic')??(stamina<cost?'Not enough stamina':undefined),remaining:swing,duration:kit.interval},
-   equipped.find(control=>control.id==='heavy')??{id:'heavy',label:ability('heavy').name,stamina:this.staminaLabel(ability('heavy').stamina*tireless),issue:'Not equipped'},
+   equipped.find(control=>control.id==='heavy')??{id:'heavy',ability:'heavy',label:ability('heavy').name,stamina:this.staminaLabel(ability('heavy').stamina*tireless),issue:'Not equipped'},
    {id:'block',label:'Block',command:'block',shortcut:'block',stamina:this.staminaLabel(.8*tireless)+'/0.5s',
     issue:!shield?'Equip a shield':stamina<.8*tireless?'Not enough stamina':undefined},
    abilityControl('dodge','dodge'),
@@ -684,9 +684,10 @@ export class MainScene extends Phaser.Scene {
  private combatTelegraphScreenBounds(){
   if(!this.bossStrike)return undefined;
   const {point,pattern}=this.bossStrike,camera=this.cameras.main,canvas=this.game.canvas.getBoundingClientRect();
-  const x=canvas.left+camera.x+(point.x-camera.worldView.x)*camera.zoom;
-  const y=canvas.top+camera.y+(point.y-camera.worldView.y)*camera.zoom;
-  return {x,y,radius:pattern.range*camera.zoom};
+  const origin=camera.getWorldPoint(0,0);
+  const scaleX=canvas.width/this.scale.width,scaleY=canvas.height/this.scale.height;
+  return {x:canvas.left+(point.x-origin.x)*camera.zoomX*scaleX,y:canvas.top+(point.y-origin.y)*camera.zoomY*scaleY,
+   radius:pattern.range*Math.max(camera.zoomX*scaleX,camera.zoomY*scaleY)};
  }
  private staminaLabel(cost:number){return Number(cost.toFixed(1))+' STA';}
  private basicCombatStamina(stamina:number){return stamina*(1-this.mastery(this.wild.region===3&&!this.wild.boss?'Hunting':'Combat').gather);}
