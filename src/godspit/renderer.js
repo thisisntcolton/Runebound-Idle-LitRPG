@@ -1,5 +1,9 @@
 // Procedural WebGL meshes; the renderer never changes simulation state.
 import { CharacterAssets, createAnimationState, poseForFighter, recordEvent } from './character-assets.js';
+import { arenaParts, TORCHES } from './arena.js';
+import { Effects } from './effects.js';
+import { transform } from './grip.js';
+import { makePresentation, poseAt, presentEvent } from './presentation.js';
 
 const I = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 function mul(a, b) {
@@ -71,8 +75,9 @@ function geometry(kind) {
 }
 const rgb = h => [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
 export class ArenaRenderer {
-    constructor(canvas) {
+    constructor(canvas, overlay) {
         this.canvas = canvas;
+        this.effects = new Effects(overlay, { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches });
         const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
         if (!gl)
             throw new Error('WebGL unavailable');
@@ -87,7 +92,17 @@ export class ArenaRenderer {
         };
         const p = gl.createProgram();
         const vertex = shader(gl.VERTEX_SHADER, 'attribute vec3 aPos;attribute vec3 aNormal;uniform mat4 uM;uniform mat4 uVP;varying vec3 n;void main(){gl_Position=uVP*uM*vec4(aPos,1.);vec3 x=uM[0].xyz,y=uM[1].xyz,z=uM[2].xyz;n=normalize(x*aNormal.x/dot(x,x)+y*aNormal.y/dot(y,y)+z*aNormal.z/dot(z,z));}');
-        const fragment = shader(gl.FRAGMENT_SHADER, 'precision mediump float;uniform vec3 uColor;varying vec3 n;void main(){float light=max(0.,dot(normalize(n),normalize(vec3(-.4,.9,.6))));gl_FragColor=vec4(uColor*(.42+.58*light),1.);}');
+        const fragment = shader(gl.FRAGMENT_SHADER, `
+            precision mediump float;
+            uniform vec3 uColor;
+            varying vec3 n;
+            void main() {
+                vec3 normal = normalize(n);
+                float key = max(0., dot(normal, normalize(vec3(-.55,.85,.4))));
+                float rim = max(0., dot(normal, normalize(vec3(.6,.4,-.7))));
+                vec3 color = uColor * (vec3(.43,.42,.46) + key*vec3(.70,.56,.41) + rim*vec3(.20,.28,.38));
+                gl_FragColor = vec4(min(color, vec3(1.)), 1.);
+            }`);
         gl.attachShader(p, vertex);
         gl.attachShader(p, fragment);
         gl.linkProgram(p);
@@ -109,27 +124,63 @@ export class ArenaRenderer {
         gl.clearColor(.055, .052, .065, 1);
         this.anim = { player: { attack: -9, hit: -9, block: -9, death: -9 }, enemy: { attack: -9, hit: -9, block: -9, death: -9 } };
         this.characterAnim = createAnimationState();
+        this.presentation = makePresentation();
+        this.arena = this.buildArena();
+    }
+    buildArena() {
+        const groups = new Map();
+        const shapes = new Map();
+        for (const { kind, color, x, y, z, w, h, d, yaw } of arenaParts()) {
+            if (!shapes.has(kind)) shapes.set(kind, geometry(kind));
+            if (!groups.has(color)) groups.set(color, []);
+            const vertices = shapes.get(kind);
+            const batch = groups.get(color);
+            const model = chain(T(x, y, z), Y(yaw), S(w, h, d));
+            const rotation = Y(yaw);
+            for (let i = 0; i < vertices.length; i += 6) {
+                const point = transform(model, [vertices[i], vertices[i + 1], vertices[i + 2]]);
+                const normal = norm(transform(rotation, [vertices[i + 3] / w, vertices[i + 4] / h, vertices[i + 5] / d]));
+                batch.push(...point, ...normal);
+            }
+        }
+        const gl = this.gl;
+        return Array.from(groups, ([color, vertices]) => {
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+            return { color, buf, count: vertices.length / 6 };
+        });
     }
     setCharacterAssets(assets) {
         this.characters = new CharacterAssets(this.gl, assets);
     }
     dispose() {
         this.characters?.dispose();
+        this.effects.reset();
+        for (const batch of this.arena) this.gl.deleteBuffer(batch.buf);
         for (const mesh of Object.values(this.mesh))
             this.gl.deleteBuffer(mesh.buf);
         this.gl.deleteProgram(this.program);
     }
     reset() {
         this.characterAnim = createAnimationState();
+        this.presentation = makePresentation();
+        this.effects.reset();
         for (const a of Object.values(this.anim))
             for (const k of Object.keys(a))
                 a[k] = -9;
     }
-    event(ev, t) {
-        recordEvent(this.characterAnim, ev, t);
+    event(ev, t, version) {
+        if (version === 2) {
+            presentEvent(this.presentation, ev);
+            this.effects.event(ev);
+            if (ev.kind === 'windup') this.anim[ev.side].attack = ev.impactTick / 10 - .19;
+        } else {
+            recordEvent(this.characterAnim, ev, t);
+        }
         const a = this.anim[ev.side];
         if (['attack', 'critical', 'skill'].includes(ev.kind)) {
-            a.attack = t;
+            if (version !== 2) a.attack = t;
             if (ev.target)
                 this.anim[ev.target].hit = t;
         }
@@ -139,7 +190,10 @@ export class ArenaRenderer {
             a.death = t;
     }
     draw(kind, m, color) {
-        const gl = this.gl, mesh = this.mesh[kind], l = this.loc;
+        this.drawMesh(this.mesh[kind], m, color);
+    }
+    drawMesh(mesh, m, color) {
+        const gl = this.gl, l = this.loc;
         gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buf);
         gl.enableVertexAttribArray(l.pos);
         gl.vertexAttribPointer(l.pos, 3, gl.FLOAT, false, 24, 0);
@@ -162,48 +216,49 @@ export class ArenaRenderer {
         gl.viewport(0, 0, w, h);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         const aspect = w / h;
-        const gap = Math.abs(snapshot.player.x - snapshot.enemy.x);
-        const approach = Math.min(1, Math.max(0, (gap - 1.25) / 6.35));
-        const hh = Math.max(2.95 + .65 * approach, (4.1 + 1.55 * approach) / aspect);
-        const camera = chain(ortho(hh * aspect, hh), view([2.5, 7.8, 15]), T(0, -.45, 0));
+        const gap = Math.hypot(snapshot.player.x - snapshot.enemy.x, snapshot.player.z - snapshot.enemy.z);
+        const approach = this.effects.reduced ? 1 : Math.min(1, Math.max(0, (gap - 1.25) / 5.25));
+        const centerX = (snapshot.player.x + snapshot.enemy.x) / 2;
+        const centerZ = (snapshot.player.z + snapshot.enemy.z) / 2;
+        const hh = Math.max(3.15 + 1.50 * approach, (4.6 + 2.25 * approach) / aspect);
+        const camera = chain(ortho(hh * aspect, hh), view([2.5, 8.5, 15]),
+            T(-centerX * .72, -.50, -centerZ * .72));
         gl.uniformMatrix4fv(this.loc.vp, false, camera);
-        const p = (...args) => this.part(I(), ...args);
-        p('cylinder', '29252c', 0, -.25, 0, 12.8, .5, 10.5);
-        p('cylinder', '8b7254', 0, .005, 0, 11.2, .12, 9);
-        p('cylinder', '54454a', 0, .075, 0, 10.6, .1, 8.4);
-        p('cylinder', 'a2865c', 0, .14, 0, 2.45, .035, 2.45);
-        p('cylinder', '6d584a', 0, .16, 0, 2.15, .035, 2.15);
-        for (let j = 0; j < 16; j++) {
-            const a = j * Math.PI / 8, x = Math.cos(a) * 5.65, z = Math.sin(a) * 4.6;
-            p('box', '50434c', x, .28, z, .52, .55, .52, Y(-a));
-            if (j === 9 || j === 11 || j === 13 || j === 15) {
-                p('box', '30272e', x, 1.05, z, .56, 1.95, .56);
-                p('box', '763132', x, 1.28, z + .31, .56, 1.1, .065);
-                p('box', 'b88e55', x, 1.38, z + .36, .16, .16, .035, Z(Math.PI / 4));
-            }
-            if (j % 4 === 0) {
-                p('cylinder', '69533c', x, .78, z, .35, 1.05, .35);
-                p('sphere', 'ffad47', x, 1.4, z, .35, .48 + Math.sin(t * 7 + j) * .07, .35);
-            }
+        const identity = I();
+        for (const batch of this.arena) this.drawMesh(batch, identity, batch.color);
+        for (const [index, torch] of TORCHES.entries()) {
+            const pulse = this.effects.reduced ? 0 : Math.sin(t * 8 + index) * .055;
+            this.part(identity, 'sphere', 'fd953e', torch.x, torch.y, torch.z, .34, .43 + pulse, .34);
+            this.part(identity, 'sphere', 'ffda8a', torch.x, torch.y + .035, torch.z, .19, .30 + pulse, .19);
         }
-        for (const f of [snapshot.player, snapshot.enemy])
-            this.fighter(f, t, snapshot);
+        for (const fighter of [snapshot.player, snapshot.enemy]) {
+            this.part(identity, 'cylinder', '3c302a', fighter.x, .201, fighter.z, fighter.hp > 0 ? .98 : 1.5, .006, .69);
+            this.fighter(fighter, t, snapshot);
+        }
+        this.effects.render(camera, t, w, h);
     }
     fighter(f, t, s) {
         if (this.characters) {
-            const pose = poseForFighter(this.characterAnim, f, s, t, f.moving);
-            const target = f.side === 'player' ? s.enemy : s.player;
-            const facing = Math.atan2(target.x - f.x, 0);
-            const celebration = Math.min(1, Math.max(0, (t - (this.characterAnim[f.side].victory ?? Infinity)) / .6));
+            const versioned = s.engineVersion === 2;
+            const pose = versioned ? poseAt(this.presentation, f, s, t) : poseForFighter(this.characterAnim, f, s, t, f.moving);
+            const facing = f.heading;
+            const celebration = Math.min(1, Math.max(0, (t - ((versioned ? this.presentation : this.characterAnim)[f.side].victory ?? Infinity)) / .6));
             const yaw = facing * (1 - .8 * celebration);
-            this.characters.drawFighter(f, pose, this.loc, { yaw });
+            this.characters.drawFighter(f, pose, this.loc, { yaw, z: f.z, floor: .205 });
+            const weapon = this.characters.weaponRoots[f.side];
+            const grip = pose.grip;
+            const bash = this.presentation[f.side].label === 'Shield Bash';
+            if (weapon && grip) {
+                const tip = transform(weapon, f.classId === 'berserker' ? [.37, .65, .04] : [0, .93, 0]);
+                this.effects.sample(f.side, tip, t, grip.active && !bash && grip.phase > .32 && grip.phase < .84);
+            }
             return;
         }
-        const orc = f.classId === 'berserker', a = this.anim[f.side], skin = orc ? '709154' : 'c9a080', metal = orc ? '4b4e52' : 'a0adbb', trim = orc ? 'a86b38' : 'd7ab58', cloth = orc ? '8a3838' : '355e86', facing = f.side === 'player' ? Math.PI / 2 : -Math.PI / 2;
+        const orc = f.classId === 'berserker', a = this.anim[f.side], skin = orc ? '709154' : 'c9a080', metal = orc ? '4b4e52' : 'a0adbb', trim = orc ? 'a86b38' : 'd7ab58', cloth = orc ? '8a3838' : '355e86', facing = f.heading;
         const moving = f.moving && f.hp > 0;
         const walk = moving ? Math.sin(t * 11) * .48 : 0;
-        const swing = Math.max(0, 1 - (t - a.attack) / .45), hit = Math.max(0, 1 - (t - a.hit) / .18), block = Math.max(0, 1 - (t - a.block) / .3), fall = f.hp <= 0 ? Math.min(1, Math.max(0, (t - a.death) / .6)) : 0;
-        const root = chain(T(f.x, .17, 0), Y(facing), T(0, Math.sin(t * 3) * .018 * (1 - fall), -hit * .12), X(-fall * 1.45));
+        const swing = Math.max(0, Math.min(1, 1 - (t - a.attack) / .45)), hit = Math.max(0, 1 - (t - a.hit) / .18), block = Math.max(0, 1 - (t - a.block) / .3), fall = f.hp <= 0 ? Math.min(1, Math.max(0, (t - a.death) / .6)) : 0;
+        const root = chain(T(f.x, .205, f.z), Y(facing), T(0, Math.sin(t * 3) * .018 * (1 - fall), -hit * .12), X(-fall * 1.45));
         const p = (...args) => this.part(root, ...args);
         p('box', cloth, 0, .84, 0, .72, .33, .43);
         p('box', metal, 0, 1.24, 0, orc ? .91 : .76, .66, .48);
