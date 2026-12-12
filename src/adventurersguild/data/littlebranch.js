@@ -6,7 +6,7 @@ const s=(title,body,choices)=>({title,body,choices});
 const travel=(next,text,skill='survival')=>k(text,skill,[[20,next,1],[10,next,2],[-99,next,3]]);
 const routes=[travel('lb8','Search the kobold caves'),travel('lb9','Find the Green Lady'),k('Return to Little Branch','athletics',[[10,'lb3',1],[-99,'lb3',2]])];
 const glade=k('Find Cinnamae’s glade','survival',[[10,'lb13',1],[-99,'lb13',2]]);
-const final=[k('Tell Cinnamae a compelling story','persuasion',[[20,'lb61',0],[-99,'lb62',0]]),k('Resist her magic and confront her','arcana',[[14,'lb63',0],[-99,'lb64',1]])];
+const final=[k('Tell Cinnamae a compelling story','persuasion',[[20,'lb61',0],[-99,'lb62',0]]),{text:'Resist her magic and confront her',save:4,outcomes:[{min:14,next:'lb63',time:0},{min:-99,next:'lb64',time:1}]}];
 export const littleBranch={
  lb1:s('Daiza is missing','A child from Little Branch has vanished while gathering mushrooms. The villagers ask your guild to find her before dawn. It is six in the evening, and rain is coming.',[k('Search deeper into the forest','investigation',[[16,'lb2',0],[8,'lb2',1],[-99,'lb2',2]]),k('Return to the village for help','athletics',[[10,'lb3',1],[-99,'lb3',2]])]),
  lb2:s('The mushroom trail','Fresh king’s cap mushrooms mark a trail toward a fire where two goblins quarrel over food.',[k('Approach unseen','stealth',[[9,'lb4',0],[-99,'lb5',0]]),k('Avoid the goblins','survival',[[20,'lb13',1],[10,'lb7',1],[-99,'lb7',2]])]),
@@ -32,7 +32,7 @@ export const littleBranch={
  lb13:s('Black alder glade','A carved wooden bird lies in the mud. Laughter and a child’s cries echo among the trees.',[k('Follow the laughter','perception',[[13,'lb14',0],[-99,'lb14',1]]),k('Follow the cries','perception',[[13,'lb19',0],[-99,'lb19',1]])]),
  lb14:s('Cinnamae','A fey woman stands in the moonlight. Her charm is dangerous.',final),
  lb19:s('The living prison','Daiza is being transformed into a black alder tree. Twig blights defend it.',[b('Break the wooden prison',['shade','shade'],'lb52'),c('Confront Cinnamae','lb14')]),
- lb52:s('Fey enchantment','Cinnamae attempts to stop your assault with magic.',[k('Resist the charm','arcana',[[14,'lb54',0],[-99,'lb64',1]])]),
+ lb52:s('Fey enchantment','Cinnamae attempts to stop your assault with magic.',[{text:'Resist the charm',save:4,outcomes:[{min:14,next:'lb54',time:0},{min:-99,next:'lb64',time:1}]}]),
  lb54:s('Break the spell','Your party resists the dryad’s influence.',[b('Finish freeing Daiza',['shade'],'lb67'),...final]),
  lb61:s('A story that reaches the fey','Your tale persuades Cinnamae to release Daiza.',[c('Bring Daiza home','lb67')]),
  lb62:s('An unimpressed dryad','Cinnamae loses interest in your tale.',[k('Try another story','persuasion',[[20,'lb61',1],[-99,'lb62',1]]),c('Find Daiza’s tree','lb19')]),

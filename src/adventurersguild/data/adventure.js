@@ -4,10 +4,10 @@ const k=(text,skill,good,poor,bad)=>({text,skill,outcomes:[{min:16,next:good,tim
 const b=(text,foes,next)=>({text,foes,next,time:1});
 const s=(title,body,choices)=>({title,body,choices});
 const e=(title,body,ending)=>({title,body,ending,choices:[]});
-export const scenes={
- ...littleBranch,
+export const ashmere={
+
  tutorial_tracks:s('A trail in the rain','The ferryman points to wheel ruts. Your companions wait for your orders. A skill check rolls a twenty-sided die and adds the chosen hero’s skill bonus. Even a poor result can reveal a route, but costs precious time.',[k('Read the tracks','survival','tutorial_wolf','tutorial_wolf','tutorial_wolf')]),
- tutorial_wolf:s('The first fight','A hungry wolf blocks the trail. Your heroes fight automatically, with the front line shielding the back. Watch the battle log to see their attacks and abilities.',[b('Defend your companions',['wolf'],'tutorial_rest')]),
+ tutorial_wolf:s('The first fight','A hungry wolf blocks the trail. Roll initiative to determine turn order. Move close enough to strike, choose an action, then end the current adventurer’s turn.',[b('Defend your companions',['wolf'],'tutorial_rest')]),
  tutorial_rest:s('Shelter from the storm','Your companions bind their wounds. Health carries between encounters; resting during a contract can cost time. Beyond the shelter lies the road to the missing courier.',[{...c('Bind wounds and continue','start',0),heal:100}]),
  start:s('The silent bell','The flood bell at Ashmere has fallen silent. A courier carrying the sluice key vanished before the storm. If the gates remain shut at midnight, the lower town will drown. Your party reaches a fork beneath a sky bruised with rain.',[k('Read the tracks','survival','tracks','tracks','ravine'),c('Question the ferryman','ferry')]),
  tracks:s('Wheel ruts','A narrow cart has cut deep grooves toward the old quarry. A strip of blue cloth hangs from a thorn.',[c('Follow the cart','quarry'),k('Survey the ridge','perception','ridge','ridge','wolves')]),
@@ -39,6 +39,19 @@ export const scenes={
  return:s('One last rescue','You find the courier and guide him through the tower as the water rises.',[{...c('Open the gates','saved',0),flag:'rescued'}]),
  saved:e('The bells ring again','Water pours through the open channels. Ashmere survives the storm.','success'),
  late:e('Midnight flood','The lower streets disappear beneath the water. Your guild returns with a bitter lesson.','late'),
- defeat:e('A costly retreat','Your surviving rescuers carry the fallen back to the guild. The contract remains unfulfilled.','defeat'),
+ defeat:e('A costly retreat','The surviving adventurers reach the guild battered and empty-handed. The contract remains unfulfilled.','defeat'),
  retreat:e('Contract abandoned','Your party returns before the storm closes the roads.','retreat')
 };
+
+export function combineScenes(...libraries) {
+  const scenes = Object.create(null);
+  for (const library of libraries) {
+    for (const [id, scene] of Object.entries(library)) {
+      if (Object.hasOwn(scenes, id)) throw new Error('Duplicate scene identifier: ' + id);
+      scenes[id] = scene;
+    }
+  }
+  return scenes;
+}
+
+export const scenes = combineScenes(littleBranch, ashmere);
