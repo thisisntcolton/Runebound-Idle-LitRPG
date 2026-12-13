@@ -1,0 +1,114 @@
+[
+  {
+    "id": "combat.misses.001",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} attacks {target}; the attack fails to connect."
+  },
+  {
+    "id": "combat.misses.002",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} attacks {target}; the blow finds no purchase."
+  },
+  {
+    "id": "combat.misses.003",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} attacks {target}; the strike goes wide."
+  },
+  {
+    "id": "combat.misses.004",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} attacks {target}; the attack misses its mark."
+  },
+  {
+    "id": "combat.misses.005",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} attempts to strike {target}; the attack fails to connect."
+  },
+  {
+    "id": "combat.misses.006",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} attempts to strike {target}; the blow finds no purchase."
+  },
+  {
+    "id": "combat.misses.007",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} attempts to strike {target}; the strike goes wide."
+  },
+  {
+    "id": "combat.misses.008",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} attempts to strike {target}; the attack misses its mark."
+  },
+  {
+    "id": "combat.misses.009",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} presses the attack; the attack fails to connect."
+  },
+  {
+    "id": "combat.misses.010",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} presses the attack; the blow finds no purchase."
+  },
+  {
+    "id": "combat.misses.011",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} presses the attack; the strike goes wide."
+  },
+  {
+    "id": "combat.misses.012",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} presses the attack; the attack misses its mark."
+  },
+  {
+    "id": "combat.misses.013",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} makes a determined attack; the attack fails to connect."
+  },
+  {
+    "id": "combat.misses.014",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} makes a determined attack; the blow finds no purchase."
+  },
+  {
+    "id": "combat.misses.015",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} makes a determined attack; the strike goes wide."
+  },
+  {
+    "id": "combat.misses.016",
+    "event": "attack",
+    "outcome": "miss",
+    "tag": "any",
+    "text": "{actor} makes a determined attack; the attack misses its mark."
+  }
+]

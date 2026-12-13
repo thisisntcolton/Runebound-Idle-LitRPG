@@ -1,5 +1,6 @@
 import {spells, spellList, slots, slotMax} from '../core/spells.js';
 import {sheet, die, d20, hpOf, random} from '../core/rules.js';
+import {attackNarration,narrate,narrationSlug} from '../core/narration.js';
 
 export const mobs = {
   merchant_harl:[8,13,3,4,1], merchant_scout:[6,12,3,4,1], wolf:[11,13,4,4,2],
@@ -16,11 +17,11 @@ const effectiveSpeed = unit => Math.max(0,(unit.speed ?? 30)-(unit.slows ? 10 : 
 export const armorClass = (battle, unit) => unit.ac +
   (battle.units.some(caster => caster.concentration?.target === unit.id && conscious(caster)) ? 2 : 0);
 
-export function begin(heroes, foes, next, clockMinutes=0) {
+export function begin(heroes, foes, next, clockMinutes=0, playerId=heroes[0]?.id) {
   const allies = heroes.filter(h => !h.dead && h.hp>0).map((hero,formation) => {
     const t = sheet(hero);
     return {
-      id:hero.id, formation, name:hero.name, side:0, type:hero.type, hp:hpOf(hero), max:t.max,
+      id:hero.id, formation, name:hero.name, side:0, role:hero.id===playerId?'player':'companion', type:hero.type, hp:hpOf(hero), max:t.max,
       tempHP:hero.tempUntil>clockMinutes*60?hero.tempHP||0:0,tempUntil:hero.tempUntil||0,
       ac:t.ac, attack:t.attack, dice:t.dice, damage:t.damage, dex:t.m[1], weapon:t.weapon,
       success:0, fail:0, wind:!!hero.wind, surge:!!hero.surge, level:hero.level,
@@ -35,7 +36,7 @@ export function begin(heroes, foes, next, clockMinutes=0) {
     const [hp,ac,attack,dice,damage] = mobs[kind] || mobs.guard;
     const profile = kind==='archer'?'ranged':kind==='guard'?'defensive':kind==='scout'?'skirmish':'melee';
     return {id:'e'+i,name:({merchant_harl:'Harl',merchant_scout:'Hired scout'})[kind]||kind+' '+(i+1),
-      kind, side:1,hp,max:hp,ac,attack,dice,damage,dex:2,saveMods:[0,2,0,0,0,0],
+      kind, side:1,role:'enemy',hp,max:hp,ac,attack,dice,damage,dex:2,saveMods:[0,2,0,0,0,0],
       profile,weapon:profile==='ranged'?'Shortbow':'Attack',pos:15,speed:30,move:30,
       range:profile==='ranged'?80:5};
   });
@@ -96,8 +97,22 @@ export function deathSave(unit,rng,log) {
   return roll;
 }
 
+const narrationOwners=new WeakMap();
+function describe(battle,rng,context) {
+  const receipt=narrate(narrationOwners.get(battle)??battle,context);
+  if(!receipt) return;
+  battle.narration??=[];
+  battle.narration.push({...receipt,logIndex:battle.log.length-1});
+  rng.describe?.(receipt);
+}
+
 function takeDamage(battle,target,damage,critical,rng) {
+  const wasConscious=conscious(target);
   applyDamage(target,damage,critical,battle.log);
+  if(wasConscious&&!target.side&&!target.hp&&!target.dead){
+    describe(battle,rng,{event:'defeat',outcome:'unconscious',target:target.name,
+      targetRole:target.role,continues:!outcome(battle)});
+  }
   if (!target.concentration) return;
   if (!conscious(target)) {
     delete target.concentration;
@@ -155,6 +170,7 @@ function hit(battle,actor,target,rng) {
     damage=Math.max(0,damage);
   }
   battle.log.push(`${actor.name} attacks ${target.name}: ${dice.join('/')} ${edge?'('+edge+', kept '+roll+') ':''}+ ${actor.attack} = ${roll+actor.attack} vs AC ${ac} — ${hit?damage+' damage'+(critical?' (critical)':''):'miss'}.`);
+  if(!hit||damage>0) describe(battle,rng,attackNarration(actor,target,critical?'critical':hit?'hit':'miss'));
   if(hit) takeDamage(battle,target,damage,critical,rng);
 }
 
@@ -315,6 +331,8 @@ function cast(battle,actor,key,target,rng) {
       target.success=target.fail=0;
     }
     battle.log.push(`${actor.name} casts ${spell.name}: ${target.name} recovers ${restored} HP.`);
+    if(restored>0) describe(battle,rng,{event:'heal',outcome:'success',actor:actor.name,target:target.name,
+      actorRole:actor.role,targetRole:target.role,spell:narrationSlug(spell.name)});
   }else if(spell.auto){
     const damage=3+die(4,rng)+die(4,rng)+die(4,rng);
     battle.log.push(`${spell.name}: ${damage} force damage.`);
@@ -337,6 +355,7 @@ function cast(battle,actor,key,target,rng) {
     let damage=0;
     if(hit) for(let i=0;i<(spell.count||1)*(roll===20?2:1);i++) damage+=die(spell.dice,rng);
     battle.log.push(`${spell.name}: ${dice.join('/')} ${edge?'('+edge+', kept '+roll+') ':''}+ ${modifier} = ${roll+modifier} vs AC ${ac} — ${hit?damage+' damage':'miss'}.`);
+    if(!hit||damage>0) describe(battle,rng,attackNarration({...actor,weapon:null},target,roll===20?'critical':hit?'hit':'miss'));
     takeDamage(battle,target,damage,roll===20,rng);
     if(hit&&key==='shocking') target.reactionBlocked=true;
     if(hit&&key==='ray') target.slows=actor.id;
@@ -350,7 +369,13 @@ export function eligibleHelp(battle,actor) {
     battle.units.some(unit=>enemy(actor,unit)&&conscious(unit)&&adjacent(actor,unit));
 }
 
-export function turn(battle,action,target,rng=random) {
+export function turn(battle,action,target,rng=random,narrationOwner=battle) {
+  narrationOwners.set(battle,narrationOwner);
+  try {return resolveTurn(battle,action,target,rng);}
+  finally {narrationOwners.delete(battle);}
+}
+
+function resolveTurn(battle,action,target,rng) {
   if(outcome(battle)) return false;
   if(action==='initiative'&&!battle.started) {
     for(const unit of battle.units){

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "count": 213,
+  "files": {
+    "combat/melee.json": 29,
+    "combat/ranged.json": 20,
+    "combat/misses.json": 16,
+    "creatures/wolves.json": 20,
+    "combat/critical.json": 16,
+    "magic/healing.json": 16,
+    "exploration/checks.json": 32,
+    "adventuring/rest.json": 16,
+    "combat/defeat.json": 16,
+    "social/checks.json": 32
+  }
+}

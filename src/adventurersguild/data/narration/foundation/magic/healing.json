@@ -1,0 +1,114 @@
+[
+  {
+    "id": "magic.healing.001",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "Restorative magic reaches {target}; some vitality returns."
+  },
+  {
+    "id": "magic.healing.002",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "Restorative magic reaches {target}; the healing takes hold."
+  },
+  {
+    "id": "magic.healing.003",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "Restorative magic reaches {target}; the magic restores lost strength."
+  },
+  {
+    "id": "magic.healing.004",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "Restorative magic reaches {target}; the restorative effect is felt."
+  },
+  {
+    "id": "magic.healing.005",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "A healing spell takes effect on {target}; some vitality returns."
+  },
+  {
+    "id": "magic.healing.006",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "A healing spell takes effect on {target}; the healing takes hold."
+  },
+  {
+    "id": "magic.healing.007",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "A healing spell takes effect on {target}; the magic restores lost strength."
+  },
+  {
+    "id": "magic.healing.008",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "A healing spell takes effect on {target}; the restorative effect is felt."
+  },
+  {
+    "id": "magic.healing.009",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} channels restorative magic toward {target}; some vitality returns."
+  },
+  {
+    "id": "magic.healing.010",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} channels restorative magic toward {target}; the healing takes hold."
+  },
+  {
+    "id": "magic.healing.011",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} channels restorative magic toward {target}; the magic restores lost strength."
+  },
+  {
+    "id": "magic.healing.012",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} channels restorative magic toward {target}; the restorative effect is felt."
+  },
+  {
+    "id": "magic.healing.013",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The spell brings relief to {target}; some vitality returns."
+  },
+  {
+    "id": "magic.healing.014",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The spell brings relief to {target}; the healing takes hold."
+  },
+  {
+    "id": "magic.healing.015",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The spell brings relief to {target}; the magic restores lost strength."
+  },
+  {
+    "id": "magic.healing.016",
+    "event": "heal",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The spell brings relief to {target}; the restorative effect is felt."
+  }
+]

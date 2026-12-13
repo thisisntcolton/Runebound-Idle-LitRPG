@@ -5,6 +5,7 @@ import {checkName,resolveCheck} from '../core/checks.js';
 import {advanceTime,shortRest} from '../core/resources.js';
 import {spellList,slots,slotMax} from '../core/spells.js';
 import {affordances} from '../data/affordances.js';
+import {narrate,narrationSlug} from '../core/narration.js';
 export function start(s,contract="ashmere"){const campaign=Object.hasOwn(campaigns,contract)&&campaigns[contract];if(!campaign)return false;if(s.tutorial&&s.tutorial.stage!=='done'&&(s.tutorial.stage!=='ready'||contract!=='ashmere'))return false;if(s.adventureHistory?.some(x=>x.contract===contract&&x.win))return false;if(s.run||!s.party.length||s.party.some(id=>!s.heroes.find(h=>h.id===id)?.hp))return false;s.run={contract,scene:s.tutorial?.stage==='ready'&&campaign.introduction?campaign.introduction:campaign.start,hours:0,flags:{},log:[],history:[],settled:false};return true;}
 export function sceneBody(run) {
   const scene = scenes[run.scene];
@@ -55,14 +56,29 @@ function resolveChoice(s,index,heroId,rng,committed){const r=s.run;if(!r||r.batt
   const h = checked && actorForCheck(s,c,heroId);
   if (checked && !h) return false;
   r.log = [];
+  delete r.narration;
   let result;
+  let narrationContext;
   if (checked) {
     const { outcome, ...check } = committed || resolveCheck(h, contextualCheck(s,c), rng);
     next = outcome.next;
     time = outcome.time ?? time;
     result = check;
+    const thresholds=check.thresholds;
+    const status=check.total>=thresholds[0]?'success':check.total<thresholds.at(-1)?'failure':null;
+    if(status){
+      const social=['persuasion','deception','intimidation'].includes(c.skill);
+      const retry=r.history.some(entry=>entry.scene===r.scene&&entry.choice===c.text&&entry.check);
+      narrationContext={event:social?'social':'check',outcome:status,actor:h.name,
+        actorRole:h.id===s.heroes[0]?.id?'player':'companion',skill:narrationSlug(c.skill),retry};
+    }
   }
-  if(c.foes){r.battle=begin(s.party.map(id=>s.heroes.find(h=>h.id===id)).filter(Boolean),c.foes,next,s.clockMinutes);r.battle.time=time;r.battle.choice={flag:c.flag,heal:c.heal,text:c.text,scene:r.scene};return true;}if(c.flag)r.flags[c.flag]=true;if(c.heal)for(const h of s.heroes.filter(h=>s.party.includes(h.id)&&h.hp>0))setHP(h,hpOf(h)+Math.ceil(sheet(h).max*c.heal/100));r.hours+=time;advanceTime(s,time*60);r.history.push({scene:r.scene,choice:c.text,...(result?{check:result}:{})});enter(r,destination(r,next));
+  if(c.foes){r.battle=begin(s.party.map(id=>s.heroes.find(h=>h.id===id)).filter(Boolean),c.foes,next,s.clockMinutes,s.heroes[0]?.id);r.battle.time=time;r.battle.choice={flag:c.flag,heal:c.heal,text:c.text,scene:r.scene};return true;}if(c.flag)r.flags[c.flag]=true;if(c.heal)for(const h of s.heroes.filter(h=>s.party.includes(h.id)&&h.hp>0))setHP(h,hpOf(h)+Math.ceil(sheet(h).max*c.heal/100));r.hours+=time;advanceTime(s,time*60);r.history.push({scene:r.scene,choice:c.text,...(result?{check:result}:{})});enter(r,destination(r,next));
+  if(narrationContext&&r.scene===next){
+    const receipt=narrate(s,narrationContext);
+    if(receipt) result.narration=receipt;
+  }
+  if(result?.narration&&!committed) rng.describe?.(result.narration);
   if (result) r.pendingNarration = { text:sceneBody(r), check:result, destination:scenes[r.scene].title, action:c.text };
   return true;}
 function actorForCheck(state,choice,id){
@@ -101,6 +117,8 @@ export function rollCommitted(state,rng=random) {
   if(!resolveChoice(state,pending.index,pending.id,rng,pending.check)) return false;
   delete run.pendingCheck;
   for(const value of pending.check.dice) rng.record?.(20,value,pending.check.hero+' — '+pending.check.name);
+  const receipt=run.pendingNarration?.check?.narration;
+  if(receipt) rng.describe?.(receipt);
   return true;
 }
 
@@ -126,6 +144,8 @@ export function interact(state,id,casterId,rng=random) {
   const caster=action.casters?.find(hero=>hero.id===casterId);
   if(action.spell&&!caster) return false;
   const run=state.run;
+  run.log=[];
+  delete run.narration;
   run.history.push({scene:run.scene,choice:action.text,context:true});
   if(action.revisit){
     enter(run,action.revisit);
@@ -135,11 +155,12 @@ export function interact(state,id,casterId,rng=random) {
   run.exploration.entries??={};
   let consequence=action.clue;
   let complete=true;
+  let restored=0;
   if(action.spell==='cure'){
     caster.slots=slots(caster)-1;
     rng.label=caster.name+' — Cure Wounds';
     const modifier=sheet(caster).m[caster.type==='Wizard'?3:4];
-    const restored=Math.min(3,Math.max(0,die(8,rng)+modifier));
+    restored=Math.min(3,Math.max(0,die(8,rng)+modifier));
     complete=restored===3;
     consequence=complete?action.clue:'Pip is still injured, but the spell closed some of the wound.';
     run.log=[caster.name+' casts Cure Wounds. Pip recovers '+restored+' HP.'];
@@ -150,17 +171,26 @@ export function interact(state,id,casterId,rng=random) {
     run.exploration.effects[id]=state.clockMinutes+action.duration;
   }
   if(action.flag&&complete) run.flags[action.flag]=true;
-  run.pendingNarration={text:consequence};
+  const narration=restored>0?narrate(state,{event:'heal',outcome:'success',actor:caster.name,target:'Pip',
+    actorRole:caster.id===state.heroes[0]?.id?'player':'companion',targetRole:'npc',spell:'cure-wounds'}):null;
+  if(narration){
+    run.history.at(-1).narration=[narration];
+    rng.describe?.(narration);
+  }
+  run.pendingNarration={text:consequence,narration};
   return true;
 }
 
 export function restInAdventure(state,expenditure,rng=random) {
   if(!shortRest(state,expenditure,rng)) return false;
   const run=state.run;
+  delete run.narration;
   run.history.push({scene:run.scene,choice:'Took a short rest'});
   const next=destination(run,run.scene);
   enter(run,next);
-  run.pendingNarration={text:next===campaignOf(run).timeout?sceneBody(run):
+  const narration=next!==campaignOf(run).timeout?narrate(state,{event:'rest',outcome:'success',rest:'short'}):null;
+  if(narration){run.history.at(-1).narration=[narration];rng.describe?.(narration);}
+  run.pendingNarration={narration,text:next===campaignOf(run).timeout?sceneBody(run):
     'An hour passes in shelter. Hit dice and recovered features are recorded on your character sheet.'};
   return true;
 }
@@ -221,4 +251,6 @@ export function battleAction(s,action,target,rng=random){const r=s.run,b=r?.batt
   if(!o)return false;for(const u of b.units.filter(u=>!u.side)){const h=s.heroes.find(h=>h.id===u.id);if(u.hp===0&&!u.dead){if(o==='retreat'||(o==='loss'&&b.choice?.scene==='tutorial_wolf')){
   u.hp=1;u.stable=false;u.success=u.fail=0;
   b.log.push(`${u.name} is carried to safety with 1 HP (adventure evacuation rule).`);
-}else{while(!u.dead&&!u.stable&&!u.hp)deathSave(u,rng,b.log);if(u.stable){rng.label=u.name+" — recovery hours";const hours=die(4,rng);u.hp=1;u.stable=false;b.time=(b.time||0)+hours;b.log.push(`${u.name} stabilizes and regains 1 HP after ${hours} hours of recovery.`);}}}h.dead=!!u.dead;h.slots=u.slots??h.slots;h.wind=!!u.wind;h.surge=!!u.surge;h.tempHP=u.tempHP||0;h.tempUntil=u.tempUntil||0;setHP(h,u.dead?0:u.hp);}s.party=s.party.filter(id=>!s.heroes.find(h=>h.id===id)?.dead);r.log=b.log;r.pendingNarration={text:o==='win'?'The fighting ends. Your party surveys the battlefield and tends to the wounded.':o==='retreat'?'The party withdraws and the contract ends. Injuries and spent spell slots carry back to the guild.':'The party is driven off. Survivors reach the guild, but the contract is lost.'};if(b.choice){r.history.push({scene:b.choice.scene,choice:b.choice.text});if(o==='win'){if(b.choice.flag)r.flags[b.choice.flag]=true;if(b.choice.heal)for(const h of s.heroes.filter(h=>s.party.includes(h.id)&&!h.dead))setHP(h,hpOf(h)+Math.ceil(sheet(h).max*b.choice.heal/100));}}r.hours+=b.time||0;advanceTime(s,(b.time||0)*60+Math.max(1,Math.ceil(b.round/10)));enter(r,o==='loss'?(campaignOf(r).retreat ?? 'defeat'):o==='retreat'?retreatScene(r):destination(r,b.next));delete r.battle;return true;}return turn(b,action,target,rng);}
+}else{while(!u.dead&&!u.stable&&!u.hp)deathSave(u,rng,b.log);if(u.stable){rng.label=u.name+" — recovery hours";const hours=die(4,rng);u.hp=1;u.stable=false;b.time=(b.time||0)+hours;b.log.push(`${u.name} stabilizes and regains 1 HP after ${hours} hours of recovery.`);}}}h.dead=!!u.dead;h.slots=u.slots??h.slots;h.wind=!!u.wind;h.surge=!!u.surge;h.tempHP=u.tempHP||0;h.tempUntil=u.tempUntil||0;setHP(h,u.dead?0:u.hp);}s.party=s.party.filter(id=>!s.heroes.find(h=>h.id===id)?.dead);r.log=b.log;r.narration=b.narration;r.pendingNarration={text:o==='win'?'The fighting ends. Your party surveys the battlefield and tends to the wounded.':o==='retreat'?'The party withdraws and the contract ends. Injuries and spent spell slots carry back to the guild.':'The party is driven off. Survivors reach the guild, but the contract is lost.'};if(b.choice){r.history.push({scene:b.choice.scene,choice:b.choice.text,combatLog:b.log,...(b.narration?.length?{narration:b.narration}:{})});if(o==='win'){if(b.choice.flag)r.flags[b.choice.flag]=true;if(b.choice.heal)for(const h of s.heroes.filter(h=>s.party.includes(h.id)&&!h.dead))setHP(h,hpOf(h)+Math.ceil(sheet(h).max*b.choice.heal/100));}}r.hours+=b.time||0;advanceTime(s,(b.time||0)*60+Math.max(1,Math.ceil(b.round/10)));enter(r,o==='loss'?(campaignOf(r).retreat ?? 'defeat'):o==='retreat'?retreatScene(r):destination(r,b.next));delete r.battle;return true;}
+return turn(b,action,target,rng,s);
+}

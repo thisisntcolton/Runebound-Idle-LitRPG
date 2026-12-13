@@ -1,0 +1,114 @@
+[
+  {
+    "id": "combat.critical.001",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} finds a decisive opening; the attack lands with exceptional force."
+  },
+  {
+    "id": "combat.critical.002",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} finds a decisive opening; the strike is devastating."
+  },
+  {
+    "id": "combat.critical.003",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} finds a decisive opening; the blow finds its mark with unusual precision."
+  },
+  {
+    "id": "combat.critical.004",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} finds a decisive opening; the attack is a critical hit."
+  },
+  {
+    "id": "combat.critical.005",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} delivers an exceptionally precise attack; the attack lands with exceptional force."
+  },
+  {
+    "id": "combat.critical.006",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} delivers an exceptionally precise attack; the strike is devastating."
+  },
+  {
+    "id": "combat.critical.007",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} delivers an exceptionally precise attack; the blow finds its mark with unusual precision."
+  },
+  {
+    "id": "combat.critical.008",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} delivers an exceptionally precise attack; the attack is a critical hit."
+  },
+  {
+    "id": "combat.critical.009",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} strikes with remarkable accuracy; the attack lands with exceptional force."
+  },
+  {
+    "id": "combat.critical.010",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} strikes with remarkable accuracy; the strike is devastating."
+  },
+  {
+    "id": "combat.critical.011",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} strikes with remarkable accuracy; the blow finds its mark with unusual precision."
+  },
+  {
+    "id": "combat.critical.012",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} strikes with remarkable accuracy; the attack is a critical hit."
+  },
+  {
+    "id": "combat.critical.013",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} catches {target} at a vulnerable moment; the attack lands with exceptional force."
+  },
+  {
+    "id": "combat.critical.014",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} catches {target} at a vulnerable moment; the strike is devastating."
+  },
+  {
+    "id": "combat.critical.015",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} catches {target} at a vulnerable moment; the blow finds its mark with unusual precision."
+  },
+  {
+    "id": "combat.critical.016",
+    "event": "attack",
+    "outcome": "critical",
+    "tag": "any",
+    "text": "{actor} catches {target} at a vulnerable moment; the attack is a critical hit."
+  }
+]

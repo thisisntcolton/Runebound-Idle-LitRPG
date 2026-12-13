@@ -1,0 +1,142 @@
+[
+  {
+    "id": "creatures.wolves.001",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf lunges at {target}; its teeth find their mark."
+  },
+  {
+    "id": "creatures.wolves.002",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf lunges at {target}; the bite connects."
+  },
+  {
+    "id": "creatures.wolves.003",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf lunges at {target}; its jaws close on its target."
+  },
+  {
+    "id": "creatures.wolves.004",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf lunges at {target}; the attack lands."
+  },
+  {
+    "id": "creatures.wolves.005",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf snaps its jaws at {target}; its teeth find their mark."
+  },
+  {
+    "id": "creatures.wolves.006",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf snaps its jaws at {target}; the bite connects."
+  },
+  {
+    "id": "creatures.wolves.007",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf snaps its jaws at {target}; its jaws close on its target."
+  },
+  {
+    "id": "creatures.wolves.008",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf snaps its jaws at {target}; the attack lands."
+  },
+  {
+    "id": "creatures.wolves.009",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf bares its teeth; its teeth find their mark."
+  },
+  {
+    "id": "creatures.wolves.010",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf bares its teeth; the bite connects."
+  },
+  {
+    "id": "creatures.wolves.011",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf bares its teeth; its jaws close on its target."
+  },
+  {
+    "id": "creatures.wolves.012",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf bares its teeth; the attack lands."
+  },
+  {
+    "id": "creatures.wolves.013",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf darts in with a vicious bite; its teeth find their mark."
+  },
+  {
+    "id": "creatures.wolves.014",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf darts in with a vicious bite; the bite connects."
+  },
+  {
+    "id": "creatures.wolves.015",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf darts in with a vicious bite; its jaws close on its target."
+  },
+  {
+    "id": "creatures.wolves.016",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf darts in with a vicious bite; the attack lands."
+  },
+  {
+    "id": "creatures.wolves.017",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf bares its teeth and bites {target}."
+  },
+  {
+    "id": "creatures.wolves.018",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "With a low growl, the wolf snaps at {target} and connects."
+  },
+  {
+    "id": "creatures.wolves.019",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf catches {target} with a sharp bite."
+  },
+  {
+    "id": "creatures.wolves.020",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "wolf_bite",
+    "text": "The wolf snaps at {target} and lands a bite."
+  }
+]

@@ -1,5 +1,6 @@
 import {die, hpOf, setHP, sheet, random} from './rules.js';
 import {slots, slotMax} from './spells.js';
+import {narrate} from './narration.js';
 
 export const hitDiceLeft = hero => Math.max(0,hero.level-(hero.hitDiceSpent||0));
 export const partyMembers = state => state.heroes.filter(hero=>state.party.includes(hero.id)&&!hero.dead);
@@ -57,11 +58,13 @@ export function guildLongRest(state) {
   const nextCompletion=Math.max((state.clockMinutes||0)+480,(state.lastLongRest??-1440)+1440);
   state.clockMinutes=nextCompletion;
   state.lastLongRest=nextCompletion;
-  for(const hero of state.heroes.filter(hero=>!hero.dead&&hpOf(hero)>0)){
+  const resting=state.heroes.filter(hero=>!hero.dead&&hpOf(hero)>0);
+  for(const hero of resting){
     setHP(hero,sheet(hero).max);
     hero.slots=slotMax(hero);
     hero.wind=hero.surge=false;
     hero.hitDiceSpent=Math.max(0,(hero.hitDiceSpent||0)-Math.max(1,Math.floor(hero.level/2)));
   }
+  if(resting.length) state.lastRestNarration=narrate(state,{event:'rest',outcome:'success',rest:'long'});
   return true;
 }

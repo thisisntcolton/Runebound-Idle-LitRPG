@@ -14,11 +14,12 @@ export function animateDice(rolls) {
   tray.setAttribute('aria-hidden', 'true');
   const result = document.createElement('p');
   result.setAttribute('aria-live', 'polite');
+  const narration = document.createElement('div');
   result.textContent = 'Rolling…';
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = 'Skip animation';
-  dialog.append(title, tray, result, button);
+  dialog.append(title, tray, result, narration, button);
   document.body.append(dialog);
 
   return new Promise(resolve => {
@@ -34,6 +35,11 @@ export function animateDice(rolls) {
         const tens = String(Math.floor((value % 100) / 10) * 10).padStart(2, '0');
         return `d100: ${value} (percentile faces ${tens} and ${value % 10})`;
       }).join(' · ');
+      for(const receipt of rolls.flatMap(roll=>roll.narration||[])){
+        const line=document.createElement('p');
+        line.textContent=receipt.text;
+        narration.append(line);
+      }
       button.textContent = 'Continue';
     }
     button.onclick = () => revealed ? dialog.close() : reveal();

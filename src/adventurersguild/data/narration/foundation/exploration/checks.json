@@ -1,0 +1,238 @@
+[
+  {
+    "id": "exploration.checks.001",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} attempts the task; the effort succeeds."
+  },
+  {
+    "id": "exploration.checks.002",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} attempts the task; the attempt proves successful."
+  },
+  {
+    "id": "exploration.checks.003",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} attempts the task; the task is accomplished."
+  },
+  {
+    "id": "exploration.checks.004",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} attempts the task; the effort pays off."
+  },
+  {
+    "id": "exploration.checks.005",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} puts skill to the test; the effort succeeds."
+  },
+  {
+    "id": "exploration.checks.006",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} puts skill to the test; the attempt proves successful."
+  },
+  {
+    "id": "exploration.checks.007",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} puts skill to the test; the task is accomplished."
+  },
+  {
+    "id": "exploration.checks.008",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} puts skill to the test; the effort pays off."
+  },
+  {
+    "id": "exploration.checks.009",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} makes a careful effort; the effort succeeds."
+  },
+  {
+    "id": "exploration.checks.010",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} makes a careful effort; the attempt proves successful."
+  },
+  {
+    "id": "exploration.checks.011",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} makes a careful effort; the task is accomplished."
+  },
+  {
+    "id": "exploration.checks.012",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} makes a careful effort; the effort pays off."
+  },
+  {
+    "id": "exploration.checks.013",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} follows through on the attempt; the effort succeeds."
+  },
+  {
+    "id": "exploration.checks.014",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} follows through on the attempt; the attempt proves successful."
+  },
+  {
+    "id": "exploration.checks.015",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} follows through on the attempt; the task is accomplished."
+  },
+  {
+    "id": "exploration.checks.016",
+    "event": "check",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} follows through on the attempt; the effort pays off."
+  },
+  {
+    "id": "exploration.checks.017",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} attempts the task; the attempt falls short."
+  },
+  {
+    "id": "exploration.checks.018",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} attempts the task; the desired result remains out of reach."
+  },
+  {
+    "id": "exploration.checks.019",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} attempts the task; the effort does not succeed."
+  },
+  {
+    "id": "exploration.checks.020",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} attempts the task; the task remains unresolved."
+  },
+  {
+    "id": "exploration.checks.021",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} makes a determined effort; the attempt falls short."
+  },
+  {
+    "id": "exploration.checks.022",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} makes a determined effort; the desired result remains out of reach."
+  },
+  {
+    "id": "exploration.checks.023",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} makes a determined effort; the effort does not succeed."
+  },
+  {
+    "id": "exploration.checks.024",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} makes a determined effort; the task remains unresolved."
+  },
+  {
+    "id": "exploration.checks.025",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} tries a different approach; the attempt falls short.",
+    "requires": {
+      "retry": true
+    }
+  },
+  {
+    "id": "exploration.checks.026",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} tries a different approach; the desired result remains out of reach.",
+    "requires": {
+      "retry": true
+    }
+  },
+  {
+    "id": "exploration.checks.027",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} tries a different approach; the effort does not succeed.",
+    "requires": {
+      "retry": true
+    }
+  },
+  {
+    "id": "exploration.checks.028",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} tries a different approach; the task remains unresolved.",
+    "requires": {
+      "retry": true
+    }
+  },
+  {
+    "id": "exploration.checks.029",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} puts skill to the test; the attempt falls short."
+  },
+  {
+    "id": "exploration.checks.030",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} puts skill to the test; the desired result remains out of reach."
+  },
+  {
+    "id": "exploration.checks.031",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} puts skill to the test; the effort does not succeed."
+  },
+  {
+    "id": "exploration.checks.032",
+    "event": "check",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} puts skill to the test; the task remains unresolved."
+  }
+]

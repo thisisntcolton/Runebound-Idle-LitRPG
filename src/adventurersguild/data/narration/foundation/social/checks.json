@@ -1,0 +1,226 @@
+[
+  {
+    "id": "social.checks.001",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} makes an appeal; the attempt succeeds."
+  },
+  {
+    "id": "social.checks.002",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} makes an appeal; the approach proves effective."
+  },
+  {
+    "id": "social.checks.003",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} makes an appeal; the words achieve their intended effect."
+  },
+  {
+    "id": "social.checks.004",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} makes an appeal; the effort bears fruit."
+  },
+  {
+    "id": "social.checks.005",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} presents an argument; the attempt succeeds."
+  },
+  {
+    "id": "social.checks.006",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} presents an argument; the approach proves effective."
+  },
+  {
+    "id": "social.checks.007",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} presents an argument; the words achieve their intended effect."
+  },
+  {
+    "id": "social.checks.008",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} presents an argument; the effort bears fruit."
+  },
+  {
+    "id": "social.checks.009",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} attempts to influence the conversation; the attempt succeeds."
+  },
+  {
+    "id": "social.checks.010",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} attempts to influence the conversation; the approach proves effective."
+  },
+  {
+    "id": "social.checks.011",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} attempts to influence the conversation; the words achieve their intended effect."
+  },
+  {
+    "id": "social.checks.012",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} attempts to influence the conversation; the effort bears fruit."
+  },
+  {
+    "id": "social.checks.013",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} puts words to the task; the attempt succeeds."
+  },
+  {
+    "id": "social.checks.014",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} puts words to the task; the approach proves effective."
+  },
+  {
+    "id": "social.checks.015",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} puts words to the task; the words achieve their intended effect."
+  },
+  {
+    "id": "social.checks.016",
+    "event": "social",
+    "outcome": "success",
+    "tag": "any",
+    "text": "{actor} puts words to the task; the effort bears fruit."
+  },
+  {
+    "id": "social.checks.017",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} makes an appeal; the attempt falls short."
+  },
+  {
+    "id": "social.checks.018",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} makes an appeal; the approach proves ineffective."
+  },
+  {
+    "id": "social.checks.019",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} makes an appeal; the words fail to achieve their intended effect."
+  },
+  {
+    "id": "social.checks.020",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} makes an appeal; the effort does not succeed."
+  },
+  {
+    "id": "social.checks.021",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} presents an argument; the attempt falls short."
+  },
+  {
+    "id": "social.checks.022",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} presents an argument; the approach proves ineffective."
+  },
+  {
+    "id": "social.checks.023",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} presents an argument; the words fail to achieve their intended effect."
+  },
+  {
+    "id": "social.checks.024",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} presents an argument; the effort does not succeed."
+  },
+  {
+    "id": "social.checks.025",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} attempts to influence the conversation; the attempt falls short."
+  },
+  {
+    "id": "social.checks.026",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} attempts to influence the conversation; the approach proves ineffective."
+  },
+  {
+    "id": "social.checks.027",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} attempts to influence the conversation; the words fail to achieve their intended effect."
+  },
+  {
+    "id": "social.checks.028",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} attempts to influence the conversation; the effort does not succeed."
+  },
+  {
+    "id": "social.checks.029",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} puts words to the task; the attempt falls short."
+  },
+  {
+    "id": "social.checks.030",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} puts words to the task; the approach proves ineffective."
+  },
+  {
+    "id": "social.checks.031",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} puts words to the task; the words fail to achieve their intended effect."
+  },
+  {
+    "id": "social.checks.032",
+    "event": "social",
+    "outcome": "failure",
+    "tag": "any",
+    "text": "{actor} puts words to the task; the effort does not succeed."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "combat.ranged.001",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} sends a shot toward {target}; the shot finds its mark."
+  },
+  {
+    "id": "combat.ranged.002",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} sends a shot toward {target}; the projectile strikes true."
+  },
+  {
+    "id": "combat.ranged.003",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} sends a shot toward {target}; the attack connects."
+  },
+  {
+    "id": "combat.ranged.004",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} sends a shot toward {target}; the shot reaches its intended target."
+  },
+  {
+    "id": "combat.ranged.005",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} takes aim and fires at {target}; the shot finds its mark."
+  },
+  {
+    "id": "combat.ranged.006",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} takes aim and fires at {target}; the projectile strikes true."
+  },
+  {
+    "id": "combat.ranged.007",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} takes aim and fires at {target}; the attack connects."
+  },
+  {
+    "id": "combat.ranged.008",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} takes aim and fires at {target}; the shot reaches its intended target."
+  },
+  {
+    "id": "combat.ranged.009",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} releases a carefully aimed shot; the shot finds its mark."
+  },
+  {
+    "id": "combat.ranged.010",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} releases a carefully aimed shot; the projectile strikes true."
+  },
+  {
+    "id": "combat.ranged.011",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} releases a carefully aimed shot; the attack connects."
+  },
+  {
+    "id": "combat.ranged.012",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} releases a carefully aimed shot; the shot reaches its intended target."
+  },
+  {
+    "id": "combat.ranged.013",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} launches a projectile at {target}; the shot finds its mark."
+  },
+  {
+    "id": "combat.ranged.014",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} launches a projectile at {target}; the projectile strikes true."
+  },
+  {
+    "id": "combat.ranged.015",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} launches a projectile at {target}; the attack connects."
+  },
+  {
+    "id": "combat.ranged.016",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "ranged",
+    "text": "{actor} launches a projectile at {target}; the shot reaches its intended target."
+  },
+  {
+    "id": "combat.ranged.017",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "bow",
+    "text": "{actor} looses an arrow that strikes {target}."
+  },
+  {
+    "id": "combat.ranged.018",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "bow",
+    "text": "An arrow whistles through the air and finds {target}."
+  },
+  {
+    "id": "combat.ranged.019",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "bow",
+    "text": "{actor} draws the bowstring and sends an arrow into {target}."
+  },
+  {
+    "id": "combat.ranged.020",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "bow",
+    "text": "The arrow flies true, striking {target}."
+  }
+]

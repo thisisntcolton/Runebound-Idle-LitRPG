@@ -1,0 +1,114 @@
+[
+  {
+    "id": "adventuring.rest.001",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The period of rest comes to an end; the journey can continue."
+  },
+  {
+    "id": "adventuring.rest.002",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The period of rest comes to an end; the adventurer prepares to continue."
+  },
+  {
+    "id": "adventuring.rest.003",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The period of rest comes to an end; attention returns to the road ahead."
+  },
+  {
+    "id": "adventuring.rest.004",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The period of rest comes to an end; the next decision awaits."
+  },
+  {
+    "id": "adventuring.rest.005",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The respite draws to a close; the journey can continue."
+  },
+  {
+    "id": "adventuring.rest.006",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The respite draws to a close; the adventurer prepares to continue."
+  },
+  {
+    "id": "adventuring.rest.007",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The respite draws to a close; attention returns to the road ahead."
+  },
+  {
+    "id": "adventuring.rest.008",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The respite draws to a close; the next decision awaits."
+  },
+  {
+    "id": "adventuring.rest.009",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The allotted resting time passes; the journey can continue."
+  },
+  {
+    "id": "adventuring.rest.010",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The allotted resting time passes; the adventurer prepares to continue."
+  },
+  {
+    "id": "adventuring.rest.011",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The allotted resting time passes; attention returns to the road ahead."
+  },
+  {
+    "id": "adventuring.rest.012",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The allotted resting time passes; the next decision awaits."
+  },
+  {
+    "id": "adventuring.rest.013",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The pause in the adventure ends; the journey can continue."
+  },
+  {
+    "id": "adventuring.rest.014",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The pause in the adventure ends; the adventurer prepares to continue."
+  },
+  {
+    "id": "adventuring.rest.015",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The pause in the adventure ends; attention returns to the road ahead."
+  },
+  {
+    "id": "adventuring.rest.016",
+    "event": "rest",
+    "outcome": "success",
+    "tag": "any",
+    "text": "The pause in the adventure ends; the next decision awaits."
+  }
+]

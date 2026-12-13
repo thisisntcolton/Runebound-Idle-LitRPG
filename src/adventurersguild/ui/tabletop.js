@@ -47,6 +47,20 @@ export function explorationView(state,actions,btn,escape) {
       ${btn('Take a short rest','shortrest')}`:''}</details>`;
 }
 
+export function combatHistory(lines, narration, escape, limit=lines.length) {
+  const first=Math.max(0,lines.length-limit);
+  const details=new Map();
+  for(const receipt of narration||[]){
+    if(receipt.logIndex<first) continue;
+    const group=details.get(receipt.logIndex)||[];
+    group.push(receipt);
+    details.set(receipt.logIndex,group);
+  }
+  return lines.slice(first).map((line,offset)=>
+    (details.get(first+offset)||[]).map(receipt=>`<p><em>${escape(receipt.text)}</em></p>`).join('')+
+    `<div>${escape(line)}</div>`).join('');
+}
+
 export function combatView(battle,{mode,btn,escape,icon,spells,hasPotion}) {
   const actor=battle.units[battle.index];
   const result=outcome(battle);
@@ -113,7 +127,7 @@ export function combatView(battle,{mode,btn,escape,icon,spells,hasPotion}) {
   return `<section class="story ag-battle"><h1>${result?(result==='win'?'Victory':'Defeat'):active?'Round '+battle.round:'Roll initiative'}</h1>
     ${!battle.started&&mode==='Apprentice'?'<p>Initiative is d20 + Dexterity. At 0 HP, you fall unconscious. If no adventurer can act, death saves may still decide who survives the adventure’s defeat route.</p>':''}
     <div class="ag-battle-roster" aria-label="Initiative order">${battle.units.map(unitView).join('')}</div>
-    ${active&&battle.log.length?`<p role="status">${escape(battle.log.at(-1))}</p>`:''}
-    <details ${result?'open':''}><summary>Combat log</summary><div class="log">${battle.log.slice(-12).map(line=>`<div>${escape(line)}</div>`).join('')}</div></details>
+    ${active&&battle.log.length?`<div role="status">${combatHistory(battle.log,battle.narration,escape,1)}</div>`:''}
+    <details ${result?'open':''}><summary>Combat log</summary><div class="log">${combatHistory(battle.log,battle.narration,escape,12)}</div></details>
     ${result?btn('Continue adventure','battle:finish'):!active?btn('Roll initiative','battle:initiative'):controls}</section>`;
 }

@@ -1,0 +1,126 @@
+[
+  {
+    "id": "combat.defeat.001",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} loses consciousness; the encounter continues around them.",
+    "requires": {
+      "continues": true
+    }
+  },
+  {
+    "id": "combat.defeat.002",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} loses consciousness; the fight has taken its toll."
+  },
+  {
+    "id": "combat.defeat.003",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} loses consciousness; the damage has overcome their strength."
+  },
+  {
+    "id": "combat.defeat.004",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} loses consciousness; their condition is now critical."
+  },
+  {
+    "id": "combat.defeat.005",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} falls unconscious from the accumulated damage; the encounter continues around them.",
+    "requires": {
+      "continues": true
+    }
+  },
+  {
+    "id": "combat.defeat.006",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} falls unconscious from the accumulated damage; the fight has taken its toll."
+  },
+  {
+    "id": "combat.defeat.007",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} falls unconscious from the accumulated damage; the damage has overcome their strength."
+  },
+  {
+    "id": "combat.defeat.008",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} falls unconscious from the accumulated damage; their condition is now critical."
+  },
+  {
+    "id": "combat.defeat.009",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} can no longer remain conscious; the encounter continues around them.",
+    "requires": {
+      "continues": true
+    }
+  },
+  {
+    "id": "combat.defeat.010",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} can no longer remain conscious; the fight has taken its toll."
+  },
+  {
+    "id": "combat.defeat.011",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} can no longer remain conscious; the damage has overcome their strength."
+  },
+  {
+    "id": "combat.defeat.012",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} can no longer remain conscious; their condition is now critical."
+  },
+  {
+    "id": "combat.defeat.013",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} falls unconscious; the encounter continues around them.",
+    "requires": {
+      "continues": true
+    }
+  },
+  {
+    "id": "combat.defeat.014",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} falls unconscious; the fight has taken its toll."
+  },
+  {
+    "id": "combat.defeat.015",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} falls unconscious; the damage has overcome their strength."
+  },
+  {
+    "id": "combat.defeat.016",
+    "event": "defeat",
+    "outcome": "unconscious",
+    "tag": "any",
+    "text": "{target} falls unconscious; their condition is now critical."
+  }
+]

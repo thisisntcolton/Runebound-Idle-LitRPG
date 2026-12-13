@@ -1,0 +1,208 @@
+[
+  {
+    "id": "combat.melee.001",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} swings {weapon} toward {target}; the strike lands."
+  },
+  {
+    "id": "combat.melee.002",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} swings {weapon} toward {target}; the blow connects."
+  },
+  {
+    "id": "combat.melee.003",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} swings {weapon} toward {target}; the attack finds its mark."
+  },
+  {
+    "id": "combat.melee.004",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} swings {weapon} toward {target}; the impact is unmistakable."
+  },
+  {
+    "id": "combat.melee.005",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} swings {weapon} toward {target}; the defense fails to stop the blow."
+  },
+  {
+    "id": "combat.melee.006",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} drives {weapon} toward {target}; the strike lands."
+  },
+  {
+    "id": "combat.melee.007",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} drives {weapon} toward {target}; the blow connects."
+  },
+  {
+    "id": "combat.melee.008",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} drives {weapon} toward {target}; the attack finds its mark."
+  },
+  {
+    "id": "combat.melee.009",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} drives {weapon} toward {target}; the impact is unmistakable."
+  },
+  {
+    "id": "combat.melee.010",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} drives {weapon} toward {target}; the defense fails to stop the blow."
+  },
+  {
+    "id": "combat.melee.011",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "any",
+    "text": "{actor} strikes at {target}; the strike lands."
+  },
+  {
+    "id": "combat.melee.012",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} strikes at {target}; the blow connects."
+  },
+  {
+    "id": "combat.melee.013",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} strikes at {target}; the attack finds its mark."
+  },
+  {
+    "id": "combat.melee.014",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} strikes at {target}; the impact is unmistakable."
+  },
+  {
+    "id": "combat.melee.015",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} strikes at {target}; the defense fails to stop the blow."
+  },
+  {
+    "id": "combat.melee.016",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} finds an opening in {target_possessive} defense; the strike lands."
+  },
+  {
+    "id": "combat.melee.017",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} finds an opening in {target_possessive} defense; the blow connects."
+  },
+  {
+    "id": "combat.melee.018",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} finds an opening in {target_possessive} defense; the attack finds its mark."
+  },
+  {
+    "id": "combat.melee.019",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} finds an opening in {target_possessive} defense; the impact is unmistakable."
+  },
+  {
+    "id": "combat.melee.020",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} finds an opening in {target_possessive} defense; the defense fails to stop the blow."
+  },
+  {
+    "id": "combat.melee.021",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} delivers a measured blow with {weapon}; the strike lands."
+  },
+  {
+    "id": "combat.melee.022",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} delivers a measured blow with {weapon}; the blow connects."
+  },
+  {
+    "id": "combat.melee.023",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} delivers a measured blow with {weapon}; the attack finds its mark."
+  },
+  {
+    "id": "combat.melee.024",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} delivers a measured blow with {weapon}; the impact is unmistakable."
+  },
+  {
+    "id": "combat.melee.025",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "melee",
+    "text": "{actor} delivers a measured blow with {weapon}; the defense fails to stop the blow."
+  },
+  {
+    "id": "combat.melee.026",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "sword",
+    "text": "{actor} sweeps {weapon} across {target_possessive} defenses and lands a cut.",
+    "requires": {
+      "weapon": "longsword"
+    }
+  },
+  {
+    "id": "combat.melee.027",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "sword",
+    "text": "{actor} slips a sword strike past {target_possessive} guard."
+  },
+  {
+    "id": "combat.melee.028",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "sword",
+    "text": "The sword connects as {actor} presses the attack."
+  },
+  {
+    "id": "combat.melee.029",
+    "event": "attack",
+    "outcome": "hit",
+    "tag": "sword",
+    "text": "{actor} brings the blade around in a clean strike against {target}."
+  }
+]

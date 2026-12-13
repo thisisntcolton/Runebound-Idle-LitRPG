@@ -1,3 +1,4 @@
+import { combatHistory } from './tabletop.js';
 import { campaignOf } from '../data/campaigns.js';
 
 export function journalView(run, history, scenes, escape) {
@@ -12,7 +13,7 @@ export function journalView(run, history, scenes, escape) {
   return `<section class="story"><h1>Adventure journal</h1>${journalSummary(run, scenes, escape)}
     <h2>Discovered locations</h2><ul>${visited.map(id => `<li>${escape(scenes[id]?.title || id)}</li>`).join('')}</ul>
     <h2>Decisions and encounters</h2>${run.history.length ? `<ol>${run.history.map(entry =>
-      `<li><strong>${escape(scenes[entry.scene]?.title || entry.scene)}</strong> — ${escape(entry.choice)}${entry.check ? ` · ${escape(entry.check.name)}: ${entry.check.total}` : ''}</li>`
+      `<li><strong>${escape(scenes[entry.scene]?.title || entry.scene)}</strong> — ${escape(entry.choice)}${entry.check ? ` · ${escape(entry.check.name)}: ${entry.check.total}` : ''}${entry.combatLog?`<details><summary>Encounter history</summary><div class="log">${combatHistory(entry.combatLog,entry.narration,escape)}</div></details>`:(entry.narration||[entry.check?.narration]).filter(Boolean).map(receipt=>`<p><em>${escape(receipt.text)}</em></p>`).join('')}</li>`
     ).join('')}</ol>` : '<p>No decisions recorded yet.</p>'}</section>`;
 }
 
