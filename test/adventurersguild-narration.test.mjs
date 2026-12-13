@@ -15,7 +15,7 @@ const zero=()=>0;
 const high=()=>.99;
 
 test('foundation manifest covers all 213 IDs; invalid data and missing fallbacks are rejected',()=>{
-  assert.deepEqual(narrationLibrary.counts,[213]);
+  assert.deepEqual(narrationLibrary.counts,[213,1]);
   assert.throws(()=>compileNarration([pack([row,row])]),/duplicate/);
   assert.throws(()=>compileNarration([pack([{...row,id:'bad id'}])]),/ID/);
   assert.throws(()=>compileNarration([pack([{...row,text:'{actor} {damage}'}])]),/placeholder/);

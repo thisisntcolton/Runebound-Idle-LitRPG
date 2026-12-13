@@ -111,7 +111,7 @@ function takeDamage(battle,target,damage,critical,rng) {
   applyDamage(target,damage,critical,battle.log);
   if(wasConscious&&!target.side&&!target.hp&&!target.dead){
     describe(battle,rng,{event:'defeat',outcome:'unconscious',target:target.name,
-      targetRole:target.role,continues:!outcome(battle)});
+      targetId:target.id,targetRole:target.role,continues:!outcome(battle),metadata:{round:battle.round}});
   }
   if (!target.concentration) return;
   if (!conscious(target)) {
@@ -332,7 +332,7 @@ function cast(battle,actor,key,target,rng) {
     }
     battle.log.push(`${actor.name} casts ${spell.name}: ${target.name} recovers ${restored} HP.`);
     if(restored>0) describe(battle,rng,{event:'heal',outcome:'success',actor:actor.name,target:target.name,
-      actorRole:actor.role,targetRole:target.role,spell:narrationSlug(spell.name)});
+      actorId:actor.id,targetId:target.id,actorRole:actor.role,targetRole:target.role,spell:narrationSlug(spell.name),metadata:{round:battle.round,hpRestored:restored}});
   }else if(spell.auto){
     const damage=3+die(4,rng)+die(4,rng)+die(4,rng);
     battle.log.push(`${spell.name}: ${damage} force damage.`);

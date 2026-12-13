@@ -1,6 +1,6 @@
 # Dungeon Master narration packs (schema version 1)
 
-The foundation pack contains 213 entries. New packs register their JSON files and manifest in [index.js](./index.js). Packs do not need code changes in combat, dice, or adventure rules.
+The foundation pack contains 213 entries and retains this version 1 format. Its files are registered in [index.js](./index.js) and translated by the Guild adapter. For newly authored packs, use the [shared schema 2 and adapter contract](../../../shared/narrative/README.md). Packs do not need changes to combat, dice, or adventure rules.
 
 ## Manifest
 

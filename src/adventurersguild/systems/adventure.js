@@ -70,7 +70,8 @@ function resolveChoice(s,index,heroId,rng,committed){const r=s.run;if(!r||r.batt
       const social=['persuasion','deception','intimidation'].includes(c.skill);
       const retry=r.history.some(entry=>entry.scene===r.scene&&entry.choice===c.text&&entry.check);
       narrationContext={event:social?'social':'check',outcome:status,actor:h.name,
-        actorRole:h.id===s.heroes[0]?.id?'player':'companion',skill:narrationSlug(c.skill),retry};
+        actorId:h.id,actorRole:h.id===s.heroes[0]?.id?'player':'companion',skill:narrationSlug(c.skill),retry,
+        environment:{scene:r.scene},metadata:{contract:r.contract,total:check.total}};
     }
   }
   if(c.foes){r.battle=begin(s.party.map(id=>s.heroes.find(h=>h.id===id)).filter(Boolean),c.foes,next,s.clockMinutes,s.heroes[0]?.id);r.battle.time=time;r.battle.choice={flag:c.flag,heal:c.heal,text:c.text,scene:r.scene};return true;}if(c.flag)r.flags[c.flag]=true;if(c.heal)for(const h of s.heroes.filter(h=>s.party.includes(h.id)&&h.hp>0))setHP(h,hpOf(h)+Math.ceil(sheet(h).max*c.heal/100));r.hours+=time;advanceTime(s,time*60);r.history.push({scene:r.scene,choice:c.text,...(result?{check:result}:{})});enter(r,destination(r,next));
@@ -172,7 +173,7 @@ export function interact(state,id,casterId,rng=random) {
   }
   if(action.flag&&complete) run.flags[action.flag]=true;
   const narration=restored>0?narrate(state,{event:'heal',outcome:'success',actor:caster.name,target:'Pip',
-    actorRole:caster.id===state.heroes[0]?.id?'player':'companion',targetRole:'npc',spell:'cure-wounds'}):null;
+    actorId:caster.id,targetId:'pip',actorRole:caster.id===state.heroes[0]?.id?'player':'companion',targetRole:'npc',spell:'cure-wounds',environment:{scene:run.scene},metadata:{hpRestored:restored}}):null;
   if(narration){
     run.history.at(-1).narration=[narration];
     rng.describe?.(narration);
