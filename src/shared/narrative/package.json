@@ -1,0 +1,14 @@
+{
+  "name": "@idle-realms/narrative-engine",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./engine.js",
+    "./context": "./context.js",
+    "./entities": "./entities.js",
+    "./history": "./history.js",
+    "./language": "./language.js",
+    "./registry": "./registry.js"
+  }
+}

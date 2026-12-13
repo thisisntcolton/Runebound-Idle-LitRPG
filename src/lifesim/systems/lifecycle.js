@@ -1,3 +1,4 @@
+import { describeResolvedRisk } from './narration.js';
 import { startEncounter } from './dialogue.js';
 import {paths,netWorth,refreshAchievements} from './paths.js';
 import { initLife, finance, annualLife, seasonalFinance, financialRecovery, lifeOptions, syncChildren } from './life.js';
@@ -507,9 +508,10 @@ export function resolveChoice(choiceIdx) {
   const schoolBoost = (ev.id.includes('exam') || ev.id.includes('spelling')) && (c.progress?.school || 0) >= 2 ? 0.12 : 0;
 
   let outcome = choice;
+  let passed;
   if (choice.risk) {
     const effectiveChance = Math.max(0.05, Math.min(0.95, choice.risk.chance + p.riskBonus + schoolBoost));
-    const passed = Math.random() < effectiveChance;
+    passed = Math.random() < effectiveChance;
     outcome = passed ? choice.risk.pass : choice.risk.fail;
   }
 
@@ -548,7 +550,10 @@ export function resolveChoice(choiceIdx) {
   initLife(c); syncChildren(c);
   const netTone = (deltas.happiness || 0) + (deltas.health || 0) + ((deltas.money || 0) > 0 ? 4 : (deltas.money || 0) < -200 ? -4 : 0);
   const tone = netTone >= 4 ? 'good' : netTone <= -4 ? 'bad' : 'neutral';
-  if (outcome.log) addLog(outcome.log, tone);
+  if (outcome.log) {
+    const narration = describeResolvedRisk(ev, passed, c);
+    addLog(narration ? outcome.log + ' ' + narration.text : outcome.log, tone);
+  }
 
   if (c.stats.health <= 0) {
     finalizeDeath('Succumbed to critical injuries / poor health');

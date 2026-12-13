@@ -38,7 +38,8 @@ export function normalizeEvent(game,input) {
   if(input.tags!==undefined&&(!Array.isArray(input.tags)||input.tags.some(tag=>typeof tag!=='string'||!hierarchy.test(tag)))) {
     throw Error('Invalid narrative context tags');
   }
-  normalized.tags=new Set(input.tags||[]);
+  normalized.directTags=new Set(input.tags||[]);
+  normalized.tags=new Set(normalized.directTags);
   for(const tag of normalized.tags){
     const parent=tag.lastIndexOf('/');
     if(parent!==-1) normalized.tags.add(tag.slice(0,parent));

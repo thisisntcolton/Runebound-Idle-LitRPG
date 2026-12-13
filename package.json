@@ -11,6 +11,8 @@
     "dev": "vite",
     "dev:full": "vercel dev",
     "build": "vite build",
+    "narrative:preview": "node scripts/narrative-preview.mjs",
+    "narrative:bench": "node scripts/narrative-bench.mjs",
     "preview": "vite preview",
     "test:api": "node --import ./test/register.mjs test/api.test.mjs",
     "dev:server": "node --import ./test/register.mjs test/dev-server.mjs",

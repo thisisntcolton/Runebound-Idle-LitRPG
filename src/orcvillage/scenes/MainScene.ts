@@ -36,6 +36,7 @@ import {campaignNarratives,campaignOpening,campaignCompletion} from '../data-cam
 import {chronicleLore,unlockedLore,narrativeDiscoveries} from '../data-chronicle';
 import {riverhavenTopics} from '../data-riverhaven-dialogue';
 import {sideQuestRegistry,restoreSideQuests,acceptSideQuest,recordSideQuestEvent} from '../systems/SideQuests';
+import {describeGatherReaction} from '../systems/narration.js';
 import {authoredReactions,isAmbientReaction,takeAmbientReaction,queueReaction,restoreReactionState} from '../systems/NarrativeEvents';
 import {commitSaveTransaction,TransactionEffect} from '../systems/NarrativeTransaction';
 import {dialogues} from '../data-dialogue';
@@ -1678,7 +1679,7 @@ export class MainScene extends Phaser.Scene {
   if(this.menu||this.inCombat()||this.cast||this.deathOverlay||this.wild.pendingDeath||this.resting||this.player.gatheringBusy||this.held)return;
   const state=this.wild.narrativeEvents;if(!state?.pending?.length)return;
   const ambient=takeAmbientReaction(state,Date.now(),document.querySelector<HTMLInputElement>('#orc-ambient-commentary')?.checked!==false);
-  if(ambient){this.say(ambient.text);this.save();}
+  if(ambient){const receipt=describeGatherReaction(ambient);this.say(receipt?ambient.text+' '+receipt.text:ambient.text);this.save();}
   const pending=state.pending;if(!pending?.length||pending[0]===this.deferredReaction||isAmbientReaction(pending[0]))return;
   const reaction=authoredReactions.find(d=>d.id===pending[0]);if(!reaction){pending.shift();return;}
   const ui=this.responsive.openDialog('Gruk',()=>{this.deferredReaction=reaction.id;this.closeMenu();});this.menu=ui.token;ui.note(reaction.text);

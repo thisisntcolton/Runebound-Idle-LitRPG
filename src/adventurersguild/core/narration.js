@@ -1,4 +1,5 @@
 import {narrationPacks} from '../data/narration/index.js';
+import {guildEntities} from '../data/narration/entities.js';
 import {createNarrativeAdapter,createNarrativeMemory} from '../../shared/narrative/engine.js';
 import {assertFallbacks,createNarrativeRegistry} from '../../shared/narrative/registry.js';
 import {styleProfile} from '../../shared/narrative/language.js';
@@ -72,33 +73,25 @@ export function compileNarration(packs,{requireFallbacks=true}={}) {
 
 export const narrationLibrary=compileNarration(narrationPacks);
 export const narrationSlug=name=>name?.toLowerCase().replaceAll(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const weapons={
-  longsword:['a longsword','melee','sword'],rapier:['a rapier','melee','sword'],
-  shortsword:['a shortsword','melee','sword'],mace:['a mace','melee'],
-  dagger:['a dagger','melee'],quarterstaff:['a quarterstaff','melee'],
-  warhammer:['a warhammer','melee'],longbow:['a longbow','ranged','bow'],
-  shortbow:['a shortbow','ranged','bow'],
-};
-
 export function attackNarration(actor,target,outcome) {
   const weapon=narrationSlug(actor.weapon);
-  const known=Object.hasOwn(weapons,weapon)?weapons[weapon]:null;
+  const known=guildEntities.resolve(GAME,{profileId:weapon});
+  const creature=guildEntities.resolve(GAME,{profileId:narrationSlug(actor.kind)});
   const ordinaryMelee=actor.weapon==='Attack'&&actor.range<=5;
-  const wolfBite=actor.kind==='wolf'&&ordinaryMelee;
   return {
     event:'attack',outcome,actor:actor.name,target:target.name,actorId:actor.id,targetId:target.id,
     actorRole:actor.role,targetRole:target.role,creature:narrationSlug(actor.kind),targetKind:narrationSlug(target.kind),
-    weapon:known?weapon:undefined,weaponPhrase:known?.[0],
-    tags:wolfBite?['melee','wolf_bite']:ordinaryMelee?['melee']:known?.slice(1)||[],
+    weapon:known.phrase?weapon:undefined,weaponPhrase:known.phrase,
+    tags:ordinaryMelee?['melee',...(creature.standardMeleeTags||[])]:known.legacyTags||[],
   };
 }
 
 function adaptEvent(context) {
   return {
     type:context.event,outcome:context.outcome,
-    actor:{id:context.actorId,name:context.actor,role:context.actorRole,kind:context.creature},
+    actor:{id:context.actorId,name:context.actor,role:context.actorRole,profileId:context.creature,kind:context.creature},
     target:{id:context.targetId,name:context.target,role:context.targetRole,kind:context.targetKind},
-    action:{instrument:{id:context.weapon,phrase:context.weaponPhrase},skill:context.skill,spell:context.spell,rest:context.rest},
+    action:{instrument:{id:context.weapon,profileId:context.weapon,phrase:context.weaponPhrase},skill:context.skill,spell:context.spell,rest:context.rest},
     tags:context.tags?.map(tag=>tagPaths[tag]||tag),
     environment:{...context.environment,continues:context.continues},
     history:{...context.history,retry:context.retry},
@@ -106,9 +99,9 @@ function adaptEvent(context) {
   };
 }
 
-const adapter=createNarrativeAdapter({game:GAME,registry:narrationLibrary,adapt:adaptEvent,style:guildStyle});
-export function selectNarration(context,recent=[],random=Math.random,library=narrationLibrary) {
-  return createNarrativeAdapter({game:GAME,registry:library,adapt:adaptEvent,style:guildStyle,random}).select(context,recent);
+const adapter=createNarrativeAdapter({game:GAME,registry:narrationLibrary,entities:guildEntities,adapt:adaptEvent,style:guildStyle});
+export function selectNarration(context,recent=[],random,library=narrationLibrary) {
+  return createNarrativeAdapter({game:GAME,registry:library,entities:guildEntities,adapt:adaptEvent,style:guildStyle,random}).select(context,recent);
 }
 
 export function narrate(owner,context) {

@@ -29,6 +29,7 @@ export type Save = {
     draws: number;
     nextMatch: number;
     lastSeen?: number;
+    lastDuelNarration?: { id: string; event: string; outcome: string; text: string; eventId?: string };
     pending: PendingDuel | null;
 };
 export const fresh = (classId: ClassId = 'berserker'): Save => ({ version: 1, champion: { name: CLASSES[classId].title, classId, level: 1, weapon: 0, armor: 0, stance: 'balanced' }, xp: 0, gold: 0, wins: 0, losses: 0, draws: 0, nextMatch: 1, pending: null });

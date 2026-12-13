@@ -6,6 +6,7 @@ import { CombatAudio } from './audio.js';
 import { fresh, decode, SAVE_KEY, begin, settle, upgrade, opponent, REWARDS } from './progression.ts';
 import { ArenaRenderer } from './renderer.js';
 import { loadAssets } from './character-assets.js';
+import { describeDuel } from './narration.js';
 import { godsPitEnabled } from './preview.js';
 
 if (godsPitEnabled) mount();
@@ -124,6 +125,7 @@ function mount() {
     el('battleReport').hidden = true;
     el('battleReport').open = false;
     const profile = save ?? fresh(el('class').value);
+    if (typeof save?.lastDuelNarration?.text === 'string') showDuelNarration(save.lastDuelNarration.text);
     el('skills').textContent = CLASSES[profile.champion.classId].abilities.join(' · ');
     el('phase').textContent = readOnly ? 'Champion save unavailable' : save ? 'Ready for battle' : 'Create your champion to enter';
     current = new DuelV2(profile.champion, opponent(profile), 0).snapshot();
@@ -162,10 +164,22 @@ function mount() {
     if (log.children.length > 60) log.firstChild.remove();
     log.scrollTop = log.scrollHeight;
   }
+  function showDuelNarration(text) {
+    const log=el('log');
+    if(log.lastElementChild?.textContent===text) return;
+    const line=document.createElement('div');
+    line.textContent=text;
+    log.append(line);
+    if(log.children.length>60) log.firstChild.remove();
+    log.scrollTop=log.scrollHeight;
+  }
   function finish() {
     const before = save;
     const outcome = current.outcome;
     const next = settle(before, before.pending.seed, outcome);
+    if(next===before) return;
+    const narration=describeDuel(before.pending,outcome);
+    if(narration) next.lastDuelNarration=narration;
     if (!persist(next)) {
       el('phase').textContent = 'Reload to see your saved progress';
       return;
@@ -175,6 +189,7 @@ function mount() {
     const levelUp = next.champion.level > before.champion.level ? ` · Level ${next.champion.level}` : '';
     el('phase').textContent = `${result} · +${REWARDS[outcome].xp} XP · +${next.gold - before.gold} gold${levelUp}`;
     if (outcome === 'player') audio.play('victory');
+    if (narration) showDuelNarration(narration.text);
     showReport();
     updateControls();
   }

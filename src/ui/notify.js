@@ -4,9 +4,11 @@
 import { on } from '../core/events.js';
 import { state } from '../core/state.js';
 import { SKILLS } from '../data/skills.js';
+import { describeCharacterLevel } from '../systems/narration.js';
 import { getItem } from '../data/items.js';
 
 const MAX_LOG = 60;
+const safeNarration = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 
 function logEl() { return document.getElementById('system-log-messages'); }
 
@@ -50,7 +52,9 @@ export function initNotifications() {
   });
 
   on('char-level', ({ level }) => {
-    pushLog('sys', `[ SYSTEM ] Character Level ${level} — +1 stat point available`);
+    const narration=describeCharacterLevel(level);
+    const mechanics=`[ SYSTEM ] Character Level ${level} — +1 stat point available`;
+    pushLog('sys', narration?mechanics+' · '+safeNarration(narration.text):mechanics);
     popup('LEVEL UP', `🎖️ You are now <b>Character Lv. ${level}</b><br><span style="font-size:12px;color:var(--sys-blue)">+1 STAT POINT — open your Character Sheet</span>`, { ttl: 4.5 });
   });
 
