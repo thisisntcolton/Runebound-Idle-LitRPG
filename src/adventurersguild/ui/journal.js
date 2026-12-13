@@ -27,7 +27,8 @@ export function journalSummary(run, scenes, escape, sidebar = false) {
   const chapterIndex = campaign.chapters?.findIndex(entry => entry.title === chapter) ?? -1;
   const objectives = campaign.objectives?.filter(({flag}) => flag === 'mm_rescued' || chapterIndex >= 3 || run.flags[flag]);
   const clues = campaign.clues || (run.contract === 'ashmere' || !run.contract ? data : []);
-  const discoveries = clues.filter(([flag])=>run.flags[flag]).map(([,text])=>text);
+  const discoveries = [...clues.filter(([flag])=>run.flags[flag]).map(([,text])=>text),
+    ...Object.values(run.exploration?.entries||{})];
   if (run.scene==='mm_013'||run.history.some(entry=>entry.scene==='mm_013')) {
     discoveries.unshift('Elias’s overturned wagon was found on the forest road.');
   }

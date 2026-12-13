@@ -1,28 +1,430 @@
-import {spells,spellList,slots,slotMax} from '../core/spells.js';
-import {sheet,die,hpOf,random} from '../core/rules.js';
-export const mobs={merchant_harl:[8,13,3,4,1],merchant_scout:[6,12,3,4,1],wolf:[11,13,4,4,2],scout:[7,15,4,6,2],guard:[11,16,3,6,1],archer:[11,13,4,6,2],hound:[11,13,4,4,2],cultist:[9,12,3,6,1],shade:[16,12,4,6,2],warden:[32,15,4,8,2]};
-export function begin(heroes,foes,next){return {next,round:1,index:0,started:false,log:['Roll initiative!'],units:[...heroes.filter(h=>!h.dead&&h.hp>0).map((h,formation)=>{const t=sheet(h);return {id:h.id,formation,name:h.name,side:0,type:h.type,hp:hpOf(h),max:t.max,ac:t.ac,attack:t.attack,dice:t.dice,damage:t.damage,dex:t.m[1],weapon:t.weapon,success:0,fail:0,wind:!!h.wind,level:h.level,slots:slots(h),slotMax:slotMax(h),spells:spellList(h),saveMods:t.m.map((m,i)=>m+(t.saves.includes(i)?t.p:0)),spellMod:t.m[h.type==='Wizard'?3:4],pb:t.p,pos:0,speed:t.speed,move:t.speed,range:t.range};}),...foes.map((f,i)=>{const [hp,ac,attack,dice,damage]=mobs[f]||mobs.guard;return {id:'e'+i,name:({'merchant_harl':'Harl','merchant_scout':'Hired scout'})[f]||f+' '+(i+1),side:1,hp,max:hp,ac,attack,dice,damage,dex:2,saveMods:[0,2,0,0,0,0],weapon:'Attack',pos:15,move:30,range:5};})]};}
-export function outcome(b){if(!b.units.some(u=>u.side===1&&u.hp>0))return 'win';if(!b.units.some(u=>u.side===0&&u.hp>0))return 'loss';return null;}
-export function applyDamage(t,d,critical=false,log=[]){if(d<=0||t.dead)return;const before=t.hp;t.hp=Math.max(0,before-d);if(t.side===0&&t.hp===0){if(d-before>=t.max)t.dead=true;else if(before===0){t.stable=false;t.fail=(t.fail||0)+(critical?2:1);if(t.fail>=3)t.dead=true;}else{t.success=t.fail=0;t.stable=false;log.push(`${t.name} falls unconscious at 0 HP. Death saves begin on their next turn; healing can revive them.`);}}if(t.dead)log.push(`HERO SLAIN — ${t.name} draws their final breath.`);else if(t.side===1&&t.hp===0)log.push(`${t.name} is slain.`);}
-export function deathSave(a,r,log){r.label=a.name+" — death save";const d=die(20,r);if(d===20){a.hp=1;a.fail=a.success=0;a.stable=false;}else if(d===1)a.fail+=2;else if(d>=10)a.success++;else a.fail++;if(a.fail>=3)a.dead=true;if(a.success>=3){a.stable=true;a.success=a.fail=0;}log.push(`${a.name}: death save ${d} (${a.success} successes, ${a.fail} failures)${a.dead?' — HERO SLAIN':a.stable?' — stabilized at 0 HP':d===20?' — awakens with 1 HP':''}`);return d;}
+import {spells, spellList, slots, slotMax} from '../core/spells.js';
+import {sheet, die, d20, hpOf, random} from '../core/rules.js';
 
-function hit(b,a,t,r){r.label=a.name+" — attack";const x=die(20,r),y=t.dodge?Math.min(x,die(20,r)):x,ok=y===20||(y!==1&&y+a.attack>=t.ac),d=ok?(r.label=a.name+" — damage",Math.max(0,die(a.dice,r)+(y===20?die(a.dice,r):0)+a.damage)):0;applyDamage(t,d,y===20,b.log);b.log.push(`${a.name}: ${y} + ${a.attack} vs AC ${t.ac}: ${ok?`${d} damage${y===20?' (critical)':''}`:'miss'}.`);}
-function moveUnit(b, unit, destination, rng) {
-  if (!unit.disengage) {
-    for (const enemy of b.units) {
-      if (enemy.side === unit.side || enemy.hp <= 0 || enemy.reactionSpent ||
-        Math.abs(enemy.pos - unit.pos) > 5 || Math.abs(enemy.pos - destination) <= 5 ||
-        enemy.range > 5) continue;
-      enemy.reactionSpent = true;
-      b.log.push(enemy.name + ' makes an opportunity attack.');
-      hit(b, enemy, unit, rng);
-      if (!unit.hp) return false;
+export const mobs = {
+  merchant_harl:[8,13,3,4,1], merchant_scout:[6,12,3,4,1], wolf:[11,13,4,4,2],
+  scout:[7,15,4,6,2], guard:[11,16,3,6,1], archer:[11,13,4,6,2],
+  hound:[11,13,4,4,2], cultist:[9,12,3,6,1], shade:[16,12,4,6,2], warden:[32,15,4,8,2],
+};
+
+export const distance = (a,b) => Math.abs(a.pos-b.pos);
+const conscious = unit => unit.hp > 0 && !unit.dead && !unit.escaped;
+const adjacent = (a,b) => distance(a,b) <= 5;
+const enemy = (a,b) => a.side !== b.side;
+const nearbyThreat = (battle, actor) => battle.units.some(unit => enemy(actor,unit) && conscious(unit) && adjacent(actor,unit));
+const effectiveSpeed = unit => Math.max(0,(unit.speed ?? 30)-(unit.slows ? 10 : 0));
+export const armorClass = (battle, unit) => unit.ac +
+  (battle.units.some(caster => caster.concentration?.target === unit.id && conscious(caster)) ? 2 : 0);
+
+export function begin(heroes, foes, next, clockMinutes=0) {
+  const allies = heroes.filter(h => !h.dead && h.hp>0).map((hero,formation) => {
+    const t = sheet(hero);
+    return {
+      id:hero.id, formation, name:hero.name, side:0, type:hero.type, hp:hpOf(hero), max:t.max,
+      tempHP:hero.tempUntil>clockMinutes*60?hero.tempHP||0:0,tempUntil:hero.tempUntil||0,
+      ac:t.ac, attack:t.attack, dice:t.dice, damage:t.damage, dex:t.m[1], weapon:t.weapon,
+      success:0, fail:0, wind:!!hero.wind, surge:!!hero.surge, level:hero.level,
+      slots:slots(hero), slotMax:slotMax(hero), spells:spellList(hero),
+      saveMods:t.m.map((value,i)=>value+(t.saves.includes(i)?t.p:0)),
+      medicine:t.m[4]+(t.trained.includes('medicine')?t.p:0),
+      spellMod:t.m[hero.type==='Wizard'?3:4], pb:t.p, pos:0, speed:t.speed, move:t.speed, range:t.range,
+      armorUntrained:t.armorUntrained,
+    };
+  });
+  const enemies = foes.map((kind,i)=>{
+    const [hp,ac,attack,dice,damage] = mobs[kind] || mobs.guard;
+    const profile = kind==='archer'?'ranged':kind==='guard'?'defensive':kind==='scout'?'skirmish':'melee';
+    return {id:'e'+i,name:({merchant_harl:'Harl',merchant_scout:'Hired scout'})[kind]||kind+' '+(i+1),
+      kind, side:1,hp,max:hp,ac,attack,dice,damage,dex:2,saveMods:[0,2,0,0,0,0],
+      profile,weapon:profile==='ranged'?'Shortbow':'Attack',pos:15,speed:30,move:30,
+      range:profile==='ranged'?80:5};
+  });
+  return {next,clockSeconds:clockMinutes*60,round:1,index:0,turnNumber:0,started:false,log:['Roll initiative!'],units:[...allies,...enemies]};
+}
+
+export function outcome(battle) {
+  if (!battle.units.some(unit=>unit.side===1&&conscious(unit))) return 'win';
+  if (!battle.units.some(unit=>unit.side===0&&conscious(unit))) return 'loss';
+  return null;
+}
+
+export function applyDamage(target, damage, critical=false, log=[]) {
+  if (damage<=0 || target.dead) return;
+  const absorbed = Math.min(damage,target.tempHP||0);
+  if (absorbed) {
+    target.tempHP -= absorbed;
+    damage -= absorbed;
+    log.push(`${target.name} absorbs ${absorbed} damage with temporary HP.`);
+  }
+  if (!damage) return;
+  const before = target.hp;
+  target.hp = Math.max(0,before-damage);
+  if (target.side===0 && target.hp===0) {
+    if (damage-before>=target.max) target.dead=true;
+    else if (!before) {
+      target.stable=false;
+      target.fail=(target.fail||0)+(critical?2:1);
+      if (target.fail>=3) target.dead=true;
+    } else {
+      target.success=target.fail=0;
+      target.stable=false;
+      log.push(`${target.name} falls unconscious at 0 HP. Healing can revive them.`);
     }
   }
-  unit.move -= Math.abs(destination - unit.pos);
-  unit.pos = destination;
+  if (target.dead) log.push(`${target.name} has died.`);
+  else if (target.side===1 && target.hp===0) log.push(`${target.name} is defeated.`);
+}
+
+export function deathSave(unit,rng,log) {
+  rng.label = unit.name+' — death save';
+  const roll = die(20,rng);
+  unit.success ??= 0;
+  unit.fail ??= 0;
+  if (roll===20) {
+    unit.hp=1;
+    unit.success=unit.fail=0;
+    unit.stable=false;
+  } else if (roll===1) unit.fail+=2;
+  else if (roll>=10) unit.success++;
+  else unit.fail++;
+  if (unit.fail>=3) unit.dead=true;
+  if (unit.success>=3) {
+    unit.stable=true;
+    unit.success=unit.fail=0;
+  }
+  log.push(`${unit.name}: death save ${roll} — ${unit.dead?'died':unit.stable?'stable at 0 HP':roll===20?'awakens with 1 HP':unit.success+' successes, '+unit.fail+' failures'}.`);
+  return roll;
+}
+
+function takeDamage(battle,target,damage,critical,rng) {
+  applyDamage(target,damage,critical,battle.log);
+  if (!target.concentration) return;
+  if (!conscious(target)) {
+    delete target.concentration;
+    battle.log.push(target.name+' loses concentration while unconscious.');
+  } else if (damage>0) {
+    rng.label=target.name+' — concentration';
+    const dc=Math.max(10,Math.floor(damage/2));
+    const roll=die(20,rng), modifier=target.saveMods?.[2] ?? 0;
+    const keeps=roll+modifier>=dc;
+    if (!keeps) delete target.concentration;
+    battle.log.push(`${target.name}: concentration ${roll} + ${modifier} vs DC ${dc} — ${keeps?'maintained':'lost'}.`);
+  }
+}
+
+function attackRange(actor) {
+  if (actor.weapon==='Longbow') return 600;
+  if (actor.weapon==='Shortbow') return 320;
+  return actor.range || 5;
+}
+
+function attackRoll(battle,actor,target,rng,{ranged,longRange=false}={}) {
+  const helper=battle.units.find(unit=>unit.help?.ally===actor.id&&unit.help.target===target.id);
+  const advantage=!!helper || !target.hp || !!target.guided;
+  const disadvantage=(target.dodge&&conscious(target)&&effectiveSpeed(target)>0)
+    || (ranged && (longRange || nearbyThreat(battle,actor) || (!target.hp&&!adjacent(actor,target))))
+    || actor.armorUntrained;
+  if (helper) delete helper.help;
+  delete target.guided;
+  return d20(rng, advantage, disadvantage);
+}
+
+function hit(battle,actor,target,rng) {
+  const ranged=actor.range>5;
+  rng.label=actor.name+' — attack';
+  const {roll,dice,edge}=attackRoll(battle,actor,target,rng,{
+    ranged,longRange:distance(actor,target)>actor.range,
+  });
+  const ac=armorClass(battle,target);
+  const hit=roll===20 || roll!==1&&roll+actor.attack>=ac;
+  const critical=hit && (roll===20 || (!target.hp&&adjacent(actor,target)));
+  let damage=0;
+  if (hit) {
+    rng.label=actor.name+' — damage';
+    const multiplier=critical?2:1;
+    damage=actor.damage;
+    if(actor.dice)for(let i=0;i<multiplier;i++) damage+=die(actor.dice,rng);
+    const finesseOrRanged=['Rapier','Shortsword','Dagger','Longbow','Shortbow'].includes(actor.weapon);
+    const ally=battle.units.some(unit=>unit!==actor&&unit.side===actor.side&&conscious(unit)&&adjacent(unit,target));
+    const sneak=actor.type==='Rogue'&&finesseOrRanged&&actor.sneakTurn!==battle.turnNumber&&edge!=='disadvantage'&&(edge==='advantage'||ally);
+    if(sneak) {
+      actor.sneakTurn=battle.turnNumber;
+      for(let i=0;i<multiplier*Math.ceil(actor.level/2);i++) damage+=die(6,rng);
+      battle.log.push(actor.name+' applies Sneak Attack.');
+    }
+    damage=Math.max(0,damage);
+  }
+  battle.log.push(`${actor.name} attacks ${target.name}: ${dice.join('/')} ${edge?'('+edge+', kept '+roll+') ':''}+ ${actor.attack} = ${roll+actor.attack} vs AC ${ac} — ${hit?damage+' damage'+(critical?' (critical)':''):'miss'}.`);
+  if(hit) takeDamage(battle,target,damage,critical,rng);
+}
+
+function reactionReady(unit) {
+  return conscious(unit)&&!unit.reactionSpent&&!unit.reactionBlocked;
+}
+
+export function movementRisk(battle, mover, destination) {
+  if(mover.disengage) return [];
+  return battle.units.filter(unit=>enemy(mover,unit)&&reactionReady(unit)&&unit.range<=5
+    && adjacent(mover,unit)&&Math.abs(unit.pos-destination)>5);
+}
+
+function moveUnit(battle, unit, destination, rng, {forced=false}={}) {
+  if (!forced) {
+    for (const attacker of movementRisk(battle,unit,destination)) {
+      attacker.reactionSpent=true;
+      battle.log.push(attacker.name+' makes an opportunity attack.');
+      hit(battle,attacker,unit,rng);
+      if(!conscious(unit)) return false;
+    }
+    unit.move-=Math.abs(destination-unit.pos);
+  }
+  const origin=unit.pos;
+  unit.pos=destination;
+  for(const watcher of battle.units){
+    if(!watcher.readyStrike||!enemy(watcher,unit)||!reactionReady(watcher)||
+      Math.abs(watcher.pos-origin)<=5||!adjacent(watcher,unit)||!conscious(unit)) continue;
+    watcher.reactionSpent=true;
+    delete watcher.readyStrike;
+    battle.log.push(watcher.name+' uses their readied strike.');
+    hit(battle,watcher,unit,rng);
+  }
+  return conscious(unit);
+}
+
+function resetTurn(battle) {
+  const actor=battle.units[battle.index];
+  battle.action=false;
+  battle.bonus=false;
+  battle.bonusSpell=false;
+  battle.leveledSpell=false;
+  battle.turnNumber=(battle.turnNumber||0)+1;
+  actor.dodge=false;
+  actor.disengage=false;
+  actor.reactionSpent=false;
+  actor.move=effectiveSpeed(actor);
+  delete actor.help;
+  delete actor.reactionBlocked;
+  delete actor.readyStrike;
+  for(const unit of battle.units){
+    if(unit.slows===actor.id) delete unit.slows;
+  }
+  if(actor.tempUntil<=(battle.clockSeconds||0)+(battle.round-1)*6) actor.tempHP=0;
+  if(actor.concentration?.untilRound<=battle.round) delete actor.concentration;
+}
+
+function advance(battle) {
+  const previous=battle.units[battle.index];
+  for(const unit of battle.units){
+    if(unit.guided===previous.id&&unit.guidedUntil<=battle.round) delete unit.guided;
+  }
+  battle.index++;
+  if(battle.index>=battle.units.length){
+    battle.index=0;
+    battle.round++;
+  }
+  resetTurn(battle);
+}
+
+function enemyTurn(battle,actor,rng) {
+  const targets=battle.units.filter(unit=>enemy(actor,unit)&&conscious(unit));
+  const target=targets.sort((a,b)=>actor.profile==='ranged'?distance(actor,a)-distance(actor,b):(a.formation??0)-(b.formation??0))[0];
+  if(!target) return;
+  if(actor.profile==='skirmish'&&actor.hp<=2&&battle.units.some(unit=>unit!==actor&&unit.side===actor.side&&conscious(unit))){
+    actor.disengage=true;
+    actor.escaped=true;
+    battle.log.push(actor.name+' withdraws while their allies hold the line.');
+    return;
+  }
+  if(actor.profile==='ranged'&&nearbyThreat(battle,actor)&&actor.move>=5) {
+    actor.disengage=true;
+    const direction=Math.sign(actor.pos-target.pos)||1;
+    moveUnit(battle,actor,actor.pos+direction*Math.min(15,actor.move),rng);
+    battle.log.push(actor.name+' disengages to open distance for their bow.');
+    return;
+  }
+  if(actor.profile==='defensive'&&actor.hp<actor.max/2&&battle.units.some(unit=>unit!==actor&&unit.side===actor.side&&unit.hp>=actor.hp&&conscious(unit))){
+    actor.dodge=true;
+    battle.log.push(actor.name+' takes Dodge while a healthier ally presses the attack.');
+    return;
+  }
+  const delta=target.pos-actor.pos;
+  const travel=Math.min(actor.move,Math.max(0,Math.abs(delta)-actor.range));
+  if(travel) moveUnit(battle,actor,actor.pos+Math.sign(delta)*travel,rng);
+  if(conscious(actor)&&distance(actor,target)<=attackRange(actor)) hit(battle,actor,target,rng);
+}
+
+function pump(battle,rng) {
+  while(!outcome(battle)){
+    const actor=battle.units[battle.index];
+    if(actor.side===0){
+      if(conscious(actor)) return;
+      if(!actor.dead&&!actor.stable){
+        deathSave(actor,rng,battle.log);
+        if(conscious(actor)) return;
+      }
+    }else if(conscious(actor)) enemyTurn(battle,actor,rng);
+    advance(battle);
+  }
+}
+
+function spellTarget(spell,actor,target) {
+  if(!target||target.dead||target.escaped) return false;
+  if(spell.tempHP) return target===actor;
+  return spell.heal||spell.concentration ? actor.side===target.side : enemy(actor,target)&&conscious(target);
+}
+
+export function castReason(battle,actor,key,target) {
+  const spell=spells[key];
+  if(!spell||spell.reference||spell.exploration||!actor.spells?.includes(key)) return 'Not prepared';
+  if(actor.armorUntrained) return 'Armor or shield proficiency required';
+  if(!spellTarget(spell,actor,target)) return 'Invalid target';
+  if(distance(actor,target)>spell.range) return 'Out of range';
+  if(spell.bonus?battle.bonus:battle.action) return spell.bonus?'Bonus action spent':'Action spent';
+  if(spell.level&&!actor.slots) return 'No spell slots';
+  if(battle.bonusSpell&&spell.level || spell.bonus&&battle.leveledSpell) return 'Bonus-action spell rule: only an action cantrip can accompany it';
+  return '';
+}
+
+function cast(battle,actor,key,target,rng) {
+  if(castReason(battle,actor,key,target)) return false;
+  const spell=spells[key];
+  rng.label=actor.name+' — '+spell.name;
+  if(spell.level) actor.slots--;
+  if(spell.bonus) {
+    battle.bonus=true;
+    battle.bonusSpell=true;
+  }else battle.action=true;
+  if(spell.level) battle.leveledSpell=true;
+
+  if(spell.tempHP) {
+    const amount=die(4,rng)+4;
+    if(amount>=(actor.tempHP||0)){
+      actor.tempHP=amount;
+      actor.tempUntil=(battle.clockSeconds||0)+(battle.round-1)*6+3600;
+    }
+    battle.log.push(actor.name+' uses False Life: '+actor.tempHP+' temporary HP (temporary HP do not add together).');
+  }else if(spell.concentration) {
+    actor.concentration={spell:key,target:target.id,untilRound:battle.round+10};
+    battle.log.push(`${actor.name} casts ${spell.name} on ${target.name}: +2 AC while concentration lasts (up to 1 minute).`);
+  }else if(spell.heal){
+    const amount=Math.max(0,die(spell.dice,rng)+actor.spellMod);
+    const restored=Math.min(target.max-target.hp,amount);
+    target.hp+=restored;
+    if(restored>0){
+      target.stable=false;
+      target.success=target.fail=0;
+    }
+    battle.log.push(`${actor.name} casts ${spell.name}: ${target.name} recovers ${restored} HP.`);
+  }else if(spell.auto){
+    const damage=3+die(4,rng)+die(4,rng)+die(4,rng);
+    battle.log.push(`${spell.name}: ${damage} force damage.`);
+    takeDamage(battle,target,damage,false,rng);
+  }else if(spell.save!==undefined){
+    const {roll,dice}=d20(rng,target.dodge&&spell.save===1&&effectiveSpeed(target)>0);
+    const modifier=target.saveMods?.[spell.save]??0;
+    const dc=8+actor.pb+actor.spellMod;
+    const saved=roll+modifier>=dc;
+    let damage=0;
+    if(!saved||spell.half) for(let i=0;i<(spell.count||1);i++) damage+=die(spell.dice,rng);
+    if(saved) damage=Math.floor(damage/2);
+    battle.log.push(`${spell.name}: ${target.name} ${['STR','DEX','CON','INT','WIS','CHA'][spell.save]} save ${dice.join('/')} + ${modifier} = ${roll+modifier} vs DC ${dc} — ${saved?'success':'failure'}, ${damage} damage.`);
+    takeDamage(battle,target,damage,false,rng);
+    if(key==='thunder'&&!saved&&conscious(target)) moveUnit(battle,target,target.pos+10*(Math.sign(target.pos-actor.pos)||1),rng,{forced:true});
+  }else{
+    const {roll,dice,edge}=attackRoll(battle,actor,target,rng,{ranged:spell.range>5});
+    const modifier=actor.pb+actor.spellMod, ac=armorClass(battle,target);
+    const hit=roll===20||roll!==1&&roll+modifier>=ac;
+    let damage=0;
+    if(hit) for(let i=0;i<(spell.count||1)*(roll===20?2:1);i++) damage+=die(spell.dice,rng);
+    battle.log.push(`${spell.name}: ${dice.join('/')} ${edge?'('+edge+', kept '+roll+') ':''}+ ${modifier} = ${roll+modifier} vs AC ${ac} — ${hit?damage+' damage':'miss'}.`);
+    takeDamage(battle,target,damage,roll===20,rng);
+    if(hit&&key==='shocking') target.reactionBlocked=true;
+    if(hit&&key==='ray') target.slows=actor.id;
+    if(hit&&key==='bolt'){target.guided=actor.id;target.guidedUntil=battle.round+1;}
+  }
   return true;
 }
-function advance(b,r){b.index++;if(b.index>=b.units.length){b.index=0;b.round++;}b.action=false;b.bonus=false;b.bonusSpell=false;b.leveledSpell=false;const a=b.units[b.index];a.dodge=false;a.move=a.speed||30;a.disengage=false;a.reactionSpent=false;}
-function pump(b,r){for(let i=0;i<100&&!outcome(b);i++){const a=b.units[b.index];if(a.side===0&&a.hp>0&&!a.dead)return;if(a.side===0&&!a.dead&&!a.stable){deathSave(a,r,b.log);if(a.hp>0)return;}else if(a.side===1&&a.hp>0){const t=b.units.filter(u=>u.side===0&&u.hp>0).sort((x,y)=>(x.formation??0)-(y.formation??0))[0];if(t){const delta=t.pos-a.pos;moveUnit(b,a,a.pos+Math.sign(delta)*Math.min(a.move,Math.max(0,Math.abs(delta)-a.range)),r);if(a.hp>0&&Math.abs(a.pos-t.pos)<=a.range)hit(b,a,t,r);}}advance(b,r);}}
-export function turn(b,action,target,r=random){if(outcome(b))return false;if(action==='initiative'&&!b.started){for(const u of b.units){r.label=u.name+" — initiative";u.initiative=die(20,r)+u.dex;b.log.push(`${u.name}: initiative ${u.initiative}`);}b.units.sort((a,c)=>c.initiative-a.initiative);b.started=true;for(const u of b.units){u.pos??=u.side?15:0;u.move??=30;}pump(b,r);return true;}if(!b.started)return false;const a=b.units[b.index];if(a.side||!a.hp)return false;if(action==='attack'&&!b.action){const t=b.units.find(u=>u.id===target&&u.side===1&&u.hp>0);if(!t||Math.abs((a.pos||0)-(t.pos||0))>(a.range||5))return false;hit(b,a,t,r);b.action=true;}else if(action.startsWith('spell-')){const k=action.slice(6),p=spells[k],t=b.units.find(u=>u.id==target);if(!p||p.reference||!a.spells?.includes(k)||!t||t.dead||(p.heal?t.side!==0:t.side!==1||!t.hp)||Math.abs((a.pos||0)-(t.pos||0))>p.range||(p.bonus?b.bonus:b.action)||(p.level&&!(a.slots>=1))||(b.bonusSpell&&p.level)||(p.bonus&&b.leveledSpell))return false;r.label=a.name+" — "+p.name;if(p.level)a.slots--;if(p.bonus){b.bonus=true;b.bonusSpell=true;}else b.action=true;if(p.level)b.leveledSpell=true;if(p.heal){const n=Math.max(1,die(p.dice,r)+a.spellMod);t.hp=Math.min(t.max,t.hp+n);t.stable=false;t.success=t.fail=0;b.log.push(`${a.name} casts ${p.name}: heals ${n}.`);}else if(p.auto){const n=3+die(4,r)+die(4,r)+die(4,r);applyDamage(t,n,false,b.log);b.log.push(`${p.name}: ${n} force damage.`);}else if(p.save!==undefined){const first=die(20,r),raw=t.dodge&&p.save===1?Math.max(first,die(20,r)):first,saveMod=t.saveMods?.[p.save]??(p.save===1?t.dex:0),roll=raw+saveMod,dc=8+a.pb+a.spellMod;let n=0;if(roll<dc||p.half){for(let i=0;i<(p.count||1);i++)n+=die(p.dice,r);if(roll>=dc)n=Math.floor(n/2);}applyDamage(t,n,false,b.log);b.log.push(`${p.name}: target ${["STR","DEX","CON","INT","WIS","CHA"][p.save]} save ${raw} + ${saveMod} = ${roll} vs DC ${dc} — ${roll>=dc?"success":"failure"}, ${n} damage. Saving throw spells do not critically hit.`);}else{const first=die(20,r),roll=t.dodge?Math.min(first,die(20,r)):first,ok=roll===20||roll!==1&&roll+a.pb+a.spellMod>=t.ac;let n=0;if(ok)for(let i=0;i<(p.count||1)*(roll===20?2:1);i++)n+=die(p.dice,r);applyDamage(t,n,roll===20,b.log);b.log.push(`${p.name}: ${roll}+${a.pb+a.spellMod} vs AC ${t.ac}, ${n} damage${roll===20?" (critical hit)":""}.`);}}else if(action==='move'){const t=b.units.find(u=>u.id==target);if(!t||!a.move)return false;const delta=(t.pos||0)-(a.pos||0),n=Math.min(a.move,Math.max(0,Math.abs(delta)-5));if(!n)return false;if(moveUnit(b,a,(a.pos||0)+Math.sign(delta)*n,r))b.log.push(`${a.name} moves ${n} ft.`);else{advance(b,r);pump(b,r);}}else if(action==='away'&&a.move>=5){const foe=b.units.find(u=>u.side&&u.hp>0);const direction=Math.sign(a.pos-foe.pos)||-1;if(!moveUnit(b,a,a.pos+direction*5,r)){advance(b,r);pump(b,r);}}else if(action==='dash'&&!b.action){a.move+=a.speed||30;b.action=true;}else if(action==='disengage'&&!b.action){a.disengage=true;b.action=true;}else if(action==='dodge'&&!b.action){a.dodge=true;b.action=true;b.log.push(`${a.name} takes Dodge.`);}else if(action==='wind'&&a.type==='Fighter'&&!a.wind&&!b.bonus){r.label=a.name+" — Second Wind";a.hp=Math.min(a.max,a.hp+die(10,r)+(a.level||1));a.wind=true;b.bonus=true;b.log.push(`${a.name} uses Second Wind.`);}else if(action==='end'){advance(b,r);pump(b,r);}else return false;return true;}
+
+export function eligibleHelp(battle,actor) {
+  return battle.units.some(unit=>unit!==actor&&unit.side===actor.side&&conscious(unit)) &&
+    battle.units.some(unit=>enemy(actor,unit)&&conscious(unit)&&adjacent(actor,unit));
+}
+
+export function turn(battle,action,target,rng=random) {
+  if(outcome(battle)) return false;
+  if(action==='initiative'&&!battle.started) {
+    for(const unit of battle.units){
+      rng.label=unit.name+' — initiative';
+      const {roll,dice}=d20(rng,false,!!unit.armorUntrained);
+      unit.initiative=roll+unit.dex;
+      battle.log.push(`${unit.name}: initiative ${dice.join('/')} + ${unit.dex} = ${unit.initiative}.`);
+    }
+    battle.units.sort((a,b)=>b.initiative-a.initiative);
+    battle.started=true;
+    resetTurn(battle);
+    pump(battle,rng);
+    return true;
+  }
+  const actor=battle.units[battle.index];
+  battle.turnNumber??=0;
+  if(!battle.started||actor.side||!conscious(actor)) return false;
+  const unit=battle.units.find(unit=>String(unit.id)===String(target));
+
+  if(action.startsWith('spell-')) return cast(battle,actor,action.slice(6),unit,rng);
+  if(action==='attack'&&!battle.action&&unit&&enemy(actor,unit)&&conscious(unit)&&distance(actor,unit)<=attackRange(actor)){
+    battle.action=true;
+    hit(battle,actor,unit,rng);
+  }else if(action==='wind'&&actor.type==='Fighter'&&!actor.wind&&!battle.bonus){
+    rng.label=actor.name+' — Second Wind';
+    actor.hp=Math.min(actor.max,actor.hp+die(10,rng)+actor.level);
+    actor.wind=true;
+    battle.bonus=true;
+    battle.log.push(actor.name+' uses Second Wind.');
+  }else if(action==='surge'&&actor.type==='Fighter'&&actor.level>=2&&!actor.surge&&battle.action){
+    actor.surge=true;
+    battle.action=false;
+    battle.log.push(actor.name+' uses Action Surge to gain one additional action.');
+  }else if(action==='end'){
+    advance(battle);
+    pump(battle,rng);
+  }else if(action==='move'||action==='away'){
+    const foe=battle.units.find(unit=>unit.side&&conscious(unit));
+    if(action==='move'&&(!unit||!conscious(unit)||unit===actor)) return false;
+    const delta=action==='away'?actor.pos-foe.pos:unit.pos-actor.pos;
+    const travel=action==='away'?5:Math.min(actor.move,Math.max(0,Math.abs(delta)-5));
+    if(!travel||travel>actor.move) return false;
+    if(moveUnit(battle,actor,actor.pos+(Math.sign(delta)||(action==='away'?-1:1))*travel,rng)){
+      battle.log.push(`${actor.name} moves ${travel} ft.`);
+    }else{
+      advance(battle);
+      pump(battle,rng);
+    }
+  }else{
+    const cunning=action.startsWith('cunning-');
+    const kind=cunning?action.slice(8):action;
+    if(cunning){
+      if(actor.type!=='Rogue'||actor.level<2||battle.bonus||!['dash','disengage'].includes(kind)) return false;
+    }else if(battle.action) return false;
+    if(kind==='dash') actor.move+=effectiveSpeed(actor);
+    else if(kind==='disengage') actor.disengage=true;
+    else if(kind==='dodge') actor.dodge=true;
+    else if(kind==='ready'&&actor.range<=5&&reactionReady(actor)) actor.readyStrike=true;
+    else if(kind==='help'&&unit&&unit!==actor&&unit.side===actor.side&&conscious(unit)){
+      const near=battle.units.find(candidate=>enemy(actor,candidate)&&conscious(candidate)&&adjacent(actor,candidate));
+      if(!near) return false;
+      actor.help={ally:unit.id,target:near.id};
+      battle.log.push(`${actor.name} distracts ${near.name}; ${unit.name} has advantage on their next attack against that foe before ${actor.name} acts again.`);
+    }else if(kind==='stabilize'&&unit&&!enemy(actor,unit)&&!unit.hp&&!unit.dead&&!unit.stable&&adjacent(actor,unit)){
+      rng.label=actor.name+' — stabilize';
+      const total=die(20,rng)+(actor.medicine||0);
+      if(total>=10){unit.stable=true;unit.success=unit.fail=0;}
+      battle.log.push(`${actor.name}: Medicine ${total} vs DC 10 — ${total>=10?unit.name+' is stable':unit.name+' remains unstable'}.`);
+    }else return false;
+    if(cunning) battle.bonus=true;
+    else battle.action=true;
+    if(['dash','disengage','dodge','ready'].includes(kind)) battle.log.push(`${actor.name} uses ${kind}.`);
+  }
+  return true;
+}
+
+export {attackRange};

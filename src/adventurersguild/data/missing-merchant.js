@@ -103,7 +103,7 @@ add(89,
   check('Work out the hinge mechanism as a Wizard', 'investigation', 12, 93, 94, {requiresClass: 'Wizard', edge: 'advantage'}),
   choice('Take the service stair instead', 95));
 add(96, choice('Pass the gate now that Harl is gone', 101, {requires: fact('harl_defeated')}));
-add(98, check('Ease the lock with a Rogue’s practiced hand', 'sleight of hand', 12, 106, 107, {requiresClass: 'Rogue', edge: 'advantage'}));
+add(98, check('Ease the lock with a Rogue’s practiced hand', 'sleight of hand', 12, 106, 107, {requiresClass: 'Rogue', requiresTool:'thieves-tools', edge: 'advantage'}));
 add(106, choice('Escort Elias to the escape passage', 120, {requires: fact('rescued')}));
 add(109, choice('Take the stairs now that the scout is gone', 115, {requires: fact('scout_defeated')}));
 add(113, choice('Free Elias and take the duplicate page', 112, {unless: fact('rescued'), flag: fact('duplicate_page')}));

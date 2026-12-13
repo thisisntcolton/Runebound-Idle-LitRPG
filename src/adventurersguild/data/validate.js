@@ -5,7 +5,7 @@ import { skills5 } from '../core/rules.js';
 import { mobs } from '../systems/turns.js';
 
 const choiceFields = new Set(['text', 'next', 'time', 'skill', 'ability', 'save', 'edge',
-  'outcomes', 'foes', 'flag', 'requires', 'requiresItem', 'requiresClass', 'heal', 'unless']);
+  'outcomes', 'foes', 'flag', 'requires', 'requiresItem', 'requiresClass', 'requiresTool', 'heal', 'unless']);
 
 export function validateContent(registry = campaigns, library = scenes) {
   const errors = [];
