@@ -99,15 +99,15 @@
 .ag-masthead, .ag-character { position: relative; }
 .ag-masthead::after, .ag-character::after {
   content: ''; position: absolute; width: 41px; height: 29px; right: 2px; top: 2px;
-  background: url('/assets/adventurers-guild/decor/corner.png') right top / contain no-repeat;
+  background: url('/assets/adventurers-guild/illustrated/ornaments/corner-right.png') right top / contain no-repeat;
   mix-blend-mode: screen; opacity: .78; pointer-events: none;
 }
 .ag-game .ag-scene { padding: 0; overflow: hidden; background: #17100d; }
 .ag-scene-art { overflow: hidden; border-bottom: 1px solid #6e482d; }
 .ag-scene-art img { display: block; }
 .wide-art img { width: 100%; aspect-ratio: 666/279; object-fit: cover; }
-.vignette { display: grid; place-items: center; min-height: 110px; padding: 13px; background: radial-gradient(ellipse, #4d2d15, #150e0a 72%); }
-.vignette img { max-width: 100%; max-height: 165px; object-fit: contain; border: 1px solid #a77740; border-radius: 5px; }
+.vignette { display: grid; place-items: center; min-height: 164px; padding: 13px; background: radial-gradient(ellipse, #4d2d15, #150e0a 72%); }
+.vignette img { max-width: 100%; max-height: 136px; object-fit: contain; border: 1px solid #a77740; border-radius: 5px; }
 .ag-game .ag-paper {
   color: var(--ink);
   background: radial-gradient(ellipse at 48% 40%, #fff0d3ed 0%, #f8dfb1dd 66%, #cc9c5ac7 100%),
@@ -147,21 +147,75 @@
 .ag-journal p,.ag-journal li { line-height: 1.37; margin-block: 5px; overflow-wrap: anywhere; }
 .ag-journal ul { padding-left: 1.2em; }
 .ag-journal ul:first-of-type { list-style-type: '◈  '; }
-.ag-journal .journal-seal { clip-path: polygon(50% 2%,73% 6%,92% 17%,98% 32%,94% 49%,83% 58%,98% 91%,74% 85%,67% 98%,49% 68%,22% 97%,13% 82%,1% 79%,17% 57%,4% 46%,1% 32%,9% 17%,28% 8%); display: block; margin: 15px 0 0 auto; object-fit: contain; width: min(75px,42%); height: auto; }
+.ag-journal .journal-seal { clip-path: ellipse(48% 48%); display: block; margin: 15px 0 0 auto; object-fit: contain; width: min(75px,42%); height: auto; }
 .ag-tabletop { grid-area: table; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 8px; padding: 8px; }
 .ag-dice-tray {
   display: flex; justify-content: space-evenly; align-items: center; padding: 4px 8px;
   border: 1px solid #87552b; border-radius: 12px; background: radial-gradient(ellipse at bottom,#8552226b,#0e0b0b 70%);
 }
-.ag-dice-tray .ag-icon { clip-path: inset(13% 1px 1px round 6px); width: clamp(28px,4.1vw,67px); height: auto; }
+.ag-dice-tray .ag-icon { mix-blend-mode: screen; width: clamp(23px,3.5vw,64px); height: auto; }
 .ag-dice-tray .featured-die { clip-path: inset(1px round 6px); width: clamp(40px,5.2vw,83px); filter: drop-shadow(0 0 8px #eab65b52); }
 .ag-assistance label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ag-assistance label select { flex: 1; width: auto; min-width: 110px; }
 .ag-assistance p { margin: 3px 0 0; font-size: .85em; line-height: 1.36; color: #e5cc9f; }
 .ag-contracts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(235px,100%),1fr)); gap: 10px; }
 .ag-game .ag-contract { padding: 0; overflow: hidden; }
-.ag-contract > img { display: block; width: 100%; height: 110px; object-fit: contain; background: #110d0b; }
-.ag-contract > div { padding: 12px; }
+.ag-book-cover {
+  display: grid; place-items: center; min-width: 0;
+  background: radial-gradient(ellipse, #52331b, #110d0b 75%);
+  padding: 12px 8px;
+}
+.ag-book-cover img {
+  width: auto; height: clamp(125px, 13vw, 230px); max-width: 100%; object-fit: contain;
+  filter: drop-shadow(0 5px 6px #000a);
+}
+.ag-book-entry { padding: 10px 14px 14px; }
+.ag-book-status {
+  display: block; width: fit-content; min-width: 105px; text-align: center;
+  padding: 7px 19px; margin-bottom: 3px; color: #fff1ce;
+  background: url('/assets/adventurers-guild/illustrated/ornaments/blue-ribbon.png') center / 100% 100% no-repeat;
+}
+.ag-book-status.completed {
+  background-image: url('/assets/adventurers-guild/illustrated/ornaments/red-ribbon.png');
+}
+.ag-game .ag-hub-feature {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 14px;
+  margin-bottom: 10px;
+}
+.ag-hub-feature > img { max-width: 100%; width: auto; height: min(13vw, 155px); object-fit: contain; border-radius: 6px; }
+.ag-game .ag-library-heading { padding: 12px 20px; }
+.ag-library-heading h1::before {
+  content: ''; display: inline-block; vertical-align: middle; width: 36px; height: 36px; margin-right: 10px;
+  background: url('/assets/adventurers-guild/illustrated/ornaments/compass.png') center / contain no-repeat;
+}
+.ag-masthead::before {
+  content: ''; position: absolute; pointer-events: none; top: 2px; left: 2px;
+  width: 45px; height: 45px; opacity: .68; mix-blend-mode: screen;
+  background: url('/assets/adventurers-guild/illustrated/ornaments/corner-left.png') left top / contain no-repeat;
+}
+.ag-character::after {
+  background-image: url('/assets/adventurers-guild/illustrated/ornaments/corner-small.png');
+}
+.ag-chapter .chapter-track {
+  background: url('/assets/adventurers-guild/illustrated/ornaments/plaque.png') center / 120px 23px no-repeat;
+  min-height: 23px; align-items: center; margin-block: 2px 0;
+}
+.ag-dice-tray {
+  background: url('/assets/adventurers-guild/illustrated/ornaments/filigree.png') center bottom 3px / 108px auto no-repeat,
+    radial-gradient(ellipse at bottom,#8552226b,#0e0b0b 70%);
+  padding-bottom: 20px;
+}
+.ag-journal h2:first-child { padding-bottom: 19px; position: relative; }
+.ag-journal h2:first-child::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 14px;
+  background: #6e441f;
+  mask: url('/assets/adventurers-guild/illustrated/ornaments/divider.png') center / min(100%,200px) auto no-repeat;
+  mask-mode: luminance;
+}
+.ag-vitals span:not(.hp) {
+  color: #311c0b; border-color: #bf925c;
+  background: linear-gradient(#f3d6a1dc,#d2a169c7), url('/assets/adventurers-guild/illustrated/ornaments/parchment.png') center / cover;
+}
 .ag-contract h2 { margin-top: 0; }
 .ag-sheet-identity { display: flex; align-items: center; gap: 14px; }
 .ag-sheet-identity h1 { margin: 0; overflow-wrap: anywhere; }
@@ -174,7 +228,7 @@
 .ag-game .ag-dice-overlay::backdrop { background: #0d0a08d6; }
 .ag-roll-tray { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
 .ag-roll-die { display: grid; place-items: center; position: relative; min-width: 45px; min-height: 65px; }
-.ag-roll-die .ag-icon { clip-path: inset(12% 1px 1px round 5px); width: 49px; height: 56px; grid-area: 1/1; }
+.ag-roll-die .ag-icon { mix-blend-mode: screen; width: 58px; height: 63px; grid-area: 1/1; }
 .ag-roll-die b { grid-area: 1/1; z-index: 1; border: 1px solid #d29d49; min-width: 26px; padding: 1px 3px; border-radius: 4px; color: #ffedbf; background: #21140b; }
 .ag-roll-die small { grid-area: 2/1; }
 .is-rolling .ag-roll-die { animation: tumble .64s cubic-bezier(.19,.7,.4,1) both; }
@@ -203,7 +257,8 @@
   .ag-brand br { display: none; }
   .ag-brand img { width: 30px; height: 38px; }
   .ag-chapter { grid-column: 1/-1; grid-row: 2; margin: 3px; }
-  .ag-top-nav,.ag-character,.ag-journal,.ag-dice-tray { display: none; }
+  .ag-top-nav,.ag-character,.ag-journal,.ag-dice-tray,.ag-masthead::after { display: none; }
+  .ag-masthead::before { width: 22px; height: 22px; }
   .ag-menu { display: block; grid-area: 1/2; margin: 0; align-self: center; }
   .ag-menu summary { list-style: none; display: grid; place-items: center; width: 50px; min-height: 44px; font-size: 1.5em; }
   .ag-menu nav { position: absolute; right: 5px; top: 52px; z-index: 4; display: grid; gap: 3px; padding: 7px; border: 1px solid #a27647; background: #20150f; border-radius: 7px; }
@@ -226,12 +281,24 @@
   .ag-game .check-picker select { min-height: 44px; }
 }
 @media(max-width: 490px) {
+  .ag-contracts { grid-template-columns: 1fr; }
+  .ag-game .ag-contract { display: grid; grid-template-columns: minmax(90px,32%) minmax(0,1fr); }
+  .ag-book-cover img { height: 124px; }
+  .ag-book-entry { padding: 8px 10px; }
+  .ag-book-entry h2 { font-size: 1.22em; }
+  .ag-book-entry p { margin-block: 4px; }
+  .ag-hub-feature > img { height: 76px; max-width: 99px; }
+  .ag-game .ag-library-heading { padding: 8px 11px; }
+  .ag-library-heading h1 { font-size: 1.55em; }
+  .ag-library-heading h1::before { width: 26px; height: 26px; margin-right: 5px; }
   .ag-choice { column-gap: 6px; }
   .ag-choice small { font-size: .67em; max-width: 68px; }
   .ag-game .ag-main .story,.ag-game .banner { padding: 14px; }
 }
 @media(orientation: landscape) and (max-height: 520px) and (max-width: 900px) {
   .wide-art img { max-height: 155px; }
+  .ag-scene-art.vignette { min-height: 120px; padding: 9px; }
+  .vignette img { max-height: 100px; }
   .ag-bottom-nav button { min-height: 44px; }
   .ag-bottom-nav .ag-icon { width: 19px; height: 19px; }
 }

@@ -1,4 +1,4 @@
-import {diceFaces, icon} from './art.js';
+import {dieArt, icon} from './art.js';
 
 export function animateDice(rolls) {
   if (!rolls.length) return Promise.resolve();
@@ -29,7 +29,11 @@ export function animateDice(rolls) {
       revealed = true;
       tray.classList.remove('is-rolling');
       for (const [index, face] of Array.from(tray.children).entries()) face.querySelector('b').textContent = rolls[index].value;
-      result.textContent = rolls.map(roll => `d${roll.sides}: ${roll.value}`).join(' · ');
+      result.textContent = rolls.map(({sides,value}) => {
+        if (sides !== 100) return `d${sides}: ${value}`;
+        const tens = String(Math.floor((value % 100) / 10) * 10).padStart(2, '0');
+        return `d100: ${value} (percentile faces ${tens} and ${value % 10})`;
+      }).join(' · ');
       button.textContent = 'Continue';
     }
     button.onclick = () => revealed ? dialog.close() : reveal();
@@ -46,7 +50,8 @@ export function animateDice(rolls) {
     for (const {sides} of rolls) {
       const face = document.createElement('span');
       face.className = 'ag-roll-die';
-      face.innerHTML = (diceFaces.includes(sides) ? icon('dice/d'+sides) : '') + '<b>–</b><small>d'+sides+'</small>';
+      const illustration = dieArt(sides);
+      face.innerHTML = (illustration ? icon(illustration, 'illustrated-die') : '') + '<b>–</b><small>d'+sides+'</small>';
       tray.append(face);
     }
     dialog.showModal();
