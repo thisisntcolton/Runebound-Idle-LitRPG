@@ -1,4 +1,5 @@
 import {littleBranch} from './littlebranch.js';
+import {missingMerchantScenes} from './missing-merchant.js';
 const c=(text,next,time=1)=>({text,next,time});
 const k=(text,skill,good,poor,bad)=>({text,skill,outcomes:[{min:16,next:good,time:0},{min:9,next:poor,time:1},{min:-99,next:bad,time:2}]});
 const b=(text,foes,next)=>({text,foes,next,time:1});
@@ -54,4 +55,4 @@ export function combineScenes(...libraries) {
   return scenes;
 }
 
-export const scenes = combineScenes(littleBranch, ashmere);
+export const scenes = combineScenes(littleBranch, ashmere, missingMerchantScenes);

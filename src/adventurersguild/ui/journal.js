@@ -23,7 +23,13 @@ export function journalSummary(run, scenes, escape) {
     ['rescued', 'Freed the missing courier'],
     ['lever', 'Opened the secondary channel'],
   ];
-  return `<h2>Objective</h2><p>${escape(campaign.objective)}</p>
+  const chapter = scenes[run.scene].chapter;
+  const chapterIndex = campaign.chapters?.findIndex(entry => entry.title === chapter) ?? -1;
+  const objectives = campaign.objectives?.filter(({flag}) => flag === 'mm_rescued' || chapterIndex >= 3 || run.flags[flag]);
+  const clues = campaign.clues || (run.contract === 'ashmere' || !run.contract ? data : []);
+  return `${chapterIndex >= 0 ? `<h2>Chapter ${chapterIndex + 1} of ${campaign.chapters.length}</h2><p>${escape(chapter)}</p>` : ''}
+    <h2>Objective</h2><p>${escape(campaign.objective)}</p>
+    ${objectives ? `<ul>${objectives.map(({flag,text}) => `<li>${run.flags[flag] ? 'Complete: ' : ''}${escape(text)}</li>`).join('')}</ul>` : ''}
     ${scenes[run.scene].ending ? `<p>${escape(scenes[run.scene].title)} · ${run.settled ? 'Contract closed' : 'Outcome unclaimed'}</p>` : ''}
-    ${data.filter(([flag]) => run.flags[flag]).map(([, text]) => `<p>✓ ${text}</p>`).join('')}`;
+    ${clues.filter(([flag]) => run.flags[flag]).map(([, text]) => `<p>✓ ${escape(text)}</p>`).join('')}`;
 }

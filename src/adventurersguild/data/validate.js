@@ -5,16 +5,19 @@ import { skills5 } from '../core/rules.js';
 import { mobs } from '../systems/turns.js';
 
 const choiceFields = new Set(['text', 'next', 'time', 'skill', 'ability', 'save', 'edge',
-  'outcomes', 'foes', 'flag', 'requires', 'requiresItem', 'requiresClass', 'heal']);
+  'outcomes', 'foes', 'flag', 'requires', 'requiresItem', 'requiresClass', 'heal', 'unless']);
 
 export function validateContent(registry = campaigns, library = scenes) {
   const errors = [];
-  const flags = new Set(Object.values(library).flatMap(scene => scene.choices.map(choice => choice.flag)));
+  const flags = new Set(Object.values(library).flatMap(scene => [scene.visitFlag, ...scene.choices.map(choice => choice.flag)]).filter(Boolean));
   const destinations = choice => [...(choice.next ? [choice.next] : []),
     ...(choice.outcomes || []).map(result => result.next)];
   for (const [id, scene] of Object.entries(library)) {
     if (!scene.title || !scene.body || (scene.ending ? scene.choices.length : !scene.choices.length)) {
       errors.push(id + ': expected narrative and either choices or an ending');
+    }
+    for (const flag of [...(scene.requiresAll || []), ...(scene.bodyVariants || []).map(variant => variant.requires)]) {
+      if (!flags.has(flag)) errors.push(id + ': unknown scene flag ' + flag);
     }
     for (const choice of scene.choices) {
       const invalidFields = Object.keys(choice).filter(key => !choiceFields.has(key));
@@ -23,7 +26,9 @@ export function validateContent(registry = campaigns, library = scenes) {
       for (const next of destinations(choice)) {
         if (!Object.hasOwn(library, next)) errors.push(id + ': missing scene ' + next);
       }
-      if (choice.requires && !flags.has(choice.requires)) errors.push(id + ': unknown flag ' + choice.requires);
+      for (const flag of [choice.requires, choice.unless].filter(Boolean)) {
+        if (!flags.has(flag)) errors.push(id + ': unknown flag ' + flag);
+      }
       if (choice.requiresItem !== undefined && !items[choice.requiresItem]) errors.push(id + ': unknown item ' + choice.requiresItem);
       if (choice.requiresClass && !Object.hasOwn(classes, choice.requiresClass)) errors.push(id + ': unknown class ' + choice.requiresClass);
       for (const foe of choice.foes || []) {
@@ -54,7 +59,9 @@ export function validateContent(registry = campaigns, library = scenes) {
       pending.push(...library[next].choices.flatMap(destinations));
     }
     if (!seen.has(campaign.start) || (campaign.introduction && !library[campaign.introduction]) ||
-      !library[campaign.timeout]?.ending || ![...seen].some(key => library[key].ending === 'success')) {
+      (campaign.hours && !library[campaign.timeout]?.ending) ||
+      (campaign.retreat && !library[campaign.retreat]?.ending) ||
+      ![...seen].some(key => {const ending = library[key].ending; return campaign.rewards ? ending && campaign.rewards[ending] && !campaign.rewards[ending].failed : ending === 'success';})) {
       errors.push(id + ': missing start, timeout ending, or reachable successful completion');
     }
     for (const required of campaign.requiredScenes || []) {

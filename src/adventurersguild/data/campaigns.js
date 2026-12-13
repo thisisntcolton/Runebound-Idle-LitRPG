@@ -1,3 +1,5 @@
+import { missingMerchant } from './missing-merchant.js';
+
 export const campaigns = {
   ashmere: {
     title: 'The Silent Bell of Ashmere',
@@ -18,11 +20,13 @@ export const campaigns = {
     hours: 12,
     objective: 'Find Daiza before dawn.',
   },
+  missing_merchant: missingMerchant,
 };
 
 export const campaignOf = run => campaigns[run.contract || 'ashmere'];
 export function deadline(run) {
   const campaign = campaignOf(run);
+  if (!campaign.hours) return Infinity;
   return campaign.hours + Object.entries(campaign.timeExtensions || {})
     .reduce((extra, [flag, hours]) => extra + (run.flags[flag] ? hours : 0), 0);
 }
