@@ -16,7 +16,7 @@ export function journalView(run, history, scenes, escape) {
     ).join('')}</ol>` : '<p>No decisions recorded yet.</p>'}</section>`;
 }
 
-export function journalSummary(run, scenes, escape) {
+export function journalSummary(run, scenes, escape, sidebar = false) {
   const campaign = campaignOf(run);
   const data = [
     ['evidence', 'Copied the smugglers’ ledger'],
@@ -27,9 +27,14 @@ export function journalSummary(run, scenes, escape) {
   const chapterIndex = campaign.chapters?.findIndex(entry => entry.title === chapter) ?? -1;
   const objectives = campaign.objectives?.filter(({flag}) => flag === 'mm_rescued' || chapterIndex >= 3 || run.flags[flag]);
   const clues = campaign.clues || (run.contract === 'ashmere' || !run.contract ? data : []);
-  return `${chapterIndex >= 0 ? `<h2>Chapter ${chapterIndex + 1} of ${campaign.chapters.length}</h2><p>${escape(chapter)}</p>` : ''}
-    <h2>Objective</h2><p>${escape(campaign.objective)}</p>
+  const discoveries = clues.filter(([flag])=>run.flags[flag]).map(([,text])=>text);
+  if (run.scene==='mm_013'||run.history.some(entry=>entry.scene==='mm_013')) {
+    discoveries.unshift('Elias’s overturned wagon was found on the forest road.');
+  }
+  return `${!sidebar && chapterIndex >= 0 ? `<h2>Chapter ${chapterIndex + 1} of ${campaign.chapters.length}</h2><p>${escape(chapter)}</p>` : ''}
+    <h2>${sidebar ? 'Current Objectives' : 'Objective'}</h2><p>${escape(campaign.objective)}</p>
     ${objectives ? `<ul>${objectives.map(({flag,text}) => `<li>${run.flags[flag] ? 'Complete: ' : ''}${escape(text)}</li>`).join('')}</ul>` : ''}
     ${scenes[run.scene].ending ? `<p>${escape(scenes[run.scene].title)} · ${run.settled ? 'Contract closed' : 'Outcome unclaimed'}</p>` : ''}
-    ${clues.filter(([flag]) => run.flags[flag]).map(([, text]) => `<p>✓ ${escape(text)}</p>`).join('')}`;
+    <h2>Discovered Clues</h2>${discoveries.length ? '<ul>'+discoveries.map(text => `<li>${escape(text)}</li>`).join('')+'</ul>' : '<p>No clues recorded yet.</p>'}
+    ${sidebar ? '<h2>Recent Events</h2>'+ (run.history.length ? '<ul>'+run.history.slice(-3).reverse().map(entry=>`<li>${escape(entry.choice)}</li>`).join('')+'</ul>' : '<p>The adventure has just begun.</p>') : ''}`;
 }

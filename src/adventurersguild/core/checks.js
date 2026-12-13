@@ -23,6 +23,7 @@ export function resolveCheck(hero, choice, rng) {
   const outcome = choice.outcomes.find(route => total >= route.min) ?? choice.outcomes.at(-1);
   return {
     dice, roll, ...modifiers, total, outcome, name, hero: hero.name,
+    edge: choice.edge,
     thresholds: choice.outcomes.slice(0, -1).map(route => route.min),
     save: choice.save !== undefined,
   };
