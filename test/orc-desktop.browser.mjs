@@ -202,6 +202,7 @@ try {
     throw new Error(error.message+'\n'+JSON.stringify(audio));
    }
   };
+  await cdp('Page.addScriptToEvaluateOnNewDocument',{source:'performance.setResourceTimingBufferSize(2000)'});
   await cdp('Page.navigate', {url: gameUrl});
   const dock = '.orc-desktop-dock';
   const management = '.orc-management';
@@ -276,7 +277,7 @@ try {
   assert.equal(await evaluate("document.querySelectorAll('.orc-item-slot').length"), 4);
   await close();
   await open('skills', 'Skills');
-  assert.equal(await evaluate("document.querySelectorAll('[data-layout=skill]').length"), 10);
+  assert.equal(await evaluate("document.querySelectorAll('[data-layout=skill]').length"), 12);
   await screenshot('skills');
   await close();
   await open('crafting', 'Crafting');
