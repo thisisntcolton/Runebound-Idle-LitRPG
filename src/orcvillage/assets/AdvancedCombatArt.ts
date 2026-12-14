@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL + 'assets/blackroot/beyond/advanced/';
 const key = (name: string) => 'beyond-advanced-' + name;
 const archer = 'wilds.creature.goblin-archer';
 const wolf = 'wilds.creature.forest-wolf';
-const archerSheet = 'goblin-archer', wolfSheet = 'forest-wolf-combat';
+const archerSheet = 'goblin-archer', wolfSheet = 'forest-wolf-combat', boarSheet = 'wild-boar-walk';
 
 const actorAnimations = [
  [archerSheet, 'idle', [0], 1, -1],
@@ -14,6 +14,7 @@ const actorAnimations = [
  [wolfSheet, 'contact', [0, 1], 12, 0],
  [wolfSheet, 'hurt', [2], 7, 0],
  [wolfSheet, 'death', [2, 3], 7, 0],
+ [boarSheet, 'walk', [0, 1, 2, 3], 7, -1],
 ] as const;
 
 const effects = {
@@ -41,6 +42,7 @@ export const frontierContactCues: Readonly<Partial<Record<string, {
 export function preloadAdvancedCombatArt(scene: Phaser.Scene) {
  const cell = {frameWidth: 64, frameHeight: 64};
  for (const sheet of [archerSheet, wolfSheet]) scene.load.spritesheet(key(sheet), base + `reviewed/${sheet}.png`, cell);
+ scene.load.spritesheet(key(boarSheet), base + boarSheet + '.png', cell);
  for (const effect of Object.keys(effects)) scene.load.spritesheet(key(effect), base + `vfx-${effect}.png`, cell);
 }
 
@@ -59,28 +61,12 @@ export function createAdvancedCombatAnimations(scene: Phaser.Scene) {
  }
 }
 
-export function advancedFrontierActor(scene: Phaser.Scene, id: string) {
+export function advancedCreatureArt(scene: Phaser.Scene, id: string) {
  const texture = key(archerSheet);
  if (id === archer && scene.anims.exists(texture + '-idle')) return {texture, scale: .7, originY: 54 / 64};
-}
-
-export function playAdvancedArcherPose(sprite: Phaser.GameObjects.Sprite, pose: 'idle'|'walk'|'attack') {
- if (sprite.texture.key !== key(archerSheet)) return false;
- sprite.play(`${key(archerSheet)}-${pose}`, true);
- return true;
-}
-
-export function playAdvancedCreatureReaction(sprite: Phaser.GameObjects.Sprite, id: string, pose: 'contact'|'hurt'|'death') {
- if (id !== wolf) return false;
- const animation = `${key(wolfSheet)}-${pose}`;
- if (!sprite.scene.anims.exists(animation)) return false;
- sprite.play(animation);
- return true;
-}
-
-export function hasAdvancedReaction(sprite: Phaser.GameObjects.Sprite) {
- const animation = sprite.anims.currentAnim?.key;
- return sprite.anims.isPlaying && (animation === `${key(wolfSheet)}-contact` || animation === `${key(wolfSheet)}-hurt`);
+ if (id === 'wilds.creature.wild-boar' && scene.anims.exists(key(boarSheet) + '-walk')){
+  return {texture:key(boarSheet),scale:.56,originY:60/64};
+ }
 }
 
 export function spawnAdvancedCombatEffect(scene: Phaser.Scene, effect: AdvancedCombatEffect, x: number, y: number, flip = false) {
