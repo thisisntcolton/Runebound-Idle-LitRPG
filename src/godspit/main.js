@@ -6,7 +6,7 @@ import { CombatAudio } from './audio.js';
 import { fresh, decode, SAVE_KEY, begin, settle, upgrade, opponent, REWARDS } from './progression.ts';
 import { ArenaRenderer } from './renderer.js';
 import { loadAssets } from './character-assets.js';
-import { describeDuel } from './narration.js';
+import { describeDuel, describePitEvent, pitExchangeEvent, pitProgressEvent } from './narration.js';
 import { godsPitEnabled } from './preview.js';
 
 if (godsPitEnabled) mount();
@@ -159,6 +159,8 @@ function mount() {
     const name = current[event.side].name;
     const detail = event.kind === 'windup' ? ' winds up' : event.amount ? ' · ' + event.amount + ' damage' : '';
     line.textContent = `${(event.tick / 10).toFixed(1)}s · ${name} · ${event.label}${detail}`;
+    const narration=describePitEvent(pitExchangeEvent(event,previous,current,save,version));
+    if(narration) line.textContent+=' · '+narration.text;
     const log = el('log');
     log.append(line);
     if (log.children.length > 60) log.firstChild.remove();
@@ -178,7 +180,7 @@ function mount() {
     const outcome = current.outcome;
     const next = settle(before, before.pending.seed, outcome);
     if(next===before) return;
-    const narration=describeDuel(before.pending,outcome);
+    const narration=describeDuel(before.pending,outcome,before);
     if(narration) next.lastDuelNarration=narration;
     if (!persist(next)) {
       el('phase').textContent = 'Reload to see your saved progress';
@@ -190,6 +192,8 @@ function mount() {
     el('phase').textContent = `${result} · +${REWARDS[outcome].xp} XP · +${next.gold - before.gold} gold${levelUp}`;
     if (outcome === 'player') audio.play('victory');
     if (narration) showDuelNarration(narration.text);
+    const progress=describePitEvent(pitProgressEvent('progression','level',before,next));
+    if(progress) showDuelNarration(progress.text);
     showReport();
     updateControls();
   }
@@ -307,8 +311,11 @@ function mount() {
     el(slot).onclick = () => {
       const next = upgrade(save, slot);
       if (next === save) return;
-      persist(next);
+      const before=save;
+      const committed=persist(next);
       ready();
+      const narration=committed&&describePitEvent(pitProgressEvent('equipment',slot,before,next));
+      if(narration) showDuelNarration(narration.text);
     };
   }
   el('fight').onclick = start;

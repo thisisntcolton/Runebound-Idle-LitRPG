@@ -4,7 +4,7 @@
 import { on } from '../core/events.js';
 import { state } from '../core/state.js';
 import { SKILLS } from '../data/skills.js';
-import { describeCharacterLevel } from '../systems/narration.js';
+import { describeCharacterLevel, describeRuneboundEvent, runeboundEvents } from '../systems/narration.js';
 import { getItem } from '../data/items.js';
 
 const MAX_LOG = 60;
@@ -42,6 +42,13 @@ export function popup(tag, body, { gold = false, ttl = 3.2 } = {}) {
 
 export function initNotifications() {
   renderLog();
+
+  for(const source of Object.keys(runeboundEvents)){
+    on(source,facts=>{
+      const narration=describeRuneboundEvent(source,facts);
+      if(narration) pushLog('sys',safeNarration(narration.text));
+    });
+  }
 
   on('notify', ({ type, text }) => pushLog(type, text));
 

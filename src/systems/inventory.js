@@ -109,6 +109,7 @@ export function equipItem(itemId) {
   if (current) addItem(current, 1);
   state.equipment[slot] = itemId;
   emit('notify', { type: 'loot', text: `Equipped ${item.name}` });
+  if(current!==itemId) emit('equipment-changed', { itemId, slot, previousItemId:current??undefined });
   emit('state-changed');
   return true;
 }

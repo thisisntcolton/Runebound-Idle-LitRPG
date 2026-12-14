@@ -29,7 +29,7 @@ export function begin(heroes, foes, next, clockMinutes=0, playerId=heroes[0]?.id
       saveMods:t.m.map((value,i)=>value+(t.saves.includes(i)?t.p:0)),
       medicine:t.m[4]+(t.trained.includes('medicine')?t.p:0),
       spellMod:t.m[hero.type==='Wizard'?3:4], pb:t.p, pos:0, speed:t.speed, move:t.speed, range:t.range,
-      armorUntrained:t.armorUntrained,
+      armorUntrained:t.armorUntrained, armorId:hero.gear?.armor, shieldEquipped:!!hero.shield,
     };
   });
   const enemies = foes.map((kind,i)=>{
@@ -98,25 +98,63 @@ export function deathSave(unit,rng,log) {
 }
 
 const narrationOwners=new WeakMap();
-function describe(battle,rng,context) {
+function describe(battle,rng,context,logIndex=battle.log.length-1) {
   const receipt=narrate(narrationOwners.get(battle)??battle,context);
   if(!receipt) return;
   battle.narration??=[];
-  battle.narration.push({...receipt,logIndex:battle.log.length-1});
+  battle.narration.push({...receipt,logIndex});
   rng.describe?.(receipt);
 }
 
-function takeDamage(battle,target,damage,critical,rng) {
+const weaponDamage={Longsword:'slashing',Shortsword:'piercing',Rapier:'piercing',Dagger:'piercing',
+  Longbow:'piercing',Shortbow:'piercing',Quarterstaff:'bludgeoning',Mace:'bludgeoning',Warhammer:'bludgeoning',
+  'Unarmed strike':'bludgeoning','Fire Bolt':'fire'};
+const spellDamage={firebolt:'fire',sacred:'radiant',missile:'force',bolt:'radiant',ray:'cold',shocking:'lightning',
+  acid:'acid',poison:'poison',chill:'necrotic',burning:'fire',thunder:'thunder',inflict:'necrotic'};
+
+function combatantFacts(battle,unit){
+  return {hp:unit.hp,maxHp:unit.max,armorClass:armorClass(battle,unit),armorId:unit.armorId,shieldEquipped:unit.shieldEquipped};
+}
+
+function resolvedImpact(battle,context,target,before,tempBefore,damage,critical){
+  const hpLost=before-target.hp;
+  const tempHpLost=tempBefore-(target.tempHP||0);
+  const ratio=hpLost/target.max;
+  return {...context,targetFacts:combatantFacts(battle,target),metadata:{...context.metadata,round:battle.round,
+    damage:hpLost+tempHpLost,calculatedDamage:damage,hpLost,tempHpLost,hpBefore:before,critical,
+    severity:hpLost===0?'none':ratio>=.5?'heavy':ratio>=.25?'moderate':'light'}};
+}
+
+function spellEvent(battle,actor,target,spell,key,result,metadata={}){
+  return {event:'spell',outcome:result,actor:actor.name,actorId:actor.id,actorRole:actor.role,
+    target:target.name,targetId:target.id,targetRole:target.role,targetKind:narrationSlug(target.kind),
+    actorFacts:combatantFacts(battle,actor),targetFacts:combatantFacts(battle,target),spell:narrationSlug(spell.name),
+    action:{method:'spell',damageType:spellDamage[key]},metadata:{round:battle.round,...metadata}};
+}
+
+function conditionNarration(battle,rng,target,condition,result){
+  describe(battle,rng,{event:'condition',outcome:result,target:target.name,targetId:target.id,
+    targetRole:target.role,targetKind:narrationSlug(target.kind),targetFacts:combatantFacts(battle,target),
+    action:{condition},metadata:{round:battle.round}});
+}
+
+
+function takeDamage(battle,target,damage,critical,rng,attack) {
+  const before=target.hp,tempBefore=target.tempHP||0,logIndex=battle.log.length-1;
   const wasConscious=conscious(target);
   applyDamage(target,damage,critical,battle.log);
+  if(attack&&(attack.event!=='attack'||damage>0)) describe(battle,rng,resolvedImpact(battle,attack,target,before,tempBefore,damage,critical),logIndex);
   if(wasConscious&&!target.side&&!target.hp&&!target.dead){
     describe(battle,rng,{event:'defeat',outcome:'unconscious',target:target.name,
       targetId:target.id,targetRole:target.role,continues:!outcome(battle),metadata:{round:battle.round}});
   }
+  if(wasConscious&&target.side&&!target.hp) describe(battle,rng,{event:'defeat',outcome:'enemy-defeated',
+    target:target.name,targetId:target.id,targetRole:target.role,targetKind:narrationSlug(target.kind),targetFacts:combatantFacts(battle,target),metadata:{round:battle.round}});
   if (!target.concentration) return;
   if (!conscious(target)) {
     delete target.concentration;
     battle.log.push(target.name+' loses concentration while unconscious.');
+    conditionNarration(battle,rng,target,'concentration','removed');
   } else if (damage>0) {
     rng.label=target.name+' — concentration';
     const dc=Math.max(10,Math.floor(damage/2));
@@ -124,6 +162,7 @@ function takeDamage(battle,target,damage,critical,rng) {
     const keeps=roll+modifier>=dc;
     if (!keeps) delete target.concentration;
     battle.log.push(`${target.name}: concentration ${roll} + ${modifier} vs DC ${dc} — ${keeps?'maintained':'lost'}.`);
+    if(!keeps) conditionNarration(battle,rng,target,'concentration','removed');
   }
 }
 
@@ -170,8 +209,12 @@ function hit(battle,actor,target,rng) {
     damage=Math.max(0,damage);
   }
   battle.log.push(`${actor.name} attacks ${target.name}: ${dice.join('/')} ${edge?'('+edge+', kept '+roll+') ':''}+ ${actor.attack} = ${roll+actor.attack} vs AC ${ac} — ${hit?damage+' damage'+(critical?' (critical)':''):'miss'}.`);
-  if(!hit||damage>0) describe(battle,rng,attackNarration(actor,target,critical?'critical':hit?'hit':'miss'));
-  if(hit) takeDamage(battle,target,damage,critical,rng);
+  const event=attackNarration(actor,target,critical?'critical':hit?'hit':'miss');
+  event.actorFacts=combatantFacts(battle,actor);
+  event.action={method:actor.weapon==='Fire Bolt'?'spell':ranged?'ranged':'melee',damageType:weaponDamage[actor.weapon]};
+  event.metadata={attackTotal:roll+actor.attack,...(!hit&&{missReason:roll===1?'natural-one':'armor-class'})};
+  if(hit) takeDamage(battle,target,damage,critical,rng,event);
+  else describe(battle,rng,resolvedImpact(battle,event,target,target.hp,target.tempHP||0,0,false));
 }
 
 function reactionReady(unit) {
@@ -314,14 +357,17 @@ function cast(battle,actor,key,target,rng) {
 
   if(spell.tempHP) {
     const amount=die(4,rng)+4;
-    if(amount>=(actor.tempHP||0)){
+    const applied=amount>=(actor.tempHP||0);
+    if(applied){
       actor.tempHP=amount;
       actor.tempUntil=(battle.clockSeconds||0)+(battle.round-1)*6+3600;
     }
     battle.log.push(actor.name+' uses False Life: '+actor.tempHP+' temporary HP (temporary HP do not add together).');
+    if(applied) describe(battle,rng,spellEvent(battle,actor,target,spell,key,'effect-applied',{effect:'temporary-hp',temporaryHp:actor.tempHP}));
   }else if(spell.concentration) {
     actor.concentration={spell:key,target:target.id,untilRound:battle.round+10};
     battle.log.push(`${actor.name} casts ${spell.name} on ${target.name}: +2 AC while concentration lasts (up to 1 minute).`);
+    describe(battle,rng,spellEvent(battle,actor,target,spell,key,'effect-applied',{effect:'shield-of-faith',armorClassBonus:2}));
   }else if(spell.heal){
     const amount=Math.max(0,die(spell.dice,rng)+actor.spellMod);
     const restored=Math.min(target.max-target.hp,amount);
@@ -336,7 +382,7 @@ function cast(battle,actor,key,target,rng) {
   }else if(spell.auto){
     const damage=3+die(4,rng)+die(4,rng)+die(4,rng);
     battle.log.push(`${spell.name}: ${damage} force damage.`);
-    takeDamage(battle,target,damage,false,rng);
+    takeDamage(battle,target,damage,false,rng,spellEvent(battle,actor,target,spell,key,'automatic-hit'));
   }else if(spell.save!==undefined){
     const {roll,dice}=d20(rng,target.dodge&&spell.save===1&&effectiveSpeed(target)>0);
     const modifier=target.saveMods?.[spell.save]??0;
@@ -346,7 +392,7 @@ function cast(battle,actor,key,target,rng) {
     if(!saved||spell.half) for(let i=0;i<(spell.count||1);i++) damage+=die(spell.dice,rng);
     if(saved) damage=Math.floor(damage/2);
     battle.log.push(`${spell.name}: ${target.name} ${['STR','DEX','CON','INT','WIS','CHA'][spell.save]} save ${dice.join('/')} + ${modifier} = ${roll+modifier} vs DC ${dc} — ${saved?'success':'failure'}, ${damage} damage.`);
-    takeDamage(battle,target,damage,false,rng);
+    takeDamage(battle,target,damage,false,rng,spellEvent(battle,actor,target,spell,key,saved?'save-succeeded':'save-failed',{saveTotal:roll+modifier,dc}));
     if(key==='thunder'&&!saved&&conscious(target)) moveUnit(battle,target,target.pos+10*(Math.sign(target.pos-actor.pos)||1),rng,{forced:true});
   }else{
     const {roll,dice,edge}=attackRoll(battle,actor,target,rng,{ranged:spell.range>5});
@@ -355,11 +401,16 @@ function cast(battle,actor,key,target,rng) {
     let damage=0;
     if(hit) for(let i=0;i<(spell.count||1)*(roll===20?2:1);i++) damage+=die(spell.dice,rng);
     battle.log.push(`${spell.name}: ${dice.join('/')} ${edge?'('+edge+', kept '+roll+') ':''}+ ${modifier} = ${roll+modifier} vs AC ${ac} — ${hit?damage+' damage':'miss'}.`);
-    if(!hit||damage>0) describe(battle,rng,attackNarration({...actor,weapon:null},target,roll===20?'critical':hit?'hit':'miss'));
-    takeDamage(battle,target,damage,roll===20,rng);
-    if(hit&&key==='shocking') target.reactionBlocked=true;
-    if(hit&&key==='ray') target.slows=actor.id;
-    if(hit&&key==='bolt'){target.guided=actor.id;target.guidedUntil=battle.round+1;}
+    const event=attackNarration({...actor,weapon:null},target,roll===20?'critical':hit?'hit':'miss');
+    event.action={method:'spell',damageType:spellDamage[key]};
+    event.spell=narrationSlug(spell.name);
+    event.actorFacts=combatantFacts(battle,actor);
+    event.metadata={attackTotal:roll+modifier,...(!hit&&{missReason:roll===1?'natural-one':'armor-class'})};
+    if(hit) takeDamage(battle,target,damage,roll===20,rng,event);
+    else describe(battle,rng,resolvedImpact(battle,event,target,target.hp,target.tempHP||0,0,false));
+    if(hit&&key==='shocking'){target.reactionBlocked=true;conditionNarration(battle,rng,target,'reaction-blocked','applied');}
+    if(hit&&key==='ray'){target.slows=actor.id;conditionNarration(battle,rng,target,'slowed','applied');}
+    if(hit&&key==='bolt'){target.guided=actor.id;target.guidedUntil=battle.round+1;conditionNarration(battle,rng,target,'guided','applied');}
   }
   return true;
 }

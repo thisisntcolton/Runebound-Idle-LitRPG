@@ -1,6 +1,6 @@
 # Idle Realms Narrative Engine (IRNE)
 
-The [private package](./package.json) versions the engine independently of the Idle Realms site. Engine version: **1.1.0**. Shared content schema: **2**.
+The [private package](./package.json) versions the engine independently of the Idle Realms site. Engine version: **1.2.0**. Shared content schema: **2**. See the [current gameplay coverage and adapter contracts](./COVERAGE.md); the original integrations below remain compatible.
 
 The resolver turns a **resolved event** into optional plain text. It does not resolve choices, roll gameplay dice, change stats, schedule events, manage dialogue, grant rewards, or open a save. Each game owns its existing systems, interface, settings, and persistence.
 

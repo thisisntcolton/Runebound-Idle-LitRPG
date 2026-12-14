@@ -72,6 +72,10 @@ export function compileNarration(packs,{requireFallbacks=true}={}) {
 }
 
 export const narrationLibrary=compileNarration(narrationPacks);
+export function registerGuildNarration(pack){
+  if(!['adventurers-guild','universal'].includes(pack?.manifest?.scope)) throw Error('Foreign Guild narration pack');
+  narrationLibrary.register(pack);
+}
 export const narrationSlug=name=>name?.toLowerCase().replaceAll(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 export function attackNarration(actor,target,outcome) {
   const weapon=narrationSlug(actor.weapon);
@@ -89,9 +93,9 @@ export function attackNarration(actor,target,outcome) {
 function adaptEvent(context) {
   return {
     type:context.event,outcome:context.outcome,
-    actor:{id:context.actorId,name:context.actor,role:context.actorRole,profileId:context.creature,kind:context.creature},
-    target:{id:context.targetId,name:context.target,role:context.targetRole,kind:context.targetKind},
-    action:{instrument:{id:context.weapon,profileId:context.weapon,phrase:context.weaponPhrase},skill:context.skill,spell:context.spell,rest:context.rest},
+    actor:{id:context.actorId,name:context.actor,role:context.actorRole,profileId:context.creature,kind:context.creature,...context.actorFacts},
+    target:{id:context.targetId,name:context.target,role:context.targetRole,profileId:context.targetKind,kind:context.targetKind,...context.targetFacts},
+    action:{instrument:{id:context.weapon,profileId:context.weapon,phrase:context.weaponPhrase},skill:context.skill,spell:context.spell,rest:context.rest,...context.action},
     tags:context.tags?.map(tag=>tagPaths[tag]||tag),
     environment:{...context.environment,continues:context.continues},
     history:{...context.history,retry:context.retry},

@@ -1,4 +1,4 @@
-import { describeResolvedRisk } from './narration.js';
+import { describeResolvedRisk, describeLineageEvent, lineageEvent, lifeOutcomeEvents, snapshotLife } from './narration.js';
 import { startEncounter } from './dialogue.js';
 import {paths,netWorth,refreshAchievements} from './paths.js';
 import { initLife, finance, annualLife, seasonalFinance, financialRecovery, lifeOptions, syncChildren } from './life.js';
@@ -313,6 +313,12 @@ export function deleteCustomRoutine(id) {
   saveGame();
 }
 
+function narrateLifeOutcomes(character,before,source,optionId){
+  const descriptions=lifeOutcomeEvents(character,before,paths(character).discovered,source,optionId)
+    .map(describeLineageEvent).filter(Boolean);
+  if(descriptions.length) addLog(descriptions.map(receipt=>receipt.text).join(' '),'neutral');
+}
+
 export function advanceSeason(expectedTick = state.character?.seasonTick) {
   const c = state.character;
   if (!c?.alive || c.seasonTick !== expectedTick || !isSaveCurrent() || c.encounter || state.pendingEvents.length) return null;
@@ -320,6 +326,7 @@ export function advanceSeason(expectedTick = state.character?.seasonTick) {
   const summary = [];
   const deltas = {};
   const beforeCash = c.money;
+  const preNarration=snapshotLife(c,paths(c).discovered);
   const actions = [...c.seasonActions];
   if (actions.length) {
     c.lastRoutine = actions.filter(id => getActionById(id) || c.actionLabels?.[id]);
@@ -349,6 +356,7 @@ export function advanceSeason(expectedTick = state.character?.seasonTick) {
     summary.push('Built a circle of close friends.');
   }
   summary.forEach(message => addLog(message, 'milestone'));
+  narrateLifeOutcomes(c,preNarration,'season');
   deltas.money = c.money - beforeCash;
   c.peakMoney = Math.max(c.peakMoney, c.money);
   if (c.stats.health <= 0) {
@@ -501,6 +509,7 @@ export function resolveChoice(choiceIdx) {
   const choice = ev.choices[choiceIdx];
   if (!choice || choice.startCommitment && !canStartCommitment(c, choice.startCommitment)) return null;
 
+  const preNarration=snapshotLife(c,paths(c).discovered);
   state.pendingEvents.shift();
   const p = traitPassives(c);
 
@@ -555,6 +564,7 @@ export function resolveChoice(choiceIdx) {
     addLog(narration ? outcome.log + ' ' + narration.text : outcome.log, tone);
   }
 
+  narrateLifeOutcomes(c,preNarration,'event');
   if (c.stats.health <= 0) {
     finalizeDeath('Succumbed to critical injuries / poor health');
   }
@@ -585,7 +595,7 @@ export function continueAsHeir(childIdx = 0) {
     inheritedHome: Boolean(prev.flags.homeowner),
     inheritedAssets: {home:prev.life.home,mortgage:prev.life.mortgage,investment:prev.life.investment,loan:prev.life.loan,car:prev.life.car,ambition: {...prev.life.ambition,skills:{},followers:0,views:0,posts:0,viral:0,creatorIncome:0}},
   });
-  const heir=state.character;heir.year=prev.year;heir.age=npcAge(prev,child);heir.stage=stageForAge(heir.age);heir.inheritedWorth=Math.max(0,netWorth(prev));heir.life.education.credentials=heir.age>=18?['highschool']:[];for(const [id,r] of Object.entries(paths(prev).active))if(+id>=81&&+id<=120)paths(heir).active[id]={...r};heir.season=prev.season;heir.seasonTick=heir.age*4+heir.season;state.log=[];addLog('Inherited the family estate at age '+heir.age,'milestone');saveGame();
+  const heir=state.character;heir.year=prev.year;heir.age=npcAge(prev,child);heir.stage=stageForAge(heir.age);heir.inheritedWorth=Math.max(0,netWorth(prev));heir.life.education.credentials=heir.age>=18?['highschool']:[];for(const [id,r] of Object.entries(paths(prev).active))if(+id>=81&&+id<=120)paths(heir).active[id]={...r};heir.season=prev.season;heir.seasonTick=heir.age*4+heir.season;state.log=[];addLog('Inherited the family estate at age '+heir.age,'milestone');const receipt=describeLineageEvent(lineageEvent(heir,'generation','inherited','heir',{inheritedWorth:heir.inheritedWorth}));if(receipt)addLog(receipt.text,'milestone');saveGame();
   return true;
 }
 
@@ -610,6 +620,7 @@ export function performLifeOption(id, persist = true) {
   if (!c?.alive || c.encounter || state.pendingEvents.length) return false;
   const option = lifeOptions(c).find(item => item.id === id);
   if (!option?.ok) return false;
+  const preNarration=snapshotLife(c,paths(c).discovered);
   const previousChildren = c.children.length;
   const previousJob = c.life.job?.id;
   const discoveries = Object.keys(paths(c).discovered).length;
@@ -626,6 +637,7 @@ export function performLifeOption(id, persist = true) {
   c.yearActions.push(id);
   c.seasonActions.push(id);
   if (option.cooldownKey !== id) c.seasonActions.push(option.cooldownKey);
+  narrateLifeOutcomes(c,preNarration,'option',id);
   if (persist) saveGame();
   return true;
 }
