@@ -23,9 +23,9 @@ test('skill catalog covers twelve skills, all achievement slots, and known mater
  assert.equal(catalog.challenges.length,36);
  assert.equal(catalog.grandmasters.length,12);
  assert.equal(catalog.achievements.length,120);
- assert.equal(catalog.rareDiscoveries.length,56);
- assert.equal(catalog.skillMilestones.length,109);
- assert.deepEqual(catalog.specialistGear.map(row=>row.id),['mastery.forester-wrap','mastery.forager-satchel']);
+ assert.equal(catalog.rareDiscoveries.length,60);
+ assert.equal(catalog.skillMilestones.length,120);
+ assert.deepEqual(catalog.specialistGear.filter(row=>!row.acquisition).map(row=>row.id),['mastery.forester-wrap','mastery.forager-satchel']);
  assert.equal(catalog.workOrders.length,12);
 });
 
@@ -64,10 +64,10 @@ test('discoveries require real action context and each reward survives reload as
 
 test('each new find can award once through its actual source and persists on reload',()=>{
  const rows=catalog.rareDiscoveries.filter(row=>row.id.startsWith('tribe-find.'));
- assert.equal(rows.length,49);
+ assert.equal(rows.length,53);
  const contextFor={
-  Woodcutting:row=>({region:row.regions?.[0]??4,toolLevel:1}),
-  Mining:row=>({region:row.regions?.[0]??0,toolLevel:row.source==='iron'?11:1}),
+  Woodcutting:row=>({region:row.regions?.[0]??4,toolLevel:row.toolLevel??1}),
+  Mining:row=>({region:row.regions?.[0]??0,toolLevel:row.toolLevel??(row.source==='iron'?11:1)}),
   Fishing:row=>fish.find(f=>f.id===row.source)&&({region:5}),
   Farming:row=>crops.find(c=>c.id===row.source)&&({region:4}),
   Hunting:row=>{const region=Array.from({length:11},(_,i)=>i).find(i=>fromRegion(i).some(c=>c.id===row.source));return region===undefined?null:{region};},
@@ -81,9 +81,14 @@ test('each new find can award once through its actual source and persists on rel
   p.tribe=mastery.restoreTribe({discoveries:catalog.rareDiscoveries.filter(other=>other!==row).map(other=>other.id)});
   const context={skill:row.skill,activity:row.activity,source:row.source,...facts};
   assert.equal(mastery.rollSkillDiscovery(p,{...context,source:'ineligible'},()=>0),undefined,row.id);
+  if(row.toolLevel)assert.equal(mastery.rollSkillDiscovery(p,{...context,toolLevel:row.toolLevel-1},()=>0),undefined,row.id);
+  if(row.regions)assert.equal(mastery.rollSkillDiscovery(p,{...context,region:row.regions.includes(4)?0:4},()=>0),undefined,row.id);
   assert.equal(mastery.rollSkillDiscovery(p,context,()=>0)?.id,row.id);
+  const equipment=mastery.discoveryEquipment(row.id);
+  if(equipment)assert.ok(p.owned.includes(equipment),row.id);
   const restored=progression.restoreProgression(JSON.parse(JSON.stringify(p)));
   assert.equal(mastery.rollSkillDiscovery(restored,context,()=>0),undefined,row.id);
+  if(equipment)assert.equal(restored.owned.filter(id=>id===equipment).length,1,row.id);
  }
 });
 
@@ -138,4 +143,90 @@ test('specialist bonuses are scope gated and restore only owned, eligible equipm
  progression.equip(record,'mastery.forester-wrap');
  assert.equal(mastery.skillEffect(record,'Woodcutting','speed'),.05);
  assert.equal(mastery.skillEffect({...record,xp:{Stewardship:mastery.threshold(30)}},'Stewardship','recruit-cost'),.1);
+});
+
+test('all 46 specialist items have functional, non-stacking modifiers and independent routes',()=>{
+ const counts={recipe:0,accomplishment:0,discovery:0};
+ for(const item of catalog.specialistGear.filter(row=>row.acquisition)){
+  counts[item.acquisition.kind]++;
+  const p=progression.freshProgression();
+  p.xp[item.skill]=mastery.threshold(item.level);
+  p.owned=[item.id];
+  const effect=Object.keys(item.modifiers)[0];
+  const baseline=mastery.skillEffect(p,item.skill,effect);
+  progression.equip(p,item.id);
+  assert.ok(mastery.skillEffect(p,item.skill,effect)>baseline,item.id);
+ }
+ assert.deepEqual(counts,{recipe:18,accomplishment:24,discovery:4});
+ const p=progression.freshProgression();
+ const items=catalog.specialistGear.filter(row=>row.skill==='Combat');
+ p.xp.Combat=mastery.threshold(99);
+ p.owned=items.map(row=>row.id);
+ const base=mastery.skillEffect(p,'Combat','xp');
+ progression.equip(p,items.find(row=>row.level===60).id);
+ progression.equip(p,items.find(row=>row.level===90).id);
+ assert.equal(mastery.skillEffect(p,'Combat','xp'),Math.min(.25,base+.09));
+});
+
+test('specialist recipes stage inventory and stock together and cannot award twice',()=>{
+ const item=catalog.specialistGear.find(row=>row.id==='mastery.tribe-stonebreaker-grips');
+ const route=item.acquisition;
+ const p=progression.freshProgression();
+ p.xp.Mining=mastery.threshold(item.level);
+ const stock={wood:40,stone:0,iron:10,food:0};
+ const materials={[route.material]:route.quantity};
+ const craft=(record=p,facilities=['smith'],storage=stock,loot=materials)=>
+  mastery.stageSpecialistRecipe(record,item.id,facilities,storage,loot);
+ assert.equal(craft(),null,'cross-skill prerequisite');
+ p.xp[route.craftSkill]=mastery.threshold(route.craftLevel);
+ assert.equal(craft(p,[]),null,'facility prerequisite');
+ assert.equal(craft(p,['smith'],{...stock,iron:0}),null,'stock prerequisite');
+ assert.equal(craft(p,['smith'],stock,{}),null,'material prerequisite');
+ const done=craft();
+ assert.equal(done.storage.wood,stock.wood-route.stock.wood);
+ assert.equal(done.loot[route.material],0);
+ assert.equal(materials[route.material],route.quantity);
+ assert.deepEqual(p.owned,[],'failed save can discard staged changes');
+ const restored=progression.restoreProgression(JSON.parse(JSON.stringify(done.progression)));
+ assert.ok(restored.owned.includes(item.id));
+ assert.equal(craft(restored),null);
+});
+
+test('existing challenge receipts qualify for distinct specialist claims without replaying old rewards',()=>{
+ const p=progression.freshProgression();
+ const item=catalog.specialistGear.find(row=>row.id==='mastery.tribe-forester-cord');
+ p.tribe=mastery.restoreTribe({claimed:['woodcutting-apprentice','woodcutting-expert']});
+ p.owned=['mastery.forester-wrap'];
+ p.xp.Woodcutting=mastery.threshold(30);
+ assert.equal(mastery.stageMasteryClaim(p,item.id,2),null);
+ p.xp.Smithing=mastery.threshold(15);
+ assert.equal(mastery.stageMasteryClaim(p,item.id,1),null);
+ const claimed=mastery.stageMasteryClaim(p,item.id,2);
+ assert.deepEqual(claimed.progression.owned,['mastery.forester-wrap',item.id]);
+ const restored=progression.restoreProgression(JSON.parse(JSON.stringify(claimed.progression)));
+ assert.deepEqual(restored.tribe.claimed,['woodcutting-apprentice','woodcutting-expert',item.id]);
+ assert.equal(mastery.stageMasteryClaim(restored,item.id,2),null);
+ assert.equal(mastery.stageMasteryClaim(restored,'woodcutting-expert',2),null);
+ assert.equal(mastery.grandmasterReady(restored,'Woodcutting'),false);
+});
+
+test('all twelve level-99 milestones are non-XP, and scoped benefits respect their thresholds',()=>{
+ const maxima=catalog.skillMilestones.filter(row=>row.level===99);
+ assert.equal(maxima.length,12);
+ const p=progression.freshProgression();
+ for(const row of maxima){
+  assert.notEqual(row.effect,'xp');
+  if(!row.effect)continue;
+  p.xp[row.skill]=mastery.threshold(98);
+  const before=mastery.skillEffect(p,row.skill,row.effect);
+  p.xp[row.skill]=mastery.threshold(99);
+  assert.ok(mastery.skillEffect(p,row.skill,row.effect)>before,row.skill);
+ }
+ const order=catalog.workOrders.find(row=>row.skill==='Construction'&&row.level===75);
+ assert.equal(mastery.workOrderCost(p,order,10).wood,(order.cost.wood-Math.floor(order.cost.wood*.08))*10);
+ assert.equal(mastery.workOrderCost(p,order,10).stone,order.cost.stone*10);
+ assert.equal(mastery.skillBonusUnit(p,'Fishing','catch',()=>.079),1);
+ assert.equal(mastery.skillBonusUnit(p,'Fishing','catch',()=>.08),0);
+ p.xp.Fishing=mastery.threshold(98);
+ assert.equal(mastery.skillBonusUnit(p,'Fishing','catch',()=>0),0);
 });

@@ -1,6 +1,6 @@
-import {resources,type Resource} from './Economy';
+import {buildings,resources,spend,type Building,type Resource,type Stock} from './Economy';
 import {skills,skillId,skillActivities,skillMilestones,fieldTechniques,rareDiscoveries,specialistGear,challenges,grandmasters,achievements,milestoneLevels,
- type Activity,type Skill,type SkillEffect,type Criterion,type Challenge,type Discovery,type Reward} from './SkillCatalog';
+ type Activity,type Skill,type SkillEffect,type Criterion,type Challenge,type Discovery,type Reward,type WorkOrder} from './SkillCatalog';
 
 export const maxSkillXP=10_000_000;
 export const threshold=(level:number)=>Math.round(maxSkillXP*Math.pow((level-1)/98,3.5));
@@ -19,7 +19,14 @@ export interface SkillRecord {
  tribe?:TribeProgress;
 }
 const discoveryIds=new Set(rareDiscoveries.map(row=>row.id));
+const specialistById=new Map(specialistGear.map(row=>[row.id,row]));
 const rewardIds=new Set([...challenges,...grandmasters].map(row=>row.id));
+const discoveryGear=new Map<string,string>();
+for(const item of specialistGear){
+ if(item.acquisition?.kind==='accomplishment')rewardIds.add(item.id);
+ if(item.acquisition?.kind==='discovery')discoveryGear.set(item.acquisition.discoveryId,item.id);
+}
+export const discoveryEquipment=(id:string)=>discoveryGear.get(id);
 const knownActivities=new Set(skills.map(skill=>activityId(skill,skillActivities[skill])));
 export function activityId(skill:Skill,activity:Activity){return skillId(skill)+'.'+activity;}
 const count=(value:unknown)=>typeof value==='number'&&Number.isSafeInteger(value)?Math.max(0,value):0;
@@ -51,9 +58,36 @@ export function skillEffect(record:SkillRecord,skill:Skill,effect:SkillEffect){
  const current=level(record.xp[skill]??0);
  const milestonesBonus=skillMilestones.filter(row=>row.skill===skill&&row.level<=current&&row.effect===effect)
   .reduce((total,row)=>total+(row.amount??0),0);
- const gearBonus=Math.max(0,...specialistGear.filter(row=>row.skill===skill&&row.level<=current&&record.equipped[row.slot]===row.id)
+ const gearBonus=Math.max(0,...specialistGear.filter(row=>row.skill===skill&&row.level<=current&&record.equipped[row.slot]===row.id&&record.owned.includes(row.id))
    .map(row=>row.modifiers[effect]??0));
  return Math.min(effect==='discovery'?.75:.25,milestonesBonus+gearBonus);
+}
+
+export function skillBonusUnit(record:SkillRecord,skill:Skill,effect:SkillEffect,random=Math.random){
+ const chance=skillEffect(record,skill,effect);
+ return chance>0&&random()<chance?1:0;
+}
+
+export function workOrderCost(record:SkillRecord,order:WorkOrder,batch:number):Partial<Stock>{
+ const eligible=order.skill==='Construction'?'wood':order.skill==='Smithing'?'iron':undefined;
+ const effect=order.skill==='Construction'?'build':'craft';
+ const discount=eligible&&level(record.xp[order.skill]??0)===99?
+  skillMilestones.find(row=>row.skill===order.skill&&row.level===99&&row.effect===effect)?.amount??0:0;
+ return Object.fromEntries(resources.filter(resource=>order.cost[resource]).map(resource=>{
+  const perOrder=order.cost[resource]!;
+  return [resource,(perOrder-(resource===eligible?Math.floor(perOrder*discount):0))*batch];
+ }));
+}
+
+export function stageSpecialistRecipe<T extends SkillRecord>(record:T,id:string,facilities:readonly Building[],stored:Stock,materials:Record<string,number>){
+ const item=specialistById.get(id),recipe=item?.acquisition;
+ if(!item||recipe?.kind!=='recipe'||record.owned.includes(id)||!facilities.includes(recipe.facility)||
+   level(record.xp[item.skill]??0)<item.level||level(record.xp[recipe.craftSkill]??0)<recipe.craftLevel||
+   (materials[recipe.material]??0)<recipe.quantity)return null;
+ const storage={...stored};
+ if(!spend(storage,recipe.stock))return null;
+ const loot={...materials,[recipe.material]:materials[recipe.material]-recipe.quantity};
+ return {progression:{...record,owned:[...record.owned,id]},storage,loot};
 }
 
 export function fieldTrainingXP(record:SkillRecord,skill:Skill,source:string,difficulty:number){
@@ -82,6 +116,8 @@ export function rollSkillDiscovery(record:SkillRecord,context:DiscoveryContext,r
   multiplier??=1+skillEffect(record,context.skill,'discovery');
   if(random()<Math.min(1,row.chance*multiplier)){
    state.discoveries.push(row.id);
+   const equipment=discoveryEquipment(row.id);
+   if(equipment&&!record.owned.includes(equipment))record.owned.push(equipment);
    return row;
   }
  }
@@ -110,6 +146,12 @@ export function masteryClaim(record:SkillRecord,id:string,regions:number):Reward
  if(record.tribe?.claimed.includes(id))return undefined;
  const challenge=challenges.find(row=>row.id===id);
  if(challenge)return requirementsMet(record,challenge.skill,challenge.objectives,regions)?challenge.reward:undefined;
+ const item=specialistById.get(id),route=item?.acquisition;
+ if(item&&route?.kind==='accomplishment'){
+  const eligible=!record.owned.includes(id)&&level(record.xp[item.skill]??0)>=item.level&&
+   level(record.xp[route.crossSkill]??0)>=route.crossLevel&&regions>=route.regions;
+  return eligible?{kind:'gear',itemId:id}:undefined;
+ }
  const grandmaster=grandmasters.find(row=>row.id===id);
  return grandmaster&&grandmasterReady(record,grandmaster.skill)?{kind:'title',title:grandmaster.title}:undefined;
 }
@@ -133,7 +175,11 @@ export function validateSkillCatalog(validMaterial:(id:string)=>boolean){
  const positive=(n:number)=>Number.isSafeInteger(n)&&n>0;
  const effectSupported=(skill:Skill,effect:SkillEffect)=>{
   switch(effect){
-   case 'speed':case 'yield':return skill==='Woodcutting'||skill==='Mining';
+   case 'speed':return skill==='Woodcutting'||skill==='Mining';
+   case 'yield':return ['Woodcutting','Mining','Hunting','Farming','Foraging'].includes(skill);
+   case 'build':return skill==='Construction';
+   case 'catch':return skill==='Fishing';
+   case 'combat-stamina':return skill==='Combat';
    case 'craft':return skill==='Leatherworking'||skill==='Smithing';
    case 'discovery':return rareDiscoveries.some(row=>row.skill===skill);
    case 'xp':return true;
@@ -155,8 +201,20 @@ export function validateSkillCatalog(validMaterial:(id:string)=>boolean){
   !positive(row.level)||row.level>99||!(row.chance>0&&row.chance<=1)||!positive(row.quantity)||!validMaterial(row.itemId)||
   row.toolLevel!==undefined&&(!positive(row.toolLevel)||row.toolLevel>70)||
   row.regions?.some(region=>!Number.isInteger(region)||region<0||region>10)))throw Error('Invalid rare discovery');
+ const validAcquisition=(item:typeof specialistGear[number])=>{
+  const route=item.acquisition;
+  if(!route)return challenges.some(row=>row.reward.kind==='gear'&&row.reward.itemId===item.id);
+  if(route.kind==='discovery')return discoveryGear.get(route.discoveryId)===item.id&&rareDiscoveries.some(row=>
+   row.id===route.discoveryId&&row.skill===item.skill&&row.level>=item.level);
+  if(route.kind==='accomplishment')return knownSkills.has(route.crossSkill)&&route.crossSkill!==item.skill&&
+   positive(route.crossLevel)&&route.crossLevel<=99&&positive(route.regions)&&route.regions<=11;
+  return Object.hasOwn(buildings,route.facility)&&knownSkills.has(route.craftSkill)&&route.craftSkill!==item.skill&&
+   positive(route.craftLevel)&&route.craftLevel<=99&&Object.keys(route.stock).length>0&&
+   Object.entries(route.stock).every(([resource,amount])=>resources.includes(resource as Resource)&&positive(amount))&&
+   validMaterial(route.material)&&positive(route.quantity);
+ };
  if(challenges.some((row:Challenge)=>!knownSkills.has(row.skill)||!criteria(row.objectives)||!validReward(row.reward))||
   achievements.some(row=>!knownSkills.has(row.skill)||!criteria(row.objectives))||
-  specialistGear.some(row=>!knownSkills.has(row.skill)||!positive(row.level)||row.level>99||
+  specialistGear.some(row=>!validAcquisition(row)||!knownSkills.has(row.skill)||!positive(row.level)||row.level>99||
    Object.entries(row.modifiers).some(([effect,amount])=>!effectSupported(row.skill,effect as SkillEffect)||!(amount>0&&amount<=.75))))throw Error('Invalid skill progression content');
 }

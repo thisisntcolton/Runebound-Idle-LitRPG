@@ -4,7 +4,7 @@ Target: Blackroot v0.14 on production baseline `9fc0d65`. The [typed catalogue](
 
 ## In-game coverage
 
-- Twelve skills, existing level 1–99 curve, 109 implemented milestones (95 conventional entries and 14 field techniques), 56 one-time discoveries, 36 challenges, 2 specialized items, 120 derived achievements, 12 Grandmaster titles, and 12 work-order definitions.
+- Twelve skills, existing level 1–99 curve, 120 implemented milestones (106 conventional entries and 14 field techniques), 60 one-time discoveries, 36 challenges, 48 specialized items, 120 derived achievements, 12 Grandmaster titles, and 12 work-order definitions.
 - Milestone slots: 5, 10, 20, 30, 40, 50, 60, 75, 90, 99 per skill. An unfilled slot can earn a level achievement but does not advertise a reward or access unlock.
 - XP routes: timber, stone/iron, landed fish/net harvests, crops, creature defeats, leather processing and equipment, smithing equipment, construction, successful cooking, wild food/plant harvest, and funded village staffing/provisioning. Equipment professions and village professions also offer work orders: their costs are consumed from village storage, with no refund, inventory output, or time gate. The chest is required, and Smithing orders also require the smithy. Work-order options come in affordable quantities 1, 10, or 100. Each successful order counts once; batch size does not change its per-order cost. Stages unlock at 1/30/75; the board shows the best tier available for each skill.
 - Chronicle lists aggregate achievements by skill, claimed challenges, acquired specialized gear, recorded titles and confirmed/undiscovered entries; it does not reveal the name or reward of an undiscovered rare find. Titles are persistent Chronicle recognition, not stat buffs, buffs on equip, or cosmetic overlays.
@@ -16,7 +16,13 @@ Target: Blackroot v0.14 on production baseline `9fc0d65`. The [typed catalogue](
 - Accepted 72 vacant milestones. The other 48 candidates were either already occupied (37) or granted XP at level 99, where it cannot help (11). Some early amounts were raised just enough to exceed rounding on an eligible action. All existing entries and the XP curve remain in place.
 - Accepted 49 discoveries. Deferred Resin Pocket, Ironwood Memory, and Creekbank Reed because they would duplicate or weaken the existing Heartwood Cache, Living Heartwood, and River Weave finds. Ancient Resin Bead targets a wood node through Foraging and cannot fire; it was not retargeted or added under another skill.
 - New finds grant one existing material. Tool and region restrictions keep eligible sources authentic and partition broad wood/stone pools. Bristleback and Broodmother finds use a 10% chance per qualifying repeatable boss defeat instead of 0.4%; the Old Man of the River's find is guaranteed on that already exceptionally rare catch, and the Golden Trout find is 15% per such catch. These changes do not alter normal drops or catch rates.
-- Deferred all 46 specialist candidates. The 36 challenges already award titles or gear; no new route or reward slot was provided. No existing reward or previously claimed receipt was changed.
+- This initial expansion deferred 46 specialist candidates. The subsequent specialist completion integrated all of them without changing existing rewards or receipts.
+
+## Specialist and Grandmaster completion
+
+- Added 18 smithy recipes, 24 independent accomplishments, and four discovery gear rewards. Each equipment ID has one acquisition route. Recipes consume village stock and an existing frontier material in the same save as ownership. Accomplishments consult saved skill levels and region exploration; they require no challenge replay or new counters. They use the item ID as their independent claim receipt. Discovery-linked gear goes to existing ownership on the same successful action as its one-time material and discovery receipt; it is not automatically equipped.
+- The eleven previously empty level-99 slots now grant non-XP effects on reaching level 99. The existing Cooking level-99 recipe milestone and all Grandmaster title conditions are unchanged. Woodcutting and Mining improve ordinary yield; Hunting improves food yield on qualifying frontier prey; Combat lowers only basic Combat attack stamina; Leatherworking and Smithing improve existing material efficiency; Construction improves its wood refund; Fishing can keep a second copy of a rod catch; Farming improves planted crop harvest; Foraging improves wild food harvest; and Stewardship reduces the food cost of regular hires. Master Construction and Smithing orders also conserve wood and iron respectively. Nets, special abilities, assigned-worker output and ordinary loot odds are unchanged.
+- Four distinct additional finds award specialist equipment; they use confirmed wood, stone, rod-catch, and planted crop sources and still award one canonical stackable material each.
 
 ## Exact fields and examples
 
@@ -69,7 +75,7 @@ The shipped achievement catalogue uses the ten configured milestone levels. The 
 
 ### Specialized equipment
 
-Required `id`, `name`, `slot` (`hands` or `waist`), `skill`, `level` (minimum to equip), `armor` (use 0 for tools/accessories intended to trade off armor), `modifiers` (object). Uses existing owned/equipped gear and replaces other gear in the same slot. Not a recipe: award it through a challenge. No equipment art was supplied; existing inventory treatment applies.
+Required `id`, `name`, `slot` (`hands` or `waist`), `skill`, `level` (minimum to equip), `armor` (use 0 for tools/accessories intended to trade off armor), `modifiers` (object). Uses existing owned/equipped gear and replaces other gear in the same slot. Legacy items without an acquisition field still come from their existing challenges. New items use optional `acquisition`: `recipe` with `facility`, `craftSkill`, `craftLevel`, `stock`, `material`, and `quantity`; `accomplishment` with `crossSkill`, `crossLevel`, and `regions`; or `discovery` with `discoveryId`. Current recipes use the village smithy and count the item skill and equip level as an additional prerequisite. No equipment art was supplied; existing inventory treatment applies.
 
 ```json
 {"id":"mastery.forester-wrap","name":"Forester’s Wrap","slot":"hands","skill":"Woodcutting","level":5,"armor":0,"modifiers":{"speed":0.06}}
@@ -77,10 +83,13 @@ Required `id`, `name`, `slot` (`hands` or `waist`), `skill`, `level` (minimum to
 
 Mechanical effects connected today:
 - `speed`: Woodcutting and Mining node cooldown divisor; not movement, attack speed, or new regeneration.
-- `yield`: Woodcutting/Mining ordinary extra-unit roll, additive probability; never multiplies inventories.
+- `yield`: additive extra-unit chance for Woodcutting/Mining nodes or planted Farming harvests, or one bonus food roll on qualifying frontier prey or wild plants. Never multiplies inventories.
 - `discovery`: relative multiplier on new eligible discovery rolls only, not legacy loot tables.
 - `craft`: Leatherworking processing and applicable legacy equipment, and Smithing legacy gear; at most one saved unit on an eligible cost above one, never free crafting. Not frontier/war/cookbook recipe cost reduction.
 - `xp`: percentage bonus applied to existing skill XP paths and village orders; applies to the skill only.
+- `build`: Construction wood refund on eligible structures, with a whole-unit discount on Wood at level-99 Construction work orders. The level-99 Smithing `craft` benefit also discounts iron on Smithing orders.
+- `catch`: chance of one additional copy of a landed rod fish; no extra XP roll or discovery roll.
+- `combat-stamina`: reduction from baseline stamina on standard Combat attacks, not spells, specials, or the Hunting attack path.
 - `recruit-cost`: Stewardship regular hire fee only, rounded reduction of the initial 50 food. Not scripted recruits or visitor fees.
 
 Highest applicable equipped bonus per effect/skill, plus earned milestone bonuses. Total added modifier is capped at 0.25, except discovery at 0.75. Bonuses do not alter combat attack/defense statistics. Only use combinations with connected paths.

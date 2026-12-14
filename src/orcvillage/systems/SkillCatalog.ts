@@ -1,4 +1,4 @@
-import type {Resource} from './Economy';
+import type {Building,Resource,Stock} from './Economy';
 
 export const skills=['Woodcutting','Mining','Hunting','Combat','Leatherworking','Smithing','Construction','Cooking','Fishing','Farming','Foraging','Stewardship'] as const;
 export type Skill=typeof skills[number];
@@ -11,7 +11,7 @@ export const skillActivities:Record<Skill,Activity>={
  Woodcutting:'harvest',Mining:'harvest',Fishing:'catch',Farming:'harvest',Hunting:'hunt',Combat:'defeat',
  Leatherworking:'craft',Smithing:'craft',Construction:'build',Cooking:'cook',Foraging:'forage',Stewardship:'manage',
 };
-export type SkillEffect='speed'|'yield'|'discovery'|'craft'|'xp'|'recruit-cost';
+export type SkillEffect='speed'|'yield'|'discovery'|'craft'|'xp'|'recruit-cost'|'combat-stamina'|'build'|'catch';
 export interface Milestone {skill:Skill;level:MilestoneLevel;label:string;effect?:SkillEffect;amount?:number}
 export const milestones:readonly Milestone[]=[
  {skill:'Woodcutting',level:5,label:'Hold the action button to keep chopping.'},
@@ -129,7 +129,20 @@ export const fieldTechniques:readonly FieldTechnique[]=[
  {skill:'Foraging',level:40,source:'frontier',minimum:1,bonusXP:70,label:'Field botany: gain 70 extra XP harvesting frontier plants.'},
  {skill:'Foraging',level:75,source:'frontier',minimum:2,bonusXP:300,label:'Master foraging: gain 300 extra XP harvesting level-2 frontier plants.'},
 ];
-export const skillMilestones:readonly Milestone[]=[...milestones,...fieldTechniques.map(({skill,level,label})=>({skill,level,label}))];
+const grandmasterMilestones:readonly Milestone[]=[
+ {skill:'Woodcutting',level:99,label:'8 percentage points of extra timber yield chance.',effect:'yield',amount:.08},
+ {skill:'Mining',level:99,label:'8 percentage points of extra mining yield chance.',effect:'yield',amount:.08},
+ {skill:'Hunting',level:99,label:'12% chance of one extra food from frontier prey that already yields food.',effect:'yield',amount:.12},
+ {skill:'Combat',level:99,label:'Basic Combat attacks cost 6% less base stamina; Hunting attacks are unchanged.',effect:'combat-stamina',amount:.06},
+ {skill:'Leatherworking',level:99,label:'8 percentage points of extra material saving chance on hide processing and legacy recipes.',effect:'craft',amount:.08},
+ {skill:'Smithing',level:99,label:'8 percentage points of extra legacy material saving chance; Smithing work orders save 8% of their iron cost (whole units).',effect:'craft',amount:.08},
+ {skill:'Construction',level:99,label:'8 percentage points of extra wood refund chance on eligible buildings; Construction work orders save 8% of their wood cost (whole units).',effect:'build',amount:.08},
+ {skill:'Fishing',level:99,label:'8% chance to keep one extra copy of a successful rod catch.',effect:'catch',amount:.08},
+ {skill:'Farming',level:99,label:'8 percentage points of extra food yield chance in planted plots.',effect:'yield',amount:.08},
+ {skill:'Foraging',level:99,label:'12% chance to gather one extra food from wild plants.',effect:'yield',amount:.12},
+ {skill:'Stewardship',level:99,label:'Reduce the base food cost of regular hires by two more food.',effect:'recruit-cost',amount:.04},
+];
+export const skillMilestones:readonly Milestone[]=[...milestones,...fieldTechniques.map(({skill,level,label})=>({skill,level,label})),...grandmasterMilestones];
 
 export interface Discovery {
  id:string;name:string;skill:Skill;level:number;activity:Activity;source?:string;
@@ -194,6 +207,10 @@ export const rareDiscoveries:readonly Discovery[]=[
  {id:"tribe-find.ghost-fern-crown",name:"Ghost Fern Crown",skill:"Foraging",level:1,activity:"forage",source:"ghost-fern",rarity:"Rare",chance:0.015,itemId:"wilds.item.ghost-fern",quantity:1,feedback:"Gruk records a new find: Ghost Fern Crown."},
  {id:"tribe-find.stone-moss-crystal",name:"Stone Moss Crystal",skill:"Foraging",level:1,activity:"forage",source:"stone-moss",rarity:"Rare",chance:0.015,itemId:"wilds.item.quartz",quantity:1,feedback:"Gruk records a new find: Stone Moss Crystal."},
  {id:"tribe-find.hidden-wildflower-honey",name:"Hidden Wildflower Honey",skill:"Foraging",level:1,activity:"forage",source:"wildflower",rarity:"Rare",chance:0.015,itemId:"wilds.item.honey",quantity:1,feedback:"Gruk records a new find: Hidden Wildflower Honey."},
+ {id:"tribe-find.pine-grain-pattern",name:"Pine Grain Pattern",activity:"harvest",source:"wood",regions:[7],toolLevel:21,itemId:"wilds.item.pine-log",chance:0.035,skill:"Woodcutting",level:60,rarity:"Rare",quantity:1},
+ {id:"tribe-find.tin-veined-slate",name:"Tin-veined Slate",activity:"harvest",source:"stone",regions:[6],toolLevel:11,itemId:"wilds.item.tin-ore",chance:0.035,skill:"Mining",level:60,rarity:"Rare",quantity:1},
+ {id:"tribe-find.pumpkinseed-fossil",name:"Pumpkinseed Fossil",activity:"catch",source:"005-pumpkinseed",itemId:"wilds.item.fossil",chance:0.12,skill:"Fishing",level:60,rarity:"Rare",quantity:1},
+ {id:"tribe-find.cabbage-bed-mint",name:"Cabbage-bed Mint",activity:"harvest",source:"cabbage",regions:[4],itemId:"wilds.item.wild-mint",chance:0.06,skill:"Farming",level:60,rarity:"Rare",quantity:1},
 ];
 
 export type Criterion=
@@ -223,13 +240,64 @@ export interface Achievement {id:string;skill:Skill;label:string;objectives:read
 export const achievements:readonly Achievement[]=skills.flatMap(skill=>milestoneLevels.map(value=>({
  id:skillId(skill)+'-level-'+value,skill,label:skill+' level '+value,objectives:[{kind:'level',value}],
 })));
+export type SpecialistAcquisition=
+ | {kind:'recipe';facility:Building;craftSkill:Skill;craftLevel:number;stock:Partial<Stock>;material:string;quantity:number}
+ | {kind:'accomplishment';crossSkill:Skill;crossLevel:number;regions:number}
+ | {kind:'discovery';discoveryId:string};
 export interface SpecialistGear {
  id:string;name:string;slot:'hands'|'waist';skill:Skill;level:number;armor:number;
  modifiers:Partial<Record<SkillEffect,number>>;
+ acquisition?:SpecialistAcquisition;
 }
 export const specialistGear:readonly SpecialistGear[]=[
  {id:'mastery.forester-wrap',name:'Forester’s Wrap',slot:'hands',skill:'Woodcutting',level:5,armor:0,modifiers:{speed:.06}},
  {id:'mastery.forager-satchel',name:'Forager’s Satchel',slot:'waist',skill:'Foraging',level:5,armor:0,modifiers:{discovery:.25}},
+ {id:"mastery.tribe-forester-cord",name:"Forester Cord",slot:"waist",skill:"Woodcutting",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Smithing",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-forester-bracers",name:"Forester Bracers",slot:"hands",skill:"Woodcutting",level:60,armor:0,modifiers:{speed:0.07},acquisition:{kind:"discovery",discoveryId:"tribe-find.pine-grain-pattern"}},
+ {id:"mastery.tribe-forester-sash",name:"Forester Sash",slot:"waist",skill:"Woodcutting",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Smithing",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-stonebreaker-grips",name:"Stonebreaker Grips",slot:"hands",skill:"Mining",level:10,armor:0,modifiers:{yield:0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Woodcutting",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.birch-log",quantity:2}},
+ {id:"mastery.tribe-stonebreaker-cord",name:"Stonebreaker Cord",slot:"waist",skill:"Mining",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Woodcutting",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-stonebreaker-bracers",name:"Stonebreaker Bracers",slot:"hands",skill:"Mining",level:60,armor:0,modifiers:{yield:0.07},acquisition:{kind:"discovery",discoveryId:"tribe-find.tin-veined-slate"}},
+ {id:"mastery.tribe-stonebreaker-sash",name:"Stonebreaker Sash",slot:"waist",skill:"Mining",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Woodcutting",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-tracker-grips",name:"Tracker Grips",slot:"hands",skill:"Hunting",level:10,armor:0,modifiers:{discovery:0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Cooking",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.wild-mint",quantity:2}},
+ {id:"mastery.tribe-tracker-cord",name:"Tracker Cord",slot:"waist",skill:"Hunting",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Cooking",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-tracker-bracers",name:"Tracker Bracers",slot:"hands",skill:"Hunting",level:60,armor:0,modifiers:{discovery:0.07},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Cooking",craftLevel:30,stock:{wood:60,iron:15},material:"wilds.item.wild-mint",quantity:6}},
+ {id:"mastery.tribe-tracker-sash",name:"Tracker Sash",slot:"waist",skill:"Hunting",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Cooking",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-warrior-grips",name:"Warrior Grips",slot:"hands",skill:"Combat",level:10,armor:0,modifiers:{xp:0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Smithing",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.copper-ore",quantity:2}},
+ {id:"mastery.tribe-warrior-cord",name:"Warrior Cord",slot:"waist",skill:"Combat",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Smithing",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-warrior-bracers",name:"Warrior Bracers",slot:"hands",skill:"Combat",level:60,armor:0,modifiers:{xp:0.07},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Smithing",craftLevel:30,stock:{wood:60,iron:15},material:"wilds.item.copper-ore",quantity:6}},
+ {id:"mastery.tribe-warrior-sash",name:"Warrior Sash",slot:"waist",skill:"Combat",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Smithing",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-tanner-grips",name:"Tanner Grips",slot:"hands",skill:"Leatherworking",level:10,armor:0,modifiers:{craft:0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Hunting",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.wolf-pelt",quantity:2}},
+ {id:"mastery.tribe-tanner-cord",name:"Tanner Cord",slot:"waist",skill:"Leatherworking",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Hunting",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-tanner-bracers",name:"Tanner Bracers",slot:"hands",skill:"Leatherworking",level:60,armor:0,modifiers:{craft:0.07},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Hunting",craftLevel:30,stock:{wood:60,iron:15},material:"wilds.item.wolf-pelt",quantity:6}},
+ {id:"mastery.tribe-tanner-sash",name:"Tanner Sash",slot:"waist",skill:"Leatherworking",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Hunting",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-forgekeeper-grips",name:"Forgekeeper Grips",slot:"hands",skill:"Smithing",level:10,armor:0,modifiers:{craft:0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Mining",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.copper-ore",quantity:2}},
+ {id:"mastery.tribe-forgekeeper-cord",name:"Forgekeeper Cord",slot:"waist",skill:"Smithing",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Mining",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-forgekeeper-bracers",name:"Forgekeeper Bracers",slot:"hands",skill:"Smithing",level:60,armor:0,modifiers:{craft:0.07},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Mining",craftLevel:30,stock:{wood:60,iron:15},material:"wilds.item.copper-ore",quantity:6}},
+ {id:"mastery.tribe-forgekeeper-sash",name:"Forgekeeper Sash",slot:"waist",skill:"Smithing",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Mining",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-builder-grips",name:"Builder Grips",slot:"hands",skill:"Construction",level:10,armor:0,modifiers:{xp:0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Woodcutting",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.oak-log",quantity:2}},
+ {id:"mastery.tribe-builder-cord",name:"Builder Cord",slot:"waist",skill:"Construction",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Woodcutting",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-builder-bracers",name:"Builder Bracers",slot:"hands",skill:"Construction",level:60,armor:0,modifiers:{xp:0.07},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Woodcutting",craftLevel:30,stock:{wood:60,iron:15},material:"wilds.item.oak-log",quantity:6}},
+ {id:"mastery.tribe-builder-sash",name:"Builder Sash",slot:"waist",skill:"Construction",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Woodcutting",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-hearthcook-grips",name:"Hearthcook Grips",slot:"hands",skill:"Cooking",level:10,armor:0,modifiers:{xp:0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Foraging",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.wild-mint",quantity:2}},
+ {id:"mastery.tribe-hearthcook-cord",name:"Hearthcook Cord",slot:"waist",skill:"Cooking",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Foraging",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-hearthcook-bracers",name:"Hearthcook Bracers",slot:"hands",skill:"Cooking",level:60,armor:0,modifiers:{xp:0.07},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Foraging",craftLevel:30,stock:{wood:60,iron:15},material:"wilds.item.wild-mint",quantity:6}},
+ {id:"mastery.tribe-hearthcook-sash",name:"Hearthcook Sash",slot:"waist",skill:"Cooking",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Foraging",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-riverkeeper-grips",name:"Riverkeeper Grips",slot:"hands",skill:"Fishing",level:10,armor:0,modifiers:{discovery:0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Leatherworking",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.fiber",quantity:2}},
+ {id:"mastery.tribe-riverkeeper-cord",name:"Riverkeeper Cord",slot:"waist",skill:"Fishing",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Leatherworking",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-riverkeeper-bracers",name:"Riverkeeper Bracers",slot:"hands",skill:"Fishing",level:60,armor:0,modifiers:{discovery:0.07},acquisition:{kind:"discovery",discoveryId:"tribe-find.pumpkinseed-fossil"}},
+ {id:"mastery.tribe-riverkeeper-sash",name:"Riverkeeper Sash",slot:"waist",skill:"Fishing",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Leatherworking",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-grower-grips",name:"Grower Grips",slot:"hands",skill:"Farming",level:10,armor:0,modifiers:{discovery:0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Foraging",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.wildflower",quantity:2}},
+ {id:"mastery.tribe-grower-cord",name:"Grower Cord",slot:"waist",skill:"Farming",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Foraging",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-grower-bracers",name:"Grower Bracers",slot:"hands",skill:"Farming",level:60,armor:0,modifiers:{discovery:0.07},acquisition:{kind:"discovery",discoveryId:"tribe-find.cabbage-bed-mint"}},
+ {id:"mastery.tribe-grower-sash",name:"Grower Sash",slot:"waist",skill:"Farming",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Foraging",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-herbalist-cord",name:"Herbalist Cord",slot:"waist",skill:"Foraging",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Farming",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-herbalist-bracers",name:"Herbalist Bracers",slot:"hands",skill:"Foraging",level:60,armor:0,modifiers:{discovery:0.07},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Farming",craftLevel:30,stock:{wood:60,iron:15},material:"wilds.item.fiber",quantity:6}},
+ {id:"mastery.tribe-herbalist-sash",name:"Herbalist Sash",slot:"waist",skill:"Foraging",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Farming",crossLevel:50,regions:4}},
+ {id:"mastery.tribe-steward-grips",name:"Steward Grips",slot:"hands",skill:"Stewardship",level:10,armor:0,modifiers:{"recruit-cost":0.03},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Construction",craftLevel:5,stock:{wood:18,iron:3},material:"wilds.item.birch-log",quantity:2}},
+ {id:"mastery.tribe-steward-cord",name:"Steward Cord",slot:"waist",skill:"Stewardship",level:30,armor:0,modifiers:{xp:0.05},acquisition:{kind:"accomplishment",crossSkill:"Construction",crossLevel:15,regions:2}},
+ {id:"mastery.tribe-steward-bracers",name:"Steward Bracers",slot:"hands",skill:"Stewardship",level:60,armor:0,modifiers:{"recruit-cost":0.07},acquisition:{kind:"recipe",facility:"smith",craftSkill:"Construction",craftLevel:30,stock:{wood:60,iron:15},material:"wilds.item.birch-log",quantity:6}},
+ {id:"mastery.tribe-steward-sash",name:"Steward Sash",slot:"waist",skill:"Stewardship",level:90,armor:0,modifiers:{xp:0.09},acquisition:{kind:"accomplishment",crossSkill:"Construction",crossLevel:50,regions:4}},
 ];
 export interface WorkOrder {skill:Skill;label:string;cost:Partial<Record<Resource,number>>;xp:number;facility?:'smith';level?:number}
 export const workOrders:readonly WorkOrder[]=[
