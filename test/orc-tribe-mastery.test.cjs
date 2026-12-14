@@ -5,18 +5,27 @@ const catalog=load('src/orcvillage/systems/SkillCatalog.ts');
 const mastery=load('src/orcvillage/systems/TribeMastery.ts');
 const progression=load('src/orcvillage/systems/Progression.ts');
 const frontier=load('src/orcvillage/data-frontier.ts');
+const {fish}=load('src/orcvillage/systems/Fish.ts');
+const {crops}=load('src/orcvillage/systems/Farming.ts');
+const {wildPool}=load('src/orcvillage/data-wilds.ts');
+const {frontierCreatures,frontierBosses}=load('src/orcvillage/data-frontier-creatures.ts');
+const fromRegion=region=>[...wildPool(region),...frontierCreatures.filter(row=>row.region===region),...frontierBosses.filter(row=>row.region===region)];
 
 
 test('skill catalog covers twelve skills, all achievement slots, and known material rewards',()=>{
- const materials=new Set(frontier.frontierNodes.flatMap(node=>[node.id,node.rare].filter(Boolean)).map(frontier.frontierItem));
- materials.add('wilds.item.living-heartwood');
+ const materials=new Set([
+  ...frontier.frontierNodes.flatMap(node=>[node.id,node.rare].filter(Boolean)).map(frontier.frontierItem),
+  ...frontier.frontierFinds.filter(row=>row.reward).map(row=>frontier.frontierItem(row.reward)),
+  ...Array.from({length:11},(_,region)=>fromRegion(region)).flat().flatMap(row=>[row.lootId,row.extra&&frontier.frontierItem(row.extra)].filter(Boolean)),
+ ]);
  mastery.validateSkillCatalog(id=>materials.has(id));
  assert.equal(catalog.skills.length,12);
  assert.equal(catalog.challenges.length,36);
  assert.equal(catalog.grandmasters.length,12);
  assert.equal(catalog.achievements.length,120);
- assert.equal(catalog.rareDiscoveries.length,7);
- assert.equal(catalog.skillMilestones.length,37);
+ assert.equal(catalog.rareDiscoveries.length,56);
+ assert.equal(catalog.skillMilestones.length,109);
+ assert.deepEqual(catalog.specialistGear.map(row=>row.id),['mastery.forester-wrap','mastery.forager-satchel']);
  assert.equal(catalog.workOrders.length,12);
 });
 
@@ -48,8 +57,45 @@ test('discoveries require real action context and each reward survives reload as
  assert.equal(mastery.rollSkillDiscovery(record,context,()=>.9),undefined);
  assert.equal(mastery.rollSkillDiscovery(record,context,()=>0).itemId,'wilds.item.flint');
  record=progression.restoreProgression(JSON.parse(JSON.stringify(record)));
- assert.equal(mastery.rollSkillDiscovery(record,context,()=>0),undefined);
  assert.deepEqual(record.tribe.discoveries,['flint-find']);
+ assert.equal(mastery.rollSkillDiscovery(record,context,()=>0).id,'tribe-find.quartz-vein');
+ assert.deepEqual(record.tribe.discoveries,['flint-find','tribe-find.quartz-vein']);
+});
+
+test('each new find can award once through its actual source and persists on reload',()=>{
+ const rows=catalog.rareDiscoveries.filter(row=>row.id.startsWith('tribe-find.'));
+ assert.equal(rows.length,49);
+ const contextFor={
+  Woodcutting:row=>({region:row.regions?.[0]??4,toolLevel:1}),
+  Mining:row=>({region:row.regions?.[0]??0,toolLevel:row.source==='iron'?11:1}),
+  Fishing:row=>fish.find(f=>f.id===row.source)&&({region:5}),
+  Farming:row=>crops.find(c=>c.id===row.source)&&({region:4}),
+  Hunting:row=>{const region=Array.from({length:11},(_,i)=>i).find(i=>fromRegion(i).some(c=>c.id===row.source));return region===undefined?null:{region};},
+  Foraging:row=>{const node=frontier.frontierNodes.find(n=>n.id===row.source&&n.kind==='food');return node&&{region:node.region};},
+ };
+ for(const row of rows){
+  const facts=contextFor[row.skill](row);
+  assert.ok(facts,row.id);
+  const p=progression.freshProgression();
+  p.xp[row.skill]=mastery.threshold(Math.max(row.level,fish.find(f=>f.id===row.source)?.level??1,crops.find(c=>c.id===row.source)?.level??1));
+  p.tribe=mastery.restoreTribe({discoveries:catalog.rareDiscoveries.filter(other=>other!==row).map(other=>other.id)});
+  const context={skill:row.skill,activity:row.activity,source:row.source,...facts};
+  assert.equal(mastery.rollSkillDiscovery(p,{...context,source:'ineligible'},()=>0),undefined,row.id);
+  assert.equal(mastery.rollSkillDiscovery(p,context,()=>0)?.id,row.id);
+  const restored=progression.restoreProgression(JSON.parse(JSON.stringify(p)));
+  assert.equal(mastery.rollSkillDiscovery(restored,context,()=>0),undefined,row.id);
+ }
+});
+
+test('new XP milestones apply below the cap without altering the level curve',()=>{
+ const p=progression.freshProgression();
+ p.xp.Woodcutting=mastery.threshold(10);
+ mastery.addSkillXP(p,'Woodcutting',10);
+ assert.equal(p.xp.Woodcutting,mastery.threshold(10)+11);
+ for(const skill of catalog.skills){
+  p.xp[skill]=mastery.threshold(98);
+  assert.ok(mastery.skillEffect(p,skill,'xp')>0&&mastery.skillEffect(p,skill,'xp')<=.25);
+ }
 });
 
 test('multiple requirements gate staged claims, and grandmaster requires all tiers and level 99',()=>{

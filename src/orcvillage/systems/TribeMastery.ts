@@ -74,11 +74,13 @@ function discoveryRandom(){return globalThis.crypto.getRandomValues(discoveryDic
 export function rollSkillDiscovery(record:SkillRecord,context:DiscoveryContext,random=discoveryRandom):Discovery|undefined {
  const current=level(record.xp[context.skill]??0);
  const state=record.tribe??=restoreTribe();
+ let multiplier:number|undefined;
  for(const row of rareDiscoveries){
   if(state.discoveries.includes(row.id)||row.skill!==context.skill||row.activity!==context.activity||current<row.level)continue;
   if(row.regions&&!row.regions.includes(context.region)||row.source!==undefined&&row.source!==context.source||
     row.toolLevel!==undefined&&(context.toolLevel??0)<row.toolLevel)continue;
-  if(random()<Math.min(1,row.chance*(1+skillEffect(record,row.skill,'discovery')))){
+  multiplier??=1+skillEffect(record,context.skill,'discovery');
+  if(random()<Math.min(1,row.chance*multiplier)){
    state.discoveries.push(row.id);
    return row;
   }
