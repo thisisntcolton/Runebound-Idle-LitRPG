@@ -4,6 +4,7 @@ import {crudeClubCombat,warGear,warGearById} from '../data-combat';
 import {restoreCombat,type CombatProgress} from './CombatProgress';
 import {skills,specialistGear,type Skill} from './SkillCatalog';
 import {level,maxSkillXP,restoreTribe,type TribeProgress} from './TribeMastery';
+import type {ResidentOrigin,Workplace} from './Residents';
 export {skills,type Skill} from './SkillCatalog';
 export {threshold,level} from './TribeMastery';
 export const gear=[
@@ -25,10 +26,10 @@ export const gear=[
  ...warGear.map(item=>({...item,name:item.name+' ['+item.rarity+']'})),
  ...specialistGear.map(item=>({...item,wood:0,iron:0,leather:0,dropOnly:true as const})),
 ] as const;
-export interface Recruit {id:number;name:string;rarity:string;job:Resource;trait:string;relationship:number}
-export interface Progression {xp:Partial<Record<Skill,number>>;owned:string[];equipped:Record<string,string>;discoveries:string[];recruits:Recruit[];visitor?:Recruit;nextVisitor:number;era:number;combat?:CombatProgress;tribe?:TribeProgress}
+export interface Recruit {id:number;name:string;rarity:string;job:Resource;trait:string;relationship:number;workplace?:Workplace;origin?:ResidentOrigin;joinedDay?:number}
+export interface Progression {xp:Partial<Record<Skill,number>>;owned:string[];equipped:Record<string,string>;discoveries:string[];recruits:Recruit[];residentVersion?:number;visitor?:Recruit;nextVisitor:number;era:number;combat?:CombatProgress;tribe?:TribeProgress}
 export function freshProgression():Progression{return {xp:{},owned:[],equipped:{},discoveries:[],recruits:[],nextVisitor:Date.now()+1800000,era:1};}
-export function restoreProgression(raw?:Progression):Progression{const p=freshProgression();if(!raw)return p;for(const s of skills){const x=raw.xp?.[s];if(typeof x==='number'&&Number.isFinite(x))p.xp[s]=Math.max(0,Math.min(maxSkillXP,x));}p.owned=gear.filter(g=>raw.owned?.includes(g.id)).map(g=>g.id);for(const g of gear)if(p.owned.includes(g.id)&&raw.equipped?.[g.slot]===g.id&&canEquipSpecialist(p,g.id))p.equipped[g.slot]=g.id;if(twoHanded(p.equipped.weapon))delete p.equipped.offhand;p.discoveries=Array.isArray(raw.discoveries)?raw.discoveries.filter(x=>typeof x==='string').slice(0,500):[];p.recruits=Array.isArray(raw.recruits)?raw.recruits.filter(r=>r&&typeof r.name==='string'&&['wood','stone','iron','food'].includes(r.job)):[];p.visitor=raw.visitor;p.nextVisitor=Number.isFinite(raw.nextVisitor)?raw.nextVisitor:p.nextVisitor;p.era=Math.max(1,Math.min(3,Math.floor(raw.era||1)));if(raw.combat)p.combat=restoreCombat(raw.combat);if(raw.tribe)p.tribe=restoreTribe(raw.tribe);return p;}
+export function restoreProgression(raw?:Progression):Progression{const p=freshProgression();if(!raw)return p;for(const s of skills){const x=raw.xp?.[s];if(typeof x==='number'&&Number.isFinite(x))p.xp[s]=Math.max(0,Math.min(maxSkillXP,x));}p.owned=gear.filter(g=>raw.owned?.includes(g.id)).map(g=>g.id);for(const g of gear)if(p.owned.includes(g.id)&&raw.equipped?.[g.slot]===g.id&&canEquipSpecialist(p,g.id))p.equipped[g.slot]=g.id;if(twoHanded(p.equipped.weapon))delete p.equipped.offhand;p.discoveries=Array.isArray(raw.discoveries)?raw.discoveries.filter(x=>typeof x==='string').slice(0,500):[];p.recruits=Array.isArray(raw.recruits)?raw.recruits.filter(r=>r&&typeof r.name==='string'&&['wood','stone','iron','food'].includes(r.job)):[];p.residentVersion=raw.residentVersion===1?1:undefined;p.visitor=raw.visitor;p.nextVisitor=Number.isFinite(raw.nextVisitor)?raw.nextVisitor:p.nextVisitor;p.era=Math.max(1,Math.min(3,Math.floor(raw.era||1)));if(raw.combat)p.combat=restoreCombat(raw.combat);if(raw.tribe)p.tribe=restoreTribe(raw.tribe);return p;}
 export const twoHanded=(id:string|undefined)=>id==='battleaxe'||!!(id&&warGearById.get(id)?.twoHanded);
 function canEquipSpecialist(p:Progression,id:string){const item=specialistGear.find(row=>row.id===id);return !item||level(p.xp[item.skill]??0)>=item.level;}
 export function equip(p:Progression,id:string){const g=gear.find(g=>g.id===id);if(!g||!p.owned.includes(id)||!canEquipSpecialist(p,id))return;if(p.equipped[g.slot]===id){delete p.equipped[g.slot];return;}if(g.slot==='offhand'&&twoHanded(p.equipped.weapon))delete p.equipped.weapon;if(twoHanded(id))delete p.equipped.offhand;p.equipped[g.slot]=id;}
