@@ -34,6 +34,8 @@ advance(550,true,1);
 assert.equal(scheduler.view(person.id).activity,'Working');
 advance(1070,true,1);
 assert.equal(scheduler.view(person.id).activity,'Delivering');
+advance(1070,false,1);
+assert.equal(scheduler.view(person.id).activity,'At the commons');
 advance(1300,true,640);
 assert.equal(scheduler.view(person.id).activity,'Resting');
 advance(550,true,1,(x)=>x>=412&&x<=446);

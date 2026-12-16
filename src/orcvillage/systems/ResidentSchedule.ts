@@ -51,7 +51,8 @@ export class ResidentSchedule {
    const work=target?{x:target.x+(index%7-3)*7,y:target.y+30+Math.floor(index%21/7)*7}:home;
    const commons={x:villageCommons.fire.x+((index%9)-4)*10,y:446+Math.floor(index%27/9)*13};
    const delivery={x:villageCommons.stock.x+(index%7-3)*7,y:villageCommons.stock.y+23};
-   const goal=residentDestination(person.id,minute,!!site);
+   const scheduled=residentDestination(person.id,minute,!!site);
+   const goal=scheduled==='stockpile'&&(!foodAvailable||(site&&halted?.has(site)))?'commons':scheduled;
    const destination={home,work,commons,stockpile:delivery}[goal];
    let state=this.states.get(person.id);
    if(!state){
@@ -100,7 +101,7 @@ export class ResidentSchedule {
    state.activity=state.failedFor===goal?'Workplace inaccessible':
     goal==='home'?(away?'Returning to rest':'Resting'):
     goal==='work'?(away?'Traveling to work':(site&&halted?.get(site))||(foodAvailable?'Working':'Waiting for stored food')):
-    goal==='stockpile'?(away&&foodAvailable?'Delivering':'At the stockpile'):'At the commons';
+    goal==='stockpile'?(away?'Delivering':'At the stockpile'):'At the commons';
   }
   if(residents.length)this.cursor=(this.cursor+1)%residents.length;
  }

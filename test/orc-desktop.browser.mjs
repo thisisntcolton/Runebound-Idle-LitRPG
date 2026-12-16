@@ -126,6 +126,12 @@ try {
   };
   const saveKey = 'orc-village-v1';
   const readSave = expression => evaluate(`(${expression})(JSON.parse(localStorage.getItem('${saveKey}')))`);
+  if (process.env.BLACKROOT_VILLAGE_ONLY === '1') {
+    const {verifyVillage} = await import('./orc-village-residents.browser.mjs');
+    await verifyVillage({cdp,evaluate,waitFor,walk,space,escape,click,clickElement,clickLabel,resize,screenshot,readSave,saveKey,gameUrl,errors});
+  } else await verifyDesktop();
+
+  async function verifyDesktop(){
   const stock = {wood: 900, stone: 500, iron: 200, food: 120};
   const fixture = {
     version: 1, storage: 900, inventory: 27, x: 151, y: 222, axeLevel: 5, pickaxeLevel: 12,
@@ -576,6 +582,8 @@ try {
     saved.story.fire=true;saved.story.hall=3;saved.story.huts=7;saved.story.urga=true;
     saved.wild.huts=[3,2,2,1,1,1,1];saved.wild.well=true;
     saved.workers={wood:2,stone:1,iron:1,food:1};
+    delete saved.wild.progression.residentVersion;
+    saved.wild.progression.recruits=saved.wild.progression.recruits.filter(resident=>resident.id>0);
   `;
   await loadKitchen(villageFixture+`
     saved.x=360;saved.y=436;saved.built=[];saved.story.fire=false;saved.story.hall=0;saved.story.huts=0;
@@ -775,8 +783,14 @@ try {
   await close();
   await open('village','Village');
   await clickLabel('.orc-management nav button','Workers');
-  await clickElement("[...document.querySelectorAll('.orc-management article')].find(article=>article.querySelector('strong')?.textContent==='food')?.querySelector('button')");
+  await clickElement("[...document.querySelectorAll('.orc-management article')].find(article=>article.querySelector('strong')?.textContent==='Farm')?.querySelector('button')");
+  await clickLabel('.orc-management article button','Hire: 50 food');
   assert.equal(await readSave('save=>save.workers.food'),2);
+  const farmCrew=await readSave("save=>save.wild.progression.recruits.filter(resident=>resident.workplace==='farm').map(resident=>resident.id)");
+  assert.equal(new Set(farmCrew).size,2);
+  await cdp('Page.reload');
+  await waitFor("!!document.querySelector('.orc-desktop-dock')&&!document.querySelector('dialog[open],.orc-management')");
+  assert.deepEqual(await readSave("save=>save.wild.progression.recruits.filter(resident=>resident.workplace==='farm').map(resident=>resident.id)"),farmCrew);
   await close();
   console.log('PASS smithy work station, crop harvest, preserved timers and worker assignment');
 
@@ -1405,6 +1419,7 @@ try {
   assert.deepEqual(await evaluate('window.blackrootOscillators.filter(frequency=>frequency>=1000)'),[]);
   await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:fallback.identifier});
   console.log('PASS mobile gesture unlock with Vorbis disabled and AAC village music and nighttime ambience');
+  }
 
 } finally {
   await send('Target.disposeBrowserContext', {browserContextId});

@@ -40,9 +40,10 @@ export class ResidentActors {
     if(dx)sprite.setFlipX(dx<0);
     playSurvivorPose(sprite,resident.id,state.moving?'walk_proxy':suitableWork?'work_proxy':'idle');
    }else if(state.moving)sprite.play(`gruk-walk-${actor.facing}`,true);
-   else if(state.activity==='Working'&&resident.job==='wood'){
-    const key=`gruk-chop-${actor.facing}`;
-    if(this.scene.anims.exists(key)&&!sprite.anims.isPlaying)sprite.play(key);
+   else if(state.activity==='Working'&&(resident.job==='wood'||resident.job==='food')){
+    const action=resident.job==='wood'?'chop':'harvest';
+    const key=`gruk-${action}-${actor.facing}`;
+    if(this.scene.anims.exists(key))sprite.play(key,true);
    }else if(sprite.anims.isPlaying||sprite.texture.key!=='gruk'){
     sprite.stop();sprite.setTexture('gruk',actor.facing*8+4);
    }
