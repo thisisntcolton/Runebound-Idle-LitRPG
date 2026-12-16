@@ -2,9 +2,9 @@ import {frontierTerrain,frontierRegion,type Footprint} from '../data-frontier';
 
 type Point={x:number;y:number};
 type Blocked=((x:number,y:number)=>boolean)&{segmentClear?:(a:Point,b:Point)=>boolean};
+type PathBounds={left:number;right:number;top:number;bottom:number};
 const limits={left:20,right:340,top:104,bottom:486};
-const spacing=8,columns=Math.floor((limits.right-limits.left)/spacing)+1;
-const rows=Math.floor((limits.bottom-limits.top)/spacing)+1;
+const spacing=8;
 const offsets=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]] as const;
 const distance=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y);
 const clamp=(n:number,min:number,max:number)=>Math.max(min,Math.min(n,max));
@@ -58,9 +58,9 @@ export function creatureFootprint(region:number,radius:number,flies:boolean,obje
  return blocked;
 }
 
-export function nearestCreatureTile(point:Point,blocked:Blocked,range=72):Point|undefined{
+export function nearestCreatureTile(point:Point,blocked:Blocked,range=72,bounds:PathBounds=limits):Point|undefined{
  if(!Number.isFinite(point.x)||!Number.isFinite(point.y))return;
- const start={x:clamp(point.x,limits.left,limits.right),y:clamp(point.y,limits.top,limits.bottom)};
+ const start={x:clamp(point.x,bounds.left,bounds.right),y:clamp(point.y,bounds.top,bounds.bottom)};
  if(!blocked(start.x,start.y))return start;
  // Search nearby ground deterministically so reloads cannot choose a different spawn.
  let best:Point|undefined,bestDistance=Infinity;
@@ -86,19 +86,18 @@ function sampleClear(a:Point,b:Point,blocked:Blocked){
  return true;
 }
 
-function gridPoint(id:number):Point{
- return {x:limits.left+(id%columns)*spacing,y:limits.top+Math.floor(id/columns)*spacing};
-}
-
-export function creaturePath(start:Point,target:Point,blocked:Blocked):Point[]|undefined{
- const goal=nearestCreatureTile(target,blocked,14);
+export function creaturePath(start:Point,target:Point,blocked:Blocked,bounds:PathBounds=limits):Point[]|undefined{
+ const columns=Math.floor((bounds.right-bounds.left)/spacing)+1;
+ const rows=Math.floor((bounds.bottom-bounds.top)/spacing)+1;
+ const gridPoint=(id:number)=>({x:bounds.left+(id%columns)*spacing,y:bounds.top+Math.floor(id/columns)*spacing});
+ const goal=nearestCreatureTile(target,blocked,14,bounds);
  if(!goal||blocked(start.x,start.y))return;
  if(clear(start,goal,blocked))return [goal];
 
  const starts:number[]=[];
  const goals=new Set<number>();
  const localCells=(p:Point,visit:(id:number)=>void)=>{
-  const column=Math.round((p.x-limits.left)/spacing),row=Math.round((p.y-limits.top)/spacing);
+  const column=Math.round((p.x-bounds.left)/spacing),row=Math.round((p.y-bounds.top)/spacing);
   for(let y=Math.max(0,row-2);y<=Math.min(rows-1,row+2);y++){
    for(let x=Math.max(0,column-2);x<=Math.min(columns-1,column+2);x++){
     const id=y*columns+x;

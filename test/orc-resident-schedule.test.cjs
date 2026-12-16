@@ -1,0 +1,44 @@
+const assert=require('node:assert/strict');
+const load=require('./load-orc-typescript.cjs');
+const {residentPath,residentDestination,ResidentSchedule}=load('src/orcvillage/systems/ResidentSchedule.ts');
+const {localResident}=load('src/orcvillage/systems/Residents.ts');
+const wall=(x,y)=>x>=416&&x<=446&&y>=300&&y<=535;
+const route=residentPath({x:340,y:420},{x:490,y:330},wall);
+assert.ok(route&&route.length>1);
+assert.ok(route.every(point=>!wall(point.x,point.y)));
+assert.equal(residentPath({x:340,y:420},{x:490,y:330},(x)=>x===340),undefined);
+assert.equal(residentDestination(-1,120,true),'home');
+assert.equal(residentDestination(-1,550,true),'work');
+assert.equal(residentDestination(-1,1070,true),'stockpile');
+assert.equal(residentDestination(-1,550,false),'commons');
+const person={...localResident([],'wood','local',1),workplace:'yard'};
+const sites=new Map([[person.id,'yard']]);
+const scheduler=new ResidentSchedule();
+let now=0;
+const advance=(clock,food,steps,blocked=wall)=>{
+ for(let i=0;i<steps;i++){
+  const requests=scheduler.pathRequests;
+  scheduler.update([person],sites,clock,1,food,now+=50,50,blocked);
+  assert.ok(scheduler.pathRequests-requests<=1);
+  const {position}=scheduler.view(person.id);
+  assert.ok(!blocked(position.x,position.y));
+ }
+};
+advance(120,true,1);
+assert.equal(scheduler.view(person.id).activity,'Resting');
+advance(550,true,1);
+assert.equal(scheduler.view(person.id).activity,'Traveling to work');
+advance(550,false,640);
+assert.equal(scheduler.view(person.id).activity,'Waiting for stored food');
+advance(550,true,1);
+assert.equal(scheduler.view(person.id).activity,'Working');
+advance(1070,true,1);
+assert.equal(scheduler.view(person.id).activity,'Delivering');
+advance(1300,true,640);
+assert.equal(scheduler.view(person.id).activity,'Resting');
+advance(550,true,1,(x)=>x>=412&&x<=446);
+assert.equal(scheduler.view(person.id).activity,'Workplace inaccessible');
+assert.equal(scheduler.unreachable(person.id,'yard'),true);
+advance(550,true,680);
+assert.equal(scheduler.view(person.id).activity,'Working');
+console.log('PASS Blackroot resident route, daily schedule, recovery, upkeep pose and path budget');

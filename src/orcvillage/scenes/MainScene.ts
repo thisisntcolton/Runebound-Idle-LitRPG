@@ -72,6 +72,8 @@ import {ResponsiveUIManager} from '../ui/ResponsiveUIManager';
 import {freshWild,regions,exitRegion,wildNodes} from '../systems/Wilderness';
 import {installIntro} from '../ui/Intro';
 import {availableWorkplace,isWorkplace,localResident,migrateResidents,moveResident,residentAssignments,workplaceCapacity,workplaceIds,workplaces,workerTotals,type VillageWorkplaces,type Workplace} from '../systems/Residents';
+import {ResidentSchedule} from '../systems/ResidentSchedule';
+import {ResidentActors} from '../assets/ResidentActors';
 import {StorySystem,freshStory,hallCosts,campfireCost,campfireObjective,hutCost,urgaCost,hutUpgrades} from '../systems/Story';
 import {resources,nodes,toolCost,toolName,costText,damage,cooldown,hitsRequired,buildings,Building,spend,Resource,Stock,agricultureCosts,firstPickaxeCost,lumberUpgradeCost,yardCatalogueUpgradeCosts} from '../systems/Economy';
 import Phaser from 'phaser';import {createArt,preloadArt} from '../assets/Art';import {Player} from '../entities/Player';import {Tree} from '../entities/Tree';import {Camp} from '../entities/Camp';import {Joystick} from '../ui/Joystick';import {UpgradeSystem} from '../systems/UpgradeSystem';import {SaveSystem} from '../systems/SaveSystem';
@@ -1558,10 +1560,27 @@ export class MainScene extends Phaser.Scene {
    this.villageDoorTargets.push(target);
   }
  }
- private updateVillageLife(now:number,night:boolean){
+ private residentSchedule=new ResidentSchedule();
+ private residentActors?:ResidentActors;
+ private updateVillageLife(now:number,night:boolean,delta:number){
   const visible=this.wild.region===4&&!this.hutRoom;
   this.gateArt?.setVisible(visible);this.villageDoorTargets.forEach(target=>{target.input!.enabled=visible;});
-  this.villageLife.update(now,night,{visible,fire:this.story.data.fire,urga:this.story.data.urga,hall:this.story.data.hall,well:!!this.wild.well,built:this.camp.built,workers:this.camp.workers,recruits:this.prog.recruits});
+  this.villageLife.update(now,night,{visible,fire:this.story.data.fire,urga:this.story.data.urga,hall:this.story.data.hall,well:!!this.wild.well,built:this.camp.built});
+  if(!this.residentActors){
+   this.residentActors=new ResidentActors(this);
+   this.events.once('shutdown',()=>{this.residentActors?.destroy();this.residentActors=undefined;this.residentSchedule=new ResidentSchedule();});
+  }
+  if(visible&&this.prog.recruits.length){
+   const sites=new Map<number,Workplace>();
+   for(const [site,workers] of residentAssignments(this.prog.recruits,this.workplaceSettings())){
+    for(const resident of workers)sites.set(resident.id,site);
+   }
+   const buildings=this.villageBuildings();
+   const blocked=(x:number,y:number)=>this.villageCollision(x,y,buildings);
+   this.residentSchedule.update(this.prog.recruits,sites,this.wild.clock??420,this.story.data.huts,
+    this.camp.storage.food>=sites.size,this.time.now,delta,blocked);
+  }
+  this.residentActors.update(visible,this.prog.recruits,this.residentSchedule);
   for(const {image,building} of this.villageRoofs){
    image.setVisible(visible);
    if(visible)image.setAlpha(roofOccludes(this.player.x,this.player.y,building)?.31:1);
@@ -1877,7 +1896,7 @@ export class MainScene extends Phaser.Scene {
  private villageBuildings():PlacedBuilding[]{const ids=this.camp.built.filter(b=>b!=='hut'&&b!=='chest');return [{kind:'hut',x:this.camp.hutSprite.x,y:this.camp.hutSprite.y},...this.extraHuts.map(h=>({kind:'hut' as const,x:h.x,y:h.y})),...this.structures.map((h,i)=>({kind:ids[i],x:h.x,y:h.y})),{kind:this.hasChest()?'chest':'stockpile',x:this.camp.stockSprite.x,y:this.camp.stockSprite.y}];}
  private nearVillageDoor(){if(this.wild.region!==4||this.hutRoom||this.inCombat()||this.cast)return;const ids=this.camp.built.filter(b=>b!=='hut'&&b!=='chest');const doors=[...[this.camp.hutSprite,...this.extraHuts].map((h,i)=>({kind:'hut' as Building,x:h.x,y:h.y,index:i})),...this.structures.map((h,i)=>({kind:ids[i],x:h.x,y:h.y,index:-1}))];return doors.filter(d=>d.kind!=='hut'||(this.wild.huts?.[d.index]??0)>0).map(d=>({...d,door:buildingDoor(d)})).filter(d=>Math.hypot(this.player.x-d.door.x,this.player.y-d.door.y)<14).sort((a,b)=>Math.hypot(this.player.x-a.door.x,this.player.y-a.door.y)-Math.hypot(this.player.x-b.door.x,this.player.y-b.door.y))[0];}
  private enterVillageDoor(){const d=this.nearVillageDoor();if(!d||this.inCombat()||this.menu||this.deathOverlay)return;this.interior(d.kind==='hut'?(this.wild.huts?.[d.index]??1):1,d.kind==='hut'?undefined:d.kind);}
- private villageCollision(x:number,y:number){return villageBarrierBlocked(x,y,this.camp.built.includes('fortress'))||(this.camp.built.includes('fortress')&&gateBlocked(x,y,this.gateState))||(this.wild.well&&Math.hypot(x-villageFeatures.well.x,y-villageFeatures.well.y)<12)||this.homeTrees.some(t=>t.active&&t.kind!=='food'&&Math.hypot(x-t.x,y-t.y)<(t.kind==='wood'?8:11))||this.villageBuildings().some(b=>buildingBlocked(x,y,b));}
+ private villageCollision(x:number,y:number,buildings=this.villageBuildings()){return villageBarrierBlocked(x,y,this.camp.built.includes('fortress'))||(this.camp.built.includes('fortress')&&gateBlocked(x,y,this.gateState))||(this.wild.well&&Math.hypot(x-villageFeatures.well.x,y-villageFeatures.well.y)<12)||this.homeTrees.some(t=>t.active&&t.kind!=='food'&&Math.hypot(x-t.x,y-t.y)<(t.kind==='wood'?8:11))||buildings.some(b=>buildingBlocked(x,y,b));}
  private drawVillageGates(){this.gateArt?.destroy();this.gateArt=undefined;if(this.camp.built.includes('fortress'))this.gateArt=drawGates(this,this.gateState).setVisible(this.wild.region===4&&!this.hutRoom);}
  private toggleVillageGate(){const id=nearbyGate(this.player.x,this.player.y);if(!id)return;const next=!this.gateState[id];if(next&&gateBlocked(this.player.x,this.player.y,{[id]:true})){this.say('Step clear of the gate.');return;}this.gateState[id]=next;this.drawVillageGates();this.say(next?'Gate closed.':'Gate opened.');}
  private interior(level:number,building?:Building){if(this.hutRoom||this.wild.region!==4||this.inCombat()||this.menu||this.deathOverlay||this.cast)return;this.held=false;this.joystick.vector.set(0,0);this.input.keyboard?.resetKeys();const returnX=this.player.x,returnY=this.player.y;const shield=this.add.zone(360,485,2720,2720).setDepth(1999).setInteractive().on('pointerdown',(pointer:Phaser.Input.Pointer,_x:unknown,_y:unknown,e:Phaser.Types.Input.EventData)=>{e.stopPropagation();const clicked=pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;const action=roomAction(this.player.x,this.player.y,building);const station=roomStations(building).find(entry=>entry.label===action);if(action==='LEAVE HUT'?clicked.y>=392&&clicked.y<=449&&Math.abs(clicked.x-180)<39:station&&clicked.x>=station.x-14&&clicked.x<=station.x+station.width+14&&clicked.y>=station.y-75&&clicked.y<=station.y+station.height)this.act();});const art=drawHutInterior(this,building);this.hutRoom={level,building,returnX,returnY,art,shield};playBeyondEffect(this,"door-open");this.cameras.main.stopFollow();this.responsive.setWorldBounds(360,445,true);this.player.setPosition(hutEntry.x,hutEntry.y).setDepth(2001);this.say(building==='hall'?'Use the map table for village business or the stove to cook.':building?'Approach the work station, or the doorway to leave.':'Approach the bed to rest, or the doorway to leave.');}
@@ -1957,7 +1976,7 @@ export class MainScene extends Phaser.Scene {
   this.wild.health=Math.max(0,this.wild.health-poison.damage);
   if(this.wild.health<=0){this.die('Venom');return;}
  }
- this.updateFishing();if(!this.menu&&!this.deathOverlay)this.updateNpc(now);this.drawFarm(now);for(const t of this.trees)t.tick(now);if(this.wild.pendingDeath){this.showDeath();return;}if(!this.menu){this.wild.clock=(this.wild.clock??420)+Math.min(delta,1000)*.0004;if(this.wild.clock>=1440){this.wild.clock-=1440;this.wild.day=(this.wild.day??1)+1;}}const clock=this.wild.clock??420;const currentNight=clock<300||clock>=1380;this.updateVillageLife(now,currentNight);this.ambience?.update(this.wild.region,currentNight,(this.wild.region===4&&(this.hutRoom?(this.hutRoom.building==='smith'||roomAction(this.player.x,this.player.y,this.hutRoom.building)==='COOKBOOK'):this.story.data.fire&&this.atVillageFeature(villageCommons.fire,75)))||(this.wild.region===1&&Math.hypot(this.player.x-68,this.player.y-397)<65),this.player,this.hutRoom?.building==="smith");if(this.previousNight!==undefined&&this.previousNight!==currentNight)this.emitReaction(currentNight?'night':'day');this.previousNight=currentNight;const hour=clock/60;const night=hour<5||hour>=23;const shade=night?.35:hour<7?(7-hour)*.175:hour>=21?(hour-21)*.175:0;const brightness=`brightness(${(1-shade).toFixed(2)})`;if(this.game.canvas.style.filter!==brightness)this.game.canvas.style.filter=brightness;const clockText=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(clock%60)).padStart(2,'0');const timeLabel=`Day ${this.wild.day??1} ${clockText} · STA ${Math.floor(this.wild.stamina??100)}${(this.wild.tirelessUntil??0)>now?` · Tireless ${Math.ceil(((this.wild.tirelessUntil??0)-now)/1000)}s`:""}`;this.responsive.isolateWorld();if(!this.menu&&!this.transitioning){const v=this.joystick.vector.clone();const k=this.keys;
+ this.updateFishing();if(!this.menu&&!this.deathOverlay)this.updateNpc(now);this.drawFarm(now);for(const t of this.trees)t.tick(now);if(this.wild.pendingDeath){this.showDeath();return;}if(!this.menu){this.wild.clock=(this.wild.clock??420)+Math.min(delta,1000)*.0004;if(this.wild.clock>=1440){this.wild.clock-=1440;this.wild.day=(this.wild.day??1)+1;}}const clock=this.wild.clock??420;const currentNight=clock<300||clock>=1380;this.updateVillageLife(now,currentNight,delta);this.ambience?.update(this.wild.region,currentNight,(this.wild.region===4&&(this.hutRoom?(this.hutRoom.building==='smith'||roomAction(this.player.x,this.player.y,this.hutRoom.building)==='COOKBOOK'):this.story.data.fire&&this.atVillageFeature(villageCommons.fire,75)))||(this.wild.region===1&&Math.hypot(this.player.x-68,this.player.y-397)<65),this.player,this.hutRoom?.building==="smith");if(this.previousNight!==undefined&&this.previousNight!==currentNight)this.emitReaction(currentNight?'night':'day');this.previousNight=currentNight;const hour=clock/60;const night=hour<5||hour>=23;const shade=night?.35:hour<7?(7-hour)*.175:hour>=21?(hour-21)*.175:0;const brightness=`brightness(${(1-shade).toFixed(2)})`;if(this.game.canvas.style.filter!==brightness)this.game.canvas.style.filter=brightness;const clockText=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(clock%60)).padStart(2,'0');const timeLabel=`Day ${this.wild.day??1} ${clockText} · STA ${Math.floor(this.wild.stamina??100)}${(this.wild.tirelessUntil??0)>now?` · Tireless ${Math.ceil(((this.wild.tirelessUntil??0)-now)/1000)}s`:""}`;this.responsive.isolateWorld();if(!this.menu&&!this.transitioning){const v=this.joystick.vector.clone();const k=this.keys;
  if(isMobileLayout()){v.x+=Number(k.D.isDown||k.RIGHT.isDown)-Number(k.A.isDown||k.LEFT.isDown);v.y+=Number(k.S.isDown||k.DOWN.isDown)-Number(k.W.isDown||k.UP.isDown);}
  else{const movement=this.gameKeyboard.movement();v.x+=movement.x;v.y+=movement.y;}
  if(v.lengthSq()){this.heldGather=undefined;this.heldFish=undefined;}if(v.lengthSq())this.combatFacing={x:v.x/v.length(),y:v.y/v.length()};

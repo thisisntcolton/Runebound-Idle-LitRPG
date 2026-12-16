@@ -1,18 +1,11 @@
 import Phaser from 'phaser';
-import type {Building,Stock} from '../systems/Economy';
-import type {Recruit} from '../systems/Progression';
-import {survivorArtRoles} from '../data-survivor-art';
+import type {Building} from '../systems/Economy';
 import {villageFeatures} from '../systems/VillageDistricts';
 import {villageCommons,villageProductionPlots} from '../systems/VillageLayout';
-import {addSurvivorSprite,addWorkstationProp,playSurvivorPose} from './SurvivorArt';
+import {addWorkstationProp} from './SurvivorArt';
 
-type Props={visible:boolean;fire:boolean;urga:boolean;hall:number;well:boolean;built:readonly Building[];workers:Stock;recruits:readonly Recruit[]};
-const work = [
- {kind:'wood',at:'yard',tint:0xcdbc89},{kind:'stone',at:'quarry',tint:0xc0b2a0},
- {kind:'iron',at:'smith',tint:0xcc9275},{kind:'food',at:'farm',tint:0xb1bd79},
-] as const;
+type Props={visible:boolean;fire:boolean;urga:boolean;hall:number;well:boolean;built:readonly Building[]};
 
-/** Scenery and short local work loops. Simulation remains in the existing worker system. */
 export class VillageLife {
  private props?:Phaser.GameObjects.Graphics;
  private ambient?:Phaser.GameObjects.Graphics;
@@ -22,15 +15,14 @@ export class VillageLife {
  constructor(private scene:Phaser.Scene) {}
 
  update(now:number,night:boolean,state:Props){
-  const recruited=state.recruits.filter(person=>survivorArtRoles[person.id]);
-  const signature=[state.fire,state.urga,state.hall,state.well,...state.built,...Object.values(state.workers),...recruited.map(person=>person.id+':'+person.job)].join('/');
+  const signature=[state.fire,state.urga,state.hall,state.well,...state.built].join('/');
   if(!state.visible){
    this.props?.setVisible(false);this.ambient?.setVisible(false);
    this.residents.forEach(sprite=>sprite.setVisible(false));
    this.workstations.forEach(sprite=>sprite.setVisible(false));
    return;
   }
-  if(this.signature!==signature){this.signature=signature;this.refresh(state,recruited);}
+  if(this.signature!==signature){this.signature=signature;this.refresh(state);}
   this.props?.setVisible(true);this.ambient?.setVisible(true);
   this.residents.forEach(sprite=>sprite.setVisible(true));
   this.workstations.forEach(sprite=>sprite.setVisible(true));
@@ -62,7 +54,7 @@ export class VillageLife {
   }
  }
 
- private refresh(state:Props,recruited:readonly Recruit[]){
+ private refresh(state:Props){
   this.destroy();
   const scene=this.scene;
   const g=scene.add.graphics().setDepth(8);
@@ -90,23 +82,6 @@ export class VillageLife {
   for(const [building,art,x,y] of stations)if(state.built.includes(building)){
    const prop=addWorkstationProp(scene,art,x,y);
    if(prop)this.workstations.push(prop);
-  }
-  for(const job of work){
-   if(!state.workers[job.kind])continue;
-   const kind=job.at==='yard'&&state.built.includes('mill')?'mill':job.at;
-   if(!state.built.includes(kind))continue;
-   const plot=villageProductionPlots[kind];
-   const left=plot.x-11,right=plot.x+12,y=plot.y+21;
-   const recruit=recruited.find(person=>person.job===job.kind);
-   const named=recruit&&addSurvivorSprite(scene,recruit.id,left,y);
-   const sprite=named||this.actor(left,y,job.tint);
-   this.residents.push(sprite);
-   if(named&&recruit){
-    playSurvivorPose(named,recruit.id,'work_proxy');
-    scene.tweens.add({targets:named,x:right,yoyo:true,repeat:-1,duration:2400,hold:1800,repeatDelay:1500,
-     onUpdate:()=>playSurvivorPose(named,recruit.id,named.x-left<1||right-named.x<1?'work_proxy':'walk_proxy')});
-   }else scene.tweens.add({targets:sprite,x:right,yoyo:true,repeat:-1,duration:2400,hold:1800,repeatDelay:1500,
-    onYoyo:()=>sprite.setFrame(12),onRepeat:()=>sprite.setFrame(20)});
   }
  }
 
