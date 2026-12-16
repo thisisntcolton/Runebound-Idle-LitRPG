@@ -7,6 +7,8 @@ export const workplaces = {
  farm:{name:'Farm', job:'food', tool:'Farm tools', rate:25},
  quarry:{name:'Quarry', job:'stone', tool:'Quarry tools', rate:20},
  smith:{name:'Smithy', job:'iron', tool:'Smithy tools', rate:10},
+ barracks:{name:'Barracks',job:undefined,tool:'Guard',rate:0},
+ tower:{name:'Watchtower',job:undefined,tool:'Lookout',rate:0},
 } as const;
 
 export type Workplace=keyof typeof workplaces;
@@ -24,6 +26,8 @@ export function isWorkplace(value:unknown):value is Workplace {
 }
 export function workplaceCapacity(site:Workplace,village:VillageWorkplaces){
  if(!village.built.includes(site))return 0;
+ if(site==='barracks')return 2;
+ if(site==='tower')return 1;
  if(site==='yard')return village.yardLevel;
  if(site==='mill')return 2+village.millLevel;
  return village.housing;
@@ -33,7 +37,7 @@ export function residentAssignments(residents:readonly Recruit[],village:Village
  const bySite=new Map<Workplace,Recruit[]>(workplaceIds.map(site=>[site,[]]));
  for(const resident of residents){
   const site=resident.workplace;
-  if(!site||workplaces[site].job!==resident.job)continue;
+  if(!site||(workplaces[site].job&&workplaces[site].job!==resident.job))continue;
   const workers=bySite.get(site)!;
   if(workers.length<workplaceCapacity(site,village))workers.push(resident);
  }
@@ -42,7 +46,11 @@ export function residentAssignments(residents:readonly Recruit[],village:Village
 
 export function workerTotals(residents:readonly Recruit[],village:VillageWorkplaces):Stock {
  const counts=empty();
- for(const [site,workers] of residentAssignments(residents,village))counts[workplaces[site].job]+=workers.length;
+
+ for(const [site,workers] of residentAssignments(residents,village)){
+  const job=workplaces[site].job;
+  if(job)counts[job]+=workers.length;
+ }
  return counts;
 }
 
@@ -50,7 +58,7 @@ export function moveResident(residents:readonly Recruit[],id:number,site:Workpla
  const resident=residents.find(person=>person.id===id);
  if(!resident||site===resident.workplace)return undefined;
  if(site&&residentAssignments(residents,village).get(site)!.length>=workplaceCapacity(site,village))return undefined;
- return residents.map(person=>person===resident?{...person,workplace:site,job:site?workplaces[site].job:person.job}:person);
+ return residents.map(person=>person===resident?{...person,workplace:site,job:(site&&workplaces[site].job)||person.job}:person);
 }
 
 const localNames=['Barka','Dorga','Kella','Murn','Ogra','Rusk','Shava','Torga','Vek','Zura'];

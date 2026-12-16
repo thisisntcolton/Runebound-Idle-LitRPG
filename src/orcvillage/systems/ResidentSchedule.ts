@@ -1,12 +1,13 @@
 import {creaturePath,nearestCreatureTile} from './CreatureNavigation';
 import type {Recruit} from './Progression';
 import type {Workplace} from './Residents';
+import {raidRules} from './VillageRaid';
 import {hutPlot,villageCommons,villageProductionPlots} from './VillageLayout';
 
 type Point={x:number;y:number};
 type Blocked=(x:number,y:number)=>boolean;
-type Destination='home'|'work'|'stockpile'|'commons';
-export type ResidentActivity='Resting'|'Traveling to work'|'Working'|'Delivering'|'At the stockpile'|'Returning to rest'|'At the commons'|'Waiting for stored food'|'Workplace inaccessible'|'Storage limit reached'|'Requires Urga';
+type Destination='rally'|'watch'|'shelter'|'home'|'work'|'stockpile'|'commons';
+export type ResidentActivity='Moving to shelter'|'Sheltering at the commons'|'Heading to rally'|'Holding rally'|'Heading to watch'|'Keeping watch'|'On guard duty'|'Resting'|'Traveling to work'|'Working'|'Delivering'|'At the stockpile'|'Returning to rest'|'At the commons'|'Waiting for stored food'|'Workplace inaccessible'|'Storage limit reached'|'Requires Urga';
 export const residentHours={communalStart:390,workStart:450,deliver:1020,communalEvening:1080,rest:1230};
 const bounds={left:22,right:698,top:112,bottom:922};
 const speed=56;
@@ -53,7 +54,7 @@ export class ResidentSchedule {
  }
 
  update(residents:readonly Recruit[],sites:ReadonlyMap<number,Workplace>,minute:number,huts:number,foodAvailable:boolean,
-  now:number,delta:number,blocked:Blocked,halted?:ReadonlyMap<Workplace,ResidentActivity>){
+  now:number,delta:number,blocked:Blocked,halted?:ReadonlyMap<Workplace,ResidentActivity>,raidActive=false){
   const ids=new Set(residents.map(person=>person.id));
   for(const id of this.states.keys())if(!ids.has(id))this.states.delete(id);
   let budget=1;
@@ -66,8 +67,11 @@ export class ResidentSchedule {
    const commons={x:villageCommons.fire.x+((index%9)-4)*10,y:446+Math.floor(index%27/9)*13};
    const delivery={x:villageCommons.stock.x+(index%7-3)*7,y:villageCommons.stock.y+23};
    const scheduled=residentDestination(person.id,minute,!!site);
-   const goal=scheduled==='stockpile'&&(!foodAvailable||(site&&halted?.has(site)))?'commons':scheduled;
-   const destination={home,work,commons,stockpile:delivery}[goal];
+   const defensive=site==='barracks'||site==='tower';
+   const goal=raidActive?(site==='barracks'?'rally':site==='tower'?'watch':'shelter'):
+    scheduled==='stockpile'?(defensive?'work':!foodAvailable||(site&&halted?.has(site))?'commons':'stockpile'):scheduled;
+   const rally={x:raidRules.rally.x+(index%5-2)*10,y:raidRules.rally.y+20};
+   const destination={home,work,commons,stockpile:delivery,rally,watch:work,shelter:commons}[goal];
    let state=this.states.get(person.id);
    if(!state){
     const position=nearestCreatureTile(home,blocked,64,bounds)??nearestCreatureTile(commons,blocked,64,bounds);
@@ -113,8 +117,11 @@ export class ResidentSchedule {
    }
    const away=!state.arrived&&near(state.position,destination)>2;
    state.activity=state.failedFor===goal?'Workplace inaccessible':
+    goal==='rally'?(away?'Heading to rally':'Holding rally'):
+    goal==='watch'?(away?'Heading to watch':'Keeping watch'):
+    goal==='shelter'?(away?'Moving to shelter':'Sheltering at the commons'):
     goal==='home'?(away?'Returning to rest':'Resting'):
-    goal==='work'?(away?'Traveling to work':(site&&halted?.get(site))||(foodAvailable?'Working':'Waiting for stored food')):
+    goal==='work'?(away?'Traveling to work':site==='barracks'?'On guard duty':site==='tower'?'Keeping watch':(site&&halted?.get(site))||(foodAvailable?'Working':'Waiting for stored food')):
     goal==='stockpile'?(away?'Delivering':'At the stockpile'):'At the commons';
   }
   if(residents.length)this.cursor=(this.cursor+1)%residents.length;

@@ -4,7 +4,7 @@ import {residentAssignments,workplaces,type VillageWorkplaces,type Workplace} fr
 
 export const productionInterval=3_600_000;
 const rarityBonus:Readonly<Record<string,number>>={Common:0,Uncommon:.15,Rare:.35,Epic:.6,Legendary:1};
-type Status='Ready for next cycle'|'No assigned worker'|'Workplace inaccessible'|'Needs stored food'|'Storage limit reached'|'Requires Urga';
+type Status='Defense assignment'|'Ready for next cycle'|'No assigned worker'|'Workplace inaccessible'|'Needs stored food'|'Storage limit reached'|'Requires Urga';
 type SiteResult={crew:Recruit[];eligible:Recruit[];rate:number;status:Status};
 
 export function villageProduction(
@@ -17,6 +17,10 @@ export function villageProduction(
  for(const [site,crew] of residentAssignments(residents,village)){
   const {job,rate}=workplaces[site];
   const eligible=crew.filter(resident=>!unreachable(resident,site));
+  if(!job){
+   sites.set(site,{crew,eligible,rate:0,status:eligible.length?'Defense assignment':crew.length?'Workplace inaccessible':'No assigned worker'});
+   continue;
+  }
   const level=site==='yard'?village.yardLevel:site==='mill'?village.millLevel:1;
   const base=Math.floor(eligible.length*rate*(1+.1*(level-1)));
   const bonus=eligible.reduce((sum,resident)=>sum+(rarityBonus[resident.rarity]??0)*rate,0);
@@ -34,7 +38,10 @@ export function villageProduction(
   else limited.add(job);
  }
  if(canFund){
-  for(const [site,result] of sites)if(limited.has(workplaces[site].job))paid-=result.eligible.length;
+  for(const [site,result] of sites){
+   const job=workplaces[site].job;
+   if(job&&limited.has(job))paid-=result.eligible.length;
+  }
   next.food-=paid;
   if(Number.isSafeInteger(next.food+output.food))next.food+=output.food;
   else{
@@ -45,6 +52,7 @@ export function villageProduction(
  for(const [site,result] of sites){
   if(!result.eligible.length)continue;
   const job=workplaces[site].job;
+  if(!job)continue;
   if(!urga)result.status='Requires Urga';
   else if(!canFund)result.status='Needs stored food';
   else if(limited.has(job))result.status='Storage limit reached';

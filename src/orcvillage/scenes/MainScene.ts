@@ -1606,7 +1606,7 @@ export class MainScene extends Phaser.Scene {
    const buildings=this.villageBuildings();
    const blocked=(x:number,y:number)=>this.villageCollision(x,y,buildings);
    this.residentSchedule.update(this.prog.recruits,sites,this.wild.clock??420,this.story.data.huts,
-    production.canFund,this.time.now,delta,blocked,halted);
+    production.canFund,this.time.now,delta,blocked,halted,this.wild.villageRaid?.phase==='active');
   }
   this.residentActors.update(visible,this.prog.recruits,this.residentSchedule);
   for(const {image,building} of this.villageRoofs){
@@ -1779,7 +1779,7 @@ export class MainScene extends Phaser.Scene {
   if(!this.canHireResident(site))return false;
   const storage={...this.camp.storage};
   if(!spend(storage,{food:this.workerHireFood()}))return false;
-  const resident={...localResident(this.prog.recruits,workplaces[site].job,'local',this.wild.day),workplace:site};
+  const resident={...localResident(this.prog.recruits,workplaces[site].job??'wood','local',this.wild.day),workplace:site};
   if(!this.commitResidents({...this.prog,recruits:[...this.prog.recruits,resident]},storage))return false;
   this.xp('Stewardship',140);this.save();
   return true;
@@ -1971,6 +1971,11 @@ export class MainScene extends Phaser.Scene {
   for(const entry of this.raidActors.values()){entry.mark?.destroy();entry.actor.destroy();}
   this.raidActors.clear();
  }
+ private raidGuardSupport(){
+  if(Math.hypot(this.player.x-raidRules.rally.x,this.player.y-raidRules.rally.y)>75)return 0;
+  return this.prog.recruits.some(resident=>resident.workplace==='barracks'&&
+   this.residentSchedule.view(resident.id)?.activity==='Holding rally')?2:0;
+ }
  private raidStatus(){
   const raid=this.wild.villageRaid;
   switch(raid?.phase){
@@ -2040,9 +2045,11 @@ export class MainScene extends Phaser.Scene {
   const eligible=raidEligible(factionStanding(this.wild.factions!,'goblins').current.label==='Hated',this.story.data.hall,this.story.data.urga);
   const previous=raid.phase;
   const approaches=previous==='eligible'?raidRules.approaches.filter(p=>!this.villageCollision(p.x,p.y)):[];
-  tickRaid(raid,delta,eligible,atVillage,approaches,false);
+  const lookout=previous==='eligible'&&this.workplaceProduction().sites.get('tower')!.eligible.length>0;
+  tickRaid(raid,delta,eligible,atVillage,approaches,lookout);
   if(raid.phase!==previous){
    if(raid.phase==='warning'||raid.phase==='active'){
+    playBeyondEffect(this,'discovery');
     this.say(this.raidStatus(),{title:raid.phase==='warning'?'Goblin raid warning':'Blackroot under attack',detail:this.raidStatus(),icon:'icon-quest.png'});
    }
    this.save();
@@ -2074,7 +2081,7 @@ export class MainScene extends Phaser.Scene {
     if(!raider.strikeMs){
      raider.winding=false;raider.strikeMs=1950;entry.mark.destroy();entry.mark=undefined;pose.contact();
      if(contact){
-      this.markCombat();this.incomingCombat(raid.tier===1?7:10,raid.tier===1?5:9);
+      this.markCombat();this.incomingCombat((raid.tier===1?7:10)-this.raidGuardSupport(),raid.tier===1?5:9);
       if(this.wild.health<=0){this.die('Goblin raid');return;}
       this.save();
      }
