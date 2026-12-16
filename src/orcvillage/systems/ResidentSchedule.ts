@@ -6,7 +6,7 @@ import {hutPlot,villageCommons,villageProductionPlots} from './VillageLayout';
 type Point={x:number;y:number};
 type Blocked=(x:number,y:number)=>boolean;
 type Destination='home'|'work'|'stockpile'|'commons';
-export type ResidentActivity='Resting'|'Traveling to work'|'Working'|'Delivering'|'At the stockpile'|'Returning to rest'|'At the commons'|'Waiting for stored food'|'Workplace inaccessible';
+export type ResidentActivity='Resting'|'Traveling to work'|'Working'|'Delivering'|'At the stockpile'|'Returning to rest'|'At the commons'|'Waiting for stored food'|'Workplace inaccessible'|'Storage limit reached'|'Requires Urga';
 export const residentHours={communalStart:390,workStart:450,deliver:1020,communalEvening:1080,rest:1230};
 const bounds={left:22,right:698,top:112,bottom:922};
 const speed=56;
@@ -24,7 +24,7 @@ export function residentPath(from:Point,target:Point,blocked:Blocked){
  return creaturePath(from,target,invalid,bounds);
 }
 
-type Movement={position:Point;goal?:Destination;site?:Workplace;waypoints:Point[];retry:number;failedFor?:Destination;arrived?:boolean;moving:boolean;activity:ResidentActivity};
+type Movement={position:Point;goal?:Destination;site?:Workplace;waypoints:Point[];retry:number;failedFor?:Destination;workBlocked?:boolean;arrived?:boolean;moving:boolean;activity:ResidentActivity};
 export type ResidentView=Readonly<Pick<Movement,'position'|'moving'|'activity'>>;
 
 export class ResidentSchedule {
@@ -35,11 +35,11 @@ export class ResidentSchedule {
  view(id:number):ResidentView|undefined{return this.states.get(id);}
  unreachable(id:number,site:Workplace){
   const state=this.states.get(id);
-  return state?.site===site&&state.failedFor==='work';
+  return state?.site===site&&!!state.workBlocked;
  }
 
  update(residents:readonly Recruit[],sites:ReadonlyMap<number,Workplace>,minute:number,huts:number,foodAvailable:boolean,
-  now:number,delta:number,blocked:Blocked){
+  now:number,delta:number,blocked:Blocked,halted?:ReadonlyMap<Workplace,ResidentActivity>){
   const ids=new Set(residents.map(person=>person.id));
   for(const id of this.states.keys())if(!ids.has(id))this.states.delete(id);
   let budget=1;
@@ -61,7 +61,7 @@ export class ResidentSchedule {
     this.states.set(person.id,state);
    }
    if(state.site!==site||state.goal!==goal){
-    if(state.site!==site||goal==='work')state.failedFor=undefined;
+    if(state.site!==site){state.failedFor=undefined;state.workBlocked=false;}
     state.site=site;state.goal=goal;state.waypoints=[];state.retry=0;state.arrived=false;
    }
    if(blocked(state.position.x,state.position.y)){
@@ -76,10 +76,12 @@ export class ResidentSchedule {
     if(path){
      state.waypoints=path;
      if(state.failedFor===goal)state.failedFor=undefined;
+     if(goal==='work')state.workBlocked=false;
      // Fitted destinations can be a few units from the original work marker.
      state.retry=now+4000;
     }else{
      state.failedFor=goal;state.retry=now+8000+Math.abs(person.id)%1500;
+     if(goal==='work')state.workBlocked=true;
     }
    }
    const next=state.waypoints[0];
@@ -97,7 +99,7 @@ export class ResidentSchedule {
    const away=!state.arrived&&near(state.position,destination)>2;
    state.activity=state.failedFor===goal?'Workplace inaccessible':
     goal==='home'?(away?'Returning to rest':'Resting'):
-    goal==='work'?(away?'Traveling to work':foodAvailable?'Working':'Waiting for stored food'):
+    goal==='work'?(away?'Traveling to work':(site&&halted?.get(site))||(foodAvailable?'Working':'Waiting for stored food')):
     goal==='stockpile'?(away&&foodAvailable?'Delivering':'At the stockpile'):'At the commons';
   }
   if(residents.length)this.cursor=(this.cursor+1)%residents.length;
