@@ -24,6 +24,15 @@ export function residentPath(from:Point,target:Point,blocked:Blocked){
  return creaturePath(from,target,invalid,bounds);
 }
 
+export function residentStepClear(from:Point,to:Point,blocked:Blocked){
+ const steps=Math.ceil(near(from,to));
+ for(let step=1;step<=steps;step++){
+  const fraction=step/steps;
+  if(blocked(from.x+(to.x-from.x)*fraction,from.y+(to.y-from.y)*fraction))return false;
+ }
+ return true;
+}
+
 type Movement={position:Point;goal?:Destination;site?:Workplace;waypoints:Point[];retry:number;failedFor?:Destination;workBlocked?:boolean;arrived?:boolean;moving:boolean;activity:ResidentActivity};
 export type ResidentView=Readonly<Pick<Movement,'position'|'moving'|'activity'>>;
 
@@ -32,6 +41,11 @@ export class ResidentSchedule {
  private cursor=0;
  pathRequests=0;
 
+ invalidateRoutes(){
+  for(const state of this.states.values()){
+   state.waypoints=[];state.retry=0;state.arrived=false;state.failedFor=undefined;
+  }
+ }
  view(id:number):ResidentView|undefined{return this.states.get(id);}
  unreachable(id:number,site:Workplace){
   const state=this.states.get(id);
@@ -91,7 +105,7 @@ export class ResidentSchedule {
     const length=near(state.position,next),step=speed*Math.min(delta,100)/1000;
     const scale=length?Math.min(1,step/length):1;
     const x=state.position.x+(next.x-state.position.x)*scale,y=state.position.y+(next.y-state.position.y)*scale;
-    if(blocked(x,y)){state.waypoints=[];state.retry=now+300;}
+    if(!residentStepClear(state.position,{x,y},blocked)){state.waypoints=[];state.retry=now+300;}
     else{
      state.position={x,y};state.moving=length>0;
      if(scale===1){state.waypoints.shift();state.arrived=!state.waypoints.length;}

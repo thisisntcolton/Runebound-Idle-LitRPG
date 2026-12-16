@@ -23,6 +23,7 @@ export function installMobilePreferences(){
  const reset=document.createElement('button');reset.type='button';reset.textContent='Reset current layout';panel.append(reset);document.querySelector<HTMLElement>('.orc-tools')?.append(panel);
  const edit=document.createElement('button');edit.type='button';edit.textContent='Edit Control Layout';panel.append(edit);
  const coarse=matchMedia('(any-pointer: coarse)');
+ const fine=matchMedia('(any-pointer: fine)');
  const standalone=matchMedia('(display-mode: standalone)');
  let editing=false,draft:TouchLayout|undefined,toolbar:HTMLElement|undefined;
  const canvas=()=>document.querySelector<HTMLCanvasElement>('#game canvas');
@@ -42,7 +43,7 @@ export function installMobilePreferences(){
   const root=document.documentElement;
   const iosStandalone=(navigator as Navigator & {standalone?:boolean}).standalone===true;
   const touchInstalled=(iosStandalone&&navigator.maxTouchPoints>0)||(standalone.matches&&matchMedia('(pointer: coarse)').matches);
-  document.body.classList.toggle('orc-mobile',mode==='Mobile'||(mode==='Auto'&&(touchInstalled||(coarse.matches&&Math.min(innerWidth,innerHeight)<900))));
+  document.body.classList.toggle('orc-mobile',mode==='Mobile'||(mode==='Auto'&&(touchInstalled||(coarse.matches&&!fine.matches&&Math.min(innerWidth,innerHeight)<900&&(Math.max(innerWidth,innerHeight)<1200||Math.min(innerWidth,innerHeight)<700)))));
   const bounds=document.getElementById('game')!.getBoundingClientRect();
   const next=touchProfile(bounds.width||innerWidth,bounds.height||innerHeight);
   if(editing&&next!==profile)finish(false);
@@ -92,7 +93,7 @@ export function installMobilePreferences(){
  window.addEventListener('orc-mobile-hud-ready',observeHud);
  window.addEventListener('orc-layout-change',schedule);
  window.addEventListener('resize',schedule);
- coarse.addEventListener('change',apply);standalone.addEventListener('change',apply);
+ coarse.addEventListener('change',apply);fine.addEventListener('change',apply);standalone.addEventListener('change',apply);
  apply();
  return ()=>{
   finish(false);observer.disconnect();cancelAnimationFrame(frame);
@@ -101,6 +102,6 @@ export function installMobilePreferences(){
   window.removeEventListener('orc-mobile-hud-ready',observeHud);
   window.removeEventListener('orc-layout-change',schedule);
   window.removeEventListener('resize',schedule);
-  coarse.removeEventListener('change',apply);standalone.removeEventListener('change',apply);panel.remove();
+  coarse.removeEventListener('change',apply);fine.removeEventListener('change',apply);standalone.removeEventListener('change',apply);panel.remove();
  };
 }
