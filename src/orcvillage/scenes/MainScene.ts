@@ -1,3 +1,6 @@
+import {raidEligible,raidHitPoints,raidRules,resolveRaid,restoreRaid,settleRaid,tickRaid,type Raider,type RaidPoint} from '../systems/VillageRaid';
+import {creaturePath} from '../systems/CreatureNavigation';
+import {residentStepClear} from '../systems/ResidentSchedule';
 import {addFactionAction,factionStanding,factions,goblinAction,restoreFactions} from '../systems/Factions';
 import {villageProductionPlots,VILLAGE,hutPlot,farmPlot,villageArrival,migrateVillageGeometry,homeResourcePosition,villageCommons} from '../systems/VillageLayout';
 import {encampmentShelter,modularVillageBuilding,type VillageRoof} from '../assets/ModularVillageBuilding';
@@ -116,7 +119,7 @@ export class MainScene extends Phaser.Scene {
   quests:()=>this.openDesktopShortcut('quests'),
   chronicle:()=>this.openDesktopVillage(7),
   eat:()=>this.eat(),drink:()=>this.drink(),rest:()=>this.campfireMenu()
- });const help=document.createElement('button');help.textContent='Help';help.onclick=()=>this.help();document.getElementById('orc-story')?.before(help);this.events.once('shutdown',()=>help.remove());this.time.addEvent({delay:2000,loop:true,callback:()=>this.save()});const persist=()=>this.save();window.addEventListener('pagehide',persist);this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>window.removeEventListener('pagehide',persist));this.homeTrees=this.trees.slice();this.wild=save?.wild??freshWild();this.wild.gateState=restoreVillageGates(this.wild.gateState);this.wild.factions=restoreFactions(this.wild.factions);if(save){const migrated=migrateVillageGeometry(this.wild,this.player.x,this.player.y);this.wild=migrated.wild;this.player.setPosition(migrated.x,migrated.y);}else{this.wild.villageLayoutVersion=1;this.player.setPosition(360,450);}this.wild.narrative=restoreNarrative(this.wild.narrative);this.installDevelopmentReaction();this.wild.narrativeEvents=restoreReactionState(this.wild.narrativeEvents);this.wild.sideQuests=restoreSideQuests(this.wild.sideQuests);this.wild.narrativeDiscoveries=Array.isArray(this.wild.narrativeDiscoveries)?[...new Set(this.wild.narrativeDiscoveries.filter((id):id is string=>typeof id==='string'&&/^(?:discoveries\.\d{3}|(?:ironwood\.(?:discovery|secret)|bog\.discovery)\.\d{2})$/.test(id)))]:[];this.wild.narrativeLore=Array.isArray(this.wild.narrativeLore)?[...new Set(this.wild.narrativeLore.filter((id):id is string=>typeof id==='string'&&/^lore\.\d{3}$/.test(id)))]:[];this.wild.narrativeDecisions=Array.isArray(this.wild.narrativeDecisions)?this.wild.narrativeDecisions.filter((x):x is string=>typeof x==='string'&&x.length<=200).slice(-200):[];this.wild.progression=restoreProgression(this.wild.progression);this.restoreResidents();this.wild.stamina??=100;this.wild.clock??=420;this.events.once("shutdown",()=>{this.deathOverlay?.remove();window.clearInterval(this.deathTimer);});this.wild.huts??=Array(this.story.data.huts).fill(1);this.refreshBuildings();for(const [oldKey,newKey] of [['4:285:505','4:250:490'],['4:435:505','4:470:505']]){if(this.wild.respawns[oldKey]!==undefined){this.wild.respawns[newKey]=Math.max(this.wild.respawns[newKey]??0,this.wild.respawns[oldKey]);delete this.wild.respawns[oldKey];}}this.homeTrees.forEach(t=>t.restoreUntil(this.wild.respawns[`4:${t.x}:${t.y}`]??0));const start=this.wild.region;this.narrativeInitialRegion=start;this.wild.region=4;if(start!==4)this.enterRegion(start);else {this.responsive.setWorldBounds(VILLAGE.width,VILLAGE.height);this.placeNarrativeDiscoveries();const pos=safeVillagePosition(this.player.x,this.player.y,(x,y)=>this.villageCollision(x,y));this.player.setPosition(pos.x,pos.y);this.cameras.main.centerOn(pos.x,pos.y);}installIntro(paused=>{if(paused){this.held=false;this.joystick.setVisible(false);this.input.keyboard?.resetKeys();this.joystick.vector.set(0,0);this.scene.pause();}else{this.input.keyboard?.resetKeys();this.scene.resume();}},()=>{if(!SaveSystem.reset())return false;this.resetting=true;return true;},()=>{this.story.data.introSeen=true;this.save();},()=>{if(!this.menu&&!this.deathOverlay)this.openCampaign();});}
+ });const help=document.createElement('button');help.textContent='Help';help.onclick=()=>this.help();document.getElementById('orc-story')?.before(help);this.events.once('shutdown',()=>help.remove());this.time.addEvent({delay:2000,loop:true,callback:()=>this.save()});const persist=()=>this.save();window.addEventListener('pagehide',persist);this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>window.removeEventListener('pagehide',persist));this.homeTrees=this.trees.slice();this.wild=save?.wild??freshWild();this.wild.gateState=restoreVillageGates(this.wild.gateState);this.wild.factions=restoreFactions(this.wild.factions);this.wild.villageRaid=restoreRaid(this.wild.villageRaid);if(save){const migrated=migrateVillageGeometry(this.wild,this.player.x,this.player.y);this.wild=migrated.wild;this.player.setPosition(migrated.x,migrated.y);}else{this.wild.villageLayoutVersion=1;this.player.setPosition(360,450);}this.wild.narrative=restoreNarrative(this.wild.narrative);this.installDevelopmentReaction();this.wild.narrativeEvents=restoreReactionState(this.wild.narrativeEvents);this.wild.sideQuests=restoreSideQuests(this.wild.sideQuests);this.wild.narrativeDiscoveries=Array.isArray(this.wild.narrativeDiscoveries)?[...new Set(this.wild.narrativeDiscoveries.filter((id):id is string=>typeof id==='string'&&/^(?:discoveries\.\d{3}|(?:ironwood\.(?:discovery|secret)|bog\.discovery)\.\d{2})$/.test(id)))]:[];this.wild.narrativeLore=Array.isArray(this.wild.narrativeLore)?[...new Set(this.wild.narrativeLore.filter((id):id is string=>typeof id==='string'&&/^lore\.\d{3}$/.test(id)))]:[];this.wild.narrativeDecisions=Array.isArray(this.wild.narrativeDecisions)?this.wild.narrativeDecisions.filter((x):x is string=>typeof x==='string'&&x.length<=200).slice(-200):[];this.wild.progression=restoreProgression(this.wild.progression);this.restoreResidents();this.wild.stamina??=100;this.wild.clock??=420;this.events.once("shutdown",()=>{this.deathOverlay?.remove();window.clearInterval(this.deathTimer);});this.wild.huts??=Array(this.story.data.huts).fill(1);this.refreshBuildings();for(const [oldKey,newKey] of [['4:285:505','4:250:490'],['4:435:505','4:470:505']]){if(this.wild.respawns[oldKey]!==undefined){this.wild.respawns[newKey]=Math.max(this.wild.respawns[newKey]??0,this.wild.respawns[oldKey]);delete this.wild.respawns[oldKey];}}this.homeTrees.forEach(t=>t.restoreUntil(this.wild.respawns[`4:${t.x}:${t.y}`]??0));const start=this.wild.region;this.narrativeInitialRegion=start;this.wild.region=4;if(start!==4)this.enterRegion(start);else {this.responsive.setWorldBounds(VILLAGE.width,VILLAGE.height);this.placeNarrativeDiscoveries();const pos=safeVillagePosition(this.player.x,this.player.y,(x,y)=>this.villageCollision(x,y));this.player.setPosition(pos.x,pos.y);this.cameras.main.centerOn(pos.x,pos.y);}installIntro(paused=>{if(paused){this.held=false;this.joystick.setVisible(false);this.input.keyboard?.resetKeys();this.joystick.vector.set(0,0);this.scene.pause();}else{this.input.keyboard?.resetKeys();this.scene.resume();}},()=>{if(!SaveSystem.reset())return false;this.resetting=true;return true;},()=>{this.story.data.introSeen=true;this.save();},()=>{if(!this.menu&&!this.deathOverlay)this.openCampaign();});}
  private atVillageFeature(point:{x:number;y:number},range:number){return Math.hypot(this.player.x-point.x,this.player.y-point.y)<range;}
  private nearCamp(){return !this.nearTree()&&this.wild.region===4&&Phaser.Math.Distance.Between(this.player.x,this.player.y,this.camp.stockSprite.x,this.camp.stockSprite.y)<53;}
  private resourceDistance(t:Tree){const y=t.kind==='food'?t.y-t.sprite.displayHeight*.4:t.y;return Phaser.Math.Distance.Between(t.x,y,this.player.x,this.player.y);}
@@ -532,6 +535,7 @@ export class MainScene extends Phaser.Scene {
   return true;
  }
  private creatureContact(actor:Phaser.GameObjects.Sprite,ranged=false){
+  if(this.raidEntry(actor))return residentStepClear(actor,this.player,(x,y)=>this.villageCollision(x,y));
   return ranged?frontierLineClear(this.wild.region,actor.x,actor.y,this.player.x,this.player.y):
    meleeTerrainClear(this.wild.region,actor,this.player);
  }
@@ -554,7 +558,13 @@ export class MainScene extends Phaser.Scene {
  private enableTargetSelection(sprite:Phaser.GameObjects.Sprite){
   sprite.setInteractive().on('pointerdown',()=>{if(!this.menu){this.targetCleared=false;this.chosenSupport=undefined;}});
  }
- private selectedCombatTarget(){return this.chosenSupport?.active?this.chosenSupport:this.enemy;}
+ private selectedCombatTarget(){if(this.chosenSupport?.active)return this.chosenSupport;
+  let closest=this.enemy,distance=closest?Math.hypot(this.player.x-closest.x,this.player.y-closest.y):Infinity;
+  for(const entry of this.raidActors.values()){
+   const next=Math.hypot(this.player.x-entry.actor.x,this.player.y-entry.actor.y);
+   if(entry.actor.active&&next<distance){closest=entry.actor;distance=next;}
+  }
+  return closest;}
  private canChallengeRabbit(){
   return this.wild.region===3&&!!this.wild.bossKills&&!this.wild.boss&&!this.inCombat()&&
    Date.now()>=(this.wild.respawns['enemy:3']??0)&&Math.hypot(this.player.x-180,this.player.y-300)<26;
@@ -702,7 +712,7 @@ export class MainScene extends Phaser.Scene {
   else if(command!=='block')this.enterCombatAbility(combatProgress(this.prog).loadout[Number(command.slice(-1))-1]);
  }
  private updateCombatHud(now:number){
-  const enemy=this.enemy,state=combatProgress(this.prog);
+  const enemy=this.selectedCombatTarget(),state=combatProgress(this.prog);
   if(!enemy?.active||Math.hypot(this.player.x-enemy.x,this.player.y-enemy.y)>145||this.menu||this.deathOverlay||this.hutRoom||this.transitioning||
    document.documentElement.dataset.orcEditing==='true'||document.querySelector('.orc-settings[open],dialog[open]')){this.combatHud.hide();return;}
   const mobile=isMobileLayout();
@@ -713,7 +723,9 @@ export class MainScene extends Phaser.Scene {
   const skill=level(this.prog.xp.Combat??0),shield=!!this.prog.equipped.offhand;
   const control=(id:AbilityId)=>({label:ability(id).name,available:!abilityIssue(state,id,skill,shield,now,this.wild.stamina??100),cooldown:Math.max(0,Math.ceil(((state.cooldowns[id]??0)-now)/1000))});
   const status=(['guard','rage','warCry','slow','venom','evade'] as const).filter(id=>hasStatus(state,id,now)).map(id=>({guard:'Stance',rage:'Rage',warCry:'Battle Cry',slow:'Slowed',venom:'Poisoned',evade:'Dodging'})[id]).join(' / ');
-  const extra=this.reinforcements.find(entry=>entry.actor===this.chosenSupport);
+  const raid=this.raidEntry(enemy);
+  const extra=raid?{name:'Goblin raider',health:Math.ceil(raid.raider.hp),maxHealth:raidHitPoints(this.wild.villageRaid!.tier)}:
+   this.reinforcements.find(entry=>entry.actor===this.chosenSupport);
   const target=this.targetCleared?'Target cleared':extra?`${extra.name} · ${extra.health} HP`:`${this.wildCreature?.name??(this.wild.boss?'Rabbit King':this.kingPending()?'Goblin King':this.wild.region===3?'Rabbit':'Enemy')} Lv ${this.enemyRank()} · ${this.enemyHP}/${this.combatEnemyMax()} HP`;
   if(!mobile){this.updateDesktopCombatBar(now,target,status,extra);return;}
   this.combatHud.update(target,status,{ability1:control(state.loadout[0]),ability2:control(state.loadout[1]),ability3:control(state.loadout[2]),dodge:control('dodge'),
@@ -942,7 +954,7 @@ export class MainScene extends Phaser.Scene {
   if(needsArrow){state.arrows--;this.launchCombatArrow(enemy,loadout,id);this.save();}
   else{
    const count=entry.targets??1;
-   const candidates=count>1?targetsInArc(this.player,this.combatFacing,[enemy,...[this.enemy,...this.reinforcements.map(entry=>entry.actor)].filter((actor):actor is Phaser.GameObjects.Sprite=>!!actor&&actor!==enemy)],
+   const candidates=count>1?targetsInArc(this.player,this.combatFacing,[enemy,...[this.enemy,...this.reinforcements.map(entry=>entry.actor),...Array.from(this.raidActors.values(),entry=>entry.actor)].filter((actor):actor is Phaser.GameObjects.Sprite=>!!actor&&actor!==enemy)],
      loadout.range,id==='cleave'?Math.max(loadout.arc,108):loadout.arc,count):[enemy];
    for(const actor of candidates)if(this.creatureContact(actor))this.resolveCombatStrike(actor,loadout,id);
   }
@@ -954,7 +966,7 @@ export class MainScene extends Phaser.Scene {
   const timer=this.time.addEvent({delay:16,loop:true,callback:()=>{
    const distance=(this.time.now-start)*.40;
    const x=origin.x+facing.x*distance,y=origin.y+facing.y*distance;
-   const blocked=this.wild.region!==region||!enemy.active||this.deathOverlay||distance>loadout.range+10||frontierBlocked(region,x,y);
+   const blocked=this.wild.region!==region||!enemy.active||this.deathOverlay||distance>loadout.range+10||frontierBlocked(region,x,y)||(this.raidEntry(enemy)&&!residentStepClear(origin,{x,y},(px,py)=>this.villageCollision(px,py)));
    const contact=!blocked&&Math.hypot(x-enemy.x,y-enemy.y)<=13&&frontierLineClear(region,origin.x,origin.y,x,y);
    if(blocked||contact){timer.remove();arrow.destroy();if(contact)this.resolveCombatStrike(enemy,loadout,id);return;}
    arrow.setPosition(x,y-15);
@@ -962,6 +974,8 @@ export class MainScene extends Phaser.Scene {
  }
  private resolveCombatStrike(enemy:Phaser.GameObjects.Sprite,loadout:ReturnType<MainScene['combatSheet']>,id:AbilityId){
   if(!enemy.active)return;
+  const raid=this.raidEntry(enemy);
+  if(raid){this.strikeRaider(raid,loadout,id);return;}
   const support=this.reinforcements.find(entry=>entry.actor===enemy);
   if(support){
    const entry=ability(id),result=resolveStrike(loadout.stats,{level:9},{damage:loadout.damage,coefficient:entry.coefficient,stagger:entry.stagger,type:loadout.type});
@@ -1555,8 +1569,8 @@ export class MainScene extends Phaser.Scene {
  }
  private previousNight?:boolean;
  private narrativeInitialRegion:number|undefined;
- private enterRegion(r:number){this.cancelBossStrike();this.clearReinforcements();this.activeVariant='normal';this.bossTurn=0;this.enemySlowUntil=0;this.strikeFamily=undefined;this.targetCleared=false;this.cancelFishing();this.npcSprite?.destroy();this.npcSprite=undefined;this.npcRegion=-1;this.npcId=0;this.villageNpcs=[];this.wildObjects.forEach(o=>o.destroy());this.wildObjects=[];this.enemyBar?.destroy();this.enemyBar=undefined;this.enemy=undefined;this.wildCreature=undefined;this.goblinStatus=undefined;if(this.wild.region!==4)this.trees.forEach(t=>t.dispose());this.frontierSources.clear();this.survivorActors.clear();this.frontierStride=0;this.wild.region=r;this.responsive.setWorldBounds(r===4?VILLAGE.width:360,r===4?VILLAGE.height:445);if(r!==this.narrativeInitialRegion){this.emitReaction('region-entered');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'region.'+r);} this.narrativeInitialRegion=undefined;if(r===4&&this.wild.scout)this.wild.returnedScout=true;if(!this.wild.discovered.includes(r))this.wild.discovered.push(r);this.placeNarrativeDiscoveries();this.titleText.setText(regions[r].toUpperCase());this.defences.forEach(o=>o.setVisible(r===4));this.villageRoofs.forEach(o=>o.image.setVisible(r===4));this.villageTerrain.setVisible(r===4);this.gateArt?.setVisible(r===4);this.villageDetails?.setVisible(r===4);this.homeTrees.forEach(t=>t.setShown(r===4));this.extraHuts.forEach(t=>t.setVisible(r===4));this.camp.hutSprite.setVisible(r===4);this.camp.stockSprite.setVisible(r===4);this.fire.setVisible(r===4);this.structures.forEach(t=>t.setVisible(r===4));if(r===4){this.trees=this.homeTrees;return;}if(r===RIVERHAVEN){this.trees=[];this.wildObjects.push(...riverhavenArt(this));for(const v of venues){const hit=this.add.zone(v.x,v.y-12,38,38).setDepth(650).setInteractive();hit.on("pointerdown",(_p:unknown,_x:unknown,_y:unknown,e:Phaser.Types.Input.EventData)=>{e.stopPropagation();this.openVenue(v.name);});this.wildObjects.push(hit);}for(const v of [...residents,...this.riverVisitors()]){const n=npcs.find(n=>n.id===v.id)!;const sprite=this.add.sprite(v.x,v.y,"npc",n.frame).setOrigin(.5,1).setDisplaySize(28,28).setDepth(v.y);sprite.setInteractive(new Phaser.Geom.Rectangle(-7,-7,62,62),Phaser.Geom.Rectangle.Contains).on("pointerdown",(_p:unknown,_x:unknown,_y:unknown,e:Phaser.Types.Input.EventData)=>{e.stopPropagation();this.talkNpc(v.id);});this.villageNpcs.push({id:v.id,sprite});this.wildObjects.push(sprite);}return;}this.wildObjects.push(...(frontierRegion(r)?paintFrontier(this,r):[paintTerrain(this,r),...zoneDecorations(this,r)]));if(r===5)this.wildObjects.push(this.add.text(320,400,'Bog trail',{fontSize:'9px',color:'#e6d9ab',backgroundColor:'#283b2e'}).setOrigin(.5).setDepth(400));if(r===10){const bridge=this.add.rectangle(180,260,55,30,0x8c7147).setDepth(4);this.wildObjects.push(bridge);for(let i=0;i<3;i++){const ripple=this.add.rectangle(180,155+i*120,30,2,0xa2d2cb,.55).setDepth(5);this.wildObjects.push(ripple);this.tweens.add({targets:ripple,alpha:.1,duration:900+i*210,yoyo:true,repeat:-1});}}if(r===1){const falls=this.add.rectangle(101,130,18,22,0x7bb4ba,.6).setDepth(3);this.wildObjects.push(falls);this.tweens.add({targets:falls,alpha:.25,duration:600,yoyo:true,repeat:-1});}this.trees=wildNodes(r).map(n=>{const t=new Tree(this,n.x,n.y,n.kind,false,r===1);t.restoreUntil(this.wild.respawns[`${r}:${n.x}:${n.y}`]??0);return t;});if(frontierRegion(r))this.populateFrontier(r);if(r===1){for(const [x,y,key] of [[68,232,'hut'],[180,243,'ruins'],[101,126,'well']] as [number,number,string][])this.wildObjects.push(this.add.image(x,y,key).setOrigin(.5,1).setScale(.35).setDepth(y));const flame=this.add.image(68,397,'fire').setOrigin(.5,1).setScale(.3).setDepth(397);this.wildObjects.push(flame);for(let i=0;i<2;i++){const smoke=this.add.circle(68+i*3,383-i*8,3,0xd6d7c9,.28).setDepth(398);this.wildObjects.push(smoke);this.tweens.add({targets:smoke,y:smoke.y-15,alpha:.02,duration:1600+i*300,repeat:-1});}this.tweens.add({targets:flame,scaleX:.34,alpha:.8,duration:420,yoyo:true,repeat:-1});for(let i=0;i<3;i++){const mote=this.add.circle(80+i*82,220+i*67,1.5,0xe7dc82,.6).setDepth(550);this.wildObjects.push(mote);this.tweens.add({targets:mote,y:mote.y-12,alpha:.1,duration:1100+i*270,yoyo:true,repeat:-1});}}if(r===2){this.goblinStatus=this.add.text(180,115,this.goblinObjective(),{fontSize:"11px",color:"#ffe5a0",backgroundColor:"#283322",align:"center",wordWrap:{width:320}}).setOrigin(.5).setDepth(801);this.wildObjects.push(this.goblinStatus);}this.spawnEnemy();if(frontierBlocked(r,this.player.x,this.player.y))this.relocateFrontier(r);if(r===1&&!this.wild.scout)this.wildObjects.push(this.add.sprite(180,300,'chest').setDepth(300).setInteractive().on('pointerdown',()=>this.openChest()));if(r===2&&!this.wild.relic)this.wildObjects.push(this.add.sprite(180,400,'chest').setDepth(400).setInteractive().on('pointerdown',()=>this.openChest()));if(!frontierRegion(r))this.wildObjects.push(this.add.text(180,94,'Walk to edges to travel',{fontSize:'10px',color:'#fff0c9'}).setOrigin(.5).setDepth(800));}
- private die(cause:string){if(cause==='rabbit boss')this.wild.rabbitDeaths=(this.wild.rabbitDeaths??0)+1;if(this.resting)this.finishCampRest();const lines:Record<string,string>={goblin:'A goblin has defeated you. Somewhere, a very small creature is telling a very large story.', 'Goblin King':'Congratulations on your audience with royalty. It was brief, and mostly involved the floor.',bandit:'The bandit wanted your valuables. Apparently your dignity was included.', 'rabbit boss':'You lost a fight with a rabbit. The forest will be discussing this for generations.',thirst:'Surrounded by nature, defeated by a missing beverage. Outstanding.',starvation:'Gruk forgot lunch. Lunch did not forget Gruk.'};const lost=cause==='rabbit boss'?['Nothing but your dignity']:resources.map(r=>{const before=this.player.inventory[r];this.player.inventory[r]=Math.floor(before*.8);return `${before-this.player.inventory[r]} ${r}`;});this.enterRegion(4);this.player.setPosition(360,450);this.wild.combatUntil=0;this.wild.drinkReadyAt=0;combatProgress(this.prog).statuses={};this.combatBlocking=false;if(this.wild.culinary)delete this.wild.culinary.active;this.wild.health=this.foodCaps().health;this.wild.hunger=this.wild.thirst=100;this.wild.deaths=(this.wild.deaths??0)+1;this.save();this.wild.stamina=this.foodCaps().stamina;this.wild.pendingDeath={cause,body:lines[cause]??'An impressive failure of basic survival.',lost:lost.join(' • ')};this.save();this.showDeath();}
+ private enterRegion(r:number){this.clearRaidActors();this.cancelBossStrike();this.clearReinforcements();this.activeVariant='normal';this.bossTurn=0;this.enemySlowUntil=0;this.strikeFamily=undefined;this.targetCleared=false;this.cancelFishing();this.npcSprite?.destroy();this.npcSprite=undefined;this.npcRegion=-1;this.npcId=0;this.villageNpcs=[];this.wildObjects.forEach(o=>o.destroy());this.wildObjects=[];this.enemyBar?.destroy();this.enemyBar=undefined;this.enemy=undefined;this.wildCreature=undefined;this.goblinStatus=undefined;if(this.wild.region!==4)this.trees.forEach(t=>t.dispose());this.frontierSources.clear();this.survivorActors.clear();this.frontierStride=0;this.wild.region=r;this.responsive.setWorldBounds(r===4?VILLAGE.width:360,r===4?VILLAGE.height:445);if(r!==this.narrativeInitialRegion){this.emitReaction('region-entered');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'region.'+r);} this.narrativeInitialRegion=undefined;if(r===4&&this.wild.scout)this.wild.returnedScout=true;if(!this.wild.discovered.includes(r))this.wild.discovered.push(r);this.placeNarrativeDiscoveries();this.titleText.setText(regions[r].toUpperCase());this.defences.forEach(o=>o.setVisible(r===4));this.villageRoofs.forEach(o=>o.image.setVisible(r===4));this.villageTerrain.setVisible(r===4);this.gateArt?.setVisible(r===4);this.villageDetails?.setVisible(r===4);this.homeTrees.forEach(t=>t.setShown(r===4));this.extraHuts.forEach(t=>t.setVisible(r===4));this.camp.hutSprite.setVisible(r===4);this.camp.stockSprite.setVisible(r===4);this.fire.setVisible(r===4);this.structures.forEach(t=>t.setVisible(r===4));if(r===4){this.trees=this.homeTrees;return;}if(r===RIVERHAVEN){this.trees=[];this.wildObjects.push(...riverhavenArt(this));for(const v of venues){const hit=this.add.zone(v.x,v.y-12,38,38).setDepth(650).setInteractive();hit.on("pointerdown",(_p:unknown,_x:unknown,_y:unknown,e:Phaser.Types.Input.EventData)=>{e.stopPropagation();this.openVenue(v.name);});this.wildObjects.push(hit);}for(const v of [...residents,...this.riverVisitors()]){const n=npcs.find(n=>n.id===v.id)!;const sprite=this.add.sprite(v.x,v.y,"npc",n.frame).setOrigin(.5,1).setDisplaySize(28,28).setDepth(v.y);sprite.setInteractive(new Phaser.Geom.Rectangle(-7,-7,62,62),Phaser.Geom.Rectangle.Contains).on("pointerdown",(_p:unknown,_x:unknown,_y:unknown,e:Phaser.Types.Input.EventData)=>{e.stopPropagation();this.talkNpc(v.id);});this.villageNpcs.push({id:v.id,sprite});this.wildObjects.push(sprite);}return;}this.wildObjects.push(...(frontierRegion(r)?paintFrontier(this,r):[paintTerrain(this,r),...zoneDecorations(this,r)]));if(r===5)this.wildObjects.push(this.add.text(320,400,'Bog trail',{fontSize:'9px',color:'#e6d9ab',backgroundColor:'#283b2e'}).setOrigin(.5).setDepth(400));if(r===10){const bridge=this.add.rectangle(180,260,55,30,0x8c7147).setDepth(4);this.wildObjects.push(bridge);for(let i=0;i<3;i++){const ripple=this.add.rectangle(180,155+i*120,30,2,0xa2d2cb,.55).setDepth(5);this.wildObjects.push(ripple);this.tweens.add({targets:ripple,alpha:.1,duration:900+i*210,yoyo:true,repeat:-1});}}if(r===1){const falls=this.add.rectangle(101,130,18,22,0x7bb4ba,.6).setDepth(3);this.wildObjects.push(falls);this.tweens.add({targets:falls,alpha:.25,duration:600,yoyo:true,repeat:-1});}this.trees=wildNodes(r).map(n=>{const t=new Tree(this,n.x,n.y,n.kind,false,r===1);t.restoreUntil(this.wild.respawns[`${r}:${n.x}:${n.y}`]??0);return t;});if(frontierRegion(r))this.populateFrontier(r);if(r===1){for(const [x,y,key] of [[68,232,'hut'],[180,243,'ruins'],[101,126,'well']] as [number,number,string][])this.wildObjects.push(this.add.image(x,y,key).setOrigin(.5,1).setScale(.35).setDepth(y));const flame=this.add.image(68,397,'fire').setOrigin(.5,1).setScale(.3).setDepth(397);this.wildObjects.push(flame);for(let i=0;i<2;i++){const smoke=this.add.circle(68+i*3,383-i*8,3,0xd6d7c9,.28).setDepth(398);this.wildObjects.push(smoke);this.tweens.add({targets:smoke,y:smoke.y-15,alpha:.02,duration:1600+i*300,repeat:-1});}this.tweens.add({targets:flame,scaleX:.34,alpha:.8,duration:420,yoyo:true,repeat:-1});for(let i=0;i<3;i++){const mote=this.add.circle(80+i*82,220+i*67,1.5,0xe7dc82,.6).setDepth(550);this.wildObjects.push(mote);this.tweens.add({targets:mote,y:mote.y-12,alpha:.1,duration:1100+i*270,yoyo:true,repeat:-1});}}if(r===2){this.goblinStatus=this.add.text(180,115,this.goblinObjective(),{fontSize:"11px",color:"#ffe5a0",backgroundColor:"#283322",align:"center",wordWrap:{width:320}}).setOrigin(.5).setDepth(801);this.wildObjects.push(this.goblinStatus);}this.spawnEnemy();if(frontierBlocked(r,this.player.x,this.player.y))this.relocateFrontier(r);if(r===1&&!this.wild.scout)this.wildObjects.push(this.add.sprite(180,300,'chest').setDepth(300).setInteractive().on('pointerdown',()=>this.openChest()));if(r===2&&!this.wild.relic)this.wildObjects.push(this.add.sprite(180,400,'chest').setDepth(400).setInteractive().on('pointerdown',()=>this.openChest()));if(!frontierRegion(r))this.wildObjects.push(this.add.text(180,94,'Walk to edges to travel',{fontSize:'10px',color:'#fff0c9'}).setOrigin(.5).setDepth(800));}
+ private die(cause:string){if(this.wild.villageRaid?.phase==='active'&&this.wild.region===4){resolveRaid(this.wild.villageRaid,'defeat');this.settleVillageRaid();}if(cause==='rabbit boss')this.wild.rabbitDeaths=(this.wild.rabbitDeaths??0)+1;if(this.resting)this.finishCampRest();const lines:Record<string,string>={goblin:'A goblin has defeated you. Somewhere, a very small creature is telling a very large story.', 'Goblin King':'Congratulations on your audience with royalty. It was brief, and mostly involved the floor.',bandit:'The bandit wanted your valuables. Apparently your dignity was included.', 'rabbit boss':'You lost a fight with a rabbit. The forest will be discussing this for generations.',thirst:'Surrounded by nature, defeated by a missing beverage. Outstanding.',starvation:'Gruk forgot lunch. Lunch did not forget Gruk.'};const lost=cause==='rabbit boss'?['Nothing but your dignity']:resources.map(r=>{const before=this.player.inventory[r];this.player.inventory[r]=Math.floor(before*.8);return `${before-this.player.inventory[r]} ${r}`;});this.enterRegion(4);this.player.setPosition(360,450);this.wild.combatUntil=0;this.wild.drinkReadyAt=0;combatProgress(this.prog).statuses={};this.combatBlocking=false;if(this.wild.culinary)delete this.wild.culinary.active;this.wild.health=this.foodCaps().health;this.wild.hunger=this.wild.thirst=100;this.wild.deaths=(this.wild.deaths??0)+1;this.save();this.wild.stamina=this.foodCaps().stamina;this.wild.pendingDeath={cause,body:lines[cause]??'An impressive failure of basic survival.',lost:lost.join(' • ')};this.save();this.showDeath();}
  private exert(cost:number){if((this.wild.tirelessUntil??0)>Date.now())cost*=.8;if((this.wild.stamina??100)<cost){this.say('Exhausted. Eat, drink or rest.');return false;}this.wild.stamina=(this.wild.stamina??100)-cost;this.wild.hunger=Math.max(0,this.wild.hunger-cost*.08);this.wild.thirst=Math.max(0,this.wild.thirst-cost*.12);return true;}
  private showDeath(){const death=this.wild.pendingDeath;if(!death||this.deathOverlay)return;this.closeMenu();const overlay=document.createElement('section');this.deathOverlay=overlay;Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'2147483647',background:'#171510ee',display:'grid',placeItems:'center',padding:'20px',color:'#f5dfb6'});overlay.className='orc-desktop-death';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Death and respawn');overlay.setAttribute('aria-modal','true');const box=document.createElement('div');Object.assign(box.style,{maxWidth:'480px',maxHeight:'90vh',overflow:'auto',textAlign:'center'});box.className='orc-desktop-death-card';const heading=document.createElement('h2');heading.textContent='Well, that was embarrassing.';const body=document.createElement('p');body.textContent=`Slain by: ${death.cause}. ${death.body} Lost: ${death.lost}.`;const timer=document.createElement('p');const respawn=document.createElement('button'),giveup=document.createElement('button');respawn.textContent='Respawn';giveup.textContent='Give up forever';respawn.disabled=giveup.disabled=true;box.append(heading,body,timer,respawn,giveup);overlay.append(box);document.body.append(overlay);let remaining=10;timer.textContent='Choose your fate in 10 seconds.';this.deathTimer=window.setInterval(()=>{remaining--;timer.textContent=remaining>0?`Choose your fate in ${remaining} seconds.`:'Choose your fate.';if(remaining<=0){window.clearInterval(this.deathTimer);respawn.disabled=giveup.disabled=false;if(!isMobileLayout())respawn.focus({preventScroll:true});}},1000);respawn.onclick=()=>{delete this.wild.pendingDeath;overlay.remove();this.deathOverlay=undefined;this.input.keyboard?.resetKeys();this.save();};giveup.onclick=()=>{const erase=()=>{if(!SaveSystem.reset()){timer.textContent='Could not erase save. Try again.';return;}this.resetting=true;location.reload();};const message='This permanently erases this Blackroot save.';if(!isMobileLayout())desktopConfirm(overlay,'Give up forever?',message,'Erase save',erase);else if(window.confirm('Permanently erase this Blackroot save? This cannot be undone.'))erase();};}
 
@@ -1902,7 +1916,7 @@ export class MainScene extends Phaser.Scene {
  private eat(){if(this.menu||this.deathOverlay)return;if(this.inCombat()){this.say("Cannot eat during combat.");return;}if(!this.player.inventory.food){this.say('No carried food.');return;}this.player.inventory.food--;this.wild.stamina=Math.min(this.foodCaps().stamina,(this.wild.stamina??100)+5);this.wild.hunger=Math.min(100,this.wild.hunger+15*(1+this.mastery('Cooking').speed));this.xp('Cooking',5);this.save();}
  private inCombat(){return Date.now()<(this.wild.combatUntil??0);}
  private combatOpponent?:Phaser.GameObjects.Sprite;
- private markCombat(){this.finishCampRest();this.lastCombat=this.time.now;this.wild.combatUntil=Date.now()+COMBAT_MS;this.combatOpponent=this.enemy;}
+ private markCombat(){this.finishCampRest();this.lastCombat=this.time.now;this.wild.combatUntil=Date.now()+COMBAT_MS;this.combatOpponent=this.selectedCombatTarget();}
  private capacity(){return waterCapacity(this.wild.bucket,this.wild.waterTier??0);}
  private drink(river=false){if(this.menu||this.deathOverlay)return;if(this.inCombat()){this.say('Cannot drink during combat.');return;}if(river&&(this.wild.region!==5||Math.abs(this.player.x-180)>=40))return;if(!river&&!this.wild.water){this.say('No carried water.');return;}const now=Date.now();if(!canDrink(this.wild.thirst,now,this.wild.drinkReadyAt??0,this.wild.combatUntil??0)){this.say(this.wild.thirst>=100?'Already hydrated.':'Wait before drinking again.');return;}if(!river)this.wild.water--;this.wild.thirst=Math.min(100,this.wild.thirst+20);this.wild.drinkReadyAt=now+DRINK_MS;this.save();playBeyondEffect(this,"drink");}
  private swingRest=false;
@@ -1949,6 +1963,143 @@ export class MainScene extends Phaser.Scene {
  private questInfo(){const d=this.story.data,s=this.camp.storage,w=this.wild;return {names:['A Flicker in the Ashes','The Last Lumberjack','Shelter From the Rain','Stone and Sweat','The Missing Scout','The Lumber Yard','Shadows in the Woods','Raising the Great Hall','The Truth of the Fire','Blackroot Reborn'],goals:[this.fireObjective(),`Chop trees ${w.trees??0}/10; deposit wood ${w.deposited??0}/30`,`Build hut (${d.huts}/1); gather wood ${d.harvests.wood}/50`,`Store stone ${s.stone}/20`,`Recover scout pack and return (${w.returnedScout?'done':'pending'})`,`Build Lumber Yard; assign lumberjack (${this.camp.workers.wood}/1)`,`Defeat goblins ${w.goblins??0}/5`,`Build Great Hall (${d.hall}/1) • ${costText(hallCosts[0])}`,`Defeat Goblin King and recover relic`,`Population ${this.villagePopulation()}/10; store 500 wood and 250 stone`],ready:[d.fire,d.huts>0||((w.trees??0)>=10&&(w.deposited??0)>=30),d.huts>0,d.harvests.stone>=20&&(s.stone>=20||d.hall>0||this.camp.built.includes('yard')),!!w.returnedScout,this.camp.built.includes('yard')&&(this.camp.workers.wood>0||d.hall>0),(w.goblins??0)>=5,d.hall>0,!!w.relic,this.villagePopulation()>=10&&s.wood>=500&&s.stone>=250]};}
  private advanceQuest(){if(this.menu||this.deathOverlay||this.player.gatheringBusy||this.held||this.resting||this.enemyInRange())return;const q=this.wild.quest??0,info=this.questInfo();if(q<info.names.length&&info.ready[q]){this.wild.quest=q+1;const stock=this.camp.storage;if(q===0)stock.wood+=10;if(q===5)stock.wood+=50;const stories=['The first flame rises from the ashes. Gruk has a home to rebuild.','The timber piles grow. Perhaps the forest has not forgotten Blackroot.','A roof stands where ruins once lay. There is room for another survivor.','Stone will give the village foundations that fire cannot easily take.','The missing scout’s belongings have returned. The trails hold more secrets.','The sound of axes returns to Blackroot. Gruk is no longer rebuilding alone.','He returned with more questions than answers, but at least they were better questions.','The Great Hall stands again. The clan has a place to gather.','He wiped soot from the mark. Recovering it explained where it had gone, not why it had been taken.','The village lives again. Its story is far from over.'];const authored=campaignCompletion(campaignNarratives[q],this.campaignNarrativeContext());this.story.record(stories[q]);this.save();this.panel('Quest complete: '+info.names[q],stories[q]+(authored&&authored!==stories[q]?'\n\n'+authored:'')+'\n\nNext quest: '+(info.names[q+1]??this.campaignInfo().find((_,i)=>!(this.wild.campaignDone??[]).includes(i))?.name??'Campaign complete')+'\n'+(info.goals[q+1]??''),[['Continue',()=>{}]]);return;}const done=this.wild.campaignDone??=[];const quests=this.campaignInfo();const i=quests.findIndex((v,i)=>v.ready&&!done.includes(i));if(i<0)return;const v=quests[i];done.push(i);this.camp.storage.food+=v.reward;this.story.record(v.story);this.save();const next=quests.find((_,j)=>!done.includes(j));this.panel('Milestone complete: '+v.name,v.story+(campaignCompletion(campaignNarratives[i+10],this.campaignNarrativeContext())?'\n\n'+campaignCompletion(campaignNarratives[i+10],this.campaignNarrativeContext()):'')+'\n\nReward: '+v.reward+' food deposited in village storage.\n\n'+(next?'Next campaign objective: '+next.name+'\n'+next.goal:'Campaign complete.'),[['Continue',()=>{}]]);}
  private campaignInfo(){const w=this.wild,p=this.prog;return campaign({urga:this.story.data.urga,chest:this.hasChest(),pole:!!w.fishingPole,fishXP:p.xp.Fishing??0,well:!!w.well,plots:w.farmPlots?.length??0,farmXP:p.xp.Farming??0,granary:!!w.granary,rabbitVictory:!!w.bossKills,leatherGear:gear.filter(g=>g.skill==='Leatherworking'&&p.owned.includes(g.id)).length,armed:gear.some(g=>g.slot==='weapon'&&p.owned.includes(g.id)),regions:new Set(w.discovered.filter(r=>r<9)).size,relic:!!w.relic,hall:this.story.data.hall,population:this.villagePopulation(),fortress:this.camp.built.includes('fortress'),irrigation:!!w.irrigation});}
+ private raidActors=new Map<number,{raider:Raider;actor:Phaser.GameObjects.Sprite;path:RaidPoint[];retry:number;mark?:Phaser.GameObjects.Arc}>();
+ private raidEntry(actor:Phaser.GameObjects.Sprite){
+  return Array.from(this.raidActors.values()).find(entry=>entry.actor===actor);
+ }
+ private clearRaidActors(){
+  for(const entry of this.raidActors.values()){entry.mark?.destroy();entry.actor.destroy();}
+  this.raidActors.clear();
+ }
+ private raidStatus(){
+  const raid=this.wild.villageRaid;
+  switch(raid?.phase){
+   case 'warning':return raid.remaining?`Raid warning ? North Road ? ${Math.ceil(raid.remaining/1000)} seconds to prepare. Return to Blackroot and equip for battle.`:'Raid warning ? Goblins are waiting on the North Road. Return to Blackroot.';
+   case 'active':return `Raid active ? North Road ? ${raid.attackers.filter(a=>a.hp>0).length} raiders remain.`;
+   case 'resolved':return 'Defense resolved; recording the result.';
+   case 'cooldown':return `Raid ${raid.outcome} ? cooldown ${Math.ceil(raid.remaining/60000)} min of active play.`;
+   case 'eligible':return 'Raid possible; goblins are looking for a usable approach.';
+   default:return 'Raids require Hated standing, a Great Hall and Urga in the village.';
+  }
+ }
+ private settleVillageRaid(){
+  const current=this.wild.villageRaid;
+  if(!current)return;
+  const settled=settleRaid(current);
+  if(!settled)return;
+  const storage={...this.camp.storage};
+  const faction=restoreFactions(this.wild.factions);
+  const victory=settled.outcome==='victory',defeat=settled.outcome==='defeat';
+  const lost=defeat?Math.min(raidRules.defeatWood,storage.wood):0;
+  if(victory){
+   storage.wood=Math.min(Number.MAX_SAFE_INTEGER,storage.wood+raidRules.rewardWood);
+   addFactionAction(faction,'goblins','defense');
+  }else storage.wood-=lost;
+  const next=new StorySystem({...this.story.data,entries:[...this.story.data.entries]});
+  const summary=victory?`Goblin raid repelled. Blackroot recovered ${raidRules.rewardWood} wood.`:
+   defeat?`Goblin raid defeated Gruk. Blackroot lost ${lost} stored wood.`:'The goblin raiders withdrew. Blackroot earned no spoils.';
+  next.record(summary);
+  const snapshot=this.captureSave();
+  const wild={...snapshot.wild,villageRaid:settled,factions:faction};
+  if(!SaveSystem.save({...snapshot,storage,wild,story:{...snapshot.story,entries:next.data.entries}}))return;
+  this.wild.villageRaid=settled;this.wild.factions=faction;
+  this.camp.storage=storage;this.story.data.entries=next.data.entries;
+  this.clearRaidActors();this.say(summary);
+ }
+ private strikeRaider(entry:NonNullable<ReturnType<MainScene['raidEntry']>>,loadout:ReturnType<MainScene['combatSheet']>,id:AbilityId){
+  const raid=this.wild.villageRaid;
+  if(raid?.phase!=='active'||entry.raider.hp<=0)return;
+  const info=ability(id),actor=entry.actor;
+  const result=resolveStrike(loadout.stats,{level:raid.tier===1?5:9},{damage:loadout.damage,coefficient:info.coefficient,stagger:info.stagger,type:loadout.type});
+  this.combatText(actor.x,actor.y,result);
+  if(result.healing)this.wild.health=Math.min(this.foodCaps().health,this.wild.health+result.healing);
+  entry.raider.hp=Math.max(0,entry.raider.hp-result.damage);
+  if(result.stagger&&entry.raider.winding){
+   entry.raider.winding=false;entry.raider.strikeMs=1800;entry.mark?.destroy();entry.mark=undefined;
+   this.creaturePose(actor).cancelAttack();
+  }
+  if(entry.raider.hp>0){
+   if(result.damage)this.creaturePose(actor).hit();
+  }else{
+   entry.mark?.destroy();this.retireCreature(actor);this.raidActors.delete(entry.raider.id);
+   if(this.chosenSupport===actor)this.chosenSupport=undefined;
+   if(raid.attackers.every(a=>!a.hp)){resolveRaid(raid,'victory');this.settleVillageRaid();}
+  }
+  this.save();
+ }
+ private raidSaveRetry=0;
+ private updateVillageRaid(delta:number){
+  const raid=this.wild.villageRaid;
+  if(!raid||this.resetting)return;
+  if(raid.phase==='resolved'&&this.time.now>=this.raidSaveRetry){
+   this.raidSaveRetry=this.time.now+2000;this.settleVillageRaid();
+   return;
+  }
+  if(this.menu||this.transitioning||this.deathOverlay||this.wild.pendingDeath||document.hidden||document.querySelector('.orc-settings[open],dialog[open]'))return;
+  const atVillage=this.wild.region===4&&!this.hutRoom;
+  const eligible=raidEligible(factionStanding(this.wild.factions!,'goblins').current.label==='Hated',this.story.data.hall,this.story.data.urga);
+  const previous=raid.phase;
+  const approaches=previous==='eligible'?raidRules.approaches.filter(p=>!this.villageCollision(p.x,p.y)):[];
+  tickRaid(raid,delta,eligible,atVillage,approaches,false);
+  if(raid.phase!==previous){
+   if(raid.phase==='warning'||raid.phase==='active'){
+    this.say(this.raidStatus(),{title:raid.phase==='warning'?'Goblin raid warning':'Blackroot under attack',detail:this.raidStatus(),icon:'icon-quest.png'});
+   }
+   this.save();
+  }
+  if(raid.phase==='resolved'){this.settleVillageRaid();return;}
+  if(raid.phase!=='active'||!atVillage){if(this.raidActors.size)this.clearRaidActors();return;}
+  const buildings=this.villageBuildings(),blocked=(x:number,y:number)=>this.villageCollision(x,y,buildings);
+  const elapsed=Math.min(delta,100),bounds={left:16,right:704,top:96,bottom:938};
+  let plan=true;
+  for(const raider of raid.attackers){
+   if(!raider.hp)continue;
+   let entry=this.raidActors.get(raider.id);
+   if(!entry){
+    const actor=this.add.sprite(raider.x,raider.y,'goblin-anim',0).setOrigin(.5,1).setDepth(raider.y);
+    this.creatureAnimations.set(actor,new CreatureAnimation(actor,'goblin'));this.trackCombatArt(actor);
+    actor.setInteractive().on('pointerdown',()=>{if(!this.menu){this.targetCleared=false;this.chosenSupport=actor;}});
+    entry={raider,actor,path:[],retry:0};this.raidActors.set(raider.id,entry);
+   }
+   const {actor}=entry,pose=this.creaturePose(actor);
+   pose.tick();
+   const distance=Math.hypot(raider.x-this.player.x,raider.y-this.player.y);
+   const contact=distance<30&&residentStepClear(raider,this.player,blocked);
+   raider.strikeMs=Math.max(0,raider.strikeMs-elapsed);
+   if(raider.winding){
+    if(!entry.mark){
+     entry.mark=this.add.circle(raider.x,raider.y,29,0xed942a,.20).setStrokeStyle(2,0xffb040).setDepth(raider.y-1);
+     pose.attack(this.player,raider.strikeMs);
+    }
+    if(!raider.strikeMs){
+     raider.winding=false;raider.strikeMs=1950;entry.mark.destroy();entry.mark=undefined;pose.contact();
+     if(contact){
+      this.markCombat();this.incomingCombat(raid.tier===1?7:10,raid.tier===1?5:9);
+      if(this.wild.health<=0){this.die('Goblin raid');return;}
+      this.save();
+     }
+    }
+    continue;
+   }
+   if(contact){
+    if(!raider.strikeMs){raider.winding=true;raider.strikeMs=650;}
+    pose.idle();continue;
+   }
+   const target=distance<185?this.player:raidRules.rally;
+   if(plan&&this.time.now>=entry.retry){
+    plan=false;entry.path=creaturePath(raider,target,blocked,bounds)??[];
+    entry.retry=this.time.now+(entry.path.length?800:3500);
+   }
+   const next=entry.path[0];
+   if(!next){pose.idle();continue;}
+   const length=Math.hypot(next.x-raider.x,next.y-raider.y);
+   const fraction=length?Math.min(1,elapsed*.045/length):1;
+   const point={x:raider.x+(next.x-raider.x)*fraction,y:raider.y+(next.y-raider.y)*fraction};
+   if(!residentStepClear(raider,point,blocked)){entry.path=[];pose.idle();continue;}
+   raider.x=point.x;raider.y=point.y;pose.move(point,elapsed,'walk');
+   if(fraction===1)entry.path.shift();
+  }
+ }
  private recordGoblinDefeat(creature:string){
   const action=goblinAction(creature),state=this.wild.factions??=restoreFactions(undefined);
   if(action&&addFactionAction(state,'goblins',action)){
@@ -1962,6 +2113,7 @@ export class MainScene extends Phaser.Scene {
   this.menu=ui.token;
   ui.note(`Goblin clans: ${standing.current.label} ? ${standing.hostility}/${factions.goblins.maximum} hostility`);
   if(standing.next)ui.note(`${standing.next.min-standing.hostility} hostility to ${standing.next.label}.`);
+  ui.note(this.raidStatus());
   ui.note('Defeating goblin scouts, warriors, berserkers and their king increases organized hostility. Individual encounters remain dangerous at any standing.');
   for(const action of [...standing.recent].reverse()){
    const entry=factions.goblins.actions[action as keyof typeof factions.goblins.actions];
@@ -2019,6 +2171,7 @@ export class MainScene extends Phaser.Scene {
  update(_time:number,delta:number){
   if(this.enemy)this.creaturePose(this.enemy).tick();
   for(const {actor} of this.reinforcements)this.creaturePose(actor).tick();
+  this.updateVillageRaid(delta);
   const now=Date.now();const state=this.wild.culinary;this.updateMusic();this.updateCombatHud(now);
  if(state?.active&&state.active.endsAt<=now)delete state.active;
  const caps=this.foodCaps();
