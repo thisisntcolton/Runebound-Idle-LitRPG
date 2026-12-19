@@ -129,6 +129,9 @@ try {
   if (process.env.BLACKROOT_VILLAGE_ONLY === '1') {
     const {verifyVillage} = await import('./orc-village-residents.browser.mjs');
     await verifyVillage({cdp,evaluate,waitFor,walk,space,escape,click,clickElement,clickLabel,resize,screenshot,readSave,saveKey,gameUrl,errors});
+  } else if(process.env.BLACKROOT_FACTIONS_ONLY === '1') {
+    const {verifyFactions}=await import('./orc-factions.browser.mjs');
+    await verifyFactions({cdp,evaluate,waitFor,walk,space,escape,click,clickElement,clickLabel,resize,screenshot,readSave,saveKey,gameUrl,errors});
   } else await verifyDesktop();
 
   async function verifyDesktop(){

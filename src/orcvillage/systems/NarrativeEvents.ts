@@ -3,7 +3,8 @@ export type NarrativeEvent = 'campfire'|'hut'|'fish-caught'|'riverhaven-arrival'
 export interface ReactionChoice {id:string; label:string; effects:TransactionEffect[]}
 export interface Reaction {choices?:ReactionChoice[]; id:string; event:NarrativeEvent; text:string; priority:number; once:boolean; cooldownMs:number; weight?:number; region?:number; requiresUrga?:boolean; minHuts?:number}
 export interface ReactionState {occurrences:Record<string,number>; lastShown:Record<string,number>; pending?:string[]}
-const ambientIds=new Set(['gruk.001','gruk.002','gruk.003','gruk.004','gruk.005','gruk.020','gruk.032','gruk.033','gruk.034','gruk.035','gruk.036','gruk.041','gruk.042']);
+const ambientIds=new Set(['gruk.001','gruk.002','gruk.003','gruk.004','gruk.005','gruk.020','gruk.032','gruk.033','gruk.034','gruk.035','gruk.036','gruk.041','gruk.042',
+ 'factions.discovered','factions.standing','factions.commander','factions.defeat','factions.victory','factions.warning','factions.reinforcements']);
 export const isAmbientReaction=(id:string)=>ambientIds.has(id);
 const ambientRecentlyShown=(state:ReactionState,now:number)=>
  [...ambientIds].some(candidate=>state.lastShown[candidate]!==undefined&&now-state.lastShown[candidate]<300000);
@@ -41,6 +42,13 @@ export class NarrativeEventDispatcher {
 
 /** First-gather reactions use authored text; progress is kept with the game save. */
 export const authoredReactions:Reaction[]=[
+ {id:'factions.discovered',event:'milestone.faction-discovery',text:'A new banner. Best remember whose colors those are.',priority:1,once:false,cooldownMs:300000},
+ {id:'factions.standing',event:'milestone.faction-standing',text:'Word travels faster than I do.',priority:1,once:false,cooldownMs:300000},
+ {id:'factions.commander',event:'milestone.faction-commander',text:'That one gives the orders.',priority:1,once:false,cooldownMs:300000},
+ {id:'factions.defeat',event:'milestone.faction-commander-defeat',text:'Their commander is down. Some of the garrison may still be standing.',priority:1,once:false,cooldownMs:300000},
+ {id:'factions.victory',event:'milestone.faction-victory',text:'The garrison is beaten. Check the stores before leaving.',priority:1,once:false,cooldownMs:300000},
+ {id:'factions.warning',event:'milestone.faction-warning',text:'People at Blackroot ought to know I have been making enemies.',priority:1,once:false,cooldownMs:300000},
+ {id:'factions.reinforcements',event:'milestone.faction-recovery',text:'Fresh tracks by the banner. The garrison has called in replacements.',priority:1,once:false,cooldownMs:300000},
  {id:"gruk.021",event:"milestone.rare-fish",text:"Agatha will want to see this.",priority:1,once:true,cooldownMs:0},
  {id:"gruk.032",event:"milestone.low-health",text:"Perhaps standing farther away would help.",priority:1,once:false,cooldownMs:300000},
  {id:"gruk.033",event:"milestone.low-hunger",text:"My stomach has called a meeting.",priority:1,once:false,cooldownMs:300000},

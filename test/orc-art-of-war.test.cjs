@@ -72,16 +72,17 @@ assert.deepEqual(restoreCombat(JSON.parse(JSON.stringify(state)),10000),state);
 assert.equal(restoreCombat({arrows:Infinity}).arrows,0);
 
 const counts={};
-for(const item of warGear)(counts[item.slot]??=[]).push(item);
-assert.equal(warGear.length,61);
-assert.equal(new Set(warGear.map(item=>item.id)).size,61);
+const artOfWarGear=warGear.filter(item=>item.source!=='faction');
+for(const item of artOfWarGear)(counts[item.slot]??=[]).push(item);
+assert.equal(artOfWarGear.length,61);
+assert.equal(new Set(warGear.map(item=>item.id)).size,warGear.length);
 assert.equal(counts.weapon.length,21);
 assert.equal(['head','chest','legs','hands','feet'].reduce((sum,slot)=>sum+counts[slot].length,0),20);
 assert.ok(['offhand','ring','necklace','trinket'].every(slot=>counts[slot].length===5));
 for(const family of Object.keys(weaponFamilies))assert.equal(counts.weapon.filter(item=>item.family===family).length,3);
 for(const item of warGear){
  if(item.art)assert.ok(fs.existsSync('public/assets/blackroot/beyond/icons/'+item.art+'.png'),item.art);
- if(item.source!=='craft')assert.ok(['wild','rare',...Object.keys(bossPatterns)].includes(item.source));
+ if(item.source!=='craft')assert.ok(['wild','rare','faction',...Object.keys(bossPatterns)].includes(item.source));
 }
 existing.owned.push('war.willow-shortbow');equip(existing,'war.willow-shortbow');
 assert.equal(existing.equipped.offhand,undefined);

@@ -40,7 +40,7 @@ export type AbilityId=keyof typeof combatAbilities;
 export const ability=(id:AbilityId):AbilityDefinition=>combatAbilities[id];
 
 export type GearRarity='Common'|'Uncommon'|'Rare'|'Epic'|'Legendary'|'Mythical';
-export type GearSource='craft'|'wild'|'rare'|'bristleback'|'broodmother'|'copperback'|'forgotten-sentinel'|'rabbit-king';
+export type GearSource='craft'|'wild'|'rare'|'bristleback'|'broodmother'|'copperback'|'forgotten-sentinel'|'rabbit-king'|'faction';
 type GearSlot='weapon'|'head'|'chest'|'legs'|'feet'|'hands'|'offhand'|'ring'|'necklace'|'trinket';
 export interface WarGear {
  id:string;name:string;slot:GearSlot;rarity:GearRarity;level:number;source:GearSource;
@@ -114,6 +114,11 @@ const armorRows:readonly [string,string,GearSlot,string,number,number,number,Gea
  ['forgekeepers-charm','Forgekeeper’s Charm','trinket','warding-charm',1,22,2,'craft',{tenacity:.11}],
  ['lucky-foot-of-doom','Kingslayer’s Lucky Foot','trinket','charm',0,30,4,'rabbit-king',{critical:.10}],
  ['heart-of-the-watch','Heart of the Watch','trinket','runestone',3,45,5,'forgotten-sentinel',{lifeSteal:.07}],
+ ['clearing-ward','Clearing Ward','trinket','totem',0,14,1,'faction',{armor:2}],
+ ['river-watch-ring','River Watch Ring','ring','ring',0,12,1,'faction',{accuracy:2,tenacity:.04}],
+ ['red-knot-charm','Red Knot Charm','trinket','charm',0,14,1,'faction',{evasion:3}],
+ ['ironfang-pavise','Ironfang Pavise','offhand','',3,18,1,'faction',{block:.05}],
+ ['high-cairn-pendant','High Cairn Pendant','necklace','necklace',0,21,1,'faction',{resistance:{physical:.035}}],
 ];
 
 const weaponArt:Record<WeaponFamily,string>={dagger:'dagger',sword:'long-sword',axe:'battle-axe',warhammer:'warhammer',spear:'spear',greatsword:'greatsword',bow:'bow'};

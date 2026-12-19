@@ -22,7 +22,7 @@ export interface CombatProgress {
 export const freshCombat=():CombatProgress=>({mastery:{},loadout:[...defaultLoadout],cooldowns:{},statuses:{},variants:{},bestiary:{},arrows:0});
 const isAbility=(id:unknown):id is AbilityId=>typeof id==='string'&&Object.hasOwn(combatAbilities,id);
 const creatureId=(id:unknown):id is string=>typeof id==='string'&&/^wilds\.creature\.[a-z0-9-]{1,64}$/.test(id);
-const itemId=(id:unknown):id is string=>typeof id==='string'&&/^(?:war\.|wilds\.item\.)[a-z0-9-]{1,64}$/.test(id);
+const itemId=(id:unknown):id is string=>typeof id==='string'&&/^(?:war\.|wilds\.item\.|faction\.trophy\.)[a-z0-9-]{1,64}$/.test(id);
 
 export function restoreCombat(raw?:Partial<CombatProgress>,now=Date.now()):CombatProgress{
  const state=freshCombat();
