@@ -1,0 +1,702 @@
+[
+  {
+    "id": "art.banner.goblin-tribes",
+    "kind": "faction banner",
+    "targetPath": "Faction-Banners/goblin-tribes.png",
+    "subject": "Notched crescent over three stakes; Moss green, ochre, bone",
+    "status": "planned"
+  },
+  {
+    "id": "art.banner.human-kingdom",
+    "kind": "faction banner",
+    "targetPath": "Faction-Banners/human-kingdom.png",
+    "subject": "White bridge beneath a brass sun; Slate blue, ivory, brass",
+    "status": "planned"
+  },
+  {
+    "id": "art.banner.bandit-clans",
+    "kind": "faction banner",
+    "targetPath": "Faction-Banners/bandit-clans.png",
+    "subject": "Split coin crossed by a crooked dagger; Charcoal, faded red, tan",
+    "status": "planned"
+  },
+  {
+    "id": "art.banner.ironfang-orcs",
+    "kind": "faction banner",
+    "targetPath": "Faction-Banners/ironfang-orcs.png",
+    "subject": "Twin iron tusks enclosing an ember; Rust red, black iron, ash",
+    "status": "planned"
+  },
+  {
+    "id": "art.banner.mountain-ogres",
+    "kind": "faction banner",
+    "targetPath": "Faction-Banners/mountain-ogres.png",
+    "subject": "Cracked boulder over a single flame; Granite gray, moss, amber",
+    "status": "planned"
+  },
+  {
+    "id": "art.goblin-tribes.sentry",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/goblin-tribes.sentry.png",
+    "subject": "Moss green, ochre, bone; short spear; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.goblin-tribes.skirmisher",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/goblin-tribes.skirmisher.png",
+    "subject": "Moss green, ochre, bone; rust knife; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.goblin-tribes.shield",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/goblin-tribes.shield.png",
+    "subject": "Moss green, ochre, bone; scrap shield; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.goblin-tribes.ranged",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/goblin-tribes.ranged.png",
+    "subject": "Moss green, ochre, bone; reed bow; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.goblin-tribes.support",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/goblin-tribes.support.png",
+    "subject": "Moss green, ochre, bone; club and tonic pouch; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.goblin-tribes.elite",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/goblin-tribes.elite.png",
+    "subject": "Moss green, ochre, bone; notched cleaver; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.human-kingdom.sentry",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/human-kingdom.sentry.png",
+    "subject": "Slate blue, ivory, brass; pike; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.human-kingdom.skirmisher",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/human-kingdom.skirmisher.png",
+    "subject": "Slate blue, ivory, brass; short sword; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.human-kingdom.shield",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/human-kingdom.shield.png",
+    "subject": "Slate blue, ivory, brass; sword and shield; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.human-kingdom.ranged",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/human-kingdom.ranged.png",
+    "subject": "Slate blue, ivory, brass; longbow; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.human-kingdom.support",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/human-kingdom.support.png",
+    "subject": "Slate blue, ivory, brass; mace and banner; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.human-kingdom.elite",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/human-kingdom.elite.png",
+    "subject": "Slate blue, ivory, brass; steel longsword; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.bandit-clans.sentry",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/bandit-clans.sentry.png",
+    "subject": "Charcoal, faded red, tan; knife; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.bandit-clans.skirmisher",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/bandit-clans.skirmisher.png",
+    "subject": "Charcoal, faded red, tan; hand axe; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.bandit-clans.shield",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/bandit-clans.shield.png",
+    "subject": "Charcoal, faded red, tan; club and buckler; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.bandit-clans.ranged",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/bandit-clans.ranged.png",
+    "subject": "Charcoal, faded red, tan; hunting bow; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.bandit-clans.support",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/bandit-clans.support.png",
+    "subject": "Charcoal, faded red, tan; staff; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.bandit-clans.elite",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/bandit-clans.elite.png",
+    "subject": "Charcoal, faded red, tan; heavy mace; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.ironfang-orcs.sentry",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/ironfang-orcs.sentry.png",
+    "subject": "Rust red, black iron, ash; iron spear; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.ironfang-orcs.skirmisher",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/ironfang-orcs.skirmisher.png",
+    "subject": "Rust red, black iron, ash; wood axe; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.ironfang-orcs.shield",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/ironfang-orcs.shield.png",
+    "subject": "Rust red, black iron, ash; axe and shield; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.ironfang-orcs.ranged",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/ironfang-orcs.ranged.png",
+    "subject": "Rust red, black iron, ash; shortbow; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.ironfang-orcs.support",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/ironfang-orcs.support.png",
+    "subject": "Rust red, black iron, ash; hammer and horn; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.ironfang-orcs.elite",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/ironfang-orcs.elite.png",
+    "subject": "Rust red, black iron, ash; two-handed axe; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.mountain-ogres.sentry",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/mountain-ogres.sentry.png",
+    "subject": "Granite gray, moss, amber; stone club; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.mountain-ogres.skirmisher",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/mountain-ogres.skirmisher.png",
+    "subject": "Granite gray, moss, amber; short cudgel; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.mountain-ogres.shield",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/mountain-ogres.shield.png",
+    "subject": "Granite gray, moss, amber; stone slab; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.mountain-ogres.ranged",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/mountain-ogres.ranged.png",
+    "subject": "Granite gray, moss, amber; rounded stones; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.mountain-ogres.support",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/mountain-ogres.support.png",
+    "subject": "Granite gray, moss, amber; staff; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.mountain-ogres.elite",
+    "kind": "enemy sprite sheet",
+    "targetPath": "Enemy-Sprites/mountain-ogres.elite.png",
+    "subject": "Granite gray, moss, amber; great maul; visibly distinct silhouette; preserve race size.",
+    "status": "planned"
+  },
+  {
+    "id": "art.commander.snag-the-bent",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.snag-the-bent.png",
+    "subject": "Snag the Bent, camp boss; bent spear and scrap shield",
+    "status": "planned"
+  },
+  {
+    "id": "art.commander.goblin-king",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.goblin-king.png",
+    "subject": "Goblin King, king; existing boss equipment",
+    "status": "reuse existing"
+  },
+  {
+    "id": "art.commander.captain-elowen-vale",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.captain-elowen-vale.png",
+    "subject": "Captain Elowen Vale, watch captain; sword and bridge shield",
+    "status": "planned"
+  },
+  {
+    "id": "art.commander.marshal-garran-holt",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.marshal-garran-holt.png",
+    "subject": "Marshal Garran Holt, marshal; longsword and plate",
+    "status": "planned"
+  },
+  {
+    "id": "art.commander.mira-quickcoin",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.mira-quickcoin.png",
+    "subject": "Mira Quickcoin, crew captain; twin short blades",
+    "status": "planned"
+  },
+  {
+    "id": "art.commander.varek-splitpurse",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.varek-splitpurse.png",
+    "subject": "Varek Splitpurse, roostmaster; heavy mace and ledger chain",
+    "status": "planned"
+  },
+  {
+    "id": "art.commander.korga-hammerhand",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.korga-hammerhand.png",
+    "subject": "Korga Hammerhand, trial master; forge hammer",
+    "status": "planned"
+  },
+  {
+    "id": "art.commander.chieftain-drazhul",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.chieftain-drazhul.png",
+    "subject": "Chieftain Drazhul, chieftain; two-handed iron axe",
+    "status": "planned"
+  },
+  {
+    "id": "art.commander.brom-stonekin",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.brom-stonekin.png",
+    "subject": "Brom Stonekin, cairn keeper; stone maul",
+    "status": "planned"
+  },
+  {
+    "id": "art.commander.gorva-cragmother",
+    "kind": "commander sprite sheet",
+    "targetPath": "Commander-Sprites/commander.gorva-cragmother.png",
+    "subject": "Gorva Cragmother, elder guardian; massive carved club",
+    "status": "planned"
+  },
+  {
+    "id": "art.settlement.briarhook-camp",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.briarhook-camp/",
+    "subject": "A ring of thorn stakes around a lean-to and muddy cooking pit.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.sootburrow",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.sootburrow/",
+    "subject": "Low tunnels vent smoke beside a slag heap; scrap is sorted on flat stones.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.muckwater-exchange",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.muckwater-exchange/",
+    "subject": "A floating plank market with reed mats and tied salvage crates.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.crown-of-splinters",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.crown-of-splinters/",
+    "subject": "A ramshackle crown of towers encircles a raised throne platform.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.ashbridge-watch",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.ashbridge-watch/",
+    "subject": "A timber bridge funnels wagons between two raised watch platforms.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.barleycross-market",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.barleycross-market/",
+    "subject": "Canvas stalls line a grain yard around a public well.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.greyshield-redoubt",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.greyshield-redoubt/",
+    "subject": "A rectangular stone enclosure protects barracks and an iron gate.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.ragged-ford",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.ragged-ford/",
+    "subject": "A broken cart and rope footbridge conceal tents in the reeds.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.crooked-lantern",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.crooked-lantern/",
+    "subject": "A shuttered roadside inn hides a fenced back court and a counting table.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.deadfall-roost",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.deadfall-roost/",
+    "subject": "A cliff camp guards a winding footpath with lookout ledges.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.embermeet",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.embermeet/",
+    "subject": "Open smithing stalls surround a communal fire and an oath stone.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.redtusk-proving-ground",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.redtusk-proving-ground/",
+    "subject": "A training ring lies beside weapon racks and a low blockhouse.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.ironfang-hall",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.ironfang-hall/",
+    "subject": "A great hall sits behind iron-bound timber walls and a forge yard.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.honeycairn",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.honeycairn/",
+    "subject": "Oversized shelters lean around a cairn and guarded honey pots.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.settlement.thunderstep-cairn",
+    "kind": "settlement environment kit",
+    "targetPath": "Settlement-Assets/settlement.thunderstep-cairn/",
+    "subject": "A broad stone shelf holds huge hearths, carved boulders and a gathering circle.",
+    "status": "adapt existing first"
+  },
+  {
+    "id": "art.item.thornhook-knife",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.thornhook-knife.png",
+    "subject": "Moss green, ochre, bone; silhouette appropriate to weapon; A hooked edge salvaged from a broken tool.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.reedbound-mitts",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.reedbound-mitts.png",
+    "subject": "Moss green, ochre, bone; silhouette appropriate to hands; Woven reed bands keep a grip on wet handles.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.scrapshield",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.scrapshield.png",
+    "subject": "Moss green, ochre, bone; silhouette appropriate to offhand; Riveted fragments overlap like scales.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.sootcap-hood",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.sootcap-hood.png",
+    "subject": "Moss green, ochre, bone; silhouette appropriate to head; Dark cloth with a soot-stained brim.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.warren-keeper-belt",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.warren-keeper-belt.png",
+    "subject": "Moss green, ochre, bone; silhouette appropriate to waist; Knotted straps hold small salvage tools.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.splinterguard-vest",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.splinterguard-vest.png",
+    "subject": "Moss green, ochre, bone; silhouette appropriate to body; A carefully matched suit of scrap plates.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.roadwarden-blade",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.roadwarden-blade.png",
+    "subject": "Slate blue, ivory, brass; silhouette appropriate to weapon; A straightforward blade stamped with a bridge mark.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.bridgewatch-gloves",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.bridgewatch-gloves.png",
+    "subject": "Slate blue, ivory, brass; silhouette appropriate to hands; Tough gloves with brass rivets.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.greyshield-buckler",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.greyshield-buckler.png",
+    "subject": "Slate blue, ivory, brass; silhouette appropriate to offhand; A compact shield made for narrow roads.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.borderwarden-cap",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.borderwarden-cap.png",
+    "subject": "Slate blue, ivory, brass; silhouette appropriate to head; A padded cap under a narrow iron rim.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.quartermasters-belt",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.quartermasters-belt.png",
+    "subject": "Slate blue, ivory, brass; silhouette appropriate to waist; Practical loops and a sturdy buckle.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.sunward-coat",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.sunward-coat.png",
+    "subject": "Slate blue, ivory, brass; silhouette appropriate to body; A layered coat with a brass sun clasp.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.ford-shiv",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.ford-shiv.png",
+    "subject": "Charcoal, faded red, tan; silhouette appropriate to weapon; A narrow blade with a woven cord hilt.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.ragcloak-wraps",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.ragcloak-wraps.png",
+    "subject": "Charcoal, faded red, tan; silhouette appropriate to hands; Dark strips of hide conceal worn knuckles.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.tollbreaker-buckler",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.tollbreaker-buckler.png",
+    "subject": "Charcoal, faded red, tan; silhouette appropriate to offhand; A cracked barrel lid braced with metal.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.crooked-lantern-hood",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.crooked-lantern-hood.png",
+    "subject": "Charcoal, faded red, tan; silhouette appropriate to head; A patched hood designed for bad weather.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.fences-pouch",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.fences-pouch.png",
+    "subject": "Charcoal, faded red, tan; silhouette appropriate to waist; A neat belt lined with divided pockets.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.deadfall-brigandine",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.deadfall-brigandine.png",
+    "subject": "Charcoal, faded red, tan; silhouette appropriate to body; Scavenged plates have been stitched into a dark coat.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.emberforge-axe",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.emberforge-axe.png",
+    "subject": "Rust red, black iron, ash; silhouette appropriate to weapon; Cleanly forged and wrapped in red hide.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.ashgrip-gauntlets",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.ashgrip-gauntlets.png",
+    "subject": "Rust red, black iron, ash; silhouette appropriate to hands; Soot-dark leather protects a smith's hands.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.tuskward-shield",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.tuskward-shield.png",
+    "subject": "Rust red, black iron, ash; silhouette appropriate to offhand; Iron tusks frame a broad wooden shield.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.oathkeeper-helm",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.oathkeeper-helm.png",
+    "subject": "Rust red, black iron, ash; silhouette appropriate to head; A simple dome marked with an ember.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.hammerloop-girdle",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.hammerloop-girdle.png",
+    "subject": "Rust red, black iron, ash; silhouette appropriate to waist; Thick bindings keep tools close at hand.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.redtusk-harness",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.redtusk-harness.png",
+    "subject": "Rust red, black iron, ash; silhouette appropriate to body; Overlapping plates sit on a rugged harness.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.cairnwood-cudgel",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.cairnwood-cudgel.png",
+    "subject": "Granite gray, moss, amber; silhouette appropriate to weapon; A dense length of wood shaped to Gruk's hand.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.honeycairn-grips",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.honeycairn-grips.png",
+    "subject": "Granite gray, moss, amber; silhouette appropriate to hands; Broad hide pads trimmed for a smaller wearer.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.stoneback-shield",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.stoneback-shield.png",
+    "subject": "Granite gray, moss, amber; silhouette appropriate to offhand; A wood frame supports a thin stone face.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.cragshell-cap",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.cragshell-cap.png",
+    "subject": "Granite gray, moss, amber; silhouette appropriate to head; A rounded stone ornament sits over a padded cap.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.hearthrope-belt",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.hearthrope-belt.png",
+    "subject": "Granite gray, moss, amber; silhouette appropriate to waist; A durable woven belt with a small amber bead.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.thunderstep-mantle",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.thunderstep-mantle.png",
+    "subject": "Granite gray, moss, amber; silhouette appropriate to body; A scaled-down mountain mantle reinforced with stone beads.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.snags-bent-spear",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.snags-bent-spear.png",
+    "subject": "Trophy associated with bent spear and scrap shield; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.splinter-crown-token",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.splinter-crown-token.png",
+    "subject": "Trophy associated with existing boss equipment; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.bridgeward-buckle",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.bridgeward-buckle.png",
+    "subject": "Trophy associated with sword and bridge shield; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.greyshield-crest",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.greyshield-crest.png",
+    "subject": "Trophy associated with longsword and plate; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.quickcoin-knife",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.quickcoin-knife.png",
+    "subject": "Trophy associated with twin short blades; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.splitpurse-clasp",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.splitpurse-clasp.png",
+    "subject": "Trophy associated with heavy mace and ledger chain; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.hammerhand-grip",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.hammerhand-grip.png",
+    "subject": "Trophy associated with forge hammer; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.drazhuls-oath-ring",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.drazhuls-oath-ring.png",
+    "subject": "Trophy associated with two-handed iron axe; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.stonekin-charm",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.stonekin-charm.png",
+    "subject": "Trophy associated with stone maul; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  },
+  {
+    "id": "art.item.cragmothers-seal",
+    "kind": "item icon",
+    "targetPath": "Equipment-Icons/item.cragmothers-seal.png",
+    "subject": "Trophy associated with massive carved club; icon, not equippable unless explicitly mapped to existing item.",
+    "status": "planned"
+  }
+]

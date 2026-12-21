@@ -1,4 +1,5 @@
 import type { CombatStats, DamageType } from './systems/CombatResolver';
+import {commissionGear} from './systems/FactionContent';
 
 export const gatheringAxeCombat={damage:4,interval:1450,stamina:2,maxDamage:6,levelsPerDamage:12} as const;
 export const crudeClubCombat={damage:5,interval:1150,stamina:2} as const;
@@ -41,7 +42,7 @@ export const ability=(id:AbilityId):AbilityDefinition=>combatAbilities[id];
 
 export type GearRarity='Common'|'Uncommon'|'Rare'|'Epic'|'Legendary'|'Mythical';
 export type GearSource='craft'|'wild'|'rare'|'bristleback'|'broodmother'|'copperback'|'forgotten-sentinel'|'rabbit-king'|'faction';
-type GearSlot='weapon'|'head'|'chest'|'legs'|'feet'|'hands'|'offhand'|'ring'|'necklace'|'trinket';
+type GearSlot='weapon'|'head'|'chest'|'legs'|'feet'|'hands'|'offhand'|'waist'|'ring'|'necklace'|'trinket';
 export interface WarGear {
  id:string;name:string;slot:GearSlot;rarity:GearRarity;level:number;source:GearSource;
  skill:'Smithing'|'Leatherworking';leather:number;wood:number;iron:number;armor:number;
@@ -123,6 +124,7 @@ const armorRows:readonly [string,string,GearSlot,string,number,number,number,Gea
 
 const weaponArt:Record<WeaponFamily,string>={dagger:'dagger',sword:'long-sword',axe:'battle-axe',warhammer:'warhammer',spear:'spear',greatsword:'greatsword',bow:'bow'};
 export const warGear:readonly WarGear[]=[
+ ...commissionGear,
  ...weaponRows.map(([slug,name,family,damage,interval,level,r,source,stats]):WarGear=>({
   id:'war.'+slug,name,slot:'weapon',rarity:rarities[r],level,source,skill:'Smithing',leather:r*2+2,
   wood:15+level*3,iron:level*2,armor:0,dropOnly:true,use:`${family[0].toUpperCase()+family.slice(1)} · mastery signature ${ability(weaponFamilies[family].mastery).name}`,

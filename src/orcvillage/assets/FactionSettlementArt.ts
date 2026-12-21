@@ -1,5 +1,7 @@
 import type Phaser from 'phaser';
 import {factions,factionSettlements} from '../data-factions';
+import {frontierBlocked} from '../data-frontier';
+import {siteContent} from '../systems/FactionContent';
 
 export function factionSettlementArt(scene:Phaser.Scene,region:number){
  const objects:Phaser.GameObjects.GameObject[]=[];
@@ -19,9 +21,21 @@ export function factionSettlementArt(scene:Phaser.Scene,region:number){
   }
   objects.push(banner);
   if(site.id==='riverhaven'||site.id==='crown-clearing')continue;
-  const shelter=site.tier===3?'hut3':site.faction==='ogres'?'ruins':'hut';
-  objects.push(scene.add.image(x+18,y-12,shelter).setScale(.47).setOrigin(.5,1).setDepth(y-12),
-   scene.add.image(x-17,y+6,'chest').setScale(.52).setOrigin(.5,1).setDepth(y+6));
+  const {definition,layout,civilians}=siteContent(site.id);
+  const shelter=definition.tier>=3?'hut3':site.faction==='ogres'?'ruins':definition.defeatAllowed?'hut':'market';
+  const project=([column,row]:readonly number[])=>({x:x+(column-10)*3,y:y+(row-9)*2});
+  for(const [index,obstacle] of layout.obstacles.slice(0,2).entries()){
+   const [left,top,width,height]=obstacle.rect,point=project([left+width/2,top+height/2]);
+   if(!frontierBlocked(region,point.x,point.y))objects.push(scene.add.image(point.x,point.y,index===0?shelter:'hut')
+    .setScale(definition.tier>=3?.54:.43).setOrigin(.5,1).setDepth(point.y));
+  }
+  const cache=project(layout.points.find(point=>point.tag==='stockpile')?.at??[7,12]);
+  if(!frontierBlocked(region,cache.x,cache.y))objects.push(scene.add.image(cache.x,cache.y,'chest').setScale(.48).setOrigin(.5,1).setDepth(cache.y));
+  if(civilians&&scene.textures.exists('npc')){
+   const entry=project(layout.entry);
+   if(!frontierBlocked(region,entry.x,entry.y))objects.push(scene.add.sprite(entry.x,entry.y,'npc',site.faction==='humans'?0:67).setDisplaySize(20,20)
+    .setOrigin(.5,1).setDepth(entry.y));
+  }
  }
  return objects;
 }
