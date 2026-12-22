@@ -18,6 +18,7 @@ const MIME = {
 };
 
 const ROUTES = {
+  '/api/account': '../api/account.js',
   '/api/me': '../api/me.js',
   '/api/save': '../api/save.js',
   '/api/leaderboard': '../api/leaderboard.js',

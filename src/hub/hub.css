@@ -3,3 +3,18 @@
 
 .cover-godspit{background:#292127 url('/assets/godspit/key-art.jpg') center 43%/cover no-repeat}
 .cover-godspit::before,.cover-godspit span,.cover-godspit small{display:none}
+
+#hub-account::before{content:none}
+#hub-account-button{padding-inline:12px;white-space:nowrap}
+#account-dialog{width:min(460px,calc(100% - 24px))}
+#account-dialog h2{font-size:clamp(26px,7vw,36px);padding-right:34px;margin-bottom:22px}
+#account-dialog [hidden]{display:none}
+.account-close{position:absolute;top:12px;right:12px;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--text);font-size:28px;cursor:pointer}
+#account-fields label{display:grid;gap:6px;margin-bottom:14px;font-size:14px}
+#account-fields input{background:#111610;border:1px solid #777a5b;color:var(--text);width:100%;min-height:44px;padding:8px 12px;font:inherit;font-size:16px}
+#account-fields input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#account-status:empty{display:none}
+#account-dialog #account-status{color:#ebc799;overflow-wrap:anywhere}
+#account-submit,#account-dialog [data-account="google"]{width:100%;margin-top:8px}
+#account-dialog button:disabled{opacity:.6;cursor:wait}
+#account-alternatives{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:10px}

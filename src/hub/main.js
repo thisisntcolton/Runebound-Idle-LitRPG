@@ -1,4 +1,5 @@
 ﻿import { games, featuredGame, savesForGames } from './games.js';
+import { startAccount } from './account.js';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let saves = savesForGames();
 const summary = save => save?.summary?.length ? escape(save.summary.join(' · ')) : 'Your adventure awaits';
@@ -25,5 +26,5 @@ dialog.addEventListener('keydown', e=>{ if (e.key === 'Escape') { e.preventDefau
 window.addEventListener('storage',()=>{saves=savesForGames();render();});
 const updates = [{ game:'Blackroot', title:'Mobile First HUD', version:'0.8.9', text:'A compact mobile interface and adjustable touch controls.' }];
 document.querySelector('#updates').innerHTML = updates.map(u=>`<article class="update"><div class="update-icon" aria-hidden="true">ᛉ</div><div><p class="eyebrow">${escape(u.game)} · UPDATE ${escape(u.version)}</p><h3>${escape(u.title)}</h3><p>${escape(u.text)}</p></div><button class="button text-button" type="button" data-details="blackroot">Explore Blackroot →</button></article>`).join('');
-async function checkAccount() { const el=document.querySelector('#hub-account'); try { const res=await fetch('/api/me',{credentials:'same-origin'}); if (!(res.headers.get('content-type')||'').includes('application/json')) throw new Error('Unavailable'); const data=await res.json(); el.textContent=data.user?.name ? `Signed in as ${data.user.name}` : 'Playing locally'; } catch { el.textContent='Playing locally'; } }
-render(); checkAccount();
+render();
+startAccount();
