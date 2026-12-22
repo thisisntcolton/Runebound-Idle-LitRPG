@@ -41,6 +41,7 @@
     "test:bugrun": "node test/bugrun.browser.mjs",
     "sim:cycle": "node test/cycle.sim.mjs",
     "test:v20": "node test/v20.browser.mjs",
+    "typecheck:ale": "tsc -p tsconfig.ale.json",
     "typecheck:orc": "tsc -p tsconfig.orcvillage.json"
   },
   "dependencies": {

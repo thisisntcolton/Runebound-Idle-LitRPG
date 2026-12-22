@@ -1,3 +1,5 @@
+import { SAVE_KEY as ALE_SAVE_KEY } from '../ale/catalog.ts';
+import { decode as decodeAle } from '../ale/save.ts';
 import { readSave, runebound, lineage, guild, blackroot } from './saves.js';
 import { SAVE_KEY, decode } from '../godspit/progression.ts';
 import { godsPitEnabled } from '../godspit/preview.js';
@@ -30,6 +32,18 @@ if (godsPitEnabled) games.push({
   key: SAVE_KEY,
   adapter: godsPit,
   version: '0.1'
+});
+games.push({
+  id:'ale', name:'From Ale to Empire', genre:'Fantasy Business Simulator',
+  tagline:'One barrel. A new beginning.',
+  description:'Leave adventuring behind, sell beer to passing travelers, and turn a roadside stand into a Tiki Bar.',
+  features:['Hands-on service','Shop upgrades','Business ledger'],
+  url:'./ale-to-empire.html', accent:'#d0a060', symbol:'⚑', key:ALE_SAVE_KEY, version:'0.1',
+  adapter(raw) {
+    const save = decodeAle(JSON.stringify(raw));
+    return save?.intro ? { summary:[save.stage === 'tiki' ? 'Tiki Bar' : 'Beer Stand', 'Day ' + save.day],
+      lastPlayed:save.lastSeen > 0 && save.lastSeen <= Date.now() ? save.lastSeen : null } : null;
+  }
 });
 export function savesForGames(storage) { return Object.fromEntries(games.map(game => [game.id, game.adapter(readSave(game.key, storage))])); }
 export const featuredGame = games.find(game => game.featured) ?? games[0];
