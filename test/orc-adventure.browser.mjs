@@ -70,13 +70,13 @@ try{
   const capture=await cdp('Page.captureScreenshot',{format:'png'});
   await writeFile(output+'/'+stage+'-'+name+'.png',Buffer.from(capture.data,'base64'));
  };
- async function load(region,x,y,name){
+ async function load(region,x,y,name,fortified=false){
   const stock={wood:500,stone:300,iron:100,food:150};
   const fixture={version:2,storage:stock,inventory:{wood:12,stone:8,iron:0,food:9},x,y,axeLevel:5,pickaxeLevel:3,
-   built:['hut','hall','chest','yard','quarry','smith'],workers:{wood:1},story:{introSeen:true,fire:true,huts:2,hall:1,urga:true},
+   built:['hut','hall','chest','yard','quarry','smith',...(fortified?['fortress']:[])],workers:{wood:1},story:{introSeen:true,fire:true,huts:2,hall:1,urga:true},
    wild:{villageLayoutVersion:1,region,health:100,stamina:100,hunger:91,thirst:90,clock:520,day:12,water:8,quest:9,
     tipsOff:true,campaignDone:Array.from({length:11},(_,i)=>i),progression:{xp:{Woodcutting:6200,Mining:5000}},
-    discovered:[1,2,4,7],factions:{version:1},villageRaid:{version:1,phase:'inactive'}}};
+    discovered:[1,2,4,7],gateState:{south:false},factions:{version:1},villageRaid:{version:1,phase:'inactive'}}};
   const marker=region+'-'+x+'-'+y;
   const {identifier}=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`
    localStorage.setItem('orc-village-v1',${JSON.stringify(JSON.stringify(fixture))});
@@ -148,6 +148,11 @@ try{
   await press('Space');
   await wait("document.querySelector('.orc-management h2')?.textContent==='SMITHY'");
   console.log('PASS physical Smithy work station and crafting menu');
+  await load(4,360,910,undefined,true);
+  await walk('KeyS',700);
+  await wait("document.querySelector('#orc-region')?.textContent==='Briarwood Forest'");
+  assert.equal(await evaluate("JSON.parse(localStorage.getItem('orc-village-v1')).wild.region"),7);
+  console.log('PASS travel through the open south gate to Briarwood Forest');
   await load(4,225,371);
   await prompt('CHOP');
   assert.match(await evaluate("document.querySelector('.orc-desktop-prompt-detail').textContent"),/Hold to repeat/);

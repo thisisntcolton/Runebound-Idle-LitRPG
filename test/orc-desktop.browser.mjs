@@ -943,8 +943,11 @@ try {
   await heardAsset('ambience-creek',true);
   await heardAsset('footstep-grass');
   await screenshot('frontier-copper-creek');
-  await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=910;`);
-  await walk('S',480);
+  await loadKitchen(established+quietFrontier+`saved.x=360;saved.y=910;saved.wild.gateState={...saved.wild.gateState,south:false};`);
+  for(let step=0;step<5;step++){
+   if(await evaluate("document.querySelector('#orc-region')?.textContent==='Briarwood Forest'"))break;
+   await walk('S',220);
+  }
   await waitFor("document.querySelector('#orc-region')?.textContent==='Briarwood Forest'");
   assert.equal(await readSave('save=>save.wild.region'),7);
   console.log('PASS travel through existing links to all four frontier maps and across the Copper Creek bridge');
