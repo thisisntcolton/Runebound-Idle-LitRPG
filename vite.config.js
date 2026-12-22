@@ -26,6 +26,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         orcvillage: resolve(__dirname, 'orcvillage.html'),
+        ale: resolve(__dirname, 'ale-to-empire.html'),
         hub: resolve(__dirname, 'index.html'),
         godspit: resolve(__dirname, 'godspit.html'),
         runebound: resolve(__dirname, 'runebound.html'),

@@ -93,9 +93,9 @@ try {
           };`
       });
       await open('/index.html');
-      await waitFor('document.querySelectorAll(".game-card").length === 5');
+      await waitFor('document.querySelectorAll(".game-card").length === 6');
       const links = await evaluate('[...document.querySelectorAll(".game-card .primary")].map(a => a.getAttribute("href"))');
-      assert.deepEqual(links, ['./runebound.html', './lifesim.html', './adventurersguild.html', './orcvillage.html', './godspit.html']);
+      assert.deepEqual(links, ['./runebound.html', './lifesim.html', './adventurersguild.html', './orcvillage.html', './godspit.html', './ale-to-empire.html']);
       for (const [index, root] of ['#sidebar', '#ls-stage', '#app', '#game'].entries()) {
         await open(links[index]);
         await waitFor('Boolean(document.querySelector(' + JSON.stringify(root) + ')?.firstElementChild)');
