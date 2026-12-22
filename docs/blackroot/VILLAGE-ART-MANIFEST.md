@@ -2,6 +2,18 @@
 
 The current village uses seeded native pixel terrain, authored geometry and procedural replacement art. The artwork below can be delivered independently. Keep the authored plots, walkable wall profiles, entrances, and exits as the alignment reference.
 
+## BR-017 Gruk animation and equipment backlog
+
+The slice uses the existing 56×56 pixel frame, foot anchor at (28, 52), and top-down facings ordered south, west, east and north. Frame rectangles have no padding. Deliver RGBA PNGs with transparent pixels outside the pose to `src/orcvillage/assets/sprites/`. Render with nearest sampling and preserve Gruk’s existing silhouette, proportions and skin palette. These assets are proposed for review.
+
+| Asset | Filename and native sheet | Frame and alignment requirements |
+| --- | --- | --- |
+| Directional idle | `gruk-idle.png` · 224×224 | 4 frames per facing, one facing per row, four columns. Hold feet at the anchor; animate breath or weight shift, about 5 FPS. |
+| Directional hit reaction | `gruk-hurt.png` · 168×224 | 3 frames per facing for contact, recoil and return, one facing per row. Use 12 FPS, no root motion and no flash baked into the pixels. |
+| Workstation interaction | `gruk-work.png` · 336×224 | 6 frames per facing, one facing per row. Neutral approach, reach, contact at frame 3, return. Keep tools independent when held. |
+| Equipment overlay pilot | `gruk-overlay-<item-id>-<state>.png` | Match the source state's 56×56 cells, four direction rows, column count, frame order and foot pivot exactly. Pilot one helmet and one axe before expanding to chest and hand layers. |
+| Future multiplayer skin masks | `gruk-skin-mask-<state>.png` | Match the corresponding source sheet and animation frame layout pixel-for-pixel. Use transparent pixels for unaffected regions and an opaque mask for skin pixels only. Owner-approved green, red, blue, yellow and purple ramps stay out of the single-player sprite. |
+
 ## Buildings
 
 Put the two PNGs for each building in `public/assets/orcvillage/village/buildings/`. Each is RGBA, exported at the listed size and displayed at 1 world pixel per image pixel. Use transparent pixels outside the roof silhouette and in the bottom three or four pixels of the open door recess. Keep the doorway centered. The render pivot is centered horizontally. A wall’s vertical anchor is its back distance divided by the sum of its back and front distances. A roof’s pivot is bottom center, at world `y - back + 5` with depth `building y + 0.2`. Walls use depth `building y`. Keep shadows on their own layer below the wall. Roofs and walls are static PNGs. Chimney smoke and forge sparks run separately.

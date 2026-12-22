@@ -2,6 +2,8 @@
 
 ## Current development backlog
 
+The [Pixel Action RPG overhaul](AGE-OF-ADVENTURE.md) tracks BR-017 through BR-025. The v0.17 vertical slice starts from the production Blood and Borders build.
+
 1. Validate the [v0.16 defense loop](BLOOD-AND-BORDERS.md) on installed iOS and Android, including assignments, combat, retreat, warning readability and rotation.
 2. Play a natural multi-day campaign; tune provisional hostility and raid pacing, and profile repeated path failures during a long rendered session.
 3. Commission directional resident and defense sheets and the alarm in the [village art manifest](VILLAGE-ART-MANIFEST.md). Preserve existing civilian crop, delivery and rest requirements.

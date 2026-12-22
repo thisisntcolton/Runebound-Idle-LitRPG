@@ -314,3 +314,10 @@ body:has(.orc-desktop-combat:not([hidden])) .orc-desktop-prompt[data-combat-acti
 .orc-desktop-combat-actions kbd { grid-area: 1 / 2; }
 .orc-desktop-combat-targeting { display: flex; gap: 4px; flex: none; }
 .orc-desktop-combat-targeting button { display: flex; align-items: center; gap: 5px; padding: 1px 3px 1px 5px; }
+.orc-desktop-prompt .orc-desktop-prompt-copy { display: grid; gap: 1px; padding-block: 3px; }
+.orc-desktop-prompt-detail { font: .73em system-ui,sans-serif; color: #ecd7a8; }
+.orc-desktop-hud .orc-desktop-prompt[data-interior] {
+  left: auto;
+  right: var(--orc-edge);
+  transform: none;
+}

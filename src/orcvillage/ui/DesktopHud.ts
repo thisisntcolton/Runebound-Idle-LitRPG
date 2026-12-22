@@ -64,6 +64,8 @@ export interface DesktopHudState {
   inventoryUnlocked: boolean;
   rest: boolean;
   context: string;
+  contextDetail?: string;
+  interior?: boolean;
   contextIcon: string;
   fishing: string;
   notice: string;
@@ -116,6 +118,7 @@ export class DesktopHud {
   private effects = element('div', 'orc-desktop-effects');
   private prompt = element('div', 'orc-desktop-prompt orc-desktop-frame');
   private promptText = element('span', '');
+  private promptDetail = element('small','orc-desktop-prompt-detail');
   private promptKey = element('kbd', '', 'Space');
   private promptIcon = illustration('icon-interact.png');
   private notice = element('div', 'orc-desktop-notice orc-desktop-frame');
@@ -164,7 +167,9 @@ export class DesktopHud {
     this.quest.open = desktopPreferences.questOpen;
     this.quest.ontoggle=()=>{desktopPreferences.questOpen=this.quest.open;saveDesktopPreferences();};
     this.quest.append(summary, this.questGoals, this.questProgress, journal);
-    this.prompt.append(this.promptIcon, this.promptText, this.promptKey);
+    const promptCopy=element('div','orc-desktop-prompt-copy');
+    promptCopy.append(this.promptText,this.promptDetail);
+    this.prompt.append(this.promptIcon, promptCopy, this.promptKey);
     this.notice.setAttribute('role', 'status');
     this.notice.hidden = true;
     this.dock.setAttribute('aria-label', 'Game navigation');
@@ -272,11 +277,15 @@ export class DesktopHud {
       }
     }
     this.prompt.hidden = !state.fishing && state.context === '—';
+    this.prompt.toggleAttribute('data-interior',!!state.interior);
     this.prompt.toggleAttribute('data-combat-action',!state.fishing && state.context === 'ATTACK');
     this.promptKey.hidden = !!state.fishing || !desktopPreferences.shortcuts.interact;
     const icon = uiArt(actionIcons[state.contextIcon] ?? 'icon-interact.png');
     if (this.promptIcon.getAttribute('src') !== icon) this.promptIcon.src = icon;
     setText(this.promptText, state.fishing || state.context);
+    const detail=state.fishing?'':state.contextDetail??'';
+    setText(this.promptDetail,detail);
+    this.promptDetail.hidden=!detail;
     if (state.notice !== this.lastNotice) {
       this.lastNotice = state.notice;
       this.notice.hidden = !state.notice;

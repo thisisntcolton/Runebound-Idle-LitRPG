@@ -11,6 +11,9 @@ const scene={game:{canvas},cameras:{main,add:()=>ui},scale:{width:768,height:102
 const code=fs.readFileSync('src/orcvillage/ui/ResponsiveUIManager.ts','utf8').replace(/^const gearIcons:.*\r?\n/,'const gearIcons:Record<string,string>={};\n').replaceAll('import.meta.env.BASE_URL',"'/'");
 const js=ts.transpileModule(code,{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText;
 const modules={phaser:{Scenes:{Events:{PRE_RENDER:'pre-render'}}},'./SafeArea':{SafeArea:class {segments(){return segments;}destroy(){}}},'./ResponsiveLayout':{layout:()=>({panel:undefined}),DESIGN:{width:1080,height:1920}}};
+const loadOrc=require('./load-orc-typescript.cjs');
+modules['../systems/AdventureMovement']=loadOrc('src/orcvillage/systems/AdventureMovement.ts');
+modules['./AdventurePreferences']=loadOrc('src/orcvillage/ui/AdventurePreferences.ts');
 const m={exports:{}};new Function('exports','require',js)(m.exports,id=>modules[id]);
 const manager=new m.exports.ResponsiveUIManager(scene);manager.hudOverlay={style:{}};
 manager.resize();assert.equal(main.rect.width,374);assert.equal(manager.hudOverlay.style.width,'374px');

@@ -11,6 +11,7 @@ import { installMobilePreferences } from './ui/MobilePreferences';
 import { installSettingsPosition } from './ui/SettingsPosition';
 import { mobileViewport, ViewportHeight } from './ui/ViewportHeight';
 import { resizeGameToParent } from './ui/ResizeGame';
+import { installAdventurePreferences } from './ui/AdventurePreferences';
 
 const parent = document.getElementById('game')!;
 const viewportHeight = new ViewportHeight();
@@ -37,6 +38,7 @@ const disposePreferences = installMobilePreferences();
 const disposeSettingsPosition = installSettingsPosition();
 const disposeDesktopPreferences = installDesktopPreferences();
 const disposeDesktopTooltip = installDesktopTooltip();
+const disposeAdventurePreferences = installAdventurePreferences();
 const commentary=document.createElement('input');
 commentary.type='checkbox';commentary.id='orc-ambient-commentary';
 try{commentary.checked=localStorage.getItem('orc-ambient-commentary')!=='off';}catch{commentary.checked=true;}
@@ -70,7 +72,7 @@ document.addEventListener('visibilitychange', resumeLayout);
 window.visualViewport?.addEventListener('resize', scheduleResize);
 window.visualViewport?.addEventListener('scroll', scheduleResize);
 game.events.once(Phaser.Core.Events.DESTROY, () => {
-  disposePreferences(); observer.disconnect(); cancelAnimationFrame(frame); if(retryTimer)clearTimeout(retryTimer);
+  disposePreferences(); disposeAdventurePreferences(); observer.disconnect(); cancelAnimationFrame(frame); if(retryTimer)clearTimeout(retryTimer);
   disposeSettingsPosition();
   disposeDesktopPreferences();
   disposeDesktopTooltip();

@@ -730,8 +730,11 @@ try {
   await prompt('LEAVE BUILDING');
   await heardFinal('door-open');
   await screenshot('village-great-hall');
-  await walk('D',535);
-  await walk('W',1400);
+  await walk('D',780);
+  for(let step=0;step<24;step++){
+   if(await evaluate("document.querySelector('.orc-desktop-prompt')?.textContent.includes('COOKBOOK')"))break;
+   await walk('W',140);
+  }
   await prompt('COOKBOOK');
   await space();
   await waitFor("document.querySelector('.orc-management h2')?.textContent==='Blackroot Cookbook'");
@@ -760,8 +763,11 @@ try {
   await prompt('LEAVE BUILDING');
   await heardFinal('forge-room');
   await screenshot('village-smithy');
-  await walk('A',500);
-  await walk('W',1280);
+  await walk('A',435);
+  for(let step=0;step<24;step++){
+   if(await evaluate("document.querySelector('.orc-desktop-prompt')?.textContent.includes('WORK STATION')"))break;
+   await walk('W',140);
+  }
   await prompt('WORK STATION');
   await space();
   await waitFor("document.querySelector('.orc-management h2')?.textContent==='SMITHY'");

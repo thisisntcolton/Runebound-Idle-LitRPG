@@ -47,6 +47,7 @@ export function paintFrontier(scene:Phaser.Scene,region:FrontierRegion):Phaser.G
   for(const path of map.paths){
    path.forEach(([x,y],i)=>i?ctx.lineTo(x,y-65):ctx.moveTo(x,y-65));
   }
+  if(region===7){ctx.strokeStyle='#64543b';ctx.lineWidth=27;ctx.stroke();}
   ctx.strokeStyle=trail;ctx.lineWidth=24;ctx.stroke();
   ctx.strokeStyle=pathTexture??trail;ctx.lineWidth=20;ctx.stroke();
   for(const [x,y,w,h] of map.water){
