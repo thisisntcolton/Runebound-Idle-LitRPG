@@ -2,9 +2,9 @@
 
 ## Current development backlog
 
-1. Validate v0.15 resident management on installed iOS and Android browsers, including rotation and touch assignment. Run a multi-day village and memory soak with a progressed save.
-2. Commission and integrate the directional resident sheets in the [village artwork manifest](VILLAGE-ART-MANIFEST.md). Check authored crop, delivery, and rest poses against the [v0.15 simulation](VILLAGE-THAT-WORKS.md).
-3. Scope guard and watchtower staffing after the existing workplace model is stable in a sustained playthrough. Keep raids and faction warfare in a separate design pass.
+1. Validate the [v0.16 defense loop](BLOOD-AND-BORDERS.md) on installed iOS and Android, including assignments, combat, retreat, warning readability and rotation.
+2. Play a natural multi-day campaign; tune provisional hostility and raid pacing, and profile repeated path failures during a long rendered session.
+3. Commission directional resident and defense sheets and the alarm in the [village art manifest](VILLAGE-ART-MANIFEST.md). Preserve existing civilian crop, delivery and rest requirements.
 
 ## Archived roadmap
 
