@@ -1,6 +1,7 @@
 export const resources = ['wood','stone','iron','food'] as const;
 export type Resource = typeof resources[number];
 export type Stock = Record<Resource,number>;
+export const firstPickaxeCost:Partial<Stock>={wood:200};
 export const empty = ():Stock => ({wood:0,stone:0,iron:0,food:0});
 export const nodes = {wood:{hp:5,yield:3,respawn:225000,action:'CHOP'},stone:{hp:8,yield:3,respawn:375000,action:'MINE'},iron:{hp:12,yield:2,respawn:675000,action:'MINE'},food:{hp:3,yield:2,respawn:150000,action:'GATHER'}};
 export const cropRespawn=300000;

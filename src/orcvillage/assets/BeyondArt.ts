@@ -2,17 +2,19 @@ import Phaser from 'phaser';
 
 const base = import.meta.env.BASE_URL + 'assets/blackroot/beyond/';
 const manifestKey = 'blackroot-beyond-manifest';
-type Pose = 'idle'|'walk'|'attack';
 interface CreatureArt {
  name:string;
  frameWidth:number;
  frameHeight:number;
+ animationQuality?:string;
  origin:[number,number];
  frames:number;
  path:string;
 }
 const aliases:Readonly<Record<string,string>> = {
  'meadow-deer':'deer',
+ 'giant-forest-spider':'cave-spider',
+ 'dire-wolf':'forest-wolf',
  'copperback':'copperback-guardian',
 };
 // These encounters already have articulated movement and attack animations.
@@ -38,6 +40,7 @@ export function createBeyondAnimations(scene:Phaser.Scene) {
   if (!scene.textures.exists(texture)) continue;
   scene.textures.get(texture).setFilter(Phaser.Textures.FilterMode.NEAREST);
   for (const [pose,row,frameRate,repeat] of [['idle',0,4,-1],['walk',1,8,-1],['attack',2,10,0]] as const) {
+   if(pose!=='attack'&&art.name!=='giant-hornet'&&art.animationQuality?.startsWith('procedural pose offsets'))continue;
    const key=texture+'-'+pose;
    const start=row*art.frames,end=start+art.frames-1;
    if (!scene.anims.exists(key)) scene.anims.create({key,frames:scene.anims.generateFrameNumbers(texture,{start,end}),frameRate,repeat});
@@ -50,12 +53,6 @@ export function beyondCreatureArt(scene:Phaser.Scene,id:string) {
  if (!scene.textures.exists(texture)) return;
  const art=entries(scene).find(item=>item.name===name);
  if (art) return {texture,origin:art.origin,scale:art.frameWidth===96?.76:.56};
-}
-
-export function playBeyondPose(sprite:Phaser.GameObjects.Sprite,pose:Pose,texture=sprite.texture.key) {
- if (!texture.startsWith('beyond-creature-')) return false;
- sprite.play(texture+'-'+pose,true);
- return true;
 }
 
 export function beyondPortrait(scene:Phaser.Scene,id:string) {

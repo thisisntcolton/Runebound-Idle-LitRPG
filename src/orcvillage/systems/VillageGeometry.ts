@@ -27,3 +27,10 @@ export function nearbyGate(x:number,y:number):GateId|undefined {
  return (Object.keys(gates) as GateId[]).find(id=>{const r=gates[id];return Math.hypot(x-(r.x+r.width/2),y-(r.y+r.height/2))<32;});
 }
 export function gateBlocked(x:number,y:number,closed:Partial<Record<GateId,boolean>>){return (Object.keys(gates) as GateId[]).some(id=>closed[id]&&inRect(x,y,gates[id]));}
+
+export type GateState=Partial<Record<GateId,boolean>>;
+export function restoreVillageGates(value:unknown):GateState{
+ if(!value||typeof value!=='object')return {};
+ const saved=value as Record<string,unknown>;
+ return Object.fromEntries(Object.keys(gates).filter(id=>saved[id]===true).map(id=>[id,true]));
+}
