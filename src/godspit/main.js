@@ -1,9 +1,12 @@
 import { CLASSES, TICK_MS } from './duel.ts';
-import { DuelV2 } from './duel-v2.ts';
+import { DuelV3 } from './duel-v3.ts';
+import { restoreLoadout, weapons } from './strategy.ts';
+import { isRival, rivalOffer } from './rivals.ts';
+import { installProfiles, makePreparation, preparationControls, updateKit } from './preparation.js';
 import { resumeDuel } from './versioned-duel.ts';
 import { interpolate } from './presentation.js';
 import { CombatAudio } from './audio.js';
-import { fresh, decode, SAVE_KEY, begin, settle, upgrade, opponent, REWARDS } from './progression.ts';
+import { fresh, decode, SAVE_KEY, beginStrategic, settle, upgrade, prepareSave, REWARDS } from './progression.ts';
 import { ArenaRenderer } from './renderer.js';
 import { loadAssets } from './character-assets.js';
 import { godsPitEnabled } from './preview.js';
@@ -18,10 +21,13 @@ function mount() {
   const audio = new CombatAudio(new URL('audio/gp002/', assetBase).href);
   let save, renderer, duel, previous, current;
   let frameId = 0, last = null, accumulator = 0, visualTime = 0;
-  let version = 2, readOnly = false, storedRaw;
+  let draftKit, draftRival = 'practice';
+  let version = 3, readOnly = false, storedRaw;
   let assetsPromise, resultAnimationUntil = 0;
   let saveWarning = '', graphicsWarning = '';
 
+  const showPreparation = makePreparation(el);
+  installProfiles(el);
   el('unavailable').hidden = true;
   el('game').hidden = false;
   function showWarnings() {
@@ -65,6 +71,14 @@ function mount() {
     return true;
   }
 
+  function setup() {
+    const profile = save ?? fresh(el('class').value);
+    const kit = restoreLoadout(profile.champion, save ? save.kit : draftKit);
+    const selected = (save ? save.selectedRival : draftRival) ?? 'practice';
+    const id = isRival(selected) && rivalOffer(selected, profile).available ? selected : 'practice';
+    return { profile, kit, id };
+  }
+
   function updateControls() {
     const champion = save?.champion;
     const locked = Boolean(readOnly || duel || save?.pending);
@@ -78,9 +92,10 @@ function mount() {
     }
     el('class').disabled = Boolean(save) || readOnly;
     el('name').disabled = locked;
-    el('stance').disabled = locked;
+    const { profile, kit, id } = setup();
+    showPreparation(profile, kit, id, locked);
     el('create').hidden = Boolean(save) || readOnly;
-    el('fight').disabled = !renderer || !save || locked;
+    el('engage').disabled = el('fight').disabled = !renderer || !save || locked;
     for (const slot of ['weapon', 'armor']) {
       const rank = champion?.[slot] ?? 0;
       const cost = 25 + rank * 20;
@@ -105,7 +120,12 @@ function mount() {
         : fighter.skillCooldown ? `Ability cooldown ${(fighter.skillCooldown / 10).toFixed(1)}s`
         : `Ability charge ${Math.min(fighter.energy, version === 2 ? 75 : 100)}/${version === 2 ? 75 : 100}`;
       const passive = fighter.classId === 'knight' ? skills[1] : fighter.frenzy ? 'Frenzy active' : 'Frenzy below 50% HP';
-      el(side + 'Ability').textContent = `${status} · ${passive}`;
+      if (version === 3) {
+        const action = fighter.hp === 0 ? 'Fallen' : fighter.stagger ? 'Staggered'
+          : fighter.action ? fighter.action.label + ' windup' : fighter.activity;
+        const effects = [fighter.bleed ? 'Bleeding' : '', fighter.frenzy ? 'Frenzy' : ''].filter(Boolean);
+        el(side + 'Ability').textContent = [action, `Stamina ${Math.floor(fighter.energy)}/100`, ...effects].join(' | ');
+      } else el(side + 'Ability').textContent = `${status} · ${passive}`;
     }
   }
 
@@ -119,14 +139,15 @@ function mount() {
   }
   function ready() {
     resultAnimationUntil = 0;
-    version = 2;
+    version = 3;
     visualTime = 0;
     el('battleReport').hidden = true;
     el('battleReport').open = false;
-    const profile = save ?? fresh(el('class').value);
-    el('skills').textContent = CLASSES[profile.champion.classId].abilities.join(' · ');
+    const { profile, kit, id } = setup();
+    el('skills').textContent = 'Equipped ability: ' + weapons[kit.weaponId].ability + '. Existence: ' + (profile.existenceTier ?? 'mortal') + '.';
     el('phase').textContent = readOnly ? 'Champion save unavailable' : save ? 'Ready for battle' : 'Create your champion to enter';
-    current = new DuelV2(profile.champion, opponent(profile), 0).snapshot();
+    current = new DuelV3({ ...profile.champion, kit }, rivalOffer(id, profile).fighter, 0).snapshot();
+    if (save?.report) showReport(save.report);
     previous = current;
     renderer?.reset();
     updateHealth();
@@ -135,7 +156,10 @@ function mount() {
   }
   function start() {
     if (!renderer || !save || duel || readOnly) return;
-    if (!save.pending && !persist(begin(save))) return;
+    if (!save.pending) {
+      const prepared = beginStrategic(save, setup().id);
+      if (!prepared.pending || !persist(prepared)) return;
+    }
     version = save.pending.engineVersion ?? 1;
     duel = resumeDuel(save.pending);
     previous = current = duel.snapshot();
@@ -165,7 +189,7 @@ function mount() {
   function finish() {
     const before = save;
     const outcome = current.outcome;
-    const next = settle(before, before.pending.seed, outcome);
+    const next = settle(before, before.pending.seed, outcome, current);
     if (!persist(next)) {
       el('phase').textContent = 'Reload to see your saved progress';
       return;
@@ -173,22 +197,35 @@ function mount() {
     duel = null;
     const result = { player: 'Victory', enemy: 'Defeat', draw: 'Draw' }[outcome];
     const levelUp = next.champion.level > before.champion.level ? ` · Level ${next.champion.level}` : '';
-    el('phase').textContent = `${result} · +${REWARDS[outcome].xp} XP · +${next.gold - before.gold} gold${levelUp}`;
+    const xp = before.pending.engineVersion === 3 ? before.pending.rewards[outcome].xp : REWARDS[outcome].xp;
+    el('phase').textContent = `${result} · +${xp} XP · +${next.gold - before.gold} gold${levelUp}`;
     if (outcome === 'player') audio.play('victory');
-    showReport();
+    showReport(version === 3 ? next.report : undefined);
     updateControls();
   }
-  function showReport() {
-    const stats = current.stats;
+  function showReport(report) {
+    const stats = report?.stats ?? current.stats;
+    const labels = { player: 'Victory', enemy: 'Defeat', draw: 'Draw' };
     const table = el('battleStats');
     const body = table.tBodies[0];
     body.replaceChildren();
     table.hidden = !stats;
     el('battleTime').textContent = `${(current.tick / 10).toFixed(1)}s · ${stats ? 'Duel statistics' : 'Statistics unavailable for legacy duels'}`;
+    if (report) {
+      const p = report.stats.player, e = report.stats.enemy;
+      const observations = [`${weapons[report.strategy.weaponId].name}: ${p.hits}/${p.attempts} strikes landed.`];
+      if (p.counters) observations.push(`${p.counters} counterattacks attempted.`);
+      if (e.damagePrevented) observations.push(`The rival prevented ${e.damagePrevented} potential damage.`);
+      if (p.misses) observations.push(`${p.misses} ${p.misses === 1 ? 'attack' : 'attacks'} missed or fell short.`);
+      el('battleTime').textContent = `${labels[report.outcome]} vs ${report.rival} | ${(report.ticks / 10).toFixed(1)}s | +${report.xp} XP, +${report.gold} gold`;
+      el('battleObservation').textContent = observations.join(' ');
+    } else el('battleObservation').textContent = '';
     if (stats) {
       for (const [key, label] of [
         ['damageDealt', 'Damage dealt'], ['damagePrevented', 'Damage prevented'], ['blocks', 'Blocks'],
-        ['parries', 'Parries'], ['dodges', 'Dodges'], ['misses', 'Misses'], ['criticalHits', 'Critical hits'], ['skills', 'Abilities used']
+        ['parries', 'Parries'], ['dodges', 'Dodges'], ['misses', 'Misses'], ['criticalHits', 'Critical hits'], ['skills', 'Abilities used'],
+        ...(report ? [['damageReceived', 'Damage received'], ['hits', 'Successful attacks'],
+          ['heavyAttacks', 'Heavy attacks'], ['counters', 'Counterattacks'], ['staminaSpent', 'Stamina spent'], ['bleedDamage', 'Bleed damage']] : [])
       ]) {
         const row = body.insertRow();
         const heading = document.createElement('th');
@@ -271,22 +308,35 @@ function mount() {
     if (save || readOnly) return;
     const profile = fresh(el('class').value);
     profile.champion.name = el('name').value.trim() || profile.champion.name;
-    profile.champion.stance = el('stance').value;
-    persist(profile);
+    persist(prepareSave({ ...profile, kit: draftKit, selectedRival: draftRival }));
     ready();
   };
-  el('class').onchange = ready;
+  el('class').onchange = () => { draftKit = undefined; ready(); };
   el('name').onchange = () => {
     if (!save || save.pending) return;
     const name = el('name').value.trim() || CLASSES[save.champion.classId].title;
     persist({ ...save, champion: { ...save.champion, name } });
     ready();
   };
-  el('stance').value = save?.champion.stance ?? 'balanced';
-  el('stance').onchange = () => {
-    if (!save || save.pending) return;
-    persist({ ...save, champion: { ...save.champion, stance: el('stance').value } });
+  for (const id of preparationControls) el(id).onchange = () => {
+    if (duel || save?.pending || readOnly) return;
+    const { profile, kit } = setup();
+    if (id === 'rival') {
+      const selected = el(id).value;
+      if (!rivalOffer(selected, profile).available) return;
+      if (save) persist(prepareSave({ ...save, selectedRival: selected }));
+      else draftRival = selected;
+    } else {
+      const next = updateKit(el, profile.champion, id, kit);
+      if (save) persist(prepareSave({ ...save, kit: next }));
+      else draftKit = next;
+    }
     ready();
+  };
+  el('prepare').onclick = () => {
+    quarters.open = true;
+    quarters.scrollIntoView({ block: 'nearest' });
+    quarters.querySelector('summary').focus({ preventScroll: true });
   };
   for (const slot of ['weapon', 'armor']) {
     el(slot).onclick = () => {
@@ -297,6 +347,10 @@ function mount() {
     };
   }
   el('fight').onclick = start;
+  el('engage').onclick = () => {
+    start();
+    if (duel) canvas.scrollIntoView({ block: 'center' });
+  };
   el('sound').onclick = async () => {
     if (audio.enabled) audio.disable();
     else await audio.enable();

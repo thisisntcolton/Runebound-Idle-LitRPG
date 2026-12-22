@@ -171,6 +171,7 @@ export class CharacterAssets {
         this.assets = assets;
         this.gpu = {};
         this.weaponRoots = {};
+        this.offhandRoots = {};
         try {
             for (const id of ASSET_IDS) {
                 const a = validateAsset(assets[id]);
@@ -225,20 +226,26 @@ export class CharacterAssets {
     }
     drawFighter(f, pose, loc, { floor = .17, z = 0, yaw = f.side === 'player' ? Math.PI / 2 : -Math.PI / 2 } = {}) {
         const orc = f.classId === 'berserker', id = orc ? 'orc-berserker' : 'human-knight', root = chain(T(f.x, floor, z), Y(yaw)), m = worldMatrices(this.assets[id], pose, root), tier = f.weapon > 0 ? 2 : 1;
-        const solvedAxe = orc && pose.grip ? twoHandGrip(this.assets[id], m, pose.grip) : null;
+        const profile = f.kit?.weaponId ?? (orc ? 'axe' : 'sword');
+        const twoHanded = ['axe','greatsword','hammer','spear'].includes(profile);
+        const solvedGrip = twoHanded && pose.grip ? twoHandGrip(this.assets[id], m, pose.grip) : null;
         this.drawAsset(id, m, loc);
-        if (f.armor > 0) {
+        const reinforced = f.kit ? f.kit.armorId === 'heavy' || (f.kit.armorId === 'medium' && f.armor > 0) : f.armor > 0;
+        if (reinforced) {
             const armor = (orc ? 'orc' : 'knight') + '-armor-tier2';
             this.drawAsset(armor, worldMatrices(this.assets[armor], {}, m.chest), loc);
         }
-        const weapon = (orc ? 'axe' : 'sword') + '-tier' + tier;
-        const weaponRoot = orc
-            ? solvedAxe ?? axeGrip(m['socket.hand.R'], m['socket.hand.L'], m.chest)
+        const weaponRoot = twoHanded
+            ? solvedGrip ?? axeGrip(m['socket.hand.R'], m['socket.hand.L'], m.chest)
             : chain(m['socket.hand.R'], X(.98));
         this.weaponRoots[f.side] = weaponRoot;
-        this.drawAsset(weapon, worldMatrices(this.assets[weapon], {}, weaponRoot), loc);
-        if (!orc) {
-            const shield = 'shield-tier' + (f.armor > 0 ? 2 : 1);
+        this.offhandRoots[f.side] = chain(m['socket.hand.L'], X(.98));
+        if (profile === 'axe' || profile === 'sword') {
+            const weapon = profile + '-tier' + tier;
+            this.drawAsset(weapon, worldMatrices(this.assets[weapon], {}, weaponRoot), loc);
+        }
+        if (profile === 'sword') {
+            const shield = 'shield-tier' + (reinforced ? 2 : 1);
             this.drawAsset(shield, worldMatrices(this.assets[shield], {}, m['socket.shield']), loc);
         }
     }

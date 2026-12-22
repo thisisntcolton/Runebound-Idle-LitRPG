@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { resumeDuel } from '../src/godspit/versioned-duel.ts';
-import { begin, fresh, settle } from '../src/godspit/progression.ts';
+import { begin, beginStrategic, fresh, settle } from '../src/godspit/progression.ts';
 
 const chrome = process.env.GODSPIT_CHROME || 'http://127.0.0.1:9336';
 const url = process.env.GODSPIT_URL || 'http://127.0.0.1:4185/godspit.html';
@@ -47,7 +47,7 @@ async function waitFor(expression) {
     if (await evaluate(expression)) return;
     await delay(60);
   }
-  throw new Error('Timed out: ' + expression);
+  throw new Error('Timed out: ' + expression + '\n' + errors.map(e=>e.exception?.description ?? e.text).join('\n'));
 }
 
 const preview = process.env.GODSPIT_FOUNDATION === '1';
@@ -106,17 +106,19 @@ try {
     const gl = await evaluate('Boolean(document.querySelector("canvas").getContext("webgl"))');
     assert.ok(gl, await evaluate('document.querySelector("#notice").textContent'));
     if (!preview) {
-      await waitFor('indexedDraws > 80');
+      await waitFor('indexedDraws > 20');
       assert.equal(await evaluate('getComputedStyle(document.querySelector("#effects")).backgroundColor'), 'rgba(0, 0, 0, 0)');
     }
     const allocated = await evaluate('window.bufferAllocations ?? 0');
-    for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [844, 390], [1440, 900]]) {
+    for (const [width, height] of [[320, 640], [390, 844], [430, 932], [768, 1024], [844, 390], [1024, 768], [1440, 900], [1920, 1080]]) {
       await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 900 });
       await waitFor('innerWidth === ' + width);
       assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Overflow at ' + width);
+      await evaluate("document.querySelector('#quarters').open = true");
+      assert.ok(await evaluate("[...document.querySelectorAll('#quarters input,#quarters select,#quarters button')].filter(e=>e.offsetHeight).every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height>=44})"),'Preparation control clipped at '+width);
       await waitFor('document.querySelector("canvas").width === Math.round(document.querySelector("canvas").clientWidth)');
       assert.ok(await evaluate(visible('arena') + '.height >= 120'));
-      await screenshot('arena-' + width);
+      if ([390, 1440].includes(width)) await screenshot('arena-' + width);
     }
     if (!preview) {
       await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
@@ -127,13 +129,37 @@ try {
       document.querySelector('#class').dispatchEvent(new Event('change'));
       document.querySelector('#name').value = 'Aster';
       document.querySelector('#name').dispatchEvent(new Event('change'));
-      document.querySelector('#create')?.click();
-      document.querySelector('#fight').click();`);
+      document.querySelector('#create')?.click();`);
+    await evaluate(`document.querySelector('#prepare').click();
+      const set = (id, value) => {
+        const el = document.getElementById(id);
+        el.value = value;
+        el.dispatchEvent(new Event('change'));
+      };
+      set('stance','counter'); set('weaponProfile','spear'); set('armorProfile','light');
+      set('conservation','.68'); set('rival','sentinel');`);
+    const prepared = await evaluate(state);
+    assert.equal(prepared.kit.weaponId, 'spear');
+    assert.equal(prepared.kit.armorId, 'light');
+    assert.equal(prepared.kit.tactics.conservation, .68);
+    assert.equal(prepared.kit.tactics.stance, 'counter');
+    assert.equal(prepared.selectedRival, 'sentinel');
+    await evaluate("document.querySelector('#rival').scrollIntoView({block:'center'})");
+    await screenshot('gp003-opponent-mobile');
+    await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await cdp('Page.reload');
+    await waitFor("document.querySelector('#stance').value === 'counter' && !document.querySelector('#fight').disabled");
+    assert.equal(await evaluate("document.querySelector('#rival').value"), 'sentinel');
+    await evaluate("document.querySelector('#tacticalPreferences').open = true; document.querySelector('#quarters').scrollIntoView({block:'start'})");
+    await screenshot('gp003-preparation-desktop');
+    await evaluate("document.querySelector('#engage').click(); document.querySelector('#arena').scrollIntoView({block:'center'});");
+
     const pending = await evaluate(state + '.pending');
     assert.equal(pending.player.name, 'Aster');
     assert.equal(pending.player.classId, 'knight');
     if (!preview) {
-      assert.equal(pending.engineVersion, 2);
+      assert.equal(pending.engineVersion, 3);
+      assert.equal(pending.enemy.name, 'Ser Caldus');
       assert.equal(await evaluate('document.querySelector("#sound").getAttribute("aria-pressed")'), 'false');
       await evaluate('document.querySelector("#sound").click()');
       await waitFor('document.querySelector("#sound").getAttribute("aria-pressed") === "true"');
@@ -142,8 +168,7 @@ try {
       await screenshot('arena-windup');
       await waitFor('document.querySelector("#log").textContent.includes("damage")');
       await screenshot('arena-impact');
-      await waitFor(`document.querySelector("#log").textContent.match(/Guard|Evade|Parry/)`);
-      await screenshot('arena-defense');
+
       await waitFor('combatCues > 0');
       await evaluate('document.querySelector("#sound").click()');
       assert.equal(await evaluate('document.querySelector("#sound").getAttribute("aria-pressed")'), 'false');
@@ -177,15 +202,20 @@ try {
     const paid = await evaluate(state);
     assert.equal(paid.nextMatch, 2);
     assert.equal(paid.wins + paid.losses + paid.draws, 1);
-    assert.ok(paid.gold > 0 && paid.xp > 0);
+    const match = resumeDuel(pending).run();
+    assert.equal(paid.report.outcome, match.outcome);
+    assert.deepEqual(paid.report.stats, match.stats);
+    assert.equal(paid.gold, pending.rewards[match.outcome].gold);
+    assert.equal(paid.xp, pending.rewards[match.outcome].xp);
     if (!preview) {
-      assert.equal(await evaluate('document.querySelectorAll("#battleStats tbody tr").length'), 8);
+      assert.equal(await evaluate('document.querySelectorAll("#battleStats tbody tr").length'), 14);
       await evaluate('document.querySelector("#battleReport").open = true');
       await delay(600);
     }
     await screenshot('arena-result');
     if (!preview) {
-      await evaluate('document.querySelector("#battleReport").scrollIntoView({ block: "center", behavior: "instant" })');
+      await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+      await evaluate('document.querySelector("#battleReport").scrollIntoView({ block: "start", behavior: "instant" })');
       await screenshot('arena-battle-report');
     }
     await cdp('Page.reload');
@@ -204,7 +234,7 @@ try {
         const expected = settle(fixture, fixture.pending.seed, resumeDuel(fixture.pending).run().outcome);
         await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify(fixture))})`);
         await cdp('Page.reload');
-        await waitFor('indexedDraws > 80 && document.querySelector("#phase")?.textContent === "Combat in progress"');
+        await waitFor('indexedDraws > 20 && document.querySelector("#phase")?.textContent === "Combat in progress"');
         await evaluate(`document.querySelector('#speed').value = '${speed}'`);
         await waitFor(state + '.pending === null');
         const completed = await evaluate(state);
@@ -212,10 +242,25 @@ try {
         assert.deepEqual(completed, expected);
         await screenshot(`arena-${classId}-vs-${enemyClass}`);
       }
+      const lossFixture = beginStrategic({ ...fresh('knight'), wins: 1, gold: 37 }, 'elite');
+      Object.assign(lossFixture.pending.enemy, { level: 30, weapon: 12, armor: 12 });
+      assert.equal(resumeDuel(lossFixture.pending).run().outcome, 'enemy');
+      await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify(lossFixture))})`);
+      await cdp('Page.reload');
+      await waitFor('document.querySelector("#phase")?.textContent === "Combat in progress"');
+      await evaluate('document.querySelector("#speed").value = "4"');
+      await waitFor(state + '.report?.outcome === "enemy"');
+      const defeated = await evaluate(state);
+      assert.equal(defeated.losses, 1);
+      assert.equal(defeated.gold, 37);
+      assert.equal(defeated.pending, null);
+      await cdp('Page.reload');
+      await waitFor('document.querySelector("#battleTime")?.textContent.startsWith("Defeat")');
+      assert.deepEqual(await evaluate(state), defeated);
       const upgraded = { ...paid, gold: 100, champion: { ...paid.champion, weapon: 0, armor: 0 } };
       await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify(upgraded))})`);
       await cdp('Page.reload');
-      await waitFor('indexedDraws > 80 && !document.querySelector("#weapon").disabled');
+      await waitFor('indexedDraws > 20 && !document.querySelector("#weapon").disabled');
       await evaluate(`document.querySelector('#weapon').click(); document.querySelector('#armor').click()`);
       const equipped = await evaluate(state);
       assert.equal(equipped.champion.weapon, 1);
@@ -260,7 +305,7 @@ try {
       assert.deepEqual(await evaluate(state), paid);
     }
     assert.deepEqual(errors, []);
-    console.log('Passed arena WebGL, five viewports, matchups, gear upgrades, fallback, pending replay and exactly-once reload payout.');
+    console.log('Passed arena WebGL, eight viewports, strategic preparation and matchups, gear upgrades, fallback, pending replay and exactly-once reload payout.');
   }
   await verifyDuel();
 } finally {

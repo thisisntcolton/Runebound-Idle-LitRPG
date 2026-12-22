@@ -171,7 +171,7 @@ export class ArenaRenderer {
                 a[k] = -9;
     }
     event(ev, t, version) {
-        if (version === 2) {
+        if (version >= 2) {
             presentEvent(this.presentation, ev);
             this.effects.event(ev);
             if (ev.kind === 'windup') this.anim[ev.side].attack = ev.impactTick / 10 - .19;
@@ -180,7 +180,7 @@ export class ArenaRenderer {
         }
         const a = this.anim[ev.side];
         if (['attack', 'critical', 'skill'].includes(ev.kind)) {
-            if (version !== 2) a.attack = t;
+            if (version < 2) a.attack = t;
             if (ev.target)
                 this.anim[ev.target].hit = t;
         }
@@ -237,19 +237,44 @@ export class ArenaRenderer {
         }
         this.effects.render(camera, t, w, h);
     }
+    profileWeapon(profile, root, offhand, rank) {
+        const bright = rank ? 'eee3c5' : 'a9afb9', shaft = rank ? '886444' : '594133';
+        const bar = (m, color, x, y, w, h, d) => this.part(m, 'box', color, x, y, 0, w, h, d);
+        if (profile === 'daggers') {
+            for (const hand of [root, offhand]) if (hand) {
+                bar(hand, shaft, 0, -.04, .08, .15, .08);
+                bar(hand, bright, 0, .19, .105, .32, .053);
+                bar(hand, 'ad8650', 0, .04, .20, .04, .07);
+            }
+        } else if (profile === 'spear') {
+            bar(root, shaft, 0, .28, .075, 1.62, .075);
+            this.part(root, 'box', bright, 0, 1.13, 0, .138, .25, .055, Z(.28));
+        } else if (profile === 'hammer') {
+            bar(root, shaft, 0, .18, .09, 1.10, .09);
+            bar(root, bright, 0, .70, .56, .26, .22);
+            bar(root, '685f54', 0, .70, .39, .29, .24);
+        } else if (profile === 'greatsword') {
+            bar(root, shaft, 0, -.17, .09, .36, .09);
+            bar(root, 'ad8650', 0, .08, .44, .065, .08);
+            bar(root, bright, 0, .65, .22, 1.10, .061);
+        }
+    }
     fighter(f, t, s) {
         if (this.characters) {
-            const versioned = s.engineVersion === 2;
+            const versioned = s.engineVersion >= 2;
             const pose = versioned ? poseAt(this.presentation, f, s, t) : poseForFighter(this.characterAnim, f, s, t, f.moving);
             const facing = f.heading;
             const celebration = Math.min(1, Math.max(0, (t - ((versioned ? this.presentation : this.characterAnim)[f.side].victory ?? Infinity)) / .6));
             const yaw = facing * (1 - .8 * celebration);
             this.characters.drawFighter(f, pose, this.loc, { yaw, z: f.z, floor: .205 });
             const weapon = this.characters.weaponRoots[f.side];
+            const profile = f.kit?.weaponId;
+            if (weapon && profile) this.profileWeapon(profile, weapon, this.characters.offhandRoots[f.side], f.weapon);
             const grip = pose.grip;
             const bash = this.presentation[f.side].label === 'Shield Bash';
             if (weapon && grip) {
-                const tip = transform(weapon, f.classId === 'berserker' ? [.37, .65, .04] : [0, .93, 0]);
+                const elevation = profile === 'spear' ? 1.23 : profile === 'daggers' ? .35 : profile === 'greatsword' ? 1.18 : .90;
+                const tip = transform(weapon, (profile ?? (f.classId === 'berserker' ? 'axe' : 'sword')) === 'axe' ? [.37, .65, .04] : [0, elevation, 0]);
                 this.effects.sample(f.side, tip, t, grip.active && !bash && grip.phase > .32 && grip.phase < .84);
             }
             return;
@@ -288,7 +313,9 @@ export class ArenaRenderer {
             if (side === 1) {
                 const weapon = chain(arm, T(0, -.53, .06), X(-.8));
                 this.part(weapon, 'box', '4d3425', 0, 0, .04, .095, .095, .92);
-                if (orc) {
+                if (f.kit && !['axe', 'sword'].includes(f.kit.weaponId)) {
+                    this.profileWeapon(f.kit.weaponId, chain(weapon, X(Math.PI/2)), null, f.weapon);
+                } else if ((f.kit?.weaponId ?? (orc ? 'axe' : 'sword')) === 'axe') {
                     this.part(weapon, 'box', metal, .05, 0, .51, .48, .12, .32);
                     this.part(weapon, 'box', trim, -.19, 0, .51, .12, .16, .35);
                 }
@@ -297,7 +324,10 @@ export class ArenaRenderer {
                     this.part(weapon, 'box', trim, 0, 0, .13, .4, .13, .1);
                 }
             }
-            else if (!orc) {
+            else if (f.kit?.weaponId === 'daggers') {
+                this.profileWeapon('daggers', chain(arm, T(0, -.53, .06), X(.77)), null, f.weapon);
+            }
+            else if ((f.kit?.weaponId ?? (orc ? 'axe' : 'sword')) === 'sword') {
                 this.part(arm, 'box', trim, 0, -.31, .25, .64, .68, .15);
                 this.part(arm, 'box', cloth, 0, -.31, .34, .52, .56, .08);
                 this.part(arm, 'sphere', metal, 0, -.31, .4, .2, .2, .14);
