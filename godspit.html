@@ -39,10 +39,14 @@
             <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
           </div>
         </div>
-        <button id="fight" class="primary" type="button">Enter the Pit</button>
+        <div class="arena-actions">
+          <button id="prepare" type="button">Battle preparation</button>
+          <button id="fight" class="primary" type="button">Enter the Pit</button>
+        </div>
         <details id="battleReport" class="battle-report" hidden>
           <summary>Battle report</summary>
           <p id="battleTime"></p>
+          <p id="battleObservation" class="hint"></p>
           <table id="battleStats">
             <thead><tr><th scope="col">Stat</th><th scope="col">Champion</th><th scope="col">Rival</th></tr></thead>
             <tbody></tbody>
@@ -50,7 +54,7 @@
         </details>
       </section>
       <details id="quarters" class="panel side">
-        <summary>Champion quarters</summary>
+        <summary>Battle preparation</summary>
         <div class="stats">
           <div>LEVEL<strong id="level"></strong></div>
           <div>GOLD<strong id="gold"></strong></div>
@@ -62,11 +66,31 @@
         <label>Champion name <input id="name" maxlength="60"></label>
         <button id="create" type="button">Create champion</button>
         <label>Combat stance
-          <select id="stance"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="defensive">Defensive</option></select>
+          <select id="stance"><option value="balanced">Balanced</option><option value="aggressive">Aggressive</option><option value="defensive">Defensive</option><option value="counter">Counterattack</option></select>
         </label>
         <p class="hint" id="skills"></p>
+        <details id="tacticalPreferences" class="preference-panel">
+          <summary>Tactical preferences</summary>
+          <label>Aggression <input id="aggression" type="range" min="0" max="1" step=".01" aria-describedby="tacticsHint"></label>
+          <label>Defense priority <input id="defense" type="range" min="0" max="1" step=".01"></label>
+          <label>Stamina conservation <input id="conservation" type="range" min="0" max="1" step=".01"></label>
+          <label>Engagement distance <select id="distance"><option value="reach">Use reach</option><option value="close">Close in</option></select></label>
+          <label>Ability usage <select id="ability"><option value="opportunity">Exploit openings</option><option value="frequent">Use often</option><option value="hold">Do not use</option></select></label>
+          <p id="tacticsHint" class="hint">A stance sets defaults. These preferences change attack choices, ready defenses, and stamina pacing.</p>
+        </details>
+        <label>Weapon profile <select id="weaponProfile"></select></label>
+        <label>Armor weight <select id="armorProfile"></select></label>
+        <p id="equipmentDetails" class="hint"></p>
         <button id="weapon" type="button">Upgrade weapon</button>
         <button id="armor" type="button">Upgrade armor</button>
+        <section class="opponents" aria-labelledby="opponentsTitle">
+          <h2 id="opponentsTitle">Challengers</h2>
+          <label>Choose an opponent <select id="rival"></select></label>
+          <p id="rivalDetails"></p>
+          <p id="rivalMatchup" class="hint"></p>
+          <p id="rivalRewards" class="hint"></p>
+          <button id="engage" class="preparation-enter" type="button">Enter the Pit</button>
+        </section>
       </details>
       <details class="panel log"><summary>Combat chronicle</summary><div id="log">Awaiting the war horns.</div></details>
     </div>

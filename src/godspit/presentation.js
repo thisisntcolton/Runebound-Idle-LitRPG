@@ -77,6 +77,13 @@ export function interpolate(previous, current, alpha) {
         out[side] = { ...b, x: a.x + (b.x - a.x) * alpha, z: (a.z ?? 0) + ((b.z ?? 0) - (a.z ?? 0)) * alpha };
     }
     const p = out.player, e = out.enemy;
+    if (current.player.kit) {
+        for (const side of ['player', 'enemy']) {
+            const a = previous[side].heading, b = current[side].heading;
+            out[side].heading = a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * alpha;
+        }
+        return out;
+    }
     p.heading = Math.atan2(e.x - p.x, e.z - p.z);
     e.heading = Math.atan2(p.x - e.x, p.z - e.z);
     return out;

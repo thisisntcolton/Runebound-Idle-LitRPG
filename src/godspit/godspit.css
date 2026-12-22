@@ -41,3 +41,16 @@ canvas{height:clamp(190px,47dvh,500px);aspect-ratio:auto}
 .battle-report :is(td,th){padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
 .battle-report td{font-variant-numeric:tabular-nums}
 @media(max-height:430px) and (orientation:landscape){.ability{font-size:.65rem}.arena-foot{gap:3px}}
+
+/* GP-003 preparation and fight controls share the existing arena panel. */
+.arena-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;padding:0 16px 16px}
+.arena-actions button{width:100%;margin:0}
+.preference-panel,.opponents{border-top:1px solid var(--line);margin-top:14px;padding-top:7px}
+.preference-panel input[type=range]{min-height:44px;padding:0;accent-color:var(--gold)}
+.opponents h2{color:var(--gold);margin-bottom:0}
+.opponents p{overflow-wrap:anywhere}
+#rivalDetails{font-size:.86rem;line-height:1.5}
+#record{white-space:nowrap}
+@media(max-width:400px){.arena-actions{padding-inline:12px}.arena-actions button{padding-inline:6px}.battle-report{padding-inline:12px}}
+
+.preparation-enter{background:#a66a35;color:#fff7e5;border-color:#d5a45e}

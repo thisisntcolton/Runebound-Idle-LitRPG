@@ -77,7 +77,7 @@ function make(s: FighterSpec, side: Side): Fighter {
 }
 const clone = (f: Fighter): Fighter => ({ ...f, action: f.action ? { ...f.action } : null });
 const point = (p: Point): Point => ({ x: p.x, z: p.z });
-const bound = (p: Point): Point => {
+export const bound = (p: Point): Point => {
     const r = Math.hypot(p.x, p.z), s = r > ARENA_RADIUS ? ARENA_RADIUS / r : 1;
     return { x: q(p.x * s), z: q(p.z * s) };
 };
@@ -109,7 +109,7 @@ function movement(f: Fighter, t: Fighter, tick: number, turn: number): Point & {
     const speed = c.speed * .1 * (f.frenzy ? 1.10 : 1);
     return { ...bound({ x: f.x + (ux * radial - uz * lateral) * speed, z: f.z + (uz * radial + ux * lateral) * speed }), motion };
 }
-function separate(p: Point, e: Point, oldP: Point, oldE: Point): [
+export function separate(p: Point, e: Point, oldP: Point, oldE: Point): [
     Point,
     Point
 ] {
