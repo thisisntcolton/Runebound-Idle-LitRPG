@@ -68,6 +68,8 @@ The local Chrome harness visits the same village, hall, Briarwood and Goblin Ter
 
 In software-WebGL Chromium at 1280×720, a 90-frame Briarwood idle sample measured 16.7 ms median before and after. The 95th percentile was 16.8 ms before and 16.7 ms after. These are representative browser frame intervals. They do not measure texture memory, input-to-photon latency, sustained fights, or physical phone performance. No new image textures are downloaded by the update.
 
+The production build, TypeScript checks, 72 Blackroot tests, 79 other game tests, content regression and responsive layout fixtures passed. The browser defense suite covered persistent raid warning, assignments, assault, spoils, defeat and mobile rotation. The extended desktop browser suite reached frontier travel, ambient audio and creature recovery. It then timed out at the starter Slime's saved first-hit health assertion. An isolated reproduction of that click recorded the expected 26 HP and canvas focus on both the production baseline and final v0.17 build. Later steps in the extended script remain unverified.
+
 ## Overhaul roadmap
 
 | Milestone | Status and dependencies | Acceptance, risks and tests |

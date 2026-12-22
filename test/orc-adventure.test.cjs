@@ -12,6 +12,11 @@ test('eight directions share max speed and preserve analog magnitude',()=>{
   assert.ok(Math.abs(distance(step(x,y))-5.6)<1e-8);
  }
  assert.ok(Math.abs(distance(step(0,.5))-2.8)<1e-8);
+ const slowed=(x,y)=>{
+  const intent=movementIntent(x,y);
+  return distance(walkPosition(start,{x:intent.x*.58,y:intent.y*.58},50,standardMovementBounds,()=>false));
+ };
+ assert.ok(Math.abs(slowed(1,1)-slowed(0,1))<1e-8);
  assert.deepEqual(step(0,0),start);
  assert.equal(movementFacing({x:1,y:1},2),2);
  assert.equal(movementFacing({x:1,y:1},0),0);
