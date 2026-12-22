@@ -25,7 +25,11 @@
       "destination": "/godspit.html"
     },
     {
-      "source": "/((?!api/|runebound\\.html|lifesim\\.html|adventurersguild\\.html|orcvillage\\.html|godspit\\.html|assets/).*)",
+      "source": "/ale-to-empire",
+      "destination": "/ale-to-empire.html"
+    },
+    {
+      "source": "/((?!api/|runebound\\.html|lifesim\\.html|adventurersguild\\.html|orcvillage\\.html|godspit\\.html|ale-to-empire\\.html|assets/).*)",
       "destination": "/index.html"
     }
   ],
