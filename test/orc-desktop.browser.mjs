@@ -126,7 +126,10 @@ try {
   };
   const saveKey = 'orc-village-v1';
   const readSave = expression => evaluate(`(${expression})(JSON.parse(localStorage.getItem('${saveKey}')))`);
-  if (process.env.BLACKROOT_VILLAGE_ONLY === '1') {
+  if (process.env.BLACKROOT_DEFENSE_ONLY === '1') {
+    const {verifyDefense} = await import('./orc-village-defense.browser.mjs');
+    await verifyDefense({cdp,evaluate,waitFor,space,escape,click,clickElement,clickLabel,resize,screenshot,readSave,saveKey,gameUrl,errors});
+  } else if (process.env.BLACKROOT_VILLAGE_ONLY === '1') {
     const {verifyVillage} = await import('./orc-village-residents.browser.mjs');
     await verifyVillage({cdp,evaluate,waitFor,walk,space,escape,click,clickElement,clickLabel,resize,screenshot,readSave,saveKey,gameUrl,errors});
   } else await verifyDesktop();

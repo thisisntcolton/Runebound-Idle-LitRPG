@@ -700,6 +700,13 @@ export class MainScene extends Phaser.Scene {
  private combatCommand(command:CombatCommand){
   if(this.menu||this.deathOverlay||this.transitioning)return;
   if(command==='target'){
+   if(this.raidActors.size){
+    const near=[...this.raidActors.values()].filter(({actor})=>Math.hypot(actor.x-this.player.x,actor.y-this.player.y)<=125);
+    const index=this.targetCleared?-1:near.findIndex(({actor})=>actor===this.chosenSupport);
+    this.chosenSupport=near[(index+1)%near.length]?.actor;
+    this.targetCleared=false;
+    return;
+   }
    const near=this.reinforcements.filter(entry=>Math.hypot(entry.actor.x-this.player.x,entry.actor.y-this.player.y)<=125);
    const index=near.findIndex(entry=>entry.actor===this.chosenSupport);
    this.chosenSupport=this.targetCleared?undefined:near[index+1]?.actor;
@@ -1965,10 +1972,13 @@ export class MainScene extends Phaser.Scene {
  private campaignInfo(){const w=this.wild,p=this.prog;return campaign({urga:this.story.data.urga,chest:this.hasChest(),pole:!!w.fishingPole,fishXP:p.xp.Fishing??0,well:!!w.well,plots:w.farmPlots?.length??0,farmXP:p.xp.Farming??0,granary:!!w.granary,rabbitVictory:!!w.bossKills,leatherGear:gear.filter(g=>g.skill==='Leatherworking'&&p.owned.includes(g.id)).length,armed:gear.some(g=>g.slot==='weapon'&&p.owned.includes(g.id)),regions:new Set(w.discovered.filter(r=>r<9)).size,relic:!!w.relic,hall:this.story.data.hall,population:this.villagePopulation(),fortress:this.camp.built.includes('fortress'),irrigation:!!w.irrigation});}
  private raidActors=new Map<number,{raider:Raider;actor:Phaser.GameObjects.Sprite;path:RaidPoint[];retry:number;mark?:Phaser.GameObjects.Arc}>();
  private raidEntry(actor:Phaser.GameObjects.Sprite){
-  return Array.from(this.raidActors.values()).find(entry=>entry.actor===actor);
+  for(const entry of this.raidActors.values())if(entry.actor===actor)return entry;
  }
  private clearRaidActors(){
-  for(const entry of this.raidActors.values()){entry.mark?.destroy();entry.actor.destroy();}
+  for(const entry of this.raidActors.values()){
+   if(this.chosenSupport===entry.actor)this.chosenSupport=undefined;
+   entry.mark?.destroy();entry.actor.destroy();
+  }
   this.raidActors.clear();
  }
  private raidGuardSupport(){
