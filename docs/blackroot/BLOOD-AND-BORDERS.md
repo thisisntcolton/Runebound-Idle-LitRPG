@@ -48,7 +48,7 @@ The combined wall time was about 34 seconds. The harness samples one in 20 steps
 
 Focused Chrome verified normal goblin combat crossing the Hated threshold, warning persistence, real guard and lookout assignments, attacker approach, victory and exactly-once spoils, cooldown reload, defeat and respawn, a reloaded closed gate with no crossing or reward, and touch Workers rotation. Unit fixtures additionally verify a staffed warning extension, resident alert/recovery routing and partial attacker HP across reload. The two support benefits have not been timed during a natural playthrough.
 
-Active raid frame samples (4.52 seconds each, 271 frames) measured p95 **16.7 / 16.8 / 16.7 / 16.7 ms** for 5 / 10 / 25 / 50 residents, largest interval 16.8 ms. Chrome's sampled JS heap ranged from 21.6 to 57.0 MB and fluctuated with GC; these short samples do not measure long-session growth. The prior v0.15 non-raid samples reported 16.7?16.8 ms p95. This is comparable observed frame cadence, not a controlled rendering benchmark.
+Active raid frame samples (4.52 seconds each, 271 frames) measured p95 **16.7 / 16.8 / 16.8 / 16.8 ms** for 5 / 10 / 25 / 50 residents, largest interval 16.8 ms. Chrome's sampled JS heap ranged from 31.7 to 52.9 MB and fluctuated with GC; these short samples do not measure long-session growth. The prior v0.15 non-raid samples reported 16.7?16.8 ms p95. This is comparable observed frame cadence, not a controlled rendering benchmark.
 
 Representative screenshots: [staffing](defense-v016-screenshots/shot-01-defense-assignments.png), [combat](defense-v016-screenshots/shot-02-active-raid.png), [defeat](defense-v016-screenshots/shot-03-raid-defeat.png), and [mobile Workers](defense-v016-screenshots/shot-04-raid-mobile.png).
 

@@ -77,6 +77,8 @@ export async function verifyDefense({cdp,evaluate,waitFor,space,escape,click,cli
  await reload(assigned);
  await phase('active');
  await prompt('ATTACK');
+ await waitFor(`[...document.querySelectorAll('.orc-desktop-toast')].some(card=>
+  card.innerText.includes('Blackroot under attack')&&card.querySelector('img')?.naturalWidth>0)`);
  await screenshot('02-active-raid');
  await waitFor(`${saved}.wild.villageRaid.attackers.every(a=>a.y>96)`);
  const first=await current();
@@ -166,6 +168,8 @@ export async function verifyDefense({cdp,evaluate,waitFor,space,escape,click,cli
  await clickElement("[...document.querySelectorAll('.orc-readable-hud button')].find(button=>button.textContent.trim()==='Village')",true);
  await clickElement(`[...document.querySelectorAll('${panel} nav button')].find(button=>button.textContent.trim()==='Workers')`,true);
  await waitFor(`document.querySelector('${panel}')?.innerText.includes('Fixture Lookout')`);
+ await clickElement(`[...document.querySelectorAll('${panel} article')].find(card=>card.innerText.includes('Watchtower'))?.querySelector('button')`,true);
+ await waitFor(`document.querySelector('${panel}')?.innerText.includes('Lookout duty')`);
  await screenshot('04-raid-mobile');
  await resize(844,390,true);
  assert.ok(await evaluate(`document.querySelector('${panel}').getBoundingClientRect().right<=innerWidth`));

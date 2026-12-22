@@ -1823,7 +1823,7 @@ export class MainScene extends Phaser.Scene {
   for(const site of workplaceIds){
    if(!village.built.includes(site)||(this.inspectedWorkplace&&this.inspectedWorkplace!==site))continue;
    const {crew,eligible,rate,status}=production.sites.get(site)!;
-   ui.row(workplaces[site].name,`${crew.length}/${workplaceCapacity(site,village)} assigned • ${status} • ${Math.floor(rate)} ${workplaces[site].job}/hour • ${eligible.length} food/hour`,'View workers',
+   ui.row(workplaces[site].name,`${crew.length}/${workplaceCapacity(site,village)} assigned • ${status} • ${workplaces[site].job?`${Math.floor(rate)} ${workplaces[site].job}/hour • ${eligible.length} food/hour`:workplaces[site].tool+' duty, no production'}`,'View workers',
     ()=>{this.inspectedWorkplace=site;refresh();});
    if(this.inspectedWorkplace===site)ui.row('Hire a resident','Housing and an open worker slot required','Hire: '+this.workerHireFood()+' food',
     ()=>{if(this.hireResident(site))refresh();},this.canHireResident(site));
@@ -1837,7 +1837,12 @@ export class MainScene extends Phaser.Scene {
    },true,uiArt('icon-tribe.png'));
    if(!open)continue;
    ui.note(`Orc resident • ${resident.trait} • ${resident.origin??'legacy'} recruit${resident.joinedDay!==undefined?' · joined day '+resident.joinedDay:''}`);
-   if(resident.workplace)ui.note(workplaces[resident.workplace].tool+' provided at work • 1 stored food per production hour');
+   if(resident.workplace){
+    const role=workplaces[resident.workplace];
+    ui.note(role.job?role.tool+' provided at work • 1 stored food per production hour':
+     resident.workplace==='tower'?'Lookouts add 30 seconds of warning when assigned before a raid is scheduled.':
+     'Guards holding the rally reduce incoming raid damage near the rally. They do not attack or earn rewards.');
+   }
    const assign=(site?:Workplace)=>{
     const recruits=moveResident(p.recruits,resident.id,site,this.workplaceSettings());
     if(recruits&&this.commitResidents({...p,recruits}))refresh();
@@ -1989,10 +1994,10 @@ export class MainScene extends Phaser.Scene {
  private raidStatus(){
   const raid=this.wild.villageRaid;
   switch(raid?.phase){
-   case 'warning':return raid.remaining?`Raid warning ? North Road ? ${Math.ceil(raid.remaining/1000)} seconds to prepare. Return to Blackroot and equip for battle.`:'Raid warning ? Goblins are waiting on the North Road. Return to Blackroot.';
-   case 'active':return `Raid active ? North Road ? ${raid.attackers.filter(a=>a.hp>0).length} raiders remain.`;
+   case 'warning':return raid.remaining?`Raid warning - North Road: ${Math.ceil(raid.remaining/1000)} seconds to prepare. Return to Blackroot and equip for battle.`:'Raid warning: Goblins are waiting on the North Road. Return to Blackroot.';
+   case 'active':return `Raid active - North Road: ${raid.attackers.filter(a=>a.hp>0).length} raiders remain.`;
    case 'resolved':return 'Defense resolved; recording the result.';
-   case 'cooldown':return `Raid ${raid.outcome} ? cooldown ${Math.ceil(raid.remaining/60000)} min of active play.`;
+   case 'cooldown':return `Raid ${raid.outcome} - cooldown ${Math.ceil(raid.remaining/60000)} min of active play.`;
    case 'eligible':return 'Raid possible; goblins are looking for a usable approach.';
    default:return 'Raids require Hated standing, a Great Hall and Urga in the village.';
   }
@@ -2060,7 +2065,7 @@ export class MainScene extends Phaser.Scene {
   if(raid.phase!==previous){
    if(raid.phase==='warning'||raid.phase==='active'){
     playBeyondEffect(this,'discovery');
-    this.say(this.raidStatus(),{title:raid.phase==='warning'?'Goblin raid warning':'Blackroot under attack',detail:this.raidStatus(),icon:'icon-quest.png'});
+    this.say(this.raidStatus(),{title:raid.phase==='warning'?'Goblin raid warning':'Blackroot under attack',detail:this.raidStatus(),icon:'icon-attack.png'});
    }
    this.save();
   }
@@ -2121,14 +2126,14 @@ export class MainScene extends Phaser.Scene {
   const action=goblinAction(creature),state=this.wild.factions??=restoreFactions(undefined);
   if(action&&addFactionAction(state,'goblins',action)){
    const standing=factionStanding(state,'goblins');
-   this.responsive.notify({title:'Goblin clans: '+standing.current.label,detail:standing.hostility+' hostility',icon:'icon-quest.png'});
+   this.responsive.notify({title:'Goblin clans: '+standing.current.label,detail:standing.hostility+' hostility',icon:'icon-tribe.png'});
   }
  }
  private openFactions(){
   const standing=factionStanding(this.wild.factions??=restoreFactions(undefined),'goblins');
   const ui=this.responsive.openDialog('Factions',()=>this.closeMenu(),'quests');
   this.menu=ui.token;
-  ui.note(`Goblin clans: ${standing.current.label} ? ${standing.hostility}/${factions.goblins.maximum} hostility`);
+  ui.note(`Goblin clans: ${standing.current.label}: ${standing.hostility}/${factions.goblins.maximum} hostility`);
   if(standing.next)ui.note(`${standing.next.min-standing.hostility} hostility to ${standing.next.label}.`);
   ui.note(this.raidStatus());
   ui.note('Defeating goblin scouts, warriors, berserkers and their king increases organized hostility. Individual encounters remain dangerous at any standing.');
