@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "name": "town: purchase, build, upgrade, hire and assign staff",
+      "passed": true
+    },
+    {
+      "name": "house and square: buy, place, put away and extend",
+      "passed": true
+    },
+    {
+      "name": "hero: keyboard item dialog, equip, enchant, unequip and sell",
+      "passed": true
+    },
+    {
+      "name": "appearance and allocated statistics remain live",
+      "passed": true
+    },
+    {
+      "name": "all nine skills: start through UI and resolve an engine action",
+      "passed": true
+    },
+    {
+      "name": "skills: improvement, hireling and task picker",
+      "passed": true
+    },
+    {
+      "name": "Master Ledger: XP refreshes while training continues elsewhere",
+      "passed": true
+    },
+    {
+      "name": "Path: choose class and learn a talent",
+      "passed": true
+    },
+    {
+      "name": "combat: live timer kill, retreat, tome, Road and Rift",
+      "passed": true
+    },
+    {
+      "name": "Menagerie: incubate, hatch, activate, feed and play",
+      "passed": true
+    },
+    {
+      "name": "Journal context and Codex keyboard discovery",
+      "passed": true
+    },
+    {
+      "name": "deep links, back/forward and modal keyboard containment",
+      "passed": true
+    },
+    {
+      "name": "Ascension: confirmation cancels, reset preserves existing permanence rules",
+      "passed": true
+    },
+    {
+      "name": "Gate: expedition departure and stored outcome collection",
+      "passed": true
+    },
+    {
+      "name": "Menagerie: adult breeding and hatchery purchase",
+      "passed": true
+    },
+    {
+      "name": "Gilded Snake: wager, deal and settle a blackjack hand",
+      "passed": true
+    },
+    {
+      "name": "Wastes: Ledger payment, Descent and Vigil engagement",
+      "passed": true
+    },
+    {
+      "name": "Unstable Rift: enter, live countdown and abandon",
+      "passed": true
+    },
+    {
+      "name": "Long Table: resident conversation and gift",
+      "passed": true
+    },
+    {
+      "name": "Wastes: salvage start/cancel and repossession settlement",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

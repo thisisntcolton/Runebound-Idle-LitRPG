@@ -3,13 +3,14 @@
 // ============================================================
 import { state, skillLevel, actionTime, charLevel, combatLevel, maxHp,
          attackInterval, levelCap } from '../core/state.js';
+import { art, itemIcon } from './realm-art.js';
 import { SKILLS, TRAINABLE_SKILLS, getAction } from '../data/skills.js';
 import { HIRELINGS } from '../data/upgrades.js';
 import { getMonster, ZONES } from '../data/monsters.js';
 import { getItem } from '../data/items.js';
 import { fmt } from '../core/format.js';
 import { on } from '../core/events.js';
-import { skillPanel, combatPanel, inventoryPanel, equipmentPanel,
+import { masterSkillsPanel, skillPanel, combatPanel, inventoryPanel, equipmentPanel,
          characterPanel, ascensionPanel, settingsPanel } from './panels.js';
 import { journalPanel } from './journal.js';
 import { riftsPanel } from './rifts.js';
@@ -57,6 +58,7 @@ import { fmtDuration as fmtDur } from '../core/format.js';
 import { setQuestUIHooks, chooseEnding, activeMainQuest, enterTheWastes,
          offerEndingNow } from '../systems/quests.js';
 import { FRAGMENTS } from '../data/lore.js';
+import { getEntry } from '../data/codex.js';
 import { popup } from './notify.js';
 import { cloud, setCloudUIHooks, signIn, signOut, syncNow, resolveConflict } from '../core/cloud.js';
 import { townLevel } from '../systems/town.js';
@@ -103,6 +105,14 @@ export function renderDropFeed() {
 
 // ---------------- Sidebar ----------------
 function navItem(view, icon, label, { level = null, working = false } = {}) {
+  const navArt = { town:'town-map',home:'house',square:'square-market',table:'long-table',gate:'gate',character:'hero-sheet',inventory:'inventory',equipment:'hero-sheet',achievements:'achievements',combat:'combat',journal:'journal',codex:'codex',skills:'codex',settings:'settings' };
+  if (view.startsWith('skill:')) icon = art('skills', view.slice(6));
+  else if (navArt[view]) icon = art('navigation', navArt[view]);
+  else if (view === 'class' || view === 'pets') icon = art('skills', 'beastmaster-path');
+  else if (view === 'ascension') icon = art('skills', 'ascension');
+  else if (view === 'rifts') icon = art('rewards', 'rift-conqueror');
+  else if (view === 'road') icon = art('rewards', 'realm-explorer');
+  else if (view === 'abilities') icon = art('abilities', 'rune-burst');
   return `
     <button class="nav-item ${ui.view === view ? 'active' : ''}" data-act="nav" data-view="${view}">
       <span class="nav-icon">${icon}</span>
@@ -110,6 +120,22 @@ function navItem(view, icon, label, { level = null, working = false } = {}) {
       ${level !== null ? `<span class="nav-level">${level}</span>` : ''}
       ${working ? '<span class="working-dot"></span>' : ''}
     </button>`;
+}
+
+// Presentation-only grouping: game view IDs and their handlers remain unchanged.
+const HUBS = [
+  { id: 'town', label: 'Town Map', icon: 'town-map', defaultView: 'town', views: ['town','home','square','table','gate','visit','pets','casino'] },
+  { id: 'hero', label: 'Hero Sheet', icon: 'hero-sheet', defaultView: 'character', views: ['character','equipment','inventory','look','achievements'] },
+  { id: 'skills', label: 'Skills', icon: 'codex', defaultView: 'skills', views: ['skills','class','ascension'] },
+  { id: 'combat', label: 'Combat', icon: 'combat', defaultView: 'combat', views: ['combat','rifts','road','abilities','wastes'] },
+  { id: 'journal', label: 'Journal', icon: 'journal', defaultView: 'journal', views: ['journal','codex','leaderboard','settings'] },
+];
+const hubFor = view => view.startsWith('skill:') ? HUBS[2] : HUBS.find(h => h.views.includes(view)) || HUBS[1];
+function renderHubNav() {
+  const el = document.getElementById('hub-nav');
+  if (!el) return;
+  const current = hubFor(ui.view);
+  el.innerHTML = HUBS.map(h => `<button class="hub-tab ${h === current ? 'active' : ''}" data-act="nav" data-view="${h.defaultView}" ${h === current ? 'aria-current="page"' : ''}><img src="/assets/runebound/runtime/navigation/${h.icon}.png" alt="" loading="lazy"><span>${h.label}</span></button>`).join('');
 }
 
 /**
@@ -143,7 +169,7 @@ function sealedNavHint() {
 export function renderSidebar() {
   const act = state.activity;
   const el = document.getElementById('sidebar');
-  el.innerHTML = `
+  const allNavigation = `
     <div class="nav-section-label">Hearthwick</div>
     ${navItem('town', '🏘️', 'The Town', {
       level: state.town?.unlocked ? 'Lv.' + townLevel() : null,
@@ -170,7 +196,7 @@ export function renderSidebar() {
       level: adventureView().open ? '❗' : null,
       working: act?.type === 'adventure' })}
     ${navItem('abilities', '✨', 'Abilities')}
-    <div class="nav-section-label">Skills</div>
+    <div class="nav-section-label">Skills</div>${navItem('skills', '📖', 'Master Ledger')}
     ${TRAINABLE_SKILLS.map(id => navItem('skill:' + id, SKILLS[id].icon, SKILLS[id].name, {
       // Show the sandbox ceiling until you are past it; a bar reading
       // /199 from level one is a discouraging lie about the game you
@@ -192,6 +218,18 @@ export function renderSidebar() {
     ${navItem('leaderboard', '🏆', 'Leaderboard')}
     ${navItem('settings', '⚙️', 'Settings', { level: cloud.status === 'signed-in' ? '☁️' : null })}
   `;
+  // Keep the existing conditional links and badges, but show only the active
+  // hub's destinations. No game-state field or save schema is introduced.
+  const context = document.createElement('div');
+  context.innerHTML = allNavigation;
+  const hub = hubFor(ui.view);
+  for (const child of [...context.children]) {
+    if (child.matches('.nav-section-label')) { child.remove(); continue; }
+    const view = child.dataset.view;
+    if (!view || !(hub.views.includes(view) || (hub.id === 'skills' && view.startsWith('skill:')))) child.remove();
+  }
+  el.innerHTML = `<div class="context-title">${hub.label}</div>${context.innerHTML}`;
+  renderHubNav();
 }
 
 function codexBadge() {
@@ -219,7 +257,8 @@ function hasWorkingHireling(skillId) {
 export function renderView() {
   const el = document.getElementById('main-panel');
   const v = ui.view;
-  if (v.startsWith('skill:')) el.innerHTML = skillPanel(v.slice(6));
+  if (v === 'skills') el.innerHTML = masterSkillsPanel();
+  else if (v.startsWith('skill:')) el.innerHTML = skillPanel(v.slice(6));
   else if (v === 'journal') el.innerHTML = journalPanel();
   else if (v === 'rifts') el.innerHTML = riftsPanel();
   else if (v === 'abilities') el.innerHTML = abilitiesPanel();
@@ -243,7 +282,15 @@ export function renderView() {
   else if (v === 'visit') el.innerHTML = visitPanel();
   else if (v === 'leaderboard') el.innerHTML = leaderboardPanel();
   else if (v === 'settings') el.innerHTML = settingsPanel();
+  else if (v === 'character') el.innerHTML = `<div class="rb-hero-workbench"><section class="rb-hero-stats" aria-label="Character statistics">${characterPanel()}</section><section class="rb-hero-loadout" aria-label="Equipment and enchanting">${equipmentPanel()}</section><section class="rb-hero-bag" aria-label="Inventory">${inventoryPanel()}</section></div>`;
   else el.innerHTML = characterPanel();
+  el.dataset.realmView = v.split(':')[0];
+  // Preserve existing delegated actions while making legacy card controls
+  // operable by keyboard as well as pointer/touch.
+  for (const control of el.querySelectorAll('[data-act]:not(button):not(a):not(input):not(select)')) {
+    control.tabIndex = 0;
+    control.setAttribute('role', 'button');
+  }
   renderSidebar();
 
   renderDropFeed();
@@ -311,10 +358,20 @@ document.addEventListener('focusout', () => {
   }
 });
 
-export function setView(view) {
+const validView = view => HUBS.some(h => h.views.includes(view)) ||
+  (view.startsWith('skill:') && TRAINABLE_SKILLS.includes(view.slice(6)));
+export function setView(view, { historyEntry = true } = {}) {
+  if (typeof view !== 'string' || !validView(view)) return;
+  const changed = ui.view !== view;
   ui.view = view;
+  if (historyEntry && location.hash !== '#' + view) history.pushState(null, '', '#' + view);
   if (view === 'codex') markRead();
   renderView();
+  if (changed) {
+    const panel = document.getElementById('main-panel');
+    panel.scrollTop = 0;
+    panel.focus({ preventScroll: true });
+  }
   // Leaderboard data is fetched lazily whenever the panel is opened
   if (view === 'leaderboard' && cloud.status !== 'unavailable') {
     loadLeaderboard(lbState.board, renderView);
@@ -324,6 +381,7 @@ export function setView(view) {
 
 // ---------------- Topbar + per-tick dynamic updates ----------------
 function updateTopbar() {
+  setText('player-name', state.look?.name || 'Adventurer');
   document.getElementById('gold-display').textContent = fmt(state.gold);
   document.getElementById('shards-display').textContent = fmt(state.shards);
   document.getElementById('charlevel-display').textContent = 'Lv. ' + charLevel();
@@ -386,7 +444,10 @@ function updateDynamic() {
   const utimer = document.getElementById('unstable-timer');
   if (utimer) {
     const run = activeRun();
-    if (run) utimer.style.width = Math.max(0, (run.remaining / UNSTABLE.DURATION_MS) * 100) + '%';
+    if (run) {
+      utimer.style.width = Math.max(0, (run.remaining / UNSTABLE.DURATION_MS) * 100) + '%';
+      setText('unstable-time-left', `${Math.max(0, Math.ceil(run.remaining / 1000))}s left`);
+    }
   }
 
   // the excavation bar
@@ -448,9 +509,13 @@ function spawnSplat(targetId, text, color) {
 // ---------------- Modals (with a queue for story beats) ----------------
 const modalQueue = [];
 
+let modalReturnFocus = null;
 export function showModal(html) {
-  document.getElementById('modal-window').innerHTML = html;
+  if (document.getElementById('modal-overlay').classList.contains('hidden')) modalReturnFocus = document.activeElement;
+  const dialog = document.getElementById('modal-window');
+  dialog.innerHTML = html;
   document.getElementById('modal-overlay').classList.remove('hidden');
+  (dialog.querySelector('button:not(:disabled),input,select,textarea') || dialog).focus();
 }
 
 export function queueModal(html) {
@@ -464,6 +529,9 @@ export function closeModal() {
     showModal(modalQueue.shift());
   } else {
     document.getElementById('modal-overlay').classList.add('hidden');
+    if (modalReturnFocus?.isConnected) modalReturnFocus.focus({ preventScroll: true });
+    else document.getElementById('main-panel').focus({ preventScroll: true });
+    modalReturnFocus = null;
   }
 }
 
@@ -486,7 +554,7 @@ function showItemMenu(itemId) {
   if (!item || qty <= 0) { closeModal(); return; }
   showModal(`
     <div class="modal-tag">◈ ITEM ◈</div>
-    <div class="modal-title"><span class="rarity-${item.rarity}">${item.icon} ${item.name}</span></div>
+    <div class="modal-title"><span class="rarity-${item.rarity}">${itemIcon(item)} ${item.name}</span></div>
     <div class="modal-body" style="text-align:center">
       <p>Owned: <b>${fmt(qty)}</b> · Sells for <span class="cost">🪙 ${fmt(item.sell)}</span> each</p>
       ${item.heal ? `<p>🍖 Heals <b>${item.heal}</b> HP when set as combat food.</p>` : ''}
@@ -548,7 +616,19 @@ function showAscendConfirm() {
 function handleAction(target) {
   const act = target.dataset.act;
   switch (act) {
-    case 'nav': setView(target.dataset.view); break;
+    case 'nav':
+      if (target.dataset.zone && ZONES.some(z => z.id === target.dataset.zone)) ui.selectedZone = target.dataset.zone;
+      setView(target.dataset.view);
+      break;
+    case 'codex-link': {
+      const entry = getEntry(target.dataset.entry);
+      if (entry && codexState().seen[entry.id]) {
+        codexUI.cat = entry.cat;
+        codexUI.open = entry.id;
+        setView('codex');
+      }
+      break;
+    }
     case 'start-action': startSkillAction(target.dataset.skill, target.dataset.action); break;
     case 'stop-activity': stopActivity(); break;
     case 'select-zone': ui.selectedZone = target.dataset.zone; renderView(); break;
@@ -846,6 +926,30 @@ export function initRenderer() {
   setCloudUIHooks({ queueModal, popup, renderView });
   setCodexUIHooks({ queueModal, popup });
   setEncounterUIHooks({ queueModal, popup });
+  const fromLocation = () => {
+    const view = location.hash.slice(1) || 'town';
+    if (validView(view) && ui.view !== view) setView(view, { historyEntry: false });
+  };
+  window.addEventListener('popstate', fromLocation);
+  window.addEventListener('hashchange', fromLocation);
+  if (validView(location.hash.slice(1))) ui.view = location.hash.slice(1);
+
+  document.addEventListener('keydown', e => {
+    const modalOpen = !document.getElementById('modal-overlay').classList.contains('hidden');
+    if (e.key === 'Tab' && modalOpen) {
+      const controls = [...document.getElementById('modal-window').querySelectorAll('button:not(:disabled),input,select,textarea,a[href],[tabindex="0"]')];
+      const first = controls[0], last = controls.at(-1);
+      if (first && ((!e.shiftKey && (document.activeElement === last || !controls.includes(document.activeElement))) || (e.shiftKey && (document.activeElement === first || !controls.includes(document.activeElement))))) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    } else if (e.key === 'Escape' && modalOpen) {
+      closeModal();
+    } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
 
   document.addEventListener('click', e => {
     const target = e.target.closest('[data-act]');
@@ -863,7 +967,7 @@ export function initRenderer() {
   let actionRefresh = 0;
   on('action-done', () => {
     const v = ui.view;
-    if (v !== 'inventory' && !v.startsWith('skill:')) return;
+    if (v !== 'inventory' && v !== 'character' && v !== 'skills' && !v.startsWith('skill:')) return;
     const now = performance.now();
     if (now - actionRefresh < 1500) return;
     actionRefresh = now;

@@ -1,3 +1,4 @@
+import { art, itemIcon, itemDescription, slotArt, escapeHtml, monsterIcon, zoneArt, locationScene, abilityIcon } from './realm-art.js';
 // ============================================================
 // PANEL BUILDERS — return HTML strings for each view
 // ============================================================
@@ -63,6 +64,17 @@ function xpBarBlock(skillId) {
 }
 
 // ---------------- Skill panel ----------------
+export function masterSkillsPanel() {
+  return `<header class="rb-ledger-heading">${art('navigation', 'codex')}<div><div class="rb-eyebrow">The crafts of Hearthwick</div><h1>Master Skills Ledger</h1><p>Every trade, one living record. Total skill level ${totalSkillLevel()}.</p></div></header>
+    <div class="rb-skill-ledger">${TRAINABLE_SKILLS.map(id => {
+      const xp = state.skills[id].xp;
+      const held = levelForXp(xp) > levelCap();
+      const pct = held ? 100 : levelProgress(xp) * 100;
+      const working = state.activity?.type === 'skill' && state.activity.skillId === id;
+      return `<button class="rb-ledger-entry ${working ? 'working' : ''}" data-act="nav" data-view="skill:${id}">${art('skills', id)}<span><strong>${SKILLS[id].name}</strong><small>Level ${skillLevel(id)} / ${levelCap()} · ${working ? 'Training' : SKILLS[id].kind}</small><span class="xp-bar-outer"><span class="xp-bar-inner" style="display:block;width:${pct}%"></span></span><small>${fmtInt(xp)} XP${held ? ' · Banked at ceiling' : ''}</small></span></button>`;
+    }).join('')}</div><nav class="rb-progression-links" aria-label="Progression"><button class="btn" data-act="nav" data-view="class">${art('skills', 'talents')} Path & Talents</button><button class="btn" data-act="nav" data-view="ascension">${art('skills', 'ascension')} Ascension</button><button class="btn" data-act="nav" data-view="pets">${art('skills', 'beastmaster-path')} Menagerie</button></nav>`;
+}
+
 export function skillPanel(skillId) {
   const skill = SKILLS[skillId];
   const lvl = skillLevel(skillId);
@@ -79,13 +91,13 @@ export function skillPanel(skillId) {
     // (skill actions below)
     const outputs = Object.entries(a.output).map(([id, q]) => {
       const item = getItem(id);
-      return `${item.icon} ${q > 1 ? q + '× ' : ''}${item.name}`;
+      return `${itemIcon(item)} ${q > 1 ? q + '× ' : ''}${item.name}`;
     }).join(', ');
     const inputs = a.input ? Object.entries(a.input).map(([id, q]) => {
       const item = getItem(id);
       const have = state.inventory[id] || 0;
       const ok = have >= q;
-      return `<span style="color:${ok ? 'var(--text-dim)' : 'var(--danger)'}">${item.icon} ${q} ${item.name} (${fmt(have)})</span>`;
+      return `<span style="color:${ok ? 'var(--text-dim)' : 'var(--danger)'}">${itemIcon(item)} ${q} ${item.name} (${fmt(have)})</span>`;
     }).join(' · ') : '';
 
     // Thieving prints its odds. A hidden risk that occasionally eats your
@@ -103,9 +115,10 @@ export function skillPanel(skillId) {
       </div>` : '';
 
     return `
-      <div class="card clickable ${unlocked ? '' : 'locked'} ${isActive ? 'active-card' : ''}"
+      <div class="card rb-resource-card clickable ${unlocked ? '' : 'locked'} ${isActive ? 'active-card' : ''}"
            ${unlocked ? `data-act="${isActive ? 'stop-activity' : 'start-action'}" data-skill="${skillId}" data-action="${a.id}"` : ''}>
-        <div class="card-title"><span class="card-icon">${a.icon}</span> ${a.name}</div>
+        <div class="rb-resource-illustration">${itemIcon(getItem(Object.keys(a.output)[0])) || a.icon}</div>
+        <div class="card-title">${a.name}</div>
         <div class="card-sub">${unlocked ? `${(time / 1000).toFixed(1)}s per action` : `<span class="lock-req">Requires Lv. ${a.level}</span>`}</div>
         ${inputs ? `<div class="card-sub">${inputs}</div>` : ''}
         ${riskLine}
@@ -124,7 +137,7 @@ export function skillPanel(skillId) {
 
   return `
     <div class="panel-header">
-      <div class="panel-title">${skill.icon} ${skill.name}</div>
+      <div class="panel-title">${art('skills', skillId)} ${skill.name}</div>
       <div class="panel-subtitle">${skill.kind === 'gathering' ? 'Gathering' : 'Artisan'} skill</div>
     </div>
     <div class="panel-desc">${skill.desc}</div>
@@ -139,10 +152,10 @@ export function skillPanel(skillId) {
       </div>
       ${xpBarBlock(skillId)}
     </div>
-    <div class="card-grid">${cards}</div>
-    <div class="section-title">⚒ Improvements</div>
+    <div class="rb-skill-workshop"><section aria-label="Skill actions"><div class="card-grid">${cards}</div></section><aside aria-label="Improvements and hirelings">
+    <div class="section-title">${art('skills', 'smithing')} Improvements & Hirelings</div>
     ${upgrades.map(shopRowUpgrade).join('')}
-    ${hireling ? shopRowHireling(hireling) : ''}
+    ${hireling ? shopRowHireling(hireling) : ''}</aside></div>
   `;
 }
 
@@ -156,6 +169,7 @@ function shopRowUpgrade(u) {
       <div class="shop-row-info">
         <div class="shop-row-title">${u.name}</div>
         <div class="shop-row-desc">${u.desc}</div>
+        <div class="rb-upgrade-track" aria-label="${lvl} of ${u.maxLevel} improvements"><span style="width:${Math.min(100, lvl / u.maxLevel * 100)}%"></span></div>
       </div>
       <div class="shop-row-level">${lvl}/${u.maxLevel}</div>
       ${maxed
@@ -307,7 +321,7 @@ export function combatPanel(ui) {
         <div class="combatant enemy-side" id="monster-box">
           <div class="combatant-name">${monster.name}${monster.boss ? ' 👑' : ''}</div>
           <div class="combatant-level">${monster.level ? `Lv. ${monster.level}` : (run ? `Rift-spawn · wave ${run.waves + 1}` : rift ? 'Rift-spawn' : '')}</div>
-          <div class="combatant-icon">${monster.icon}</div>
+          <div class="combatant-icon">${monsterIcon(monster)}</div>
           <div class="hp-bar-outer">
             <div class="hp-bar-inner" id="monster-hp-bar" style="width:${mhp / monster.hp * 100}%"></div>
             <div class="hp-bar-text" id="monster-hp-text">${Math.ceil(mhp)} / ${monster.hp}</div>
@@ -330,7 +344,7 @@ export function combatPanel(ui) {
     return `
       <div class="ability-chip ${s.ready ? 'ready' : ''}" ${s.slot.id === 'strike' && s.ready ? 'data-act="fire-ability"' : ''}
            title="${s.ability.name} — ${s.ability.desc}">
-        <span>${s.ability.icon}</span>
+        <span>${abilityIcon(s.ability)}</span>
         <span>${s.ability.name}</span>
         <span class="ability-cd"><span class="ability-cd-fill" style="width:${pct}%"></span></span>
         ${s.slot.id === 'strike' && s.ready ? '<span class="muted" style="font-size:10px">click</span>' : ''}
@@ -367,8 +381,8 @@ export function combatPanel(ui) {
       .join(' / ');
     const rolls = ROLLS_PER_PROFILE[m.lootProfile || 'trash'] || 1;
     return `
-      <div class="card clickable ${fighting ? 'active-card' : ''}" data-act="${fighting ? 'stop-combat' : 'fight'}" data-zone="${selectedZone.id}" data-monster="${m.id}">
-        <div class="card-title"><span class="card-icon">${m.icon}</span> ${m.name}${m.boss ? ' 👑' : ''}</div>
+      <div class="card rb-monster-card clickable ${fighting ? 'active-card' : ''}" data-act="${fighting ? 'stop-combat' : 'fight'}" data-zone="${selectedZone.id}" data-monster="${m.id}">
+        <div class="rb-monster-illustration">${monsterIcon(m)}</div><div class="card-title">${m.name}${m.boss ? ' 👑' : ''}</div>
         <div class="card-sub">Lv. ${m.level} · ${fmt(m.hp)} HP · 🛡 ${m.defense} def · hits up to ${m.maxHit}</div>
         <div class="card-sub">
           <span style="color:${hcColor}">🎯 you hit ${hc.toFixed(0)}%</span> ·
@@ -400,14 +414,12 @@ export function combatPanel(ui) {
 
   return `
     <div class="panel-header">
-      <div class="panel-title">⚔️ Combat</div>
+      <div class="panel-title">${art('navigation', 'combat')} Hunting Grounds</div>
       <div class="panel-subtitle">Combat Lv. ${cl}</div>
     </div>
     <div class="panel-desc">Choose a hunting ground. Your hero fights automatically — keep food equipped or the System will be writing your obituary.</div>
     ${statBar}
     ${abilBar ? `<div class="ability-bar">${abilBar}</div>` : ''}
-    <div class="section-title" style="margin:14px 0 6px">🎁 Recent drops</div>
-    <div class="drop-feed" id="drop-feed"></div>
     ${arena}
     <div class="combat-controls">
       ${styles}
@@ -416,7 +428,9 @@ export function combatPanel(ui) {
     </div>
     <div class="section-title">🗺 Hunting Grounds</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px">${zonePills}</div>
-    ${selectedZone ? `<div class="panel-desc">${selectedZone.desc}</div><div class="zone-monster-list">${monsterCards}</div>` : '<div class="muted">Select a zone above.</div>'}
+    ${selectedZone ? `${zoneArt[selectedZone.id] ? locationScene(zoneArt[selectedZone.id], selectedZone.name, 'Hunting grounds') : ''}<div class="panel-desc">${selectedZone.desc}</div><div class="zone-monster-list">${monsterCards}</div>` : '<div class="muted">Select a zone above.</div>'}
+    <div class="section-title" style="margin:14px 0 6px">🎁 Recent drops</div>
+    <div class="drop-feed" id="drop-feed"></div>
     <div class="section-title">⚒ Combat Improvements</div>
     ${UPGRADES.filter(u => u.skill === 'combat').map(shopRowUpgrade).join('')}
   `;
@@ -432,11 +446,11 @@ export function inventoryPanel() {
   const totalValue = entries.reduce((s, e) => s + e.item.sell * e.qty, 0);
 
   const slots = entries.map(e => `
-    <div class="inv-slot ${borderCls(e.item)}" data-act="item-menu" data-item="${e.item.id}" title="${e.item.name} — sells for ${fmt(e.item.sell)} each">
+    <button class="inv-slot ${borderCls(e.item)}" data-act="item-menu" data-item="${e.item.id}" title="${itemDescription(e.item, e.qty)}" aria-label="${itemDescription(e.item, e.qty)}">
       <div class="inv-qty">${fmt(e.qty)}</div>
-      <div class="inv-icon">${e.item.icon}</div>
+      <div class="inv-icon">${itemIcon(e.item)}</div>
       <div class="inv-name ${rarityCls(e.item)}">${e.item.name}</div>
-    </div>`).join('');
+    </button>`).join('');
 
   return `
     <div class="panel-header">
@@ -459,11 +473,11 @@ export function equipmentPanel() {
     const item = itemId ? getItem(itemId) : null;
     const ench = itemId ? (state.enchants?.[itemId] || 0) : 0;
     return `
-      <div class="equip-slot ${item ? borderCls(item) : ''}" ${item ? `data-act="unequip" data-slot="${slot}" title="Click to unequip"` : ''}>
+      <button class="equip-slot ${item ? borderCls(item) : 'empty'}" ${item ? `data-act="unequip" data-slot="${slot}" title="${itemDescription(item)} · Activate to unequip" aria-label="${itemDescription(item)} · Unequip"` : `disabled aria-label="Empty ${slot} slot"`}>
         <div class="slot-label">${slot}</div>
-        ${item ? `<div class="inv-icon">${item.icon}</div><div class="inv-name ${rarityCls(item)}">${item.name}${ench ? ` <b style="color:var(--shard)">+${ench}</b>` : ''}</div>`
-               : '<div class="muted" style="font-size:18px">—</div>'}
-      </div>`;
+        ${item ? `<div class="inv-icon">${itemIcon(item)}</div><div class="inv-name ${rarityCls(item)}">${item.name}${ench ? ` <b style="color:var(--shard)">+${ench}</b>` : ''}</div>`
+               : `<div class="rb-slot-silhouette">${slotArt[slot] ? art('gear', slotArt[slot]) : '◇'}</div><small>Empty</small>`}
+      </button>`;
   }).join('');
 
   // ---- Enchanting (equipped items only) ----
@@ -478,7 +492,7 @@ export function equipmentPanel() {
     const haveRunes = cost ? (state.inventory[cost.rune] || 0) : 0;
     return `
       <div class="shop-row">
-        <div style="font-size:20px">${item.icon}</div>
+        <div style="font-size:20px">${itemIcon(item)}</div>
         <div class="shop-row-info">
           <div class="shop-row-title ${rarityCls(item)}">${item.name} ${lvl ? `<b style="color:var(--shard)">+${lvl}</b>` : ''}</div>
           <div class="shop-row-desc">${maxed ? 'Fully enchanted — it hums when nobody is listening.'
@@ -497,7 +511,7 @@ export function equipmentPanel() {
 
   const equipList = equipables.length ? equipables.map(e => `
     <div class="shop-row">
-      <div style="font-size:20px">${e.item.icon}</div>
+      <div style="font-size:20px">${itemIcon(e.item)}</div>
       <div class="shop-row-info">
         <div class="shop-row-title ${rarityCls(e.item)}">${e.item.name} ${e.qty > 1 ? '×' + e.qty : ''}</div>
         <div class="shop-row-desc">${statLine(e.item.stats)} · ${e.item.slot}${e.item.stats?.str
@@ -565,7 +579,7 @@ export function characterPanel() {
   const st = state.stats;
   return `
     <div class="panel-header">
-      <div class="panel-title">📜 ${state.look?.name || 'Character Sheet'}</div>
+      <div class="panel-title">📜 ${escapeHtml(state.look?.name || 'Character Sheet')}</div>
       <div class="panel-subtitle">${currentClass() ? `${currentClass().icon} ${currentClass().name}` : 'No path chosen'}</div>
     </div>
     <div class="char-hero-row">
@@ -593,8 +607,7 @@ export function characterPanel() {
       <div class="stat-row"><span class="stat-name">DEF</span><span class="stat-value">${playerDefenseRating()}</span><span class="stat-desc">defense rating (${Math.round(damageReduction() * 100)}% damage reduction)</span></div>
       <div class="stat-row"><span class="stat-name">XP×</span><span class="stat-value">${xpMultiplier().toFixed(2)}</span><span class="stat-desc">global XP multiplier</span></div>
       <div class="stat-row"><span class="stat-name">🪙×</span><span class="stat-value">${goldMultiplier().toFixed(2)}</span><span class="stat-desc">global gold multiplier</span></div>
-      <div class="char-sheet-header" style="margin-top:18px"><span>SKILLS — TOTAL ${totalSkillLevel()}</span></div>
-      ${skillRows}
+      <details class="rb-skill-summary"><summary>Skills · total ${totalSkillLevel()}</summary>${skillRows}</details>
       <div class="char-sheet-header" style="margin-top:18px"><span>CHRONICLE</span></div>
       <div class="stat-row"><span class="stat-desc">Kills: <b>${fmtInt(st.kills)}</b> · Boss kills: <b>${fmtInt(st.bossKills)}</b> · Deaths: <b>${fmtInt(st.deaths)}</b> · Highest hit: <b>${st.highestDamage}</b></span></div>
       <div class="stat-row"><span class="stat-desc">Actions performed: <b>${fmtInt(st.actions)}</b> · Items sold: <b>${fmtInt(st.itemsSold)}</b> · Lifetime gold: <b>🪙 ${fmt(state.lifetimeGold)}</b></span></div>
@@ -693,7 +706,7 @@ export function ascensionPanel() {
       : 'The System calls this "a fresh start with benefits." It seems eager. Almost hungry.';
 
   return `
-    <div class="panel-header"><div class="panel-title">💠 Ascension</div></div>
+    <div class="panel-header"><div class="panel-title">${art('skills', 'ascension')} Ascension</div></div>
     <div class="panel-desc">Offer your progress back to the System and be reborn stronger. Skills, gold, items, gear, upgrades and hirelings reset — Fate Shards and Perks are forever. Each shard grants a permanent +2% XP and +2% gold.<br><i style="color:var(--sys-blue)">${cycleNote}</i></div>
     <div class="ascend-hero">
       <div class="muted" style="letter-spacing:2px">ASCENDING NOW YIELDS</div>
@@ -713,7 +726,7 @@ export function ascensionPanel() {
     <div class="section-title">💠 What you keep</div>
     <div class="muted" style="margin-bottom:12px">
       Ascension is a reset, not a deletion. Everything on the left comes with you — including,
-      in full, every talent point and rank in every class tree you have ever touched.
+      every earned Mastery. Talent points and ranks reset; the list below reflects the actual reset rules.
     </div>
     ${persistenceBlock({ compact: true })}
 
@@ -751,7 +764,7 @@ function larderBlock() {
         return `
         <button class="food-chip ${item.effects ? 'liked' : ''}" data-act="eat" data-item="${id}"
                 ${usable ? '' : 'disabled'} title="${usable ? '' : canEat(id).why}">
-          <span style="font-size:19px">${item.icon}</span>
+          <span style="font-size:19px">${itemIcon(item)}</span>
           <span>${item.name}</span>
           <b>×${fmt(qty)}</b>
           <span class="food-bond">${item.heal ? '+' + item.heal : ''}${

@@ -475,9 +475,6 @@ export function wastesPanel() {
       somebody threw away, the sky scrolls, and everything you own out here is — administratively
       speaking — unlicensed.
     </div>
-    ${bossBlock()}
-    ${ledgerBlock()}
-    ${repoBlock()}
-    ${deepBlock()}
-    ${salvageBlock()}`;
+    <div class="rb-wastes-layout"><section aria-label="The Vigil and the Descent">${bossBlock()}${deepBlock()}</section>
+    <aside aria-label="Ledger, claims and salvage">${ledgerBlock()}${repoBlock()}${salvageBlock()}</aside></div>`;
 }

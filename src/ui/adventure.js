@@ -1,3 +1,4 @@
+import { locationScene } from './realm-art.js';
 // ============================================================
 // THE ROAD — Adventure's panel
 //
@@ -45,12 +46,13 @@ export function adventurePanel() {
 
   const header = `
     <div class="panel-header">
-      <div class="panel-title">🧭 The Road</div>
+      <div class="panel-title">The Road</div>
       <div class="panel-subtitle">${v.travelling ? 'Under way' : 'Not currently out'}</div>
     </div>`;
 
+  const scene = locationScene('the-road', 'Beyond Hearthwick', v.travelling ? 'Under way' : 'The road is waiting');
   if (v.open) {
-    return header + vignette(v.open);
+    return header + scene + vignette(v.open);
   }
 
   const wandererNote = cls?.id === 'wanderer'
@@ -59,7 +61,7 @@ export function adventurePanel() {
            v.luck > 0 ? `, ${Math.round(v.luck * 100)}% kinder` : ''}</div>`
     : '';
 
-  return header + `
+  return header + scene + `
     <div class="panel-desc">
       Set out and keep walking. There is nothing to click and nothing to optimise: every
       half-minute or so something happens, and when it does you answer it. What you answer

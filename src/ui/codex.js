@@ -5,6 +5,9 @@ import { state } from '../core/state.js';
 import { CODEX, CATEGORY_LIST, CATEGORIES, getEntry } from '../data/codex.js';
 import { codex, entryText, hiddenDepth, progress } from '../systems/codex.js';
 import { fmtDuration } from '../core/format.js';
+import { art, monsterIcon } from './realm-art.js';
+import { ZONES } from '../data/monsters.js';
+import { SKILLS } from '../data/skills.js';
 
 export const codexUI = { cat: 'world', open: null };
 
@@ -37,11 +40,14 @@ function entryCard(entry, found) {
   const open = codexUI.open === entry.id;
   const depth = hiddenDepth(entry);
   const parts = entryText(entry);
+  const monster = entry.when?.killsOf ? ZONES.flatMap(z => z.monsters).find(m => m.id === entry.when.killsOf.id) : null;
   return `
-    <div class="codex-card ${open ? 'open' : ''}" data-act="codex-open" data-entry="${entry.id}">
-      <div class="codex-card-title">${cat?.icon || '📖'} ${entry.title}
+    <article class="codex-card ${open ? 'open' : ''}">
+      <button class="codex-entry-toggle" data-act="codex-open" data-entry="${entry.id}" aria-expanded="${open}">
+      <div class="codex-card-title">${monster ? monsterIcon(monster) : art('navigation', 'codex')} ${entry.title}
         ${parts.length > 1 ? `<span class="pill" title="This entry has grown since you first found it">+${parts.length - 1} more</span>` : ''}
       </div>
+      </button>
       ${open ? `
         <div class="codex-body">
           ${parts.map((p, i) => `
@@ -50,9 +56,11 @@ function entryCard(entry, found) {
               <p>${p}</p>
             </div>`).join('')}
           ${depth > 0 ? `<div class="codex-more">There is more here. Ascend again and re-read it.</div>` : ''}
+          ${entry.when?.skill && SKILLS[entry.when.skill.id] ? `<button class="btn btn-sm" data-act="nav" data-view="skill:${entry.when.skill.id}">Train ${SKILLS[entry.when.skill.id].name}</button>` : ''}
+          ${monster ? `<button class="btn btn-sm" data-act="nav" data-view="combat" data-zone="${ZONES.find(z => z.monsters.some(m => m.id === monster.id)).id}">Visit hunting grounds</button>` : ''}
         </div>`
         : `<div class="card-sub">${stripTags(parts[parts.length - 1]).slice(0, 110)}…</div>`}
-    </div>`;
+    </article>`;
 }
 
 function stripTags(html) {
@@ -78,7 +86,7 @@ export function codexPanel() {
   const cycles = state.ascensions || 0;
   return `
     <div class="panel-header">
-      <div class="panel-title">📖 The Codex</div>
+      <div class="panel-title">${art('navigation', 'codex')} The Codex</div>
       <div class="panel-subtitle">${p.found} of ${p.total} discovered${cycles > 0 ? ` · Cycle ${cycles + 1}` : ''}</div>
     </div>
     <div class="panel-desc">

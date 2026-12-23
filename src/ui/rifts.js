@@ -1,3 +1,4 @@
+import { art, itemIcon, locationScene } from './realm-art.js';
 // ============================================================
 // RIFTS PANEL — dungeon selection + run status
 // ============================================================
@@ -18,7 +19,7 @@ function unstableBlock() {
     return `
       <div class="card unstable-card" style="border-color:var(--danger);margin-bottom:18px">
         <div class="card-title"><span class="card-icon">🌋</span> INCURSION IN PROGRESS
-          <span class="pill" style="color:var(--danger);border-color:var(--danger)">${secs}s left</span></div>
+          <span class="pill" style="color:var(--danger);border-color:var(--danger)"><span id="unstable-time-left">${secs}s left</span></span></div>
         <div class="card-sub">Seal the tear by clearing ${UNSTABLE.SEAL_WAVES} waves. If the clock beats you, whatever is left comes through.</div>
         <div class="muted" style="margin-top:8px">Waves sealed: <b>${run.waves} / ${UNSTABLE.SEAL_WAVES}</b></div>
         <div class="action-bar-outer"><div class="action-bar-inner" style="width:${pct}%;background:linear-gradient(90deg,#2e9e55,var(--xp))"></div></div>
@@ -64,14 +65,14 @@ export function riftsPanel() {
     const running = inRift && c.dungeonId === d.id;
     const clears = state.stats.dungeonClears?.[d.id] || 0;
     const runeList = Object.keys(d.rewards.runes || {})
-      .map(id => `${getItem(id)?.icon} ${getItem(id)?.name}`).join(' · ');
+      .map(id => `${itemIcon(getItem(id))} ${getItem(id)?.name}`).join(' · ');
     const uniqueList = (d.rewards.uniques || [])
-      .map(u => `<span class="rarity-${getItem(u.item)?.rarity}">${getItem(u.item)?.icon} ${getItem(u.item)?.name}</span>`)
+      .map(u => `<span class="rarity-${getItem(u.item)?.rarity}">${itemIcon(getItem(u.item))} ${getItem(u.item)?.name}</span>`)
       .join(' · ');
 
     return `
       <div class="card ${unlocked ? '' : 'locked'} ${running ? 'active-card' : ''}" style="margin-bottom:14px">
-        <div class="card-title"><span class="card-icon">${d.icon}</span> ${d.name}
+        <div class="rb-rift-illustration">${art('locations', 'mystic-rift')}</div><div class="card-title"> ${d.name}
           ${clears > 0 ? `<span class="pill">cleared ×${fmt(clears)}</span>` : ''}
           ${running ? `<span class="pill" style="color:var(--xp);border-color:var(--xp)">WAVE ${(c.wave || 0) + 1}/${totalWaves(d)}</span>` : ''}
         </div>
@@ -90,13 +91,13 @@ export function riftsPanel() {
 
   return `
     <div class="panel-header">
-      <div class="panel-title">🌀 Rifts</div>
+      <div class="panel-title">${art('rewards', 'rift-conqueror')} Mystic Rifts</div>
       <div class="panel-subtitle">Combat Lv. ${cl} · ${fmt(state.stats.dungeonRuns || 0)} total clears</div>
     </div>
     <div class="panel-desc">Seams in the world where the loop wears thin. Fight through every wave and the thing at the bottom —
     the chest at the end holds <b>runes</b>, the only fuel for enchanting gear. Death ends the run and keeps the chest.
     Runs auto-repeat until you leave. Bring food.</div>
     ${unstableBlock()}
-    ${cards}
+    <div class="rb-rift-grid">${cards}</div>
   `;
 }

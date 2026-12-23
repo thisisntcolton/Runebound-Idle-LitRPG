@@ -1,0 +1,421 @@
+/* RB-ART-001: scoped Runebound presentation layer. Existing game selectors and
+   view IDs remain the source of truth for mechanics and save compatibility. */
+.rb-theme {
+  --rb-stone:#4a4945;--rb-stone-light:#6e6c66;--rb-stone-shadow:#2a2926;
+  --rb-parchment:#e8dcbf;--rb-parchment-aged:#d5c39c;--rb-wood:#5c432c;
+  --rb-wood-groove:#3d2b1b;--rb-gold:#c99a3b;--rb-ink:#1f1a14;
+  --bg-deep:#24201c;--bg-panel:#39332b;--bg-panel-2:#514536;
+  --bg-card:#e8dcbf;--bg-card-hover:#f4ecdb;--border:#8c7044;
+  --border-bright:#c99a3b;--sys-blue:#d9ac5d;--sys-glow:rgba(201,154,59,.2);
+  --gold:#efc36c;--shard:#a6d5d4;--text:#f5ead4;--text-dim:#ded0b4;
+  --text-faint:#baa983;--xp:#66bd72;--danger:#ee8277;
+  --font-ui:system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:#24201c;color:var(--text);
+}
+.rb-theme #app {max-width:1440px;margin:auto;border-inline:3px ridge var(--rb-stone-light);box-shadow:0 0 60px #090806}
+.rb-theme #topbar {flex-wrap:wrap;gap:12px;background:linear-gradient(135deg,#55514a,#302c27);border-bottom:3px ridge var(--rb-gold);padding:9px 16px}
+.rb-theme .game-title {font-family:Georgia,serif;letter-spacing:.13em;color:#f5d58c;background:none;-webkit-text-fill-color:currentColor;text-shadow:1px 2px #241a0c;font-size:clamp(19px,2.2vw,29px)}
+.rb-theme .game-title::before {content:'';display:inline-block;width:37px;height:37px;vertical-align:middle;margin-right:8px;background:url('/assets/runebound/runtime/rewards/runebound-emblem.png') center/contain no-repeat}
+.rb-theme .topbar-left a {color:var(--text);padding:6px 9px;border:1px solid var(--rb-gold);text-decoration:none}
+.rb-theme #hub-nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px;background:linear-gradient(#694a2f,#3d2b1b);border-bottom:3px ridge #ab7c3a;flex-shrink:0}
+.rb-theme .hub-tab {display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;padding:5px 7px;border:2px outset #6e6c66;background:linear-gradient(#5d5c56,#393832);color:#f5ead4;font:700 clamp(11px,1.15vw,15px) Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
+.rb-theme .hub-tab img {width:28px;height:28px;object-fit:contain;flex:none}
+.rb-theme .hub-tab:hover {filter:brightness(1.2)}
+.rb-theme .hub-tab:active {transform:translateY(1px);border-style:inset}
+.rb-theme .hub-tab.active {border-color:var(--rb-gold);background:linear-gradient(#806040,#47331f);color:#ffe4a0}
+.rb-theme #sidebar {width:210px;background:linear-gradient(90deg,#3c2d20,#5c432c);border-right:4px ridge #947046;padding:14px 8px 80px}
+.rb-theme .context-title {font:700 18px Georgia,serif;color:#f4d388;padding:8px 9px 13px;border-bottom:1px solid #a87a3e;margin-bottom:8px}
+.rb-theme .nav-item {border:1px solid #7d5a36;border-radius:2px;min-height:42px;background:linear-gradient(#604a32,#473520);color:#f5ead4}
+.rb-theme .nav-item:hover {background:#715338;color:#fff}
+.rb-theme .nav-item.active {background:#8b6840;box-shadow:inset 3px 0 #e2b968;color:#fff}
+.rb-theme .nav-level {color:#efc878}
+.rb-theme #main-panel {background:linear-gradient(rgba(30,26,19,.84),rgba(30,26,19,.88)),url('/assets/runebound/runtime/textures/slate-texture.png') center/cover;padding:22px clamp(12px,2vw,30px) 250px}
+.rb-theme .panel-title,.rb-theme .section-title {font-family:Georgia,'Times New Roman',serif;color:#f4d58f;text-shadow:1px 2px #23180b}
+.rb-theme :is(.card,.skill-header,.shop-row,.stat-points-banner,.way-onward,.modal-note,.encounter-card) {border-radius:2px;border-color:#aa864a;box-shadow:inset 0 0 0 2px rgba(65,46,24,.22);background-color:var(--rb-parchment);color:var(--rb-ink)}
+.rb-theme :is(.card,.skill-header,.shop-row,.stat-points-banner,.way-onward,.modal-note,.encounter-card) :is(.muted,.card-sub,.panel-subtitle) {color:#5f503e}
+.rb-theme .card:hover {background-color:#f1e7d1}
+.rb-theme .btn {border-radius:2px;border:2px outset #ba8a47;background:linear-gradient(#805a34,#53391f);color:#fff0cf;min-height:38px;box-shadow:0 2px 2px #1d150c}
+.rb-theme .btn:hover:not(:disabled) {filter:brightness(1.14)}
+.rb-theme .btn:active:not(:disabled) {transform:translateY(1px);border-style:inset;box-shadow:none}
+.rb-theme button:disabled {filter:grayscale(.7);opacity:.55}
+.rb-theme :is(button,a,input,select,[tabindex]):focus-visible {outline:3px solid #f4dc96;outline-offset:2px}
+.rb-theme .town-map-wrap {border:5px ridge #b18b52;border-radius:2px;background:#1b3324}
+.rb-theme .town-map-wrap::before {content:'';display:block;aspect-ratio:16/5;background:url('/assets/runebound/runtime/locations/hearthwick-town-map.png') center/cover no-repeat;border-bottom:3px ridge #b18b52}
+.rb-theme .rb-skill-ledger {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.rb-theme .rb-ledger-entry {display:flex;align-items:center;gap:12px;text-align:left;padding:12px;min-height:90px;background:#e8dcbf;color:#1f1a14;border:4px ridge #a88652}
+.rb-theme .rb-ledger-entry:hover {background:#f4ecdb}
+.rb-theme .rb-ledger-entry img {width:56px;height:56px;object-fit:contain}
+.rb-theme .rb-ledger-entry span {display:grid;gap:4px}
+.rb-theme .rb-ledger-entry strong {font:700 17px Georgia,serif}
+.rb-theme .rb-ledger-entry small {color:#5b4b36}
+.rb-theme #system-log {border-color:#b18b52;background:#403322}
+@media(max-width:860px) {
+  .rb-theme #sidebar {width:180px}
+  .rb-theme .nav-label,.rb-theme .nav-level,.rb-theme .context-title {display:block}
+  .rb-theme .rb-skill-ledger {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+  .rb-theme #app {height:100dvh}
+  .rb-theme #topbar {padding:5px 9px;gap:6px}
+  .rb-theme .topbar-sub,.rb-theme .build-stamp {display:none}
+  .rb-theme #hub-nav {gap:1px;padding:3px}
+  .rb-theme .hub-tab {flex-direction:column;gap:0;min-height:50px;padding:2px 0;font-size:9px;letter-spacing:0}
+  .rb-theme .hub-tab img {width:23px;height:23px}
+  .rb-theme #layout {display:flex;flex-direction:column;overflow:hidden}
+  .rb-theme #sidebar {width:100%;min-height:49px;max-height:106px;display:flex;overflow-x:auto;overflow-y:hidden;gap:4px;padding:3px 5px;border-right:0;border-bottom:3px ridge #947046;flex:none}
+  .rb-theme .context-title {display:none}
+  .rb-theme #sidebar .nav-item {width:auto;flex:none;white-space:nowrap;min-height:42px;padding:5px 8px;font-size:12px}
+  .rb-theme .nav-item .nav-icon {font-size:15px;width:auto}
+  .rb-theme .nav-item .nav-label {display:block}
+  .rb-theme .nav-item .nav-level {display:none}
+  .rb-theme #main-panel {padding:12px 10px 250px}
+  .rb-theme .rb-skill-ledger {grid-template-columns:1fr 1fr;gap:6px}
+  .rb-theme .rb-ledger-entry {min-height:70px;padding:5px;gap:4px}
+  .rb-theme .rb-ledger-entry img {width:36px;height:36px}
+  .rb-theme .rb-ledger-entry strong {font-size:12px}
+}
+@media(max-width:360px) {.rb-theme .hub-tab {font-size:8px}.rb-theme .rb-skill-ledger {grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce) {.rb-theme * {animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* RB-UI-002 — shared illustrated components and Town composition. */
+.rb-theme .rb-art {width:52px;height:52px;object-fit:contain;vertical-align:middle}
+.rb-theme .town-map-wrap {border:0;background:none}
+.rb-theme .town-map-wrap::before {display:none}
+.rb-theme .rb-town-diorama {position:relative;border:6px ridge #967247;box-shadow:0 5px 18px #100e0b}
+.rb-theme .rb-town-diorama>img {display:block;width:100%;height:auto}
+.rb-theme .rb-map-door {position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:6px 12px;background:#35281fe8;border:2px ridge #e0b469;color:#fff1ce;font:700 clamp(10px,1.2vw,15px) Georgia,serif;box-shadow:0 3px 9px #18130b}
+.rb-theme .rb-map-door:hover {background:#674c2d;outline:2px solid #f1d68f}
+.rb-theme .rb-location-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 24px}
+.rb-theme .rb-location-link {display:grid;gap:4px;text-align:left;padding:10px}
+.rb-theme .rb-location-link small {font-size:11px;font-weight:400;color:#e4d1ae}
+.rb-theme .rb-parcel-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rb-theme .rb-parcel {display:grid;gap:6px;padding:10px;background:linear-gradient(#675238,#3c2e1e);color:#f5ead4;border:3px ridge #a07a43;text-align:left;min-width:0}
+.rb-theme .rb-parcel.selected {outline:2px solid #f2d492;background:#70552f}
+.rb-theme .rb-parcel svg {width:100%;height:100px}
+.rb-theme .rb-parcel small {color:#dfd1b8}
+.rb-theme .rb-place-intro {display:flex;align-items:center;gap:18px;padding:18px;margin-bottom:22px;border:3px ridge #b68b48;background:linear-gradient(110deg,#6a5031,#32281e);box-shadow:0 5px 12px #15110b}
+.rb-theme .rb-place-intro>div:nth-child(2) {flex:1;min-width:0}
+.rb-theme .rb-place-emblem .rb-art {width:86px;height:86px}
+.rb-theme .rb-place-intro h1 {font:700 clamp(23px,3vw,35px) Georgia,serif;color:#f8df9f;margin:4px 0 8px}
+.rb-theme .rb-place-intro p {font:15px/1.6 Georgia,serif;color:#eee1c7;max-width:650px;margin:0}
+.rb-theme .rb-eyebrow {font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#d4b578}
+.rb-theme .rb-room-scene {padding:18px;background:linear-gradient(#34271ad9,#34271a66),url('/assets/runebound/runtime/textures/walnut-texture.png') center/cover;border:5px ridge #9b7141;margin-bottom:24px}
+.rb-theme .home-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.rb-theme .home-slot {min-width:0;min-height:165px;background:#e8dcbf;border:3px ridge #bc9a5d;border-radius:2px;color:#1f1a14}
+.rb-theme .home-slot .muted {color:#66543e}
+.rb-theme .home-slot.empty {background:#261c15b3;color:#dfd0b2;border:2px dashed #ad8850;justify-content:center}
+.rb-theme .home-slot.empty .muted {color:#dfd0b2}
+.rb-theme .rb-empty-slot {font:40px Georgia,serif;color:#b3925b}
+.rb-theme .home-slot .rb-art {width:76px;height:76px}
+.rb-theme .person-card,.rb-theme .where-row,.rb-theme .expedition-out,.rb-theme .set-banner,.rb-theme .pet-explainer {border:2px ridge #a88652;border-radius:2px;background:#e8dcbf;color:#1f1a14}
+.rb-theme :is(.person-card,.where-row,.expedition-out,.set-banner,.pet-explainer) .muted {color:#65523b}
+.rb-theme .person-head {background:#cfb98f}
+.rb-theme .person-line {font:16px/1.6 Georgia,serif;padding:14px;border-left:3px solid #a17a37}
+.rb-theme .where-row {padding:12px;flex-wrap:wrap;gap:10px}
+.rb-theme :is(.card-grid,.zone-monster-list) {grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.rb-theme .card {padding:18px;border-width:3px;border-style:ridge}
+.rb-theme .card-title {color:#352516;font-family:Georgia,serif;font-size:17px}
+.rb-theme .card-sub {line-height:1.6}
+.rb-theme .card :is(.cost,.yield-gold) {color:#75500e}
+.rb-theme .card .yield-xp {color:#275d31}
+.rb-theme button,.rb-theme select {min-height:44px}
+@media(max-width:768px) {
+  .rb-theme .rb-place-intro {flex-wrap:wrap;gap:10px;padding:12px}
+  .rb-theme .rb-place-emblem .rb-art {width:54px;height:54px}
+  .rb-theme .rb-place-intro>.btn {width:100%}
+  .rb-theme .rb-location-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rb-theme .rb-parcel-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .rb-theme .home-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rb-theme .rb-map-door {padding:3px 6px;min-height:44px;font-size:10px}
+  .rb-theme .rb-room-scene {padding:8px}
+}
+@media(max-width:360px) {.rb-theme .rb-map-door {font-size:9px;padding:2px 3px}.rb-theme .rb-parcel {padding:6px;font-size:12px}}
+.rb-theme :is(.pet-banner,.pet-detail,.pet-tile,.egg-slot,.breed-preview) {background:#e8dcbf;color:#1f1a14;border:3px ridge #a98a54;border-radius:2px}
+.rb-theme :is(.pet-banner,.pet-detail,.pet-tile,.egg-slot,.breed-preview) .muted {color:#65523b}
+.rb-theme .egg-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:12px}
+.rb-theme .egg-slot {padding:18px;min-height:185px;box-shadow:inset 0 0 18px #a4885733}
+.rb-theme .egg-slot .rb-art {width:88px;height:88px}
+.rb-theme .pet-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}
+.rb-theme .pet-tile {min-height:210px;padding:16px}
+.rb-theme .pet-tile.is-active {border-color:#55734b;box-shadow:inset 0 0 0 2px #55734b}
+.rb-theme .pet-banner {padding:20px;background:linear-gradient(110deg,#dbc79e,#f0e5ce)}
+.rb-theme .pet-detail {padding:20px}
+.rb-theme .food-chip {border-radius:2px;border:2px ridge #947044;min-height:44px;background:#58402a;color:#f5ead4;max-width:100%;white-space:normal}
+.rb-theme .food-chip .rb-art {width:35px;height:35px}
+.rb-theme .pet-effect {color:#295a33;background:#d6dec1;border-color:#6a8558}
+.rb-theme .care-bar {background:#b9a27a;border:1px solid #79623d}
+.rb-theme .pet-explainer {padding:16px;line-height:1.7;margin-block:14px}
+/* Hero workbench: real statistics beside loadout, inventory directly below. */
+.rb-theme .rb-hero-workbench {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.rb-theme .rb-hero-workbench>section {min-width:0}
+.rb-theme .rb-hero-bag {grid-column:1/-1;border-top:3px ridge #a98546;padding-top:22px}
+.rb-theme .char-sheet {background:linear-gradient(#f0e5ceee,#e0cea6ee),url('/assets/runebound/runtime/textures/parchment-texture.png') center/cover;color:#292116;border:4px ridge #b99657;border-radius:2px;box-shadow:0 5px 14px #17120d;padding:18px;max-width:none}
+.rb-theme .char-sheet-header {color:#694717;font:700 12px Georgia,serif;letter-spacing:.05em;gap:12px}
+.rb-theme .char-sheet .muted,.rb-theme .stat-desc {color:#665239}
+.rb-theme .stat-row {font:13px/1.5 var(--font-ui);border-bottom:1px solid #b49b704d;gap:8px;flex-wrap:wrap}
+.rb-theme .stat-value {color:#352415;font-variant-numeric:tabular-nums;min-width:42px}
+.rb-theme .stat-name {color:#76552a;min-width:40px}
+.rb-theme .stat-desc {flex:1;min-width:100px;overflow-wrap:anywhere}
+.rb-theme .rb-skill-summary {margin-top:18px;border:1px solid #ad8c51;padding:10px}
+.rb-theme summary {cursor:pointer;font-weight:700;min-height:28px}
+.rb-theme .char-hero-row {border:3px ridge #977447;padding:14px;background:#443221;gap:14px}
+.rb-theme .char-hero-art {border:2px ridge #b6975e;background:#232a20;flex:none}
+.rb-theme .equip-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.rb-theme .equip-slots {grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.rb-theme .equip-slot {background:#332d24 url('/assets/runebound/runtime/controls/slot-stone.png') center/100% 100%;border:3px ridge #a88c56;border-radius:2px;color:#f5ead4;min-height:140px;min-width:0;padding:12px;gap:6px}
+.rb-theme .equip-slot .slot-label {color:#f0d39c;font-size:11px}
+.rb-theme .equip-slot.empty {opacity:1;filter:none;cursor:default}
+.rb-theme .rb-slot-silhouette {opacity:.24;filter:grayscale(1)}
+.rb-theme .equip-slot .inv-name {font-size:12px;color:#f5dfb0;white-space:normal}
+.rb-theme .gear-stats-box {min-width:0}
+.rb-theme .inv-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.rb-theme .inv-slot {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:122px;background:#e8dcbf;border:3px ridge #a28350;border-radius:2px;color:#382b1b;padding:12px 6px;font-family:var(--font-ui)}
+.rb-theme .inv-slot:hover,.rb-theme .inv-slot:focus-visible {background:#f5ebd5;border-color:#e3bd6c;transform:translateY(-1px)}
+.rb-theme .inv-qty {color:#60431a;background:#e2cfa8;padding:2px 4px;top:3px;right:4px;font-size:11px}
+.rb-theme .inv-name {white-space:normal;line-height:1.4;color:#412f18}
+.rb-theme .inv-icon .rb-art {width:48px;height:48px}
+.rb-theme #modal-window {background:#e8dcbf;color:#2b2115;border:6px ridge #ad8747;border-radius:2px;max-height:90dvh;overflow:auto}
+.rb-theme #modal-window :is(.muted,.modal-tag,.modal-body) {color:#635039}
+.rb-theme #modal-window .modal-title {font-family:Georgia,serif;color:#654318}
+.rb-theme .modal-actions {flex-wrap:wrap}
+.rb-theme .look-layout {display:grid;grid-template-columns:minmax(190px,.65fr) minmax(0,2fr);gap:18px}
+.rb-theme .look-preview {width:auto;min-width:0;background:#443323;border:4px ridge #a98952;padding:16px;position:sticky;top:0}
+.rb-theme .look-controls {min-width:0;background:#e8dcbf;color:#302416;padding:18px;border:4px ridge #a98952}
+.rb-theme .look-stage {background:radial-gradient(ellipse,#7b8153,#273429);border:3px ridge #b99a5f;border-radius:2px}
+.rb-theme .look-row {padding-block:10px;border-color:#b9a179}
+.rb-theme .look-row-label {color:#60441e}
+.rb-theme .look-chip {border-radius:2px;background:#d5c49e;color:#372a18;border:2px outset #b49962;min-height:44px;padding:7px 10px}
+.rb-theme .look-chip.sel {background:#816038;color:#fff2d5;border-color:#4c371e}
+.rb-theme .look-swatch {min-width:32px;min-height:44px;border-radius:2px}
+.rb-theme .pet-name-input {width:100%;min-width:0;border-radius:2px;min-height:44px}
+.rb-theme [data-realm-view="achievements"] .card-grid {grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.rb-theme [data-realm-view="achievements"] .card {position:relative;padding-left:22px;border-left-width:7px}
+.rb-theme [data-realm-view="achievements"] .card:not(.locked) {border-left-color:#557449;background:#f1e7cc}
+@media(max-width:1100px) {.rb-theme .rb-hero-workbench {grid-template-columns:1fr}}
+@media(max-width:768px) {.rb-theme .look-layout {grid-template-columns:1fr}.rb-theme .look-preview {position:static}.rb-theme .char-sheet {padding:12px}.rb-theme .inv-grid {grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.rb-theme .char-hero-row {flex-wrap:wrap}}
+/* Skills ledger, resource workstations and progression trees. */
+.rb-theme .rb-ledger-heading {display:flex;gap:18px;align-items:center;padding:22px;border:4px ridge #a88b51;background:#e8dcbf;color:#322414}
+.rb-theme .rb-ledger-heading>.rb-art {width:80px;height:80px}
+.rb-theme .rb-ledger-heading h1 {font:700 clamp(23px,3vw,34px) Georgia,serif;margin:4px 0 8px}
+.rb-theme .rb-ledger-heading p {font:15px/1.5 Georgia,serif}
+.rb-theme .rb-ledger-heading .rb-eyebrow {color:#745026}
+.rb-theme .rb-ledger-entry {min-height:145px;border-width:4px;padding:15px;box-shadow:0 4px 10px #17110b}
+.rb-theme .rb-ledger-entry>.rb-art {width:64px;height:64px}
+.rb-theme .rb-ledger-entry>span {flex:1;min-width:0}
+.rb-theme .rb-ledger-entry .xp-bar-outer {height:10px;width:100%;margin:5px 0;background:#a39676}
+.rb-theme .rb-ledger-entry.working {border-color:#4c7641;box-shadow:inset 0 0 0 2px #4c7641}
+.rb-theme .rb-progression-links {display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.rb-theme .rb-progression-links .rb-art {width:30px;height:30px;margin-right:5px}
+.rb-theme .xp-bar-outer,.rb-theme .action-bar-outer {border-radius:2px;background:#857758;border:2px ridge #b99a58;height:14px}
+.rb-theme .xp-bar-inner,.rb-theme .action-bar-inner {border-radius:0;background:linear-gradient(#7ca75a,#416c38);height:100%}
+.rb-theme .skill-header {padding:18px;border:4px ridge #b49151;margin:18px 0}
+.rb-theme .skill-header .skill-level-big {color:#3b2915}
+.rb-theme .skill-header .xp-bar-label {color:#654d2b}
+.rb-theme .rb-resource-card {display:flex;flex-direction:column;min-height:260px;position:relative;overflow-wrap:anywhere}
+.rb-theme .rb-resource-card .card-yield {margin-top:auto;padding-top:10px;color:#654b25;gap:10px;flex-wrap:wrap}
+.rb-theme .rb-resource-illustration {height:100px;display:flex;justify-content:center;align-items:center;font-size:58px;background:radial-gradient(ellipse,#bfa77666,transparent 70%);margin-bottom:10px}
+.rb-theme .rb-resource-illustration .rb-art {width:92px;height:92px;filter:drop-shadow(0 6px 3px #6c4c2433)}
+.rb-theme .rb-resource-card.active-card {border-color:#4e783a;box-shadow:inset 0 0 0 2px #4e783a}
+.rb-theme .rb-resource-card .action-bar-outer {margin-top:10px}
+.rb-theme .section-title .rb-art {width:30px;height:30px}
+.rb-theme .class-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.rb-theme :is(.class-card,.talent-node,.talent-banner,.banked-block,.mastery-row) {border-radius:2px;border:3px ridge #ac8b4d;background:#e8dcbf;color:#332718;padding:18px}
+.rb-theme :is(.class-card,.talent-node,.talent-banner,.banked-block,.mastery-row) .muted {color:#6b5434}
+.rb-theme :is(.class-name,.talent-name,.talent-banner-title) {color:#59401e;font-family:Georgia,serif}
+.rb-theme .class-card.chosen {border-color:#c99a3b;background:#f1e5c9}
+.rb-theme .class-card-head {border-bottom:1px solid #b89b65;padding-bottom:12px}
+.rb-theme .class-blurb {font:15px/1.65 Georgia,serif;color:#4c3b24}
+.rb-theme .class-sig,.rb-theme .class-specialty {background:#cfbb9466;border-radius:2px;padding:10px;color:#4e3a1c;border-color:#a48a56}
+.rb-theme .class-effects {line-height:1.8;color:#3a4f2e}
+.rb-theme .class-penalty {color:#932f26}
+.rb-theme .talent-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.rb-theme .talent-tier {border-left:3px solid #96713c;padding-left:16px;margin-block:22px}
+.rb-theme .talent-tier-head {background:#5b422a;padding:12px;border:2px ridge #a18145;flex-wrap:wrap;gap:8px}
+.rb-theme .talent-node.maxed {border-color:#59793f}
+.rb-theme .talent-pip {border-radius:2px;border-color:#8c734b;background:#cbb58c}
+.rb-theme .talent-pip.on {background:#4e7637}
+.rb-theme .talent-desc {color:#5a4429;line-height:1.6}
+.rb-theme .talent-rank {color:#78581c}
+.rb-theme .ascend-hero {border:5px ridge #bb9857;border-radius:2px;padding:28px;background:radial-gradient(ellipse at top,#77572f,#2c241e);text-align:center}
+.rb-theme .ascend-shards-preview {font:700 46px Georgia,serif;color:#efca7c;margin:14px}
+.rb-theme .persist-grid {gap:18px;border:3px ridge #a1824d;background:#e8dcbf;padding:18px;color:#33281a}
+.rb-theme .persist-grid .muted {color:#655135}
+.rb-theme .persist-head.kept,.rb-theme .persist-mark {color:#35603a}
+.rb-theme .persist-head.lost,.rb-theme .persist-row.lost .persist-mark {color:#98382c}
+.rb-theme .persist-label {color:#372b1b}
+@media(max-width:860px){.rb-theme .rb-skill-ledger {grid-template-columns:1fr 1fr}.rb-theme .rb-ledger-entry {flex-direction:column;align-items:stretch}.rb-theme .rb-ledger-entry>.rb-art {align-self:center}.rb-theme .rb-ledger-heading {padding:12px;gap:10px}.rb-theme .rb-ledger-heading>.rb-art {width:45px;height:45px}}
+@media(max-width:600px){.rb-theme .persist-grid {grid-template-columns:1fr}.rb-theme .rb-ledger-entry {padding:10px;min-height:180px}.rb-theme .rb-resource-card {min-height:240px}.rb-theme .rb-skill-ledger {gap:8px}.rb-theme .rb-ledger-entry strong {font-size:15px}.rb-theme .rb-ledger-entry small {font-size:11px}}
+.rb-theme .rb-skill-workshop {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:20px;align-items:start}
+.rb-theme .rb-skill-workshop>aside {background:#463321;border:3px ridge #98733d;padding:12px;position:sticky;top:0;min-width:0}
+.rb-theme .rb-skill-workshop .shop-row {flex-wrap:wrap;gap:10px;padding:12px}
+.rb-theme .rb-skill-workshop .shop-row-info {min-width:130px}
+.rb-theme .rb-upgrade-track {height:7px;margin-top:8px;background:#b6a17b;border:1px solid #8c7148}
+.rb-theme .rb-upgrade-track span {height:100%;display:block;background:#5d7a44}
+.rb-theme .shop-row-title {font-family:Georgia,serif;color:#49331b}
+.rb-theme .shop-row-desc {color:#6c5435;line-height:1.6}
+.rb-theme .shop-row .cost {color:#75500e}
+@media(max-width:1100px){.rb-theme .rb-skill-workshop {grid-template-columns:1fr}.rb-theme .rb-skill-workshop>aside {position:static}}
+/* Illustrated combat encounters, Rifts and Road. */
+.rb-theme .rb-location-scene {position:relative;min-height:185px;margin:18px 0;border:5px ridge #aa8749;background:#2c3324;overflow:hidden}
+.rb-theme .rb-location-scene>.rb-art {display:block;width:100%;height:230px;object-fit:cover;object-position:center 55%;opacity:.8}
+.rb-theme .rb-location-scene figcaption {position:absolute;inset:auto 0 0;padding:32px 20px 18px;background:linear-gradient(transparent,#1f1b16f5)}
+.rb-theme .rb-location-scene h2 {font:700 clamp(24px,3vw,36px) Georgia,serif;color:#f6dfaa;margin-top:5px}
+.rb-theme .rb-monster-card {position:relative;min-height:330px;display:flex;flex-direction:column}
+.rb-theme .rb-monster-illustration {display:flex;align-items:center;justify-content:center;height:125px;font-size:78px;background:radial-gradient(ellipse,#9d8b5544,transparent 65%);margin-bottom:10px}
+.rb-theme .rb-monster-illustration .rb-art {width:135px;height:125px;filter:drop-shadow(0 6px 3px #51401b55)}
+.rb-theme .rb-monster-card .card-yield {margin-top:auto;padding-top:12px;color:#5f4927}
+.rb-theme .combat-arena {gap:14px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.rb-theme .combatant {min-width:0;background:linear-gradient(#5b4930,#30271e);border:4px ridge #a28247;border-radius:2px;padding:18px;color:#fff0cf;box-shadow:0 5px 15px #15110b}
+.rb-theme .combatant.enemy-side {border-color:#aa654c}
+.rb-theme .combatant-icon .rb-art {width:120px;height:120px}
+.rb-theme .combatant-name {font:700 20px Georgia,serif}
+.rb-theme .combatant-level {color:#d8c39e}
+.rb-theme .hp-bar-outer {border-radius:2px;border:2px ridge #b58b4a;height:23px;background:#3a201c}
+.rb-theme .hp-bar-inner {border-radius:0;background:linear-gradient(#be5143,#823127)}
+.rb-theme .hp-bar-text {color:#fff5dd;font:700 12px var(--font-ui);text-shadow:1px 1px #2c130d}
+.rb-theme .attack-timer-outer,.rb-theme .attack-timer-inner {border-radius:0}
+.rb-theme .ability-bar {padding:12px;background:#463321;border:3px ridge #a6874e;gap:10px}
+.rb-theme .ability-chip {min-height:48px;border-radius:2px;border-color:#b89a5e;background:#615035;color:#f5e7c7}
+.rb-theme .ability-chip .rb-art {width:28px;height:28px}
+.rb-theme .drop-chip {border-radius:2px;background:#e8dcbf;color:#49371f;padding:8px;border-width:2px}
+.rb-theme .combat-controls {gap:10px;flex-wrap:wrap}
+.rb-theme .food-slot {max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.rb-theme select {max-width:100%;border:2px inset #96723e;border-radius:2px;padding:7px;background:#3e3021;color:#f7ebd2}
+.rb-theme .rb-rift-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.rb-theme .rb-rift-grid>.card {margin-bottom:0!important;display:flex;flex-direction:column}
+.rb-theme .rb-rift-grid .btn {margin-top:auto}
+.rb-theme .rb-rift-illustration {height:150px;margin:-15px -15px 15px;overflow:hidden;border-bottom:3px ridge #a78a53}
+.rb-theme .rb-rift-illustration .rb-art {width:100%;height:100%;object-fit:cover;object-position:center}
+.rb-theme .rb-rift-grid .card-sub .rb-art {width:24px;height:24px}
+.rb-theme .unstable-card {border:4px ridge #a94d3b;border-radius:2px;padding:20px;background:#eddcc0}
+.rb-theme :is(.road-card,.road-vignette,.road-stats,.chain-row) {background:#e8dcbf;color:#352719;border:3px ridge #ad8d51;border-radius:2px;padding:20px}
+.rb-theme :is(.road-card,.road-vignette,.road-stats,.chain-row) .muted {color:#6a5133}
+.rb-theme .road-status-title,.rb-theme .road-title {color:#5a3c1d;font-family:Georgia,serif}
+.rb-theme .road-text {font:17px/1.8 Georgia,serif;color:#4c3823;background:#f1e6cb;padding:18px;border-left:3px solid #98713e}
+.rb-theme .road-option {border:2px outset #a88b55;background:#d8c59f;color:#342819;border-radius:2px;min-height:70px}
+.rb-theme .road-option:hover {background:#efdfbb}
+.rb-theme .road-option-desc {color:#644b2c;line-height:1.6}
+.rb-theme .road-stat {color:#6d4c1b;font:700 24px Georgia,serif}
+.rb-theme .chain-row {padding:12px;margin-bottom:8px}
+.rb-theme .chain-row:not(.met) {background:#3e3224;color:#e0d0ad;opacity:1}
+.rb-theme .chain-row:not(.met) .muted {color:#c2b08b}
+.rb-theme [data-realm-view="abilities"] .card-grid {grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.rb-theme [data-realm-view="abilities"] .card {display:flex;flex-direction:column;min-height:220px}
+.rb-theme [data-realm-view="abilities"] .card .btn {margin-top:auto}
+.rb-theme :is(.ledger-card,.deep-card,.boss-card,.salvage-card,.repo-card) {border:3px ridge #a7864c;border-radius:2px;background:#4a3827;color:#f0e1c3;padding:20px}
+@media(max-width:600px){.rb-theme .combat-arena {gap:5px}.rb-theme .combatant {padding:12px 6px;border-width:3px}.rb-theme .combatant-name {font-size:15px}.rb-theme .combatant-icon .rb-art {width:80px;height:80px}.rb-theme .vs-divider {font-size:13px}.rb-theme .rb-location-scene>.rb-art {height:185px}.rb-theme .road-stats {display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+/* Journal: quest folios, illustrated rewards and discovered Codex entries. */
+.rb-theme .rb-journal-layout {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:22px;align-items:start}
+.rb-theme .rb-journal-layout>section,.rb-theme .rb-journal-layout>aside {min-width:0}
+.rb-theme .rb-journal-layout>aside {background:#493522;padding:16px;border:4px ridge #a78649}
+.rb-theme .rb-quest-card {margin-bottom:16px;border-left:7px solid #987441;box-shadow:0 4px 12px #1d150e}
+.rb-theme .rb-quest-card.main-quest {border-left-color:#cca44d;background:#f0e4c8}
+.rb-theme .rb-quest-card .card-title {font-size:20px;flex-wrap:wrap;margin-bottom:10px}
+.rb-theme .rb-quest-card .card-title>.rb-art {width:46px;height:46px}
+.rb-theme .rb-quest-card .card-yield {flex-wrap:wrap;gap:12px;align-items:center;line-height:1.8;color:#5b4325}
+.rb-theme .rb-quest-card .card-yield .rb-art,.rb-theme .rb-journal-layout .cost .rb-art {width:24px;height:24px}
+.rb-theme .rb-quest-links {display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rb-theme .rb-completed-quests {border:3px ridge #a58a50;background:#ded0ae;color:#382c1d;padding:16px;margin-top:22px}
+.rb-theme .rb-completed-quest {border-top:1px solid #ac9568;padding:12px 0;line-height:1.7}
+.rb-theme .rb-journal-layout .shop-row {flex-wrap:wrap}
+.rb-theme .codex-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;align-items:start}
+.rb-theme .codex-card {border:3px ridge #b69656;border-radius:2px;background:#e8dcbf;color:#382a19;padding:18px;min-height:145px;box-shadow:0 4px 12px #19120c}
+.rb-theme .codex-card.open {grid-column:1/-1;border-color:#d3ae5d;background:#f0e5cb}
+.rb-theme .codex-card-title {font:700 19px Georgia,serif;color:#59401e;display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.rb-theme .codex-card-title>.rb-art {width:44px;height:44px;flex:none}
+.rb-theme .codex-card .card-sub {color:#655032}
+.rb-theme .codex-card.locked {background:#443728;color:#d2c19e;opacity:1;filter:none;box-shadow:none;border-style:solid;border-color:#766247}
+.rb-theme .codex-card.locked :is(.card-sub,.muted) {color:#c9b895}
+.rb-theme .codex-card.open .codex-pass {border-left:3px solid #b49a63;padding:12px 18px;margin-block:10px;background:#e4d4b566}
+.rb-theme .codex-pass p {font:17px/1.8 Georgia,serif;color:#41311e}
+.rb-theme .codex-pass-tag {color:#775728}
+.rb-theme .codex-body {color:#45321c}
+.rb-theme .codex-more {color:#72562e;font-style:italic}
+.rb-theme .codex-entry-toggle {display:block;width:100%;text-align:left}
+/* Contrast follows the material, including existing inline var() bindings. */
+.rb-theme :is(.card,.char-sheet,.shop-row,.skill-header,.person-card,.where-row,.pet-banner,.pet-detail,.pet-tile,.egg-slot,.talent-node,.class-card,.talent-banner,.persist-grid,.codex-card:not(.locked),#modal-window) {
+  --text:#2e2418;--text-dim:#665034;--text-faint:#755e3d;--gold:#78520d;--xp:#2e6135;--danger:#a3332b;--sys-blue:#795317;--shard:#27606a;
+  --r-common:#51422e;--r-uncommon:#2f6138;--r-rare:#275e91;--r-epic:#754394;--r-legendary:#866014;
+}
+.rb-theme .card.locked {opacity:.8;filter:grayscale(.5)}
+.rb-theme .rb-quest-links:empty {display:none}
+@media(max-width:1100px){.rb-theme .rb-journal-layout {grid-template-columns:1fr}}
+/* Final shell composition: the log is a dock, never an overlay on play. */
+.rb-theme #app {height:100dvh;border:9px solid transparent;border-image:url('/assets/runebound/runtime/frames/stone-outer-frame.png') 56 stretch;max-width:1440px}
+.rb-theme #layout {min-height:0;overflow:hidden}
+.rb-theme #sidebar {background:linear-gradient(#4c3524cc,#37271de8),url('/assets/runebound/runtime/textures/walnut-texture.png') center/cover;padding-bottom:18px;flex-shrink:0;overflow-y:auto}
+.rb-theme #sidebar .nav-icon {display:flex;align-items:center;justify-content:center;flex:none}
+.rb-theme #sidebar .nav-icon .rb-art {width:25px;height:25px}
+.rb-theme #main-panel {padding-bottom:36px;min-width:0;outline:none}
+.rb-theme #system-log {position:relative;right:auto;bottom:auto;width:100%;flex:none;max-height:135px;border:0;border-top:3px ridge #a17a42;border-radius:0;box-shadow:none;backdrop-filter:none;background:#34291f}
+.rb-theme #system-log-messages {max-height:82px;padding:5px 14px;font:12px/1.45 var(--font-ui)}
+.rb-theme .system-log-header {padding:3px 12px;min-height:38px;font:700 11px Georgia,serif;letter-spacing:.12em;color:#e5c179;background:#493825}
+.rb-theme #log-toggle {min-height:32px;min-width:44px}
+.rb-theme #popup-container {width:min(500px,calc(100vw - 28px));top:14px;pointer-events:none}
+.rb-theme .sys-popup {border:4px ridge #b89a5b;border-radius:2px;background:#e8dcbf;color:#352719;padding:15px 20px;box-shadow:0 6px 22px #130d09aa;font-family:var(--font-ui)}
+.rb-theme .sys-popup-tag,.rb-theme .sys-popup.gold-popup .sys-popup-tag {color:#78551e}
+.rb-theme .sys-popup.gold-popup {border-color:#bd9650}
+.rb-theme :is(.house-books,.felt,.hazard-card,.visit-card) {border-radius:2px;border:4px ridge #aa8749}
+.rb-theme .house-books {background:#e8dcbf;padding:18px;color:#382b1a;--text-dim:#695334}
+.rb-theme .house-books .shop-row-title {color:#63481d}
+.rb-theme .felt {background:radial-gradient(ellipse,#3e5e3a,#223e2c);padding:22px}
+.rb-theme .pcard {border-radius:2px;border:2px ridge #c4aa72;background:#f1e7cf;color:#2b251b}
+.rb-theme .pcard.red {color:#a3332b}
+.rb-theme .pcard.back {background:#5c3c27;border-color:#b89b5e;color:#edc778}
+.rb-theme [data-realm-view="settings"] .shop-row {flex-wrap:wrap;gap:12px}
+.rb-theme [data-realm-view="leaderboard"] .shop-row {flex-wrap:wrap}
+.rb-theme .btn-danger {background:linear-gradient(#a3493a,#722e25);border-color:#cf8a66}
+.rb-theme .btn-primary {background:linear-gradient(#88632f,#5e421e);border-color:#d1ab5d}
+.rb-theme .btn-gold {background:linear-gradient(#9b7434,#684b21);border-color:#e1bc71}
+@media(max-width:600px){.rb-theme #app {border-width:4px}.rb-theme #sidebar {overflow-y:hidden}.rb-theme .topbar-currencies {gap:8px;flex-wrap:wrap}.rb-theme .topbar-active {min-width:0}.rb-theme .active-action {min-width:0;max-width:100%;font-size:11px;padding:5px 8px}.rb-theme #main-panel {padding-bottom:26px}.rb-theme #system-log {max-height:105px}.rb-theme #system-log-messages {max-height:55px;font-size:11px}.rb-theme #sidebar .nav-icon .rb-art {width:23px;height:23px}.rb-theme #topbar .topbar-sub {display:block;font-size:10px;letter-spacing:0}}
+@media(max-height:550px){.rb-theme #system-log-messages {max-height:35px}.rb-theme #topbar {padding:3px 8px}.rb-theme .hub-tab {min-height:40px}.rb-theme #sidebar {max-height:65px}}
+.rb-theme .save-io {background:#e8dcbf;color:#302517;border:3px inset #a58a51;border-radius:2px;min-height:130px}
+.rb-theme [data-realm-view="settings"] #save-io::placeholder {color:#6d5739}
+.rb-theme [data-realm-view="settings"]>div[style*="display:flex"] {flex-wrap:wrap}
+.rb-theme .char-sheet .btn {flex:none}
+.rb-theme #modal-window :focus-visible {outline-color:#865d20}
+.rb-theme .talent-banner .xp-bar-label {color:#6c5333}
+.rb-theme .house-books :is(.muted,.shop-row-title) {color:#604823}
+.rb-theme .where-name,.rb-theme .person-name,.rb-theme .home-slot-name {color:#453019}
+.rb-theme .care-label {color:inherit}
+.rb-theme [data-realm-view="wastes"] :is(.dig-card,.descent-card,.vigil-card) {border:3px ridge #a7844c;border-radius:2px}
+.rb-theme .rb-wastes-layout {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.rb-theme .rb-wastes-layout>section,.rb-theme .rb-wastes-layout>aside {min-width:0}
+.rb-theme .rb-wastes-layout :is(.ledger-card,.repo-card,.deep-card,.boss-card) {background:#e4d5b4;color:#342719;--text:#342719;--text-dim:#695337;--text-faint:#755c3b;--gold:#7e5612;--xp:#2f6138;--sys-blue:#77521b;--danger:#a3332b}
+.rb-theme .rb-wastes-layout :is(.ledger-title,.repo-title,.deep-title,.boss-title) {color:#5e421e;font-family:Georgia,serif}
+.rb-theme .rb-wastes-layout .section-title {margin-top:18px}
+.rb-theme .rb-wastes-layout .repo-option {border-radius:2px;background:#d0be98;color:#3c2c18;border-color:#a7884b;min-height:100px}
+.rb-theme .rb-wastes-layout .dig-grid {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.rb-theme .rb-wastes-layout .depth-pips {flex-wrap:wrap}
+@media(max-width:1100px){.rb-theme .rb-wastes-layout {grid-template-columns:1fr}}
+body.rb-theme.era-wastes {--sys-blue:#d9ac5d;--text-faint:#baa983;--border-bright:#c99a3b}
+body.rb-theme.era-wastes .game-title {color:#f5d58c}
+body.rb-theme.era-wastes .system-log-header {background:#493825}
+body.rb-theme.era-wastes .ascend-shards-preview {color:#efca7c;text-shadow:none}
+/* Populated companion cards must reflow, not force a narrow panel wider. */
+.rb-theme :is(.card,.char-sheet,.shop-row,.skill-header,.person-card,.where-row,.pet-banner,.pet-detail,.pet-tile,.egg-slot,.talent-node,.class-card,.talent-banner,.persist-grid,.codex-card:not(.locked),#modal-window) {--bg-deep:#f1e5ca;--bg-panel:#d5c29b;--bg-panel-2:#d5c29b}
+body.rb-theme.era-wastes #system-log {border-top-color:#a17a42}
+@media(max-width:600px) {
+  .rb-theme #topbar {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}
+  .rb-theme .topbar-left {grid-column:1/-1;min-width:0}
+  .rb-theme .topbar-currencies {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+  .rb-theme .currency {padding:5px;gap:4px;font-size:12px;min-width:0;justify-content:center}
+  .rb-theme .currency-value {font-size:12px}
+  .rb-theme #buff-bar:empty {display:none}
+  .rb-theme #buff-bar:not(:empty) {grid-column:1/-1;grid-row:3}
+  .rb-theme .topbar-active {grid-column:2;grid-row:2}
+  .rb-theme .pet-banner {display:grid;grid-template-columns:80px minmax(0,1fr);padding:12px;gap:12px}
+  .rb-theme .pet-banner-art svg,.rb-theme .pet-banner-art .rb-art {width:80px;height:80px}
+  .rb-theme .pet-banner-actions {grid-column:1/-1;text-align:right}
+  .rb-theme .pet-banner .pet-care-row {display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:4px}
+  .rb-theme .pet-banner .care-bar {min-width:0}
+  .rb-theme .pet-detail {padding:12px;gap:16px}
+  .rb-theme .pet-detail-right,.rb-theme .pet-detail-left {min-width:0;max-width:100%;flex:1 1 100%}
+  .rb-theme .pet-care-detail {grid-template-columns:1fr}
+}
+.rb-theme .btn :is(.cost,.yield-gold,.unaffordable) {color:#fff0cf}
+.rb-theme .card-yield .rb-art {width:24px;height:24px}
+.rb-theme :is(.stat-points-banner,.way-onward,.encounter-card,.sys-popup) {--text:#2e2418;--text-dim:#665034;--text-faint:#755e3d;--gold:#78520d;--xp:#2e6135;--danger:#a3332b;--sys-blue:#795317;--shard:#27606a;color:#302416}
+.rb-theme [data-realm-view="combat"] .rb-location-scene {min-height:130px;margin:12px 0}
+.rb-theme [data-realm-view="combat"] .rb-location-scene>.rb-art {height:130px}
+.rb-theme [data-realm-view="combat"] .rb-location-scene h2 {font-size:27px}
+.rb-theme [data-realm-view="combat"] .panel-desc {margin-bottom:12px}

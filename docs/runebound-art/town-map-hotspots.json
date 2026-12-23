@@ -1,0 +1,68 @@
+{
+  "assetId": "locations.hearthwick-town-map",
+  "coordinates": "normalized [x,y,width,height] relative to full image; 0 to 1; use object-fit:contain and compensate for letterboxing. Draft rectangles only; calibrate in implementation; existing actions only.",
+  "hotspots": [
+    {
+      "label": "Your House",
+      "rect": [
+        0.105,
+        0.12,
+        0.185,
+        0.3
+      ],
+      "candidateDestination": "house"
+    },
+    {
+      "label": "The Square",
+      "rect": [
+        0.33,
+        0.1,
+        0.29,
+        0.36
+      ],
+      "candidateDestination": "square"
+    },
+    {
+      "label": "The Long Table",
+      "rect": [
+        0.66,
+        0.035,
+        0.27,
+        0.39
+      ],
+      "candidateDestination": "long-table"
+    },
+    {
+      "label": "The Gate",
+      "rect": [
+        0.65,
+        0.51,
+        0.24,
+        0.31
+      ],
+      "candidateDestination": "gate"
+    },
+    {
+      "label": "Smithy illustration",
+      "rect": [
+        0.025,
+        0.49,
+        0.29,
+        0.33
+      ],
+      "candidateDestination": null,
+      "note": "Decorative unless a matching destination exists."
+    },
+    {
+      "label": "Open parcel",
+      "rect": [
+        0.36,
+        0.58,
+        0.25,
+        0.26
+      ],
+      "candidateDestination": null,
+      "note": "Decorative unless actual buildable parcel logic supports it."
+    }
+  ]
+}

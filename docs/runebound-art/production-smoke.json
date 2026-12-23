@@ -1,0 +1,70 @@
+{
+  "loaded": "Oak Log · Owned: 501 · Sell: 2 gold each",
+  "hubs": [
+    {
+      "view": "town",
+      "active": 1,
+      "hash": "#town"
+    },
+    {
+      "view": "character",
+      "active": 1,
+      "hash": "#character"
+    },
+    {
+      "view": "skills",
+      "active": 1,
+      "hash": "#skills"
+    },
+    {
+      "view": "combat",
+      "active": 1,
+      "hash": "#combat"
+    },
+    {
+      "view": "journal",
+      "active": 1,
+      "hash": "#journal"
+    }
+  ],
+  "preserved": true,
+  "entries": [
+    {
+      "entry": "index",
+      "status": 200,
+      "title": "Idle Realms — Many worlds. Endless adventures.",
+      "runeboundTheme": 0
+    },
+    {
+      "entry": "orcvillage",
+      "status": 200,
+      "title": "Orc Village",
+      "runeboundTheme": 0
+    },
+    {
+      "entry": "ale-to-empire",
+      "status": 200,
+      "title": "From Ale to Empire | Idle Realms",
+      "runeboundTheme": 0
+    },
+    {
+      "entry": "lifesim",
+      "status": 200,
+      "title": "Lineage — One life ends. A legacy begins.",
+      "runeboundTheme": 0
+    },
+    {
+      "entry": "godspit",
+      "status": 200,
+      "title": "God's Pit | Idle Realms",
+      "runeboundTheme": 0
+    },
+    {
+      "entry": "adventurersguild",
+      "status": 200,
+      "title": "Adventurer’s Guild",
+      "runeboundTheme": 0
+    }
+  ],
+  "errors": []
+}
