@@ -65,3 +65,10 @@ All other extracted assets are presently **unmapped** and should be removed or m
 - Path cards, talent tiers/ranks, Masteries, Ascension preview and persistence comparison have distinct parchment/wood layouts.
 - Reconciled a pre-existing presentation contradiction: Path/Ascension prose claimed talent points/ranks survive, but `systems/prestige.js` and `data/persistence.js` reset them and retain Masteries. Corrected only UI copy to describe existing behavior; no progression logic changed.
 - Verification: build and content audit passed. Browser keyboard-started woodcutting produced one oak log and 10 XP on the real timer; improvement and hireling purchases both reached rank 1. All 12 Skills routes at four widths passed 48 overflow checks with no page errors. Broader Path/Ascension flows remain for final regression.
+
+## RB-UI-002 — milestone 4 (Combat)
+
+- Hunting Grounds use illustrated monster cards and matching Meadow/Forest zone scenes. Active combat retains real HP/timers, accuracy/kill-time calculations, food, styles, drops, retreat and ability controls.
+- Seven confirmed monster IDs map to matching supplied creature artwork. Unmatched creatures and zones retain original icons; no substitute locations or invented enemies were introduced.
+- Mystic Rifts now use illustrated encounter cards; incursion remaining-time text updates with its live timer. Road uses supplied location art with parchment story/choice and history layouts. Ability loadout/tomes integrate confirmed ability symbols and existing unlocks.
+- Verification: production build passed. Isolated-browser real-timer combat killed a slime; retreat worked; studying Heavy Blow auto-equipped it using the existing engine behavior; Road set-out/return and first Rift entry passed. All four Combat routes at four widths passed 16 overflow checks, no page errors. Earlier test attempts used an incorrect assumption that learned tomes require explicit equip; corrected the test after inspecting the existing auto-equip rule.

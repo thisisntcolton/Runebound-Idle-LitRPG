@@ -40,3 +40,15 @@ export function itemDescription(item, qty = null) {
 }
 // Empty slots are silhouettes only, not a promise of owned gear.
 export const slotArt = { weapon: 'iron-longsword', helmet: 'iron-helm', chest: 'iron-chestplate', boots: 'leather-boots' };
+export const monsterArt = { slime: 'slime', boar: 'boar', goblin: 'goblin-scout', wolf: 'wolf', ent: 'treant', skeleton: 'skeleton-warrior', spider: 'spider' };
+export function monsterIcon(monster) {
+  return monsterArt[monster.id] ? art('bestiary', monsterArt[monster.id]) : monster.icon;
+}
+export const zoneArt = { meadow: 'sunlit-meadow', forest: 'gloomroot-forest' };
+export function locationScene(file, title, subtitle = '') {
+  return `<figure class="rb-location-scene">${art('locations', file)}<figcaption><div class="rb-eyebrow">${subtitle}</div><h2>${title}</h2></figcaption></figure>`;
+}
+export const abilityArt = { heavy_blow: 'strike', cleave: 'strike', parry: 'guard', iron_stance: 'guard', second_wind: 'healing', firebomb: 'flame' };
+export function abilityIcon(ability) {
+  return abilityArt[ability.id] ? art('abilities', abilityArt[ability.id]) : ability.icon;
+}

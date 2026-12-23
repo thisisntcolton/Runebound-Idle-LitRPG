@@ -254,3 +254,52 @@
 .rb-theme .shop-row-desc {color:#6c5435;line-height:1.6}
 .rb-theme .shop-row .cost {color:#75500e}
 @media(max-width:1100px){.rb-theme .rb-skill-workshop {grid-template-columns:1fr}.rb-theme .rb-skill-workshop>aside {position:static}}
+/* Illustrated combat encounters, Rifts and Road. */
+.rb-theme .rb-location-scene {position:relative;min-height:185px;margin:18px 0;border:5px ridge #aa8749;background:#2c3324;overflow:hidden}
+.rb-theme .rb-location-scene>.rb-art {display:block;width:100%;height:230px;object-fit:cover;object-position:center 55%;opacity:.8}
+.rb-theme .rb-location-scene figcaption {position:absolute;inset:auto 0 0;padding:32px 20px 18px;background:linear-gradient(transparent,#1f1b16f5)}
+.rb-theme .rb-location-scene h2 {font:700 clamp(24px,3vw,36px) Georgia,serif;color:#f6dfaa;margin-top:5px}
+.rb-theme .rb-monster-card {position:relative;min-height:330px;display:flex;flex-direction:column}
+.rb-theme .rb-monster-illustration {display:flex;align-items:center;justify-content:center;height:125px;font-size:78px;background:radial-gradient(ellipse,#9d8b5544,transparent 65%);margin-bottom:10px}
+.rb-theme .rb-monster-illustration .rb-art {width:135px;height:125px;filter:drop-shadow(0 6px 3px #51401b55)}
+.rb-theme .rb-monster-card .card-yield {margin-top:auto;padding-top:12px;color:#5f4927}
+.rb-theme .combat-arena {gap:14px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.rb-theme .combatant {min-width:0;background:linear-gradient(#5b4930,#30271e);border:4px ridge #a28247;border-radius:2px;padding:18px;color:#fff0cf;box-shadow:0 5px 15px #15110b}
+.rb-theme .combatant.enemy-side {border-color:#aa654c}
+.rb-theme .combatant-icon .rb-art {width:120px;height:120px}
+.rb-theme .combatant-name {font:700 20px Georgia,serif}
+.rb-theme .combatant-level {color:#d8c39e}
+.rb-theme .hp-bar-outer {border-radius:2px;border:2px ridge #b58b4a;height:23px;background:#3a201c}
+.rb-theme .hp-bar-inner {border-radius:0;background:linear-gradient(#be5143,#823127)}
+.rb-theme .hp-bar-text {color:#fff5dd;font:700 12px var(--font-ui);text-shadow:1px 1px #2c130d}
+.rb-theme .attack-timer-outer,.rb-theme .attack-timer-inner {border-radius:0}
+.rb-theme .ability-bar {padding:12px;background:#463321;border:3px ridge #a6874e;gap:10px}
+.rb-theme .ability-chip {min-height:48px;border-radius:2px;border-color:#b89a5e;background:#615035;color:#f5e7c7}
+.rb-theme .ability-chip .rb-art {width:28px;height:28px}
+.rb-theme .drop-chip {border-radius:2px;background:#e8dcbf;color:#49371f;padding:8px;border-width:2px}
+.rb-theme .combat-controls {gap:10px;flex-wrap:wrap}
+.rb-theme .food-slot {max-width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.rb-theme select {max-width:100%;border:2px inset #96723e;border-radius:2px;padding:7px;background:#3e3021;color:#f7ebd2}
+.rb-theme .rb-rift-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.rb-theme .rb-rift-grid>.card {margin-bottom:0!important;display:flex;flex-direction:column}
+.rb-theme .rb-rift-grid .btn {margin-top:auto}
+.rb-theme .rb-rift-illustration {height:150px;margin:-15px -15px 15px;overflow:hidden;border-bottom:3px ridge #a78a53}
+.rb-theme .rb-rift-illustration .rb-art {width:100%;height:100%;object-fit:cover;object-position:center}
+.rb-theme .rb-rift-grid .card-sub .rb-art {width:24px;height:24px}
+.rb-theme .unstable-card {border:4px ridge #a94d3b;border-radius:2px;padding:20px;background:#eddcc0}
+.rb-theme :is(.road-card,.road-vignette,.road-stats,.chain-row) {background:#e8dcbf;color:#352719;border:3px ridge #ad8d51;border-radius:2px;padding:20px}
+.rb-theme :is(.road-card,.road-vignette,.road-stats,.chain-row) .muted {color:#6a5133}
+.rb-theme .road-status-title,.rb-theme .road-title {color:#5a3c1d;font-family:Georgia,serif}
+.rb-theme .road-text {font:17px/1.8 Georgia,serif;color:#4c3823;background:#f1e6cb;padding:18px;border-left:3px solid #98713e}
+.rb-theme .road-option {border:2px outset #a88b55;background:#d8c59f;color:#342819;border-radius:2px;min-height:70px}
+.rb-theme .road-option:hover {background:#efdfbb}
+.rb-theme .road-option-desc {color:#644b2c;line-height:1.6}
+.rb-theme .road-stat {color:#6d4c1b;font:700 24px Georgia,serif}
+.rb-theme .chain-row {padding:12px;margin-bottom:8px}
+.rb-theme .chain-row:not(.met) {background:#3e3224;color:#e0d0ad;opacity:1}
+.rb-theme .chain-row:not(.met) .muted {color:#c2b08b}
+.rb-theme [data-realm-view="abilities"] .card-grid {grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+.rb-theme [data-realm-view="abilities"] .card {display:flex;flex-direction:column;min-height:220px}
+.rb-theme [data-realm-view="abilities"] .card .btn {margin-top:auto}
+.rb-theme :is(.ledger-card,.deep-card,.boss-card,.salvage-card,.repo-card) {border:3px ridge #a7864c;border-radius:2px;background:#4a3827;color:#f0e1c3;padding:20px}
+@media(max-width:600px){.rb-theme .combat-arena {gap:5px}.rb-theme .combatant {padding:12px 6px;border-width:3px}.rb-theme .combatant-name {font-size:15px}.rb-theme .combatant-icon .rb-art {width:80px;height:80px}.rb-theme .vs-divider {font-size:13px}.rb-theme .rb-location-scene>.rb-art {height:185px}.rb-theme .road-stats {display:grid;grid-template-columns:1fr 1fr;gap:16px}}

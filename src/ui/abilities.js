@@ -1,3 +1,4 @@
+import { art, abilityIcon } from './realm-art.js';
 // ============================================================
 // ABILITIES PANEL — loadout slots, known tomes, unlock status
 // ============================================================
@@ -12,7 +13,7 @@ function abilityCard(ab, { known, equipped, slotOpen }) {
   return `
     <div class="card ${known ? '' : 'locked'} ${equipped ? 'active-card' : ''}">
       <div class="card-title">
-        <span class="card-icon">${ab.icon}</span> ${ab.name}
+        <span class="card-icon">${abilityIcon(ab)}</span> ${ab.name}
         <span class="pill rarity-${ab.rarity}" style="border-color:currentColor">${ab.rarity}</span>
         ${equipped ? '<span class="pill" style="color:var(--xp);border-color:var(--xp)">EQUIPPED</span>' : ''}
       </div>
@@ -43,17 +44,17 @@ export function abilitiesPanel() {
     if (!s.unlocked) {
       return `
         <div class="card locked">
-          <div class="card-title"><span class="card-icon">${s.slot.icon}</span> ${s.slot.name}</div>
+          <div class="card-title"><span class="card-icon">${art('abilities', s.slot.id === 'strike' ? 'strike' : s.slot.id === 'guard' ? 'guard' : 'rune-burst')}</span> ${s.slot.name}</div>
           <div class="card-sub">${s.slot.desc}</div>
           <div class="lock-req">🔒 Requires a weapon enchanted to +${s.requires} — yours is +${ench}</div>
         </div>`;
     }
     return `
       <div class="card ${ab ? 'active-card' : ''}">
-        <div class="card-title"><span class="card-icon">${s.slot.icon}</span> ${s.slot.name}</div>
+        <div class="card-title"><span class="card-icon">${art('abilities', s.slot.id === 'strike' ? 'strike' : s.slot.id === 'guard' ? 'guard' : 'rune-burst')}</span> ${s.slot.name}</div>
         <div class="card-sub">${s.slot.desc}</div>
         ${ab
-          ? `<div class="card-title" style="margin-top:8px">${ab.icon} ${ab.name}</div>
+          ? `<div class="card-title" style="margin-top:8px">${abilityIcon(ab)} ${ab.name}</div>
              <div class="card-sub">${ab.desc}</div>`
           : '<div class="muted" style="margin-top:8px">Empty — equip an ability below.</div>'}
       </div>`;
@@ -65,7 +66,7 @@ export function abilitiesPanel() {
     .filter(it => it?.type === 'tome');
   const tomeRows = bagTomes.length ? bagTomes.map(t => `
     <div class="shop-row">
-      <div style="font-size:20px">${t.icon}</div>
+      <div style="font-size:20px">${art('gear', 'red-tome')}</div>
       <div class="shop-row-info">
         <div class="shop-row-title rarity-${t.rarity}">${t.name}</div>
         <div class="shop-row-desc">${knowsAbility(t.teaches) ? 'Already known — reading it again does nothing.' : 'Unread. Study it to learn the ability permanently.'}</div>
@@ -89,7 +90,7 @@ export function abilitiesPanel() {
 
   return `
     <div class="panel-header">
-      <div class="panel-title">✨ Abilities</div>
+      <div class="panel-title">${art('abilities', 'rune-burst')} Combat Abilities</div>
       <div class="panel-subtitle">${knownCount} / ${ABILITY_LIST.length} learned · weapon +${ench}</div>
     </div>
     <div class="panel-desc">You pick the loadout; your hero executes it. Abilities fire automatically on cooldown —

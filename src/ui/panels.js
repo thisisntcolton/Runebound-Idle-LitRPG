@@ -1,4 +1,4 @@
-import { art, itemIcon, itemDescription, slotArt, escapeHtml } from './realm-art.js';
+import { art, itemIcon, itemDescription, slotArt, escapeHtml, monsterIcon, zoneArt, locationScene, abilityIcon } from './realm-art.js';
 // ============================================================
 // PANEL BUILDERS — return HTML strings for each view
 // ============================================================
@@ -321,7 +321,7 @@ export function combatPanel(ui) {
         <div class="combatant enemy-side" id="monster-box">
           <div class="combatant-name">${monster.name}${monster.boss ? ' 👑' : ''}</div>
           <div class="combatant-level">${monster.level ? `Lv. ${monster.level}` : (run ? `Rift-spawn · wave ${run.waves + 1}` : rift ? 'Rift-spawn' : '')}</div>
-          <div class="combatant-icon">${monster.icon}</div>
+          <div class="combatant-icon">${monsterIcon(monster)}</div>
           <div class="hp-bar-outer">
             <div class="hp-bar-inner" id="monster-hp-bar" style="width:${mhp / monster.hp * 100}%"></div>
             <div class="hp-bar-text" id="monster-hp-text">${Math.ceil(mhp)} / ${monster.hp}</div>
@@ -344,7 +344,7 @@ export function combatPanel(ui) {
     return `
       <div class="ability-chip ${s.ready ? 'ready' : ''}" ${s.slot.id === 'strike' && s.ready ? 'data-act="fire-ability"' : ''}
            title="${s.ability.name} — ${s.ability.desc}">
-        <span>${s.ability.icon}</span>
+        <span>${abilityIcon(s.ability)}</span>
         <span>${s.ability.name}</span>
         <span class="ability-cd"><span class="ability-cd-fill" style="width:${pct}%"></span></span>
         ${s.slot.id === 'strike' && s.ready ? '<span class="muted" style="font-size:10px">click</span>' : ''}
@@ -381,8 +381,8 @@ export function combatPanel(ui) {
       .join(' / ');
     const rolls = ROLLS_PER_PROFILE[m.lootProfile || 'trash'] || 1;
     return `
-      <div class="card clickable ${fighting ? 'active-card' : ''}" data-act="${fighting ? 'stop-combat' : 'fight'}" data-zone="${selectedZone.id}" data-monster="${m.id}">
-        <div class="card-title"><span class="card-icon">${m.icon}</span> ${m.name}${m.boss ? ' 👑' : ''}</div>
+      <div class="card rb-monster-card clickable ${fighting ? 'active-card' : ''}" data-act="${fighting ? 'stop-combat' : 'fight'}" data-zone="${selectedZone.id}" data-monster="${m.id}">
+        <div class="rb-monster-illustration">${monsterIcon(m)}</div><div class="card-title">${m.name}${m.boss ? ' 👑' : ''}</div>
         <div class="card-sub">Lv. ${m.level} · ${fmt(m.hp)} HP · 🛡 ${m.defense} def · hits up to ${m.maxHit}</div>
         <div class="card-sub">
           <span style="color:${hcColor}">🎯 you hit ${hc.toFixed(0)}%</span> ·
@@ -414,7 +414,7 @@ export function combatPanel(ui) {
 
   return `
     <div class="panel-header">
-      <div class="panel-title">⚔️ Combat</div>
+      <div class="panel-title">${art('navigation', 'combat')} Hunting Grounds</div>
       <div class="panel-subtitle">Combat Lv. ${cl}</div>
     </div>
     <div class="panel-desc">Choose a hunting ground. Your hero fights automatically — keep food equipped or the System will be writing your obituary.</div>
@@ -430,7 +430,7 @@ export function combatPanel(ui) {
     </div>
     <div class="section-title">🗺 Hunting Grounds</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px">${zonePills}</div>
-    ${selectedZone ? `<div class="panel-desc">${selectedZone.desc}</div><div class="zone-monster-list">${monsterCards}</div>` : '<div class="muted">Select a zone above.</div>'}
+    ${selectedZone ? `${zoneArt[selectedZone.id] ? locationScene(zoneArt[selectedZone.id], selectedZone.name, 'Hunting grounds') : ''}<div class="panel-desc">${selectedZone.desc}</div><div class="zone-monster-list">${monsterCards}</div>` : '<div class="muted">Select a zone above.</div>'}
     <div class="section-title">⚒ Combat Improvements</div>
     ${UPGRADES.filter(u => u.skill === 'combat').map(shopRowUpgrade).join('')}
   `;

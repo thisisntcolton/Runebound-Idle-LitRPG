@@ -424,7 +424,10 @@ function updateDynamic() {
   const utimer = document.getElementById('unstable-timer');
   if (utimer) {
     const run = activeRun();
-    if (run) utimer.style.width = Math.max(0, (run.remaining / UNSTABLE.DURATION_MS) * 100) + '%';
+    if (run) {
+      utimer.style.width = Math.max(0, (run.remaining / UNSTABLE.DURATION_MS) * 100) + '%';
+      setText('unstable-time-left', `${Math.max(0, Math.ceil(run.remaining / 1000))}s left`);
+    }
   }
 
   // the excavation bar
