@@ -58,6 +58,7 @@ import { fmtDuration as fmtDur } from '../core/format.js';
 import { setQuestUIHooks, chooseEnding, activeMainQuest, enterTheWastes,
          offerEndingNow } from '../systems/quests.js';
 import { FRAGMENTS } from '../data/lore.js';
+import { getEntry } from '../data/codex.js';
 import { popup } from './notify.js';
 import { cloud, setCloudUIHooks, signIn, signOut, syncNow, resolveConflict } from '../core/cloud.js';
 import { townLevel } from '../systems/town.js';
@@ -589,7 +590,19 @@ function showAscendConfirm() {
 function handleAction(target) {
   const act = target.dataset.act;
   switch (act) {
-    case 'nav': setView(target.dataset.view); break;
+    case 'nav':
+      if (target.dataset.zone && ZONES.some(z => z.id === target.dataset.zone)) ui.selectedZone = target.dataset.zone;
+      setView(target.dataset.view);
+      break;
+    case 'codex-link': {
+      const entry = getEntry(target.dataset.entry);
+      if (entry && codexState().seen[entry.id]) {
+        codexUI.cat = entry.cat;
+        codexUI.open = entry.id;
+        setView('codex');
+      }
+      break;
+    }
     case 'start-action': startSkillAction(target.dataset.skill, target.dataset.action); break;
     case 'stop-activity': stopActivity(); break;
     case 'select-zone': ui.selectedZone = target.dataset.zone; renderView(); break;

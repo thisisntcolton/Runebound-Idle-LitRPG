@@ -303,3 +303,39 @@
 .rb-theme [data-realm-view="abilities"] .card .btn {margin-top:auto}
 .rb-theme :is(.ledger-card,.deep-card,.boss-card,.salvage-card,.repo-card) {border:3px ridge #a7864c;border-radius:2px;background:#4a3827;color:#f0e1c3;padding:20px}
 @media(max-width:600px){.rb-theme .combat-arena {gap:5px}.rb-theme .combatant {padding:12px 6px;border-width:3px}.rb-theme .combatant-name {font-size:15px}.rb-theme .combatant-icon .rb-art {width:80px;height:80px}.rb-theme .vs-divider {font-size:13px}.rb-theme .rb-location-scene>.rb-art {height:185px}.rb-theme .road-stats {display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+/* Journal: quest folios, illustrated rewards and discovered Codex entries. */
+.rb-theme .rb-journal-layout {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:22px;align-items:start}
+.rb-theme .rb-journal-layout>section,.rb-theme .rb-journal-layout>aside {min-width:0}
+.rb-theme .rb-journal-layout>aside {background:#493522;padding:16px;border:4px ridge #a78649}
+.rb-theme .rb-quest-card {margin-bottom:16px;border-left:7px solid #987441;box-shadow:0 4px 12px #1d150e}
+.rb-theme .rb-quest-card.main-quest {border-left-color:#cca44d;background:#f0e4c8}
+.rb-theme .rb-quest-card .card-title {font-size:20px;flex-wrap:wrap;margin-bottom:10px}
+.rb-theme .rb-quest-card .card-title>.rb-art {width:46px;height:46px}
+.rb-theme .rb-quest-card .card-yield {flex-wrap:wrap;gap:12px;align-items:center;line-height:1.8;color:#5b4325}
+.rb-theme .rb-quest-card .card-yield .rb-art,.rb-theme .rb-journal-layout .cost .rb-art {width:24px;height:24px}
+.rb-theme .rb-quest-links {display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rb-theme .rb-completed-quests {border:3px ridge #a58a50;background:#ded0ae;color:#382c1d;padding:16px;margin-top:22px}
+.rb-theme .rb-completed-quest {border-top:1px solid #ac9568;padding:12px 0;line-height:1.7}
+.rb-theme .rb-journal-layout .shop-row {flex-wrap:wrap}
+.rb-theme .codex-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;align-items:start}
+.rb-theme .codex-card {border:3px ridge #b69656;border-radius:2px;background:#e8dcbf;color:#382a19;padding:18px;min-height:145px;box-shadow:0 4px 12px #19120c}
+.rb-theme .codex-card.open {grid-column:1/-1;border-color:#d3ae5d;background:#f0e5cb}
+.rb-theme .codex-card-title {font:700 19px Georgia,serif;color:#59401e;display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.rb-theme .codex-card-title>.rb-art {width:44px;height:44px;flex:none}
+.rb-theme .codex-card .card-sub {color:#655032}
+.rb-theme .codex-card.locked {background:#443728;color:#d2c19e;opacity:1;filter:none;box-shadow:none;border-style:solid;border-color:#766247}
+.rb-theme .codex-card.locked :is(.card-sub,.muted) {color:#c9b895}
+.rb-theme .codex-card.open .codex-pass {border-left:3px solid #b49a63;padding:12px 18px;margin-block:10px;background:#e4d4b566}
+.rb-theme .codex-pass p {font:17px/1.8 Georgia,serif;color:#41311e}
+.rb-theme .codex-pass-tag {color:#775728}
+.rb-theme .codex-body {color:#45321c}
+.rb-theme .codex-more {color:#72562e;font-style:italic}
+.rb-theme .codex-entry-toggle {display:block;width:100%;text-align:left}
+/* Contrast follows the material, including existing inline var() bindings. */
+.rb-theme :is(.card,.char-sheet,.shop-row,.skill-header,.person-card,.where-row,.pet-banner,.pet-detail,.pet-tile,.egg-slot,.talent-node,.class-card,.talent-banner,.persist-grid,.codex-card:not(.locked),#modal-window) {
+  --text:#2e2418;--text-dim:#665034;--text-faint:#755e3d;--gold:#78520d;--xp:#2e6135;--danger:#a3332b;--sys-blue:#795317;--shard:#27606a;
+  --r-common:#51422e;--r-uncommon:#2f6138;--r-rare:#275e91;--r-epic:#754394;--r-legendary:#866014;
+}
+.rb-theme .card.locked {opacity:.8;filter:grayscale(.5)}
+.rb-theme .rb-quest-links:empty {display:none}
+@media(max-width:1100px){.rb-theme .rb-journal-layout {grid-template-columns:1fr}}

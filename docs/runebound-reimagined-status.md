@@ -72,3 +72,10 @@ All other extracted assets are presently **unmapped** and should be removed or m
 - Seven confirmed monster IDs map to matching supplied creature artwork. Unmatched creatures and zones retain original icons; no substitute locations or invented enemies were introduced.
 - Mystic Rifts now use illustrated encounter cards; incursion remaining-time text updates with its live timer. Road uses supplied location art with parchment story/choice and history layouts. Ability loadout/tomes integrate confirmed ability symbols and existing unlocks.
 - Verification: production build passed. Isolated-browser real-timer combat killed a slime; retreat worked; studying Heavy Blow auto-equipped it using the existing engine behavior; Road set-out/return and first Rift entry passed. All four Combat routes at four widths passed 16 overflow checks, no page errors. Earlier test attempts used an incorrect assumption that learned tomes require explicit equip; corrected the test after inspecting the existing auto-equip rule.
+
+## RB-UI-002 — milestone 5 (Journal)
+
+- Journal uses a two-column quest folio and bounty/lore sidebar, illustrated live rewards and completed-quest archive.
+- Contextual quest buttons resolve actual goal item/skill/monster/zone definitions; no quest claims, rewards or objectives are changed. Discovered bestiary entries can be opened directly; undiscovered entries remain hidden.
+- Codex uses illustrated entry cards, full-width reading pages, native keyboard toggles and relevant skill/hunting-ground links. Discovery and unread semantics remain owned by the existing system.
+- Verification: production build passed; Journal-to-woodcutting navigation and keyboard Codex open passed. Eight Journal/Codex width checks passed with no overflow/duplicate IDs/page errors. A browser-only static-import harness was added for final regression because bare dynamic renderer imports after Vite HMR can otherwise inspect a second module instance; final tests will use the shared module graph.

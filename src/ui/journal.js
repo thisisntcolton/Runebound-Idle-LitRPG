@@ -9,15 +9,26 @@ import { getItem } from '../data/items.js';
 import { activeMainQuest, activeSideQuests, questProgress, bountyState } from '../systems/quests.js';
 import { fmt } from '../core/format.js';
 import { combatLevel } from '../core/state.js';
+import { art, itemIcon } from './realm-art.js';
+import { SKILLS, TRAINABLE_SKILLS } from '../data/skills.js';
+import { CODEX } from '../data/codex.js';
+
+function questLinks(q) {
+  const g = q.goal;
+  const zone = g.zone || ZONES.find(z => z.monsters.some(m => m.id === g.monster))?.id;
+  const skill = g.skill || (g.item ? TRAINABLE_SKILLS.find(id => SKILLS[id].actions.some(a => a.output[g.item])) : null);
+  const entry = g.monster ? CODEX.find(e => e.when?.killsOf?.id === g.monster && state.codex.seen[e.id]) : null;
+  return `<nav class="rb-quest-links" aria-label="Quest activities">${zone ? `<button class="btn btn-sm" data-act="nav" data-view="combat" data-zone="${zone}">Visit hunting grounds</button>` : skill ? `<button class="btn btn-sm" data-act="nav" data-view="skill:${skill}">Train ${SKILLS[skill].name}</button>` : g.kind === 'hire' ? '<button class="btn btn-sm" data-act="nav" data-view="skills">Find hirelings</button>' : ''}${entry ? `<button class="btn btn-sm" data-act="codex-link" data-entry="${entry.id}">Read Codex entry</button>` : ''}</nav>`;
+}
 
 function rewardLine(r) {
   if (!r) return '';
   const parts = [];
-  if (r.gold) parts.push(`<span class="yield-gold">🪙 ${fmt(r.gold)}</span>`);
-  if (r.shards) parts.push(`<span style="color:var(--shard)">💠 ${r.shards}</span>`);
+  if (r.gold) parts.push(`<span class="yield-gold">${art('resources', 'gold-coins')} ${fmt(r.gold)} gold</span>`);
+  if (r.shards) parts.push(`<span>${art('rewards', 'rune-sigil')} ${r.shards} Fate Shards</span>`);
   if (r.items) for (const [id, qty] of Object.entries(r.items)) {
     const item = getItem(id);
-    parts.push(`${item?.icon || ''} ${item?.name} ×${qty}`);
+    parts.push(`${itemIcon(item)} ${item?.name} ×${qty}`);
   }
   return parts.join(' · ');
 }
@@ -26,15 +37,16 @@ function questCard(q, { spotlight = false } = {}) {
   const { cur, max } = questProgress(q);
   const pct = Math.min(100, cur / max * 100);
   return `
-    <div class="card" style="${spotlight ? 'border-color: var(--sys-blue); box-shadow: 0 0 18px rgba(77,163,255,0.12);' : ''} margin-bottom:12px">
-      <div class="card-title">📜 ${q.name} ${spotlight ? '<span class="pill" style="color:var(--sys-blue);border-color:var(--sys-blue)">MAIN</span>' : ''}</div>
+    <article class="card rb-quest-card ${spotlight ? 'main-quest' : ''}">
+      <div class="card-title">${art('gear', 'quest-scroll')} ${q.name} ${spotlight ? '<span class="pill">MAIN</span>' : ''}</div>
       <div class="card-sub">${q.giver} — ${q.brief}</div>
       <div class="action-bar-outer"><div class="action-bar-inner" style="width:${pct}%"></div></div>
       <div class="card-yield">
         <span>${cur} / ${max}</span>
         <span>${rewardLine(q.reward)}</span>
       </div>
-    </div>`;
+      ${questLinks(q)}
+    </article>`;
 }
 
 export function journalPanel() {
@@ -82,7 +94,8 @@ export function journalPanel() {
           <div class="action-bar-outer" style="margin:6px 0 2px"><div class="action-bar-inner" style="width:${pct}%"></div></div>
           <div class="shop-row-desc">${bs.kills} / ${b.count} kills — repeatable</div>
         </div>
-        <div class="cost">🪙 ${fmt(b.gold)}</div>
+        <div class="cost">${art('resources', 'gold-coins')} ${fmt(b.gold)}</div>
+        <button class="btn btn-sm" data-act="nav" data-view="combat" data-zone="${zone.id}">Hunt</button>
       </div>`;
   }).join('');
 
@@ -99,17 +112,22 @@ export function journalPanel() {
 
   return `
     <div class="panel-header">
-      <div class="panel-title">🗺️ Journal</div>
+      <div class="panel-title">${art('navigation', 'journal')} Journal</div>
       <div class="panel-subtitle">${completedCount} / ${totalQuests} quests · ${unlockedFrags.length} / ${Object.keys(FRAGMENTS).length} fragments</div>
     </div>
     ${cycleBanner}
+    <div class="rb-journal-layout"><section aria-label="Active quests">
     <div class="section-title">◈ Main Quest</div>
     ${mainBlock}
     <div class="section-title">🧵 Side Quests</div>
     ${sideBlock}
+    <details class="rb-completed-quests"><summary>Completed quests · ${completedCount}</summary>${[...MAIN_QUESTS, ...SIDE_QUESTS].filter(q => state.quests.completed[q.id]).map(q => `<div class="rb-completed-quest"><strong>✓ ${q.name}</strong><p>${q.brief}</p></div>`).join('') || '<p>No quests completed yet.</p>'}</details>
+    </section><aside aria-label="Bounties and lore">
+    <button class="btn btn-block" data-act="nav" data-view="codex">${art('navigation', 'codex')} Open the Codex</button>
     <div class="section-title">🎯 Bounties</div>
     ${bountyRows || '<div class="muted">Unlock more zones to post bounties.</div>'}
     <div class="section-title">📖 Lore Archive</div>
     ${loreBlock}
+    </aside></div>
   `;
 }
