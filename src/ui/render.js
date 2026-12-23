@@ -10,7 +10,7 @@ import { getMonster, ZONES } from '../data/monsters.js';
 import { getItem } from '../data/items.js';
 import { fmt } from '../core/format.js';
 import { on } from '../core/events.js';
-import { skillPanel, combatPanel, inventoryPanel, equipmentPanel,
+import { masterSkillsPanel, skillPanel, combatPanel, inventoryPanel, equipmentPanel,
          characterPanel, ascensionPanel, settingsPanel } from './panels.js';
 import { journalPanel } from './journal.js';
 import { riftsPanel } from './rifts.js';
@@ -187,7 +187,7 @@ export function renderSidebar() {
       level: adventureView().open ? '❗' : null,
       working: act?.type === 'adventure' })}
     ${navItem('abilities', '✨', 'Abilities')}
-    <div class="nav-section-label">Skills</div>
+    <div class="nav-section-label">Skills</div>${navItem('skills', '📖', 'Master Ledger')}
     ${TRAINABLE_SKILLS.map(id => navItem('skill:' + id, SKILLS[id].icon, SKILLS[id].name, {
       // Show the sandbox ceiling until you are past it; a bar reading
       // /199 from level one is a discouraging lie about the game you
@@ -248,7 +248,7 @@ function hasWorkingHireling(skillId) {
 export function renderView() {
   const el = document.getElementById('main-panel');
   const v = ui.view;
-  if (v === 'skills') el.innerHTML = `<div class="panel-header"><div class="panel-title">Master Skills Ledger</div><div class="panel-subtitle">Train your craft and chart your progress</div></div><div class="rb-skill-ledger">${TRAINABLE_SKILLS.map(id => `<button class="rb-ledger-entry" data-act="nav" data-view="skill:${id}"><img src="/assets/runebound/runtime/skills/${id}.png" alt="" onerror="this.style.display='none'"><span><strong>${SKILLS[id].name}</strong><small>Level ${skillLevel(id)} / ${levelCap()}</small></span></button>`).join('')}</div>`;
+  if (v === 'skills') el.innerHTML = masterSkillsPanel();
   else if (v.startsWith('skill:')) el.innerHTML = skillPanel(v.slice(6));
   else if (v === 'journal') el.innerHTML = journalPanel();
   else if (v === 'rifts') el.innerHTML = riftsPanel();

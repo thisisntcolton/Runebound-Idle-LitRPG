@@ -1,3 +1,4 @@
+import { art } from './realm-art.js';
 // ============================================================
 // PATH PANEL — your class, what it does, and what it costs you
 // ============================================================
@@ -49,7 +50,7 @@ function classCard(c, { chosen = false, selectable = false, showProgress = false
   return `
     <div class="class-card ${c.school} ${chosen ? 'chosen' : ''}">
       <div class="class-card-head">
-        <span class="class-icon">${c.icon}</span>
+        <span class="class-icon">${c.id === 'beastmaster' ? art('skills', 'beastmaster-path') : c.icon}</span>
         <div>
           <div class="class-name">${c.name}
             ${chosen ? '<span class="pill" style="border-color:var(--sys-blue);color:var(--sys-blue)">Your path</span>' : ''}
@@ -228,7 +229,7 @@ function talentTree(classId) {
   }).join('');
 
   return `
-    <div class="section-title">🌳 Talents
+    <div class="section-title">${art('skills', 'talents')} Talents
       <span class="pill">${pts.used} of ${MAX_POINTS} points spent</span></div>
     <div class="talent-banner ${spendable ? 'has-points' : ''}">
       <div>
@@ -246,8 +247,8 @@ function talentTree(classId) {
       </div>
     </div>
     <div class="muted" style="margin-bottom:14px">
-      <b>Talents are permanent.</b> Points and everything you spend them on are stored per class and
-      survive Ascension forever. The world resets; your training does not.<br>
+      <b>Talents belong to this cycle.</b> Earn a class Mastery by completing its capstone; Masteries
+      survive Ascension and stack when earned again. Talent points and ranks reset.<br>
       A maxed class has <b>${MAX_POINTS}</b> points and the full tree costs <b>${totalCost(classId)}</b> —
       you are choosing a build, not filling in a form.
     </div>
@@ -308,16 +309,16 @@ export function classPanel() {
 
     <div class="section-title">💠 What Ascension takes, and what it cannot</div>
     <div class="muted" style="margin-bottom:10px">
-      The short answer to the question everybody asks: <b>you keep every talent point and
-      every rank you have ever bought, in every tree.</b> What you lose is the class itself —
-      next cycle you choose again, and the tree you left is exactly where you left it.
+      The short answer: <b>you keep every earned Mastery, not talent points or
+      ranks.</b> Your class and its talent tree reset —
+      next cycle you choose and train again, with your permanent Masteries still applying.
     </div>
     ${persistenceBlock()}
 
     <div class="section-title">Not this time</div>
     <div class="muted" style="margin-bottom:10px">
-      Your path resets when you Ascend; these are what you could be next cycle. Any talents you
-      have already bought for them are still there, waiting.
+      Your path resets when you Ascend; these are what you could be next cycle. Masteries you
+      have already earned for them remain with you.
     </div>
     <div class="class-grid dim">${others.map(c => classCard(c, { showProgress: true })).join('')}</div>`;
 }

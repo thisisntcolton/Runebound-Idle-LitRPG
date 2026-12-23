@@ -192,3 +192,65 @@
 .rb-theme [data-realm-view="achievements"] .card:not(.locked) {border-left-color:#557449;background:#f1e7cc}
 @media(max-width:1100px) {.rb-theme .rb-hero-workbench {grid-template-columns:1fr}}
 @media(max-width:768px) {.rb-theme .look-layout {grid-template-columns:1fr}.rb-theme .look-preview {position:static}.rb-theme .char-sheet {padding:12px}.rb-theme .inv-grid {grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.rb-theme .char-hero-row {flex-wrap:wrap}}
+/* Skills ledger, resource workstations and progression trees. */
+.rb-theme .rb-ledger-heading {display:flex;gap:18px;align-items:center;padding:22px;border:4px ridge #a88b51;background:#e8dcbf;color:#322414}
+.rb-theme .rb-ledger-heading>.rb-art {width:80px;height:80px}
+.rb-theme .rb-ledger-heading h1 {font:700 clamp(23px,3vw,34px) Georgia,serif;margin:4px 0 8px}
+.rb-theme .rb-ledger-heading p {font:15px/1.5 Georgia,serif}
+.rb-theme .rb-ledger-heading .rb-eyebrow {color:#745026}
+.rb-theme .rb-ledger-entry {min-height:145px;border-width:4px;padding:15px;box-shadow:0 4px 10px #17110b}
+.rb-theme .rb-ledger-entry>.rb-art {width:64px;height:64px}
+.rb-theme .rb-ledger-entry>span {flex:1;min-width:0}
+.rb-theme .rb-ledger-entry .xp-bar-outer {height:10px;width:100%;margin:5px 0;background:#a39676}
+.rb-theme .rb-ledger-entry.working {border-color:#4c7641;box-shadow:inset 0 0 0 2px #4c7641}
+.rb-theme .rb-progression-links {display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.rb-theme .rb-progression-links .rb-art {width:30px;height:30px;margin-right:5px}
+.rb-theme .xp-bar-outer,.rb-theme .action-bar-outer {border-radius:2px;background:#857758;border:2px ridge #b99a58;height:14px}
+.rb-theme .xp-bar-inner,.rb-theme .action-bar-inner {border-radius:0;background:linear-gradient(#7ca75a,#416c38);height:100%}
+.rb-theme .skill-header {padding:18px;border:4px ridge #b49151;margin:18px 0}
+.rb-theme .skill-header .skill-level-big {color:#3b2915}
+.rb-theme .skill-header .xp-bar-label {color:#654d2b}
+.rb-theme .rb-resource-card {display:flex;flex-direction:column;min-height:260px;position:relative;overflow-wrap:anywhere}
+.rb-theme .rb-resource-card .card-yield {margin-top:auto;padding-top:10px;color:#654b25;gap:10px;flex-wrap:wrap}
+.rb-theme .rb-resource-illustration {height:100px;display:flex;justify-content:center;align-items:center;font-size:58px;background:radial-gradient(ellipse,#bfa77666,transparent 70%);margin-bottom:10px}
+.rb-theme .rb-resource-illustration .rb-art {width:92px;height:92px;filter:drop-shadow(0 6px 3px #6c4c2433)}
+.rb-theme .rb-resource-card.active-card {border-color:#4e783a;box-shadow:inset 0 0 0 2px #4e783a}
+.rb-theme .rb-resource-card .action-bar-outer {margin-top:10px}
+.rb-theme .section-title .rb-art {width:30px;height:30px}
+.rb-theme .class-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.rb-theme :is(.class-card,.talent-node,.talent-banner,.banked-block,.mastery-row) {border-radius:2px;border:3px ridge #ac8b4d;background:#e8dcbf;color:#332718;padding:18px}
+.rb-theme :is(.class-card,.talent-node,.talent-banner,.banked-block,.mastery-row) .muted {color:#6b5434}
+.rb-theme :is(.class-name,.talent-name,.talent-banner-title) {color:#59401e;font-family:Georgia,serif}
+.rb-theme .class-card.chosen {border-color:#c99a3b;background:#f1e5c9}
+.rb-theme .class-card-head {border-bottom:1px solid #b89b65;padding-bottom:12px}
+.rb-theme .class-blurb {font:15px/1.65 Georgia,serif;color:#4c3b24}
+.rb-theme .class-sig,.rb-theme .class-specialty {background:#cfbb9466;border-radius:2px;padding:10px;color:#4e3a1c;border-color:#a48a56}
+.rb-theme .class-effects {line-height:1.8;color:#3a4f2e}
+.rb-theme .class-penalty {color:#932f26}
+.rb-theme .talent-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.rb-theme .talent-tier {border-left:3px solid #96713c;padding-left:16px;margin-block:22px}
+.rb-theme .talent-tier-head {background:#5b422a;padding:12px;border:2px ridge #a18145;flex-wrap:wrap;gap:8px}
+.rb-theme .talent-node.maxed {border-color:#59793f}
+.rb-theme .talent-pip {border-radius:2px;border-color:#8c734b;background:#cbb58c}
+.rb-theme .talent-pip.on {background:#4e7637}
+.rb-theme .talent-desc {color:#5a4429;line-height:1.6}
+.rb-theme .talent-rank {color:#78581c}
+.rb-theme .ascend-hero {border:5px ridge #bb9857;border-radius:2px;padding:28px;background:radial-gradient(ellipse at top,#77572f,#2c241e);text-align:center}
+.rb-theme .ascend-shards-preview {font:700 46px Georgia,serif;color:#efca7c;margin:14px}
+.rb-theme .persist-grid {gap:18px;border:3px ridge #a1824d;background:#e8dcbf;padding:18px;color:#33281a}
+.rb-theme .persist-grid .muted {color:#655135}
+.rb-theme .persist-head.kept,.rb-theme .persist-mark {color:#35603a}
+.rb-theme .persist-head.lost,.rb-theme .persist-row.lost .persist-mark {color:#98382c}
+.rb-theme .persist-label {color:#372b1b}
+@media(max-width:860px){.rb-theme .rb-skill-ledger {grid-template-columns:1fr 1fr}.rb-theme .rb-ledger-entry {flex-direction:column;align-items:stretch}.rb-theme .rb-ledger-entry>.rb-art {align-self:center}.rb-theme .rb-ledger-heading {padding:12px;gap:10px}.rb-theme .rb-ledger-heading>.rb-art {width:45px;height:45px}}
+@media(max-width:600px){.rb-theme .persist-grid {grid-template-columns:1fr}.rb-theme .rb-ledger-entry {padding:10px;min-height:180px}.rb-theme .rb-resource-card {min-height:240px}.rb-theme .rb-skill-ledger {gap:8px}.rb-theme .rb-ledger-entry strong {font-size:15px}.rb-theme .rb-ledger-entry small {font-size:11px}}
+.rb-theme .rb-skill-workshop {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:20px;align-items:start}
+.rb-theme .rb-skill-workshop>aside {background:#463321;border:3px ridge #98733d;padding:12px;position:sticky;top:0;min-width:0}
+.rb-theme .rb-skill-workshop .shop-row {flex-wrap:wrap;gap:10px;padding:12px}
+.rb-theme .rb-skill-workshop .shop-row-info {min-width:130px}
+.rb-theme .rb-upgrade-track {height:7px;margin-top:8px;background:#b6a17b;border:1px solid #8c7148}
+.rb-theme .rb-upgrade-track span {height:100%;display:block;background:#5d7a44}
+.rb-theme .shop-row-title {font-family:Georgia,serif;color:#49331b}
+.rb-theme .shop-row-desc {color:#6c5435;line-height:1.6}
+.rb-theme .shop-row .cost {color:#75500e}
+@media(max-width:1100px){.rb-theme .rb-skill-workshop {grid-template-columns:1fr}.rb-theme .rb-skill-workshop>aside {position:static}}

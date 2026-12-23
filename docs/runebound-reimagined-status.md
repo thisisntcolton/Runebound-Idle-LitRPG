@@ -57,3 +57,11 @@ All other extracted assets are presently **unmapped** and should be removed or m
 - Appearance controls, character sheet and achievement ledger are redeveloped with distinct parchment/wood compositions; existing generated hero art and all appearance options remain.
 - Card actions gain keyboard activation; Escape closes existing modal dialogs. Skill summary is expandable. Inventory in the combined Hero view refreshes on skill output.
 - Verification: production build/typecheck passed; isolated Chromium keyboard item details, equip, enchant to +1 and unequip passed; 20 route/width checks at 320/390/768/1440 found no main-panel horizontal overflow and no page errors. Save/gameplay modules unchanged. Final broad regression remains outstanding.
+
+## RB-UI-002 — milestone 3 (Skills)
+
+- Ledger now shows actual XP/progress, levels, active training and progression links. Master Ledger remains available in contextual navigation after opening a skill.
+- All nine skill detail interfaces use illustrated resource workstations with live action/XP bars and a responsive improvement/hireling workshop. Upgrade tracks reflect actual purchased ranks; original timing, yields, unlocks, thieving risk and hireling task selectors are preserved.
+- Path cards, talent tiers/ranks, Masteries, Ascension preview and persistence comparison have distinct parchment/wood layouts.
+- Reconciled a pre-existing presentation contradiction: Path/Ascension prose claimed talent points/ranks survive, but `systems/prestige.js` and `data/persistence.js` reset them and retain Masteries. Corrected only UI copy to describe existing behavior; no progression logic changed.
+- Verification: build and content audit passed. Browser keyboard-started woodcutting produced one oak log and 10 XP on the real timer; improvement and hireling purchases both reached rank 1. All 12 Skills routes at four widths passed 48 overflow checks with no page errors. Broader Path/Ascension flows remain for final regression.

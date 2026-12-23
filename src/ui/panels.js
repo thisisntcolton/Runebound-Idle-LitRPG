@@ -64,6 +64,17 @@ function xpBarBlock(skillId) {
 }
 
 // ---------------- Skill panel ----------------
+export function masterSkillsPanel() {
+  return `<header class="rb-ledger-heading">${art('navigation', 'codex')}<div><div class="rb-eyebrow">The crafts of Hearthwick</div><h1>Master Skills Ledger</h1><p>Every trade, one living record. Total skill level ${totalSkillLevel()}.</p></div></header>
+    <div class="rb-skill-ledger">${TRAINABLE_SKILLS.map(id => {
+      const xp = state.skills[id].xp;
+      const held = levelForXp(xp) > levelCap();
+      const pct = held ? 100 : levelProgress(xp) * 100;
+      const working = state.activity?.type === 'skill' && state.activity.skillId === id;
+      return `<button class="rb-ledger-entry ${working ? 'working' : ''}" data-act="nav" data-view="skill:${id}">${art('skills', id)}<span><strong>${SKILLS[id].name}</strong><small>Level ${skillLevel(id)} / ${levelCap()} · ${working ? 'Training' : SKILLS[id].kind}</small><span class="xp-bar-outer"><span class="xp-bar-inner" style="display:block;width:${pct}%"></span></span><small>${fmtInt(xp)} XP${held ? ' · Banked at ceiling' : ''}</small></span></button>`;
+    }).join('')}</div><nav class="rb-progression-links" aria-label="Progression"><button class="btn" data-act="nav" data-view="class">${art('skills', 'talents')} Path & Talents</button><button class="btn" data-act="nav" data-view="ascension">${art('skills', 'ascension')} Ascension</button><button class="btn" data-act="nav" data-view="pets">${art('skills', 'beastmaster-path')} Menagerie</button></nav>`;
+}
+
 export function skillPanel(skillId) {
   const skill = SKILLS[skillId];
   const lvl = skillLevel(skillId);
@@ -104,9 +115,10 @@ export function skillPanel(skillId) {
       </div>` : '';
 
     return `
-      <div class="card clickable ${unlocked ? '' : 'locked'} ${isActive ? 'active-card' : ''}"
+      <div class="card rb-resource-card clickable ${unlocked ? '' : 'locked'} ${isActive ? 'active-card' : ''}"
            ${unlocked ? `data-act="${isActive ? 'stop-activity' : 'start-action'}" data-skill="${skillId}" data-action="${a.id}"` : ''}>
-        <div class="card-title"><span class="card-icon">${a.icon}</span> ${a.name}</div>
+        <div class="rb-resource-illustration">${itemIcon(getItem(Object.keys(a.output)[0])) || a.icon}</div>
+        <div class="card-title">${a.name}</div>
         <div class="card-sub">${unlocked ? `${(time / 1000).toFixed(1)}s per action` : `<span class="lock-req">Requires Lv. ${a.level}</span>`}</div>
         ${inputs ? `<div class="card-sub">${inputs}</div>` : ''}
         ${riskLine}
@@ -125,7 +137,7 @@ export function skillPanel(skillId) {
 
   return `
     <div class="panel-header">
-      <div class="panel-title">${skill.icon} ${skill.name}</div>
+      <div class="panel-title">${art('skills', skillId)} ${skill.name}</div>
       <div class="panel-subtitle">${skill.kind === 'gathering' ? 'Gathering' : 'Artisan'} skill</div>
     </div>
     <div class="panel-desc">${skill.desc}</div>
@@ -140,10 +152,10 @@ export function skillPanel(skillId) {
       </div>
       ${xpBarBlock(skillId)}
     </div>
-    <div class="card-grid">${cards}</div>
-    <div class="section-title">⚒ Improvements</div>
+    <div class="rb-skill-workshop"><section aria-label="Skill actions"><div class="card-grid">${cards}</div></section><aside aria-label="Improvements and hirelings">
+    <div class="section-title">${art('skills', 'smithing')} Improvements & Hirelings</div>
     ${upgrades.map(shopRowUpgrade).join('')}
-    ${hireling ? shopRowHireling(hireling) : ''}
+    ${hireling ? shopRowHireling(hireling) : ''}</aside></div>
   `;
 }
 
@@ -157,6 +169,7 @@ function shopRowUpgrade(u) {
       <div class="shop-row-info">
         <div class="shop-row-title">${u.name}</div>
         <div class="shop-row-desc">${u.desc}</div>
+        <div class="rb-upgrade-track" aria-label="${lvl} of ${u.maxLevel} improvements"><span style="width:${Math.min(100, lvl / u.maxLevel * 100)}%"></span></div>
       </div>
       <div class="shop-row-level">${lvl}/${u.maxLevel}</div>
       ${maxed
@@ -693,7 +706,7 @@ export function ascensionPanel() {
       : 'The System calls this "a fresh start with benefits." It seems eager. Almost hungry.';
 
   return `
-    <div class="panel-header"><div class="panel-title">💠 Ascension</div></div>
+    <div class="panel-header"><div class="panel-title">${art('skills', 'ascension')} Ascension</div></div>
     <div class="panel-desc">Offer your progress back to the System and be reborn stronger. Skills, gold, items, gear, upgrades and hirelings reset — Fate Shards and Perks are forever. Each shard grants a permanent +2% XP and +2% gold.<br><i style="color:var(--sys-blue)">${cycleNote}</i></div>
     <div class="ascend-hero">
       <div class="muted" style="letter-spacing:2px">ASCENDING NOW YIELDS</div>
@@ -713,7 +726,7 @@ export function ascensionPanel() {
     <div class="section-title">💠 What you keep</div>
     <div class="muted" style="margin-bottom:12px">
       Ascension is a reset, not a deletion. Everything on the left comes with you — including,
-      in full, every talent point and rank in every class tree you have ever touched.
+      every earned Mastery. Talent points and ranks reset; the list below reflects the actual reset rules.
     </div>
     ${persistenceBlock({ compact: true })}
 
