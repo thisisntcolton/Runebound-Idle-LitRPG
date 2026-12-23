@@ -24,6 +24,7 @@ export const itemArt = {
   bronze_bar: 'resources/bronze-ingot', iron_bar: 'resources/iron-ingot',
   raw_trout: 'resources/raw-fish', trout: 'resources/cooked-fish', bread: 'resources/bread',
   wheat: 'resources/wheat', rune_shard: 'resources/runic-shard',
+  herb_sagewort: 'resources/green-herb', herb_mooncap: 'resources/mushroom',
   bronze_weapon: 'gear/bronze-sword', bronze_helmet: 'gear/bronze-helm',
   iron_weapon: 'gear/iron-longsword', iron_helmet: 'gear/iron-helm', iron_chest: 'gear/iron-chestplate',
   cutpurse_coin: 'resources/gold-coins', pilfered_goods: 'resources/sack',
@@ -31,7 +32,7 @@ export const itemArt = {
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function itemIcon(item, className = '') {
   const path = itemArt[item?.id];
-  return path ? art(...path.split('/'), className) : (item?.icon || '');
+  return path ? art(...path.split('/'), className) : item?.type === 'tome' ? art('gear', 'red-tome', className) : (item?.icon || '');
 }
 export function itemDescription(item, qty = null) {
   return escapeHtml([item.name, qty !== null ? `Owned: ${qty}` : '',

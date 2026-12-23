@@ -88,7 +88,7 @@ export function leaderboardPanel() {
   let body;
   if (cloud.status === 'unavailable') {
     body = `<div class="card"><div class="card-title">☁️ Leaderboards are offline</div>
-      <div class="card-sub">No backend is reachable. Run <code>vercel dev</code> locally, or deploy to Vercel with a database connected, to see global rankings.</div></div>`;
+      <div class="card-sub">The public records are unavailable right now. Your local progress is safe; return later to check the rankings.</div></div>`;
   } else if (lbState.loading) {
     body = '<div class="muted">Consulting the System records…</div>';
   } else if (lbState.error === 'no_backend') {

@@ -105,6 +105,14 @@ export function renderDropFeed() {
 
 // ---------------- Sidebar ----------------
 function navItem(view, icon, label, { level = null, working = false } = {}) {
+  const navArt = { town:'town-map',home:'house',square:'square-market',table:'long-table',gate:'gate',character:'hero-sheet',inventory:'inventory',equipment:'hero-sheet',achievements:'achievements',combat:'combat',journal:'journal',codex:'codex',skills:'codex',settings:'settings' };
+  if (view.startsWith('skill:')) icon = art('skills', view.slice(6));
+  else if (navArt[view]) icon = art('navigation', navArt[view]);
+  else if (view === 'class' || view === 'pets') icon = art('skills', 'beastmaster-path');
+  else if (view === 'ascension') icon = art('skills', 'ascension');
+  else if (view === 'rifts') icon = art('rewards', 'rift-conqueror');
+  else if (view === 'road') icon = art('rewards', 'realm-explorer');
+  else if (view === 'abilities') icon = art('abilities', 'rune-burst');
   return `
     <button class="nav-item ${ui.view === view ? 'active' : ''}" data-act="nav" data-view="${view}">
       <span class="nav-icon">${icon}</span>
@@ -350,10 +358,20 @@ document.addEventListener('focusout', () => {
   }
 });
 
-export function setView(view) {
+const validView = view => HUBS.some(h => h.views.includes(view)) ||
+  (view.startsWith('skill:') && TRAINABLE_SKILLS.includes(view.slice(6)));
+export function setView(view, { historyEntry = true } = {}) {
+  if (typeof view !== 'string' || !validView(view)) return;
+  const changed = ui.view !== view;
   ui.view = view;
+  if (historyEntry && location.hash !== '#' + view) history.pushState(null, '', '#' + view);
   if (view === 'codex') markRead();
   renderView();
+  if (changed) {
+    const panel = document.getElementById('main-panel');
+    panel.scrollTop = 0;
+    panel.focus({ preventScroll: true });
+  }
   // Leaderboard data is fetched lazily whenever the panel is opened
   if (view === 'leaderboard' && cloud.status !== 'unavailable') {
     loadLeaderboard(lbState.board, renderView);
@@ -363,6 +381,7 @@ export function setView(view) {
 
 // ---------------- Topbar + per-tick dynamic updates ----------------
 function updateTopbar() {
+  setText('player-name', state.look?.name || 'Adventurer');
   document.getElementById('gold-display').textContent = fmt(state.gold);
   document.getElementById('shards-display').textContent = fmt(state.shards);
   document.getElementById('charlevel-display').textContent = 'Lv. ' + charLevel();
@@ -490,9 +509,13 @@ function spawnSplat(targetId, text, color) {
 // ---------------- Modals (with a queue for story beats) ----------------
 const modalQueue = [];
 
+let modalReturnFocus = null;
 export function showModal(html) {
-  document.getElementById('modal-window').innerHTML = html;
+  if (document.getElementById('modal-overlay').classList.contains('hidden')) modalReturnFocus = document.activeElement;
+  const dialog = document.getElementById('modal-window');
+  dialog.innerHTML = html;
   document.getElementById('modal-overlay').classList.remove('hidden');
+  (dialog.querySelector('button:not(:disabled),input,select,textarea') || dialog).focus();
 }
 
 export function queueModal(html) {
@@ -506,6 +529,9 @@ export function closeModal() {
     showModal(modalQueue.shift());
   } else {
     document.getElementById('modal-overlay').classList.add('hidden');
+    if (modalReturnFocus?.isConnected) modalReturnFocus.focus({ preventScroll: true });
+    else document.getElementById('main-panel').focus({ preventScroll: true });
+    modalReturnFocus = null;
   }
 }
 
@@ -900,9 +926,24 @@ export function initRenderer() {
   setCloudUIHooks({ queueModal, popup, renderView });
   setCodexUIHooks({ queueModal, popup });
   setEncounterUIHooks({ queueModal, popup });
+  const fromLocation = () => {
+    const view = location.hash.slice(1) || 'town';
+    if (validView(view) && ui.view !== view) setView(view, { historyEntry: false });
+  };
+  window.addEventListener('popstate', fromLocation);
+  window.addEventListener('hashchange', fromLocation);
+  if (validView(location.hash.slice(1))) ui.view = location.hash.slice(1);
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !document.getElementById('modal-overlay').classList.contains('hidden')) {
+    const modalOpen = !document.getElementById('modal-overlay').classList.contains('hidden');
+    if (e.key === 'Tab' && modalOpen) {
+      const controls = [...document.getElementById('modal-window').querySelectorAll('button:not(:disabled),input,select,textarea,a[href],[tabindex="0"]')];
+      const first = controls[0], last = controls.at(-1);
+      if (first && ((!e.shiftKey && (document.activeElement === last || !controls.includes(document.activeElement))) || (e.shiftKey && (document.activeElement === first || !controls.includes(document.activeElement))))) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    } else if (e.key === 'Escape' && modalOpen) {
       closeModal();
     } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) {
       e.preventDefault();
@@ -926,7 +967,7 @@ export function initRenderer() {
   let actionRefresh = 0;
   on('action-done', () => {
     const v = ui.view;
-    if (v !== 'inventory' && v !== 'character' && !v.startsWith('skill:')) return;
+    if (v !== 'inventory' && v !== 'character' && v !== 'skills' && !v.startsWith('skill:')) return;
     const now = performance.now();
     if (now - actionRefresh < 1500) return;
     actionRefresh = now;

@@ -420,8 +420,6 @@ export function combatPanel(ui) {
     <div class="panel-desc">Choose a hunting ground. Your hero fights automatically — keep food equipped or the System will be writing your obituary.</div>
     ${statBar}
     ${abilBar ? `<div class="ability-bar">${abilBar}</div>` : ''}
-    <div class="section-title" style="margin:14px 0 6px">🎁 Recent drops</div>
-    <div class="drop-feed" id="drop-feed"></div>
     ${arena}
     <div class="combat-controls">
       ${styles}
@@ -431,6 +429,8 @@ export function combatPanel(ui) {
     <div class="section-title">🗺 Hunting Grounds</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px">${zonePills}</div>
     ${selectedZone ? `${zoneArt[selectedZone.id] ? locationScene(zoneArt[selectedZone.id], selectedZone.name, 'Hunting grounds') : ''}<div class="panel-desc">${selectedZone.desc}</div><div class="zone-monster-list">${monsterCards}</div>` : '<div class="muted">Select a zone above.</div>'}
+    <div class="section-title" style="margin:14px 0 6px">🎁 Recent drops</div>
+    <div class="drop-feed" id="drop-feed"></div>
     <div class="section-title">⚒ Combat Improvements</div>
     ${UPGRADES.filter(u => u.skill === 'combat').map(shopRowUpgrade).join('')}
   `;

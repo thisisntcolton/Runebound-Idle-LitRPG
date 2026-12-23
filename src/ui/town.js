@@ -3,41 +3,24 @@
 // ============================================================
 import { state } from '../core/state.js';
 import { BUILDING_LIST, getBuilding, BUILDING_UNLOCK_LEVEL, MAX_BUILDING_LEVEL,
-         PLOT_POSITIONS, PLOT_W, PLOT_H, plotCost, upgradeCostFor,
+         PLOT_W, PLOT_H, plotCost, upgradeCostFor,
          INPUT_CATEGORIES, STAFF_TRAITS, REROLL_COST } from '../data/town.js';
 import { getItem } from '../data/items.js';
 import { townLevel, plotsAvailable, buildingUnlocked, plotReport, plotStaff,
          unassignedStaff, eligibleStock, canAfford, activeTownBuffs,
          staffSlotsFor, discounted } from '../systems/town.js';
 import { masteryBonus } from '../systems/classes.js';
-import { grassBackdrop, paths, tree, lamp, signpost, emptyPlot, lockedPlot,
-         forSalePlot, buildingArt, staffFigures, townsfolk, notableFigure } from './townart.js';
-import { WANDERER_LOOKS, NOTABLES, VILLAGER_NAMES, VILLAGER_TRADES,
-         VILLAGER_ERRANDS } from '../data/npcs.js';
-import { SKIN, HAIR_COLOR, CLOTH_COLOR, HAIR_STYLES, BUILDS,
-         randomLook } from '../data/appearance.js';
+import { emptyPlot, lockedPlot, forSalePlot, buildingArt } from './townart.js';
+import { NOTABLES } from '../data/npcs.js';
 import { population, residents, pendingVisitor, getVisitorDef, buildingCount } from '../systems/npcs.js';
 import { fmt, fmtInt, fmtDuration } from '../core/format.js';
 import { encounterView } from '../systems/encounters.js';
-import { PLACES, TOWN_VIEWBOX, hourNow } from '../data/places.js';
-import { placeArt } from './townart.js';
+import { PLACES } from '../data/places.js';
+
 import { peopleAt } from '../systems/lives.js';
-import { houseLevel } from '../systems/home.js';
+
 
 export const townUI = { selectedPlot: null, tab: 'build' };
-
-/**
- * Everything the villager renderer needs to build a stable cast.
- *
- * The residents are drawn from the SAME palettes and the same randomLook()
- * the player's own character uses, which is the point: a townsperson is a
- * person made the way you were made, not a differently-coloured rectangle.
- */
-const VILLAGE_PALETTES = {
-  SKIN, HAIR_COLOR, CLOTH_COLOR, HAIR_STYLES, BUILDS,
-  NAMES: VILLAGER_NAMES, TRADES: VILLAGER_TRADES, ERRANDS: VILLAGER_ERRANDS,
-  look: randomLook,
-};
 
 /**
  * The encounter banner. Sits above the map because it is time-limited and
@@ -88,86 +71,6 @@ function costLine(raw) {
 }
 
 // ---------------- The map ----------------
-
-function plotSvg(index) {
-  const plot = state.town.plots[index];
-  const pos = PLOT_POSITIONS[index];
-  const available = index < plotsAvailable();
-
-  let inner;
-  if (!plot.owned) {
-    inner = available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H);
-  } else if (!plot.building) {
-    inner = emptyPlot(PLOT_W, PLOT_H);
-  } else {
-    const report = plotReport(index);
-    const staff = plotStaff(index).length;
-    inner = `
-      ${buildingArt(plot.building, PLOT_W, PLOT_H, index)}
-      ${staffFigures(staff, PLOT_W, PLOT_H)}
-      ${report?.starved ? `
-        <g transform="translate(${PLOT_W - 26},18)">
-          <circle r="13" fill="#2a1a1a" stroke="var(--danger)" stroke-width="2"/>
-          <text y="5" text-anchor="middle" font-size="14">⚠</text>
-        </g>` : ''}
-      ${!report?.staffed ? `
-        <g transform="translate(${PLOT_W - 26},18)">
-          <circle r="13" fill="#2a2a1a" stroke="var(--gold)" stroke-width="2"/>
-          <text y="5" text-anchor="middle" font-size="13">💤</text>
-        </g>` : ''}
-      <g transform="translate(8,${PLOT_H - 6})">
-        <rect x="0" y="-15" width="44" height="18" rx="9"
-              fill="#12182a" opacity="0.9" stroke="var(--border-bright)"/>
-        <text x="22" y="-2" text-anchor="middle" font-size="11" font-family="monospace" fill="#d9e2f5">Lv.${plot.level}</text>
-      </g>`;
-  }
-
-  const selected = townUI.selectedPlot === index;
-  return `
-    <g class="town-plot ${selected ? 'sel' : ''}" transform="translate(${pos.x},${pos.y})"
-       data-act="select-plot" data-plot="${index}" style="cursor:pointer">
-      <rect x="-6" y="-6" width="${PLOT_W + 12}" height="${PLOT_H + 12}" rx="14"
-            fill="${selected ? 'rgba(77,163,255,0.14)' : 'transparent'}"
-            stroke="${selected ? 'var(--sys-blue)' : 'transparent'}" stroke-width="2"/>
-      ${inner}
-    </g>`;
-}
-
-/**
- * A civic place on the map.
- *
- * Deliberately drawn and labelled differently to a parcel: a place has a
- * nameplate and a door, a parcel has a level badge and a staff count. A
- * player should never have to click to find out which kind of thing they
- * are looking at.
- */
-function placeSvg(place) {
-  const locked = place.unlockTownLevel && townLevel() < place.unlockTownLevel;
-  const here = peopleAt(place.id);
-  return `
-    <g class="town-place ${locked ? 'locked' : ''}" transform="translate(${place.x},${place.y})"
-       ${locked ? '' : `data-act="enter-place" data-place="${place.id}"`}
-       style="cursor:${locked ? 'default' : 'pointer'}">
-      <rect x="-6" y="-6" width="${place.w + 12}" height="${place.h + 12}" rx="12"
-            fill="transparent" stroke="transparent" stroke-width="2" class="place-hit"/>
-      ${placeArt(place, { locked, level: houseLevel() })}
-      <g transform="translate(${place.w / 2}, ${place.h + 20})">
-        <rect x="-72" y="-14" width="144" height="21" rx="10"
-              fill="#12182a" opacity="0.92" stroke="var(--border-bright)"/>
-        <text y="1" text-anchor="middle" font-size="11.5" fill="#d9e2f5">${place.icon} ${place.name}</text>
-      </g>
-      ${locked ? `
-        <g transform="translate(${place.w / 2}, ${place.h / 2})">
-          <circle r="17" fill="#12182a" opacity="0.85" stroke="var(--border-bright)"/>
-          <text y="6" text-anchor="middle" font-size="17">🔒</text>
-        </g>` : ''}
-      ${here.length ? `
-        <g transform="translate(${place.w - 16}, 14)">
-          <circle r="13" fill="#12182a" opacity="0.92" stroke="var(--xp)"/>
-          <text y="5" text-anchor="middle" font-size="12" fill="#d9e2f5">${here.length}</text>
-        </g>` : ''}
-    </g>`;
-}
 
 function townMap() {
   const civic = [
@@ -503,7 +406,7 @@ export function townPanel() {
       return nextParcel !== null
         ? `<div class="stat-points-banner">◈ Town level ${lvl} — parcel ${avail + 1} unlocks at town level ${nextParcel}.
              Build or upgrade anything to raise it.</div>`
-        : `<div class="stat-points-banner">◈ Town level ${lvl} — every parcel in Hearthwick is yours.</div>`;
+        : `<div class="stat-points-banner">◈ Town level ${lvl} — every parcel in Hearthwick is available.</div>`;
     })()}
     ${encounterBanner()}
     ${visitorBlock()}

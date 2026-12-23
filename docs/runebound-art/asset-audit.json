@@ -1,0 +1,1026 @@
+{
+  "pack": "RB-ART-001",
+  "candidateCount": 192,
+  "shippedCount": 87,
+  "mappings": {
+    "items": {
+      "oak_log": "resources/oak-logs",
+      "willow_log": "resources/willow-logs",
+      "maple_log": "resources/maple-logs",
+      "yew_log": "resources/yew-logs",
+      "elder_log": "resources/elderwood-logs",
+      "copper_ore": "resources/copper-ore",
+      "iron_ore": "resources/iron-ore",
+      "bronze_bar": "resources/bronze-ingot",
+      "iron_bar": "resources/iron-ingot",
+      "raw_trout": "resources/raw-fish",
+      "trout": "resources/cooked-fish",
+      "bread": "resources/bread",
+      "wheat": "resources/wheat",
+      "rune_shard": "resources/runic-shard",
+      "herb_sagewort": "resources/green-herb",
+      "herb_mooncap": "resources/mushroom",
+      "bronze_weapon": "gear/bronze-sword",
+      "bronze_helmet": "gear/bronze-helm",
+      "iron_weapon": "gear/iron-longsword",
+      "iron_helmet": "gear/iron-helm",
+      "iron_chest": "gear/iron-chestplate",
+      "cutpurse_coin": "resources/gold-coins",
+      "pilfered_goods": "resources/sack"
+    },
+    "furniture": {
+      "plain_chair": "chair",
+      "straw_bed": "bed",
+      "stone_hearth": "hearth",
+      "tall_shelf": "bookshelf",
+      "quiet_chair": "chair",
+      "long_bench": "bench",
+      "guest_bed": "bed",
+      "welcome_mat": "welcome-mat",
+      "window_box": "flowerpot"
+    },
+    "monsters": {
+      "slime": "slime",
+      "boar": "boar",
+      "goblin": "goblin-scout",
+      "wolf": "wolf",
+      "ent": "treant",
+      "skeleton": "skeleton-warrior",
+      "spider": "spider"
+    },
+    "zones": {
+      "meadow": "sunlit-meadow",
+      "forest": "gloomroot-forest"
+    },
+    "abilities": {
+      "heavy_blow": "strike",
+      "cleave": "strike",
+      "parry": "guard",
+      "iron_stance": "guard",
+      "second_wind": "healing",
+      "firebomb": "flame"
+    }
+  },
+  "assets": [
+    {
+      "id": "frames.stone-outer-frame",
+      "file": "runtime/frames/stone-outer-frame.png",
+      "shipped": true
+    },
+    {
+      "id": "frames.aged-parchment",
+      "file": "runtime/frames/aged-parchment.png",
+      "shipped": false
+    },
+    {
+      "id": "frames.wood-recessed-panel",
+      "file": "runtime/frames/wood-recessed-panel.png",
+      "shipped": false
+    },
+    {
+      "id": "frames.bronze-parchment-card",
+      "file": "runtime/frames/bronze-parchment-card.png",
+      "shipped": false
+    },
+    {
+      "id": "frames.slate-panel",
+      "file": "runtime/frames/slate-panel.png",
+      "shipped": false
+    },
+    {
+      "id": "frames.title-plaque",
+      "file": "runtime/frames/title-plaque.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.stone-tab-normal",
+      "file": "runtime/controls/stone-tab-normal.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.stone-tab-hover",
+      "file": "runtime/controls/stone-tab-hover.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.stone-tab-pressed",
+      "file": "runtime/controls/stone-tab-pressed.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.stone-tab-active",
+      "file": "runtime/controls/stone-tab-active.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.parchment-button-normal",
+      "file": "runtime/controls/parchment-button-normal.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.parchment-button-hover",
+      "file": "runtime/controls/parchment-button-hover.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.parchment-button-pressed",
+      "file": "runtime/controls/parchment-button-pressed.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.parchment-button-disabled",
+      "file": "runtime/controls/parchment-button-disabled.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.slot-stone",
+      "file": "runtime/controls/slot-stone.png",
+      "shipped": true
+    },
+    {
+      "id": "controls.slot-selected",
+      "file": "runtime/controls/slot-selected.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.slot-rarity-teal",
+      "file": "runtime/controls/slot-rarity-teal.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.slot-wood",
+      "file": "runtime/controls/slot-wood.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.meter-empty",
+      "file": "runtime/controls/meter-empty.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.meter-green-full",
+      "file": "runtime/controls/meter-green-full.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.meter-red-full",
+      "file": "runtime/controls/meter-red-full.png",
+      "shipped": false
+    },
+    {
+      "id": "controls.parchment-toast",
+      "file": "runtime/controls/parchment-toast.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.corner-top-left",
+      "file": "runtime/ornaments/corner-top-left.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.corner-top-right",
+      "file": "runtime/ornaments/corner-top-right.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.corner-bottom-left",
+      "file": "runtime/ornaments/corner-bottom-left.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.corner-bottom-right",
+      "file": "runtime/ornaments/corner-bottom-right.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.stone-rail-horizontal",
+      "file": "runtime/ornaments/stone-rail-horizontal.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.stone-rail-vertical",
+      "file": "runtime/ornaments/stone-rail-vertical.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.wood-divider",
+      "file": "runtime/ornaments/wood-divider.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.bronze-divider",
+      "file": "runtime/ornaments/bronze-divider.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.bronze-rivet",
+      "file": "runtime/ornaments/bronze-rivet.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.bronze-diamond",
+      "file": "runtime/ornaments/bronze-diamond.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.arrow-right",
+      "file": "runtime/ornaments/arrow-right.png",
+      "shipped": false
+    },
+    {
+      "id": "ornaments.locked-padlock",
+      "file": "runtime/ornaments/locked-padlock.png",
+      "shipped": false
+    },
+    {
+      "id": "skills.woodcutting",
+      "file": "runtime/skills/woodcutting.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.mining",
+      "file": "runtime/skills/mining.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.fishing",
+      "file": "runtime/skills/fishing.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.smithing",
+      "file": "runtime/skills/smithing.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.cooking",
+      "file": "runtime/skills/cooking.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.alchemy",
+      "file": "runtime/skills/alchemy.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.farming",
+      "file": "runtime/skills/farming.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.thieving",
+      "file": "runtime/skills/thieving.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.runecrafting",
+      "file": "runtime/skills/runecrafting.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.beastmaster-path",
+      "file": "runtime/skills/beastmaster-path.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.ascension",
+      "file": "runtime/skills/ascension.png",
+      "shipped": true
+    },
+    {
+      "id": "skills.talents",
+      "file": "runtime/skills/talents.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.town-map",
+      "file": "runtime/navigation/town-map.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.hero-sheet",
+      "file": "runtime/navigation/hero-sheet.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.combat",
+      "file": "runtime/navigation/combat.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.journal",
+      "file": "runtime/navigation/journal.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.codex",
+      "file": "runtime/navigation/codex.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.inventory",
+      "file": "runtime/navigation/inventory.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.house",
+      "file": "runtime/navigation/house.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.square-market",
+      "file": "runtime/navigation/square-market.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.long-table",
+      "file": "runtime/navigation/long-table.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.gate",
+      "file": "runtime/navigation/gate.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.achievements",
+      "file": "runtime/navigation/achievements.png",
+      "shipped": true
+    },
+    {
+      "id": "navigation.settings",
+      "file": "runtime/navigation/settings.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.oak-logs",
+      "file": "runtime/resources/oak-logs.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.willow-logs",
+      "file": "runtime/resources/willow-logs.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.maple-logs",
+      "file": "runtime/resources/maple-logs.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.yew-logs",
+      "file": "runtime/resources/yew-logs.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.elderwood-logs",
+      "file": "runtime/resources/elderwood-logs.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.planks",
+      "file": "runtime/resources/planks.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.copper-ore",
+      "file": "runtime/resources/copper-ore.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.tin-ore",
+      "file": "runtime/resources/tin-ore.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.iron-ore",
+      "file": "runtime/resources/iron-ore.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.silver-ore",
+      "file": "runtime/resources/silver-ore.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.gold-ore",
+      "file": "runtime/resources/gold-ore.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.runic-shard",
+      "file": "runtime/resources/runic-shard.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.bronze-ingot",
+      "file": "runtime/resources/bronze-ingot.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.iron-ingot",
+      "file": "runtime/resources/iron-ingot.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.silver-ingot",
+      "file": "runtime/resources/silver-ingot.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.gold-ingot",
+      "file": "runtime/resources/gold-ingot.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.rough-gem",
+      "file": "runtime/resources/rough-gem.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.rune-crystal",
+      "file": "runtime/resources/rune-crystal.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.raw-fish",
+      "file": "runtime/resources/raw-fish.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.cooked-fish",
+      "file": "runtime/resources/cooked-fish.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.bread",
+      "file": "runtime/resources/bread.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.apple",
+      "file": "runtime/resources/apple.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.mushroom",
+      "file": "runtime/resources/mushroom.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.wheat",
+      "file": "runtime/resources/wheat.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.green-herb",
+      "file": "runtime/resources/green-herb.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.blue-herb",
+      "file": "runtime/resources/blue-herb.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.healing-potion",
+      "file": "runtime/resources/healing-potion.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.mana-potion",
+      "file": "runtime/resources/mana-potion.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.green-vial",
+      "file": "runtime/resources/green-vial.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.golden-tonic",
+      "file": "runtime/resources/golden-tonic.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.leather-hide",
+      "file": "runtime/resources/leather-hide.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.cloth-roll",
+      "file": "runtime/resources/cloth-roll.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.rope",
+      "file": "runtime/resources/rope.png",
+      "shipped": false
+    },
+    {
+      "id": "resources.sack",
+      "file": "runtime/resources/sack.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.gold-coins",
+      "file": "runtime/resources/gold-coins.png",
+      "shipped": true
+    },
+    {
+      "id": "resources.ancient-scroll",
+      "file": "runtime/resources/ancient-scroll.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.bronze-sword",
+      "file": "runtime/gear/bronze-sword.png",
+      "shipped": true
+    },
+    {
+      "id": "gear.iron-longsword",
+      "file": "runtime/gear/iron-longsword.png",
+      "shipped": true
+    },
+    {
+      "id": "gear.steel-greatsword",
+      "file": "runtime/gear/steel-greatsword.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.wooden-staff",
+      "file": "runtime/gear/wooden-staff.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.short-bow",
+      "file": "runtime/gear/short-bow.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.dagger",
+      "file": "runtime/gear/dagger.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.bronze-helm",
+      "file": "runtime/gear/bronze-helm.png",
+      "shipped": true
+    },
+    {
+      "id": "gear.iron-helm",
+      "file": "runtime/gear/iron-helm.png",
+      "shipped": true
+    },
+    {
+      "id": "gear.leather-hood",
+      "file": "runtime/gear/leather-hood.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.bronze-chestplate",
+      "file": "runtime/gear/bronze-chestplate.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.iron-chestplate",
+      "file": "runtime/gear/iron-chestplate.png",
+      "shipped": true
+    },
+    {
+      "id": "gear.mage-robe",
+      "file": "runtime/gear/mage-robe.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.bronze-boots",
+      "file": "runtime/gear/bronze-boots.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.leather-boots",
+      "file": "runtime/gear/leather-boots.png",
+      "shipped": true
+    },
+    {
+      "id": "gear.leather-gloves",
+      "file": "runtime/gear/leather-gloves.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.bronze-gauntlets",
+      "file": "runtime/gear/bronze-gauntlets.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.iron-shield",
+      "file": "runtime/gear/iron-shield.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.wooden-shield",
+      "file": "runtime/gear/wooden-shield.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.gold-amulet",
+      "file": "runtime/gear/gold-amulet.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.silver-ring",
+      "file": "runtime/gear/silver-ring.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.leather-belt",
+      "file": "runtime/gear/leather-belt.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.red-cloak",
+      "file": "runtime/gear/red-cloak.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.blue-gem-necklace",
+      "file": "runtime/gear/blue-gem-necklace.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.bronze-axe",
+      "file": "runtime/gear/bronze-axe.png",
+      "shipped": false
+    },
+    {
+      "id": "abilities.strike",
+      "file": "runtime/abilities/strike.png",
+      "shipped": true
+    },
+    {
+      "id": "abilities.guard",
+      "file": "runtime/abilities/guard.png",
+      "shipped": true
+    },
+    {
+      "id": "abilities.healing",
+      "file": "runtime/abilities/healing.png",
+      "shipped": true
+    },
+    {
+      "id": "abilities.rune-burst",
+      "file": "runtime/abilities/rune-burst.png",
+      "shipped": true
+    },
+    {
+      "id": "abilities.flame",
+      "file": "runtime/abilities/flame.png",
+      "shipped": true
+    },
+    {
+      "id": "abilities.lightning",
+      "file": "runtime/abilities/lightning.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.red-tome",
+      "file": "runtime/gear/red-tome.png",
+      "shipped": true
+    },
+    {
+      "id": "gear.blue-tome",
+      "file": "runtime/gear/blue-tome.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.green-tome",
+      "file": "runtime/gear/green-tome.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.quest-scroll",
+      "file": "runtime/gear/quest-scroll.png",
+      "shipped": true
+    },
+    {
+      "id": "gear.locked-chest",
+      "file": "runtime/gear/locked-chest.png",
+      "shipped": false
+    },
+    {
+      "id": "gear.runic-key",
+      "file": "runtime/gear/runic-key.png",
+      "shipped": false
+    },
+    {
+      "id": "npcs.tavernkeeper",
+      "file": "runtime/npcs/tavernkeeper.png",
+      "shipped": false
+    },
+    {
+      "id": "npcs.village-elder",
+      "file": "runtime/npcs/village-elder.png",
+      "shipped": false
+    },
+    {
+      "id": "npcs.messenger",
+      "file": "runtime/npcs/messenger.png",
+      "shipped": false
+    },
+    {
+      "id": "npcs.gate-captain",
+      "file": "runtime/npcs/gate-captain.png",
+      "shipped": false
+    },
+    {
+      "id": "npcs.lumberjack",
+      "file": "runtime/npcs/lumberjack.png",
+      "shipped": false
+    },
+    {
+      "id": "npcs.blacksmith",
+      "file": "runtime/npcs/blacksmith.png",
+      "shipped": false
+    },
+    {
+      "id": "npcs.alchemist",
+      "file": "runtime/npcs/alchemist.png",
+      "shipped": false
+    },
+    {
+      "id": "npcs.system-assessor",
+      "file": "runtime/npcs/system-assessor.png",
+      "shipped": false
+    },
+    {
+      "id": "pets.dog",
+      "file": "runtime/pets/dog.png",
+      "shipped": false
+    },
+    {
+      "id": "pets.fox",
+      "file": "runtime/pets/fox.png",
+      "shipped": false
+    },
+    {
+      "id": "pets.rabbit",
+      "file": "runtime/pets/rabbit.png",
+      "shipped": false
+    },
+    {
+      "id": "pets.lizard",
+      "file": "runtime/pets/lizard.png",
+      "shipped": false
+    },
+    {
+      "id": "bestiary.slime",
+      "file": "runtime/bestiary/slime.png",
+      "shipped": true
+    },
+    {
+      "id": "bestiary.boar",
+      "file": "runtime/bestiary/boar.png",
+      "shipped": true
+    },
+    {
+      "id": "bestiary.wolf",
+      "file": "runtime/bestiary/wolf.png",
+      "shipped": true
+    },
+    {
+      "id": "bestiary.spider",
+      "file": "runtime/bestiary/spider.png",
+      "shipped": true
+    },
+    {
+      "id": "bestiary.goblin-scout",
+      "file": "runtime/bestiary/goblin-scout.png",
+      "shipped": true
+    },
+    {
+      "id": "bestiary.treant",
+      "file": "runtime/bestiary/treant.png",
+      "shipped": true
+    },
+    {
+      "id": "bestiary.skeleton-warrior",
+      "file": "runtime/bestiary/skeleton-warrior.png",
+      "shipped": true
+    },
+    {
+      "id": "bestiary.shadow-beast",
+      "file": "runtime/bestiary/shadow-beast.png",
+      "shipped": false
+    },
+    {
+      "id": "bestiary.rift-elemental",
+      "file": "runtime/bestiary/rift-elemental.png",
+      "shipped": false
+    },
+    {
+      "id": "bestiary.arcane-wisp",
+      "file": "runtime/bestiary/arcane-wisp.png",
+      "shipped": false
+    },
+    {
+      "id": "bestiary.crystal-golem",
+      "file": "runtime/bestiary/crystal-golem.png",
+      "shipped": false
+    },
+    {
+      "id": "bestiary.abyssal-guardian",
+      "file": "runtime/bestiary/abyssal-guardian.png",
+      "shipped": false
+    },
+    {
+      "id": "rewards.realm-explorer",
+      "file": "runtime/rewards/realm-explorer.png",
+      "shipped": true
+    },
+    {
+      "id": "rewards.sword-champion",
+      "file": "runtime/rewards/sword-champion.png",
+      "shipped": true
+    },
+    {
+      "id": "rewards.master-craftsman",
+      "file": "runtime/rewards/master-craftsman.png",
+      "shipped": true
+    },
+    {
+      "id": "rewards.beastmaster-medallion",
+      "file": "runtime/rewards/beastmaster-medallion.png",
+      "shipped": false
+    },
+    {
+      "id": "rewards.legacy-tree",
+      "file": "runtime/rewards/legacy-tree.png",
+      "shipped": false
+    },
+    {
+      "id": "rewards.arcane-scholar",
+      "file": "runtime/rewards/arcane-scholar.png",
+      "shipped": false
+    },
+    {
+      "id": "rewards.rune-sigil",
+      "file": "runtime/rewards/rune-sigil.png",
+      "shipped": true
+    },
+    {
+      "id": "rewards.guild-laurel",
+      "file": "runtime/rewards/guild-laurel.png",
+      "shipped": true
+    },
+    {
+      "id": "rewards.rift-conqueror",
+      "file": "runtime/rewards/rift-conqueror.png",
+      "shipped": true
+    },
+    {
+      "id": "rewards.ascension-crown",
+      "file": "runtime/rewards/ascension-crown.png",
+      "shipped": false
+    },
+    {
+      "id": "rewards.celestial-cycle",
+      "file": "runtime/rewards/celestial-cycle.png",
+      "shipped": false
+    },
+    {
+      "id": "rewards.runebound-emblem",
+      "file": "runtime/rewards/runebound-emblem.png",
+      "shipped": true
+    },
+    {
+      "id": "furniture.welcome-mat",
+      "file": "runtime/furniture/welcome-mat.png",
+      "shipped": true
+    },
+    {
+      "id": "furniture.chair",
+      "file": "runtime/furniture/chair.png",
+      "shipped": true
+    },
+    {
+      "id": "furniture.hearth",
+      "file": "runtime/furniture/hearth.png",
+      "shipped": true
+    },
+    {
+      "id": "furniture.bed",
+      "file": "runtime/furniture/bed.png",
+      "shipped": true
+    },
+    {
+      "id": "furniture.bookshelf",
+      "file": "runtime/furniture/bookshelf.png",
+      "shipped": true
+    },
+    {
+      "id": "furniture.bench",
+      "file": "runtime/furniture/bench.png",
+      "shipped": true
+    },
+    {
+      "id": "furniture.dining-table",
+      "file": "runtime/furniture/dining-table.png",
+      "shipped": false
+    },
+    {
+      "id": "furniture.blue-rug",
+      "file": "runtime/furniture/blue-rug.png",
+      "shipped": false
+    },
+    {
+      "id": "furniture.wooden-chest",
+      "file": "runtime/furniture/wooden-chest.png",
+      "shipped": false
+    },
+    {
+      "id": "furniture.flowerpot",
+      "file": "runtime/furniture/flowerpot.png",
+      "shipped": true
+    },
+    {
+      "id": "furniture.lantern",
+      "file": "runtime/furniture/lantern.png",
+      "shipped": false
+    },
+    {
+      "id": "furniture.tapestry",
+      "file": "runtime/furniture/tapestry.png",
+      "shipped": false
+    },
+    {
+      "id": "furniture.training-dummy",
+      "file": "runtime/furniture/training-dummy.png",
+      "shipped": false
+    },
+    {
+      "id": "furniture.pet-bowl",
+      "file": "runtime/furniture/pet-bowl.png",
+      "shipped": false
+    },
+    {
+      "id": "furniture.nest-egg",
+      "file": "runtime/furniture/nest-egg.png",
+      "shipped": true
+    },
+    {
+      "id": "furniture.potted-tree",
+      "file": "runtime/furniture/potted-tree.png",
+      "shipped": false
+    },
+    {
+      "id": "locations.sunlit-meadow",
+      "file": "runtime/locations/sunlit-meadow.png",
+      "shipped": true
+    },
+    {
+      "id": "locations.gloomroot-forest",
+      "file": "runtime/locations/gloomroot-forest.png",
+      "shipped": true
+    },
+    {
+      "id": "locations.mountain-quarry",
+      "file": "runtime/locations/mountain-quarry.png",
+      "shipped": false
+    },
+    {
+      "id": "locations.ruined-marsh",
+      "file": "runtime/locations/ruined-marsh.png",
+      "shipped": false
+    },
+    {
+      "id": "locations.mystic-rift",
+      "file": "runtime/locations/mystic-rift.png",
+      "shipped": true
+    },
+    {
+      "id": "locations.the-road",
+      "file": "runtime/locations/the-road.png",
+      "shipped": true
+    },
+    {
+      "id": "locations.hearthwick-town-map",
+      "file": "runtime/locations/hearthwick-town-map.png",
+      "shipped": true
+    },
+    {
+      "id": "textures.parchment-texture",
+      "file": "runtime/textures/parchment-texture.png",
+      "shipped": true
+    },
+    {
+      "id": "textures.walnut-texture",
+      "file": "runtime/textures/walnut-texture.png",
+      "shipped": true
+    },
+    {
+      "id": "textures.slate-texture",
+      "file": "runtime/textures/slate-texture.png",
+      "shipped": true
+    }
+  ]
+}

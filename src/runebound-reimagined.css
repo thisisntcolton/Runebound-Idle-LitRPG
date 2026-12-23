@@ -339,3 +339,83 @@
 .rb-theme .card.locked {opacity:.8;filter:grayscale(.5)}
 .rb-theme .rb-quest-links:empty {display:none}
 @media(max-width:1100px){.rb-theme .rb-journal-layout {grid-template-columns:1fr}}
+/* Final shell composition: the log is a dock, never an overlay on play. */
+.rb-theme #app {height:100dvh;border:9px solid transparent;border-image:url('/assets/runebound/runtime/frames/stone-outer-frame.png') 56 stretch;max-width:1440px}
+.rb-theme #layout {min-height:0;overflow:hidden}
+.rb-theme #sidebar {background:linear-gradient(#4c3524cc,#37271de8),url('/assets/runebound/runtime/textures/walnut-texture.png') center/cover;padding-bottom:18px;flex-shrink:0;overflow-y:auto}
+.rb-theme #sidebar .nav-icon {display:flex;align-items:center;justify-content:center;flex:none}
+.rb-theme #sidebar .nav-icon .rb-art {width:25px;height:25px}
+.rb-theme #main-panel {padding-bottom:36px;min-width:0;outline:none}
+.rb-theme #system-log {position:relative;right:auto;bottom:auto;width:100%;flex:none;max-height:135px;border:0;border-top:3px ridge #a17a42;border-radius:0;box-shadow:none;backdrop-filter:none;background:#34291f}
+.rb-theme #system-log-messages {max-height:82px;padding:5px 14px;font:12px/1.45 var(--font-ui)}
+.rb-theme .system-log-header {padding:3px 12px;min-height:38px;font:700 11px Georgia,serif;letter-spacing:.12em;color:#e5c179;background:#493825}
+.rb-theme #log-toggle {min-height:32px;min-width:44px}
+.rb-theme #popup-container {width:min(500px,calc(100vw - 28px));top:14px;pointer-events:none}
+.rb-theme .sys-popup {border:4px ridge #b89a5b;border-radius:2px;background:#e8dcbf;color:#352719;padding:15px 20px;box-shadow:0 6px 22px #130d09aa;font-family:var(--font-ui)}
+.rb-theme .sys-popup-tag,.rb-theme .sys-popup.gold-popup .sys-popup-tag {color:#78551e}
+.rb-theme .sys-popup.gold-popup {border-color:#bd9650}
+.rb-theme :is(.house-books,.felt,.hazard-card,.visit-card) {border-radius:2px;border:4px ridge #aa8749}
+.rb-theme .house-books {background:#e8dcbf;padding:18px;color:#382b1a;--text-dim:#695334}
+.rb-theme .house-books .shop-row-title {color:#63481d}
+.rb-theme .felt {background:radial-gradient(ellipse,#3e5e3a,#223e2c);padding:22px}
+.rb-theme .pcard {border-radius:2px;border:2px ridge #c4aa72;background:#f1e7cf;color:#2b251b}
+.rb-theme .pcard.red {color:#a3332b}
+.rb-theme .pcard.back {background:#5c3c27;border-color:#b89b5e;color:#edc778}
+.rb-theme [data-realm-view="settings"] .shop-row {flex-wrap:wrap;gap:12px}
+.rb-theme [data-realm-view="leaderboard"] .shop-row {flex-wrap:wrap}
+.rb-theme .btn-danger {background:linear-gradient(#a3493a,#722e25);border-color:#cf8a66}
+.rb-theme .btn-primary {background:linear-gradient(#88632f,#5e421e);border-color:#d1ab5d}
+.rb-theme .btn-gold {background:linear-gradient(#9b7434,#684b21);border-color:#e1bc71}
+@media(max-width:600px){.rb-theme #app {border-width:4px}.rb-theme #sidebar {overflow-y:hidden}.rb-theme .topbar-currencies {gap:8px;flex-wrap:wrap}.rb-theme .topbar-active {min-width:0}.rb-theme .active-action {min-width:0;max-width:100%;font-size:11px;padding:5px 8px}.rb-theme #main-panel {padding-bottom:26px}.rb-theme #system-log {max-height:105px}.rb-theme #system-log-messages {max-height:55px;font-size:11px}.rb-theme #sidebar .nav-icon .rb-art {width:23px;height:23px}.rb-theme #topbar .topbar-sub {display:block;font-size:10px;letter-spacing:0}}
+@media(max-height:550px){.rb-theme #system-log-messages {max-height:35px}.rb-theme #topbar {padding:3px 8px}.rb-theme .hub-tab {min-height:40px}.rb-theme #sidebar {max-height:65px}}
+.rb-theme .save-io {background:#e8dcbf;color:#302517;border:3px inset #a58a51;border-radius:2px;min-height:130px}
+.rb-theme [data-realm-view="settings"] #save-io::placeholder {color:#6d5739}
+.rb-theme [data-realm-view="settings"]>div[style*="display:flex"] {flex-wrap:wrap}
+.rb-theme .char-sheet .btn {flex:none}
+.rb-theme #modal-window :focus-visible {outline-color:#865d20}
+.rb-theme .talent-banner .xp-bar-label {color:#6c5333}
+.rb-theme .house-books :is(.muted,.shop-row-title) {color:#604823}
+.rb-theme .where-name,.rb-theme .person-name,.rb-theme .home-slot-name {color:#453019}
+.rb-theme .care-label {color:inherit}
+.rb-theme [data-realm-view="wastes"] :is(.dig-card,.descent-card,.vigil-card) {border:3px ridge #a7844c;border-radius:2px}
+.rb-theme .rb-wastes-layout {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.rb-theme .rb-wastes-layout>section,.rb-theme .rb-wastes-layout>aside {min-width:0}
+.rb-theme .rb-wastes-layout :is(.ledger-card,.repo-card,.deep-card,.boss-card) {background:#e4d5b4;color:#342719;--text:#342719;--text-dim:#695337;--text-faint:#755c3b;--gold:#7e5612;--xp:#2f6138;--sys-blue:#77521b;--danger:#a3332b}
+.rb-theme .rb-wastes-layout :is(.ledger-title,.repo-title,.deep-title,.boss-title) {color:#5e421e;font-family:Georgia,serif}
+.rb-theme .rb-wastes-layout .section-title {margin-top:18px}
+.rb-theme .rb-wastes-layout .repo-option {border-radius:2px;background:#d0be98;color:#3c2c18;border-color:#a7884b;min-height:100px}
+.rb-theme .rb-wastes-layout .dig-grid {grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.rb-theme .rb-wastes-layout .depth-pips {flex-wrap:wrap}
+@media(max-width:1100px){.rb-theme .rb-wastes-layout {grid-template-columns:1fr}}
+body.rb-theme.era-wastes {--sys-blue:#d9ac5d;--text-faint:#baa983;--border-bright:#c99a3b}
+body.rb-theme.era-wastes .game-title {color:#f5d58c}
+body.rb-theme.era-wastes .system-log-header {background:#493825}
+body.rb-theme.era-wastes .ascend-shards-preview {color:#efca7c;text-shadow:none}
+/* Populated companion cards must reflow, not force a narrow panel wider. */
+.rb-theme :is(.card,.char-sheet,.shop-row,.skill-header,.person-card,.where-row,.pet-banner,.pet-detail,.pet-tile,.egg-slot,.talent-node,.class-card,.talent-banner,.persist-grid,.codex-card:not(.locked),#modal-window) {--bg-deep:#f1e5ca;--bg-panel:#d5c29b;--bg-panel-2:#d5c29b}
+body.rb-theme.era-wastes #system-log {border-top-color:#a17a42}
+@media(max-width:600px) {
+  .rb-theme #topbar {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}
+  .rb-theme .topbar-left {grid-column:1/-1;min-width:0}
+  .rb-theme .topbar-currencies {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+  .rb-theme .currency {padding:5px;gap:4px;font-size:12px;min-width:0;justify-content:center}
+  .rb-theme .currency-value {font-size:12px}
+  .rb-theme #buff-bar:empty {display:none}
+  .rb-theme #buff-bar:not(:empty) {grid-column:1/-1;grid-row:3}
+  .rb-theme .topbar-active {grid-column:2;grid-row:2}
+  .rb-theme .pet-banner {display:grid;grid-template-columns:80px minmax(0,1fr);padding:12px;gap:12px}
+  .rb-theme .pet-banner-art svg,.rb-theme .pet-banner-art .rb-art {width:80px;height:80px}
+  .rb-theme .pet-banner-actions {grid-column:1/-1;text-align:right}
+  .rb-theme .pet-banner .pet-care-row {display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:4px}
+  .rb-theme .pet-banner .care-bar {min-width:0}
+  .rb-theme .pet-detail {padding:12px;gap:16px}
+  .rb-theme .pet-detail-right,.rb-theme .pet-detail-left {min-width:0;max-width:100%;flex:1 1 100%}
+  .rb-theme .pet-care-detail {grid-template-columns:1fr}
+}
+.rb-theme .btn :is(.cost,.yield-gold,.unaffordable) {color:#fff0cf}
+.rb-theme .card-yield .rb-art {width:24px;height:24px}
+.rb-theme :is(.stat-points-banner,.way-onward,.encounter-card,.sys-popup) {--text:#2e2418;--text-dim:#665034;--text-faint:#755e3d;--gold:#78520d;--xp:#2e6135;--danger:#a3332b;--sys-blue:#795317;--shard:#27606a;color:#302416}
+.rb-theme [data-realm-view="combat"] .rb-location-scene {min-height:130px;margin:12px 0}
+.rb-theme [data-realm-view="combat"] .rb-location-scene>.rb-art {height:130px}
+.rb-theme [data-realm-view="combat"] .rb-location-scene h2 {font-size:27px}
+.rb-theme [data-realm-view="combat"] .panel-desc {margin-bottom:12px}

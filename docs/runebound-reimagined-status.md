@@ -1,4 +1,10 @@
-# RB-UI-001 implementation status
+# Runebound — A Realm Reimagined status
+
+**Current milestone: RB-UI-002 local implementation and verification complete; GO for feature-branch review. Production release remains NO-GO.**
+
+See the [final validation report](./runebound-reimagined-validation.md), [93-screen gallery](./runebound-art/SCREENSHOTS.md), [20 gameplay flow results](./runebound-art/gameplay-validation.json) and [292 native browser checks](./runebound-art/browser-validation.json). No gameplay/save schema, unrelated-game source, main/release branch or production deployment was changed. Live-backend and physical-device verification remain explicitly unrun.
+
+## Original RB-UI-001 foundation snapshot (historical)
 
 **Status: incomplete; not release-ready.** Branch `feature/runebound-a-realm-reimagined` was created from local `origin/main` at `86edccc`, which contains Runebound save-protection commit `77c0630`. The source checkout's unrelated pending work was left intact.
 
@@ -79,3 +85,12 @@ All other extracted assets are presently **unmapped** and should be removed or m
 - Contextual quest buttons resolve actual goal item/skill/monster/zone definitions; no quest claims, rewards or objectives are changed. Discovered bestiary entries can be opened directly; undiscovered entries remain hidden.
 - Codex uses illustrated entry cards, full-width reading pages, native keyboard toggles and relevant skill/hunting-ground links. Discovery and unread semantics remain owned by the existing system.
 - Verification: production build passed; Journal-to-woodcutting navigation and keyboard Codex open passed. Eight Journal/Codex width checks passed with no overflow/duplicate IDs/page errors. A browser-only static-import harness was added for final regression because bare dynamic renderer imports after Vite HMR can otherwise inspect a second module instance; final tests will use the shared module graph.
+
+## RB-UI-002 — milestone 6 (Final validation)
+
+- Completed material-aware contrast, compact mobile header, populated Menagerie reflow, keyboard/dialog focus handling, URL history/deep links, live ledger refresh, non-overlapping System Log dock and Era II Wastes composition.
+- Shipping audit: 87 confirmed mapped assets remain; 105 unmapped candidate PNGs were removed from the public bundle. Original RB-ART-001 package retained intact. Reference mockups, masters and documentation screenshots are not shipped as runtime assets.
+- Passed: both typechecks, production build, content/skills/reachability audits, 12 presentation/save/cloud tests, 70 unrelated-game tests, three Blackroot regression suites, six existing simulations, changed-JavaScript syntax and whitespace checks.
+- Passed: 20 isolated browser flow groups, version-1 save round trip, five-hub production smoke and all six unrelated entry-page boots. Native Chrome 159 passed 292 route/subview checks across eight viewport/orientation configurations, including native touch dispatch. Exported 93 desktop/tablet/mobile screenshots.
+- Native screenshot testing found and fixed a populated Menagerie overflow at 320–390px. Integrated-pane screenshots with incorrect compositor bounds were discarded/replaced. Test fixtures were corrected to initialize business parcels and respect existing tome auto-equip/expedition auto-collection behavior; no gameplay fix was substituted for a test assumption.
+- Final status: review-ready feature branch, no merge/deploy. Physical hardware/WebKit/Firefox and live backend-dependent account, visiting and leaderboard flows are not claimed as verified. The final report contains commands, manual acceptance steps, original-art fallbacks and precise limitations.
