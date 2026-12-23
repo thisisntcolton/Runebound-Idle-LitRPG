@@ -1,0 +1,51 @@
+# RB-UI-001 implementation status
+
+**Status: incomplete; not release-ready.** Branch `feature/runebound-a-realm-reimagined` was created from local `origin/main` at `86edccc`, which contains Runebound save-protection commit `77c0630`. The source checkout's unrelated pending work was left intact.
+
+## Implemented
+
+- Added five persistent hub tabs and contextual navigation without changing existing view IDs, actions, mechanics, or save schema.
+- Added a live Master Skills Ledger using actual trainable skill IDs and levels.
+- Applied Runebound-only stone, wood, parchment, bronze, button, focus, and responsive styles.
+- Extracted the 192 runtime PNG assets, excluding source masters and reference mockups.
+
+## Asset mapping used
+
+| Existing UI | Pack asset |
+|---|---|
+| Header | `rewards/runebound-emblem.png` |
+| Hub navigation | `navigation/town-map.png`, `hero-sheet.png`, `codex.png`, `combat.png`, `journal.png` |
+| Town art banner | `locations/hearthwick-town-map.png` |
+| Skills ledger | `skills/<existing skill ID>.png` where available |
+| Main surface | `textures/slate-texture.png` |
+
+All other extracted assets are presently **unmapped** and should be removed or mapped before release. The existing interactive SVG town map remains, preserving plot and place actions; the supplied illustration is displayed separately, not yet calibrated as an interactive map.
+
+## Missing implementation and verification
+
+- Every existing subview still needs detailed visual redevelopment. Equipment, inventory, combat, quests, Codex, appearance, Menagerie and ascension have not been visually audited end-to-end.
+- No new artwork is requested yet: mapping all 192 candidate assets to confirmed game IDs must come first. Any genuinely missing artwork should be listed after that mapping.
+- Responsive browser checks at all target widths, full gameplay flows, screenshot set, old-save round trip in-browser, and unrelated-game regression remain unrun.
+- No commit, push, merge, PR or deployment has been made.
+
+## Checks completed
+
+- Baseline `test/runebound-save.test.mjs`: 5 passed.
+- Updated branch `npm run build`: passed with existing chunk-size and static/dynamic import warnings.
+- Updated branch `npm run typecheck:orc`: passed.
+- Updated branch `npm run test:skills`: 0 problems.
+- Updated branch `npm run test:reach`: 0 unreachable and 0 undiscoverable.
+- Browser smoke: Town loaded on a new save; Skills hub and ledger opened. Other hubs and interactions are unverified.
+
+## Current recommendation
+
+**NO-GO.** Finish asset mapping, view overhaul, responsive/browser regression and save compatibility before committing and pushing as a review-ready branch.
+
+## RB-UI-002 — milestone 1 (Town)
+
+- Interactive supplied Hearthwick illustration replaces the duplicate banner/legacy civic map. Four calibrated native location buttons plus a complete accessible destination list retain the original `enter-place` actions and casino unlock.
+- Nine business parcels remain individually selectable in an illustrated district grid, preserving the business economy and existing detail controls. The supplied civic illustration has no nine-parcel geometry; it is not used to invent parcel positions.
+- House room composition, confirmed furniture icons, Square furnishings, civic introductions, resident cards, Gate and Menagerie surfaces use the new presentation language. Existing pet portraits remain authoritative; candidate dog/fox/rabbit/lizard artwork does not match the actual roster automatically.
+- Explicit artwork mapping lives in `src/ui/realm-art.js`; unmapped entities retain their original icons.
+- Verification: typecheck passed; production build passed (existing chunk-size/static-dynamic import warnings); skills/reachability passed; seven save/cloud tests passed; Blackroot unified-save regression passed. Isolated-browser parcel purchase and furniture placement/put-away passed. All six Town routes rendered at 320/390/768/1440 widths (24 checks), no page or main-panel horizontal overflow, no page errors. This is emulated Chromium layout testing, not physical-device certification.
+- NO-GO remains: milestones 2–6 outstanding. No save or gameplay module changed.

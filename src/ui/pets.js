@@ -1,3 +1,4 @@
+import { art } from './realm-art.js';
 // ============================================================
 // THE MENAGERIE — incubator, roster, care, breeding, egg shop
 // ============================================================
@@ -64,7 +65,7 @@ function companionBanner() {
   if (!summary) {
     return `
       <div class="pet-banner empty">
-        <div class="pet-banner-art muted" style="font-size:44px">🐾</div>
+        <div class="pet-banner-art">${art('skills', 'beastmaster-path')}</div>
         <div>
           <div class="pet-banner-name">No companion at your side</div>
           <div class="muted">Hatch an egg below, then send one along with you. Only the active pet
@@ -124,7 +125,7 @@ function eggSlot(egg) {
 function emptyEggSlot(n) {
   return `
     <div class="egg-slot empty">
-      <div class="egg-art" style="font-size:34px;opacity:0.35;line-height:86px">🪹</div>
+      <div class="egg-art">${art('furniture', 'nest-egg')}</div>
       <div class="muted">Empty nest ${n}</div>
     </div>`;
 }
@@ -536,7 +537,7 @@ export function petsPanel() {
 
   const header = `
     <div class="panel-header">
-      <div class="panel-title">🐾 The Menagerie</div>
+      <div class="panel-title">${art('skills', 'beastmaster-path')} The Menagerie</div>
       <div class="panel-subtitle">${pets().length} pet${pets().length === 1 ? '' : 's'} ·
         ${eggs().length} egg${eggs().length === 1 ? '' : 's'} warming ·
         ${fmtInt(state.pets?.hatched || 0)} hatched all told</div>

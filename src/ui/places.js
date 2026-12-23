@@ -1,3 +1,4 @@
+import { furnitureIcon, placeIntro } from './realm-art.js';
 // ============================================================
 // THE PLACES — what you see when you walk into one
 //
@@ -30,15 +31,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c =>
 function header(id, sub) {
   const p = getPlace(id);
   const hour = hourNow();
-  return `
-    <div class="panel-header">
-      <div class="panel-title">${p.icon} ${p.name}</div>
-      <div class="panel-subtitle">${hour.icon} ${hour.label}${sub ? ' · ' + sub : ''}</div>
-    </div>
-    <div class="place-back"><button class="btn btn-sm" data-act="nav" data-view="town">← Back to Hearthwick</button></div>
-    <div class="panel-desc">${p.blurb}</div>`;
+  return placeIntro(id, p.name, p.blurb, `${hour.label}${sub ? ' · ' + sub : ''}`);
 }
-
 // ============================================================
 // YOUR HOUSE
 // ============================================================
@@ -54,10 +48,10 @@ export function homePanel() {
 
   const slots = Array.from({ length: room.slots }, (_, i) => {
     const f = room.placed[i];
-    if (!f) return `<div class="home-slot empty"><span class="muted">empty</span></div>`;
+    if (!f) return `<div class="home-slot empty"><span class="rb-empty-slot">+</span><span class="muted">Room for a story</span></div>`;
     return `
       <div class="home-slot filled rarity-${f.rarity}" title="${esc(f.blurb)}">
-        <div class="home-slot-icon">${f.icon}</div>
+        <div class="home-slot-icon">${furnitureIcon(f)}</div>
         <div class="home-slot-name">${f.name}</div>
         <div class="home-slot-set">${SETS[f.set]?.icon} ${SETS[f.set]?.name}</div>
         <button class="btn btn-sm" data-act="home-unplace" data-room="${room.id}" data-index="${i}">Put away</button>
@@ -81,7 +75,7 @@ export function homePanel() {
         ? `<br><span style="color:var(--xp)">✦ Complete set — ${room.complete.icon} <b>${room.complete.name}</b>: ${room.complete.desc}</span>`
         : `<br><span style="font-size:11.5px">Fill all ${room.slots} places from a single set to earn its bonus.</span>`}
     </div>
-    <div class="home-grid">${slots}</div>
+    <section class="rb-room-scene" aria-label="Furnished room"><div class="home-grid">${slots}</div></section>
 
     <div class="section-title">📦 In storage</div>
     ${storable.length ? `
@@ -89,7 +83,7 @@ export function homePanel() {
         ${storable.map(f => `
           <button class="food-chip rarity-${f.rarity}" data-act="home-place" data-furniture="${f.id}"
                   data-room="${room.id}" title="${esc(f.blurb)}">
-            <span style="font-size:19px">${f.icon}</span>
+            <span style="font-size:19px">${furnitureIcon(f)}</span>
             <span>${f.name}</span>
             <b>×${spare(f.id)}</b>
             <span class="food-bond">${SETS[f.set]?.icon}</span>
@@ -177,7 +171,7 @@ export function squarePanel() {
         const have = state.home?.owned?.[f.id] || 0;
         return `
           <div class="card ${placesUI.shopTab === 'found' && !have ? 'locked' : ''}">
-            <div class="card-title"><span class="card-icon">${f.icon}</span> ${f.name}
+            <div class="card-title"><span class="card-icon">${furnitureIcon(f)}</span> ${f.name}
               <span class="pill rarity-${f.rarity}">${f.rarity}</span></div>
             <div class="card-sub" style="font-style:italic;opacity:0.8">${f.blurb}</div>
             <div class="card-sub">${SETS[f.set]?.icon} ${SETS[f.set]?.name} · ${ROOMS.find(r => r.id === f.room)?.name}</div>
@@ -461,7 +455,7 @@ export function visitPanel() {
         <div class="home-grid">
           ${list.map(id => getFurniture(id)).filter(Boolean).map(f => `
             <div class="home-slot filled rarity-${f.rarity}">
-              <div class="home-slot-icon">${f.icon}</div>
+              <div class="home-slot-icon">${furnitureIcon(f)}</div>
               <div class="home-slot-name">${esc(f.name)}</div>
             </div>`).join('')}
         </div>`;

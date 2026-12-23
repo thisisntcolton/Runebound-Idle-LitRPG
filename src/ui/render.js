@@ -112,6 +112,22 @@ function navItem(view, icon, label, { level = null, working = false } = {}) {
     </button>`;
 }
 
+// Presentation-only grouping: game view IDs and their handlers remain unchanged.
+const HUBS = [
+  { id: 'town', label: 'Town Map', icon: 'town-map', defaultView: 'town', views: ['town','home','square','table','gate','visit','pets','casino'] },
+  { id: 'hero', label: 'Hero Sheet', icon: 'hero-sheet', defaultView: 'character', views: ['character','equipment','inventory','look','achievements'] },
+  { id: 'skills', label: 'Skills', icon: 'codex', defaultView: 'skills', views: ['skills','class','ascension'] },
+  { id: 'combat', label: 'Combat', icon: 'combat', defaultView: 'combat', views: ['combat','rifts','road','abilities','wastes'] },
+  { id: 'journal', label: 'Journal', icon: 'journal', defaultView: 'journal', views: ['journal','codex','leaderboard','settings'] },
+];
+const hubFor = view => view.startsWith('skill:') ? HUBS[2] : HUBS.find(h => h.views.includes(view)) || HUBS[1];
+function renderHubNav() {
+  const el = document.getElementById('hub-nav');
+  if (!el) return;
+  const current = hubFor(ui.view);
+  el.innerHTML = HUBS.map(h => `<button class="hub-tab ${h === current ? 'active' : ''}" data-act="nav" data-view="${h.defaultView}" ${h === current ? 'aria-current="page"' : ''}><img src="/assets/runebound/runtime/navigation/${h.icon}.png" alt="" loading="lazy"><span>${h.label}</span></button>`).join('');
+}
+
 /**
  * A locked row where the Wastes will be.
  *
@@ -143,7 +159,7 @@ function sealedNavHint() {
 export function renderSidebar() {
   const act = state.activity;
   const el = document.getElementById('sidebar');
-  el.innerHTML = `
+  const allNavigation = `
     <div class="nav-section-label">Hearthwick</div>
     ${navItem('town', '🏘️', 'The Town', {
       level: state.town?.unlocked ? 'Lv.' + townLevel() : null,
@@ -192,6 +208,18 @@ export function renderSidebar() {
     ${navItem('leaderboard', '🏆', 'Leaderboard')}
     ${navItem('settings', '⚙️', 'Settings', { level: cloud.status === 'signed-in' ? '☁️' : null })}
   `;
+  // Keep the existing conditional links and badges, but show only the active
+  // hub's destinations. No game-state field or save schema is introduced.
+  const context = document.createElement('div');
+  context.innerHTML = allNavigation;
+  const hub = hubFor(ui.view);
+  for (const child of [...context.children]) {
+    if (child.matches('.nav-section-label')) { child.remove(); continue; }
+    const view = child.dataset.view;
+    if (!view || !(hub.views.includes(view) || (hub.id === 'skills' && view.startsWith('skill:')))) child.remove();
+  }
+  el.innerHTML = `<div class="context-title">${hub.label}</div>${context.innerHTML}`;
+  renderHubNav();
 }
 
 function codexBadge() {
@@ -219,7 +247,8 @@ function hasWorkingHireling(skillId) {
 export function renderView() {
   const el = document.getElementById('main-panel');
   const v = ui.view;
-  if (v.startsWith('skill:')) el.innerHTML = skillPanel(v.slice(6));
+  if (v === 'skills') el.innerHTML = `<div class="panel-header"><div class="panel-title">Master Skills Ledger</div><div class="panel-subtitle">Train your craft and chart your progress</div></div><div class="rb-skill-ledger">${TRAINABLE_SKILLS.map(id => `<button class="rb-ledger-entry" data-act="nav" data-view="skill:${id}"><img src="/assets/runebound/runtime/skills/${id}.png" alt="" onerror="this.style.display='none'"><span><strong>${SKILLS[id].name}</strong><small>Level ${skillLevel(id)} / ${levelCap()}</small></span></button>`).join('')}</div>`;
+  else if (v.startsWith('skill:')) el.innerHTML = skillPanel(v.slice(6));
   else if (v === 'journal') el.innerHTML = journalPanel();
   else if (v === 'rifts') el.innerHTML = riftsPanel();
   else if (v === 'abilities') el.innerHTML = abilitiesPanel();

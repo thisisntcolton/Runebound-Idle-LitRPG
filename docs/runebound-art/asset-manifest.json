@@ -1,0 +1,3357 @@
+{
+  "pack": "RB-ART-001",
+  "version": "1.0",
+  "initiative": "Runebound — A Realm Reimagined",
+  "originalReferenceCount": 20,
+  "assetCount": 192,
+  "assets": [
+    {
+      "id": "frames.stone-outer-frame",
+      "file": "runtime/frames/stone-outer-frame.png",
+      "category": "frames",
+      "width": 512,
+      "height": 224,
+      "alpha": true,
+      "source": "source-art/frames.png",
+      "sourceRect": {
+        "x": 20,
+        "y": 33,
+        "width": 726,
+        "height": 318
+      },
+      "nineSlice": {
+        "slice": [
+          56,
+          56,
+          56,
+          56
+        ],
+        "cssBorderWidth": 24,
+        "fillCenter": false,
+        "status": "Proposed; verify at target component sizes before ship"
+      },
+      "center": "transparent"
+    },
+    {
+      "id": "frames.aged-parchment",
+      "file": "runtime/frames/aged-parchment.png",
+      "category": "frames",
+      "width": 512,
+      "height": 208,
+      "alpha": true,
+      "source": "source-art/frames.png",
+      "sourceRect": {
+        "x": 790,
+        "y": 49,
+        "width": 723,
+        "height": 292
+      },
+      "nineSlice": {
+        "slice": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "cssBorderWidth": 12,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      }
+    },
+    {
+      "id": "frames.wood-recessed-panel",
+      "file": "runtime/frames/wood-recessed-panel.png",
+      "category": "frames",
+      "width": 512,
+      "height": 196,
+      "alpha": true,
+      "source": "source-art/frames.png",
+      "sourceRect": {
+        "x": 22,
+        "y": 405,
+        "width": 723,
+        "height": 276
+      },
+      "nineSlice": {
+        "slice": [
+          26,
+          26,
+          26,
+          26
+        ],
+        "cssBorderWidth": 12,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      }
+    },
+    {
+      "id": "frames.bronze-parchment-card",
+      "file": "runtime/frames/bronze-parchment-card.png",
+      "category": "frames",
+      "width": 512,
+      "height": 196,
+      "alpha": true,
+      "source": "source-art/frames.png",
+      "sourceRect": {
+        "x": 789,
+        "y": 405,
+        "width": 728,
+        "height": 275
+      },
+      "nineSlice": {
+        "slice": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "cssBorderWidth": 14,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      }
+    },
+    {
+      "id": "frames.slate-panel",
+      "file": "runtime/frames/slate-panel.png",
+      "category": "frames",
+      "width": 512,
+      "height": 184,
+      "alpha": true,
+      "source": "source-art/frames.png",
+      "sourceRect": {
+        "x": 23,
+        "y": 730,
+        "width": 721,
+        "height": 258
+      },
+      "nineSlice": {
+        "slice": [
+          23,
+          23,
+          23,
+          23
+        ],
+        "cssBorderWidth": 11,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      }
+    },
+    {
+      "id": "frames.title-plaque",
+      "file": "runtime/frames/title-plaque.png",
+      "category": "frames",
+      "width": 512,
+      "height": 200,
+      "alpha": true,
+      "source": "source-art/frames.png",
+      "sourceRect": {
+        "x": 790,
+        "y": 718,
+        "width": 727,
+        "height": 282
+      },
+      "displayMode": "Aspect-preserving decorative plaque; center ornament means avoid nine-slice"
+    },
+    {
+      "id": "controls.stone-tab-normal",
+      "file": "runtime/controls/stone-tab-normal.png",
+      "category": "controls",
+      "width": 192,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 21,
+        "y": 140,
+        "width": 285,
+        "height": 141
+      },
+      "nineSlice": {
+        "slice": [
+          22,
+          22,
+          22,
+          22
+        ],
+        "cssBorderWidth": 11,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      },
+      "state": "normal"
+    },
+    {
+      "id": "controls.stone-tab-hover",
+      "file": "runtime/controls/stone-tab-hover.png",
+      "category": "controls",
+      "width": 192,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 335,
+        "y": 139,
+        "width": 283,
+        "height": 142
+      },
+      "nineSlice": {
+        "slice": [
+          22,
+          22,
+          22,
+          22
+        ],
+        "cssBorderWidth": 11,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      },
+      "state": "hover"
+    },
+    {
+      "id": "controls.stone-tab-pressed",
+      "file": "runtime/controls/stone-tab-pressed.png",
+      "category": "controls",
+      "width": 192,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 646,
+        "y": 140,
+        "width": 284,
+        "height": 141
+      },
+      "nineSlice": {
+        "slice": [
+          22,
+          22,
+          22,
+          22
+        ],
+        "cssBorderWidth": 11,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      },
+      "state": "pressed"
+    },
+    {
+      "id": "controls.stone-tab-active",
+      "file": "runtime/controls/stone-tab-active.png",
+      "category": "controls",
+      "width": 192,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 958,
+        "y": 139,
+        "width": 284,
+        "height": 143
+      },
+      "nineSlice": {
+        "slice": [
+          22,
+          22,
+          22,
+          22
+        ],
+        "cssBorderWidth": 11,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      },
+      "state": "active"
+    },
+    {
+      "id": "controls.parchment-button-normal",
+      "file": "runtime/controls/parchment-button-normal.png",
+      "category": "controls",
+      "width": 192,
+      "height": 90,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 19,
+        "y": 426,
+        "width": 288,
+        "height": 135
+      },
+      "nineSlice": {
+        "slice": [
+          18,
+          18,
+          18,
+          18
+        ],
+        "cssBorderWidth": 9,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      },
+      "state": "normal"
+    },
+    {
+      "id": "controls.parchment-button-hover",
+      "file": "runtime/controls/parchment-button-hover.png",
+      "category": "controls",
+      "width": 192,
+      "height": 90,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 333,
+        "y": 426,
+        "width": 287,
+        "height": 135
+      },
+      "nineSlice": {
+        "slice": [
+          18,
+          18,
+          18,
+          18
+        ],
+        "cssBorderWidth": 9,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      },
+      "state": "hover"
+    },
+    {
+      "id": "controls.parchment-button-pressed",
+      "file": "runtime/controls/parchment-button-pressed.png",
+      "category": "controls",
+      "width": 192,
+      "height": 90,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 646,
+        "y": 426,
+        "width": 288,
+        "height": 135
+      },
+      "nineSlice": {
+        "slice": [
+          18,
+          18,
+          18,
+          18
+        ],
+        "cssBorderWidth": 9,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      },
+      "state": "pressed"
+    },
+    {
+      "id": "controls.parchment-button-disabled",
+      "file": "runtime/controls/parchment-button-disabled.png",
+      "category": "controls",
+      "width": 192,
+      "height": 90,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 959,
+        "y": 425,
+        "width": 289,
+        "height": 137
+      },
+      "nineSlice": {
+        "slice": [
+          18,
+          18,
+          18,
+          18
+        ],
+        "cssBorderWidth": 9,
+        "fillCenter": true,
+        "status": "Proposed; verify at target component sizes before ship"
+      },
+      "state": "disabled"
+    },
+    {
+      "id": "controls.slot-stone",
+      "file": "runtime/controls/slot-stone.png",
+      "category": "controls",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 34,
+        "y": 666,
+        "width": 262,
+        "height": 250
+      }
+    },
+    {
+      "id": "controls.slot-selected",
+      "file": "runtime/controls/slot-selected.png",
+      "category": "controls",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 345,
+        "y": 666,
+        "width": 263,
+        "height": 250
+      }
+    },
+    {
+      "id": "controls.slot-rarity-teal",
+      "file": "runtime/controls/slot-rarity-teal.png",
+      "category": "controls",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 657,
+        "y": 666,
+        "width": 263,
+        "height": 250
+      }
+    },
+    {
+      "id": "controls.slot-wood",
+      "file": "runtime/controls/slot-wood.png",
+      "category": "controls",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 966,
+        "y": 665,
+        "width": 270,
+        "height": 254
+      }
+    },
+    {
+      "id": "controls.meter-empty",
+      "file": "runtime/controls/meter-empty.png",
+      "category": "controls",
+      "width": 192,
+      "height": 54,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 26,
+        "y": 1048,
+        "width": 275,
+        "height": 77
+      }
+    },
+    {
+      "id": "controls.meter-green-full",
+      "file": "runtime/controls/meter-green-full.png",
+      "category": "controls",
+      "width": 192,
+      "height": 54,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 339,
+        "y": 1048,
+        "width": 275,
+        "height": 77
+      }
+    },
+    {
+      "id": "controls.meter-red-full",
+      "file": "runtime/controls/meter-red-full.png",
+      "category": "controls",
+      "width": 192,
+      "height": 54,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 652,
+        "y": 1048,
+        "width": 276,
+        "height": 77
+      }
+    },
+    {
+      "id": "controls.parchment-toast",
+      "file": "runtime/controls/parchment-toast.png",
+      "category": "controls",
+      "width": 192,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/controls.png",
+      "sourceRect": {
+        "x": 959,
+        "y": 1022,
+        "width": 283,
+        "height": 139
+      },
+      "displayMode": "Aspect-preserving; pointer at bottom"
+    },
+    {
+      "id": "ornaments.corner-top-left",
+      "file": "runtime/ornaments/corner-top-left.png",
+      "category": "ornaments",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 38,
+        "y": 47,
+        "width": 293,
+        "height": 296
+      }
+    },
+    {
+      "id": "ornaments.corner-top-right",
+      "file": "runtime/ornaments/corner-top-right.png",
+      "category": "ornaments",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 396,
+        "y": 47,
+        "width": 290,
+        "height": 296
+      }
+    },
+    {
+      "id": "ornaments.corner-bottom-left",
+      "file": "runtime/ornaments/corner-bottom-left.png",
+      "category": "ornaments",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 757,
+        "y": 48,
+        "width": 309,
+        "height": 301
+      }
+    },
+    {
+      "id": "ornaments.corner-bottom-right",
+      "file": "runtime/ornaments/corner-bottom-right.png",
+      "category": "ornaments",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 1106,
+        "y": 48,
+        "width": 309,
+        "height": 301
+      }
+    },
+    {
+      "id": "ornaments.stone-rail-horizontal",
+      "file": "runtime/ornaments/stone-rail-horizontal.png",
+      "category": "ornaments",
+      "width": 224,
+      "height": 52,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 18,
+        "y": 527,
+        "width": 327,
+        "height": 73
+      }
+    },
+    {
+      "id": "ornaments.stone-rail-vertical",
+      "file": "runtime/ornaments/stone-rail-vertical.png",
+      "category": "ornaments",
+      "width": 45,
+      "height": 224,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 499,
+        "y": 405,
+        "width": 64,
+        "height": 309
+      }
+    },
+    {
+      "id": "ornaments.wood-divider",
+      "file": "runtime/ornaments/wood-divider.png",
+      "category": "ornaments",
+      "width": 224,
+      "height": 42,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 688,
+        "y": 534,
+        "width": 332,
+        "height": 61
+      }
+    },
+    {
+      "id": "ornaments.bronze-divider",
+      "file": "runtime/ornaments/bronze-divider.png",
+      "category": "ornaments",
+      "width": 224,
+      "height": 52,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 1078,
+        "y": 523,
+        "width": 347,
+        "height": 77
+      }
+    },
+    {
+      "id": "ornaments.bronze-rivet",
+      "file": "runtime/ornaments/bronze-rivet.png",
+      "category": "ornaments",
+      "width": 32,
+      "height": 32,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 95,
+        "y": 828,
+        "width": 166,
+        "height": 169
+      }
+    },
+    {
+      "id": "ornaments.bronze-diamond",
+      "file": "runtime/ornaments/bronze-diamond.png",
+      "category": "ornaments",
+      "width": 48,
+      "height": 48,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 433,
+        "y": 796,
+        "width": 221,
+        "height": 225
+      }
+    },
+    {
+      "id": "ornaments.arrow-right",
+      "file": "runtime/ornaments/arrow-right.png",
+      "category": "ornaments",
+      "width": 48,
+      "height": 32,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 802,
+        "y": 850,
+        "width": 199,
+        "height": 120
+      }
+    },
+    {
+      "id": "ornaments.locked-padlock",
+      "file": "runtime/ornaments/locked-padlock.png",
+      "category": "ornaments",
+      "width": 56,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/ornaments.png",
+      "sourceRect": {
+        "x": 1159,
+        "y": 769,
+        "width": 210,
+        "height": 264
+      }
+    },
+    {
+      "id": "skills.woodcutting",
+      "file": "runtime/skills/woodcutting.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 11,
+        "y": 21,
+        "width": 238,
+        "height": 228
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.mining",
+      "file": "runtime/skills/mining.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 281,
+        "y": 24,
+        "width": 216,
+        "height": 222
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.fishing",
+      "file": "runtime/skills/fishing.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 519,
+        "y": 19,
+        "width": 235,
+        "height": 232
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.smithing",
+      "file": "runtime/skills/smithing.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 776,
+        "y": 18,
+        "width": 242,
+        "height": 228
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.cooking",
+      "file": "runtime/skills/cooking.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 1054,
+        "y": 8,
+        "width": 204,
+        "height": 238
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.alchemy",
+      "file": "runtime/skills/alchemy.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 1311,
+        "y": 16,
+        "width": 217,
+        "height": 232
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.farming",
+      "file": "runtime/skills/farming.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 8,
+        "y": 267,
+        "width": 242,
+        "height": 235
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.thieving",
+      "file": "runtime/skills/thieving.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 261,
+        "y": 272,
+        "width": 235,
+        "height": 229
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.runecrafting",
+      "file": "runtime/skills/runecrafting.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 522,
+        "y": 266,
+        "width": 234,
+        "height": 232
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.beastmaster-path",
+      "file": "runtime/skills/beastmaster-path.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 788,
+        "y": 265,
+        "width": 217,
+        "height": 241
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.ascension",
+      "file": "runtime/skills/ascension.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 1028,
+        "y": 270,
+        "width": 248,
+        "height": 218
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "skills.talents",
+      "file": "runtime/skills/talents.png",
+      "category": "skills",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 1288,
+        "y": 265,
+        "width": 241,
+        "height": 234
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.town-map",
+      "file": "runtime/navigation/town-map.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 6,
+        "y": 537,
+        "width": 245,
+        "height": 212
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.hero-sheet",
+      "file": "runtime/navigation/hero-sheet.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 284,
+        "y": 519,
+        "width": 200,
+        "height": 242
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.combat",
+      "file": "runtime/navigation/combat.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 526,
+        "y": 531,
+        "width": 220,
+        "height": 219
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.journal",
+      "file": "runtime/navigation/journal.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 760,
+        "y": 533,
+        "width": 258,
+        "height": 212
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.codex",
+      "file": "runtime/navigation/codex.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 1043,
+        "y": 531,
+        "width": 218,
+        "height": 227
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.inventory",
+      "file": "runtime/navigation/inventory.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 1286,
+        "y": 528,
+        "width": 243,
+        "height": 224
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.house",
+      "file": "runtime/navigation/house.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 6,
+        "y": 787,
+        "width": 245,
+        "height": 221
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.square-market",
+      "file": "runtime/navigation/square-market.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 260,
+        "y": 791,
+        "width": 247,
+        "height": 218
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.long-table",
+      "file": "runtime/navigation/long-table.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 536,
+        "y": 784,
+        "width": 214,
+        "height": 221
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.gate",
+      "file": "runtime/navigation/gate.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 764,
+        "y": 784,
+        "width": 264,
+        "height": 226
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.achievements",
+      "file": "runtime/navigation/achievements.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 1036,
+        "y": 787,
+        "width": 240,
+        "height": 222
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "navigation.settings",
+      "file": "runtime/navigation/settings.png",
+      "category": "navigation",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/skills-navigation.png",
+      "sourceRect": {
+        "x": 1293,
+        "y": 790,
+        "width": 230,
+        "height": 219
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.oak-logs",
+      "file": "runtime/resources/oak-logs.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 47,
+        "y": 7,
+        "width": 202,
+        "height": 174
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.willow-logs",
+      "file": "runtime/resources/willow-logs.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 297,
+        "y": 8,
+        "width": 195,
+        "height": 171
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.maple-logs",
+      "file": "runtime/resources/maple-logs.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 538,
+        "y": 11,
+        "width": 205,
+        "height": 169
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.yew-logs",
+      "file": "runtime/resources/yew-logs.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 793,
+        "y": 8,
+        "width": 203,
+        "height": 172
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.elderwood-logs",
+      "file": "runtime/resources/elderwood-logs.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1040,
+        "y": 6,
+        "width": 199,
+        "height": 174
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.planks",
+      "file": "runtime/resources/planks.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1285,
+        "y": 19,
+        "width": 203,
+        "height": 161
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.copper-ore",
+      "file": "runtime/resources/copper-ore.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 58,
+        "y": 205,
+        "width": 177,
+        "height": 131
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.tin-ore",
+      "file": "runtime/resources/tin-ore.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 301,
+        "y": 200,
+        "width": 178,
+        "height": 141
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.iron-ore",
+      "file": "runtime/resources/iron-ore.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 546,
+        "y": 198,
+        "width": 182,
+        "height": 146
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.silver-ore",
+      "file": "runtime/resources/silver-ore.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 797,
+        "y": 200,
+        "width": 180,
+        "height": 141
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.gold-ore",
+      "file": "runtime/resources/gold-ore.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1048,
+        "y": 200,
+        "width": 180,
+        "height": 144
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.runic-shard",
+      "file": "runtime/resources/runic-shard.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1312,
+        "y": 193,
+        "width": 133,
+        "height": 155
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.bronze-ingot",
+      "file": "runtime/resources/bronze-ingot.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 56,
+        "y": 370,
+        "width": 189,
+        "height": 133
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.iron-ingot",
+      "file": "runtime/resources/iron-ingot.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 304,
+        "y": 370,
+        "width": 189,
+        "height": 133
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.silver-ingot",
+      "file": "runtime/resources/silver-ingot.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 547,
+        "y": 369,
+        "width": 195,
+        "height": 133
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.gold-ingot",
+      "file": "runtime/resources/gold-ingot.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 798,
+        "y": 365,
+        "width": 194,
+        "height": 138
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.rough-gem",
+      "file": "runtime/resources/rough-gem.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1065,
+        "y": 366,
+        "width": 150,
+        "height": 137
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.rune-crystal",
+      "file": "runtime/resources/rune-crystal.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1303,
+        "y": 351,
+        "width": 150,
+        "height": 160
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.raw-fish",
+      "file": "runtime/resources/raw-fish.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 45,
+        "y": 530,
+        "width": 211,
+        "height": 126
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.cooked-fish",
+      "file": "runtime/resources/cooked-fish.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 296,
+        "y": 527,
+        "width": 213,
+        "height": 142
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.bread",
+      "file": "runtime/resources/bread.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 547,
+        "y": 532,
+        "width": 196,
+        "height": 126
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.apple",
+      "file": "runtime/resources/apple.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 813,
+        "y": 519,
+        "width": 157,
+        "height": 151
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.mushroom",
+      "file": "runtime/resources/mushroom.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1055,
+        "y": 524,
+        "width": 161,
+        "height": 146
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.wheat",
+      "file": "runtime/resources/wheat.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1294,
+        "y": 516,
+        "width": 199,
+        "height": 161
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.green-herb",
+      "file": "runtime/resources/green-herb.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 49,
+        "y": 684,
+        "width": 195,
+        "height": 160
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.blue-herb",
+      "file": "runtime/resources/blue-herb.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 310,
+        "y": 682,
+        "width": 174,
+        "height": 167
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.healing-potion",
+      "file": "runtime/resources/healing-potion.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 558,
+        "y": 679,
+        "width": 145,
+        "height": 169
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.mana-potion",
+      "file": "runtime/resources/mana-potion.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 820,
+        "y": 679,
+        "width": 132,
+        "height": 165
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.green-vial",
+      "file": "runtime/resources/green-vial.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1076,
+        "y": 682,
+        "width": 94,
+        "height": 162
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.golden-tonic",
+      "file": "runtime/resources/golden-tonic.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1305,
+        "y": 676,
+        "width": 140,
+        "height": 174
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.leather-hide",
+      "file": "runtime/resources/leather-hide.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 47,
+        "y": 857,
+        "width": 196,
+        "height": 159
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.cloth-roll",
+      "file": "runtime/resources/cloth-roll.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 290,
+        "y": 862,
+        "width": 216,
+        "height": 154
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.rope",
+      "file": "runtime/resources/rope.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 544,
+        "y": 867,
+        "width": 192,
+        "height": 149
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.sack",
+      "file": "runtime/resources/sack.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 791,
+        "y": 854,
+        "width": 166,
+        "height": 162
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.gold-coins",
+      "file": "runtime/resources/gold-coins.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1039,
+        "y": 867,
+        "width": 186,
+        "height": 149
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "resources.ancient-scroll",
+      "file": "runtime/resources/ancient-scroll.png",
+      "category": "resources",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/resources.png",
+      "sourceRect": {
+        "x": 1271,
+        "y": 859,
+        "width": 221,
+        "height": 157
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.bronze-sword",
+      "file": "runtime/gear/bronze-sword.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 77,
+        "y": 19,
+        "width": 158,
+        "height": 161
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.iron-longsword",
+      "file": "runtime/gear/iron-longsword.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 330,
+        "y": 10,
+        "width": 154,
+        "height": 171
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.steel-greatsword",
+      "file": "runtime/gear/steel-greatsword.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 563,
+        "y": 5,
+        "width": 175,
+        "height": 182
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.wooden-staff",
+      "file": "runtime/gear/wooden-staff.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 816,
+        "y": 6,
+        "width": 160,
+        "height": 183
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.short-bow",
+      "file": "runtime/gear/short-bow.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1066,
+        "y": 7,
+        "width": 153,
+        "height": 178
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.dagger",
+      "file": "runtime/gear/dagger.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1304,
+        "y": 16,
+        "width": 155,
+        "height": 165
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.bronze-helm",
+      "file": "runtime/gear/bronze-helm.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 85,
+        "y": 191,
+        "width": 124,
+        "height": 152
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.iron-helm",
+      "file": "runtime/gear/iron-helm.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 334,
+        "y": 188,
+        "width": 124,
+        "height": 156
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.leather-hood",
+      "file": "runtime/gear/leather-hood.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 561,
+        "y": 186,
+        "width": 158,
+        "height": 163
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.bronze-chestplate",
+      "file": "runtime/gear/bronze-chestplate.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 795,
+        "y": 195,
+        "width": 187,
+        "height": 152
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.iron-chestplate",
+      "file": "runtime/gear/iron-chestplate.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1040,
+        "y": 195,
+        "width": 187,
+        "height": 145
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.mage-robe",
+      "file": "runtime/gear/mage-robe.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1283,
+        "y": 186,
+        "width": 185,
+        "height": 159
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.bronze-boots",
+      "file": "runtime/gear/bronze-boots.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 85,
+        "y": 359,
+        "width": 150,
+        "height": 153
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.leather-boots",
+      "file": "runtime/gear/leather-boots.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 324,
+        "y": 359,
+        "width": 165,
+        "height": 154
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.leather-gloves",
+      "file": "runtime/gear/leather-gloves.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 548,
+        "y": 359,
+        "width": 178,
+        "height": 152
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.bronze-gauntlets",
+      "file": "runtime/gear/bronze-gauntlets.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 789,
+        "y": 359,
+        "width": 190,
+        "height": 152
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.iron-shield",
+      "file": "runtime/gear/iron-shield.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1054,
+        "y": 346,
+        "width": 151,
+        "height": 176
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.wooden-shield",
+      "file": "runtime/gear/wooden-shield.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1290,
+        "y": 350,
+        "width": 168,
+        "height": 168
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.gold-amulet",
+      "file": "runtime/gear/gold-amulet.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 81,
+        "y": 523,
+        "width": 138,
+        "height": 169
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.silver-ring",
+      "file": "runtime/gear/silver-ring.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 314,
+        "y": 547,
+        "width": 152,
+        "height": 125
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.leather-belt",
+      "file": "runtime/gear/leather-belt.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 539,
+        "y": 543,
+        "width": 184,
+        "height": 129
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.red-cloak",
+      "file": "runtime/gear/red-cloak.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 776,
+        "y": 520,
+        "width": 201,
+        "height": 170
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.blue-gem-necklace",
+      "file": "runtime/gear/blue-gem-necklace.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1056,
+        "y": 527,
+        "width": 157,
+        "height": 151
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.bronze-axe",
+      "file": "runtime/gear/bronze-axe.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1293,
+        "y": 522,
+        "width": 172,
+        "height": 170
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs.",
+      "extractionNote": "Adjacent artwork fragment removed by localized alpha mask before resizing."
+    },
+    {
+      "id": "abilities.strike",
+      "file": "runtime/abilities/strike.png",
+      "category": "abilities",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 104,
+        "y": 695,
+        "width": 138,
+        "height": 149
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "abilities.guard",
+      "file": "runtime/abilities/guard.png",
+      "category": "abilities",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 293,
+        "y": 686,
+        "width": 202,
+        "height": 159
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "abilities.healing",
+      "file": "runtime/abilities/healing.png",
+      "category": "abilities",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 554,
+        "y": 691,
+        "width": 176,
+        "height": 157
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "abilities.rune-burst",
+      "file": "runtime/abilities/rune-burst.png",
+      "category": "abilities",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 788,
+        "y": 694,
+        "width": 188,
+        "height": 154
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "abilities.flame",
+      "file": "runtime/abilities/flame.png",
+      "category": "abilities",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1055,
+        "y": 690,
+        "width": 159,
+        "height": 155
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "abilities.lightning",
+      "file": "runtime/abilities/lightning.png",
+      "category": "abilities",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1295,
+        "y": 681,
+        "width": 167,
+        "height": 168
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs.",
+      "extractionNote": "Adjacent artwork fragment removed by localized alpha mask before resizing."
+    },
+    {
+      "id": "gear.red-tome",
+      "file": "runtime/gear/red-tome.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 66,
+        "y": 856,
+        "width": 175,
+        "height": 167
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.blue-tome",
+      "file": "runtime/gear/blue-tome.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 307,
+        "y": 856,
+        "width": 175,
+        "height": 166
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.green-tome",
+      "file": "runtime/gear/green-tome.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 549,
+        "y": 856,
+        "width": 172,
+        "height": 166
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.quest-scroll",
+      "file": "runtime/gear/quest-scroll.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 783,
+        "y": 855,
+        "width": 184,
+        "height": 161
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.locked-chest",
+      "file": "runtime/gear/locked-chest.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1034,
+        "y": 863,
+        "width": 195,
+        "height": 150
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "gear.runic-key",
+      "file": "runtime/gear/runic-key.png",
+      "category": "gear",
+      "width": 64,
+      "height": 64,
+      "alpha": true,
+      "source": "source-art/gear-abilities.png",
+      "sourceRect": {
+        "x": 1293,
+        "y": 856,
+        "width": 166,
+        "height": 157
+      },
+      "displaySize": 32,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "npcs.tavernkeeper",
+      "file": "runtime/npcs/tavernkeeper.png",
+      "category": "npcs",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 6,
+        "y": 26,
+        "width": 354,
+        "height": 330
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "npcs.village-elder",
+      "file": "runtime/npcs/village-elder.png",
+      "category": "npcs",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 369,
+        "y": 13,
+        "width": 350,
+        "height": 343
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "npcs.messenger",
+      "file": "runtime/npcs/messenger.png",
+      "category": "npcs",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 727,
+        "y": 11,
+        "width": 348,
+        "height": 345
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "npcs.gate-captain",
+      "file": "runtime/npcs/gate-captain.png",
+      "category": "npcs",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 1088,
+        "y": 11,
+        "width": 355,
+        "height": 345
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "npcs.lumberjack",
+      "file": "runtime/npcs/lumberjack.png",
+      "category": "npcs",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 6,
+        "y": 369,
+        "width": 352,
+        "height": 349
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "npcs.blacksmith",
+      "file": "runtime/npcs/blacksmith.png",
+      "category": "npcs",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 365,
+        "y": 374,
+        "width": 355,
+        "height": 344
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "npcs.alchemist",
+      "file": "runtime/npcs/alchemist.png",
+      "category": "npcs",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 730,
+        "y": 380,
+        "width": 352,
+        "height": 338
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "npcs.system-assessor",
+      "file": "runtime/npcs/system-assessor.png",
+      "category": "npcs",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 1092,
+        "y": 369,
+        "width": 351,
+        "height": 349
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "pets.dog",
+      "file": "runtime/pets/dog.png",
+      "category": "pets",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 22,
+        "y": 729,
+        "width": 271,
+        "height": 342
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "pets.fox",
+      "file": "runtime/pets/fox.png",
+      "category": "pets",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 376,
+        "y": 728,
+        "width": 317,
+        "height": 343
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "pets.rabbit",
+      "file": "runtime/pets/rabbit.png",
+      "category": "pets",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 775,
+        "y": 763,
+        "width": 257,
+        "height": 297
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "pets.lizard",
+      "file": "runtime/pets/lizard.png",
+      "category": "pets",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/npc-pets.png",
+      "sourceRect": {
+        "x": 1136,
+        "y": 875,
+        "width": 274,
+        "height": 196
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.slime",
+      "file": "runtime/bestiary/slime.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 62,
+        "y": 125,
+        "width": 230,
+        "height": 149
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.boar",
+      "file": "runtime/bestiary/boar.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 367,
+        "y": 29,
+        "width": 323,
+        "height": 264
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.wolf",
+      "file": "runtime/bestiary/wolf.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 743,
+        "y": 43,
+        "width": 328,
+        "height": 253
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.spider",
+      "file": "runtime/bestiary/spider.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 1100,
+        "y": 32,
+        "width": 339,
+        "height": 273
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.goblin-scout",
+      "file": "runtime/bestiary/goblin-scout.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 23,
+        "y": 375,
+        "width": 302,
+        "height": 295
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.treant",
+      "file": "runtime/bestiary/treant.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 379,
+        "y": 325,
+        "width": 331,
+        "height": 374
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.skeleton-warrior",
+      "file": "runtime/bestiary/skeleton-warrior.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 728,
+        "y": 351,
+        "width": 329,
+        "height": 334
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.shadow-beast",
+      "file": "runtime/bestiary/shadow-beast.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 1095,
+        "y": 325,
+        "width": 343,
+        "height": 358
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.rift-elemental",
+      "file": "runtime/bestiary/rift-elemental.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 18,
+        "y": 736,
+        "width": 328,
+        "height": 299
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.arcane-wisp",
+      "file": "runtime/bestiary/arcane-wisp.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 392,
+        "y": 723,
+        "width": 253,
+        "height": 343
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.crystal-golem",
+      "file": "runtime/bestiary/crystal-golem.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 719,
+        "y": 710,
+        "width": 347,
+        "height": 358
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "bestiary.abyssal-guardian",
+      "file": "runtime/bestiary/abyssal-guardian.png",
+      "category": "bestiary",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/bestiary.png",
+      "sourceRect": {
+        "x": 1095,
+        "y": 707,
+        "width": 341,
+        "height": 367
+      },
+      "displaySize": 96,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.realm-explorer",
+      "file": "runtime/rewards/realm-explorer.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 22,
+        "y": 8,
+        "width": 331,
+        "height": 343
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.sword-champion",
+      "file": "runtime/rewards/sword-champion.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 375,
+        "y": 13,
+        "width": 337,
+        "height": 338
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.master-craftsman",
+      "file": "runtime/rewards/master-craftsman.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 732,
+        "y": 26,
+        "width": 325,
+        "height": 322
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.beastmaster-medallion",
+      "file": "runtime/rewards/beastmaster-medallion.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 1102,
+        "y": 11,
+        "width": 322,
+        "height": 341
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.legacy-tree",
+      "file": "runtime/rewards/legacy-tree.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 34,
+        "y": 374,
+        "width": 300,
+        "height": 321
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.arcane-scholar",
+      "file": "runtime/rewards/arcane-scholar.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 381,
+        "y": 360,
+        "width": 324,
+        "height": 331
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.rune-sigil",
+      "file": "runtime/rewards/rune-sigil.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 730,
+        "y": 366,
+        "width": 322,
+        "height": 326
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.guild-laurel",
+      "file": "runtime/rewards/guild-laurel.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 1087,
+        "y": 374,
+        "width": 337,
+        "height": 314
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.rift-conqueror",
+      "file": "runtime/rewards/rift-conqueror.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 13,
+        "y": 702,
+        "width": 328,
+        "height": 356
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.ascension-crown",
+      "file": "runtime/rewards/ascension-crown.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 378,
+        "y": 697,
+        "width": 330,
+        "height": 357
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.celestial-cycle",
+      "file": "runtime/rewards/celestial-cycle.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 721,
+        "y": 697,
+        "width": 344,
+        "height": 358
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "rewards.runebound-emblem",
+      "file": "runtime/rewards/runebound-emblem.png",
+      "category": "rewards",
+      "width": 128,
+      "height": 128,
+      "alpha": true,
+      "source": "source-art/achievements.png",
+      "sourceRect": {
+        "x": 1081,
+        "y": 698,
+        "width": 353,
+        "height": 366
+      },
+      "displaySize": 64,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.welcome-mat",
+      "file": "runtime/furniture/welcome-mat.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 8,
+        "y": 103,
+        "width": 301,
+        "height": 187
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.chair",
+      "file": "runtime/furniture/chair.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 378,
+        "y": 18,
+        "width": 207,
+        "height": 303
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.hearth",
+      "file": "runtime/furniture/hearth.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 641,
+        "y": 19,
+        "width": 291,
+        "height": 290
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.bed",
+      "file": "runtime/furniture/bed.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 982,
+        "y": 16,
+        "width": 266,
+        "height": 304
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.bookshelf",
+      "file": "runtime/furniture/bookshelf.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 22,
+        "y": 356,
+        "width": 272,
+        "height": 252
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.bench",
+      "file": "runtime/furniture/bench.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 324,
+        "y": 417,
+        "width": 293,
+        "height": 174
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.dining-table",
+      "file": "runtime/furniture/dining-table.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 634,
+        "y": 367,
+        "width": 311,
+        "height": 234
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.blue-rug",
+      "file": "runtime/furniture/blue-rug.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 957,
+        "y": 378,
+        "width": 297,
+        "height": 206
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.wooden-chest",
+      "file": "runtime/furniture/wooden-chest.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 14,
+        "y": 668,
+        "width": 280,
+        "height": 228
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.flowerpot",
+      "file": "runtime/furniture/flowerpot.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 358,
+        "y": 632,
+        "width": 225,
+        "height": 268
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.lantern",
+      "file": "runtime/furniture/lantern.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 694,
+        "y": 620,
+        "width": 168,
+        "height": 281
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.tapestry",
+      "file": "runtime/furniture/tapestry.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 954,
+        "y": 631,
+        "width": 290,
+        "height": 281
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.training-dummy",
+      "file": "runtime/furniture/training-dummy.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 45,
+        "y": 929,
+        "width": 219,
+        "height": 302
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.pet-bowl",
+      "file": "runtime/furniture/pet-bowl.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 334,
+        "y": 1021,
+        "width": 249,
+        "height": 154
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.nest-egg",
+      "file": "runtime/furniture/nest-egg.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 629,
+        "y": 998,
+        "width": 295,
+        "height": 189
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "furniture.potted-tree",
+      "file": "runtime/furniture/potted-tree.png",
+      "category": "furniture",
+      "width": 96,
+      "height": 96,
+      "alpha": true,
+      "source": "source-art/furniture.png",
+      "sourceRect": {
+        "x": 982,
+        "y": 933,
+        "width": 233,
+        "height": 285
+      },
+      "displaySize": 48,
+      "semanticMapping": "Candidate art; bind only to confirmed existing game IDs."
+    },
+    {
+      "id": "locations.sunlit-meadow",
+      "file": "runtime/locations/sunlit-meadow.png",
+      "category": "locations",
+      "width": 384,
+      "height": 384,
+      "alpha": false,
+      "source": "source-art/locations.png",
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "displayMode": "Square location illustration; crop using object-fit when appropriate"
+    },
+    {
+      "id": "locations.gloomroot-forest",
+      "file": "runtime/locations/gloomroot-forest.png",
+      "category": "locations",
+      "width": 384,
+      "height": 384,
+      "alpha": false,
+      "source": "source-art/locations.png",
+      "sourceRect": {
+        "x": 512,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "displayMode": "Square location illustration; crop using object-fit when appropriate"
+    },
+    {
+      "id": "locations.mountain-quarry",
+      "file": "runtime/locations/mountain-quarry.png",
+      "category": "locations",
+      "width": 384,
+      "height": 384,
+      "alpha": false,
+      "source": "source-art/locations.png",
+      "sourceRect": {
+        "x": 1024,
+        "y": 0,
+        "width": 512,
+        "height": 512
+      },
+      "displayMode": "Square location illustration; crop using object-fit when appropriate"
+    },
+    {
+      "id": "locations.ruined-marsh",
+      "file": "runtime/locations/ruined-marsh.png",
+      "category": "locations",
+      "width": 384,
+      "height": 384,
+      "alpha": false,
+      "source": "source-art/locations.png",
+      "sourceRect": {
+        "x": 0,
+        "y": 512,
+        "width": 512,
+        "height": 512
+      },
+      "displayMode": "Square location illustration; crop using object-fit when appropriate"
+    },
+    {
+      "id": "locations.mystic-rift",
+      "file": "runtime/locations/mystic-rift.png",
+      "category": "locations",
+      "width": 384,
+      "height": 384,
+      "alpha": false,
+      "source": "source-art/locations.png",
+      "sourceRect": {
+        "x": 512,
+        "y": 512,
+        "width": 512,
+        "height": 512
+      },
+      "displayMode": "Square location illustration; crop using object-fit when appropriate"
+    },
+    {
+      "id": "locations.the-road",
+      "file": "runtime/locations/the-road.png",
+      "category": "locations",
+      "width": 384,
+      "height": 384,
+      "alpha": false,
+      "source": "source-art/locations.png",
+      "sourceRect": {
+        "x": 1024,
+        "y": 512,
+        "width": 512,
+        "height": 512
+      },
+      "displayMode": "Square location illustration; crop using object-fit when appropriate"
+    },
+    {
+      "id": "locations.hearthwick-town-map",
+      "file": "runtime/locations/hearthwick-town-map.png",
+      "category": "locations",
+      "width": 1280,
+      "height": 720,
+      "alpha": false,
+      "source": "source-art/hearthwick.png",
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "displayMode": "Town map; overlay accessible live controls; no text baked in"
+    },
+    {
+      "id": "textures.parchment-texture",
+      "file": "runtime/textures/parchment-texture.png",
+      "category": "textures",
+      "width": 256,
+      "height": 180,
+      "alpha": false,
+      "source": "source-art/frames.png",
+      "sourceRect": {
+        "x": 1000,
+        "y": 115,
+        "width": 256,
+        "height": 180
+      },
+      "tiling": "Not mathematically seamless; prefer cover or base-color blend"
+    },
+    {
+      "id": "textures.walnut-texture",
+      "file": "runtime/textures/walnut-texture.png",
+      "category": "textures",
+      "width": 256,
+      "height": 150,
+      "alpha": false,
+      "source": "source-art/frames.png",
+      "sourceRect": {
+        "x": 240,
+        "y": 470,
+        "width": 256,
+        "height": 150
+      },
+      "tiling": "Not mathematically seamless; prefer cover or base-color blend"
+    },
+    {
+      "id": "textures.slate-texture",
+      "file": "runtime/textures/slate-texture.png",
+      "category": "textures",
+      "width": 256,
+      "height": 145,
+      "alpha": false,
+      "source": "source-art/frames.png",
+      "sourceRect": {
+        "x": 230,
+        "y": 795,
+        "width": 256,
+        "height": 145
+      },
+      "tiling": "Not mathematically seamless; prefer cover or base-color blend"
+    }
+  ],
+  "notes": [
+    "All filenames use lowercase kebab-case.",
+    "PNG files are derived from original generated source illustrations. Reference mockups and asset masters are not shipping textures.",
+    "Names are descriptive candidate mappings, not confirmed Runebound item IDs.",
+    "Nine-slice guides are proposals; no repo integration was performed."
+  ]
+}

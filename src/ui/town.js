@@ -170,34 +170,25 @@ function placeSvg(place) {
 }
 
 function townMap() {
-  const hour = hourNow();
-  return `
-    <svg viewBox="0 0 ${TOWN_VIEWBOX.w} ${TOWN_VIEWBOX.h}" class="town-svg" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <linearGradient id="hour-tint" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="${hour.tint}" stop-opacity="0.30"/>
-          <stop offset="100%" stop-color="${hour.tint}" stop-opacity="0.05"/>
-        </linearGradient>
-      </defs>
-      ${grassBackdrop()}
-      ${paths()}
-      ${tree(30, 230, 1.05)} ${tree(918, 400, 1.1)}
-      ${tree(28, 600, 0.95)} ${tree(276, 604, 0.8)}
-      ${lamp(322, 236)} ${lamp(622, 236)} ${lamp(322, 420)} ${lamp(622, 420)}
-      ${signpost(480, 34, esc(state.town.name || 'Hearthwick'))}
-      ${state.town.plots.map((_, i) => plotSvg(i)).join('')}
-      ${PLACES.map(placeSvg).join('')}
-      ${townsfolk(population(), VILLAGE_PALETTES, state.town.name || 'Hearthwick')}
-      ${residents().map((n, i) => {
-        const spots = [[322,140],[622,200],[322,330],[622,380],[322,545],[622,545]];
-        const [nx, ny] = spots[i % spots.length];
-        return notableFigure(n, nx, ny);
-      }).join('')}
-      <rect x="0" y="0" width="${TOWN_VIEWBOX.w}" height="${TOWN_VIEWBOX.h}"
-            fill="url(#hour-tint)" pointer-events="none"/>
-    </svg>`;
+  const civic = [
+    { id: 'home', x: 19.75, y: 32 }, { id: 'square', x: 47.5, y: 30 },
+    { id: 'table', x: 79.5, y: 29 }, { id: 'gate', x: 77, y: 72 },
+  ];
+  const links = PLACES.map(place => {
+    const locked = place.unlockTownLevel && townLevel() < place.unlockTownLevel;
+    return `<button class="btn rb-location-link" data-act="enter-place" data-place="${place.id}" ${locked ? 'disabled' : ''}><strong>${place.name}</strong><small>${locked ? `Town level ${place.unlockTownLevel} required` : `${peopleAt(place.id).length} here now`}</small></button>`;
+  }).join('');
+  return `<div class="rb-town-diorama"><img src="/assets/runebound/runtime/locations/hearthwick-town-map.png" alt="Hearthwick: your house northwest, the square in the centre, the Long Table northeast and the gate southeast." fetchpriority="high">${civic.map(h => {
+    const place = PLACES.find(p => p.id === h.id);
+    return `<button class="rb-map-door" style="left:${h.x}%;top:${h.y}%" data-act="enter-place" data-place="${h.id}">${place.name}</button>`;
+  }).join('')}</div><nav class="rb-location-list" aria-label="Hearthwick destinations">${links}<button class="btn rb-location-link" data-act="nav" data-view="pets"><strong>Menagerie</strong><small>Your companions & hatchery</small></button></nav>
+  <section class="rb-business-district" aria-label="Business parcels"><h2 class="section-title">The business district</h2><div class="rb-parcel-grid">${state.town.plots.map((plot, index) => {
+    const available = index < plotsAvailable();
+    const def = plot.building ? getBuilding(plot.building) : null;
+    const report = plot.building ? plotReport(index) : null;
+    return `<button class="rb-parcel ${townUI.selectedPlot === index ? 'selected' : ''}" data-act="select-plot" data-plot="${index}" aria-pressed="${townUI.selectedPlot === index}"><svg viewBox="0 0 ${PLOT_W} ${PLOT_H}" aria-hidden="true">${def ? buildingArt(plot.building, PLOT_W, PLOT_H, index) : plot.owned ? emptyPlot(PLOT_W, PLOT_H) : available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H)}</svg><strong>Parcel ${index + 1} · ${def?.name || (plot.owned ? 'Ready to build' : available ? 'For sale' : 'Locked')}</strong><small>${def ? `Level ${plot.level} · ${plotStaff(index).length} staff${report?.starved ? ' · Needs stock' : ''}` : available ? 'Select to manage' : `Town level ${index} required`}</small></button>`;
+  }).join('')}</div></section>`;
 }
-
 // ---------------- Plot detail ----------------
 
 function buildMenu(index) {
@@ -525,7 +516,7 @@ export function townPanel() {
         <div class="shop-row-title" style="color:var(--xp)">+${Math.round(b.total * 100) / (b.key === 'offline_hours' ? 100 : 1)}${b.key === 'offline_hours' ? 'h' : '%'}</div></div>`).join('')}
     </div>
     <div class="town-map-wrap">${townMap()}</div>
-    <div class="muted" style="margin:10px 0">Click a parcel on the map to manage it.</div>
+    <div class="muted" style="margin:10px 0">Select a business parcel to build, staff, stock or upgrade it.</div>
     ${townUI.selectedPlot !== null ? plotDetail(townUI.selectedPlot) : ''}
     ${residentsBlock()}
     ${townHall()}

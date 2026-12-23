@@ -6,13 +6,14 @@
   <title>Runebound — an idle LitRPG</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚔️</text></svg>" />
   <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="/src/runebound-reimagined.css" />
 </head>
-<body>
+<body class="rb-theme">
   <div id="app">
     <!-- Top bar: currencies + character summary -->
     <header id="topbar">
       <div class="topbar-left">
-        <div style="display:flex;align-items:center;gap:10px;"><a href="./index.html" class="btn btn-sm" style="text-decoration:none;padding:3px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--text-dim);" title="Return to Idle Hub">🏠 Hub</a><div class="game-title">⚔️ RUNEBOUND</div></div>
+        <div style="display:flex;align-items:center;gap:10px;"><a href="./index.html" class="btn btn-sm" title="Return to Idle Hub">Idle Realms</a><div class="game-title">RUNEBOUND</div></div>
         <div class="topbar-sub">an idle LitRPG</div>
         <div id="build-stamp" class="build-stamp" title="The build this page was served from"></div>
       </div>
@@ -31,12 +32,11 @@
         </div>
       </div>
       <div id="buff-bar" class="buff-bar" title="Active potion effects"></div>
-      <button class="btn btn-town btn-sm" data-act="nav" data-view="town" title="Manage Hearthwick">🏘️ Go To Town</button>
-      <button class="btn btn-menagerie btn-sm" data-act="nav" data-view="pets" title="Raise, feed and breed your pets">🐾 Menagerie</button>
       <div class="topbar-active">
         <div id="active-action-display" class="active-action">Idle</div>
       </div>
     </header>
+    <nav id="hub-nav" aria-label="Runebound primary navigation"></nav>
 
     <div id="layout">
       <!-- Sidebar navigation -->
