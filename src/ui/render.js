@@ -3,6 +3,7 @@
 // ============================================================
 import { state, skillLevel, actionTime, charLevel, combatLevel, maxHp,
          attackInterval, levelCap } from '../core/state.js';
+import { art, itemIcon } from './realm-art.js';
 import { SKILLS, TRAINABLE_SKILLS, getAction } from '../data/skills.js';
 import { HIRELINGS } from '../data/upgrades.js';
 import { getMonster, ZONES } from '../data/monsters.js';
@@ -272,7 +273,15 @@ export function renderView() {
   else if (v === 'visit') el.innerHTML = visitPanel();
   else if (v === 'leaderboard') el.innerHTML = leaderboardPanel();
   else if (v === 'settings') el.innerHTML = settingsPanel();
+  else if (v === 'character') el.innerHTML = `<div class="rb-hero-workbench"><section class="rb-hero-stats" aria-label="Character statistics">${characterPanel()}</section><section class="rb-hero-loadout" aria-label="Equipment and enchanting">${equipmentPanel()}</section><section class="rb-hero-bag" aria-label="Inventory">${inventoryPanel()}</section></div>`;
   else el.innerHTML = characterPanel();
+  el.dataset.realmView = v.split(':')[0];
+  // Preserve existing delegated actions while making legacy card controls
+  // operable by keyboard as well as pointer/touch.
+  for (const control of el.querySelectorAll('[data-act]:not(button):not(a):not(input):not(select)')) {
+    control.tabIndex = 0;
+    control.setAttribute('role', 'button');
+  }
   renderSidebar();
 
   renderDropFeed();
@@ -515,7 +524,7 @@ function showItemMenu(itemId) {
   if (!item || qty <= 0) { closeModal(); return; }
   showModal(`
     <div class="modal-tag">◈ ITEM ◈</div>
-    <div class="modal-title"><span class="rarity-${item.rarity}">${item.icon} ${item.name}</span></div>
+    <div class="modal-title"><span class="rarity-${item.rarity}">${itemIcon(item)} ${item.name}</span></div>
     <div class="modal-body" style="text-align:center">
       <p>Owned: <b>${fmt(qty)}</b> · Sells for <span class="cost">🪙 ${fmt(item.sell)}</span> each</p>
       ${item.heal ? `<p>🍖 Heals <b>${item.heal}</b> HP when set as combat food.</p>` : ''}
@@ -876,6 +885,15 @@ export function initRenderer() {
   setCodexUIHooks({ queueModal, popup });
   setEncounterUIHooks({ queueModal, popup });
 
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !document.getElementById('modal-overlay').classList.contains('hidden')) {
+      closeModal();
+    } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+
   document.addEventListener('click', e => {
     const target = e.target.closest('[data-act]');
     if (target) handleAction(target);
@@ -892,7 +910,7 @@ export function initRenderer() {
   let actionRefresh = 0;
   on('action-done', () => {
     const v = ui.view;
-    if (v !== 'inventory' && !v.startsWith('skill:')) return;
+    if (v !== 'inventory' && v !== 'character' && !v.startsWith('skill:')) return;
     const now = performance.now();
     if (now - actionRefresh < 1500) return;
     actionRefresh = now;

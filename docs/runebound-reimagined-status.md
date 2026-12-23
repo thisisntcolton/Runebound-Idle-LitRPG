@@ -49,3 +49,11 @@ All other extracted assets are presently **unmapped** and should be removed or m
 - Explicit artwork mapping lives in `src/ui/realm-art.js`; unmapped entities retain their original icons.
 - Verification: typecheck passed; production build passed (existing chunk-size/static-dynamic import warnings); skills/reachability passed; seven save/cloud tests passed; Blackroot unified-save regression passed. Isolated-browser parcel purchase and furniture placement/put-away passed. All six Town routes rendered at 320/390/768/1440 widths (24 checks), no page or main-panel horizontal overflow, no page errors. This is emulated Chromium layout testing, not physical-device certification.
 - NO-GO remains: milestones 2–6 outstanding. No save or gameplay module changed.
+
+## RB-UI-002 — milestone 2 (Hero)
+
+- Hero Sheet now combines real character statistics, equipped slots, gear totals, enchanting and inventory in one responsive workbench. Dedicated subroutes remain reachable.
+- Confirmed item artwork, empty-slot silhouettes, native inventory/equipment buttons and detailed item summaries support keyboard/touch; the illustrated item dialog retains existing sell/equip/food/potion/tome actions.
+- Appearance controls, character sheet and achievement ledger are redeveloped with distinct parchment/wood compositions; existing generated hero art and all appearance options remain.
+- Card actions gain keyboard activation; Escape closes existing modal dialogs. Skill summary is expandable. Inventory in the combined Hero view refreshes on skill output.
+- Verification: production build/typecheck passed; isolated Chromium keyboard item details, equip, enchant to +1 and unequip passed; 20 route/width checks at 320/390/768/1440 found no main-panel horizontal overflow and no page errors. Save/gameplay modules unchanged. Final broad regression remains outstanding.
