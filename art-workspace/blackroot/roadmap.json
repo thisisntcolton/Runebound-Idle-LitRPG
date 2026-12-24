@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "created": "2026-12-24",
+  "initiative": "Blackroot — The Living Tribe",
+  "mainBaseline": "4c42e59f3c2c97dffc8be2adc381e92a919c0da6",
+  "artBranch": "art/idle-realms-assets",
+  "scope": "Art-only; dependencies are production references/pilots, not mandatory finish dates. Integration requires separate approval. No pack art produced by this planning commit.",
+  "nextRecommended": "BR-ART-001",
+  "statuses": [
+    "proposed",
+    "conditional",
+    "generated",
+    "art-qa-passed",
+    "owner-approved",
+    "integrated",
+    "game-verified"
+  ],
+  "packs": [
+    {
+      "id": "BR-ART-001",
+      "title": "Gruk — canonical character, idle and locomotion",
+      "priority": "P0",
+      "phase": "A",
+      "status": "proposed",
+      "dependencies": [],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": "First recommended production assignment; identity and legacy grid first."
+    },
+    {
+      "id": "BR-ART-002",
+      "title": "Gruk — gathering, profession and survival actions",
+      "priority": "P0",
+      "phase": "A",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-001"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-003",
+      "title": "Gruk — weapon-family combat action sheets",
+      "priority": "P0",
+      "phase": "A",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-001"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-004",
+      "title": "Village residents, Urga and frontier survivors",
+      "priority": "P0",
+      "phase": "A",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-001",
+        "BR-ART-002"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-005",
+      "title": "Wilderness creature directional library",
+      "priority": "P0",
+      "phase": "A",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-001"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-006",
+      "title": "Bosses and distinctive creature variants",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-005"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-007",
+      "title": "Blackroot modular exteriors and defenses",
+      "priority": "P0",
+      "phase": "A",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-001"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-008",
+      "title": "Village interiors, furnishings and workstations",
+      "priority": "P0",
+      "phase": "A",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-007"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-009",
+      "title": "Village terrain, roads and settlement-life effects",
+      "priority": "P0",
+      "phase": "A",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-007"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-010",
+      "title": "Deep Ironwood biome kit",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-009"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-011",
+      "title": "Frontier and other existing regional environment kits",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-010",
+        "BR-ART-013"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-012",
+      "title": "Riverhaven and its trading district",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-007",
+        "BR-ART-008",
+        "BR-ART-009",
+        "BR-ART-011"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-013",
+      "title": "Resource nodes, farming, fishing props and harvesting states",
+      "priority": "P0",
+      "phase": "A",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-001",
+        "BR-ART-002",
+        "BR-ART-009"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-014",
+      "title": "Items, resources, equipment and mastery icon library",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-003",
+        "BR-ART-013"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-015",
+      "title": "Visible equipment and synchronized overlays",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-001",
+        "BR-ART-002",
+        "BR-ART-003",
+        "BR-ART-014"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": "One helmet and one axe pilot only until alignment tested."
+    },
+    {
+      "id": "BR-ART-016",
+      "title": "Culinary ingredients, meals and packed food",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-008",
+        "BR-ART-013",
+        "BR-ART-014"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-017",
+      "title": "Angler’s Chronicle — 100 fish",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-013",
+        "BR-ART-014"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-018",
+      "title": "NPC roster, portraits and dialogue presentation",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-001",
+        "BR-ART-004"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-019",
+      "title": "Combat feedback, status effects and ability icons",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-003",
+        "BR-ART-005"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-020",
+      "title": "Mobile/desktop UI, map and Chronicle visual system",
+      "priority": "P1",
+      "phase": "B",
+      "status": "proposed",
+      "dependencies": [
+        "BR-ART-001",
+        "BR-ART-014"
+      ],
+      "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-021",
+      "title": "War of the Tribes — faction, settlement and commander art",
+      "priority": "P2",
+      "phase": "C",
+      "status": "conditional",
+      "dependencies": [
+        "BR-ART-005",
+        "BR-ART-006",
+        "BR-ART-007",
+        "BR-ART-014"
+      ],
+      "branchGate": "Reconcile and approve feature/blackroot-v016-war-of-the-tribes at 2fbdf7e6f4bc1e6ddb6b64c6d211bdf7f5153273",
+      "artDeliverables": 0,
+      "notes": "100 branch-scoped specifications, not main assets."
+    },
+    {
+      "id": "BR-ART-022",
+      "title": "Age of Adventure and proposed QWER combat art",
+      "priority": "P2",
+      "phase": "C",
+      "status": "conditional",
+      "dependencies": [
+        "BR-ART-001",
+        "BR-ART-003",
+        "BR-ART-015",
+        "BR-ART-019"
+      ],
+      "branchGate": "Confirm Age of Adventure 8e524a3141a5b16a624872ebd668b15ff099780e and later v0.18 contract; do not assume merged",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-023",
+      "title": "Connected Tribes — multiplayer presentation and cosmetics",
+      "priority": "P2",
+      "phase": "C",
+      "status": "conditional",
+      "dependencies": [
+        "BR-ART-001",
+        "BR-ART-015",
+        "BR-ART-020"
+      ],
+      "branchGate": "Owner-approved future online/cosmetic contract; no new foundation art needed",
+      "artDeliverables": 0,
+      "notes": ""
+    },
+    {
+      "id": "BR-ART-024",
+      "title": "Future territories, dungeons, tribal/endgame and audio",
+      "priority": "P3",
+      "phase": "C",
+      "status": "conditional",
+      "dependencies": [
+        "BR-ART-010",
+        "BR-ART-011",
+        "BR-ART-012",
+        "BR-ART-019",
+        "BR-ART-020"
+      ],
+      "branchGate": "Approve future features/geography/audio separately",
+      "artDeliverables": 0,
+      "notes": ""
+    }
+  ]
+}

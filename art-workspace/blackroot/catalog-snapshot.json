@@ -1,0 +1,7419 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "mainRef": "4c42e59f3c2c97dffc8be2adc381e92a919c0da6",
+  "factionBranchRef": "2fbdf7e6f4bc1e6ddb6b64c6d211bdf7f5153273",
+  "scope": "Extracted from inspected registries and asset specifications, not complete gameplay or art-use mapping. Stable ID/name roster only; no balance. Entity lists describe source entries, not necessarily active spawn coverage. Faction backlog is separate divergent branch. Source paths and blob SHAs below.",
+  "sources": {
+    "src/orcvillage/systems/Fish.ts": "3dd10d87e6ed661517c9cf0b83e3c6a8be02935f",
+    "src/orcvillage/systems/Npcs.ts": "57fb0255b53e800dda0ad16db0929a63a5a910a8",
+    "src/orcvillage/data-cooking.ts": "0ac5167d3e7edfab0cddbd49257620fcb0ce1016",
+    "src/orcvillage/data-wilds.ts": "7a8076299fc1bcab91d23896766ec79ccc47404a",
+    "src/orcvillage/data-frontier-creatures.ts": "df481af3da02f48dd4c1710d245e1b7ad9938012",
+    "src/orcvillage/data-frontier.ts": "deedb97cdea3882d96922b8affb334915ecafe28",
+    "src/orcvillage/data-combat.ts": "62870c1958e561165467d3537603996b78d48186",
+    "src/orcvillage/systems/SkillCatalog.ts": "e67d3400eee375d5c4e0baac167121b570ab0746",
+    "src/orcvillage/systems/Wilderness.ts": "2c264dc9d3330778ebed7b0fa6bda24ca1a059f5",
+    "src/orcvillage/systems/Farming.ts": "7570446cc1909023254daacf6884af826dce0815",
+    "docs/blackroot/creature-art-production.json": "b66eff4cc6b55a97eee5cd32442fca39d991ac02",
+    "docs/blackroot/zones/deep-ironwood/environment-art-production.json": "5c4e789a1dd567f3d7e65d37ae64e5d3d32ee84d",
+    "public/assets/blackroot/beyond/icons/manifest.json": "736b54274ff64ccbfbf405f6ba3dd2ae30c086e5"
+  },
+  "counts": {
+    "fish": 100,
+    "npc": 100,
+    "cookingRecipes": 200,
+    "cookingFamilies": 40,
+    "skills": 12,
+    "regions": 11,
+    "baseWildRegistry": 17,
+    "frontierRegularRows": 16,
+    "distinctRegularIds": 26,
+    "frontierBosses": 4,
+    "currentWarGear": 61,
+    "abilities": 12,
+    "specialistGear": 48,
+    "frontierNodeRows": 42,
+    "frontierUniqueNodeMaterials": 40,
+    "frontierSurvivors": 10,
+    "crops": 6,
+    "officialCreatureSheetSpecs": 20,
+    "deepIronwoodSpecs": 46,
+    "legacyIconManifestEntries": 149,
+    "factionSpecEntries": 100
+  },
+  "skills": [
+    "Woodcutting",
+    "Mining",
+    "Hunting",
+    "Combat",
+    "Leatherworking",
+    "Smithing",
+    "Construction",
+    "Cooking",
+    "Fishing",
+    "Farming",
+    "Foraging",
+    "Stewardship"
+  ],
+  "regions": [
+    {
+      "id": 0,
+      "name": "Ashen Peaks"
+    },
+    {
+      "id": 1,
+      "name": "Deep Ironwood"
+    },
+    {
+      "id": 2,
+      "name": "Goblin Territory"
+    },
+    {
+      "id": 3,
+      "name": "Hunter's Glade"
+    },
+    {
+      "id": 4,
+      "name": "Blackroot"
+    },
+    {
+      "id": 5,
+      "name": "Riverbend"
+    },
+    {
+      "id": 6,
+      "name": "Abandoned Mine"
+    },
+    {
+      "id": 7,
+      "name": "Outer Woods"
+    },
+    {
+      "id": 8,
+      "name": "Bandit Camp"
+    },
+    {
+      "id": 9,
+      "name": "Riverhaven"
+    },
+    {
+      "id": 10,
+      "name": "Whispering Bog"
+    }
+  ],
+  "crops": [
+    {
+      "id": "potato",
+      "name": "Potatoes"
+    },
+    {
+      "id": "carrot",
+      "name": "Carrots"
+    },
+    {
+      "id": "turnip",
+      "name": "Turnips"
+    },
+    {
+      "id": "wheat",
+      "name": "Wheat"
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage"
+    },
+    {
+      "id": "pumpkin",
+      "name": "Blackroot Pumpkin"
+    }
+  ],
+  "fish": [
+    {
+      "id": "001-river-minnow",
+      "name": "River Minnow",
+      "rarity": "Common",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "002-creek-chub",
+      "name": "Creek Chub",
+      "rarity": "Common",
+      "frame": {
+        "x": 102,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "003-bluegill",
+      "name": "Bluegill",
+      "rarity": "Common",
+      "frame": {
+        "x": 204,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "004-yellow-perch",
+      "name": "Yellow Perch",
+      "rarity": "Common",
+      "frame": {
+        "x": 306,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "005-pumpkinseed",
+      "name": "Pumpkinseed",
+      "rarity": "Common",
+      "frame": {
+        "x": 408,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "006-white-sucker",
+      "name": "White Sucker",
+      "rarity": "Common",
+      "frame": {
+        "x": 510,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "007-common-carp",
+      "name": "Common Carp",
+      "rarity": "Common",
+      "frame": {
+        "x": 612,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "008-rock-bass",
+      "name": "Rock Bass",
+      "rarity": "Common",
+      "frame": {
+        "x": 714,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "009-dace",
+      "name": "Dace",
+      "rarity": "Common",
+      "frame": {
+        "x": 816,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "010-gudgeon",
+      "name": "Gudgeon",
+      "rarity": "Common",
+      "frame": {
+        "x": 918,
+        "y": 0,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "011-rudd",
+      "name": "Rudd",
+      "rarity": "Common",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "012-roach",
+      "name": "Roach",
+      "rarity": "Common",
+      "frame": {
+        "x": 102,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "013-bleak",
+      "name": "Bleak",
+      "rarity": "Common",
+      "frame": {
+        "x": 204,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "014-bullhead-catfish",
+      "name": "Bullhead Catfish",
+      "rarity": "Common",
+      "frame": {
+        "x": 306,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "015-brook-stickleback",
+      "name": "Brook Stickleback",
+      "rarity": "Common",
+      "frame": {
+        "x": 408,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "016-sculpin",
+      "name": "Sculpin",
+      "rarity": "Common",
+      "frame": {
+        "x": 510,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "017-stone-loach",
+      "name": "Stone Loach",
+      "rarity": "Common",
+      "frame": {
+        "x": 612,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "018-river-ruffe",
+      "name": "River Ruffe",
+      "rarity": "Common",
+      "frame": {
+        "x": 714,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "019-green-sunfish",
+      "name": "Green Sunfish",
+      "rarity": "Common",
+      "frame": {
+        "x": 816,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "020-mudminnow",
+      "name": "Mudminnow",
+      "rarity": "Common",
+      "frame": {
+        "x": 918,
+        "y": 64,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "021-rainbow-trout",
+      "name": "Rainbow Trout",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "022-brown-trout",
+      "name": "Brown Trout",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 102,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "023-brook-trout",
+      "name": "Brook Trout",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 204,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "024-smallmouth-bass",
+      "name": "Smallmouth Bass",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 306,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "025-largemouth-bass",
+      "name": "Largemouth Bass",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 408,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "026-walleye",
+      "name": "Walleye",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 510,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "027-channel-catfish",
+      "name": "Channel Catfish",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 612,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "028-northern-pike",
+      "name": "Northern Pike",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 714,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "029-arctic-grayling",
+      "name": "Arctic Grayling",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 816,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "030-river-barbel",
+      "name": "River Barbel",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 918,
+        "y": 128,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "031-tench",
+      "name": "Tench",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "032-bream",
+      "name": "Bream",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 102,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "033-zander",
+      "name": "Zander",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 204,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "034-charr",
+      "name": "Charr",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 306,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "035-sauger",
+      "name": "Sauger",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 408,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "036-freshwater-drum",
+      "name": "Freshwater Drum",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 510,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "037-bowfin",
+      "name": "Bowfin",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 612,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "038-burbot",
+      "name": "Burbot",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 714,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "039-cutthroat-trout",
+      "name": "Cutthroat Trout",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 816,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "040-ide",
+      "name": "Ide",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 918,
+        "y": 192,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "041-asp",
+      "name": "Asp",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "042-nase",
+      "name": "Nase",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 102,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "043-fallfish",
+      "name": "Fallfish",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 204,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "044-quillback",
+      "name": "Quillback",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 306,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "045-white-bass",
+      "name": "White Bass",
+      "rarity": "Uncommon",
+      "frame": {
+        "x": 408,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "046-atlantic-salmon",
+      "name": "Atlantic Salmon",
+      "rarity": "Rare",
+      "frame": {
+        "x": 510,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "047-chinook-salmon",
+      "name": "Chinook Salmon",
+      "rarity": "Rare",
+      "frame": {
+        "x": 612,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "048-steelhead",
+      "name": "Steelhead",
+      "rarity": "Rare",
+      "frame": {
+        "x": 714,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "049-muskellunge",
+      "name": "Muskellunge",
+      "rarity": "Rare",
+      "frame": {
+        "x": 816,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "050-flathead-catfish",
+      "name": "Flathead Catfish",
+      "rarity": "Rare",
+      "frame": {
+        "x": 918,
+        "y": 256,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "051-alligator-gar",
+      "name": "Alligator Gar",
+      "rarity": "Rare",
+      "frame": {
+        "x": 0,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "052-paddlefish",
+      "name": "Paddlefish",
+      "rarity": "Rare",
+      "frame": {
+        "x": 102,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "053-tiger-trout",
+      "name": "Tiger Trout",
+      "rarity": "Rare",
+      "frame": {
+        "x": 204,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "054-golden-trout",
+      "name": "Golden Trout",
+      "rarity": "Rare",
+      "frame": {
+        "x": 306,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "055-taimen",
+      "name": "Taimen",
+      "rarity": "Rare",
+      "frame": {
+        "x": 408,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "056-huchen",
+      "name": "Huchen",
+      "rarity": "Rare",
+      "frame": {
+        "x": 510,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "057-wels-catfish",
+      "name": "Wels Catfish",
+      "rarity": "Rare",
+      "frame": {
+        "x": 612,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "058-lake-sturgeon",
+      "name": "Lake Sturgeon",
+      "rarity": "Rare",
+      "frame": {
+        "x": 714,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "059-longnose-gar",
+      "name": "Longnose Gar",
+      "rarity": "Rare",
+      "frame": {
+        "x": 816,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "060-american-eel",
+      "name": "American Eel",
+      "rarity": "Rare",
+      "frame": {
+        "x": 918,
+        "y": 320,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "061-payara",
+      "name": "Payara (Vampire Fish)",
+      "rarity": "Rare",
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "062-peacock-bass",
+      "name": "Peacock Bass",
+      "rarity": "Rare",
+      "frame": {
+        "x": 102,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "063-golden-dorado",
+      "name": "Golden Dorado",
+      "rarity": "Rare",
+      "frame": {
+        "x": 204,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "064-goliath-tigerfish",
+      "name": "Goliath Tigerfish",
+      "rarity": "Rare",
+      "frame": {
+        "x": 306,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "065-mahseer",
+      "name": "Mahseer",
+      "rarity": "Rare",
+      "frame": {
+        "x": 408,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "066-redtail-catfish",
+      "name": "Redtail Catfish",
+      "rarity": "Rare",
+      "frame": {
+        "x": 510,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "067-pacu",
+      "name": "Pacu",
+      "rarity": "Rare",
+      "frame": {
+        "x": 612,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "068-arowana",
+      "name": "Arowana",
+      "rarity": "Rare",
+      "frame": {
+        "x": 714,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "069-electric-eel",
+      "name": "Electric Eel",
+      "rarity": "Rare",
+      "frame": {
+        "x": 816,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "070-pacu-fin-lungfish",
+      "name": "Pacu-Fin Lungfish",
+      "rarity": "Rare",
+      "frame": {
+        "x": 918,
+        "y": 384,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "071-glimmerfin-darter",
+      "name": "Glimmerfin Darter",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 0,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "072-cinderbelly-trout",
+      "name": "Cinderbelly Trout",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 102,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "073-ironscale-gar",
+      "name": "Ironscale Gar",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 204,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "074-mossback-carp",
+      "name": "Mossback Carp",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 306,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "075-whispering-eel",
+      "name": "Whispering Eel",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 408,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "076-stormchaser-salmon",
+      "name": "Stormchaser Salmon",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 510,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "077-glassbone-perch",
+      "name": "Glassbone Perch",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 612,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "078-brimstone-catfish",
+      "name": "Brimstone Catfish",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 714,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "079-frostgill-grayling",
+      "name": "Frostgill Grayling",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 816,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "080-copperwhisker-loach",
+      "name": "Copperwhisker Loach",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 918,
+        "y": 448,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "081-duskweaver-pike",
+      "name": "Duskweaver Pike",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "082-siltdrake",
+      "name": "Siltdrake",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 102,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "083-quicksilver-chub",
+      "name": "Quicksilver Chub",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 204,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "084-thornback-sturgeon",
+      "name": "Thornback Sturgeon",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 306,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "085-lanternjaw-angler",
+      "name": "Lanternjaw Angler",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 408,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "086-mirejaw-bullhead",
+      "name": "Mirejaw Bullhead",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 510,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "087-sunburst-koi",
+      "name": "Sunburst Koi",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 612,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "088-galewing-flying-carp",
+      "name": "Galewing Flying Carp",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 714,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "089-stonehide-pleco",
+      "name": "Stonehide Pleco",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 816,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "090-bloodfin-piranha",
+      "name": "Bloodfin Piranha",
+      "rarity": "Exotic",
+      "frame": {
+        "x": 918,
+        "y": 512,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "091-aetherfin-trout",
+      "name": "Aetherfin Trout",
+      "rarity": "Legendary",
+      "frame": {
+        "x": 0,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "092-gorgon-eel",
+      "name": "Gorgon Eel",
+      "rarity": "Legendary",
+      "frame": {
+        "x": 102,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "093-chrono-carp",
+      "name": "Chrono-Carp",
+      "rarity": "Legendary",
+      "frame": {
+        "x": 204,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "094-starlight-minnow",
+      "name": "Starlight Minnow",
+      "rarity": "Legendary",
+      "frame": {
+        "x": 306,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "095-ogre-tooth-payara",
+      "name": "Ogre Tooth Payara",
+      "rarity": "Legendary",
+      "frame": {
+        "x": 408,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "096-jade-scale-mahseer",
+      "name": "Jade-Scale Mahseer",
+      "rarity": "Legendary",
+      "frame": {
+        "x": 510,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "097-thunderdrum",
+      "name": "Thunderdrum",
+      "rarity": "Legendary",
+      "frame": {
+        "x": 612,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "098-spirit-fin-salmon",
+      "name": "Spirit-Fin Salmon",
+      "rarity": "Legendary",
+      "frame": {
+        "x": 714,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "099-abyssal-river-kraken-eel",
+      "name": "Abyssal River Kraken-Eel",
+      "rarity": "Mythic",
+      "frame": {
+        "x": 816,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    },
+    {
+      "id": "100-old-man-of-the-river",
+      "name": "Old Man Of The River",
+      "rarity": "Mythic",
+      "frame": {
+        "x": 918,
+        "y": 576,
+        "w": 100,
+        "h": 64
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": 1,
+      "name": "Barnaby Crumbs",
+      "category": "Townsfolk",
+      "frame": "npc-001"
+    },
+    {
+      "id": 2,
+      "name": "Mabel Thistlewick",
+      "category": "Townsfolk",
+      "frame": "npc-002"
+    },
+    {
+      "id": 3,
+      "name": "Garrick Iron-Thumb",
+      "category": "Townsfolk",
+      "frame": "npc-003"
+    },
+    {
+      "id": 4,
+      "name": "Pippa Copperkettle",
+      "category": "Townsfolk",
+      "frame": "npc-004"
+    },
+    {
+      "id": 5,
+      "name": "Old Man Fenwick",
+      "category": "Townsfolk",
+      "frame": "npc-005"
+    },
+    {
+      "id": 6,
+      "name": "Tilly Loomwright",
+      "category": "Townsfolk",
+      "frame": "npc-006"
+    },
+    {
+      "id": 7,
+      "name": "Humphrey Gilded-Tooth",
+      "category": "Townsfolk",
+      "frame": "npc-007"
+    },
+    {
+      "id": 8,
+      "name": "Greta Turnip-Chucker",
+      "category": "Townsfolk",
+      "frame": "npc-008"
+    },
+    {
+      "id": 9,
+      "name": "Cedric Ink-Stain",
+      "category": "Townsfolk",
+      "frame": "npc-009"
+    },
+    {
+      "id": 10,
+      "name": "Bramwell Hogg",
+      "category": "Townsfolk",
+      "frame": "npc-010"
+    },
+    {
+      "id": 11,
+      "name": "Wanda Wick-Dipper",
+      "category": "Townsfolk",
+      "frame": "npc-011"
+    },
+    {
+      "id": 12,
+      "name": "Oswin Pebble-Kicker",
+      "category": "Townsfolk",
+      "frame": "npc-012"
+    },
+    {
+      "id": 13,
+      "name": "Mirella Fizz-Pot",
+      "category": "Townsfolk",
+      "frame": "npc-013"
+    },
+    {
+      "id": 14,
+      "name": "Doran Plank-Splitter",
+      "category": "Townsfolk",
+      "frame": "npc-014"
+    },
+    {
+      "id": 15,
+      "name": "Beatrice Spoon-Bender",
+      "category": "Townsfolk",
+      "frame": "npc-015"
+    },
+    {
+      "id": 16,
+      "name": "Neddy Mud-Hopper",
+      "category": "Townsfolk",
+      "frame": "npc-016"
+    },
+    {
+      "id": 17,
+      "name": "Silas Feather-Plucker",
+      "category": "Townsfolk",
+      "frame": "npc-017"
+    },
+    {
+      "id": 18,
+      "name": "Agatha Salt-Pinch",
+      "category": "Townsfolk",
+      "frame": "npc-018"
+    },
+    {
+      "id": 19,
+      "name": "Jasper Cork-Popper",
+      "category": "Townsfolk",
+      "frame": "npc-019"
+    },
+    {
+      "id": 20,
+      "name": "Nora Bell-Ringer",
+      "category": "Townsfolk",
+      "frame": "npc-020"
+    },
+    {
+      "id": 21,
+      "name": "Toby Barrel-Stave",
+      "category": "Townsfolk",
+      "frame": "npc-021"
+    },
+    {
+      "id": 22,
+      "name": "Clarissa Puddle-Jumper",
+      "category": "Townsfolk",
+      "frame": "npc-022"
+    },
+    {
+      "id": 23,
+      "name": "Rupert Cheese-Wheel",
+      "category": "Townsfolk",
+      "frame": "npc-023"
+    },
+    {
+      "id": 24,
+      "name": "Evelyn Quill-Snapper",
+      "category": "Townsfolk",
+      "frame": "npc-024"
+    },
+    {
+      "id": 25,
+      "name": "Walter Chimney-Sweep",
+      "category": "Townsfolk",
+      "frame": "npc-025"
+    },
+    {
+      "id": 26,
+      "name": "Captain Vane",
+      "category": "Soldiers",
+      "frame": "npc-026"
+    },
+    {
+      "id": 27,
+      "name": "Private Turnip",
+      "category": "Soldiers",
+      "frame": "npc-027"
+    },
+    {
+      "id": 28,
+      "name": "Sergeant Grimjaw",
+      "category": "Soldiers",
+      "frame": "npc-028"
+    },
+    {
+      "id": 29,
+      "name": "Lysandra Blade-Dancer",
+      "category": "Soldiers",
+      "frame": "npc-029"
+    },
+    {
+      "id": 30,
+      "name": "Brog the Half-Tusk",
+      "category": "Soldiers",
+      "frame": "npc-030"
+    },
+    {
+      "id": 31,
+      "name": "Sir Reginald Puddlefoot",
+      "category": "Soldiers",
+      "frame": "npc-031"
+    },
+    {
+      "id": 32,
+      "name": "Morganna Crossbow",
+      "category": "Soldiers",
+      "frame": "npc-032"
+    },
+    {
+      "id": 33,
+      "name": "Corporal Dull-Pike",
+      "category": "Soldiers",
+      "frame": "npc-033"
+    },
+    {
+      "id": 34,
+      "name": "Kaelen Shield-Biter",
+      "category": "Soldiers",
+      "frame": "npc-034"
+    },
+    {
+      "id": 35,
+      "name": "Hilda Iron-Belly",
+      "category": "Soldiers",
+      "frame": "npc-035"
+    },
+    {
+      "id": 36,
+      "name": "Vesper Shadow-Cloak",
+      "category": "Soldiers",
+      "frame": "npc-036"
+    },
+    {
+      "id": 37,
+      "name": "Gideon Torch-Bearer",
+      "category": "Soldiers",
+      "frame": "npc-037"
+    },
+    {
+      "id": 38,
+      "name": "Commander Thorne",
+      "category": "Soldiers",
+      "frame": "npc-038"
+    },
+    {
+      "id": 39,
+      "name": "Pip Short-Bow",
+      "category": "Soldiers",
+      "frame": "npc-039"
+    },
+    {
+      "id": 40,
+      "name": "Thaddeus Rust-Plate",
+      "category": "Soldiers",
+      "frame": "npc-040"
+    },
+    {
+      "id": 41,
+      "name": "Zara Whip-Crack",
+      "category": "Soldiers",
+      "frame": "npc-041"
+    },
+    {
+      "id": 42,
+      "name": "Orin Pike-Warden",
+      "category": "Soldiers",
+      "frame": "npc-042"
+    },
+    {
+      "id": 43,
+      "name": "Freya Frost-Axe",
+      "category": "Soldiers",
+      "frame": "npc-043"
+    },
+    {
+      "id": 44,
+      "name": "Malakor the Mild",
+      "category": "Soldiers",
+      "frame": "npc-044"
+    },
+    {
+      "id": 45,
+      "name": "Bennie Banner-Boy",
+      "category": "Soldiers",
+      "frame": "npc-045"
+    },
+    {
+      "id": 46,
+      "name": "Archmage Fizzlebop",
+      "category": "Mages",
+      "frame": "npc-046"
+    },
+    {
+      "id": 47,
+      "name": "Willow Moss-Hair",
+      "category": "Mages",
+      "frame": "npc-047"
+    },
+    {
+      "id": 48,
+      "name": "Mordecai Bone-Rattler",
+      "category": "Mages",
+      "frame": "npc-048"
+    },
+    {
+      "id": 49,
+      "name": "Sybil Crystal-Gazer",
+      "category": "Mages",
+      "frame": "npc-049"
+    },
+    {
+      "id": 50,
+      "name": "Brother Barnaby",
+      "category": "Mages",
+      "frame": "npc-050"
+    },
+    {
+      "id": 51,
+      "name": "Zoltan the Adequate",
+      "category": "Mages",
+      "frame": "npc-051"
+    },
+    {
+      "id": 52,
+      "name": "Miriam Star-Watcher",
+      "category": "Mages",
+      "frame": "npc-052"
+    },
+    {
+      "id": 53,
+      "name": "Fester the Bog-Witch",
+      "category": "Mages",
+      "frame": "npc-053"
+    },
+    {
+      "id": 54,
+      "name": "ignatius Spark-Fingers",
+      "category": "Mages",
+      "frame": "npc-054"
+    },
+    {
+      "id": 55,
+      "name": "Opal Rune-Carver",
+      "category": "Mages",
+      "frame": "npc-055"
+    },
+    {
+      "id": 56,
+      "name": "Professor Quibble",
+      "category": "Mages",
+      "frame": "npc-056"
+    },
+    {
+      "id": 57,
+      "name": "luna Moon-Puddle",
+      "category": "Mages",
+      "frame": "npc-057"
+    },
+    {
+      "id": 58,
+      "name": "Cornelius Toad-Stool",
+      "category": "Mages",
+      "frame": "npc-058"
+    },
+    {
+      "id": 59,
+      "name": "Vespera Soul-Weigher",
+      "category": "Mages",
+      "frame": "npc-059"
+    },
+    {
+      "id": 60,
+      "name": "Balthazar Dust-Cloak",
+      "category": "Mages",
+      "frame": "npc-060"
+    },
+    {
+      "id": 61,
+      "name": "Fern Dew-Drop",
+      "category": "Mages",
+      "frame": "npc-061"
+    },
+    {
+      "id": 62,
+      "name": "Grimwald Hex-Spinner",
+      "category": "Mages",
+      "frame": "npc-062"
+    },
+    {
+      "id": 63,
+      "name": "Alaric Scroll-Hoarder",
+      "category": "Mages",
+      "frame": "npc-063"
+    },
+    {
+      "id": 64,
+      "name": "Nyx Shadow-Mender",
+      "category": "Mages",
+      "frame": "npc-064"
+    },
+    {
+      "id": 65,
+      "name": "Hector Potion-Taster",
+      "category": "Mages",
+      "frame": "npc-065"
+    },
+    {
+      "id": 66,
+      "name": "Captain Barnacle-Bill",
+      "category": "Travelers",
+      "frame": "npc-066"
+    },
+    {
+      "id": 67,
+      "name": "Salty Pete",
+      "category": "Travelers",
+      "frame": "npc-067"
+    },
+    {
+      "id": 68,
+      "name": "Grognar the Mild-Mannered",
+      "category": "Travelers",
+      "frame": "npc-068"
+    },
+    {
+      "id": 69,
+      "name": "Trixie Coin-Flip",
+      "category": "Travelers",
+      "frame": "npc-069"
+    },
+    {
+      "id": 70,
+      "name": "Old Man River-Reed",
+      "category": "Travelers",
+      "frame": "npc-070"
+    },
+    {
+      "id": 71,
+      "name": "Barnaby Driftwood",
+      "category": "Travelers",
+      "frame": "npc-071"
+    },
+    {
+      "id": 72,
+      "name": "Marigold Wagon-Wheel",
+      "category": "Travelers",
+      "frame": "npc-072"
+    },
+    {
+      "id": 73,
+      "name": "Skeever-Tooth Sam",
+      "category": "Travelers",
+      "frame": "npc-073"
+    },
+    {
+      "id": 74,
+      "name": "Jolene Banjo-Strummer",
+      "category": "Travelers",
+      "frame": "npc-074"
+    },
+    {
+      "id": 75,
+      "name": "Digger Dan",
+      "category": "Travelers",
+      "frame": "npc-075"
+    },
+    {
+      "id": 76,
+      "name": "Flibbertigibbet",
+      "category": "Travelers",
+      "frame": "npc-076"
+    },
+    {
+      "id": 77,
+      "name": "Roderick Road-Worn",
+      "category": "Travelers",
+      "frame": "npc-077"
+    },
+    {
+      "id": 78,
+      "name": "Bessy Bridge-Troll",
+      "category": "Travelers",
+      "frame": "npc-078"
+    },
+    {
+      "id": 79,
+      "name": "Cletus Mud-Lark",
+      "category": "Travelers",
+      "frame": "npc-079"
+    },
+    {
+      "id": 80,
+      "name": "Vance Vault-Cracker",
+      "category": "Travelers",
+      "frame": "npc-080"
+    },
+    {
+      "id": 81,
+      "name": "Mina Moth-Catcher",
+      "category": "Travelers",
+      "frame": "npc-081"
+    },
+    {
+      "id": 82,
+      "name": "Gordy Goblin-Tosser",
+      "category": "Travelers",
+      "frame": "npc-082"
+    },
+    {
+      "id": 83,
+      "name": "Sorrowful Sam",
+      "category": "Travelers",
+      "frame": "npc-083"
+    },
+    {
+      "id": 84,
+      "name": "Pippin Puddle-Skiff",
+      "category": "Travelers",
+      "frame": "npc-084"
+    },
+    {
+      "id": 85,
+      "name": "Krag Bone-Chewer",
+      "category": "Travelers",
+      "frame": "npc-085"
+    },
+    {
+      "id": 86,
+      "name": "Lord Reginald Snoot",
+      "category": "Nobles",
+      "frame": "npc-086"
+    },
+    {
+      "id": 87,
+      "name": "Lady Genevieve Faint-Heart",
+      "category": "Nobles",
+      "frame": "npc-087"
+    },
+    {
+      "id": 88,
+      "name": "Tax-Collector Peabody",
+      "category": "Nobles",
+      "frame": "npc-088"
+    },
+    {
+      "id": 89,
+      "name": "Mayor Butterball",
+      "category": "Nobles",
+      "frame": "npc-089"
+    },
+    {
+      "id": 90,
+      "name": "Judge Hard-Gavel",
+      "category": "Nobles",
+      "frame": "npc-090"
+    },
+    {
+      "id": 91,
+      "name": "Sir Cedric the Shiny",
+      "category": "Nobles",
+      "frame": "npc-091"
+    },
+    {
+      "id": 92,
+      "name": "Duchess Von Pumpernickel",
+      "category": "Nobles",
+      "frame": "npc-092"
+    },
+    {
+      "id": 93,
+      "name": "Clerk Barnaby",
+      "category": "Nobles",
+      "frame": "npc-093"
+    },
+    {
+      "id": 94,
+      "name": "Baronet Fop-Doodle",
+      "category": "Nobles",
+      "frame": "npc-094"
+    },
+    {
+      "id": 95,
+      "name": "Arch-Inquisitor Mumble",
+      "category": "Nobles",
+      "frame": "npc-095"
+    },
+    {
+      "id": 96,
+      "name": "Countess Velvet-Glove",
+      "category": "Nobles",
+      "frame": "npc-096"
+    },
+    {
+      "id": 97,
+      "name": "Herald Trumpet-Blast",
+      "category": "Nobles",
+      "frame": "npc-097"
+    },
+    {
+      "id": 98,
+      "name": "Sir Galahad the Lost",
+      "category": "Nobles",
+      "frame": "npc-098"
+    },
+    {
+      "id": 99,
+      "name": "The Masked Turnip",
+      "category": "Nobles",
+      "frame": "npc-099"
+    },
+    {
+      "id": 100,
+      "name": "The Mysterious Stranger",
+      "category": "Nobles",
+      "frame": "npc-100"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "emberside-bites",
+      "name": "Emberside Bites",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "berry-mash",
+      "name": "Warm Berry Mash",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "herb-hash",
+      "name": "Skillet Herb Hash",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "ash-potato",
+      "name": "Ash-Baked Potato",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "trail-breakfast",
+      "name": "Trail Breakfast",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "berry-skillet",
+      "name": "Berry Skillet",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "rabbit-breakfast",
+      "name": "Hunter’s Breakfast",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "carrot-hash",
+      "name": "Carrot Hash",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "minnow-breakfast",
+      "name": "Dawn Minnows",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "wheatcakes",
+      "name": "Toasted Wheatcakes",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "green-broth",
+      "name": "Green Broth",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "potato-broth",
+      "name": "Potato Broth",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "carrot-soup",
+      "name": "Carrot Soup",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "turnip-soup",
+      "name": "Turnip Soup",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "chub-broth",
+      "name": "Creek Chub Broth",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "root-stew",
+      "name": "Root Cellar Stew",
+      "category": "Stews",
+      "rarity": "Common"
+    },
+    {
+      "id": "rabbit-pot",
+      "name": "Rabbit Camp Pot",
+      "category": "Stews",
+      "rarity": "Common"
+    },
+    {
+      "id": "perch-stew",
+      "name": "Yellow Perch Stew",
+      "category": "Stews",
+      "rarity": "Common"
+    },
+    {
+      "id": "cabbage-pot",
+      "name": "Cabbage Camp Pot",
+      "category": "Stews",
+      "rarity": "Common"
+    },
+    {
+      "id": "boar-stew",
+      "name": "Ironwood Boar Stew",
+      "category": "Stews",
+      "rarity": "Common"
+    },
+    {
+      "id": "smoke-rabbit",
+      "name": "Smoked Rabbit Skewer",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "berry-rabbit",
+      "name": "Berry-Glazed Rabbit",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "rabbit-potato",
+      "name": "Rabbit and Potato Skewers",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "hearty-rabbit",
+      "name": "Double Rabbit Skewer",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "boar-rabbit",
+      "name": "Woodland Mixed Grill",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "minnow-crisp",
+      "name": "Crisped River Minnows",
+      "category": "Fish dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "bluegill-grill",
+      "name": "Grilled Bluegill",
+      "category": "Fish dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "carp-ash",
+      "name": "Ash-Roasted Carp",
+      "category": "Fish dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "bass-herb",
+      "name": "Ember Rock Bass",
+      "category": "Fish dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "loach-grill",
+      "name": "Stone Loach Grill",
+      "category": "Fish dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "herbed-potatoes",
+      "name": "Herbed Potatoes",
+      "category": "Vegetable dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "carrot-coals",
+      "name": "Coal-Roasted Carrots",
+      "category": "Vegetable dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "turnip-coals",
+      "name": "Pepperless Turnip Wedges",
+      "category": "Vegetable dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "cabbage-wrap",
+      "name": "Warm Cabbage Wrap",
+      "category": "Vegetable dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "pumpkin-sears",
+      "name": "Pumpkin Slices",
+      "category": "Vegetable dishes",
+      "rarity": "Common"
+    },
+    {
+      "id": "camp-flatbread",
+      "name": "Camp Flatbread",
+      "category": "Breads",
+      "rarity": "Common"
+    },
+    {
+      "id": "berry-loaf",
+      "name": "Berry Crumb Loaf",
+      "category": "Breads",
+      "rarity": "Common"
+    },
+    {
+      "id": "green-loaf",
+      "name": "Green Herb Loaf",
+      "category": "Breads",
+      "rarity": "Common"
+    },
+    {
+      "id": "potato-roll",
+      "name": "Potato Roll",
+      "category": "Breads",
+      "rarity": "Common"
+    },
+    {
+      "id": "carrot-roll",
+      "name": "Carrot Knot",
+      "category": "Breads",
+      "rarity": "Common"
+    },
+    {
+      "id": "berry-cup",
+      "name": "Warm Berry Cup",
+      "category": "Desserts",
+      "rarity": "Common"
+    },
+    {
+      "id": "berry-crumble",
+      "name": "Berry Crumble",
+      "category": "Desserts",
+      "rarity": "Common"
+    },
+    {
+      "id": "carrot-sweet",
+      "name": "Sweet Carrot Mash",
+      "category": "Desserts",
+      "rarity": "Common"
+    },
+    {
+      "id": "pumpkin-parcel",
+      "name": "Pumpkin Parcel",
+      "category": "Desserts",
+      "rarity": "Common"
+    },
+    {
+      "id": "berry-leaf",
+      "name": "Berry and Herb Fool",
+      "category": "Desserts",
+      "rarity": "Common"
+    },
+    {
+      "id": "camp-tea",
+      "name": "Camp Herb Tea",
+      "category": "Beverages",
+      "rarity": "Common"
+    },
+    {
+      "id": "berry-infusion",
+      "name": "Berry Infusion",
+      "category": "Beverages",
+      "rarity": "Common"
+    },
+    {
+      "id": "root-water",
+      "name": "Root Water",
+      "category": "Beverages",
+      "rarity": "Common"
+    },
+    {
+      "id": "toasted-wheat-tea",
+      "name": "Toasted Wheat Tea",
+      "category": "Beverages",
+      "rarity": "Common"
+    },
+    {
+      "id": "carrot-tonic",
+      "name": "Carrot Tonic",
+      "category": "Beverages",
+      "rarity": "Common"
+    },
+    {
+      "id": "riverhaven-toast",
+      "name": "Riverhaven Market Toast",
+      "category": "Regional specialties",
+      "rarity": "Common"
+    },
+    {
+      "id": "beck-side-carp",
+      "name": "Riverhaven Carp Parcel",
+      "category": "Regional specialties",
+      "rarity": "Common"
+    },
+    {
+      "id": "market-carrots",
+      "name": "Market Carrots",
+      "category": "Regional specialties",
+      "rarity": "Common"
+    },
+    {
+      "id": "dockside-dace",
+      "name": "Dockside Dace",
+      "category": "Regional specialties",
+      "rarity": "Common"
+    },
+    {
+      "id": "ferry-turnip",
+      "name": "Ferryman’s Turnips",
+      "category": "Regional specialties",
+      "rarity": "Common"
+    },
+    {
+      "id": "boar-coals",
+      "name": "Boar over Coals",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "boar-berries",
+      "name": "Tart Berry Boar",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "boar-turnip",
+      "name": "Boar and Turnip Brochette",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "boar-cabbage",
+      "name": "Cabbage-Wrapped Boar",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "boar-bread",
+      "name": "Boar on Griddle Bread",
+      "category": "Grilled meats",
+      "rarity": "Common"
+    },
+    {
+      "id": "wayside-broth",
+      "name": "Wayside Herb Broth",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "wayside-roach",
+      "name": "Wayside Roach Soup",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "wayside-bleak",
+      "name": "Bleak and Greens Soup",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "wayside-rudd",
+      "name": "Rudd and Provision Soup",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "wayside-gudgeon",
+      "name": "Gudgeon Chowder",
+      "category": "Soups",
+      "rarity": "Common"
+    },
+    {
+      "id": "builder-griddle",
+      "name": "Builder’s Griddle",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "builder-bowl",
+      "name": "Builder’s Root Bowl",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "builder-rabbit",
+      "name": "Builder’s Rabbit Plate",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "builder-perch",
+      "name": "Builder’s Perch Plate",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "builder-pumpkin",
+      "name": "Builder’s Pumpkin Plate",
+      "category": "Breakfasts",
+      "rarity": "Common"
+    },
+    {
+      "id": "orchard-griddle",
+      "name": "Wild Berry Griddle Cakes",
+      "category": "Breakfasts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "root-fritters",
+      "name": "Golden Root Fritters",
+      "category": "Breakfasts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "boar-bannock",
+      "name": "Boar Breakfast Bannock",
+      "category": "Breakfasts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "rabbit-bannock",
+      "name": "Rabbit Breakfast Bannock",
+      "category": "Breakfasts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "trout-breakfast",
+      "name": "Trout Breakfast Parcel",
+      "category": "Breakfasts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "green-potage",
+      "name": "Forager’s Potage",
+      "category": "Soups",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "gold-potage",
+      "name": "Golden Carrot Potage",
+      "category": "Soups",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "turnip-potage",
+      "name": "Creamless Turnip Potage",
+      "category": "Soups",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "grayling-potage",
+      "name": "Grayling Potage",
+      "category": "Soups",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "charr-potage",
+      "name": "Charr Potage",
+      "category": "Soups",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "ironwood-pot",
+      "name": "Ironwood Game Pot",
+      "category": "Stews",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "ironwood-boar-pot",
+      "name": "Ironwood Boar Pot",
+      "category": "Stews",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "ironwood-pike",
+      "name": "Ironwood Pike Stew",
+      "category": "Stews",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "ironwood-cabbage",
+      "name": "Ironwood Cabbage Stew",
+      "category": "Stews",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "ironwood-turnip",
+      "name": "Ironwood Turnip Stew",
+      "category": "Stews",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "pit-boar",
+      "name": "Pit-Grilled Boar",
+      "category": "Grilled meats",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "double-boar",
+      "name": "Double-Cut Boar",
+      "category": "Grilled meats",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "hunter-mixed-grill",
+      "name": "Hunter’s Split Grill",
+      "category": "Grilled meats",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "carrot-boar",
+      "name": "Carrot-Glazed Boar",
+      "category": "Grilled meats",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "pumpkin-boar",
+      "name": "Pumpkin and Boar Skewers",
+      "category": "Grilled meats",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "rainbow-parcel",
+      "name": "Rainbow Trout Parcel",
+      "category": "Fish dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "trout-ember",
+      "name": "Brown Trout over Embers",
+      "category": "Fish dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "pan-walleye",
+      "name": "Pan-Seared Walleye",
+      "category": "Fish dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "pike-leaf",
+      "name": "Pike in Herb Leaves",
+      "category": "Fish dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "zander-roast",
+      "name": "Zander Roast",
+      "category": "Fish dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "potato-tower",
+      "name": "Layered Potatoes",
+      "category": "Vegetable dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "cabbage-rosettes",
+      "name": "Cabbage Rosettes",
+      "category": "Vegetable dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "turnip-pasties",
+      "name": "Turnip Pasties",
+      "category": "Vegetable dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "carrot-braid",
+      "name": "Carrot Braids",
+      "category": "Vegetable dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "stuffed-pumpkin",
+      "name": "Herb-Stuffed Pumpkin",
+      "category": "Vegetable dishes",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "barnaby-hearth",
+      "name": "Barnaby’s Hearth Loaf",
+      "category": "Breads",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "barnaby-berry",
+      "name": "Barnaby’s Berry Twist",
+      "category": "Breads",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "green-braid",
+      "name": "Riverhaven Green Braid",
+      "category": "Breads",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "potato-hearth",
+      "name": "Potato Hearth Loaf",
+      "category": "Breads",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "pumpkin-bread",
+      "name": "Pumpkin Hearth Bread",
+      "category": "Breads",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "baked-berry-tart",
+      "name": "Baked Berry Tart",
+      "category": "Desserts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "double-berry-cobbler",
+      "name": "Double-Berry Cobbler",
+      "category": "Desserts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "carrot-pudding",
+      "name": "Carrot Pudding",
+      "category": "Desserts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "pumpkin-tart",
+      "name": "Pumpkin Jam Tart",
+      "category": "Desserts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "sweet-potato-pie",
+      "name": "Sweetened Potato Pie",
+      "category": "Desserts",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "tavern-malt",
+      "name": "Tavern Toasted Malt",
+      "category": "Beverages",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "agatha-herbal",
+      "name": "Agatha’s Herbal Draft",
+      "category": "Beverages",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "riverhouse-punch",
+      "name": "Riverhouse Berry Punch",
+      "category": "Beverages",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "poured-pumpkin",
+      "name": "Poured Pumpkin Cup",
+      "category": "Beverages",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "carrot-cordial",
+      "name": "Carrot Cordial",
+      "category": "Beverages",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "scout-pot",
+      "name": "Scout’s Night Pot",
+      "category": "Regional specialties",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "forge-roast",
+      "name": "Forge-Roasted Boar",
+      "category": "Regional specialties",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "stone-root",
+      "name": "Stone-Crock Roots",
+      "category": "Regional specialties",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "watch-carp",
+      "name": "Watchman’s Carp",
+      "category": "Regional specialties",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "watch-cabbage",
+      "name": "Watchman’s Cabbage",
+      "category": "Regional specialties",
+      "rarity": "Uncommon"
+    },
+    {
+      "id": "salmon-soup",
+      "name": "Atlantic Salmon Soup",
+      "category": "Soups",
+      "rarity": "Rare"
+    },
+    {
+      "id": "steelhead-soup",
+      "name": "Steelhead and Herb Soup",
+      "category": "Soups",
+      "rarity": "Rare"
+    },
+    {
+      "id": "gar-broth",
+      "name": "Gar Broth",
+      "category": "Soups",
+      "rarity": "Rare"
+    },
+    {
+      "id": "eel-bisque",
+      "name": "River Eel Bisque",
+      "category": "Soups",
+      "rarity": "Rare"
+    },
+    {
+      "id": "sturgeon-bisque",
+      "name": "Sturgeon Bisque",
+      "category": "Soups",
+      "rarity": "Rare"
+    },
+    {
+      "id": "woodland-harvest-pot",
+      "name": "Woodland Harvest Pot",
+      "category": "Stews",
+      "rarity": "Rare"
+    },
+    {
+      "id": "warden-larder",
+      "name": "Warden’s Larder Stew",
+      "category": "Stews",
+      "rarity": "Rare"
+    },
+    {
+      "id": "muskellunge-crock",
+      "name": "Muskellunge Crock",
+      "category": "Stews",
+      "rarity": "Rare"
+    },
+    {
+      "id": "tiger-trout-crock",
+      "name": "Tiger Trout Crock",
+      "category": "Stews",
+      "rarity": "Rare"
+    },
+    {
+      "id": "harvest-pot",
+      "name": "Harvest Crown Stew",
+      "category": "Stews",
+      "rarity": "Rare"
+    },
+    {
+      "id": "bear-trail-grill",
+      "name": "Bear-Trail Mixed Grill",
+      "category": "Grilled meats",
+      "rarity": "Rare"
+    },
+    {
+      "id": "blackened-boar",
+      "name": "Blackened Boar",
+      "category": "Grilled meats",
+      "rarity": "Rare"
+    },
+    {
+      "id": "fire-glazed-boar",
+      "name": "Fire-Glazed Berry Boar",
+      "category": "Grilled meats",
+      "rarity": "Rare"
+    },
+    {
+      "id": "boar-pumpkin-coals",
+      "name": "Boar and Pumpkin over Coals",
+      "category": "Grilled meats",
+      "rarity": "Rare"
+    },
+    {
+      "id": "boar-harvest-trencher",
+      "name": "Boar Roast Trencher",
+      "category": "Grilled meats",
+      "rarity": "Rare"
+    },
+    {
+      "id": "golden-trout-plate",
+      "name": "Golden Trout Grill",
+      "category": "Fish dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "chinook-plate",
+      "name": "Chinook on Coals",
+      "category": "Fish dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "peacock-bass-plate",
+      "name": "Peacock Bass Parcel",
+      "category": "Fish dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "mahseer-plate",
+      "name": "Mahseer Grill",
+      "category": "Fish dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "longnose-plate",
+      "name": "Longnose Gar Roast",
+      "category": "Fish dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "cabbage-layer",
+      "name": "Layered Cabbage Bake",
+      "category": "Vegetable dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "carrot-kiln",
+      "name": "Kiln-Baked Carrot Terrine",
+      "category": "Vegetable dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "potato-kiln",
+      "name": "Kiln-Baked Potato Pie",
+      "category": "Vegetable dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "turnip-crust",
+      "name": "Turnip Under Crust",
+      "category": "Vegetable dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "pumpkin-crust",
+      "name": "Pumpkin Under Crust",
+      "category": "Vegetable dishes",
+      "rarity": "Rare"
+    },
+    {
+      "id": "journey-bannock",
+      "name": "Journeyman Bannock",
+      "category": "Breads",
+      "rarity": "Rare"
+    },
+    {
+      "id": "journey-berry-bread",
+      "name": "Journeyman Berry Bread",
+      "category": "Breads",
+      "rarity": "Rare"
+    },
+    {
+      "id": "journey-turnip-roll",
+      "name": "Journeyman Turnip Roll",
+      "category": "Breads",
+      "rarity": "Rare"
+    },
+    {
+      "id": "journey-pumpkin-loaf",
+      "name": "Journeyman Pumpkin Loaf",
+      "category": "Breads",
+      "rarity": "Rare"
+    },
+    {
+      "id": "journey-carrot-loaf",
+      "name": "Journeyman Carrot Loaf",
+      "category": "Breads",
+      "rarity": "Rare"
+    },
+    {
+      "id": "bog-berry-cup",
+      "name": "Whispering Bog Berry Cup",
+      "category": "Beverages",
+      "rarity": "Rare"
+    },
+    {
+      "id": "bog-grain-tea",
+      "name": "Bog Toasted Grain Tea",
+      "category": "Beverages",
+      "rarity": "Rare"
+    },
+    {
+      "id": "bog-root-cordial",
+      "name": "Bog Root Cordial",
+      "category": "Beverages",
+      "rarity": "Rare"
+    },
+    {
+      "id": "bog-canopy-tea",
+      "name": "Bog Canopy Herb Tea",
+      "category": "Beverages",
+      "rarity": "Rare"
+    },
+    {
+      "id": "bog-pumpkin-draft",
+      "name": "Bog Pumpkin Draft",
+      "category": "Beverages",
+      "rarity": "Rare"
+    },
+    {
+      "id": "gathering-table",
+      "name": "Table of Gatherers",
+      "category": "Tribal feasts",
+      "rarity": "Rare"
+    },
+    {
+      "id": "table-hunters",
+      "name": "Table of Hunters",
+      "category": "Tribal feasts",
+      "rarity": "Rare"
+    },
+    {
+      "id": "table-bowyers",
+      "name": "Table of Bowyers",
+      "category": "Tribal feasts",
+      "rarity": "Rare"
+    },
+    {
+      "id": "table-watch",
+      "name": "Table of the Watch",
+      "category": "Tribal feasts",
+      "rarity": "Rare"
+    },
+    {
+      "id": "table-river",
+      "name": "Table of the River",
+      "category": "Tribal feasts",
+      "rarity": "Rare"
+    },
+    {
+      "id": "mire-eel",
+      "name": "Mire-Glazed Whispering Eel",
+      "category": "Regional specialties",
+      "rarity": "Epic"
+    },
+    {
+      "id": "mire-bullhead",
+      "name": "Mirejaw Skillet",
+      "category": "Regional specialties",
+      "rarity": "Epic"
+    },
+    {
+      "id": "silt-rice",
+      "name": "Siltdrake Grain Bowl",
+      "category": "Regional specialties",
+      "rarity": "Epic"
+    },
+    {
+      "id": "bog-grill",
+      "name": "Bog-Lantern Grill",
+      "category": "Regional specialties",
+      "rarity": "Epic"
+    },
+    {
+      "id": "brimstone-bog-pot",
+      "name": "Brimstone Bog Pot",
+      "category": "Regional specialties",
+      "rarity": "Epic"
+    },
+    {
+      "id": "glimmerfin-cabbage",
+      "name": "Glimmerfin Leaf Parcel",
+      "category": "Fish dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "cinderbelly-roast",
+      "name": "Cinderbelly Hearth Roast",
+      "category": "Fish dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "stormchaser-grill",
+      "name": "Stormchaser Grill",
+      "category": "Fish dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "frostgill-plate",
+      "name": "Frostgill Crisp",
+      "category": "Fish dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "duskweaver-plate",
+      "name": "Duskweaver Pan Roast",
+      "category": "Fish dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "grand-berry-torte",
+      "name": "Grand Berry Torte",
+      "category": "Desserts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "great-hall-pumpkin-sweet",
+      "name": "Great Hall Pumpkin Torte",
+      "category": "Desserts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "great-hall-carrot-sweet",
+      "name": "Great Hall Carrot Gateau",
+      "category": "Desserts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "herb-crown-tart",
+      "name": "Herb Crown Tart",
+      "category": "Desserts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "high-hearth-cobbler",
+      "name": "High Hearth Cobbler",
+      "category": "Desserts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "war-table-boar",
+      "name": "War Table Boar",
+      "category": "Tribal feasts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "war-table-game",
+      "name": "War Table Game",
+      "category": "Tribal feasts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "war-table-gar",
+      "name": "War Table Ironscale",
+      "category": "Tribal feasts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "war-table-bloodfin",
+      "name": "War Table Bloodfin",
+      "category": "Tribal feasts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "war-table-thornback",
+      "name": "War Table Thornback",
+      "category": "Tribal feasts",
+      "rarity": "Epic"
+    },
+    {
+      "id": "crown-of-roots",
+      "name": "Crown of Roots",
+      "category": "Vegetable dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "cabbage-crown",
+      "name": "Crown of Cabbages",
+      "category": "Vegetable dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "carrot-crown",
+      "name": "Crown of Carrots",
+      "category": "Vegetable dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "turnip-crown",
+      "name": "Crown of Turnips",
+      "category": "Vegetable dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "wheat-crown",
+      "name": "Crown of Grain",
+      "category": "Vegetable dishes",
+      "rarity": "Epic"
+    },
+    {
+      "id": "aetherfin-banquet",
+      "name": "Aetherfin Banquet",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "gorgon-banquet",
+      "name": "Gorgon Eel Banquet",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "chrono-banquet",
+      "name": "Chrono Carp Banquet",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "starlight-banquet",
+      "name": "Starlight Banquet",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "jade-banquet",
+      "name": "Jade Mahseer Banquet",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "thunderdrum-table",
+      "name": "Thunderdrum Table",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "spirit-fin-table",
+      "name": "Spirit-Fin Table",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "ogre-tooth-table",
+      "name": "Ogre-Tooth Table",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "aetherfin-table",
+      "name": "Aetherfin High Table",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "starlight-table",
+      "name": "Starlight High Table",
+      "category": "Legendary meals",
+      "rarity": "Legendary"
+    },
+    {
+      "id": "meal-beneath-river",
+      "name": "The Feast Beneath the River",
+      "category": "Mythical meals",
+      "rarity": "Mythical"
+    },
+    {
+      "id": "old-man-supper",
+      "name": "The Old Man’s Supper",
+      "category": "Mythical meals",
+      "rarity": "Mythical"
+    },
+    {
+      "id": "abyssal-fireside",
+      "name": "Abyssal Fireside",
+      "category": "Mythical meals",
+      "rarity": "Mythical"
+    },
+    {
+      "id": "river-remembers",
+      "name": "The River Remembers",
+      "category": "Mythical meals",
+      "rarity": "Mythical"
+    },
+    {
+      "id": "spirit-of-blackroot",
+      "name": "Spirit of Blackroot",
+      "category": "Mythical meals",
+      "rarity": "Mythical"
+    }
+  ],
+  "wildCreatures": [
+    {
+      "id": "wilds.creature.wild-boar",
+      "name": "Wild Boar",
+      "region": 1
+    },
+    {
+      "id": "wilds.creature.forest-wolf",
+      "name": "Forest Wolf",
+      "region": 1
+    },
+    {
+      "id": "wilds.creature.venomfang-snake",
+      "name": "Venomfang Snake",
+      "region": 1
+    },
+    {
+      "id": "wilds.creature.giant-forest-spider",
+      "name": "Giant Forest Spider",
+      "region": 1
+    },
+    {
+      "id": "wilds.creature.giant-rat",
+      "name": "Giant Rat",
+      "region": 1
+    },
+    {
+      "id": "wilds.creature.goblin-scout",
+      "name": "Goblin Scout",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.goblin-warrior",
+      "name": "Goblin Warrior",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.goblin-berserker",
+      "name": "Goblin Berserker",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.bandit-cutthroat",
+      "name": "Bandit Cutthroat",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.bandit-enforcer",
+      "name": "Bandit Enforcer",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.black-bear",
+      "name": "Black Bear",
+      "region": 0
+    },
+    {
+      "id": "wilds.creature.dire-wolf",
+      "name": "Dire Wolf",
+      "region": 0
+    },
+    {
+      "id": "wilds.creature.marsh-lurker",
+      "name": "Marsh Lurker",
+      "region": 5
+    },
+    {
+      "id": "wilds.creature.mossback-troll",
+      "name": "Mossback Troll",
+      "region": 0
+    },
+    {
+      "id": "wilds.creature.restless-skeleton",
+      "name": "Restless Skeleton",
+      "region": 6
+    },
+    {
+      "id": "wilds.creature.grave-ghoul",
+      "name": "Grave Ghoul",
+      "region": 6
+    },
+    {
+      "id": "wilds.creature.corrupted-treant",
+      "name": "Corrupted Treant",
+      "region": 1
+    }
+  ],
+  "frontierRegularCreatures": [
+    {
+      "id": "wilds.creature.meadow-deer",
+      "name": "Meadow Deer",
+      "region": 3
+    },
+    {
+      "id": "wilds.creature.red-fox",
+      "name": "Red Fox",
+      "region": 3
+    },
+    {
+      "id": "wilds.creature.giant-hornet",
+      "name": "Giant Hornet",
+      "region": 3
+    },
+    {
+      "id": "wilds.creature.giant-rat",
+      "name": "Giant Rat",
+      "region": 5
+    },
+    {
+      "id": "wilds.creature.cave-spider",
+      "name": "Cave Spider",
+      "region": 5
+    },
+    {
+      "id": "wilds.creature.forest-slime",
+      "name": "Forest Slime",
+      "region": 5
+    },
+    {
+      "id": "wilds.creature.wild-boar",
+      "name": "Wild Boar",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.forest-wolf",
+      "name": "Forest Wolf",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.giant-forest-spider",
+      "name": "Giant Forest Spider",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.young-treant",
+      "name": "Young Treant",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.venomfang-snake",
+      "name": "Venomfang Snake",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.restless-skeleton",
+      "name": "Restless Skeleton",
+      "region": 6
+    },
+    {
+      "id": "wilds.creature.giant-rat",
+      "name": "Giant Rat",
+      "region": 6
+    },
+    {
+      "id": "wilds.creature.goblin-scavenger",
+      "name": "Goblin Scavenger",
+      "region": 6
+    },
+    {
+      "id": "wilds.creature.goblin-archer",
+      "name": "Goblin Archer",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.bandit-scout",
+      "name": "Bandit Scout",
+      "region": 7
+    }
+  ],
+  "frontierBosses": [
+    {
+      "id": "wilds.creature.bristleback",
+      "name": "Bristleback",
+      "region": 7
+    },
+    {
+      "id": "wilds.creature.broodmother",
+      "name": "The Broodmother",
+      "region": 5
+    },
+    {
+      "id": "wilds.creature.copperback",
+      "name": "Copperback Guardian",
+      "region": 5
+    },
+    {
+      "id": "wilds.creature.forgotten-sentinel",
+      "name": "The Forgotten Sentinel",
+      "region": 6
+    }
+  ],
+  "legacyCanonicalEncounters": [
+    "Rabbit",
+    "Rabbit King",
+    "Goblin King",
+    "Fenrir the White Fang"
+  ],
+  "frontierSurvivors": [
+    {
+      "id": 12001,
+      "region": 3,
+      "name": "Talla Reedhand",
+      "job": "food",
+      "trait": "Forager"
+    },
+    {
+      "id": 12002,
+      "region": 7,
+      "name": "Vasha Pitchbinder",
+      "job": "wood",
+      "trait": "Resin worker"
+    },
+    {
+      "id": 12003,
+      "region": 5,
+      "name": "Brok Flintthumb",
+      "job": "stone",
+      "trait": "Creek mason"
+    },
+    {
+      "id": 12004,
+      "region": 6,
+      "name": "Morga Bellkeeper",
+      "job": "iron",
+      "trait": "Salvager"
+    },
+    {
+      "id": 12005,
+      "region": 3,
+      "name": "Brena Waxhand",
+      "job": "food",
+      "trait": "Beekeeper"
+    },
+    {
+      "id": 12006,
+      "region": 3,
+      "name": "Rusk Thornbinder",
+      "job": "wood",
+      "trait": "Hedge layer"
+    },
+    {
+      "id": 12007,
+      "region": 5,
+      "name": "Drega Reedcutter",
+      "job": "food",
+      "trait": "Creek tender"
+    },
+    {
+      "id": 12008,
+      "region": 7,
+      "name": "Korr Mosswise",
+      "job": "food",
+      "trait": "Mushroom keeper"
+    },
+    {
+      "id": 12009,
+      "region": 7,
+      "name": "Nara Splitbark",
+      "job": "wood",
+      "trait": "Cabin carpenter"
+    },
+    {
+      "id": 12010,
+      "region": 6,
+      "name": "Thorn Stonewake",
+      "job": "stone",
+      "trait": "Ruin surveyor"
+    }
+  ],
+  "frontierNodeMaterials": [
+    {
+      "id": "wilds.item.oak-log",
+      "name": "Oak Log"
+    },
+    {
+      "id": "wilds.item.birch-log",
+      "name": "Birch Log"
+    },
+    {
+      "id": "wilds.item.blackberry",
+      "name": "Blackberry"
+    },
+    {
+      "id": "wilds.item.blueberry",
+      "name": "Blueberry"
+    },
+    {
+      "id": "wilds.item.raspberry",
+      "name": "Raspberry"
+    },
+    {
+      "id": "wilds.item.elderberry",
+      "name": "Elderberry"
+    },
+    {
+      "id": "wilds.item.wild-mint",
+      "name": "Wild Mint"
+    },
+    {
+      "id": "wilds.item.wildflower",
+      "name": "Wildflower"
+    },
+    {
+      "id": "wilds.item.yarrow",
+      "name": "Yarrow"
+    },
+    {
+      "id": "wilds.item.fiber",
+      "name": "Plant Fiber"
+    },
+    {
+      "id": "wilds.item.honey",
+      "name": "Wild Honey"
+    },
+    {
+      "id": "wilds.item.beeswax",
+      "name": "Beeswax"
+    },
+    {
+      "id": "wilds.item.willow-log",
+      "name": "Willow Log"
+    },
+    {
+      "id": "wilds.item.copper-ore",
+      "name": "Copper Ore"
+    },
+    {
+      "id": "wilds.item.clay",
+      "name": "Clay"
+    },
+    {
+      "id": "wilds.item.flint",
+      "name": "Flint"
+    },
+    {
+      "id": "wilds.item.quartz",
+      "name": "Quartz"
+    },
+    {
+      "id": "wilds.item.tin-ore",
+      "name": "Tin Ore"
+    },
+    {
+      "id": "wilds.item.coal",
+      "name": "Coal"
+    },
+    {
+      "id": "wilds.item.rivercress",
+      "name": "Rivercress"
+    },
+    {
+      "id": "wilds.item.reeds",
+      "name": "Reeds"
+    },
+    {
+      "id": "wilds.item.pine-log",
+      "name": "Pine Log"
+    },
+    {
+      "id": "wilds.item.cedar-log",
+      "name": "Cedar Log"
+    },
+    {
+      "id": "wilds.item.resin",
+      "name": "Pine Resin"
+    },
+    {
+      "id": "wilds.item.heartwood",
+      "name": "Heartwood"
+    },
+    {
+      "id": "wilds.item.birch-log",
+      "name": "Birch Log"
+    },
+    {
+      "id": "wilds.item.oak-log",
+      "name": "Oak Log"
+    },
+    {
+      "id": "wilds.item.chanterelle",
+      "name": "Chanterelle"
+    },
+    {
+      "id": "wilds.item.morel",
+      "name": "Morel"
+    },
+    {
+      "id": "wilds.item.button-mushroom",
+      "name": "Button Mushroom"
+    },
+    {
+      "id": "wilds.item.glowcap",
+      "name": "Glowcap"
+    },
+    {
+      "id": "wilds.item.sage",
+      "name": "Sage"
+    },
+    {
+      "id": "wilds.item.thyme",
+      "name": "Thyme"
+    },
+    {
+      "id": "wilds.item.nettle",
+      "name": "Nettle"
+    },
+    {
+      "id": "wilds.item.wild-garlic",
+      "name": "Wild Garlic"
+    },
+    {
+      "id": "wilds.item.fossil",
+      "name": "Fern Fossil"
+    },
+    {
+      "id": "wilds.item.old-copper-coin",
+      "name": "Old Copper Coin"
+    },
+    {
+      "id": "wilds.item.ancient-orc-tablet",
+      "name": "Ancient Orc Tablet"
+    },
+    {
+      "id": "wilds.item.garnet",
+      "name": "Garnet"
+    },
+    {
+      "id": "wilds.item.amber",
+      "name": "Amber"
+    },
+    {
+      "id": "wilds.item.stone-moss",
+      "name": "Stone Moss"
+    },
+    {
+      "id": "wilds.item.ghost-fern",
+      "name": "Ghost Fern"
+    }
+  ],
+  "currentAbilities": [
+    {
+      "id": "basic",
+      "name": "Basic Attack"
+    },
+    {
+      "id": "heavy",
+      "name": "Heavy Strike"
+    },
+    {
+      "id": "dodge",
+      "name": "Dodge Roll"
+    },
+    {
+      "id": "stance",
+      "name": "Defensive Stance"
+    },
+    {
+      "id": "bash",
+      "name": "Shield Bash"
+    },
+    {
+      "id": "cleave",
+      "name": "Cleave"
+    },
+    {
+      "id": "cry",
+      "name": "Orcish Battle Cry"
+    },
+    {
+      "id": "hamstring",
+      "name": "Hamstring"
+    },
+    {
+      "id": "execute",
+      "name": "Execute"
+    },
+    {
+      "id": "rage",
+      "name": "Berserker Rage"
+    },
+    {
+      "id": "wind",
+      "name": "Second Wind"
+    },
+    {
+      "id": "fury",
+      "name": "Warlord’s Fury"
+    }
+  ],
+  "warGear": [
+    {
+      "id": "war.flint-dirk",
+      "name": "Flint Dirk",
+      "family": "dagger",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.iron-stiletto",
+      "name": "Iron Stiletto",
+      "family": "dagger",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.venomfang-dagger",
+      "name": "Venomfang Dagger",
+      "family": "dagger",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.settlers-sabre",
+      "name": "Settler’s Sabre",
+      "family": "sword",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.blackroot-falchion",
+      "name": "Blackroot Falchion",
+      "family": "sword",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.hollow-oath",
+      "name": "Hollow Oath",
+      "family": "sword",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.ridge-axe",
+      "name": "Ridge Axe",
+      "family": "axe",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.pitchbound-cleaver",
+      "name": "Pitchbound Cleaver",
+      "family": "axe",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.ironhide-smiter",
+      "name": "Ironhide Smiter",
+      "family": "axe",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.quarry-maul",
+      "name": "Quarry Maul",
+      "family": "warhammer",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.basalt-sledge",
+      "name": "Basalt Sledge",
+      "family": "warhammer",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.copperheart-warhammer",
+      "name": "Copperheart Warhammer",
+      "family": "warhammer",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.reed-pike",
+      "name": "Reed Pike",
+      "family": "spear",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.iron-glaive",
+      "name": "Iron Glaive",
+      "family": "spear",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.antler-lance",
+      "name": "Antler Lance",
+      "family": "spear",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.forge-greatsword",
+      "name": "Forge Greatsword",
+      "family": "greatsword",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.ashguard-blade",
+      "name": "Ashguard Blade",
+      "family": "greatsword",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.sentinels-greatblade",
+      "name": "Sentinel’s Greatblade",
+      "family": "greatsword",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.willow-shortbow",
+      "name": "Willow Shortbow",
+      "family": "bow",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.briarwood-longbow",
+      "name": "Briarwood Longbow",
+      "family": "bow",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.moonbranch-bow",
+      "name": "Moonbranch Bow",
+      "family": "bow",
+      "slot": "weapon"
+    },
+    {
+      "id": "war.traveler-hood",
+      "name": "Traveler’s Hood",
+      "slot": "head"
+    },
+    {
+      "id": "war.copper-casque",
+      "name": "Copper Casque",
+      "slot": "head"
+    },
+    {
+      "id": "war.thornward-cowl",
+      "name": "Thornward Cowl",
+      "slot": "head"
+    },
+    {
+      "id": "war.sentinel-crown",
+      "name": "Sentinel Crown",
+      "slot": "head"
+    },
+    {
+      "id": "war.waxed-jerkin",
+      "name": "Waxed Jerkin",
+      "slot": "chest"
+    },
+    {
+      "id": "war.river-mail",
+      "name": "River Mail",
+      "slot": "chest"
+    },
+    {
+      "id": "war.boarhide-coat",
+      "name": "Boarhide Coat",
+      "slot": "chest"
+    },
+    {
+      "id": "war.copperback-plate",
+      "name": "Copperback Plate",
+      "slot": "chest"
+    },
+    {
+      "id": "war.trail-wraps",
+      "name": "Trail Wraps",
+      "slot": "legs"
+    },
+    {
+      "id": "war.forge-greaves",
+      "name": "Forge Greaves",
+      "slot": "legs"
+    },
+    {
+      "id": "war.bramble-kilt",
+      "name": "Bramble Kilt",
+      "slot": "legs"
+    },
+    {
+      "id": "war.bristleplate-greaves",
+      "name": "Bristleplate Greaves",
+      "slot": "legs"
+    },
+    {
+      "id": "war.pathfinder-boots",
+      "name": "Pathfinder Boots",
+      "slot": "feet"
+    },
+    {
+      "id": "war.iron-tread-boots",
+      "name": "Iron Tread Boots",
+      "slot": "feet"
+    },
+    {
+      "id": "war.webwalker-boots",
+      "name": "Webwalker Boots",
+      "slot": "feet"
+    },
+    {
+      "id": "war.hollow-striders",
+      "name": "Hollow Striders",
+      "slot": "feet"
+    },
+    {
+      "id": "war.cord-grips",
+      "name": "Cord Grips",
+      "slot": "hands"
+    },
+    {
+      "id": "war.riveted-bracers",
+      "name": "Riveted Bracers",
+      "slot": "hands"
+    },
+    {
+      "id": "war.spinners-mitts",
+      "name": "Spinner’s Mitts",
+      "slot": "hands"
+    },
+    {
+      "id": "war.widow-grips",
+      "name": "Widow Grips",
+      "slot": "hands"
+    },
+    {
+      "id": "war.wicker-buckler",
+      "name": "Wicker Buckler",
+      "slot": "offhand"
+    },
+    {
+      "id": "war.copper-roundguard",
+      "name": "Copper Roundguard",
+      "slot": "offhand"
+    },
+    {
+      "id": "war.bramble-shield",
+      "name": "Bramble Shield",
+      "slot": "offhand"
+    },
+    {
+      "id": "war.ironhide-tower",
+      "name": "Ironhide Tower Shield",
+      "slot": "offhand"
+    },
+    {
+      "id": "war.guardians-bulwark",
+      "name": "Guardian’s Bulwark",
+      "slot": "offhand"
+    },
+    {
+      "id": "war.reed-band",
+      "name": "Reed Band",
+      "slot": "ring"
+    },
+    {
+      "id": "war.smokeglass-ring",
+      "name": "Smokeglass Ring",
+      "slot": "ring"
+    },
+    {
+      "id": "war.garnet-signet",
+      "name": "Garnet Signet",
+      "slot": "ring"
+    },
+    {
+      "id": "war.emerald-coil",
+      "name": "Emerald Coil",
+      "slot": "ring"
+    },
+    {
+      "id": "war.sentinel-sealring",
+      "name": "Sentinel Sealring",
+      "slot": "ring"
+    },
+    {
+      "id": "war.sinew-collar",
+      "name": "Sinew Collar",
+      "slot": "necklace"
+    },
+    {
+      "id": "war.wolf-fang-necklace",
+      "name": "Braided Wolf Fang Necklace",
+      "slot": "necklace"
+    },
+    {
+      "id": "war.creekglass-pendant",
+      "name": "Creekglass Pendant",
+      "slot": "necklace"
+    },
+    {
+      "id": "war.widows-thread",
+      "name": "Widow’s Thread",
+      "slot": "necklace"
+    },
+    {
+      "id": "war.antler-diadem",
+      "name": "Antler Diadem",
+      "slot": "necklace"
+    },
+    {
+      "id": "war.cairn-token",
+      "name": "Cairn Token",
+      "slot": "trinket"
+    },
+    {
+      "id": "war.trail-compass",
+      "name": "Trail Compass",
+      "slot": "trinket"
+    },
+    {
+      "id": "war.forgekeepers-charm",
+      "name": "Forgekeeper’s Charm",
+      "slot": "trinket"
+    },
+    {
+      "id": "war.lucky-foot-of-doom",
+      "name": "Kingslayer’s Lucky Foot",
+      "slot": "trinket"
+    },
+    {
+      "id": "war.heart-of-the-watch",
+      "name": "Heart of the Watch",
+      "slot": "trinket"
+    }
+  ],
+  "specialistGear": [
+    {
+      "id": "mastery.forester-wrap",
+      "name": "Forester’s Wrap",
+      "slot": "hands",
+      "skill": "Woodcutting"
+    },
+    {
+      "id": "mastery.forager-satchel",
+      "name": "Forager’s Satchel",
+      "slot": "waist",
+      "skill": "Foraging"
+    },
+    {
+      "id": "mastery.tribe-forester-cord",
+      "name": "Forester Cord",
+      "slot": "waist",
+      "skill": "Woodcutting"
+    },
+    {
+      "id": "mastery.tribe-forester-bracers",
+      "name": "Forester Bracers",
+      "slot": "hands",
+      "skill": "Woodcutting"
+    },
+    {
+      "id": "mastery.tribe-forester-sash",
+      "name": "Forester Sash",
+      "slot": "waist",
+      "skill": "Woodcutting"
+    },
+    {
+      "id": "mastery.tribe-stonebreaker-grips",
+      "name": "Stonebreaker Grips",
+      "slot": "hands",
+      "skill": "Mining"
+    },
+    {
+      "id": "mastery.tribe-stonebreaker-cord",
+      "name": "Stonebreaker Cord",
+      "slot": "waist",
+      "skill": "Mining"
+    },
+    {
+      "id": "mastery.tribe-stonebreaker-bracers",
+      "name": "Stonebreaker Bracers",
+      "slot": "hands",
+      "skill": "Mining"
+    },
+    {
+      "id": "mastery.tribe-stonebreaker-sash",
+      "name": "Stonebreaker Sash",
+      "slot": "waist",
+      "skill": "Mining"
+    },
+    {
+      "id": "mastery.tribe-tracker-grips",
+      "name": "Tracker Grips",
+      "slot": "hands",
+      "skill": "Hunting"
+    },
+    {
+      "id": "mastery.tribe-tracker-cord",
+      "name": "Tracker Cord",
+      "slot": "waist",
+      "skill": "Hunting"
+    },
+    {
+      "id": "mastery.tribe-tracker-bracers",
+      "name": "Tracker Bracers",
+      "slot": "hands",
+      "skill": "Hunting"
+    },
+    {
+      "id": "mastery.tribe-tracker-sash",
+      "name": "Tracker Sash",
+      "slot": "waist",
+      "skill": "Hunting"
+    },
+    {
+      "id": "mastery.tribe-warrior-grips",
+      "name": "Warrior Grips",
+      "slot": "hands",
+      "skill": "Combat"
+    },
+    {
+      "id": "mastery.tribe-warrior-cord",
+      "name": "Warrior Cord",
+      "slot": "waist",
+      "skill": "Combat"
+    },
+    {
+      "id": "mastery.tribe-warrior-bracers",
+      "name": "Warrior Bracers",
+      "slot": "hands",
+      "skill": "Combat"
+    },
+    {
+      "id": "mastery.tribe-warrior-sash",
+      "name": "Warrior Sash",
+      "slot": "waist",
+      "skill": "Combat"
+    },
+    {
+      "id": "mastery.tribe-tanner-grips",
+      "name": "Tanner Grips",
+      "slot": "hands",
+      "skill": "Leatherworking"
+    },
+    {
+      "id": "mastery.tribe-tanner-cord",
+      "name": "Tanner Cord",
+      "slot": "waist",
+      "skill": "Leatherworking"
+    },
+    {
+      "id": "mastery.tribe-tanner-bracers",
+      "name": "Tanner Bracers",
+      "slot": "hands",
+      "skill": "Leatherworking"
+    },
+    {
+      "id": "mastery.tribe-tanner-sash",
+      "name": "Tanner Sash",
+      "slot": "waist",
+      "skill": "Leatherworking"
+    },
+    {
+      "id": "mastery.tribe-forgekeeper-grips",
+      "name": "Forgekeeper Grips",
+      "slot": "hands",
+      "skill": "Smithing"
+    },
+    {
+      "id": "mastery.tribe-forgekeeper-cord",
+      "name": "Forgekeeper Cord",
+      "slot": "waist",
+      "skill": "Smithing"
+    },
+    {
+      "id": "mastery.tribe-forgekeeper-bracers",
+      "name": "Forgekeeper Bracers",
+      "slot": "hands",
+      "skill": "Smithing"
+    },
+    {
+      "id": "mastery.tribe-forgekeeper-sash",
+      "name": "Forgekeeper Sash",
+      "slot": "waist",
+      "skill": "Smithing"
+    },
+    {
+      "id": "mastery.tribe-builder-grips",
+      "name": "Builder Grips",
+      "slot": "hands",
+      "skill": "Construction"
+    },
+    {
+      "id": "mastery.tribe-builder-cord",
+      "name": "Builder Cord",
+      "slot": "waist",
+      "skill": "Construction"
+    },
+    {
+      "id": "mastery.tribe-builder-bracers",
+      "name": "Builder Bracers",
+      "slot": "hands",
+      "skill": "Construction"
+    },
+    {
+      "id": "mastery.tribe-builder-sash",
+      "name": "Builder Sash",
+      "slot": "waist",
+      "skill": "Construction"
+    },
+    {
+      "id": "mastery.tribe-hearthcook-grips",
+      "name": "Hearthcook Grips",
+      "slot": "hands",
+      "skill": "Cooking"
+    },
+    {
+      "id": "mastery.tribe-hearthcook-cord",
+      "name": "Hearthcook Cord",
+      "slot": "waist",
+      "skill": "Cooking"
+    },
+    {
+      "id": "mastery.tribe-hearthcook-bracers",
+      "name": "Hearthcook Bracers",
+      "slot": "hands",
+      "skill": "Cooking"
+    },
+    {
+      "id": "mastery.tribe-hearthcook-sash",
+      "name": "Hearthcook Sash",
+      "slot": "waist",
+      "skill": "Cooking"
+    },
+    {
+      "id": "mastery.tribe-riverkeeper-grips",
+      "name": "Riverkeeper Grips",
+      "slot": "hands",
+      "skill": "Fishing"
+    },
+    {
+      "id": "mastery.tribe-riverkeeper-cord",
+      "name": "Riverkeeper Cord",
+      "slot": "waist",
+      "skill": "Fishing"
+    },
+    {
+      "id": "mastery.tribe-riverkeeper-bracers",
+      "name": "Riverkeeper Bracers",
+      "slot": "hands",
+      "skill": "Fishing"
+    },
+    {
+      "id": "mastery.tribe-riverkeeper-sash",
+      "name": "Riverkeeper Sash",
+      "slot": "waist",
+      "skill": "Fishing"
+    },
+    {
+      "id": "mastery.tribe-grower-grips",
+      "name": "Grower Grips",
+      "slot": "hands",
+      "skill": "Farming"
+    },
+    {
+      "id": "mastery.tribe-grower-cord",
+      "name": "Grower Cord",
+      "slot": "waist",
+      "skill": "Farming"
+    },
+    {
+      "id": "mastery.tribe-grower-bracers",
+      "name": "Grower Bracers",
+      "slot": "hands",
+      "skill": "Farming"
+    },
+    {
+      "id": "mastery.tribe-grower-sash",
+      "name": "Grower Sash",
+      "slot": "waist",
+      "skill": "Farming"
+    },
+    {
+      "id": "mastery.tribe-herbalist-cord",
+      "name": "Herbalist Cord",
+      "slot": "waist",
+      "skill": "Foraging"
+    },
+    {
+      "id": "mastery.tribe-herbalist-bracers",
+      "name": "Herbalist Bracers",
+      "slot": "hands",
+      "skill": "Foraging"
+    },
+    {
+      "id": "mastery.tribe-herbalist-sash",
+      "name": "Herbalist Sash",
+      "slot": "waist",
+      "skill": "Foraging"
+    },
+    {
+      "id": "mastery.tribe-steward-grips",
+      "name": "Steward Grips",
+      "slot": "hands",
+      "skill": "Stewardship"
+    },
+    {
+      "id": "mastery.tribe-steward-cord",
+      "name": "Steward Cord",
+      "slot": "waist",
+      "skill": "Stewardship"
+    },
+    {
+      "id": "mastery.tribe-steward-bracers",
+      "name": "Steward Bracers",
+      "slot": "hands",
+      "skill": "Stewardship"
+    },
+    {
+      "id": "mastery.tribe-steward-sash",
+      "name": "Steward Sash",
+      "slot": "waist",
+      "skill": "Stewardship"
+    }
+  ],
+  "officialCreatureSheetSpecs": [
+    {
+      "id": "wilds.creature.wild-boar",
+      "filename": "wild-boar.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.forest-wolf",
+      "filename": "forest-wolf.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.venomfang-snake",
+      "filename": "venomfang-snake.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.giant-forest-spider",
+      "filename": "giant-forest-spider.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.giant-rat",
+      "filename": "giant-rat.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.goblin-scout",
+      "filename": "goblin-scout.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.goblin-warrior",
+      "filename": "goblin-warrior.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.goblin-archer",
+      "filename": "goblin-archer.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.goblin-shaman",
+      "filename": "goblin-shaman.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.goblin-berserker",
+      "filename": "goblin-berserker.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.bandit-cutthroat",
+      "filename": "bandit-cutthroat.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.bandit-enforcer",
+      "filename": "bandit-enforcer.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.black-bear",
+      "filename": "black-bear.png",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.dire-wolf",
+      "filename": "dire-wolf.png",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.marsh-lurker",
+      "filename": "marsh-lurker.png",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.mossback-troll",
+      "filename": "mossback-troll.png",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.restless-skeleton",
+      "filename": "restless-skeleton.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.wandering-spirit",
+      "filename": "wandering-spirit.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.grave-ghoul",
+      "filename": "grave-ghoul.png",
+      "frame": {
+        "width": 32,
+        "height": 32
+      },
+      "sheet": {
+        "width": 576,
+        "height": 128,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    },
+    {
+      "id": "wilds.creature.corrupted-treant",
+      "filename": "corrupted-treant.png",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "sheet": {
+        "width": 1152,
+        "height": 256,
+        "columns": 18,
+        "rows": 4
+      },
+      "states": [
+        {
+          "name": "idle",
+          "start": 0,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "start": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "attack",
+          "start": 8,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "hurt",
+          "start": 12,
+          "frames": 2,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "death",
+          "start": 14,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ]
+    }
+  ],
+  "deepIronwoodSpecs": [
+    {
+      "id": "ironwood.grass",
+      "filename": "grass.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.grass-dark",
+      "filename": "grass-dark.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.moss",
+      "filename": "moss.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.dirt",
+      "filename": "dirt.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.root-ground",
+      "filename": "root-ground.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.gravel",
+      "filename": "gravel.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.leaf-litter",
+      "filename": "leaf-litter.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.mud",
+      "filename": "mud.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.grass-dirt-edge",
+      "filename": "grass-dirt-edge.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.moss-rock-edge",
+      "filename": "moss-rock-edge.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.shore-edge",
+      "filename": "shore-edge.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.cliff-edge",
+      "filename": "cliff-edge.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.ironwood-mature",
+      "filename": "ironwood-mature.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.ironwood-young",
+      "filename": "ironwood-young.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.oak",
+      "filename": "oak.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.pine",
+      "filename": "pine.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.dead-tree",
+      "filename": "dead-tree.png",
+      "nativeDimensions": "128x128",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.hollow-tree",
+      "filename": "hollow-tree.png",
+      "nativeDimensions": "128x128",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.fern",
+      "filename": "fern.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.bramble",
+      "filename": "bramble.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.mushroom-common",
+      "filename": "mushroom-common.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.mushroom-rare",
+      "filename": "mushroom-rare.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.wildflowers",
+      "filename": "wildflowers.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.reeds",
+      "filename": "reeds.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.fallen-log",
+      "filename": "fallen-log.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.stump",
+      "filename": "stump.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.hunter-cabin",
+      "filename": "hunter-cabin.png",
+      "nativeDimensions": "128x128",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.tent",
+      "filename": "tent.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.campfire",
+      "filename": "campfire.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": {
+        "frames": 4,
+        "layout": "horizontal 4 frames",
+        "fps": 6
+      }
+    },
+    {
+      "id": "ironwood.shrine",
+      "filename": "shrine.png",
+      "nativeDimensions": "128x128",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.wooden-bridge",
+      "filename": "wooden-bridge.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.fence",
+      "filename": "fence.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.signpost",
+      "filename": "signpost.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.chest",
+      "filename": "chest.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.ironwood-node",
+      "filename": "ironwood-node.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.oak-node",
+      "filename": "oak-node.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.stone-node",
+      "filename": "stone-node.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.herb-node",
+      "filename": "herb-node.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.mushroom-node",
+      "filename": "mushroom-node.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.fishing-pool",
+      "filename": "fishing-pool.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.water-surface",
+      "filename": "water-surface.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.waterfall",
+      "filename": "waterfall.png",
+      "nativeDimensions": "32x32",
+      "origin": "top-left",
+      "layer": "ground",
+      "animation": {
+        "frames": 4,
+        "layout": "horizontal 4 frames",
+        "fps": 6
+      }
+    },
+    {
+      "id": "ironwood.fireflies",
+      "filename": "fireflies.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": {
+        "frames": 4,
+        "layout": "horizontal 4 frames",
+        "fps": 6
+      }
+    },
+    {
+      "id": "ironwood.fog",
+      "filename": "fog.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    },
+    {
+      "id": "ironwood.campfire-flame",
+      "filename": "campfire-flame.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": {
+        "frames": 4,
+        "layout": "horizontal 4 frames",
+        "fps": 6
+      }
+    },
+    {
+      "id": "ironwood.leaf-drift",
+      "filename": "leaf-drift.png",
+      "nativeDimensions": "64x64",
+      "origin": "bottom-center",
+      "layer": "depth-sorted decoration",
+      "animation": "static"
+    }
+  ],
+  "existingIconManifest": [
+    {
+      "id": "wood",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/wood.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "oak-wood",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/oak-wood.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "cedar-wood",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/cedar-wood.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "birch-wood",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/birch-wood.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "stone",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/stone.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "slate",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/slate.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "iron-ore",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/iron-ore.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "copper-ore",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/copper-ore.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "tin-ore",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/tin-ore.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "silver-ore",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/silver-ore.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "gold-ore",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/gold-ore.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "coal",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/coal.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "crystal-shard",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/crystal-shard.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "saltpeter",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/saltpeter.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "clay",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/clay.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "sand",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/sand.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "flint",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/flint.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "fiber",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/fiber.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "hemp",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/hemp.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "linen",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/linen.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "herbs",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/herbs.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "dreamleaf",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/dreamleaf.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "mushroom",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/mushroom.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "berries",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/berries.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "root",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/root.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "honey",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/honey.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "beeswax",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/beeswax.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "hide",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/hide.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "leather",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/leather.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "bone",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/bone.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "antler",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/antler.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "feather",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/feather.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "tooth",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/tooth.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "scale",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/scale.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "spider-silk",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/spider-silk.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "resin",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/resin.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "sap",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/sap.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "moss",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/moss.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "lichen",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/lichen.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "water-vial",
+      "category": "resources",
+      "path": "public/assets/blackroot/beyond/icons/resources/water-vial.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "dagger",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/dagger.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "short-sword",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/short-sword.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "long-sword",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/long-sword.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "greatsword",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/greatsword.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "axe",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/axe.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "battle-axe",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/battle-axe.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "mace",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/mace.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "warhammer",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/warhammer.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "spear",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/spear.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "halberd",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/halberd.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "bow",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/bow.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "crossbow",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/crossbow.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "staff",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/staff.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "wand",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/wand.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "sickle",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/sickle.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "scythe",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/scythe.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "pickaxe",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/pickaxe.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "hatchet",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/hatchet.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "fishing-rod",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/fishing-rod.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "hunting-knife",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/hunting-knife.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "hammer",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/hammer.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "saw",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/saw.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "shovel",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/shovel.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "hoe",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/hoe.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "rake",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/rake.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "tongs",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/tongs.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "anvil",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/anvil.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "mining-pick",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/mining-pick.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "logging-axe",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/logging-axe.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "skinning-knife",
+      "category": "weapons-tools",
+      "path": "public/assets/blackroot/beyond/icons/weapons-tools/skinning-knife.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "cloth-hood",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/cloth-hood.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "leather-cap",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/leather-cap.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "iron-helm",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/iron-helm.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "steel-helm",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/steel-helm.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "cloak",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/cloak.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "travel-cloak",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/travel-cloak.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "leather-armor",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/leather-armor.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "chainmail",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/chainmail.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "plate-armor",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/plate-armor.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "robe",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/robe.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "tunic",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/tunic.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "gambeson",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/gambeson.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "travel-pack",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/travel-pack.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "gloves",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/gloves.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "bracers",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/bracers.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "boots",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/boots.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "travel-boots",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/travel-boots.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "greaves",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/greaves.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "belt",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/belt.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "shoulder-guard",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/shoulder-guard.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "kilt",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/kilt.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "wraps",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/wraps.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "arming-vest",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/arming-vest.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "fur-cloak",
+      "category": "armor",
+      "path": "public/assets/blackroot/beyond/icons/armor/fur-cloak.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "ring",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/ring.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "signet-ring",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/signet-ring.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "band-ring",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/band-ring.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "amulet",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/amulet.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "pendant",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/pendant.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "charm",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/charm.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "talisman",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/talisman.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "brooch",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/brooch.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "belt-charm",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/belt-charm.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "earring",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/earring.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "necklace",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/necklace.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "runestone",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/runestone.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "relic",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/relic.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "totem",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/totem.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "warding-charm",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/warding-charm.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "lucky-coin",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/lucky-coin.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "compass",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/compass.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "spyglass",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/spyglass.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "pouch",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/pouch.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "lantern",
+      "category": "accessories",
+      "path": "public/assets/blackroot/beyond/icons/accessories/lantern.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "wolf-pelt",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/wolf-pelt.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "boar-tusk",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/boar-tusk.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "spider-silk",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/spider-silk.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "spider-venom",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/spider-venom.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "goblin-cloth",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/goblin-cloth.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "goblin-token",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/goblin-token.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "specter-essence",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/specter-essence.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "wraith-shards",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/wraith-shards.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "vampire-fang",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/vampire-fang.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "belt-ichor",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/belt-ichor.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "ancient-bone",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/ancient-bone.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "rune-fragment",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/rune-fragment.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "corrupted-crystal",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/corrupted-crystal.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "fey-dust",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/fey-dust.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "mysterious-relic",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/mysterious-relic.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "torn-tome",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/torn-tome.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "cursed-idol",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/cursed-idol.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "boss-heart",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/boss-heart.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "monster-eye",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/monster-eye.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "scale-plate",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/scale-plate.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "carapace-piece",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/carapace-piece.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "chitin",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/chitin.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "claw",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/claw.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "mandible",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/mandible.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "abyssal-shard",
+      "category": "loot",
+      "path": "public/assets/blackroot/beyond/icons/loot/abyssal-shard.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "health-potion",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/health-potion.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "stamina-potion",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/stamina-potion.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "focus-potion",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/focus-potion.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "antidote",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/antidote.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "healing-salve",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/healing-salve.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "ration",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/ration.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "bread",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/bread.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "stew",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/stew.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "trail-ration",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/trail-ration.png",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "elixir",
+      "category": "consumables",
+      "path": "public/assets/blackroot/beyond/icons/consumables/elixir.png",
+      "width": 32,
+      "height": 32
+    }
+  ],
+  "divergentFactionArtworkBacklog": [
+    {
+      "id": "art.banner.goblin-tribes",
+      "kind": "faction banner",
+      "targetPath": "Faction-Banners/goblin-tribes.png",
+      "subject": "Notched crescent over three stakes; Moss green, ochre, bone",
+      "status": "planned"
+    },
+    {
+      "id": "art.banner.human-kingdom",
+      "kind": "faction banner",
+      "targetPath": "Faction-Banners/human-kingdom.png",
+      "subject": "White bridge beneath a brass sun; Slate blue, ivory, brass",
+      "status": "planned"
+    },
+    {
+      "id": "art.banner.bandit-clans",
+      "kind": "faction banner",
+      "targetPath": "Faction-Banners/bandit-clans.png",
+      "subject": "Split coin crossed by a crooked dagger; Charcoal, faded red, tan",
+      "status": "planned"
+    },
+    {
+      "id": "art.banner.ironfang-orcs",
+      "kind": "faction banner",
+      "targetPath": "Faction-Banners/ironfang-orcs.png",
+      "subject": "Twin iron tusks enclosing an ember; Rust red, black iron, ash",
+      "status": "planned"
+    },
+    {
+      "id": "art.banner.mountain-ogres",
+      "kind": "faction banner",
+      "targetPath": "Faction-Banners/mountain-ogres.png",
+      "subject": "Cracked boulder over a single flame; Granite gray, moss, amber",
+      "status": "planned"
+    },
+    {
+      "id": "art.goblin-tribes.sentry",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/goblin-tribes.sentry.png",
+      "subject": "Moss green, ochre, bone; short spear; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.goblin-tribes.skirmisher",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/goblin-tribes.skirmisher.png",
+      "subject": "Moss green, ochre, bone; rust knife; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.goblin-tribes.shield",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/goblin-tribes.shield.png",
+      "subject": "Moss green, ochre, bone; scrap shield; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.goblin-tribes.ranged",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/goblin-tribes.ranged.png",
+      "subject": "Moss green, ochre, bone; reed bow; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.goblin-tribes.support",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/goblin-tribes.support.png",
+      "subject": "Moss green, ochre, bone; club and tonic pouch; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.goblin-tribes.elite",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/goblin-tribes.elite.png",
+      "subject": "Moss green, ochre, bone; notched cleaver; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.human-kingdom.sentry",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/human-kingdom.sentry.png",
+      "subject": "Slate blue, ivory, brass; pike; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.human-kingdom.skirmisher",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/human-kingdom.skirmisher.png",
+      "subject": "Slate blue, ivory, brass; short sword; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.human-kingdom.shield",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/human-kingdom.shield.png",
+      "subject": "Slate blue, ivory, brass; sword and shield; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.human-kingdom.ranged",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/human-kingdom.ranged.png",
+      "subject": "Slate blue, ivory, brass; longbow; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.human-kingdom.support",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/human-kingdom.support.png",
+      "subject": "Slate blue, ivory, brass; mace and banner; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.human-kingdom.elite",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/human-kingdom.elite.png",
+      "subject": "Slate blue, ivory, brass; steel longsword; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.bandit-clans.sentry",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/bandit-clans.sentry.png",
+      "subject": "Charcoal, faded red, tan; knife; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.bandit-clans.skirmisher",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/bandit-clans.skirmisher.png",
+      "subject": "Charcoal, faded red, tan; hand axe; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.bandit-clans.shield",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/bandit-clans.shield.png",
+      "subject": "Charcoal, faded red, tan; club and buckler; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.bandit-clans.ranged",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/bandit-clans.ranged.png",
+      "subject": "Charcoal, faded red, tan; hunting bow; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.bandit-clans.support",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/bandit-clans.support.png",
+      "subject": "Charcoal, faded red, tan; staff; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.bandit-clans.elite",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/bandit-clans.elite.png",
+      "subject": "Charcoal, faded red, tan; heavy mace; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.ironfang-orcs.sentry",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/ironfang-orcs.sentry.png",
+      "subject": "Rust red, black iron, ash; iron spear; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.ironfang-orcs.skirmisher",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/ironfang-orcs.skirmisher.png",
+      "subject": "Rust red, black iron, ash; wood axe; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.ironfang-orcs.shield",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/ironfang-orcs.shield.png",
+      "subject": "Rust red, black iron, ash; axe and shield; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.ironfang-orcs.ranged",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/ironfang-orcs.ranged.png",
+      "subject": "Rust red, black iron, ash; shortbow; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.ironfang-orcs.support",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/ironfang-orcs.support.png",
+      "subject": "Rust red, black iron, ash; hammer and horn; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.ironfang-orcs.elite",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/ironfang-orcs.elite.png",
+      "subject": "Rust red, black iron, ash; two-handed axe; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.mountain-ogres.sentry",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/mountain-ogres.sentry.png",
+      "subject": "Granite gray, moss, amber; stone club; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.mountain-ogres.skirmisher",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/mountain-ogres.skirmisher.png",
+      "subject": "Granite gray, moss, amber; short cudgel; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.mountain-ogres.shield",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/mountain-ogres.shield.png",
+      "subject": "Granite gray, moss, amber; stone slab; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.mountain-ogres.ranged",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/mountain-ogres.ranged.png",
+      "subject": "Granite gray, moss, amber; rounded stones; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.mountain-ogres.support",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/mountain-ogres.support.png",
+      "subject": "Granite gray, moss, amber; staff; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.mountain-ogres.elite",
+      "kind": "enemy sprite sheet",
+      "targetPath": "Enemy-Sprites/mountain-ogres.elite.png",
+      "subject": "Granite gray, moss, amber; great maul; visibly distinct silhouette; preserve race size.",
+      "status": "planned"
+    },
+    {
+      "id": "art.commander.snag-the-bent",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.snag-the-bent.png",
+      "subject": "Snag the Bent, camp boss; bent spear and scrap shield",
+      "status": "planned"
+    },
+    {
+      "id": "art.commander.goblin-king",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.goblin-king.png",
+      "subject": "Goblin King, king; existing boss equipment",
+      "status": "reuse existing"
+    },
+    {
+      "id": "art.commander.captain-elowen-vale",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.captain-elowen-vale.png",
+      "subject": "Captain Elowen Vale, watch captain; sword and bridge shield",
+      "status": "planned"
+    },
+    {
+      "id": "art.commander.marshal-garran-holt",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.marshal-garran-holt.png",
+      "subject": "Marshal Garran Holt, marshal; longsword and plate",
+      "status": "planned"
+    },
+    {
+      "id": "art.commander.mira-quickcoin",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.mira-quickcoin.png",
+      "subject": "Mira Quickcoin, crew captain; twin short blades",
+      "status": "planned"
+    },
+    {
+      "id": "art.commander.varek-splitpurse",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.varek-splitpurse.png",
+      "subject": "Varek Splitpurse, roostmaster; heavy mace and ledger chain",
+      "status": "planned"
+    },
+    {
+      "id": "art.commander.korga-hammerhand",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.korga-hammerhand.png",
+      "subject": "Korga Hammerhand, trial master; forge hammer",
+      "status": "planned"
+    },
+    {
+      "id": "art.commander.chieftain-drazhul",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.chieftain-drazhul.png",
+      "subject": "Chieftain Drazhul, chieftain; two-handed iron axe",
+      "status": "planned"
+    },
+    {
+      "id": "art.commander.brom-stonekin",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.brom-stonekin.png",
+      "subject": "Brom Stonekin, cairn keeper; stone maul",
+      "status": "planned"
+    },
+    {
+      "id": "art.commander.gorva-cragmother",
+      "kind": "commander sprite sheet",
+      "targetPath": "Commander-Sprites/commander.gorva-cragmother.png",
+      "subject": "Gorva Cragmother, elder guardian; massive carved club",
+      "status": "planned"
+    },
+    {
+      "id": "art.settlement.briarhook-camp",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.briarhook-camp/",
+      "subject": "A ring of thorn stakes around a lean-to and muddy cooking pit.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.sootburrow",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.sootburrow/",
+      "subject": "Low tunnels vent smoke beside a slag heap; scrap is sorted on flat stones.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.muckwater-exchange",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.muckwater-exchange/",
+      "subject": "A floating plank market with reed mats and tied salvage crates.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.crown-of-splinters",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.crown-of-splinters/",
+      "subject": "A ramshackle crown of towers encircles a raised throne platform.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.ashbridge-watch",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.ashbridge-watch/",
+      "subject": "A timber bridge funnels wagons between two raised watch platforms.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.barleycross-market",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.barleycross-market/",
+      "subject": "Canvas stalls line a grain yard around a public well.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.greyshield-redoubt",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.greyshield-redoubt/",
+      "subject": "A rectangular stone enclosure protects barracks and an iron gate.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.ragged-ford",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.ragged-ford/",
+      "subject": "A broken cart and rope footbridge conceal tents in the reeds.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.crooked-lantern",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.crooked-lantern/",
+      "subject": "A shuttered roadside inn hides a fenced back court and a counting table.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.deadfall-roost",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.deadfall-roost/",
+      "subject": "A cliff camp guards a winding footpath with lookout ledges.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.embermeet",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.embermeet/",
+      "subject": "Open smithing stalls surround a communal fire and an oath stone.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.redtusk-proving-ground",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.redtusk-proving-ground/",
+      "subject": "A training ring lies beside weapon racks and a low blockhouse.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.ironfang-hall",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.ironfang-hall/",
+      "subject": "A great hall sits behind iron-bound timber walls and a forge yard.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.honeycairn",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.honeycairn/",
+      "subject": "Oversized shelters lean around a cairn and guarded honey pots.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.settlement.thunderstep-cairn",
+      "kind": "settlement environment kit",
+      "targetPath": "Settlement-Assets/settlement.thunderstep-cairn/",
+      "subject": "A broad stone shelf holds huge hearths, carved boulders and a gathering circle.",
+      "status": "adapt existing first"
+    },
+    {
+      "id": "art.item.thornhook-knife",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.thornhook-knife.png",
+      "subject": "Moss green, ochre, bone; silhouette appropriate to weapon; A hooked edge salvaged from a broken tool.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.reedbound-mitts",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.reedbound-mitts.png",
+      "subject": "Moss green, ochre, bone; silhouette appropriate to hands; Woven reed bands keep a grip on wet handles.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.scrapshield",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.scrapshield.png",
+      "subject": "Moss green, ochre, bone; silhouette appropriate to offhand; Riveted fragments overlap like scales.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.sootcap-hood",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.sootcap-hood.png",
+      "subject": "Moss green, ochre, bone; silhouette appropriate to head; Dark cloth with a soot-stained brim.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.warren-keeper-belt",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.warren-keeper-belt.png",
+      "subject": "Moss green, ochre, bone; silhouette appropriate to waist; Knotted straps hold small salvage tools.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.splinterguard-vest",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.splinterguard-vest.png",
+      "subject": "Moss green, ochre, bone; silhouette appropriate to body; A carefully matched suit of scrap plates.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.roadwarden-blade",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.roadwarden-blade.png",
+      "subject": "Slate blue, ivory, brass; silhouette appropriate to weapon; A straightforward blade stamped with a bridge mark.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.bridgewatch-gloves",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.bridgewatch-gloves.png",
+      "subject": "Slate blue, ivory, brass; silhouette appropriate to hands; Tough gloves with brass rivets.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.greyshield-buckler",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.greyshield-buckler.png",
+      "subject": "Slate blue, ivory, brass; silhouette appropriate to offhand; A compact shield made for narrow roads.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.borderwarden-cap",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.borderwarden-cap.png",
+      "subject": "Slate blue, ivory, brass; silhouette appropriate to head; A padded cap under a narrow iron rim.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.quartermasters-belt",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.quartermasters-belt.png",
+      "subject": "Slate blue, ivory, brass; silhouette appropriate to waist; Practical loops and a sturdy buckle.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.sunward-coat",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.sunward-coat.png",
+      "subject": "Slate blue, ivory, brass; silhouette appropriate to body; A layered coat with a brass sun clasp.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.ford-shiv",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.ford-shiv.png",
+      "subject": "Charcoal, faded red, tan; silhouette appropriate to weapon; A narrow blade with a woven cord hilt.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.ragcloak-wraps",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.ragcloak-wraps.png",
+      "subject": "Charcoal, faded red, tan; silhouette appropriate to hands; Dark strips of hide conceal worn knuckles.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.tollbreaker-buckler",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.tollbreaker-buckler.png",
+      "subject": "Charcoal, faded red, tan; silhouette appropriate to offhand; A cracked barrel lid braced with metal.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.crooked-lantern-hood",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.crooked-lantern-hood.png",
+      "subject": "Charcoal, faded red, tan; silhouette appropriate to head; A patched hood designed for bad weather.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.fences-pouch",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.fences-pouch.png",
+      "subject": "Charcoal, faded red, tan; silhouette appropriate to waist; A neat belt lined with divided pockets.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.deadfall-brigandine",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.deadfall-brigandine.png",
+      "subject": "Charcoal, faded red, tan; silhouette appropriate to body; Scavenged plates have been stitched into a dark coat.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.emberforge-axe",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.emberforge-axe.png",
+      "subject": "Rust red, black iron, ash; silhouette appropriate to weapon; Cleanly forged and wrapped in red hide.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.ashgrip-gauntlets",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.ashgrip-gauntlets.png",
+      "subject": "Rust red, black iron, ash; silhouette appropriate to hands; Soot-dark leather protects a smith's hands.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.tuskward-shield",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.tuskward-shield.png",
+      "subject": "Rust red, black iron, ash; silhouette appropriate to offhand; Iron tusks frame a broad wooden shield.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.oathkeeper-helm",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.oathkeeper-helm.png",
+      "subject": "Rust red, black iron, ash; silhouette appropriate to head; A simple dome marked with an ember.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.hammerloop-girdle",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.hammerloop-girdle.png",
+      "subject": "Rust red, black iron, ash; silhouette appropriate to waist; Thick bindings keep tools close at hand.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.redtusk-harness",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.redtusk-harness.png",
+      "subject": "Rust red, black iron, ash; silhouette appropriate to body; Overlapping plates sit on a rugged harness.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.cairnwood-cudgel",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.cairnwood-cudgel.png",
+      "subject": "Granite gray, moss, amber; silhouette appropriate to weapon; A dense length of wood shaped to Gruk's hand.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.honeycairn-grips",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.honeycairn-grips.png",
+      "subject": "Granite gray, moss, amber; silhouette appropriate to hands; Broad hide pads trimmed for a smaller wearer.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.stoneback-shield",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.stoneback-shield.png",
+      "subject": "Granite gray, moss, amber; silhouette appropriate to offhand; A wood frame supports a thin stone face.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.cragshell-cap",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.cragshell-cap.png",
+      "subject": "Granite gray, moss, amber; silhouette appropriate to head; A rounded stone ornament sits over a padded cap.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.hearthrope-belt",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.hearthrope-belt.png",
+      "subject": "Granite gray, moss, amber; silhouette appropriate to waist; A durable woven belt with a small amber bead.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.thunderstep-mantle",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.thunderstep-mantle.png",
+      "subject": "Granite gray, moss, amber; silhouette appropriate to body; A scaled-down mountain mantle reinforced with stone beads.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.snags-bent-spear",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.snags-bent-spear.png",
+      "subject": "Trophy associated with bent spear and scrap shield; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.splinter-crown-token",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.splinter-crown-token.png",
+      "subject": "Trophy associated with existing boss equipment; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.bridgeward-buckle",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.bridgeward-buckle.png",
+      "subject": "Trophy associated with sword and bridge shield; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.greyshield-crest",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.greyshield-crest.png",
+      "subject": "Trophy associated with longsword and plate; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.quickcoin-knife",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.quickcoin-knife.png",
+      "subject": "Trophy associated with twin short blades; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.splitpurse-clasp",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.splitpurse-clasp.png",
+      "subject": "Trophy associated with heavy mace and ledger chain; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.hammerhand-grip",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.hammerhand-grip.png",
+      "subject": "Trophy associated with forge hammer; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.drazhuls-oath-ring",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.drazhuls-oath-ring.png",
+      "subject": "Trophy associated with two-handed iron axe; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.stonekin-charm",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.stonekin-charm.png",
+      "subject": "Trophy associated with stone maul; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    },
+    {
+      "id": "art.item.cragmothers-seal",
+      "kind": "item icon",
+      "targetPath": "Equipment-Icons/item.cragmothers-seal.png",
+      "subject": "Trophy associated with massive carved club; icon, not equippable unless explicitly mapped to existing item.",
+      "status": "planned"
+    }
+  ]
+}
