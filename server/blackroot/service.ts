@@ -3,7 +3,7 @@ import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from
 import { WebSocket, WebSocketServer } from 'ws';
 import { PROTOCOL, REGION, move, type ClientMessage, type ServerMessage, type PlayerState, type RoomInfo, type ChatLine } from './shared/protocol.js';
 import type { Account, Store } from './store.js';
-import { restrictions } from './moderation.js';
+import { restrictions,pruneModeration } from './moderation.js';
 import { adminHandler } from './admin.js';
 
 interface Room { info:RoomInfo; code:string; members:Map<string,Peer>; history:ChatLine[]; emptyAt:number }
@@ -121,12 +121,14 @@ export async function startService(options:Options) {
     log({event:'authenticated',playerId:account.characterId});
   };
   const message=async(peer:Peer,raw:Buffer)=>{
+    if(peer.socket.readyState!==WebSocket.OPEN)return;
     messagesIn++;
     if(!rate(peer.rates,'all',80,1000))throw new Error('rate_limited');
     const data=JSON.parse(raw.toString());
     if(!data||typeof data!=='object'||Array.isArray(data)||typeof data.type!=='string')throw new Error('invalid_message');
     if(data.type==='auth'){const operation=authQueue.then(()=>authenticate(peer,data));authQueue=operation.catch(()=>{});await operation;return;}
     if(!peer.account)throw new Error('authentication_required');
+    if(active.get(peer.account.id)!==peer)return;
     if(peer.expires<Date.now()){peer.socket.close(4003,'session_expired');return;}
     if(!persistenceHealthy)throw new Error('persistence_unavailable');
     const account=peer.account;
@@ -134,7 +136,8 @@ export async function startService(options:Options) {
     switch(data.type){
       case 'renew':{
         const identity=ticketIdentity(data.ticket);if(identity.sub!==account.id)throw new Error('invalid_ticket');
-        store.data.tickets[identity.jti]=identity.exp*1000;const token=randomBytes(32).toString('base64url');delete store.data.sessions[peer.tokenHash!];peer.tokenHash=hash(token);peer.expires=Date.now()+(options.authorizedMs??sessionMs);
+        if(!rate(peer.rates,'renew',2,60000))throw new Error('rate_limited');
+        store.data.tickets[identity.jti]=identity.exp*1000;const token=randomBytes(32).toString('base64url');delete store.data.sessions[peer.tokenHash!];peer.tokenHash=hash(token);peer.expires=Date.now()+Math.min(options.authorizedMs??sessionMs,sessionMs);
         store.data.sessions[peer.tokenHash]={accountId:account.id,expires:peer.expires,authorizedUntil:peer.expires,...(peer.room?{roomId:peer.room.info.id}:{})};await persist();send(peer,{type:'renewed',resume:token,expires:peer.expires});break;
       }
       case 'preferences':
@@ -190,7 +193,7 @@ export async function startService(options:Options) {
     }
   };
   const allowed=(req:IncomingMessage)=>req.headers.origin===origin;
-  const admin=adminHandler({store,keys:options.adminKeys??{},persist,metrics,enforce,control:async data=>{
+  const admin=adminHandler({store,keys:options.adminKeys??{},persist,metrics,enforce,control:async(data,actor)=>{
     if(drained||storageFault)throw new Error('service_restart_required');
     if(Object.keys(data).some(key=>!['online','chatEnabled','drain'].includes(key))||!Object.keys(data).length)throw new Error('invalid_control');
     if(data.online!==undefined&&typeof data.online!=='boolean'||data.chatEnabled!==undefined&&typeof data.chatEnabled!=='boolean'||data.drain!==undefined&&data.drain!==true)throw new Error('invalid_control');
@@ -198,7 +201,7 @@ export async function startService(options:Options) {
     const next={online:typeof data.online==='boolean'?data.online:enabled,chatEnabled:typeof data.chatEnabled==='boolean'?data.chatEnabled:chatEnabled};
     store.data.control=next;await persist();enabled=data.drain===true?false:next.online;chatEnabled=next.chatEnabled;
     if(!enabled)for(const peer of peers)peer.socket.close(1012,'online_disabled');
-    log({event:'operator_control',online:enabled,chatEnabled,drain:data.drain===true});
+    log({event:'operator_control',actor,online:enabled,chatEnabled,drain:data.drain===true});
     if(data.drain===true){drained=true;await store.close();}
   }});
   const http=createServer(async(req,res)=>{
@@ -279,6 +282,7 @@ export async function startService(options:Options) {
     for(const [id,room]of rooms)if(!room.members.size&&now-room.emptyAt>reconnectMs)rooms.delete(id);
     for(const peer of peers){if(!peer.alive){peer.socket.terminate();continue;}peer.alive=false;peer.socket.ping();}
     store.data.reports=store.data.reports.filter(r=>r.at>now-30*86400000);
+    pruneModeration(store.data,now);
     void persist().catch(()=>{});
   },10000);
   let probing=false;

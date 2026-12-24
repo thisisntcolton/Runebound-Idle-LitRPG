@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { openPostgres } from './postgres.js';
 export interface Account { id:string; name:string; characterId:string; muted:string[]; blocked:string[]; appearance?:{model:'gruk'}; preferences?:{chatVisible:boolean} }
 export interface Session { accountId:string; expires:number; roomId?:string; authorizedUntil?:number }
-export interface Report { id:string; reporter:string; target:string; reason:string; at:number; roomId:string; evidence:{text:string;at:number}[]; status?:'open'|'resolved'; resolution?:string; resolvedBy?:string; resolvedAt?:number }
+export interface Report { id:string; reporter:string; target:string; reason:string; at:number; roomId:string; evidence:{text:string;at:number}[]; status?:'open'|'resolved'; resolution?:string; resolvedBy?:string; resolvedAt?:number; decisions?:{actor:string;resolution:string;at:number}[] }
 export interface ModerationAction { id:string; actor:string; target:string; kind:'chat-restrict'|'suspend'|'ban'|'revoke'; reason:string; at:number; until?:number; reverses?:string }
 export interface Durable { accounts:Record<string,Account>; sessions:Record<string,Session>; reports:Report[]; tickets:Record<string,number>; actions?:ModerationAction[]; control?:{online:boolean;chatEnabled:boolean} }
 export const empty=():Durable=>({accounts:{},sessions:{},reports:[],tickets:{},actions:[]});

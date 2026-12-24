@@ -1,0 +1,10 @@
+**
+!server/
+!server/blackroot/
+!server/blackroot/**
+server/blackroot/node_modules/
+server/blackroot/dist/
+server/blackroot/data/
+server/blackroot/test/
+server/blackroot/.env*
+server/blackroot/*.log

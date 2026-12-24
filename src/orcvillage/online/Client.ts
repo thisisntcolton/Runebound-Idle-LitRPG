@@ -41,8 +41,8 @@ export class OnlineClient {
     };
     socket.onerror=()=>{};
     socket.onclose=event=>{
-      clearTimeout(this.renewal);
       clearTimeout(timeout);if(generation!==this.generation)return;
+      clearTimeout(this.renewal);
       this.onmessage({type:'left'});
       if(event.code===4001||event.code===4003||event.code===4004){this.stopped=true;try{sessionStorage.removeItem('blackroot-online-session');}catch{}}
       if(this.stopped){this.onmessage({type:'error',code:event.code===4001?'duplicate_session':event.code===4004?'access_revoked':'session_expired',retryable:false});this.onstatus(event.code===4001?'Signed in in another tab.':event.code===4004?'Online access revoked. Contact the testing owner.':'Disconnected — sign in to continue.');return;}

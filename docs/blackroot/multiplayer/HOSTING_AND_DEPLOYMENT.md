@@ -1,5 +1,7 @@
 # Hosting, local startup and deployment preparation
 
+For BR-MP-001.1 use [current staging setup](RAILWAY_SETUP.md), [separate Vercel setup](VERCEL_STAGING_SETUP.md), and [readiness results](STAGING_VALIDATION_REPORT.md). The original foundation notes below are retained as history; no public staging has been deployed.
+
 No public deployment, paid provisioning, main merge or production credential use is authorized by BR-MP-001. This branch supplies local implementation and templates only.
 
 The branch's `vercel.json` sets `git.deploymentEnabled["feature/blackroot-connected-tribes"]` to `false` so the requested feature push does not automatically publish a preview. Main and all other branches keep their existing behavior. This exact-branch safeguard follows [Vercel's Git configuration](https://vercel.com/docs/project-configuration/git-configuration); do not remove it until preview publication is explicitly authorized.
@@ -14,6 +16,7 @@ Set-Location server/blackroot
 npm ci --ignore-scripts
 npm run build
 $env:BLACKROOT_ONLINE_ENABLED='true'
+$env:BLACKROOT_CHAT_ENABLED='true' # Local supervised fixture only; hosted default stays off.
 $env:BLACKROOT_APP_ORIGIN='http://127.0.0.1:4195'
 $env:BLACKROOT_DEV_PASSWORD='<choose-a-local-test-password>'
 npm start
@@ -75,7 +78,7 @@ Identity issuer continues using existing legacy session/Neon configuration; the 
 
 Build and host the frontend on existing Vercel. [Vercel's WebSocket guidance](https://vercel.com/docs/functions/websockets) directs persistent connections to an external provider; do not run this service as a Vercel Function.
 
-The [Dockerfile](../../../server/blackroot/Dockerfile) builds an independent Node service with `docker build -t blackroot-connected-tribes server/blackroot`. Supply the server variables above through the host's secret store, not baked into the image. Route HTTPS/WSS `/ws` to the service with connection upgrade support, no socket response buffering, and a suitable idle timeout. Route `/health` for readiness (200 only when enabled/persistence healthy). Expose no database or administration ports. PostgreSQL must be reachable privately or via provider-required TLS. Run only one service instance with this singleton writer. Exercise graceful SIGTERM and allow at least a few seconds to drain.
+The [Dockerfile](../../../server/blackroot/Dockerfile) builds an independent Node service with `docker build -f server/blackroot/Dockerfile -t blackroot-connected-tribes .`. Supply the server variables above through the host's secret store, not baked into the image. Route HTTPS/WSS `/ws` to the service with connection upgrade support, no socket response buffering, and a suitable idle timeout. Route `/health` for readiness (200 only when enabled/persistence healthy). Expose no database or administration ports. PostgreSQL must be reachable privately or via provider-required TLS. Run only one service instance with this singleton writer. Exercise graceful SIGTERM and allow at least a few seconds to drain.
 
 Before enabling the frontend, test with two real staging accounts: ticket issuance, private room denial/invitation, capacity, movement, chat, report storage, stale token/session revocation, forced network loss/rejoin, server restart, Google session expiry and blocked database writes. Verify offline play with the socket host down. Establish a moderator/report-response workflow and backup policy. These are outstanding staging acceptance tasks, not passed local checks.
 

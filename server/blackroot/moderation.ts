@@ -20,3 +20,10 @@ export function recordModeration(data:Durable,actor:string,input:Record<string,u
   }
   actions.push(action);return action;
 }
+export function pruneModeration(data:Durable,now=Date.now()){
+  const actions=data.actions??[];const reversals=new Map(actions.filter(a=>a.kind==='revoke').map(a=>[a.reverses,a]));const keep=new Set<string>();
+  for(const action of actions){if(action.kind==='revoke')continue;const reversal=reversals.get(action.id);
+    if(action.at>now-365*86400000||(reversal&&reversal.at>now-365*86400000)||(!reversal&&(action.kind==='ban'||(action.until??0)>now))){keep.add(action.id);if(reversal)keep.add(reversal.id);}
+  }
+  data.actions=actions.filter(action=>keep.has(action.id));
+}

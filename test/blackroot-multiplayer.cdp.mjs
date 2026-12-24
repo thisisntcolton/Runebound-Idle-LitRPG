@@ -5,12 +5,17 @@ import {spawn} from 'node:child_process';
 import {mkdtemp,readFile,mkdir,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
+import {request as httpsRequest} from 'node:https';
 const base=process.env.BR_BASE_URL??'http://127.0.0.1:4195';
 const compiled=process.env.BR_COMPILED==='true';
-const out=resolve('docs/blackroot/multiplayer/screenshots');await mkdir(out,{recursive:true});
+const staging=process.env.BR_STAGING==='true';
+const fixture=staging?JSON.parse(await readFile(process.env.BR_FIXTURE_FILE,'utf8')):null;
+if(staging&&(!['localhost','127.0.0.1'].includes(new URL(base).hostname)||new URL(base).protocol!=='https:'))throw Error('Synthetic staging cookies may only be used on an isolated loopback HTTPS fixture');
+const evidence=resolve(staging?'docs/blackroot/multiplayer/staging-evidence':'docs/blackroot/multiplayer');
+const out=join(evidence,'screenshots');await mkdir(out,{recursive:true});
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const sentinel=JSON.stringify({version:2,offlineFixture:'unchanged',inventory:{wood:1234},fishCaught:{river_perch:7}});
-async function browser(width,height,mobile){
+async function browser(width,height,mobile,identity){
   const profile=await mkdtemp(join(tmpdir(),'blackroot-mp-browser-'));
   const process=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--remote-debugging-port=0',`--user-data-dir=${profile}`,'--no-first-run','--no-default-browser-check','about:blank'],{windowsHide:true,stdio:'ignore'});
   let socket;const pending=new Map();let id=0;const errors=[];
@@ -27,6 +32,7 @@ async function browser(width,height,mobile){
     const button=async label=>{const selector=await evaluate(`(()=>{const e=[...document.querySelectorAll('.br-online-ui button')].find(e=>e.textContent===${JSON.stringify(label)});if(!e)throw Error('No '+${JSON.stringify(label)});e.dataset.testButton='current';return '[data-test-button="current"]';})()`);await click(selector);await evaluate("document.querySelector('[data-test-button]')?.removeAttribute('data-test-button')");};
     const fill=(name,value)=>evaluate(`(()=>{const e=document.querySelector('input[name="${name}"]');e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('input',{bubbles:true}));})()`);
     await command('Page.enable');await command('Runtime.enable');
+    if(staging){await command('Security.setIgnoreCertificateErrors',{ignore:true});await command('Network.enable');await command('Network.setCookie',{name:'rb_session',value:encodeURIComponent(fixture.cookies[identity]),url:base,httpOnly:true,secure:true,sameSite:'Lax'});}
     await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});await command('Emulation.setTouchEmulationEnabled',{enabled:mobile});
     await command('Page.addScriptToEvaluateOnNewDocument',{source:`if(location.origin===${JSON.stringify(base)}){if(!localStorage.getItem('orc-village-v1'))localStorage.setItem('orc-village-v1',${JSON.stringify(sentinel)});window.__mpMessages=[];const Original=WebSocket;window.WebSocket=class extends Original{constructor(...args){super(...args);window.__mpSocket=this;this.addEventListener('message',e=>{window.__mpMessages.push(JSON.parse(e.data));if(window.__mpMessages.length>500)window.__mpMessages.shift();});}};}`});
     await command('Page.navigate',{url:base+'/orcvillage.html?online=1'});await wait('!!document.querySelector("#br-login")');
@@ -36,10 +42,11 @@ async function browser(width,height,mobile){
 const checks=[];const runs=[];
 try{
   for(const mobile of process.env.BR_MOBILE_ONLY?[true]:[false,true]){
-    const a=await browser(mobile?390:1440,mobile?844:1000,mobile),b=await browser(mobile?390:1440,mobile?844:1000,mobile);runs.push(a,b);
     const suffix=mobile?'mobile':'desktop';
+    const a=await browser(mobile?390:1440,mobile?844:1000,mobile,'Alice_'+suffix),b=await browser(mobile?390:1440,mobile?844:1000,mobile,'Bob_'+suffix);runs.push(a,b);
     for(const [client,name]of [[a,'Alice_'+suffix],[b,'Bob_'+suffix]]){
-      await client.fill('name',name);await client.fill('password','local-fixture-password-not-a-credential');await client.button('Play Online');await client.wait('document.querySelector("#br-login").hidden');
+      if(!staging){await client.fill('name',name);await client.fill('password','local-fixture-password-not-a-credential');}else assert.equal(await client.evaluate('!!document.querySelector("#br-login input[name=password]")'),false);
+      await client.button('Play Online');await client.wait('document.querySelector("#br-login").hidden');
     }
     await a.button('Create Private World');await a.wait('window.__mpMessages.some(m=>m.type==="joined")');await a.button('Get Invitation');await a.wait('!!document.querySelector("#br-status").dataset.invite');
     const invite=await a.evaluate('document.querySelector("#br-status").dataset.invite');await b.fill('code',invite);await b.button('Join Private World');
@@ -69,6 +76,18 @@ try{
     checks.push(suffix+': disconnect and automatic room re-entry');
     for(const client of [a,b])assert.equal(await client.evaluate('localStorage.getItem("orc-village-v1")'),sentinel);
     checks.push(suffix+': offline save byte-for-byte unchanged');
+    if(staging){
+      assert.ok((await a.evaluate('window.__mpSocket.url')).startsWith('wss://'));
+      await a.click('input[name="chatVisible"]');await a.wait('document.querySelector("#br-chat").hidden');
+      const countA=await a.evaluate('window.__mpMessages.filter(m=>m.type==="welcome").length'),countB=await b.evaluate('window.__mpMessages.filter(m=>m.type==="welcome").length');
+      const restarted=await new Promise((resolve,reject)=>{const request=httpsRequest(base+'/__fixture/restart',{method:'POST',headers:{Authorization:'Bearer '+fixture.controlToken},rejectUnauthorized:false},response=>{response.resume();resolve(response.statusCode===200);});request.on('error',reject);request.end();});
+      if(!restarted)throw Error('Fixture restart request failed');
+      await a.wait(`window.__mpMessages.filter(m=>m.type==='welcome').length>${countA}`);await b.wait(`window.__mpMessages.filter(m=>m.type==='welcome').length>${countB}`);
+      assert.equal(await a.evaluate('window.__mpMessages.filter(m=>m.type==="welcome").at(-1).playerId'),idA);assert.equal(await a.evaluate('window.__mpMessages.filter(m=>m.type==="welcome").at(-1).preferences.chatVisible'),false);
+      await a.button('Join Public World');await b.button('Join Public World');for(const client of [a,b])await client.wait('window.__mpMessages.filter(m=>m.type==="snapshot").at(-1)?.players.length===2');
+      await a.click('input[name="chatVisible"]');await a.wait('!document.querySelector("#br-chat").hidden');await a.click('#br-world-menu summary');
+      checks.push(suffix+': HTTPS ticket cookie → WSS → PostgreSQL; server restart restores identity and chat preference');
+    }
     await a.shot((compiled?'compiled-':'')+suffix+'-two-players');await a.click('#br-chat summary');await a.shot((compiled?'compiled-':'')+suffix+'-chat');await a.click('#br-chat summary');
     const fps=await a.evaluate('new Promise(resolve=>{let count=0;const start=performance.now();function frame(){count++;if(performance.now()-start>1000)resolve(count*1000/(performance.now()-start));else requestAnimationFrame(frame);}requestAnimationFrame(frame);})');
     const layout=await a.evaluate('({width:innerWidth,height:innerHeight,overflow:document.documentElement.scrollWidth>innerWidth,canvas:!!document.querySelector("canvas"),joystick:!document.querySelector(".orc-joystick").hidden})');
@@ -86,5 +105,5 @@ try{
     const offline=await a.evaluate(compiled?`({wood:JSON.parse(localStorage.getItem('orc-village-v1')).inventory.wood,online:document.body.classList.contains('orc-online')})`:`(async()=>{const {SaveSystem}=await import('/src/orcvillage/systems/SaveSystem.ts');const save=SaveSystem.load();return{wood:save.inventory.wood,online:document.body.classList.contains('orc-online')};})()`);assert.equal(offline.wood,1234);assert.equal(offline.online,false);checks.push(suffix+': returns to single-player with existing inventory');
     assert.deepEqual(a.errors,[]);assert.deepEqual(b.errors,[]);await a.close();await b.close();runs.splice(0,runs.length);
   }
-  const result={passed:true,compiled,checks,physicalDevices:false};await writeFile(resolve('docs/blackroot/multiplayer/'+(compiled?'compiled-':'')+'browser-validation.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
+  const result={passed:true,compiled,localHttpsStaging:staging,checks,physicalDevices:false};await writeFile(join(evidence,(compiled?'compiled-':'')+'browser-validation.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
 }finally{for(const client of runs)await client.close();}

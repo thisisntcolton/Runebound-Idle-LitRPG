@@ -21,7 +21,7 @@ export async function openPostgres(databaseUrl:string):Promise<Store> {
     try{
       await query('CREATE SCHEMA IF NOT EXISTS br_online');await query('REVOKE ALL ON SCHEMA br_online FROM PUBLIC');
       await query('CREATE TABLE IF NOT EXISTS br_online.migrations (version integer PRIMARY KEY, checksum text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())');
-      for(const [version,name]of [[1,'001_online_relations.sql'],[2,'002_control_state.sql']] as const){
+      for(const [version,name]of [[1,'001_online_relations.sql'],[2,'002_control_state.sql'],[3,'003_report_decisions.sql']] as const){
       const source=(await readFile(new URL('./migrations/'+name,import.meta.url),'utf8')).replace(/\r\n/g,'\n');const checksum=createHash('sha256').update(source).digest('hex');
       const applied=await query('SELECT checksum FROM br_online.migrations WHERE version=$1',[version]);
       if(applied.rows.length&&applied.rows[0].checksum!==checksum)throw new Error('migration_checksum_mismatch');
@@ -35,7 +35,7 @@ export async function openPostgres(databaseUrl:string):Promise<Store> {
     for(const row of(await query('SELECT * FROM br_online.social_preferences')).rows){const account=data.accounts[row.owner_id],target=data.accounts[row.target_id];account[row.kind==='mute'?'muted':'blocked'].push(target.characterId);}
     for(const row of(await query('SELECT * FROM br_online.sessions')).rows)data.sessions[row.token_hash]={accountId:row.account_id,expires:Number(row.expires_ms),authorizedUntil:Number(row.authorized_until_ms),...(row.room_id?{roomId:row.room_id}:{})};
     for(const row of(await query('SELECT * FROM br_online.used_tickets')).rows)data.tickets[row.ticket_id]=Number(row.expires_ms);
-    for(const row of(await query('SELECT * FROM br_online.reports ORDER BY created_ms')).rows)data.reports.push({id:row.report_id,reporter:row.reporter,target:row.target,reason:row.reason,at:Number(row.created_ms),roomId:row.room_id,evidence:row.evidence,status:row.status,...(row.status==='resolved'?{resolution:row.resolution,resolvedBy:row.resolved_by,resolvedAt:Number(row.resolved_ms)}:{})});
+    for(const row of(await query('SELECT * FROM br_online.reports ORDER BY created_ms')).rows)data.reports.push({id:row.report_id,reporter:row.reporter,target:row.target,reason:row.reason,at:Number(row.created_ms),roomId:row.room_id,evidence:row.evidence,status:row.status,decisions:row.decisions,...(row.status==='resolved'?{resolution:row.resolution,resolvedBy:row.resolved_by,resolvedAt:Number(row.resolved_ms)}:{})});
     for(const row of(await query('SELECT * FROM br_online.moderation_actions ORDER BY created_ms, action_id')).rows)data.actions!.push({id:row.action_id,actor:row.actor,target:row.target_id,kind:row.kind,reason:row.reason,at:Number(row.created_ms),...(row.until_ms?{until:Number(row.until_ms)}:{}),...(row.reverses?{reverses:row.reverses}:{})});
     let previous=empty();let queue=Promise.resolve();
     const save=async(next:Durable)=>{
@@ -59,12 +59,13 @@ export async function openPostgres(databaseUrl:string):Promise<Store> {
         for(const key of Object.keys(previous.tickets))if(!next.tickets[key])await query('DELETE FROM br_online.used_tickets WHERE ticket_id=$1',[key]);
         for(const [key,expires]of Object.entries(next.tickets))if(previous.tickets[key]!==expires)await query('INSERT INTO br_online.used_tickets(ticket_id,expires_ms) VALUES($1,$2) ON CONFLICT(ticket_id) DO UPDATE SET expires_ms=$2',[key,expires]);
         const oldReports=new Map(previous.reports.map(report=>[report.id,report]));
-        for(const report of next.reports)if(JSON.stringify(oldReports.get(report.id))!==JSON.stringify(report))await query('INSERT INTO br_online.reports(report_id,reporter,target,reason,created_ms,room_id,evidence,status,resolution,resolved_by,resolved_ms) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT(report_id) DO UPDATE SET status=$8,resolution=$9,resolved_by=$10,resolved_ms=$11',[report.id,report.reporter,report.target,report.reason,report.at,report.roomId,JSON.stringify(report.evidence),report.status??'open',report.resolution??null,report.resolvedBy??null,report.resolvedAt??null]);
+        for(const report of next.reports)if(JSON.stringify(oldReports.get(report.id))!==JSON.stringify(report))await query('INSERT INTO br_online.reports(report_id,reporter,target,reason,created_ms,room_id,evidence,status,resolution,resolved_by,resolved_ms,decisions) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT(report_id) DO UPDATE SET status=$8,resolution=$9,resolved_by=$10,resolved_ms=$11,decisions=$12',[report.id,report.reporter,report.target,report.reason,report.at,report.roomId,JSON.stringify(report.evidence),report.status??'open',report.resolution??null,report.resolvedBy??null,report.resolvedAt??null,JSON.stringify(report.decisions??[])]);
         const reportIds=new Set(next.reports.map(report=>report.id));for(const id of oldReports.keys())if(!reportIds.has(id))await query('DELETE FROM br_online.reports WHERE report_id=$1',[id]);
         const oldActions=new Set(previous.actions?.map(action=>action.id));
         // Revocations are written after their referenced action, even after a reload.
         const additions=(next.actions??[]).filter(action=>!oldActions.has(action.id)).sort((a,b)=>Number(a.kind==='revoke')-Number(b.kind==='revoke'));
         for(const action of additions)await query('INSERT INTO br_online.moderation_actions(action_id,actor,target_id,kind,reason,created_ms,until_ms,reverses) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[action.id,action.actor,action.target,action.kind,action.reason,action.at,action.until??null,action.reverses??null]);
+        const actionIds=new Set(next.actions?.map(a=>a.id));for(const action of [...(previous.actions??[])].sort((a,b)=>Number(b.kind==='revoke')-Number(a.kind==='revoke')))if(!actionIds.has(action.id))await query('DELETE FROM br_online.moderation_actions WHERE action_id=$1',[action.id]);
         await query('COMMIT');previous=structuredClone(next);stats.revision++;
       }catch(error){await query('ROLLBACK').catch(()=>{});throw error;}
     };

@@ -1,5 +1,7 @@
 # Online persistence and offline save compatibility
 
+Historical foundation note: the singleton PostgreSQL description below belongs to BR-MP-001. This branch replaces it with tested relational/versioned persistence; see [current PostgreSQL integration](POSTGRESQL_INTEGRATION.md). Offline-save separation remains unchanged.
+
 Offline `orc-village-v1` and every migration in SaveSystem remain unchanged. Online scene construction never instantiates MainScene, SaveSystem, economy, combat, rewards, survival or offline workers. Enter/exit uses an explicit page navigation so the two loops cannot run concurrently. Online transport does not read or send the browser save. Browser tests compare a copied v2 save byte-for-byte during online play, then use the existing loader after returning to single-player. Existing v1/v2 regression fixtures run separately.
 
 ## Durable authoritative fields

@@ -6,6 +6,7 @@ let path='',data:unknown;
 switch(command){
   case 'reports':path='/admin/reports?status='+(args[0]==='all'?'all':'open');break;
   case 'audit':path='/admin/audit';break;
+  case 'account':path='/admin/account?id='+encodeURIComponent(args[0]??'');break;
   case 'metrics':path='/admin/metrics';break;
   case 'resolve':path='/admin/reports/'+args[0]+'/resolve';data={resolution:args.slice(1).join(' ')};break;
   case 'restrict':case 'suspend':path='/admin/moderation';data={kind:command==='restrict'?'chat-restrict':'suspend',target:args[0],durationSeconds:Number(args[1]),reason:args.slice(2).join(' ')};break;
@@ -14,7 +15,7 @@ switch(command){
   case 'online-off':case 'online-on':path='/admin/control';data={online:command==='online-on'};break;
   case 'chat-off':case 'chat-on':path='/admin/control';data={chatEnabled:command==='chat-on'};break;
   case 'drain':path='/admin/control';data={drain:true};break;
-  default:throw Error('Usage: admin-cli reports [all] | audit | metrics | resolve REPORT REASON | restrict/suspend ACCOUNT SECONDS REASON | ban ACCOUNT REASON | revoke ACCOUNT ACTION REASON | online-off/on | chat-off/on | drain');
+  default:throw Error('Usage: admin-cli reports [all] | account CHARACTER_OR_ACCOUNT_ID | audit | metrics | resolve REPORT REASON | restrict/suspend ACCOUNT SECONDS REASON | ban ACCOUNT REASON | revoke ACCOUNT ACTION REASON | online-off/on | chat-off/on | drain');
 }
 const response=await fetch(new URL(path,base),{method:data?'POST':'GET',headers:{Authorization:'Bearer '+token,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify(data)}:{}),signal:AbortSignal.timeout(10000)});
 console.log(JSON.stringify(await response.json(),null,2));if(!response.ok)process.exitCode=1;

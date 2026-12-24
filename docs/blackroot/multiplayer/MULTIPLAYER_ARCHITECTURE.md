@@ -1,5 +1,7 @@
 # BR-MP-001 architecture and repository audit
 
+Historical foundation architecture. For current relational persistence, private staging controls and deployment gates, see [staging infrastructure](STAGING_INFRASTRUCTURE.md).
+
 ## Selected baseline (2026-12-24)
 
 `origin/main` and the live `/api/version` both report `195ba3f` (Runebound production merge). This branch starts there, not from an unrelated working directory or the branch with the highest version number. Root checkout `feature/idlehub-solana-genesis` has unrelated modifications and untracked work; these were neither copied nor changed.

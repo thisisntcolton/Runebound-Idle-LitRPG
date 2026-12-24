@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "compiled": true,
+  "localHttpsStaging": true,
+  "checks": [
+    "desktop: independent clients see two named players",
+    "desktop: bidirectional movement and facing; keyboard",
+    "desktop: bidirectional chat and safe text rendering",
+    "desktop: disconnect and automatic room re-entry",
+    "desktop: offline save byte-for-byte unchanged",
+    "desktop: HTTPS ticket cookie → WSS → PostgreSQL; server restart restores identity and chat preference",
+    {
+      "viewport": "desktop",
+      "fps": 61,
+      "layout": {
+        "width": 1440,
+        "height": 1000,
+        "overflow": false,
+        "canvas": true,
+        "joystick": false
+      }
+    },
+    "desktop: returns to single-player with existing inventory",
+    "mobile: independent clients see two named players",
+    "mobile: bidirectional movement and facing; touch joystick",
+    "mobile: bidirectional chat and safe text rendering",
+    "mobile: disconnect and automatic room re-entry",
+    "mobile: offline save byte-for-byte unchanged",
+    "mobile: HTTPS ticket cookie → WSS → PostgreSQL; server restart restores identity and chat preference",
+    {
+      "viewport": "mobile",
+      "fps": 60,
+      "layout": {
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "canvas": true,
+        "joystick": true
+      }
+    },
+    {
+      "resizeWithoutReload": {
+        "width": 844,
+        "height": 390,
+        "overflow": false,
+        "connected": true
+      }
+    },
+    {
+      "resizeWithoutReload": {
+        "width": 768,
+        "height": 1024,
+        "overflow": false,
+        "connected": true
+      }
+    },
+    {
+      "resizeWithoutReload": {
+        "width": 1024,
+        "height": 768,
+        "overflow": false,
+        "connected": true
+      }
+    },
+    {
+      "resizeWithoutReload": {
+        "width": 390,
+        "height": 844,
+        "overflow": false,
+        "connected": true
+      }
+    },
+    "mobile: fixed and floating joystick modes",
+    "mobile: returns to single-player with existing inventory"
+  ],
+  "physicalDevices": false
+}

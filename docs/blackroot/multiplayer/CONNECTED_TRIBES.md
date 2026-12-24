@@ -1,5 +1,7 @@
 # Blackroot — Connected Tribes (BR-MP-001)
 
+Staging successor: [BR-MP-001.1 infrastructure and validation](STAGING_VALIDATION_REPORT.md). The checklist below records the original foundation checkpoint; relational PostgreSQL, authentication renewal and operator capabilities on this branch are documented in the staging reports.
+
 Branch: `feature/blackroot-connected-tribes`. Production baseline: `195ba3f`.
 
 An optional, separate online social clearing. Single-player remains the default and does not depend on authentication or a server. No local economy or save is imported online. **Not production deployed.**

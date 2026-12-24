@@ -17,7 +17,7 @@ export function configuration(env:NodeJS.ProcessEnv){
     ticketSecret:env.BLACKROOT_TICKET_SECRET,ticketScope:env.BLACKROOT_TICKET_SCOPE,devPassword:hosted?undefined:env.BLACKROOT_DEV_PASSWORD,
     capacity:number('BLACKROOT_ROOM_CAPACITY',16,2,16),simulationHz:number('BLACKROOT_SIMULATION_HZ',20,5,60),snapshotHz:number('BLACKROOT_SNAPSHOT_HZ',10,2,60),
     maxConnections:number('BLACKROOT_MAX_CONNECTIONS',128,2,1024),maxRooms:number('BLACKROOT_MAX_ROOMS',16,1,64),
-    authorizedMs:number('BLACKROOT_REAUTHORIZE_SECONDS',900,60,86400)*1000,chatEnabled:env.BLACKROOT_CHAT_ENABLED==='true',
+    authorizedMs:number('BLACKROOT_REAUTHORIZE_SECONDS',900,120,86400)*1000,chatEnabled:env.BLACKROOT_CHAT_ENABLED==='true',
     testerIds:testerIds.size?testerIds:undefined,adminKeys,requireTesterAccess:hosted,
   }};
 }
