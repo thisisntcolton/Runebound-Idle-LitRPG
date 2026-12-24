@@ -1,4 +1,7 @@
 import Phaser from 'phaser';
+import {urgaMotion} from '../data-actor-motion';
+import type {Point,RoutineSpec} from '../systems/AmbientRoutine';
+import {AmbientActor,type Clear} from './AmbientActor';
 import type {Building} from '../systems/Economy';
 import {villageFeatures} from '../systems/VillageDistricts';
 import {villageCommons,villageProductionPlots} from '../systems/VillageLayout';
@@ -6,25 +9,27 @@ import {addWorkstationProp} from './SurvivorArt';
 
 type Props={visible:boolean;fire:boolean;urga:boolean;hall:number;well:boolean;built:readonly Building[]};
 
+const hearthRound:RoutineSpec={range:[13,8],pause:[4500,11000],speed:28};
+
 export class VillageLife {
  private props?:Phaser.GameObjects.Graphics;
  private ambient?:Phaser.GameObjects.Graphics;
- private residents:Phaser.GameObjects.Sprite[]=[];
+ private urga?:AmbientActor;
  private workstations:Phaser.GameObjects.Image[]=[];
  private signature='';
  constructor(private scene:Phaser.Scene) {}
 
- update(now:number,night:boolean,state:Props){
+ update(now:number,night:boolean,state:Props,delta=0,visitor?:Point,clear:Clear=()=>true){
   const signature=[state.fire,state.urga,state.hall,state.well,...state.built].join('/');
   if(!state.visible){
    this.props?.setVisible(false);this.ambient?.setVisible(false);
-   this.residents.forEach(sprite=>sprite.setVisible(false));
+   this.urga?.hide();
    this.workstations.forEach(sprite=>sprite.setVisible(false));
    return;
   }
   if(this.signature!==signature){this.signature=signature;this.refresh(state);}
   this.props?.setVisible(true);this.ambient?.setVisible(true);
-  this.residents.forEach(sprite=>sprite.setVisible(true));
+  this.tendFire(now,delta,state,visitor,clear);
   this.workstations.forEach(sprite=>sprite.setVisible(true));
   const g=this.ambient!.clear();
   if(state.fire){
@@ -55,7 +60,7 @@ export class VillageLife {
  }
 
  private refresh(state:Props){
-  this.destroy();
+  this.clear();
   const scene=this.scene;
   const g=scene.add.graphics().setDepth(8);
   this.props=g;this.ambient=scene.add.graphics().setDepth(980);
@@ -71,10 +76,6 @@ export class VillageLife {
    g.fillStyle(0x4c3627).fillRect(x-10,y-18,20,12).fillRect(x-8,y-7,2,8).fillRect(x+6,y-7,2,8);
    g.fillStyle(0xc39e64).fillRect(x-7,y-16,7,7).fillRect(x+2,y-15,5,6);
   }
-  if(state.fire){
-   const {x,y}=villageCommons.urga;
-   this.residents.push(this.actor(x,y,0xc79b94));
-  }
   const stations:readonly [Building,string,number,number][]= [
    ['yard','workbench',465,313],['mill','lumberyard',543,322],
    ['smith','tannery',520,397],['farm','farm-plot',611,588],['hall','cookfire',385,324],
@@ -85,8 +86,11 @@ export class VillageLife {
   }
  }
 
- private actor(x:number,y:number,tint:number){
-  return this.scene.add.sprite(x,y,'gruk',4).setOrigin(.5,52/56).setScale(.64).setTint(tint).setDepth(y);
+ /** Urga keeps to the hearth, within reach of the spot where Gruk speaks with her. */
+ private tendFire(now:number,delta:number,state:Props,visitor:Point|undefined,clear:Clear){
+  if(!state.fire){this.urga?.hide();return;}
+  this.urga??=new AmbientActor(this.scene,urgaMotion,7001,villageCommons.urga);
+  this.urga.update(now,delta,{anchor:villageCommons.urga,routine:hearthRound,visitor},clear);
  }
  private smoke(g:Phaser.GameObjects.Graphics,now:number,x:number,y:number,seed:number){
   for(let i=0;i<5;i++){
@@ -94,10 +98,9 @@ export class VillageLife {
    g.fillStyle(0xd4c9a9,(1-age)*.23).fillEllipse(x+age*12+Math.sin(age*7+i)*2,y-age*36,3+age*10,3+age*7);
   }
  }
- destroy(){
+ destroy(){this.clear();this.urga?.destroy();this.urga=undefined;}
+ private clear(){
   this.props?.destroy();this.ambient?.destroy();
-  for(const sprite of this.residents){this.scene.tweens.killTweensOf(sprite);sprite.destroy();}
-  this.residents=[];
   this.workstations.forEach(prop=>prop.destroy());this.workstations=[];
  }
 }

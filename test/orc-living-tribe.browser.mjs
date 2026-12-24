@@ -1,0 +1,347 @@
+// Rendered checks for characters in motion. Start a preview of the production build and a Chromium
+// with remote debugging and an isolated profile first, then for example:
+//   BLACKROOT_URL=http://127.0.0.1:4173 BLACKROOT_CHROME=http://127.0.0.1:9224 node test/orc-living-tribe.browser.mjs
+// Set BLACKROOT_SCREENSHOTS to a folder to keep a picture of each scene. Scenes run four at a time.
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+
+const chrome=process.env.BLACKROOT_CHROME??'http://127.0.0.1:9224';
+const origin=new URL(process.env.BLACKROOT_URL??'http://127.0.0.1:4173').origin;
+const pictures=process.env.BLACKROOT_SCREENSHOTS,only=process.argv[2]?.split(',');
+const saveKey='orc-village-v1';
+if(pictures)await mkdir(pictures,{recursive:true});
+
+const {webSocketDebuggerUrl}=await fetch(chrome+'/json/version').then(response=>response.json());
+const socket=new WebSocket(webSocketDebuggerUrl);
+await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true});});
+let request=0;
+const pending=new Map(),logs=new Map();
+socket.addEventListener('message',({data})=>{
+ const message=JSON.parse(data),log=logs.get(message.sessionId),{method,params}=message;
+ if(log){
+  if(method==='Runtime.exceptionThrown')log.push(params.exceptionDetails.exception?.description??params.exceptionDetails.text);
+  if(method==='Runtime.consoleAPICalled'&&['error','warning'].includes(params.type))log.push(params.args.map(arg=>arg.value??arg.description).join(' '));
+  if(method==='Network.responseReceived'&&params.response.status>=400&&!params.response.url.endsWith('favicon.ico'))log.push(params.response.status+' '+params.response.url);
+ }
+ const entry=pending.get(message.id);
+ if(!entry)return;
+ pending.delete(message.id);
+ if(message.error)entry.reject(new Error(message.error.message));else entry.resolve(message.result);
+});
+const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{
+ const id=++request;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params,sessionId}));
+});
+
+async function open({mobile=false,width=mobile?390:1366,height=mobile?844:768,block}={}){
+ const {browserContextId}=await send('Target.createBrowserContext');
+ const {targetId}=await send('Target.createTarget',{url:'about:blank',browserContextId});
+ const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true}),errors=[];
+ logs.set(sessionId,errors);
+ const cdp=(method,params)=>send(method,params,sessionId);
+ for(const domain of ['Page','Runtime','Network'])await cdp(domain+'.enable');
+ await cdp('Emulation.setFocusEmulationEnabled',{enabled:true});
+ const resize=(w,h)=>cdp('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:mobile?2:1,mobile});
+ await resize(width,height);
+ if(mobile)await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+ if(block)await cdp('Network.setBlockedURLs',{urls:block});
+ const evaluate=async expression=>{
+  const {result,exceptionDetails}=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+  if(exceptionDetails)throw new Error(exceptionDetails.exception?.description??exceptionDetails.text);
+  return result.value;
+ };
+ const until=async(expression,limit=15000)=>{
+  for(const end=Date.now()+limit;Date.now()<end;await delay(50))if(await evaluate(expression).catch(()=>false))return;
+  throw new Error('Timed out: '+expression+'\n'+errors.join('\n'));
+ };
+ const event=(type,key)=>{
+  const space=key===' ';
+  return cdp('Input.dispatchKeyEvent',{type,key:key.toLowerCase(),code:space?'Space':'Key'+key,windowsVirtualKeyCode:key.charCodeAt(0)});
+ };
+ return {errors,evaluate,until,cdp,resize,
+  async load(save){
+   await cdp('Page.navigate',{url:origin+'/orcvillage.html'});
+   await until("document.querySelector('#game canvas')");
+   // The page saves as it closes, so the fixture is written before the next document runs.
+   const {identifier}=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:
+    save?`localStorage.setItem('${saveKey}',${JSON.stringify(JSON.stringify(save))})`:`localStorage.removeItem('${saveKey}')`});
+   errors.length=0;
+   await cdp('Page.navigate',{url:origin+'/orcvillage.html?orc-motion'});
+   await until("window.orcMotion&&orcMotion().actors.some(actor=>actor.id==='gruk')",25000);
+   await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier});
+  },
+  actors:()=>evaluate('orcMotion().actors'),
+  saved:()=>evaluate(`JSON.parse(localStorage.getItem('${saveKey}'))`),
+  press:key=>event('keyDown',key),release:key=>event('keyUp',key),
+  async tap(key,time=50){await event('keyDown',key);await delay(time);await event('keyUp',key);},
+  select:label=>evaluate(`[...document.querySelectorAll('.orc-management article button')].find(button=>button.textContent.trim()===${JSON.stringify(label)})?.click()`),
+  /** Samples one actor on every rendered frame. */
+  watch:(id,time)=>evaluate(`new Promise(done=>{const seen=[],end=performance.now()+${time};(function next(){
+   const world=orcMotion(),actor=world.actors.find(entry=>entry.id===${JSON.stringify(id)});
+   if(actor)seen.push({...actor,at:world.now});
+   if(performance.now()<end)requestAnimationFrame(next);else done(seen);})();})`),
+  async picture(name){
+   if(!pictures)return;
+   const {data}=await cdp('Page.captureScreenshot',{format:'png'});
+   await writeFile(join(pictures,name+'.png'),Buffer.from(data,'base64'));
+  },
+  close:()=>send('Target.disposeBrowserContext',{browserContextId}),
+ };
+}
+
+const survivors=[[12001,'Talla Reedhand','food','farm'],[12002,'Vasha Pitchbinder','wood','yard'],[12003,'Brok Flintthumb','stone','quarry'],
+ [12004,'Morga Bellkeeper','iron','smith'],[12005,'Brena Waxhand','food','farm'],[12006,'Rusk Thornbinder','wood','yard'],
+ [12007,'Drega Reedcutter','food','farm'],[12008,'Korr Mosswise','food','farm'],[12009,'Nara Splitbark','wood','mill'],[12010,'Thorn Stonewake','stone','quarry']]
+ .map(([id,name,job,workplace])=>({id,name,job,workplace,trait:'Steady',rarity:'Uncommon',relationship:5,origin:'frontier',joinedDay:1}));
+const starter=await open();
+await starter.load();
+await starter.until("document.body.innerText.includes('Skip intro')");
+await starter.evaluate("[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Skip intro').click()");
+await starter.until(`JSON.parse(localStorage.getItem('${saveKey}'))?.story.introSeen===true`);
+const fresh=await starter.saved();
+await starter.close();
+
+function village({region=4,x=440,y=440,clock=520,recruits=survivors,...wild}={}){
+ const save=structuredClone(fresh);
+ Object.assign(save,{x,y,axeLevel:4,pickaxeLevel:1,built:['hut','chest','yard','mill','farm','quarry','smith','hall','tower','barracks'],
+  storage:{wood:60,stone:60,iron:60,food:200}});
+ Object.assign(save.story,{fire:true,urga:true,huts:9,hall:1,elapsed:0});
+ Object.assign(save.wild,{region,clock,health:100,stamina:100,hunger:100,thirst:100,quest:10,huts:Array(9).fill(3),yardLevel:6,millLevel:4,well:true,
+  campaignDone:Array.from({length:11},(_,index)=>index),discovered:[0,1,2,3,4,5,6,7,8,9,10],respawns:{},...wild});
+ save.wild.narrativeEvents.pending=[];save.wild.progression.recruits=recruits;
+ return save;
+}
+const encounter=(region,id,extra={})=>village({region,x:180,y:260,wildsActive:id?{[region]:'wilds.creature.'+id}:{},...extra});
+const {createRequire}=await import('node:module');
+const load=createRequire(import.meta.url)('./load-orc-typescript.cjs');
+const finds=region=>load('src/orcvillage/data-chronicle.ts').narrativeDiscoveries.filter(item=>item.region===region).map(item=>item.id);
+const states=seen=>new Set(seen.map(actor=>actor.state)),poses=seen=>new Set(seen.map(actor=>actor.pose).filter(Boolean));
+/** A state or frame shown for one tick between two identical neighbours reads as a flicker. */
+function steady(seen,name){
+ for(let index=1;index<seen.length-1;index++){
+  const [before,now,after]=[seen[index-1],seen[index],seen[index+1]].map(actor=>actor.texture+actor.frame);
+  assert.ok(!(before===after&&now!==before),name+' flickers at sample '+index);
+ }
+}
+function noJumps(seen,speed,name){
+ for(let index=1;index<seen.length;index++){
+  const [a,b]=[seen[index-1],seen[index]],distance=Math.hypot(a.x-b.x,a.y-b.y);
+  assert.ok(distance<=speed*Math.max(17,b.at-a.at)/1000*1.6+.6,`${name} jumps ${distance.toFixed(1)}`);
+ }
+}
+
+const scenes={
+ async 'gruk walks in four directions and settles'(page){
+  await page.load(village({x:360,y:560,recruits:[]}));
+  for(const [key,facing] of [['D','east'],['S','south'],['A','west'],['W','north']]){
+   const watching=page.watch('gruk',900);
+   await page.tap(key,450);
+   const seen=await watching;
+   assert.deepEqual([...states(seen)].sort(),['idle','walk']);
+   assert.equal(seen.at(-1).facing,facing);
+   assert.equal(seen.at(-1).state,'idle');
+   assert.ok(new Set(seen.filter(actor=>actor.state==='walk').map(actor=>actor.frame)).size===4,'all four steps are drawn');
+   assert.ok(seen.every(actor=>actor.depth===actor.y&&actor.scaleX===.85));
+   steady(seen,'Gruk');noJumps(seen,112,'Gruk');
+  }
+ },
+ async 'chopping faces the tree and still awards wood'(page){
+  const save=village({x:225,y:356,recruits:[]});
+  save.inventory.wood=0;
+  await page.load(save);
+  await page.until("document.querySelector('.orc-desktop-prompt')?.textContent.includes('CHOP')");
+  const watching=page.watch('gruk',4600);
+  for(let strike=0;strike<4;strike++){
+   await page.tap(' ');await delay(250);
+   if(strike===1)await page.picture('chop');
+   await delay(900);
+  }
+  const seen=await watching;
+  assert.ok(states(seen).has('chop'));
+  assert.ok(seen.some(actor=>actor.texture==='living-gruk-chop'&&actor.cell[0]===64));
+  assert.ok(seen.every(actor=>actor.x===seen[0].x&&actor.y===seen[0].y&&actor.scaleX===.85),'Gruk keeps his place and size');
+  steady(seen,'Chop');
+  await page.until(`JSON.parse(localStorage.getItem('${saveKey}')).inventory.wood===3`,9000);
+ },
+ async 'fishing holds the rod until the line comes in'(page){
+  await page.load(village({region:5,x:205,y:220,fishingPole:true,recruits:[]}));
+  await page.until("document.querySelector('.orc-desktop-prompt')?.textContent.includes('FISH')");
+  await page.tap(' ');
+  await page.until("[...document.querySelectorAll('.orc-management article button')].some(button=>button.textContent.trim()==='Cast')");
+  await page.select('Cast');
+  await page.until("orcMotion().actors.find(actor=>actor.id==='gruk').state==='work-fishing'");
+  await page.picture('fishing');
+  await page.tap('A',300);
+  await page.until("orcMotion().actors.find(actor=>actor.id==='gruk').state==='idle'");
+ },
+ async 'resting sits and standing restores size'(page){
+  await page.load(village({x:360,y:440,recruits:[]}));
+  await page.evaluate("[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Rest'&&button.offsetParent)?.click()");
+  await delay(400);
+  await page.evaluate("[...document.querySelectorAll('.orc-management article button')].find(button=>/rest/i.test(button.closest('article').textContent)&&!button.disabled)?.click()");
+  await page.until("orcMotion().actors.find(actor=>actor.id==='gruk').scaleY<.65");
+  await page.tap('S',200);
+  await page.until("orcMotion().actors.find(actor=>actor.id==='gruk').scaleY===.85");
+ },
+ async 'residents work, haul and gather without leaving their schedule'(page){
+  await page.load(village({clock:560,x:440,y:470}));
+  await page.until("['rusk-thornbinder','brok-flintthumb','talla-reedhand','brena-waxhand'].every(id=>orcMotion().actors.find(actor=>actor.id===id)?.state.startsWith('work-'))",25000);
+  const rusk=await page.watch('rusk-thornbinder',2500);
+  assert.equal(new Set(rusk.map(actor=>actor.frame)).size,4,'the whole stroke is shown');
+  steady(rusk,'Rusk');
+  const people=await page.actors();
+  assert.equal(people.filter(actor=>survivors.some(person=>person.name.toLowerCase().replace(' ','-')===actor.id)).length,10);
+  assert.ok(people.every(actor=>actor.depth===actor.y));
+  await page.picture('workday');
+ },
+ async 'an evening crowd rings the hearth and walks there'(page){
+  await page.load(village({clock:1085,x:360,y:520}));
+  const nara=await page.watch('nara-splitbark',9000);
+  assert.ok(states(nara).has('walk'));
+  steady(nara,'Nara');noJumps(nara,110,'Nara');
+  await delay(5000);
+  const crowd=(await page.actors()).filter(actor=>survivors.some(person=>person.name.toLowerCase().replace(' ','-')===actor.id));
+  const spread=new Set(crowd.map(actor=>Math.round(actor.x/16)+':'+Math.round(actor.y/12)));
+  assert.ok(spread.size>=7,'people do not stack: '+spread.size);
+  await page.picture('evening');
+ },
+ async 'riverhaven has walking townsfolk and keeps portraits talking'(page){
+  await page.load(village({region:9,x:180,y:330}));
+  const people=await page.actors();
+  for(const id of ['npc-001-barnaby-crumbs','npc-003-garrick-iron-thumb','npc-008-greta-turnip-chucker','npc-018-agatha-salt-pinch','role-fisher','role-cook','portrait-68','portrait-70'])
+   assert.ok(people.some(actor=>actor.id===id),id);
+  await page.until("orcMotion().actors.some(actor=>actor.id.startsWith('npc-')&&actor.state==='walk')",16000);
+  await page.picture('riverhaven');
+ },
+ async 'survivors work in the wild and turn to Gruk'(page){
+  await page.load(village({region:3,x:147,y:470,recruits:[]}));
+  await page.until("orcMotion().actors.find(actor=>actor.id==='rusk-thornbinder')?.state==='work-wood'");
+  await page.tap('W',330);
+  await page.until("orcMotion().actors.find(actor=>actor.id==='rusk-thornbinder')?.state==='idle'");
+  assert.equal((await page.actors()).find(actor=>actor.id==='rusk-thornbinder').facing,'south');
+  await page.picture('survivor');
+ },
+ async 'a fight winds up, lunges and lands Gruk’s axe'(page){
+  await page.load(encounter(7,'goblin-scout'));
+  await page.until("orcMotion().actors.some(actor=>actor.id==='goblin-scout')");
+  await page.until("(()=>{const [a,b]=['gruk','goblin-scout'].map(id=>orcMotion().actors.find(actor=>actor.id===id));return Math.hypot(a.x-b.x,a.y-b.y)<32;})()");
+  const goblin=page.watch('goblin-scout',3500),gruk=page.watch('gruk',3500);
+  await page.press(' ');await delay(3000);await page.release(' ');
+  const [foe,hero]=[await goblin,await gruk];
+  assert.ok(states(hero).has('attack'));
+  assert.ok(poses(foe).size>=1,'the goblin reacts');
+  steady(hero,'Attack');
+  await page.picture('fight');
+ },
+ async 'the wolf uses its drawn bite and one body size'(page){
+  await page.load(encounter(1,'forest-wolf',{}));
+  await page.until("orcMotion().actors.some(actor=>actor.id==='forest-wolf')");
+  const seen=await page.watch('forest-wolf',7000);
+  assert.ok(states(seen).has('contact'),[...states(seen)].join());
+  assert.ok(poses(seen).has('windup'));
+  steady(seen,'Wolf');
+  await page.picture('wolf');
+ },
+ async 'kings are drawn as themselves'(page){
+  await page.load(encounter(3,undefined,{boss:true}));
+  await page.until("orcMotion().actors.some(actor=>actor.id==='rabbit-king'&&actor.pose==='windup')");
+  await page.picture('rabbit-king');
+  await page.load(encounter(2,undefined,{goblins:6}));
+  await page.until("orcMotion().actors.some(actor=>actor.id==='goblin-king'&&actor.pose==='windup')");
+  await page.picture('goblin-king');
+ },
+ async 'fenrir answers the hunt'(page){
+  // Nearby finds would otherwise take the action prompt.
+  const ids=await finds(1);
+  await page.load(village({region:1,x:270,y:88,recruits:[],wildsActive:{},narrativeDiscoveries:ids,respawns:{'wilds:1':Date.now()+600000}}));
+  await page.until("document.querySelector('.orc-desktop-prompt')?.textContent.includes('CHALLENGE FENRIR')");
+  await page.tap(' ');
+  await page.until("orcMotion().actors.some(actor=>actor.id==='fenrir-the-white-fang')");
+  const seen=await page.watch('fenrir-the-white-fang',4000);
+  assert.ok(seen.every(actor=>actor.texture.startsWith('living-')));
+  assert.ok(poses(seen).has('windup'));
+  steady(seen,'Fenrir');
+  await page.picture('fenrir');
+ },
+ async 'the camera and Gruk stay inside the village'(page){
+  await page.load(village({x:40,y:900,recruits:[]}));
+  await page.tap('A',900);await page.tap('S',900);await delay(600);
+  const {view,actors:list}=await page.evaluate('orcMotion()'),gruk=list.find(actor=>actor.id==='gruk');
+  assert.ok(gruk.x>=16&&gruk.y<=937,JSON.stringify(gruk));
+  assert.ok(gruk.visible&&Number.isFinite(view.x)&&Number.isFinite(view.y));
+  await page.picture('corner');
+ },
+ async 'the four frontier bosses fight'(page){
+  for(const [id,region,x,y] of [['bristleback',7,72,240],['broodmother',5,300,172],['copperback-guardian',5,285,426],['forgotten-sentinel',6,273,401]]){
+   // Another animal in range would put the scene in combat before the challenge.
+   await page.load(village({region,x,y,wildsActive:{},respawns:{['wilds:'+region]:Date.now()+600000}}));
+   await page.until("document.querySelector('.orc-desktop-prompt')?.textContent.includes('CHALLENGE')");
+   await page.tap(' ');await page.until("document.querySelector('.orc-management article button')");
+   await page.select('Select');
+   await page.until(`orcMotion().actors.some(actor=>actor.id==='${id}'&&actor.pose==='windup')`);
+   await page.picture(id);
+  }
+ },
+ async 'fallback art keeps the game running when sheets are missing'(page){
+  await page.load(village({clock:560,x:440,y:470}));
+  const people=await page.actors(),gruk=people.find(actor=>actor.id==='gruk');
+  assert.equal(gruk.texture,'gruk');
+  assert.ok(people.filter(actor=>actor.id.startsWith('recruit-')).length>=10);
+  const watching=page.watch('gruk',700);
+  await page.tap('S',400);
+  assert.ok(states(await watching).has('walk'));
+  page.errors.length=0; // Blocked requests are the point of this scene.
+ },
+ async 'a phone in both orientations draws the same life'(page){
+  await page.load(village({clock:560,x:440,y:440}));
+  assert.ok(await page.evaluate("document.body.classList.contains('orc-mobile')"));
+  await page.picture('phone-portrait');
+  await page.resize(844,390);await delay(900);
+  const moving=await page.watch('gruk',300);
+  assert.ok(moving.length>5);
+  assert.ok((await page.actors()).filter(actor=>actor.visible).length>=12);
+  await page.picture('phone-landscape');
+ },
+ async 'the save keeps its shape and values'(page){
+  const save=village({region:4,x:440,y:470});
+  await page.load(save);
+  await delay(2600);
+  const after=await page.saved();
+  assert.deepEqual(Object.keys(after).sort(),Object.keys(save).sort());
+  for(const key of ['version','storage','inventory','built','axeLevel','pickaxeLevel'])assert.deepEqual(after[key],save[key],key);
+  assert.deepEqual(after.wild.progression.recruits.map(({id,name,job,workplace})=>({id,name,job,workplace})),
+   save.wild.progression.recruits.map(({id,name,job,workplace})=>({id,name,job,workplace})));
+  assert.ok(!JSON.stringify(after).includes('living-'),'nothing about animation is saved');
+ },
+ async 'fifty residents stay smooth'(page){
+  const jobs=['wood','food','stone','iron'],sites=['yard','farm','quarry','smith'];
+  const recruits=Array.from({length:50},(_,index)=>({id:-index-1,name:'Resident '+index,rarity:'Common',trait:'Steady',relationship:0,
+   job:jobs[index%4],workplace:sites[index%4],origin:'local',joinedDay:1}));
+  await page.load(village({clock:560,x:440,y:470,recruits}));
+  await delay(1500);
+  const frames=await page.evaluate(`new Promise(done=>{const list=[],end=performance.now()+4000;let last=performance.now();(function next(now){
+   if(now>last)list.push(now-last);last=now??last;if(performance.now()<end)requestAnimationFrame(next);else{list.sort((a,b)=>a-b);done({count:list.length,p95:list[Math.floor(list.length*.95)]});}})();})`);
+  const drawn=(await page.actors()).length;
+  assert.ok(drawn>=52,String(drawn));
+  assert.ok(frames.p95<34,JSON.stringify(frames));
+  console.log('   50 residents',JSON.stringify(frames));
+ },
+};
+const options={
+ 'fallback art keeps the game running when sheets are missing':{block:['*/assets/blackroot/living/*']},
+ 'a phone in both orientations draws the same life':{mobile:true},
+};
+const names=Object.keys(scenes).filter(name=>!only||only.some(part=>name.includes(part))),queue=[...names];
+let failed=0;
+await Promise.all(Array.from({length:4},async()=>{
+ for(let name;(name=queue.shift());){
+  const page=await open(options[name]);
+  try{await scenes[name](page);assert.deepEqual(page.errors,[]);console.log('PASS '+name);}
+  catch(error){failed++;console.log('FAIL '+name+'\n'+error.message);await page.picture('failed-'+name.split(' ')[0]).catch(()=>{});}
+  await page.close();
+ }
+}));
+socket.close();
+console.log(`${names.length-failed}/${names.length} living tribe scenes passed`);
+process.exitCode=failed?1:0;

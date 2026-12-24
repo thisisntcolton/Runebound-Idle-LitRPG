@@ -233,7 +233,9 @@ try {
    assert.ok(await evaluate(`performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/beyond/buildings/${file}')&&entry.responseStatus===200)`),file);
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/advanced\\/(?:forest-wolf-walk|vfx-web|forgotten-sentinel-special)\\.png$/.test(entry.name))"),false);
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/(rabbit|goblin-scout)-motion\\.png$/.test(entry.name))"),false);
-  assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/')&&entry.name.endsWith('-motion.png')).length"),7);
+  // Drawn movement sheets replaced the still-image survivor proxies.
+  assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/')&&entry.name.endsWith('-motion.png')).length"),0);
+  assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/blackroot/living/')&&entry.name.endsWith('.png')&&entry.responseStatus===200).length"),81);
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/prop-')).length"),8);
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}'))?.version===2`);
   assert.equal(await readSave('save=>save.inventory.wood'), 27);

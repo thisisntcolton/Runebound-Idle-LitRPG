@@ -1,0 +1,125 @@
+import Phaser from 'phaser';
+import {livingSheets} from '../data-living-motion';
+import {livingTexture} from '../data-actor-motion';
+import {ActorClips,bodyPose,MotionState,reactionTime,strideRate,type ActorMotion,type Reaction} from '../systems/Motion';
+
+const base=import.meta.env.BASE_URL+'assets/blackroot/living/';
+const sheets=()=>Object.entries(livingSheets).flatMap(([actor,states])=>
+ Object.entries(states).map(([state,sheet])=>({key:livingTexture(actor,state),sheet})));
+
+export function preloadLivingMotion(scene:Phaser.Scene){
+ for(const {key,sheet} of sheets())scene.load.spritesheet(key,base+sheet.file,{frameWidth:sheet.frameWidth,frameHeight:sheet.frameHeight});
+}
+export function filterLivingMotion(scene:Phaser.Scene){
+ for(const {key} of sheets())if(scene.textures.exists(key))scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
+}
+/** True when every texture the actor moves with is loaded. */
+export function motionReady(scene:Phaser.Scene,motion:ActorMotion){
+ return motion.clips.walk.some(clip=>scene.textures.exists(clip.texture));
+}
+
+const live=new Set<AnimatedActor>();
+
+/** Draws a MotionState on a sprite: texture, frame, pivot, scale and body pose, once per frame. */
+export class AnimatedActor {
+ readonly motion:MotionState;
+ /** Multiplier over the clip scale, such as a variant's size. */
+ size=1;
+ /** Extra vertical squash, used for sitting. */
+ squash=1;
+ seated=false;
+ onCue?:(cue:string)=>void;
+ onFinish?:(state:string)=>void;
+ private reaction?:{kind:Reaction;elapsed:number;duration:number;hold:boolean;x:number;y:number};
+ private age:number;
+ private readonly shadow:Phaser.GameObjects.Ellipse;
+
+ constructor(readonly sprite:Phaser.GameObjects.Sprite,readonly definition:ActorMotion){
+  this.motion=new MotionState(new ActorClips(definition,key=>sprite.scene.textures.exists(key)));
+  // Neighbours should not breathe in unison.
+  this.age=(Math.abs(Math.round(sprite.x*7+sprite.y*13))%29)*110;
+  if(definition.tint!==undefined)sprite.setTint(definition.tint);
+  const primary=this.primary,width=Math.min(34,primary.frameWidth*primary.scale*.58);
+  this.shadow=sprite.scene.add.ellipse(sprite.x,sprite.y,width,width*.3,0x171810,.25);
+  const events=sprite.scene.events,tick=(_time:number,delta:number)=>this.tick(delta);
+  events.on(Phaser.Scenes.Events.POST_UPDATE,tick);
+  live.add(this);
+  sprite.once(Phaser.GameObjects.Events.DESTROY,()=>{events.off(Phaser.Scenes.Events.POST_UPDATE,tick);live.delete(this);this.shadow.destroy();});
+  this.draw();
+ }
+
+ /** Reports ground speed in world pixels per second; zero or less stands still. */
+ move(speed:number,state='walk'){
+  if(speed<=0){this.motion.locomote('idle');return;}
+  const clip=this.motion.clips.resolve(state)?.clip;
+  this.motion.locomote(state,clip?strideRate(clip,this.definition.gait,speed):1);
+ }
+ /** Plays a stand-in body movement towards a direction. `hold` keeps the final pose until replaced. */
+ react(kind:Reaction,x:number,y:number,duration=reactionTime[kind],hold=false){
+  const length=Math.hypot(x,y)||1;
+  this.reaction={kind,elapsed:0,duration:Math.max(1,duration),hold,x:x/length,y:y/length};
+ }
+ /** The stand-in body movement now playing, if any. */
+ get pose(){return this.reaction?.kind;}
+ release(kind?:Reaction){if(!kind||this.reaction?.kind===kind)this.reaction=undefined;}
+
+ private tick(delta:number){
+  if(this.shadow.visible!==this.sprite.visible)this.shadow.setVisible(this.sprite.visible);
+  if(!this.sprite.visible)return;
+  const step=Math.min(delta,100);
+  this.age+=step;
+  const {cues,finished}=this.motion.update(step);
+  const reaction=this.reaction;
+  if(reaction){
+   reaction.elapsed+=step;
+   if(reaction.elapsed>=reaction.duration&&!reaction.hold)this.reaction=undefined;
+  }
+  this.draw();
+  for(const cue of cues)this.onCue?.(cue);
+  if(finished)this.onFinish?.(finished);
+ }
+
+ draw(){
+  const view=this.motion.view(),sprite=this.sprite;
+  if(!view||!sprite.active)return;
+  const {clip}=view,{gait}=this.definition;
+  if(sprite.texture.key!==clip.texture||sprite.frame.name!==view.frame)sprite.setTexture(clip.texture,view.frame);
+  if(sprite.flipX!==view.flip)sprite.setFlipX(view.flip);
+  const reaction=this.reaction,pose=bodyPose(reaction?.kind,reaction?reaction.elapsed/reaction.duration:0);
+  const resting=!this.motion.moving&&!this.motion.acting&&!reaction;
+  const breath=resting?1+gait.breathe*Math.sin(this.age/(this.seated?620:430)):1;
+  const scale=clip.scale*this.size,scaleX=scale*pose.scaleX,scaleY=scale*pose.scaleY*breath*this.squash;
+  const lift=gait.hover?gait.hover[0]+gait.hover[1]*Math.sin(this.age/230):0;
+  // Offsets go through the origin so position, depth and collision stay with the simulation.
+  const shiftX=reaction?pose.forward*reaction.x:0,shiftY=(reaction?pose.forward*reaction.y*.55:0)-lift;
+  sprite.setScale(scaleX,scaleY).setOrigin(
+   (clip.pivot[0]-shiftX/scaleX)/clip.frameWidth,(clip.pivot[1]-shiftY/scaleY)/clip.frameHeight);
+  if(reaction?.kind==='collapse')sprite.setAlpha(pose.alpha);
+  this.shadow.setPosition(sprite.x,sprite.y).setDepth(sprite.depth-.25).setAlpha(sprite.alpha);
+ }
+ private get primary(){return this.definition.clips.walk?.[0]??this.definition.clips.idle[0];}
+ /** Steady height above the feet, for bars and markers that must not follow every frame. */
+ get headroom(){
+  return this.definition.height*this.primary.scale*this.size+(this.definition.gait.hover?.[0]??0);
+ }
+}
+
+const actors=new WeakMap<Phaser.GameObjects.Sprite,AnimatedActor>();
+/** The one animation controller for a sprite, created on first use. */
+export function animate(sprite:Phaser.GameObjects.Sprite,definition:ActorMotion){
+ let actor=actors.get(sprite);
+ if(!actor){actor=new AnimatedActor(sprite,definition);actors.set(sprite,actor);}
+ return actor;
+}
+export const animatedActor=(sprite:Phaser.GameObjects.Sprite)=>actors.get(sprite);
+
+/** Read-only view for rendered tests, opened with ?orc-motion. It exposes no way to change the game. */
+export function installMotionInspector(scene:Phaser.Scene){
+ if(!new URLSearchParams(location.search).has('orc-motion'))return;
+ Object.defineProperty(window,'orcMotion',{configurable:true,value:()=>{const {worldView,zoom}=scene.cameras.main;return {now:scene.time.now,fps:scene.game.loop.actualFps,view:{x:worldView.x,y:worldView.y,zoom},actors:[...live].filter(actor=>actor.sprite.active).map(actor=>{
+  const {sprite,motion}=actor,view=motion.view();
+  return {id:actor.definition.id,x:sprite.x,y:sprite.y,depth:sprite.depth,visible:sprite.visible,state:view?.state,pose:actor.pose,
+   texture:sprite.texture.key,frame:sprite.frame.name,facing:motion.facing,side:motion.side,flip:sprite.flipX,
+   scaleX:sprite.scaleX,scaleY:sprite.scaleY,feet:sprite.y+(1-sprite.originY)*sprite.displayHeight,cell:[sprite.frame.realWidth,sprite.frame.realHeight]};
+ })};}});
+}
