@@ -19,7 +19,9 @@
       <div id="world" role="img" aria-label="Pixel-art roadside with your beer stand and the supplier cart"></div>
       <div class="world-ledger" aria-label="Business inventory">
         <span><i class="art" data-item="items.inventory_utility.gold_coin"></i><strong id="gold">25</strong><small>Gold</small></span>
-        <span><i class="art" data-item="items.containers_supply.sealed_ale_cask"></i><strong id="beer">20</strong><small>Beer</small></span>
+        <span><i class="art" data-item="items.containers_supply.sealed_ale_cask"></i><strong id="ale">20</strong><small>Ale</small></span>
+        <span><i class="art" data-item="items.bakery_snacks.bread_rolls"></i><strong id="rolls">0</strong><small>Rolls</small></span>
+        <span><i class="art" data-item="items.bakery_snacks.pretzel"></i><strong id="pretzel">0</strong><small>Pretzels</small></span>
         <span><i class="art" data-item="items.inventory_utility.reputation"></i><strong id="reputation">0</strong><small>Rep</small></span>
       </div>
       <p id="location" class="world-location">Beer Stand</p>
@@ -32,7 +34,7 @@
       </div>
     </section>
     <aside class="service" aria-label="Counter">
-      <div class="service-heading"><h2>Counter</h2><span id="hours" class="pill">Open</span></div>
+      <div class="service-heading"><h2>Counter</h2><button id="hours" class="pill" type="button" aria-pressed="true">Open</button></div>
       <div class="order">
         <span id="guest-portrait" class="art"></span>
         <div><strong id="order">Waiting for travelers</strong><small id="queue"></small></div>
@@ -45,11 +47,17 @@
       <small class="key-hint">Move: WASD or arrows · Interact: E</small>
       <p id="message" class="message" role="status" aria-live="polite"></p>
     </aside>
+    <section id="panel" class="panel" role="dialog" aria-labelledby="panel-title" tabindex="-1" hidden>
+      <div class="panel-heading"><h2 id="panel-title"></h2><button id="close" type="button" aria-label="Close menu">&#215;</button></div>
+      <div id="panel-content"></div>
+      <p id="panel-message" role="status"></p>
+    </section>
   </main>
   <nav class="toolbar" aria-label="Business menus">
     <button type="button" data-panel="supply"><i class="art" data-item="items.inventory_utility.supply_token"></i>Supplier</button>
     <button type="button" data-panel="build"><i class="art" data-item="items.inventory_utility.hammer"></i>Upgrades</button>
     <button type="button" data-panel="stock"><i class="art" data-item="items.containers_supply.food_crate"></i>Stock</button>
+    <button type="button" data-panel="staff"><i class="art" data-item="items.containers_supply.serving_tray"></i>Staff</button>
     <button type="button" data-panel="books"><i class="art" data-item="items.inventory_utility.ledger"></i>Ledger</button>
     <button type="button" data-panel="settings"><img src="./assets/ale-to-empire/ui/gear.png" alt="">Settings</button>
   </nav>
@@ -63,10 +71,13 @@
     <div class="actions"><button id="start" class="primary" type="button">Open the stand</button><button id="skip" type="button">Skip intro</button></div>
   </div>
 </dialog>
-<dialog id="panel" aria-labelledby="panel-title">
-  <div class="panel-heading"><h2 id="panel-title"></h2><button id="close" type="button" aria-label="Close menu">&#215;</button></div>
-  <div id="panel-content"></div>
-  <p id="panel-message" role="status"></p>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <div class="dialog-body">
+    <h2 id="confirm-title">Start a new game?</h2>
+    <p>This deletes only your From Ale to Empire save, including gold, upgrades, staff and financial history.</p>
+    <p id="confirm-message" role="status"></p>
+    <div class="actions"><button id="keep" type="button">Keep my save</button><button id="confirm-reset" class="danger" type="button">Delete this save</button></div>
+  </div>
 </dialog>
 <script type="module" src="./src/ale/main.ts"></script>
 </body>

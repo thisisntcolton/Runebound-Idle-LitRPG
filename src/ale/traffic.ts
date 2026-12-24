@@ -1,53 +1,87 @@
-import { customers, market } from './catalog.ts';
-import { openNow, owns, patience, queueCapacity, type Order, type Point, type Save } from './business.ts';
-import { facingFor, type Facing } from './facing.ts';
+import { customers, foodIds, market, orderLimit, productIds, type ProductId } from './catalog.ts';
+import { onHand, openNow, owns, patience, queueCapacity, units, type Lines, type Order, type Point, type Save } from './business.ts';
+import { Arrivals } from './arrivals.ts';
+import { entrance, follow, gone, lanes, sights, type Direction, type Traveler } from './road.ts';
+import { halt, steer } from './walk.ts';
 
-const road = 322, exitLane = 350, right = 856, left = -32, lineY = 266;
+const lineY = 266;
 const slots = [415, 471, 527, 583];
-/** Closest a customer may stand to someone still being handed a mug. */
+/** Closest a customer may stand to someone still being handed an order. */
 const elbowRoom = 38;
+/** How far along the road from a place in line a customer starts to cross over to it. */
+const crossing = 46;
+const maxPassersby = 8;
 /** Seconds for each step after a sale. The sale itself is already committed when these begin. */
-export const service = { pay: .24, receive: .3, sip: 1.1 } as const;
-const standing: Point[] = [{ x: 352, y: 266 }, { x: 310, y: 272 }, { x: 368, y: 298 }, { x: 326, y: 304 }];
+export const service = { pay: .5, receive: .5, sip: 1.6 } as const;
+const standing: Point[] = [{ x: 352, y: 264 }, { x: 314, y: 268 }, { x: 370, y: 284 }, { x: 332, y: 284 }];
 const seated: Point[] = [{ x: 462, y: 416 }, { x: 490, y: 416 }, { x: 526, y: 416 }, { x: 554, y: 416 }];
 export const drinkingSpots = (s: Pick<Save, 'upgrades'>) => owns(s, 'seating') ? [...seated, ...standing] : standing;
-type Move = 'road' | 'joining' | 'queue' | 'serving' | 'stepping' | 'drinking' | 'exit-lane' | 'leaving';
-export type Guest = {
-  key: number; orderId: number; kind: number; point: Point; mode: Move;
-  shopping: boolean; quantity: 1 | 2; waited: number; limit: number; reaction?: 'happy' | 'delighted' | 'angry';
+type Move = 'road' | 'visiting' | 'looking' | 'joining' | 'queue' | 'serving' | 'stepping' | 'drinking' | 'leaving';
+export type Guest = Traveler & {
+  key: number; role: 'passerby' | 'customer'; kind: number; mode: Move;
+  /** Difference from the drawn height in whole art pixels. */
+  build: number;
+  orderId: number; lines: Lines; waited: number; limit: number; reaction?: 'happy' | 'delighted' | 'angry';
   /** Seconds in the current mode, and seconds this customer's order has been open at the counter. */
-  clock: number; ready: number;
-  facing: Facing; moving: boolean; stride: number; spot?: Point;
+  clock: number; ready: number; spot?: Point; sight?: typeof sights[number];
 };
 function enter(guest: Guest, mode: Move) { guest.mode = mode; guest.clock = 0; }
-function move(position: Point, target: Point, speed: number, seconds: number) {
-  const distance = Math.hypot(target.x - position.x, target.y - position.y), step = speed * seconds;
-  if (distance <= step) { Object.assign(position, target); return true; }
-  position.x += (target.x - position.x) * step / distance;
-  position.y += (target.y - position.y) * step / distance;
-  return false;
-}
+
+/** Something the business should know about. The books are kept elsewhere. */
+export type TrafficEvent = { type: 'soldout' | 'impatient' | 'full'; kind: number } | { type: 'short'; kind: number; product: ProductId; units: number };
 
 export class Traffic {
   guests: Guest[] = [];
+  events: TrafficEvent[] = [];
+  /** Orders somebody is already preparing. Those customers see it and stay. */
+  readonly claimed = new Set<number>();
   private line: Guest[] = [];
   private nextGuest = 0;
   private nextOrder: number;
-  private untilSpawn = .35;
-  private first = true;
-  constructor(lastOrder: number, random: () => number = Math.random) { this.nextOrder = lastOrder; this.random = random; }
+  private untilPasserby = 0;
+  private arrivals: Arrivals | undefined;
   private random: () => number;
+  constructor(lastOrder: number, random: () => number = Math.random) { this.nextOrder = lastOrder; this.random = random; }
 
-  /** Customers enjoying a finished sale do not keep new travelers off the road. */
-  get travelers() { return this.guests.filter(guest => guest.mode !== 'stepping' && guest.mode !== 'drinking').length; }
+  get passersby() { return this.guests.filter(guest => guest.role === 'passerby').length; }
   get waiting() { return this.line.length; }
   get head() { return this.line[0]; }
 
   order(): Order | undefined {
     const guest = this.head;
     if (guest?.mode !== 'queue' || Math.hypot(guest.point.x - slots[0]!, guest.point.y - lineY) > 2) return;
-    return { id: guest.orderId, quantity: guest.quantity, satisfaction: Math.max(0, 1 - guest.waited / guest.limit),
-      tips: customers[guest.kind]!.tip };
+    return { id: guest.orderId, lines: guest.lines, satisfaction: Math.max(0, 1 - guest.waited / guest.limit), tips: customers[guest.kind]!.tip };
+  }
+
+  /** Accepted orders of everyone who has reached their place in line, first come first. */
+  orders(): { id: number; lines: Lines; kind: number }[] {
+    return this.line.filter(guest => guest.mode === 'queue').map(guest => ({ id: guest.orderId, lines: guest.lines, kind: guest.kind }));
+  }
+
+  /** Units promised to people in line. An accepted order can therefore always be filled. */
+  private promised(id: ProductId) { return this.line.reduce((sum, guest) => sum + (guest.lines[id] ?? 0), 0); }
+
+  /** What this visitor asks for, limited to what is on the menu and on hand. */
+  private choose(guest: Guest, s: Save, first: boolean): Lines {
+    const { likes, second } = customers[guest.kind]!, lines: Lines = {};
+    const free = (id: ProductId) => s.menu[id] ? Math.max(0, onHand(s, id) - this.promised(id)) : 0;
+    const ask = (id: ProductId, count: number) => {
+      const got = Math.min(count, orderLimit, free(id));
+      if (got) lines[id] = got;
+      if (s.menu[id] && got < count) this.events.push({ type: 'short', kind: guest.kind, product: id, units: count - got });
+    };
+    if (first) ask('ale', 1);
+    else {
+      const wanted = productIds.filter(id => this.random() < likes[id]);
+      if (!wanted.length) wanted.push('ale');
+      for (const id of wanted) ask(id, 1 + Number(this.random() < (foodIds.includes(id) ? .15 : second)));
+    }
+    // Half of those who cannot have their first choice settle for something else.
+    if (!units(lines) && this.random() < .5) {
+      const other = productIds.filter(free).sort((a, b) => likes[b] - likes[a])[0];
+      if (other) lines[other] = 1;
+    }
+    return lines;
   }
 
   complete(id: number) {
@@ -56,97 +90,159 @@ export class Traffic {
     guest.reaction = current.satisfaction >= .72 ? 'delighted' : 'happy';
     this.line.shift();
     guest.ready = 0;
+    halt(guest);
+    guest.facing = 'north';
     enter(guest, 'serving');
   }
 
-  private spawn(open: boolean, s: Save) {
-    const first = this.first && open;
-    const kind = first ? 0 : Math.min(customers.length - 1, Math.floor(this.random() * customers.length));
-    const spec = customers[kind]!;
-    const chance = Math.min(.97, .68 + Math.min(.16, s.reputation * .012) + (s.upgrades.includes('signs') ? .14 : 0) + (s.stage === 'tiki' ? .08 : 0));
-    const shopping = open && (first || this.random() < chance);
-    if (first) this.first = false;
-    this.guests.push({ key: ++this.nextGuest, orderId: 0, kind, point: { x: first ? 541 : right, y: road },
-      mode: 'road', shopping, quantity: first || this.random() >= spec.second ? 1 : 2,
-      waited: 0, limit: spec.patience + patience(s), clock: 0, ready: 0, facing: 'west', moving: false, stride: 0 });
+  /** Prefers someone who is not on the road already, so doubles rarely meet. */
+  private face() {
+    const all = customers.map((_, kind) => kind), absent = all.filter(kind => !this.guests.some(guest => guest.kind === kind));
+    const pool = absent.length ? absent : all;
+    return pool[Math.min(pool.length - 1, Math.floor(this.random() * pool.length))]!;
   }
 
-  update(seconds: number, s: Save) {
+  private person(role: Guest['role'], kind = this.face()): Guest {
+    const direction: Direction = this.random() < .5 ? -1 : 1, lane = lanes[direction][Number(this.random() < .5)]!;
+    return { key: ++this.nextGuest, role, kind, mode: 'road', direction, lane: lane + Math.round(this.random() * 6 - 3),
+      pace: (role === 'customer' ? 74 : 58) + this.random() * (role === 'customer' ? 18 : 40), build: Math.round(this.random() * 6 - 3),
+      point: { x: entrance(direction), y: lane }, velocity: { x: 0, y: 0 }, facing: direction < 0 ? 'west' : 'east', moving: false, stride: 0,
+      orderId: 0, lines: {}, waited: 0, limit: 0, clock: 0, ready: 0 };
+  }
+
+  private passerby(x?: number) {
+    const guest = this.person('passerby');
+    if (x !== undefined) guest.point.x = x;
+    guest.velocity.x = guest.pace * guest.direction;
+    if (this.random() < .3) guest.sight = sights[Math.floor(this.random() * sights.length)];
+    // Never step out on top of someone.
+    if (this.guests.some(o => Math.abs(o.point.x - guest.point.x) < 44 && Math.abs(o.lane - guest.lane) < 9)) return;
+    this.guests.push(guest);
+  }
+
+  private customer(s: Save, first: boolean) {
+    const guest = this.person('customer', first ? 0 : undefined), spec = customers[guest.kind]!;
+    if (first) { guest.direction = -1; guest.lane = lanes[-1][0]!; guest.point = { x: 690, y: guest.lane }; guest.facing = 'west'; }
+    guest.velocity.x = guest.pace * guest.direction;
+    guest.limit = spec.patience + patience(s);
+    this.guests.push(guest);
+  }
+
+  update(seconds: number, s: Save, keeper?: Point) {
     const dt = Math.min(.1, seconds), open = openNow(s);
     if (dt <= 0) return;
-    this.untilSpawn -= dt;
-    if (this.untilSpawn <= 0 && this.travelers < 11) {
-      this.spawn(open, s);
-      const base = !open ? 5.3 : s.time < market.afternoon ? 2.65 : s.time < market.evening ? 1.85 : 2.35;
-      this.untilSpawn = Math.max(1.45, base - Math.min(.45, s.reputation * .024)) + this.random() * .55;
+    if (!this.arrivals) {
+      // The road is already in use when the scene opens. A brand-new stand gets its first visitor at once.
+      const first = s.lifetime.served === 0;
+      this.arrivals = new Arrivals(this.random, 5 + this.random() * 7);
+      for (const x of [60, 330, 560, 800]) this.passerby(x + this.random() * 60);
+      if (first && open) this.customer(s, true);
     }
+    this.untilPasserby -= dt;
+    if (this.untilPasserby <= 0) {
+      if (this.passersby < maxPassersby) this.passerby();
+      this.untilPasserby = (s.time < market.closing ? 2.4 : 6) + this.random() * 4;
+    }
+    // The clock only runs while trading, and nobody sets out for a line that has no room.
+    if (open && this.arrivals.update(dt, s)) {
+      const bound = this.guests.filter(guest => guest.role === 'customer' && guest.mode === 'road').length;
+      if (this.line.length + bound < queueCapacity(s)) this.customer(s, false);
+    }
+    const crowd = keeper ? [...this.guests, { point: keeper, velocity: { x: 0, y: 0 }, facing: 'south', moving: false, stride: 0 } as const] : this.guests;
     const atCounter = this.guests.find(guest => guest.mode === 'serving');
     const ordering = this.order()?.id;
     for (const guest of this.guests) {
-      const { x, y } = guest.point, mode = guest.mode;
+      const mode = guest.mode;
       switch (guest.mode) {
-        case 'road': {
-          const tail = slots[this.line.length];
-          if (open && guest.shopping && tail !== undefined && this.line.length < queueCapacity(s) &&
-            guest.point.x >= tail - 2 && guest.point.x - 91 * dt <= tail) {
-            guest.orderId = ++this.nextOrder;
-            enter(guest, 'joining');
-            this.line.push(guest);
-          } else guest.point.x -= 91 * dt;
+        case 'road':
+        case 'leaving': {
+          const way = follow(guest, crowd as Guest[]), dir = guest.direction;
+          const ahead = (x: number) => (x - guest.point.x) * dir;
+          if (guest.mode === 'road' && guest.role === 'customer') {
+            const tail = slots[this.line.length];
+            if (!open || tail === undefined || this.line.length >= queueCapacity(s) || ahead(tail) < -crossing) {
+              if (open) this.events.push({ type: 'full', kind: guest.kind });
+              guest.role = 'passerby';
+              break;
+            }
+            if (ahead(tail) <= crossing) {
+              guest.lines = this.choose(guest, s, s.lifetime.served === 0 && this.nextOrder === s.lastOrder);
+              if (!units(guest.lines)) {
+                this.events.push({ type: 'soldout', kind: guest.kind });
+                guest.reaction = 'angry';
+                guest.role = 'passerby';
+                enter(guest, 'road');
+                break;
+              }
+              guest.orderId = ++this.nextOrder;
+              this.line.push(guest);
+              enter(guest, 'joining');
+              steer(guest, { x: tail, y: lineY }, guest.pace, dt);
+              break;
+            }
+          }
+          const sight = guest.sight;
+          if (sight && guest.mode === 'road' && ahead(sight.x) > 0 && ahead(sight.x) < 60) {
+            guest.sight = undefined;
+            if (!this.guests.some(other => other.spot === sight)) { guest.spot = sight; guest.sight = sight; enter(guest, 'visiting'); }
+          }
+          // Aiming well ahead turns a change of lane into a gentle drift.
+          steer(guest, { x: guest.point.x + 46 * dir, y: way.y }, way.speed, dt, true);
           break;
         }
+        case 'visiting':
+          if (steer(guest, guest.spot!, guest.pace, dt)) { guest.facing = guest.sight!.facing; enter(guest, 'looking'); }
+          break;
+        case 'looking':
+          halt(guest);
+          if (guest.clock > 2 + guest.key % 4) { guest.spot = guest.sight = undefined; enter(guest, 'road'); }
+          break;
         case 'joining':
         case 'queue': {
           const slot = slots[this.line.indexOf(guest)];
           if (slot === undefined) break;
           if (guest.mode === 'queue') guest.waited += dt;
-          if (!open || guest.waited >= guest.limit) {
-            guest.reaction = open ? 'angry' : undefined;
+          // Closing only stops new customers. Everyone already in line may still be served.
+          if (guest.waited >= guest.limit && !this.claimed.has(guest.orderId)) {
+            guest.reaction = 'angry';
+            this.events.push({ type: 'impatient', kind: guest.kind });
             this.line.splice(this.line.indexOf(guest), 1);
-            guest.ready = 0;
-            enter(guest, 'exit-lane');
-          } else {
-            const gap = Math.hypot(guest.point.x - slot, guest.point.y - lineY);
-            // Advance vertically before closing gaps; a new order becomes actionable only at its station.
-            const station = atCounter ? Math.max(slot, atCounter.point.x + elbowRoom) : slot;
-            const target = guest.mode === 'joining' && guest.point.y > lineY ? { x: guest.point.x, y: lineY } : { x: station, y: lineY };
-            if (move(guest.point, target, 102, dt) && gap <= 12 && guest.mode === 'joining') enter(guest, 'queue');
-            if (guest.orderId === ordering) guest.ready += dt;
+            this.leave(guest);
+            break;
           }
+          const station = atCounter ? Math.max(slot, atCounter.point.x + elbowRoom) : slot;
+          if (steer(guest, { x: station, y: lineY }, guest.pace + 8, dt)) {
+            if (guest.mode === 'joining') enter(guest, 'queue');
+            guest.facing = guest === this.head ? 'north' : 'west';
+          }
+          if (guest.orderId === ordering) guest.ready += dt;
           break;
         }
         case 'serving':
+          halt(guest);
           if (guest.clock >= service.pay + service.receive) {
             guest.spot = drinkingSpots(s).find(spot => !this.guests.some(other => other !== guest && other.spot === spot));
-            enter(guest, guest.spot ? 'stepping' : 'exit-lane');
+            if (guest.spot) enter(guest, 'stepping'); else this.leave(guest);
           }
           break;
         case 'stepping':
-          if (move(guest.point, guest.spot!, 107, dt)) enter(guest, 'drinking');
+          if (steer(guest, guest.spot!, guest.pace, dt)) { guest.facing = 'south'; enter(guest, 'drinking'); }
           break;
         case 'drinking':
-          if (guest.clock >= service.sip * (guest.quantity + 1)) {
-            guest.spot = undefined;
-            enter(guest, 'exit-lane');
-          }
+          halt(guest);
+          if (guest.clock >= service.sip * (units(guest.lines) + 1)) { guest.spot = undefined; this.leave(guest); }
           break;
-        case 'exit-lane':
-          if (move(guest.point, { x: guest.point.x, y: exitLane }, 107, dt)) enter(guest, 'leaving');
-          break;
-        case 'leaving': guest.point.x -= 108 * dt; break;
       }
-      const dx = guest.point.x - x, dy = guest.point.y - y;
-      const distance = Math.hypot(dx, dy);
       if (guest.mode === mode) guest.clock += dt;
-      // Turning from the road into the line takes one step without distance; keep the stride going through it.
-      else if (guest.mode === 'joining' && !distance) continue;
-      guest.moving = distance > .01;
-      guest.stride = guest.moving ? guest.stride + distance : 0;
-      if (guest.moving) guest.facing = facingFor(dx, dy, guest.facing);
-      else if (guest.mode === 'drinking') guest.facing = 'south';
-      else if (guest.mode === 'serving' || guest === this.head) guest.facing = 'north';
-      else if (guest.mode === 'queue') guest.facing = 'west';
     }
-    this.guests = this.guests.filter(guest => guest.point.x >= left);
+    this.guests = this.guests.filter(guest => !gone(guest.point.x));
+  }
+
+  /** Heads off either way, whichever direction the visitor came from. */
+  private leave(guest: Guest) {
+    guest.direction = this.random() < .5 ? -1 : 1;
+    guest.lane = lanes[guest.direction][Number(this.random() < .5)]!;
+    guest.ready = 0;
+    enter(guest, 'leaving');
   }
 }

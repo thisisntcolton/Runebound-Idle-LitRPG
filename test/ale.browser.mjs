@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
+import {fastClock} from './ale-clock.mjs';
+import {reconcile} from './ale-player.mjs';
+
 
 const chrome = process.env.ALE_CHROME ?? 'http://127.0.0.1:9342';
 const origin = process.env.ALE_URL ?? 'http://127.0.0.1:4196';
@@ -27,6 +30,48 @@ function send(method,params={},sessionId){
     requests.set(id,{resolve,reject,timeout});
     ws.send(JSON.stringify({id,method,params,sessionId}));
   });
+}
+/** Runs in the page: serves, collects, walks to the cart, restocks and buys the counter and the Tiki Bar. */
+function owner(){
+  const log=window.ownerLog={presses:0,highestQueue:0,seconds:0},q=x=>document.querySelector(x),start=performance.now();
+  const first=JSON.parse(localStorage.getItem('idle-realms:ale-to-empire:v1')).lifetime.served;
+  const keys={},key=(code,on)=>{if(Boolean(keys[code])===on)return;keys[code]=on;window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code}))};
+  const free=()=>['KeyW','KeyA','KeyS','KeyD'].forEach(code=>key(code,false));
+  let route=null,ready=0,legStart=0;
+  const press=selector=>{const b=q(selector);if(!b||b.disabled)return false;b.click();return true};
+  const step=()=>{
+    if(log.stop)return free();
+    requestAnimationFrame(step);
+    const now=performance.now(),s=JSON.parse(localStorage.getItem('idle-realms:ale-to-empire:v1')),{position}=aleDebug();
+    log.seconds=(now-start)/1000;log.served=s.lifetime.served-first;
+    log.highestQueue=Math.max(log.highestQueue,aleDebug().guests.filter(g=>g.mode==='queue').length);
+    if(s.stage==='tiki')return free();
+    if(now<ready)return;
+    if(route){
+      if(now-legStart>15000){log.failed='stuck at '+JSON.stringify(position)+' '+JSON.stringify(route);return}
+      const goal=route[0];
+      if(goal==='trade'){
+        free();
+        if(q('#panel').hidden){q('#interact').click();ready=now+400;return}
+        for(const [id,least] of [['ale',12],['pretzel',3],['rolls',3]])if(s.stock[id].units<=least&&JSON.parse(localStorage.getItem('idle-realms:ale-to-empire:v1')).gold>=(id==='ale'?15:8))press('[data-command="buy:'+id+'"]');
+        q('#close').click();route.shift();legStart=now;ready=now+400;return;
+      }
+      if(!q('#panel').hidden){free();q('#close').click();return}
+      const [axis,to]=goal,off=to-position[axis],[less,more]=axis==='x'?['KeyA','KeyD']:['KeyW','KeyS'];
+      if(Math.abs(off)<4){free();route.shift();legStart=now;if(!route.length)route=null;return}
+      key(off<0?more:less,false);key(off<0?less:more,true);
+      return;
+    }
+    ready=now+1000;
+    if(!q('#panel').hidden){q('#close').click();return}
+    const text=q('#interact').disabled?'':q('#interact').textContent;
+    if(/^(Serve|Collect)/.test(text)){log.presses++;q('#interact').click();return}
+    const buy=!s.upgrades.includes('counter')&&s.gold>=14&&s.reputation>=1?'upgrade:counter':s.gold>=85&&s.reputation>=20?'tiki':'';
+    if(buy){q('[data-panel=build]').click();press('[data-command="'+buy+'"]');q('#close').click();return}
+    const waiting=aleDebug().guests.some(g=>g.mode==='queue'),low=s.stock.ale.units<=6&&s.gold>=15,snack=s.gold>=20&&(s.stock.rolls.units===0||s.stock.pretzel.units===0);
+    if(!waiting&&(low||snack)){route=[['x',292],['y',350],'trade',['y',197],['x',400]];legStart=now}
+  };
+  requestAnimationFrame(step);
 }
 const {browserContextId}=await send('Target.createBrowserContext');
 try{
@@ -60,16 +105,18 @@ try{
     const {data}=await cdp('Page.captureScreenshot',{format:'png'});
     await writeFile(directory+'/'+name+'.png',Buffer.from(data,'base64'));
   };
-  async function hold(letter,ms){
+  // A walk ends where it should, however busy the machine is.
+  async function hold(letter,until){
     const input={key:letter.toLowerCase(),code:'Key'+letter,windowsVirtualKeyCode:letter.charCodeAt(0)};
     await cdp('Input.dispatchKeyEvent',{type:'keyDown',...input});
-    if(ms)await delay(ms);
+    if(typeof until==='string')await evalPage(`new Promise((done,fail)=>{const end=performance.now()+15000;(function look(){const {x,y}=aleDebug().position;if(${until})done();else if(performance.now()>end)fail(new Error('stuck at '+x+','+y));else requestAnimationFrame(look)})()})`);
+    else if(until)await delay(until);
     await cdp('Input.dispatchKeyEvent',{type:'keyUp',...input});
   }
   const read=()=>evalPage(stored);
   const action=()=>evalPage('(()=>{const b=document.querySelector("#interact");return b.disabled?"":b.textContent})()');
   const at=prefix=>wait(`!document.querySelector("#interact").disabled&&document.querySelector("#interact").textContent.startsWith(${JSON.stringify(prefix)})`);
-  const close=async()=>{await click('#close');await wait('!document.querySelector("#panel").open');};
+  const close=async()=>{await click('#close');await wait('document.querySelector("#panel").hidden');};
   const desktop=()=>cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await desktop();
   await go('/index.html');
@@ -79,11 +126,12 @@ try{
   await click('.game-card a[href="./ale-to-empire.html"]');
   await wait('document.querySelector("#intro")?.open');
   await screenshot('opening');
+  // Same untouched save, now with the read-only position report.
+  await go('/ale-to-empire.html?ale-debug');
+  await wait('window.aleDebug&&document.querySelector("#loading").hidden&&document.querySelector("#intro").open');
   await click('#skip');
   assert.equal((await read()).gold,25);
-  await hold('D',650);
-  await at('Pour');
-  await hold('E',35);
+  await hold('D','x>=390');
   await at('Serve');
   await screenshot('first-order-desktop');
   await hold('E',35);
@@ -94,71 +142,50 @@ try{
   await hold('E',35);
   await wait(`${stored}.till===0&&${stored}.lifetime.served===1`);
   assert.equal((await read()).gold,25+receipt.till);
-  console.log('PASS hub launch, opening, walking, pour, serve and collect through ordinary controls');
+  console.log('PASS hub launch, opening, walking, one press to serve and one to collect through ordinary controls');
 
-  async function supply(){
-    await hold('A',795);await hold('S',1190);
-    await at('Trade');
-    await hold('E',35);
-    await wait('document.querySelector("#panel").open');
-    const before=await read();
-    await click('[data-command=buy]');
-    const after=await read();
-    assert.equal(after.gold,before.gold-15);
-    assert.equal(after.beer,before.beer+20);
-    await close();
-    await hold('W',1190);await hold('D',795);
-    await wait('!/Approach|Step/.test(document.querySelector("#interact").textContent)');
-  }
-  await supply();
-  assert.equal((await read()).tutorial,5);
-  await wait('Number(document.querySelector("#queue").textContent.match(/^([0-9]+) in line$/)?.[1]??0)>=2',26000);
-  const until=Date.now()+280000;
-  let upgraded=false, highestQueue=0, iterations=0;
-  while(Date.now()<until){
-    iterations++;
-    const s=await read();
-    highestQueue=Math.max(highestQueue,await evalPage('Number(document.querySelector("#queue").textContent.match(/^([0-9]+) in line$/)?.[1]??0)'));
-    if(!upgraded&&s.gold>=14&&s.reputation>=1){
-      await click('[data-panel=build]');
-      await click('[data-command="upgrade:counter"]');
-      assert.ok((await read()).upgrades.includes('counter'));
-      upgraded=true;
-      await close();
-      console.log('PASS counter upgrade after normal first trade and restock');
-    }
-    if(upgraded&&s.gold>=85&&s.reputation>=20){
-      await click('[data-panel=build]');
-      await click('[data-command=tiki]');
-      assert.equal((await read()).stage,'tiki');
-      await close();
-      break;
-    }
-    const text=await action();
-    if(/^(Pour|Serve|Collect)/.test(text)){
-      await click('#interact');
-      await delay(text.startsWith('Pour')?740:130);
-    }else if(s.beer===0&&s.gold>=15){
-      await supply();
-    }else if(await evalPage('document.querySelector("#panel").open')){
-      await close();
-    }else await delay(160);
-  }
+  await hold('A','x<=294');await hold('S','y>=345');
+  await at('Trade');
+  await hold('E',35);
+  await wait('!document.querySelector("#panel").hidden');
+  const before=await read();
+  await click('[data-command="buy:ale"]');
+  const after=await read();
+  assert.equal(after.gold,before.gold-15);
+  assert.equal(after.stock.ale.units,before.stock.ale.units+20);
+  await close();
+  await hold('W','y<=200');await hold('D','x>=390');
+  await wait('!/Approach|Step/.test(document.querySelector("#interact").textContent)');
+  assert.deepEqual(reconcile(await read()),{cash:0,stock:0});
+  console.log('PASS restock trip on foot at normal speed');
+
+  // The same game, continued from that save on a faster clock, played by an owner who uses the page's own keys and buttons.
+  const speed=12;
+  const {identifier}=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:fastClock(speed)});
+  await cdp('Page.reload');
+  await wait('window.aleDebug&&document.querySelector("#loading").hidden');
+  await evalPage(`(${owner})()`);
+  const started=Date.now();
+  await wait(`window.ownerLog.failed||${stored}.stage==='tiki'`,200000);
+  const played=await evalPage('window.ownerLog');
+  assert.equal(played.failed,undefined);
+  const {highestQueue}=played;
   const tiki=await read();
   assert.equal(tiki.stage,'tiki','normal play did not reach the Tiki Bar');
-  assert.ok(highestQueue>=2,'expected at least two queued customers');
-  assert.equal(tiki.lifetime.revenue/100,tiki.gold+tiki.till-25+15*Math.round((tiki.beer+tiki.mugs.length+(tiki.lifetime.goods/75)-20)/20)+99);
-  await wait('document.querySelector("#location").textContent==="Tiki Bar"');
-  await screenshot('tiki-desktop');
-  await click('[data-panel=books]');
-  await wait('document.querySelector("#panel-content").innerText.includes("Net profit")');
-  await screenshot('ledger-desktop');
-  await close();
+  assert.ok(highestQueue<=4,'queue of '+highestQueue);
+  assert.ok(tiki.stock.rolls.value>=0&&tiki.lifetime.purchases>1500);
+  assert.deepEqual(reconcile(tiki),{cash:0,stock:0});
+  await evalPage('ownerLog.stop=true');
+  await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier});
   await cdp('Page.reload');
   await wait('document.querySelector("#location")?.textContent==="Tiki Bar"');
-  assert.deepEqual((await read()).lifetime,tiki.lifetime);
-  assert.equal((await read()).gold,tiki.gold);
-  console.log('PASS natural Tiki Bar purchase, queues, financial reconciliation and reload',JSON.stringify({iterations,highestQueue,day:tiki.day,served:tiki.lifetime.served,revenue:tiki.lifetime.revenue,expenses:tiki.lifetime.expenses}));
+  const resumed=await read();
+  assert.deepEqual(reconcile(resumed),{cash:0,stock:0});
+  await screenshot('tiki-desktop');
+  await click('[data-panel=books]');
+  await wait('document.querySelector("#panel-content").innerText.includes("Operating profit")');
+  await close();
+  console.log('PASS natural Tiki Bar purchase, financial reconciliation and reload',JSON.stringify({gameMinutes:+(played.seconds/60).toFixed(1),realSeconds:Math.round((Date.now()-started)/1000),pressesPerOrder:+(played.presses/played.served).toFixed(2),highestQueue,day:tiki.day,served:tiki.lifetime.served}));
 
   await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
   for(const [width,height] of [[390,844],[844,390],[768,1024]]){
@@ -189,14 +216,14 @@ try{
   await evalPage(`(()=>{const s=${stored};s.time=179.8;localStorage.setItem('idle-realms:ale-to-empire:v1',JSON.stringify(s));
     localStorage.setItem('orc-village-v1','g6-reset-isolation-fixture')})()`);
   await go('/ale-to-empire.html');
-  await wait('document.querySelector("#panel")?.open && document.querySelector("#panel-title").textContent==="End of day"');
-  assert.equal((await read()).history.length,tiki.history.length+1);
-  assert.ok((await read()).day>tiki.day);
+  await wait('document.querySelector("#panel")?.hidden===false && document.querySelector("#panel-title").textContent==="End of day"');
+  assert.equal((await read()).history.length,resumed.history.length+1);
+  assert.ok((await read()).day>resumed.day);
   await close();
   await click('[data-panel=settings]');await click('[data-command=reset]');
   assert.equal((await read()).stage,'tiki');
-  await click('[data-command=keep]');await close();
-  await click('[data-panel=settings]');await click('[data-command=reset]');await click('[data-command=confirm-reset]');
+  await click('#keep');await close();
+  await click('[data-panel=settings]');await click('[data-command=reset]');await click('#confirm-reset');
   await wait('document.querySelector("#intro")?.open');
   assert.equal(await read(),null);
   assert.equal(await evalPage("localStorage.getItem('orc-village-v1')"),'g6-reset-isolation-fixture');

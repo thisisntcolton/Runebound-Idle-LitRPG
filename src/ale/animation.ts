@@ -1,7 +1,8 @@
 import { characters, characterId, merchant, type Clip } from './art/registry.ts';
-import { customers } from './catalog.ts';
-import type { Point } from './business.ts';
+import { customers, foodIds, productIds, type ProductId } from './catalog.ts';
+import type { Lines, Point } from './business.ts';
 import { facingFor, type Facing } from './facing.ts';
+import type { Bartender } from './staff.ts';
 import { service, type Guest } from './traffic.ts';
 
 export type Pose = { clip: string; frame: number };
@@ -19,8 +20,8 @@ export function frameAt(clip: Clip, elapsedMs: number, fit?: number) {
 }
 const length = (clip: Clip) => clip.durations.reduce((sum, ms) => sum + ms, 0);
 
-/** Pixels per second at which the drawn walk cycles were timed. */
-const pace = { merchant: 138, customer: 96 };
+/** Ground covered per second of the drawn walk cycle, matched to the length of the drawn steps so feet do not slide. */
+const pace = { merchant: 104, customer: 80 };
 
 /** Milliseconds at rest behind the counter before he turns back to his customers. */
 const greetAfter = 350;
@@ -35,7 +36,11 @@ export class MerchantAnimator {
   private rest = 0;
   private served: number | undefined;
 
-  serve() { this.served = 0; this.facing = 'south'; }
+  /** The drawn gesture hands over a mug. An order of food alone starts at the open hand instead. */
+  serve(mug = true) {
+    this.served = mug ? 0 : merchant.clips['serve-south']!.durations.slice(0, merchant.releaseFrame).reduce((sum, ms) => sum + ms, 0);
+    this.facing = 'south';
+  }
 
   update({ seconds, moved, pour, toTap, greet, still }: MerchantInput): Pose {
     const distance = Math.hypot(moved.x, moved.y), clips = merchant.clips;
@@ -71,6 +76,26 @@ export class MerchantAnimator {
   }
 }
 
+/** The bartender shares the merchant's drawn actions, recoloured. */
+export function staffPose(b: Bartender, still = false): Pose {
+  const pose = (action: string, elapsed: number, fit?: number): Pose => {
+    const clip = action + '-' + b.facing;
+    return { clip, frame: frameAt(merchant.clips[clip]!, elapsed, fit) };
+  };
+  if (b.moving) return pose('walk', b.stride / pace.merchant * 1000);
+  if (b.duty === 'serving') return pose('serve', b.clock * 1000);
+  if (b.duty === 'preparing' && b.task?.product === 'ale') return pose('pour', b.task.elapsed * 1000, b.task.length * 1000);
+  return pose('idle', still ? 0 : b.clock * 1000);
+}
+
+/** What a customer is enjoying right now: one unit after another, drinks first. */
+export function enjoying(guest: Guest): { product: ProductId; bite: number } {
+  const all = productIds.flatMap(id => Array.from({ length: guest.lines[id] ?? 0 }, () => id));
+  const turn = Math.min(all.length - 1, Math.floor(guest.clock / service.sip));
+  return { product: all[Math.max(0, turn)] ?? 'ale', bite: guest.clock % service.sip / service.sip };
+}
+export const hasDrink = (lines: Lines) => Boolean(lines.ale);
+
 /** Seconds between repeats of the ordering gesture while the head customer waits. */
 const orderEvery = 6;
 
@@ -82,9 +107,13 @@ export function guestPose(guest: Guest, still = false): Pose {
   };
   if (guest.moving) return pose('walk', guest.stride / pace.customer * 1000);
   if (guest.mode === 'serving') return guest.clock < service.pay
-    ? pose('pay', guest.clock * 1000, service.pay * 1000) : pose('receive', (guest.clock - service.pay) * 1000, service.receive * 1000);
+    ? pose('pay', guest.clock * 1000, service.pay * 1000)
+    // The receiving pose holds a mug. For food alone the open hand of the ordering pose fits.
+    : hasDrink(guest.lines) ? pose('receive', (guest.clock - service.pay) * 1000, service.receive * 1000) : pose('order', 200);
   // About to step aside: keep holding the mug.
-  if (guest.mode === 'stepping') return pose('receive', Infinity);
+  if (guest.mode === 'stepping') return hasDrink(guest.lines) ? pose('receive', Infinity) : pose('order', 200);
+  // There is no drawn eating pose: the open hand holds the food, and the still pose is the bite.
+  if (guest.mode === 'drinking' && enjoying(guest).product !== 'ale') return enjoying(guest).bite < .5 ? pose('order', 200) : pose('idle', 0);
   if (guest.mode === 'drinking') return pose('drink', guest.clock * 1000 % (service.sip * 1000), service.sip * 1000);
   if (guest.ready > 0) {
     const since = guest.ready % orderEvery * 1000;
@@ -93,8 +122,13 @@ export function guestPose(guest: Guest, still = false): Pose {
   return pose('idle', still ? 0 : guest.clock * 1000 + guest.key * 317);
 }
 
-/** Where a carried mug sits relative to the feet; undefined when the body hides it. */
-export function carriedMug(guest: Guest): Point | undefined {
+/** Something held, relative to the feet; undefined when the body hides it or the pose already draws it. */
+export function carried(guest: Guest): (Point & { product: ProductId }) | undefined {
+  if (guest.mode === 'drinking') {
+    const { product, bite } = enjoying(guest);
+    return product === 'ale' ? undefined : bite < .5 ? { product, x: -16, y: -21 } : { product, x: -1, y: -31 };
+  }
   if (guest.mode !== 'stepping' || guest.facing === 'north') return;
-  return { x: guest.facing === 'west' ? -13 : guest.facing === 'east' ? 13 : 9, y: -16 };
+  const product = hasDrink(guest.lines) ? 'ale' : foodIds.find(id => guest.lines[id]) ?? 'ale';
+  return { product, x: guest.facing === 'west' ? -13 : guest.facing === 'east' ? 13 : 9, y: -16 };
 }

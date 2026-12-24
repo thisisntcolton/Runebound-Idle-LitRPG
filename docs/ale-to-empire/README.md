@@ -1,8 +1,8 @@
 # From Ale to Empire
 
-**Current version: v0.2, Living Establishment.** It animates the merchant and customers, builds both stages from modules and shows stock in the world. Read the [integration report](./INTEGRATION-REPORT-V02.md) for what changed and the [audit and plan](./AUDIT-AND-PLAN-V02.md) for why. Economy, progression and saves are unchanged from v0.1, which the rest of this page describes. Where the two differ on presentation, the report is current.
+**Current version: v0.3, The Business of Brewing.** One press takes an order; ale, bread rolls and pretzels are on the menu; a bartender can be hired; the ledger separates profit from investment. Read the [v0.3 report](./BUSINESS-REPORT-V03.md) for rules, measurements and open decisions. The [v0.2 report](./INTEGRATION-REPORT-V02.md) covers the art and animation. The rest of this page describes v0.1; prices, upgrades and Tiki Bar requirements still hold, but serving, menus, accounting and traffic have changed.
 
-Tests: `node --test test/ale.test.mjs test/ale-art.test.mjs`, then, with the preview server and isolated Chrome described below, `node test/ale.browser.mjs` and `node test/ale-living.browser.mjs`.
+Tests: `node --test test/ale.test.mjs test/ale-art.test.mjs test/ale-business.test.mjs`. With the preview server and isolated Chrome described below, run `node test/ale.browser.mjs` and `node test/ale-living.browser.mjs`. `node tools/ale-pacing.mjs` measures pacing and profit.
 
 # G6-001: Humble Beginnings (v0.1)
 

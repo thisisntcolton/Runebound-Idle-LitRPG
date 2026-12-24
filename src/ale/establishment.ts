@@ -1,6 +1,6 @@
 import { items, modules, type ItemId, type Layer, type ModuleId, type TextureId } from './art/registry.ts';
 import { mugCapacity, owns, type Point, type Save } from './business.ts';
-import { market } from './catalog.ts';
+import { foodIds, products, type ProductId } from './catalog.ts';
 
 /**
  * Buildings are lists of modules placed relative to one anchor: the middle of the counter's front edge.
@@ -55,21 +55,25 @@ export function plan(s: BuildingState): Plan {
       at('stand.log_upright', -54, -64), at('stand.log_upright', 54, -64),
       at('service.tapped_keg', -28, -49),
       owns(s, 'mugs') ? at('service.tankard_shelf', 32, -49) : at('service.upright_barrel', 33, -49),
-      ...(polished ? [at('service.bar_left', -50, 0), at('service.bar_right', 50, 0)] : []),
+      ...(polished ? [at('service.bar_left', -50, 0), at('service.bar_right', 50, 0)] : [at('service.sideboard', 64, 0)]),
       at(polished ? 'service.bar_center' : 'stand.counter_center', 0, 0),
       ...(owns(s, 'efficiency') ? [polished ? at('service.brass_tap_stand', -52, -surface, { row: .2, resting: true })
         : at('service.brass_tap_stand', -44, 0)] : []),
       at('stand.timber_crossbeam', 0, -122),
       at(owns(s, 'awning') ? 'stand.striped_canopy' : 'stand.olive_canopy', 0, -80),
       at('decor.wall_lantern', -57, -100, { row: -63 }),
-      at('decor.stacked_crates', -92, -56), at('decor.potted_plant', -68, 14), at('decor.potted_plant', 70, 12),
+      at('decor.stacked_crates', -92, -56), at('decor.potted_plant', -68, 14), at('decor.potted_plant', 108, 10),
     ],
   };
 }
 
 export type Prop = { id: ItemId; x: number; y: number; row: number };
 
-/** Mugs and barrels drawn from the save. Nothing here is stored or feeds back into the economy. */
+/** Where each food stands on the counter's east end. */
+const display: Partial<Record<ProductId, number>> = { rolls: 52, pretzel: 76 };
+/** Food in someone's hand. The basket art is a display piece, so one roll borrows the small loaf. */
+export const handheld: Partial<Record<ProductId, ItemId>> = { rolls: 'items.bakery_snacks.bread_loaf', pretzel: 'items.bakery_snacks.pretzel' };
+/** Barrels, mugs and food drawn from the save. Nothing here is stored or feeds back into the economy. */
 export function stockProps(s: Save): Prop[] {
   const mugs = mugCapacity(s), row = anchor.y + .4;
   const counter = Array.from({ length: mugs }, (_, i): Prop => ({
@@ -77,11 +81,17 @@ export function stockProps(s: Save): Prop[] {
     x: Math.round(anchor.x + (i - (mugs - 1) / 2) * (mugs > 4 ? 13 : 14)), y: anchor.y - surface, row,
   }));
   const yard = stockYard(s);
-  const kegs = Array.from({ length: Math.ceil(s.beer / market.barrelSize) }, (_, i): Prop => {
+  const kegs = Array.from({ length: Math.ceil(s.stock.ale.units / products.ale.packSize) }, (_, i): Prop => {
     const y = yard.y - 16 + Math.floor(i / 2) * 14;
     return { id: 'items.containers_supply.upright_sealed_keg', x: yard.x - 14 + i % 2 * 28, y, row: y };
   });
-  return [...kegs, ...counter];
+  // An empty plate shows at a glance that something on the menu has run out.
+  const food = foodIds.flatMap((id): Prop[] => {
+    const { units } = s.stock[id], x = anchor.x + display[id]!, y = anchor.y - surface + 2;
+    if (!units) return s.menu[id] ? [{ id: 'items.containers_supply.empty_wooden_plate', x, y, row }] : [];
+    return [...(units > products[id].packSize ? [{ id: products[id].icon, x: x + 3, y: y - 8, row: row - .1 }] : []), { id: products[id].icon, x, y, row }];
+  });
+  return [...kegs, ...counter, ...food];
 }
 export const stockYard = (s: BuildingState): Point => ({ x: anchor.x + (owns(s, 'storage') ? 212 : 140), y: anchor.y - 38 });
 
@@ -101,7 +111,7 @@ export const isRoof = (piece: Placement) => modules[piece.id].layer === 'roof_ov
 /** Only the textures the playable world can show; the rest of the library stays on the server. */
 export function requiredTextures(): TextureId[] {
   const all = ['storage', 'counter', 'mugs', 'signs', 'seating', 'efficiency', 'awning'] as const;
-  const needed = new Set<TextureId>(['world.served_drinks', 'world.containers_supply', 'module.terrain', 'icon.inventory_utility']);
+  const needed = new Set<TextureId>(['world.served_drinks', 'world.bakery_snacks', 'icon.served_drinks', 'icon.bakery_snacks', 'world.containers_supply', 'module.terrain', 'icon.inventory_utility']);
   for (const stage of ['stand', 'tiki'] as const) for (const upgrades of [[], [...all]])
     for (const piece of plan({ stage, upgrades }).pieces) needed.add(modules[piece.id].texture);
   return [...needed];
@@ -110,5 +120,7 @@ export const supplierGoods: Prop[] = [
   { id: 'items.containers_supply.sealed_ale_cask', x: 208, y: 414, row: 414 },
   { id: 'items.containers_supply.sealed_ale_cask', x: 194, y: 430, row: 430 },
   { id: 'items.containers_supply.grain_sack', x: 224, y: 432, row: 432 },
+  { id: 'items.containers_supply.food_crate', x: 176, y: 440, row: 440 },
+  { id: 'items.bakery_snacks.bread_rolls', x: 176, y: 419, row: 440.1 },
 ];
 export const propRegion = (id: ItemId) => items[id].world!;

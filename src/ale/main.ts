@@ -1,11 +1,11 @@
 import Phaser from 'phaser';
-import { SAVE_KEY, customers, market, skills, stages, upgrades, type Upgrade } from './catalog.ts';
-import { advance, beerCapacity, eligibility, emergency, fresh, gold, inventoryValue, level,
-  mugCapacity, net, openNow, period, pourTime, price, transact, type Save } from './business.ts';
+import { SAVE_KEY, customers, jobs, market, productIds, products, skills, stages, upgrades, type ProductId, type Upgrade } from './catalog.ts';
+import { capacity, describe, eligibility, emergency, employee, fresh, gold, hiring, inventoryValue, level, mugCapacity, onHand, onShift,
+  openNow, operatingProfit, perProduct, period, price, restock, units, type Journal, type Ledger } from './business.ts';
 import { characterId, itemIcon, modules, portrait, sprite, type ItemId, type ModuleId } from './art/registry.ts';
 import { behindCounter, near, supplier } from './layout.ts';
 import { BusinessStore } from './save.ts';
-import { Traffic } from './traffic.ts';
+import { Shop, type ShopEvent, type Whereabouts } from './shop.ts';
 import { anchor } from './establishment.ts';
 import { stockSlots } from './stock.ts';
 import { VillageScene } from './world.ts';
@@ -15,86 +15,94 @@ const store = new BusinessStore({
   getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value),
   removeItem: key => localStorage.removeItem(key)
 });
-let save = store.load() ?? fresh();
-const traffic = new Traffic(save.lastOrder);
+const shop = new Shop(store.load() ?? fresh(), next => { const kept = store.write(next); if (!kept) message(storageMessage()); return kept; }, announce);
 const intro = el<HTMLDialogElement>('intro');
-const panel = el<HTMLDialogElement>('panel');
+const panel = el('panel');
+const confirmReset = el<HTMLDialogElement>('confirm');
 const held = new Set<string>();
 const touch = new Map<number, string>();
 const keyboard: Record<string, string> = { KeyW:'north', ArrowUp:'north', KeyS:'south', ArrowDown:'south',
   KeyA:'west', ArrowLeft:'west', KeyD:'east', ArrowRight:'east' };
 const ceremony = [
-  'Step behind the counter of your beer stand.', 'Pour your first beer at the counter.', 'Serve the first traveler at the counter.',
-  'Collect the payment from the till.', 'Visit the supplier cart for replacement beer.', 'Buy your first upgrade at the stand.',
-  'Grow the business: reach 85 gold and 20 reputation for the Tiki Bar.'
+  'Step behind the counter of your beer stand.', 'Someone is stopping. Press once to take the order: pouring and serving follow by themselves.',
+  'Press once to take the order at the counter.', 'Collect the payment from the till.',
+  'Restock at the supplier cart south of the road. Bread rolls and pretzels sell there too.', 'Buy your first upgrade at the stand.',
 ];
 const labels = ['Beer Stand', 'Tiki Bar'] as const;
-type Page = 'stock' | 'supply' | 'build' | 'books' | 'settings' | 'reset' | 'summary';
-type Action = 'pour' | 'serve' | 'collect' | 'supplier' | 'wait';
+type Page = 'stock' | 'supply' | 'build' | 'staff' | 'books' | 'settings' | 'summary';
 let page: Page = 'books';
-let ready = false, loadError = false, resetting = false, pendingPour = 0, pourLength = 0, loadedTime = 0, uiTime = 0;
+let ready = false, loadError = false, resetting = false, loadedTime = 0, uiTime = 0;
 let eventText = '';
-let daySummary = false;
 let displayKey = '';
 
-const storageMessage = () => store.status === 'corrupt' ? 'Save damaged. Reset in Settings to start again; the original was not overwritten.' :
+const storageMessage = () => store.status === 'newer' ? 'This save comes from a newer version of the game. Nothing was changed. Reload to update, or start again in Settings.' :
+  store.status === 'corrupt' ? 'Save damaged. Reset in Settings to start again; the original was not overwritten.' :
   store.status === 'conflict' ? 'Your save changed in another tab. Reload to continue.' :
   store.status === 'unavailable' ? 'Saving unavailable. Progress is only in this tab.' : '';
-const paused = () => resetting || !ready || intro.open || panel.open || document.hidden || store.status === 'corrupt' || store.status === 'conflict';
-const atCounter = () => behindCounter(save.position);
-const atSupplier = () => near(save.position, supplier, 42);
+const paused = () => resetting || !ready || intro.open || confirmReset.open || !panel.hidden || document.hidden || !['ready', 'unavailable'].includes(store.status);
+const atCounter = () => behindCounter(shop.save.position);
+const atSupplier = () => near(shop.save.position, supplier, 42);
+const where = (): Whereabouts => ({ point:shop.save.position, atCounter:atCounter(), atSupplier:atSupplier(), nearStand:near(shop.save.position, anchor, 90) });
 
 function message(text: string) {
   eventText = text;
   el('message').textContent = storageMessage() || text;
 }
-function persisted(next: Save) {
-  if (!store.write(next)) { message(storageMessage()); return false; }
-  save = next;
-  return true;
-}
-function apply(command: Parameters<typeof transact>[1]) {
-  const next = transact(save, command);
-  return next !== save && persisted(next);
+function announce(event: ShopEvent) {
+  const them = 'who' in event ? 'The ' + event.who : '';
+  if (event.type === 'served') {
+    world.serve(event.by === 'merchant', Boolean(event.lines.ale));
+    message((event.by === 'merchant' ? 'Served. ' : 'The bartender served an order. ') + event.payment + ' gold is at the till.');
+  } else if (event.type === 'missed') message(them + (event.reason === 'soldout' ? ' found nothing to buy and left.' :
+    event.reason === 'full' ? ' saw the line was full and walked on.' : ' got tired of waiting and left.'));
+  else if (event.type === 'short') message(them + ' asked for ' + products[event.product].many + ', but there were not enough.');
+  else if (event.type === 'canceled') message('You stepped away. Anything already poured stays on the counter.');
+  else if (event.type === 'shift') message('The bartender started today\'s shift. Wage paid: ' + jobs.bartender.wage + ' gold.');
+  else if (event.type === 'unpaid') message('Not enough gold in your purse for the bartender\'s ' + jobs.bartender.wage + ' gold wage, so nobody came in today.');
+  else show('summary');
 }
 
-function prompt(): { action: Action; text: string; available: boolean } {
-  if (atCounter()) {
-    if (pendingPour > 0) return { action:'wait', text:'Pouring beer...', available:false };
-    if (save.till) return { action:'collect', text:'Collect ' + save.till + ' gold', available:true };
-    const order = traffic.order();
-    if (order && save.mugs.length >= order.quantity) return { action:'serve', text:'Serve ' + order.quantity + (order.quantity === 1 ? ' beer' : ' beers'), available:true };
-    if (save.beer && save.mugs.length < mugCapacity(save)) return { action:'pour', text:'Pour beer', available:true };
-    return { action:'wait', text:save.mugs.length ? 'Waiting for an order' : 'Restock at the supplier', available:false };
-  }
-  if (atSupplier()) return { action:'supplier', text:'Trade with supplier', available:true };
-  return { action:'wait', text:near(save.position, anchor, 90) ? 'Step behind the counter' : 'Approach the stand or cart', available:false };
+/** What to do next, from the tutorial at first and from the state of the business afterwards. */
+function guide() {
+  const s = shop.save, room = jobs.bartender;
+  if (s.tutorial < ceremony.length) return ceremony[s.tutorial]!;
+  if (productIds.some(id => s.menu[id] && !onHand(s, id))) return 'Out of stock: ' + productIds.filter(id => s.menu[id] && !onHand(s, id)).map(id => products[id].name.toLowerCase()).join(', ') + '. Restock at the cart, or take it off the menu.';
+  if (!employee(s, 'bartender')) return s.lifetime.served < room.served ? 'Serve ' + room.served + ' customers and you can hire a bartender (' + s.lifetime.served + ' so far).' : 'You can hire a bartender for ' + room.hire + ' gold. See Staff.';
+  return s.stage === 'tiki' ? 'Your Tiki Bar is open for business. Watch the ledger and keep the shelves filled.' : 'Grow the business: reach 85 gold and 20 reputation for the Tiki Bar.';
 }
 
 function render() {
-  const stage = labels[Number(save.stage === 'tiki')]!;
-  const order = traffic.order(), head = traffic.head, command = prompt();
-  const patience = order ? Math.ceil(order.satisfaction * 100) : 0;
-  const key = JSON.stringify([stage, save.day, period(save), save.gold, save.beer, save.mugs.length, mugCapacity(save),
-    save.till, save.reputation, save.tutorial, traffic.waiting, head?.kind, order?.id, patience,
-    command.text, command.available, openNow(save), paused(), storageMessage()]);
+  const { save, traffic, service } = shop, stage = labels[Number(save.stage === 'tiki')]!, command = shop.prompt(where());
+  const mine = service.work.get('merchant')?.order, orders = traffic.orders();
+  const order = orders.find(item => item.id === mine) ?? orders[0], front = traffic.order();
+  const patience = front ? Math.ceil(front.satisfaction * 100) : 0;
+  const key = JSON.stringify([stage, save.day, period(save), save.gold, save.stock, save.menu, save.mugs.length, mugCapacity(save),
+    save.till, save.reputation, save.tutorial, save.lifetime.served, save.staff, traffic.waiting, order?.id, patience,
+    command.text, command.available, openNow(save), save.open, paused(), storageMessage()]);
   if (key === displayKey) return;
   displayKey = key;
   el('gold').textContent = String(save.gold);
-  el('beer').textContent = String(save.beer);
+  for (const id of productIds) {
+    el(id).textContent = String(onHand(save, id));
+    el(id).parentElement!.classList.toggle('out', !onHand(save, id));
+  }
   el('reputation').textContent = String(save.reputation);
   el('mugs').textContent = save.mugs.length + ' / ' + mugCapacity(save);
   el('till').textContent = String(save.till);
   el('location').textContent = stage;
   el('day').textContent = 'Day ' + save.day + ' / ' + period(save);
   el('hours').textContent = openNow(save) ? 'Open' : 'Closed';
-  el('order').textContent = order && head ? customers[head.kind]!.name + ': ' + order.quantity + (order.quantity === 1 ? ' beer' : ' beers')
-    : openNow(save) ? 'Waiting for travelers' : period(save) === 'Night' ? 'Closed for the night' : 'Closed by owner';
-  el('queue').textContent = traffic.waiting ? traffic.waiting + ' in line' : price(save) + ' gold per beer';
-  el('guest-portrait').innerHTML = head && order ? sprite(portrait(characterId(customers[head.kind]!.art))) : itemIcon('items.served_drinks.pale_ale');
-  el<HTMLProgressElement>('patience').hidden = !order;
+  el('hours').setAttribute('aria-pressed', String(save.open));
+  el('hours').title = save.open ? 'Close to new customers. Anyone in line is still served.' : 'Open to customers';
+  const text = order ? describe(order.lines) : '';
+  el('order').textContent = order ? customers[order.kind]!.name + ': ' + text
+    : openNow(save) ? 'Waiting for customers' : period(save) === 'Night' ? 'Closed for the night' : 'You closed the stand';
+  el('queue').textContent = traffic.waiting ? traffic.waiting + ' in line' :
+    productIds.filter(id => save.menu[id]).map(id => products[id].name + ' ' + price(save, id)).join(' · ') || 'Nothing on the menu';
+  el('guest-portrait').innerHTML = order ? sprite(portrait(characterId(customers[order.kind]!.art))) : itemIcon('items.served_drinks.pale_ale');
+  el<HTMLProgressElement>('patience').hidden = !front;
   el<HTMLProgressElement>('patience').value = patience;
-  el('guide').textContent = save.stage === 'tiki' && save.tutorial >= 6 ? 'Your Tiki Bar is open for business. Keep serving and growing.' : ceremony[save.tutorial]!;
+  el('guide').textContent = guide();
   el<HTMLButtonElement>('interact').disabled = paused() || !command.available;
   el('interact').textContent = command.text;
   el('message').textContent = storageMessage() || eventText;
@@ -102,173 +110,236 @@ function render() {
 
 function interact() {
   if (paused()) return;
-  const { action, available } = prompt();
+  const { action, available } = shop.prompt(where()), { till } = shop.save;
   if (!available) return;
-  switch (action) {
-    case 'pour':
-      pendingPour = pourLength = pourTime(save);
-      break;
-    case 'serve': {
-      const order = traffic.order();
-      if (order && apply({ type:'serve', order })) {
-        traffic.complete(order.id);
-        world.serve();
-        message('Order served. Your payment is at the till.');
-      }
-      break;
-    }
-    case 'collect': {
-      const amount = save.till;
-      if (apply({ type:'collect' })) message('Collected ' + amount + ' gold.');
-      break;
-    }
-    case 'supplier': show('supply'); break;
-  }
+  if (action === 'supplier') show('supply');
+  else if (shop.press(action) && action === 'collect') message('Collected ' + till + ' gold.');
   render();
 }
 
 function tick(seconds: number) {
   if (paused()) return;
-  if (advance(save, seconds)) {
-    daySummary = true;
-    persisted(save);
-  }
-  traffic.update(seconds, save);
-  if (save.tutorial === 0 && atCounter()) apply({ type:'approach' });
-  if (pendingPour > 0) {
-    pendingPour -= seconds;
-    if (!atCounter()) { pendingPour = 0; message('Pour canceled. Return to the counter.'); }
-    else if (pendingPour <= 0 && apply({ type:'pour' })) message('Beer poured.');
-  }
-  if (daySummary) { daySummary = false; show('summary'); }
+  shop.tick(seconds, where());
+  if (shop.save.tutorial === 0 && atCounter()) shop.apply({ type:'approach' });
   uiTime += seconds;
   loadedTime += seconds;
   if (uiTime >= .12) { uiTime = 0; render(); }
-  if (loadedTime >= 3) { loadedTime = 0; persisted(save); }
+  if (loadedTime >= 3) { loadedTime = 0; store.write(shop.save); }
 }
 
-const journalRows = (row: Save['today']) => `
-  <dt>Gross revenue</dt><dd>${gold(row.revenue)}</dd>
-  <dt>Cost of goods sold</dt><dd>${gold(row.goods)}</dd>
-  <dt>Operating and upgrade expenses</dt><dd>${gold(row.expenses)}</dd>
-  <dt>Net profit</dt><dd>${gold(net(row))}</dd>
-  <dt>Customers served</dt><dd>${row.served}</dd>`;
+const row = (label: string, value: string | number, className = '') => `<dt class="${className}">${label}</dt><dd class="${className}">${value}</dd>`;
+const spent = (cents: number) => cents ? '-' + gold(cents) : gold(0);
+/** Profit from trading, and separately what was invested in the business. */
+const report = (l: Ledger) => `<dl class="book-list">${row('Gross revenue', gold(l.revenue)) + row('Cost of goods sold', spent(l.goods)) +
+  row('Employee wages', spent(l.wages)) + row('Operating profit', gold(operatingProfit(l)), 'total') +
+  row('Invested in upgrades and hiring', gold(l.capital)) + row('Spent on new stock', gold(l.purchases))}</dl>
+  <dl class="book-list">${row('Customers served', l.served) + row('Left without buying', l.missed) + row('Items asked for but sold out', l.short)}</dl>`;
+const position = (c: NonNullable<Journal['closing']>) => `<dl class="book-list">${row('Gold in purse', c.gold) + row('Gold at the till', c.till) +
+  row('Stock value at cost', gold(c.inventory)) + productIds.map(id => row(products[id].name, c.units[id])).join('')}</dl>`;
+const nowPosition = () => ({ gold:shop.save.gold, till:shop.save.till, inventory:inventoryValue(shop.save), units:perProduct(id => onHand(shop.save, id)) });
 function thumbnail(art: string) {
   const region = modules[art as ModuleId];
   return sprite(region, region.width > 64 || region.height > 56 ? 'half' : '');
 }
 function stockPage() {
+  const { save } = shop;
+  const menu = productIds.map(id => `<li class="slot"><span class="slot-art">${itemIcon(products[id].icon)}</span><span>${products[id].name} · ${price(save, id)} gold</span>
+    <button type="button" data-command="menu:${id}" aria-pressed="${save.menu[id]}">${save.menu[id] ? 'On the menu' : 'Not sold'}</button></li>`).join('');
   const slots = stockSlots(save).map(slot => `<li class="slot"><span class="slot-art">${itemIcon(slot.item)}</span>
     <span>${slot.name}</span><strong>${slot.count}${slot.capacity === undefined ? '' : ' / ' + slot.capacity}</strong></li>`).join('');
   const built = save.upgrades.map(id => `<li class="slot built"><span class="slot-art">${thumbnail(upgrades[id].art)}</span>
     <span>${upgrades[id].name}</span><small>${upgrades[id].benefit}</small></li>`).join('');
-  return `<h3>On hand</h3><ul class="slots">${slots}</ul><h3>Fixtures</h3>` +
+  return `<h3>Menu</h3><ul class="slots menu">${menu}</ul><h3>On hand</h3><ul class="slots">${slots}</ul><h3>Fixtures</h3>` +
     (built ? `<ul class="slots">${built}</ul>` : '<p>Nothing added to the stand yet. See Upgrades.</p>');
 }
+function shopRow(name: string, text: string, art: string, action: string, label: string, disabled: boolean) {
+  return `<article class="shop-row"><span class="thumb">${art}</span><div><strong>${name}</strong><small>${text}</small></div><button type="button" data-command="${action}" ${disabled ? 'disabled' : ''}>${label}</button></article>`;
+}
 function shopRows() {
+  const { save } = shop;
   const stage = stages[1], stageReason = eligibility(save, 'tiki');
-  const row = (name: string, text: string, art: string, action: string, label: string, disabled: boolean) =>
-    `<article class="shop-row"><span class="thumb">${thumbnail(art)}</span><div><strong>${name}</strong><small>${text}</small></div><button type="button" data-command="${action}" ${disabled ? 'disabled' : ''}>${label}</button></article>`;
   return (!atCounter() ? '<p>Return to the beer stand to purchase upgrades.</p>' : '') +
-    row(stage.name, '+20 storage, +2 mugs, larger queue, 3 gold per serving. ' + (stageReason ?? 'Ready to build.'),
-      stage.art, 'tiki', stage.price + ' gold', Boolean(stageReason || !atCounter())) +
+    shopRow(stage.name, 'More storage, +2 mugs, larger queue, more customers, 3 gold per ale. ' + (stageReason ?? 'Ready to build.'),
+      thumbnail(stage.art), 'tiki', stage.price + ' gold', Boolean(stageReason || !atCounter())) +
     Object.entries(upgrades).map(([id, item]) => {
       const reason = eligibility(save, id as Upgrade);
-      return row(item.name, item.benefit + '. ' + (reason ?? 'Ready to build.'), item.art,
+      return shopRow(item.name, item.benefit + '. ' + (reason ?? 'Ready to build.'), thumbnail(item.art),
         'upgrade:' + id, item.price + ' gold', Boolean(reason || !atCounter()));
     }).join('') + '<p><small>Later stages: ' + stages.slice(2).map(item => item.name).join(', ') + ' (not open yet).</small></p>';
 }
 
+function supplyPage() {
+  const { save } = shop, there = atSupplier();
+  return `<p>${save.gold} gold in your purse. ${there ? 'Stock only becomes a cost when it is sold.' : 'Walk south to the supplier cart to buy.'}</p>` +
+    (emergency(save) ? shopRow('Recovery stock', 'You have nothing left to sell. The supplier offers three free ales so you can reopen.',
+      itemIcon('items.containers_supply.sealed_ale_cask'), 'aid', 'Take it', !there) : '') +
+    productIds.map(id => {
+      const item = products[id], reason = restock(save, id), margin = price(save, id) - item.packPrice / item.packSize;
+      return shopRow(item.pack + ' of ' + item.packSize + ' ' + item.many, `${save.stock[id].units} / ${capacity(save, id)} in storage. Sells for ${price(save, id)} gold, ${margin.toFixed(2)} profit each. ${reason ?? ''}`,
+        itemIcon(item.packIcon), 'buy:' + id, item.packPrice + ' gold', !there || Boolean(reason));
+    }).join('');
+}
+function staffPage() {
+  const { save } = shop, role = jobs.bartender, person = employee(save, 'bartender'), reason = hiring(save, 'bartender');
+  const face = '<span class="thumb face"><canvas id="bartender-face" width="40" height="44" aria-hidden="true"></canvas></span>';
+  const terms = `<ul class="terms"><li>Takes orders, pours, plates and serves on their own, a little slower than you.</li>
+    <li>Payments go to the till. Collecting and restocking stay your job.</li>
+    <li>Costs ${role.wage} gold per working day, paid from your purse when the shift starts. Never at night, in menus or while you are away.</li>
+    <li>Shifts start only with ${role.minimumShift} seconds or more of trading left. If your purse is short, nobody comes and nothing is owed.</li></ul>`;
+  if (!person) return `<article class="shop-row">${face}<div><strong>${role.name}</strong><small>${role.hire} gold to hire. ${reason ?? 'Ready to start.'}</small></div>
+    <button class="primary" type="button" data-command="hire" ${reason ? 'disabled' : ''}>Hire · ${role.hire} gold</button></article>${terms}`;
+  const status = !person.rota ? person.paidDay === save.day ? 'Sent home for today. Today\'s wage is already paid.' : 'Off the rota. No wage is charged.' :
+    onShift(save, 'bartender') ? 'On shift. Today\'s wage is paid.' : person.paidDay === save.day ? 'Finished for today.' :
+    save.gold < role.wage ? 'Waiting: your purse is short of the ' + role.wage + ' gold wage.' : openNow(save) && market.closing - save.time >= role.minimumShift ? 'Starting now.' : 'Next shift starts when you open tomorrow.';
+  return `<article class="shop-row">${face}<div><strong>${role.name}</strong><small>${status}</small></div>
+    <button type="button" data-command="rota" aria-pressed="${person.rota}">${person.rota ? 'Take off the rota' : 'Put on the rota'}</button></article>${terms}
+    <dl class="book-list">${row('Wages today', gold(save.today.wages)) + row('Wages so far', gold(save.lifetime.wages))}</dl>`;
+}
+/** The bartender's portrait comes from the recoloured sheet the scene already made. */
+function drawFace() {
+  const canvas = document.getElementById('bartender-face') as HTMLCanvasElement | null;
+  if (canvas && ready) world.portrait(canvas);
+}
+
 function paintPanel() {
+  const { save } = shop;
   const titles: Record<Page, string> = {
-    stock:'Stock', supply:'Supplier', build:'Business upgrades', books:'Business ledger', settings:'Settings',
-    reset:'Start a new game?', summary:'End of day'
+    stock:'Stock', supply:'Supplier', build:'Business upgrades', staff:'Staff', books:'Business ledger', settings:'Settings', summary:'End of day'
   };
   el('panel-title').textContent = titles[page];
   el('panel-message').textContent = storageMessage();
   const options: Record<Page, () => string> = {
     stock: stockPage,
-    supply: () => {
-      const aid = emergency(save), disabled = !atSupplier() || (!aid && (save.gold < market.barrelPrice ||
-        save.beer + market.barrelSize > beerCapacity(save)));
-      return `<p>${save.beer} / ${beerCapacity(save)} servings in storage. ${save.gold} gold on hand.</p>
-        <div class="offer">${itemIcon('items.containers_supply.sealed_ale_cask')}<p>${aid ? 'The merchant offers three complimentary servings to help you reopen.' :
-          'A barrel contains 20 servings and costs 15 gold. Stock value is charged to cost of goods when beer sells.'}</p></div>
-        ${!atSupplier() ? '<p>Walk south to the supplier cart to trade.</p>' : ''}
-        <button class="primary" type="button" data-command="buy" ${disabled ? 'disabled' : ''}>${aid ? 'Take recovery stock' : 'Buy barrel · 15 gold'}</button>`;
-    },
+    supply: supplyPage,
+    staff: staffPage,
     build: shopRows,
-    books: () => `<h3>Today · Day ${save.day}</h3><dl class="book-list">${journalRows(save.today)}</dl>
-      <h3>Lifetime</h3><dl class="book-list">${journalRows(save.lifetime)}
-        <dt>Inventory carrying value</dt><dd>${gold(inventoryValue(save))}</dd><dt>Uncollected payments</dt><dd>${save.till} gold</dd></dl>
+    books: () => `<h3>Today · Day ${save.day}</h3>${report(save.today)}
+      <h3>Right now</h3>${position(nowPosition())}
+      <details><summary>Since you opened</summary>${report(save.lifetime)}</details>
       <details><summary>Skills and experience</summary><dl class="book-list">${skills.map(skill =>
         '<dt>' + skill + '</dt><dd>Lv ' + level(save.xp[skill]) + ' · ' + save.xp[skill] + ' XP</dd>').join('')}</dl>
         <p><small>Hospitality adds patience, Commerce improves tips, Brewing speeds pouring, and Management can expand the queue.</small></p></details>
-      <details><summary>End-of-day history</summary>${save.history.length ? `<table class="history"><thead><tr><th>Day</th><th>Revenue</th><th>Profit</th><th>Served</th></tr></thead>
-        <tbody>${save.history.slice().reverse().map(d => '<tr><td>' + d.day + '</td><td>' + gold(d.revenue) + '</td><td>' + gold(net(d)) + '</td><td>' + d.served + '</td></tr>').join('')}</tbody></table>` : '<p>No completed days yet.</p>'}</details>`,
-    settings: () => `<p>The business clock pauses in menus and inactive tabs. There are no offline sales.</p>
+      <details><summary>End-of-day history</summary>${save.history.length ? `<table class="history"><thead><tr><th>Day</th><th>Revenue</th><th>Wages</th><th>Profit</th><th>Served</th><th>Missed</th></tr></thead>
+        <tbody>${save.history.slice().reverse().map(d => '<tr><td>' + d.day + '</td><td>' + gold(d.revenue) + '</td><td>' + gold(d.wages) + '</td><td>' + gold(operatingProfit(d)) + '</td><td>' + d.served + '</td><td>' + d.missed + '</td></tr>').join('')}</tbody></table>` : '<p>No completed days yet.</p>'}</details>`,
+    settings: () => `<p>The business clock pauses in menus and inactive tabs. There are no offline sales and no offline wages.</p>
       <button type="button" data-command="toggle">${save.open ? 'Close for trading' : 'Open for trading'}</button>
       <button type="button" data-command="motion" aria-pressed="${save.reducedMotion}">Reduced effects: ${save.reducedMotion ? 'On' : 'Off'}</button>
       <button type="button" data-command="reset">Start a new game</button>`,
-    reset: () => '<p>This deletes only your From Ale to Empire save, including gold, upgrades, and financial history.</p>' +
-      '<div class="actions"><button type="button" data-command="keep">Keep my save</button><button type="button" data-command="confirm-reset">Delete Game 6 save</button></div>',
     summary: () => {
       const day = save.history[save.history.length - 1];
-      return day ? `<p>Day ${day.day} closed. It is now morning of Day ${save.day}.</p><dl class="book-list">${journalRows(day)}</dl>` : '<p>No completed days yet.</p>';
+      const person = employee(save, 'bartender');
+      return day ? `<p>Day ${day.day} is over. It is now the morning of Day ${save.day}.</p>${report(day)}${day.closing ? '<h3>At closing time</h3>' + position(day.closing) : ''}` +
+        (person ? `<p>${person.rota ? 'The bartender comes in when you close this report, for ' + jobs.bartender.wage + ' gold.' : 'The bartender is off the rota today.'}
+          <button type="button" data-command="rota">${person.rota ? 'Give them the day off' : 'Call them in'}</button></p>` : '') : '<p>No completed days yet.</p>';
     }
   };
   el('panel-content').innerHTML = options[page]();
+  drawFace();
 }
 
-function show(next: Page) {
+let opener: HTMLElement | undefined, openedAt = 0;
+const menuButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-panel]')];
+function markMenus() {
+  for (const button of menuButtons) button.setAttribute('aria-expanded', String(!panel.hidden && button.dataset.panel === page));
+}
+/** Opens a menu, or switches to it when another one is already open. */
+function show(next: Page, from?: HTMLElement) {
   page = next;
-  pendingPour = 0;
+  opener = from ?? el('interact');
+  openedAt = performance.now();
   held.clear();
   touch.clear();
+  panel.hidden = false;
   paintPanel();
-  if (!panel.open) panel.showModal();
+  el('panel-content').scrollTop = 0;
+  panel.focus({ preventScroll:true });
+  markMenus();
+  render();
+}
+function hide(restoreFocus = false) {
+  if (panel.hidden) return;
+  panel.hidden = true;
+  held.clear();
+  touch.clear();
+  markMenus();
+  // The page keeps keyboard control either way; focus only goes back for people using the keyboard.
+  if (restoreFocus) opener?.focus({ preventScroll:true }); else (document.activeElement as HTMLElement | null)?.blur();
   render();
 }
 
 el('panel-content').addEventListener('click', event => {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-command]');
   const action = button?.dataset.command;
-  if (!action || !panel.open || button.disabled) return;
-  if (action === 'reset' || action === 'keep') { show(action === 'reset' ? 'reset' : 'settings'); return; }
-  if (action === 'confirm-reset') {
-    if (store.reset()) { resetting = true; location.reload(); }
-    else el('panel-message').textContent = storageMessage() || 'Reset failed. Your existing save was kept.';
-    return;
-  }
+  if (!action || panel.hidden || button.disabled) return;
+  if (action === 'reset') { el('confirm-message').textContent = ''; confirmReset.showModal(); return; }
   let notice = '';
-  if (action === 'buy' && atSupplier() && apply({ type:'buy' })) notice = 'Stock delivered to the stand.';
-  if (action === 'tiki' && atCounter() && apply({ type:'tiki' })) {
+  const [verb, id = ''] = action.split(':'), product = productIds.find(item => item === id);
+  if (action === 'aid' && atSupplier() && shop.apply({ type:'aid' })) notice = 'Three ales delivered to the stand.';
+  if (verb === 'buy' && product && atSupplier() && shop.apply({ type:'buy', product })) notice = products[product].packSize + ' ' + products[product].many + ' delivered to the stand.';
+  if (verb === 'menu' && product) shop.apply({ type:'menu', product });
+  if (action === 'hire' && shop.apply({ type:'hire', job:'bartender' })) notice = 'You hired a bartender.';
+  if (action === 'rota') shop.apply({ type:'rota', job:'bartender' });
+  if (action === 'tiki' && atCounter() && shop.apply({ type:'tiki' })) {
     notice = 'You opened the Tiki Bar!';
     world.reposition();
   }
-  if (action.startsWith('upgrade:') && atCounter()) {
-    const id = action.slice(8) as Upgrade;
-    if (Object.prototype.hasOwnProperty.call(upgrades, id) && apply({ type:'upgrade', id })) {
-      notice = upgrades[id].name + ' built.';
+  if (verb === 'upgrade' && atCounter()) {
+    const upgrade = id as Upgrade;
+    if (Object.prototype.hasOwnProperty.call(upgrades, id) && shop.apply({ type:'upgrade', id:upgrade })) {
+      notice = upgrades[upgrade].name + ' built.';
       world.reposition();
     }
   }
-  if (action === 'toggle' || action === 'motion') apply({ type:action });
+  if (action === 'toggle' || action === 'motion') shop.apply({ type:action });
   paintPanel();
   if (notice) { message(notice); el('panel-message').textContent = notice; }
   render();
 });
 
-for (const button of document.querySelectorAll<HTMLButtonElement>('[data-panel]'))
-  button.addEventListener('click', () => { if (ready && !intro.open) show(button.dataset.panel as Page); });
-el('close').onclick = () => panel.close();
-panel.addEventListener('close', render);
+for (const button of menuButtons) button.addEventListener('click', () => {
+  if (!ready || intro.open) return;
+  if (!panel.hidden && page === button.dataset.panel) hide(); else show(button.dataset.panel as Page, button);
+});
+el('close').onclick = () => hide(true);
+// A press outside an open menu closes it and does nothing else: the press and its click stop here.
+let swallow = false;
+document.addEventListener('pointerdown', event => {
+  swallow = false;
+  const target = event.target as Element;
+  if (panel.hidden || confirmReset.open || panel.contains(target) || target.closest('[data-panel]')) return;
+  swallow = true;
+  event.preventDefault();
+  event.stopPropagation();
+  // The end-of-day report opens by itself, so a press already on its way must not dismiss it unseen.
+  if (performance.now() - openedAt > 350) hide();
+}, true);
+document.addEventListener('click', event => {
+  if (!swallow) return;
+  swallow = false;
+  event.preventDefault();
+  event.stopPropagation();
+}, true);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !panel.hidden && !confirmReset.open) { event.preventDefault(); hide(true); }
+});
+el('keep').onclick = () => confirmReset.close();
+el('confirm-reset').onclick = () => {
+  if (store.reset()) { resetting = true; location.reload(); }
+  else el('confirm-message').textContent = storageMessage() || 'Reset failed. Your existing save was kept.';
+};
+confirmReset.addEventListener('close', render);
 
-function start() { if (apply({ type:'intro' })) intro.close(); render(); }
+function start() { if (shop.apply({ type:'intro' })) intro.close(); render(); }
 el('start').onclick = start;
 el('skip').onclick = start;
 intro.addEventListener('cancel', event => { event.preventDefault(); start(); });
 el('interact').onclick = interact;
+el('hours').onclick = () => {
+  if (paused() || !shop.apply({ type:'toggle' })) return;
+  const waiting = shop.traffic.waiting;
+  message(shop.save.open ? 'Open for customers.' : 'Closed to new customers.' + (waiting ? ' ' + waiting + (waiting === 1 ? ' person' : ' people') + ' in line can still be served.' : ''));
+  render();
+};
 
 window.addEventListener('keydown', event => {
   if (paused()) return;
@@ -279,9 +350,9 @@ window.addEventListener('keydown', event => {
 window.addEventListener('keyup', event => { const key = keyboard[event.code]; if (key) held.delete(key); });
 window.addEventListener('blur', () => { held.clear(); touch.clear(); });
 document.addEventListener('visibilitychange', () => { held.clear(); touch.clear(); });
-window.addEventListener('pagehide', () => { if (save.intro && !resetting) persisted(save); });
+window.addEventListener('pagehide', () => { if (shop.save.intro && !resetting) store.write(shop.save); });
 window.addEventListener('storage', event => {
-  if (event.key === SAVE_KEY) { store.status = 'conflict'; pendingPour = 0; render(); }
+  if (event.key === SAVE_KEY) { store.status = 'conflict'; render(); }
 });
 
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-move]')) {
@@ -298,8 +369,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-move]')
 for (const slot of document.querySelectorAll<HTMLElement>('[data-item]')) slot.innerHTML = itemIcon(slot.dataset.item as ItemId);
 
 const world = new VillageScene({
-  pour: () => pendingPour > 0 ? { elapsed:pourLength - pendingPour, duration:pourLength } : undefined,
-  save: () => save, traffic: () => traffic, isPaused: paused, tick,
+  shop: () => shop, isPaused: paused, tick,
   direction: () => {
     const keys = new Set([...held, ...touch.values()]);
     return { x:Number(keys.has('east')) - Number(keys.has('west')), y:Number(keys.has('south')) - Number(keys.has('north')) };
@@ -308,7 +378,7 @@ const world = new VillageScene({
   ready: () => {
     ready = !loadError;
     el('loading').hidden = ready;
-    if (ready && !save.intro && store.status !== 'corrupt') intro.showModal();
+    if (ready && !shop.save.intro && store.status !== 'corrupt' && store.status !== 'newer') intro.showModal();
     render();
   }
 });

@@ -1,9 +1,10 @@
-// Rendered checks for the living establishment. Independent scenes run side by side in their own browser contexts.
+// Rendered checks for the living establishment and the business systems. Independent scenes run side by side in their own browser contexts.
 // Needs the preview server and an isolated Chrome, exactly like ale.browser.mjs.
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fresh } from '../src/ale/business.ts';
+import { fastClock } from './ale-clock.mjs';
 import { upgrades } from '../src/ale/catalog.ts';
 
 const chrome = process.env.ALE_CHROME ?? 'http://127.0.0.1:9342', origin = process.env.ALE_URL ?? 'http://127.0.0.1:4196';
@@ -28,7 +29,7 @@ const send = (method, params = {}, sessionId) => new Promise((resolve, reject) =
   ws.send(JSON.stringify({ id: request, method, params, sessionId }));
 });
 
-async function scene(name, { width = 1440, height = 900, ratio = 1, mobile = false, save }, run) {
+async function scene(name, { width = 1440, height = 900, ratio = 1, mobile = false, save, speed = 1 }, run) {
   const { browserContextId } = await send('Target.createBrowserContext');
   try {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
@@ -60,6 +61,15 @@ async function scene(name, { width = 1440, height = 900, ratio = 1, mobile = fal
         await cdp('Input.dispatchKeyEvent', { type: 'keyDown', ...input });
         try { await wait(until, 6000); } finally { await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...input }); }
       },
+      // A real mouse press, so hit testing and event order count.
+      mouse: async selector => {
+        const box = await page(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+        if (mobile) for (const [type, points] of [['touchStart', [box]], ['touchEnd', []]]) await cdp('Input.dispatchTouchEvent', { type, touchPoints: points });
+        else for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, ...box, button: 'left', clickCount: 1 });
+        await delay(70);
+      },
+      key: async (key, code, keyCode) => { for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode: keyCode }); await delay(40); },
+      menu: () => page(`(()=>{const p=document.querySelector('#panel');return p.hidden?'':document.querySelector('#panel-title').textContent})()`),
       shot: async file => {
         if (!directory) return;
         await mkdir(directory, { recursive: true });
@@ -71,18 +81,22 @@ async function scene(name, { width = 1440, height = 900, ratio = 1, mobile = fal
         for(const g of d.guests){const t=trace.guests[g.key]??=[],e=g.mode+':'+g.clip;if(t.at(-1)!==e)t.push(e);}
         requestAnimationFrame(step)};step()})()`),
     };
+    if (speed > 1) await cdp('Page.addScriptToEvaluateOnNewDocument', { source: fastClock(speed) });
     if (save) await cdp('Page.addScriptToEvaluateOnNewDocument', { source:
       `if(location.pathname.includes('ale-to-empire')&&!localStorage.getItem('${key}'))localStorage.setItem('${key}',${JSON.stringify(JSON.stringify(save))})` });
     await tools.open();
     await run(tools);
     assert.equal((await tools.look()).missing, 0);
-    assert.deepEqual(errors, [], name);
+    // The site has no favicon; a new browser asks for one once.
+    assert.deepEqual(errors.filter(error => !error.endsWith('/favicon.ico')), [], name);
     console.log('PASS ' + name);
   } finally { await send('Target.disposeBrowserContext', { browserContextId }); }
 }
 
 const all = Object.keys(upgrades);
-const base = extra => ({ ...fresh(), intro: true, tutorial: 6, position: { x: 400, y: 200 }, time: 5, ...extra });
+const base = extra => ({ ...fresh(), intro: true, tutorial: 6, position: { x: 400, y: 200 }, time: 5, lifetime: { ...fresh().lifetime, served: 12 }, ...extra });
+const shelf = (ale, rolls = 0, pretzel = 0) => ({ ale: { units: ale, value: ale * 75 }, rolls: { units: rolls, value: rolls * 50 }, pretzel: { units: pretzel, value: pretzel * 80 } });
+const bartender = { job: 'bartender', rota: true, paidDay: 0 };
 const inOrder = (trace, steps) => {
   let index = -1;
   for (const step of steps) {
@@ -92,43 +106,127 @@ const inOrder = (trace, steps) => {
   }
 };
 const fits = t => t.page('document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight+3');
+const menus = { supply: 'Supplier', build: 'Business upgrades', stock: 'Stock', staff: 'Staff', books: 'Business ledger', settings: 'Settings' };
+/** Cash and stock explained by the ledger, in hundredths of gold. */
+const balanced = (s, start) => {
+  const l = s.lifetime, value = Object.values(s.stock).reduce((sum, h) => sum + h.value, 0) + s.mugs.reduce((a, b) => a + b, 0);
+  assert.equal(s.gold * 100, start.gold * 100 + l.revenue - s.till * 100 - l.purchases - l.wages - l.capital, 'cash');
+  assert.equal(value, start.stock + l.purchases - l.goods, 'stock');
+};
+
+async function everyMenu(t) {
+  for (const [id, title] of Object.entries(menus)) {
+    await t.mouse(`[data-panel=${id}]`);
+    assert.equal(await t.menu(), title);
+    assert.equal(await t.page('document.querySelectorAll("[aria-expanded=true]").length'), 1);
+    await t.mouse(`[data-panel=${id}]`);
+    assert.equal(await t.menu(), '', title + ' closes from its own button');
+    await t.mouse(`[data-panel=${id}]`);
+    await t.mouse('#close');
+    assert.equal(await t.menu(), '', title + ' closes from the cross');
+    await t.mouse(`[data-panel=${id}]`);
+    await t.key('Escape', 'Escape', 27);
+    assert.equal(await t.menu(), '', title + ' closes on Escape');
+    await t.mouse(`[data-panel=${id}]`);
+    await delay(380);
+    const books = JSON.stringify((await t.read()).lifetime), work = (await t.look()).work.length;
+    // On a phone a tall sheet can cover the counter controls, so press the first one still in view.
+    const outside = await t.page(`['#hours','#interact','h1'].find(q=>{const r=document.querySelector(q).getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return hit&&!hit.closest('#panel')})`);
+    await t.mouse(outside);
+    assert.equal(await t.menu(), '', title + ' closes from outside at ' + outside);
+    assert.equal(await t.page('document.querySelector("#hours").textContent'), 'Open', 'the dismissing press does nothing else');
+    assert.equal(JSON.stringify((await t.read()).lifetime), books);
+    assert.equal((await t.look()).work.length, work);
+  }
+  await t.mouse('[data-panel=supply]');
+  for (const [id, title] of Object.entries(menus).slice(1)) { await t.mouse(`[data-panel=${id}]`); assert.equal(await t.menu(), title, 'switches directly'); }
+  // Closed menus give the controls back at once.
+  await t.key('Escape', 'Escape', 27);
+}
 
 const scenes = [
-  scene('new game: walk behind the counter, pour, serve, full customer visit, one payment', {}, async t => {
+  scene('menus, mouse: toggle, cross, Escape, outside press, direct switching, controls restored', { save: base({ stock: shelf(20, 10, 10) }) }, async t => {
+    await everyMenu(t);
+    const { x } = (await t.look()).position;
+    await t.hold('A', 'aleDebug().position.x<' + (x - 30));
+    await delay(120);
+    const rest = (await t.look()).position.x;
+    await delay(200);
+    assert.equal((await t.look()).position.x, rest, 'no key sticks');
+    // A key held while a menu opens does not carry on moving afterwards.
+    await t.cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'd', code: 'KeyD', windowsVirtualKeyCode: 68 });
+    await t.mouse('[data-panel=stock]');
+    const paused = (await t.look()).position.x;
+    await delay(250);
+    assert.equal((await t.look()).position.x, paused);
+    await t.cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'd', code: 'KeyD', windowsVirtualKeyCode: 68 });
+    await t.mouse('[data-panel=settings]');
+    await t.click('[data-command=reset]');
+    assert.ok(await t.page('document.querySelector("#confirm").open'));
+    const saved = await t.read();
+    await t.key('Escape', 'Escape', 27);
+    await t.wait('!document.querySelector("#confirm").open');
+    assert.equal((await t.read()).gold, saved.gold, 'Escape keeps the save');
+    assert.equal(await t.menu(), 'Settings');
+  }),
+  scene('menus, touch: the same on a phone', { width: 390, height: 844, ratio: 2, mobile: true, save: base({ stock: shelf(20, 10, 10) }) }, async t => {
+    await everyMenu(t);
+    await t.mouse('[data-panel=staff]');
+    assert.ok(await t.page('(()=>{const p=document.querySelector("#panel").getBoundingClientRect(),n=document.querySelector(".toolbar").getBoundingClientRect();return p.bottom<=n.top&&p.top>=0&&p.right<=innerWidth})()'), 'the menu bar stays free');
+    await t.shot('staff-mobile');
+    await t.mouse('[data-panel=staff]');
+    assert.ok(await fits(t), 'portrait overflow');
+  }),
+  scene('new game: one press takes the order, pours, serves and is paid once', {}, async t => {
     await t.wait('document.querySelector("#intro").open');
     await t.click('#start');
     await t.record();
     await t.hold('D', 'aleDebug().position.x>=386');
-    await t.ready('Pour');
-    await t.click('#interact');
+    await t.ready('Serve');
+    await t.shot('first-order-desktop');
+    const presses = await t.page('(()=>{const b=document.querySelector("#interact");let n=0;for(let i=0;i<20;i++){if(!b.disabled)n++;b.click()}return n})()');
+    assert.equal(presses, 1, 'the button locks after one press');
     await t.wait('aleDebug().pose.clip.startsWith("pour-")');
     await t.shot('pouring-desktop');
     assert.equal((await t.read()).mugs.length, 0, 'stock moves only when the pour completes');
-    await t.ready('Serve');
-    assert.equal((await t.read()).mugs.length, 1);
-    await t.click('#interact');
-    await t.click('#interact').catch(() => {});
     await t.wait('aleDebug().pose.clip==="serve-south"');
     await t.shot('serving-desktop');
-    await t.wait('aleDebug().guests[0].mode==="drinking"');
+    const key = await t.page('aleDebug().guests.find(g=>g.mode==="serving").key');
+    await t.wait(`aleDebug().guests.find(g=>g.key===${key})?.mode==="drinking"`);
     await t.shot('drinking-desktop');
-    await t.wait('trace.guests[1].at(-1)==="leaving:walk-west"');
+    await t.ready('Collect');
+    await t.click('#interact');
+    await t.wait(`trace.guests[${key}].at(-1).startsWith("leaving:walk-")`);
     const s = await t.read(), trace = await t.page('trace');
     assert.equal(s.lifetime.served, 1);
-    assert.equal(s.lifetime.revenue, (s.gold - 25 + s.till) * 100);
-    inOrder(trace.guests[1], ['road:walk-west', 'joining:walk-north', 'queue:order-north', 'serving:pay-north', 'serving:receive-north',
-      'stepping:walk', 'drinking:drink-south', 'exit-lane:walk', 'leaving:walk-west']);
+    balanced(s, { gold: 25, stock: 1500 });
+    inOrder(trace.guests[key], ['road:walk-west', 'joining:walk-', 'queue:order-north', 'serving:pay-north', 'serving:receive-north',
+      'stepping:walk', 'drinking:drink-south', 'leaving:walk-']);
     inOrder(trace.merchant, ['walk-east', 'pour-', 'serve-south', 'idle-south']);
   }),
-  scene('walls, moving away cancels a pour, reload restores position and stock', { save: base({ mugs: [75], beer: 45, beerValue: 3300, upgrades: ['storage'] }) }, async t => {
+  scene('people use the road both ways while nobody is ordering, and a pause adds no customers', { save: base({ open: false }) }, async t => {
+    const ways = await t.page(`new Promise(done=>{const seen=new Set();const end=performance.now()+7000;(function look(){for(const g of aleDebug().guests)if(g.moving)seen.add(g.direction);
+      performance.now()<end?requestAnimationFrame(look):done([...seen].sort())})()})`);
+    assert.deepEqual(ways, [-1, 1]);
+    assert.equal((await t.look()).guests.filter(g => g.role === 'customer').length, 0);
+    await t.shot('road-desktop');
+    await t.click('[data-panel=stock]');
+    const before = await t.look();
+    await delay(2500);
+    assert.deepEqual((await t.look()).guests, before.guests, 'everything holds still in a menu');
+    await t.click('#close');
+    await delay(100);
+    assert.ok((await t.look()).guests.length <= before.guests.length + 1);
+  }),
+  scene('walls, stepping away puts an order back, reload restores position and stock', { save: base({ mugs: [75], stock: shelf(45), upgrades: ['storage'] }) }, async t => {
     assert.equal((await t.look()).kegs, 3);
-    await t.ready('Pour');
+    await t.ready('Fill');
     await t.click('#interact');
     await t.hold('A', 'aleDebug().position.x<=300');
-    await t.wait('document.querySelector("#message").textContent.includes("canceled")');
+    await t.wait('document.querySelector("#message").textContent.includes("stepped away")');
     assert.equal((await t.read()).mugs.length, 1);
     await t.hold('D', 'aleDebug().position.x>=400');
-    await t.hold('S', 'aleDebug().position.y>=203');
+    await t.hold('S', 'aleDebug().position.y>=199'); // The last step before the counter depends on frame timing.
     const input = { key: 's', code: 'KeyS', windowsVirtualKeyCode: 83 };
     await t.cdp('Input.dispatchKeyEvent', { type: 'keyDown', ...input });
     await delay(400);
@@ -142,71 +240,155 @@ const scenes = [
     assert.ok(Math.hypot(back.position.x - at.x, back.position.y - at.y) < 1);
     assert.equal(back.kegs, 3);
   }),
-  scene('supplier, Stock panel, upgrade and stage change redraw the establishment', { save: base({ gold: 200, reputation: 40 }) }, async t => {
+  scene('supplier sells all three goods, the counter shows them, and the menu can drop one', { save: base({ gold: 60, reputation: 0, lifetime: { ...fresh().lifetime, served: 3 }, position: { x: 275, y: 350 } }) }, async t => {
+    const plates = p => p.props.filter(id => id.endsWith('empty_wooden_plate')).length;
+    assert.equal(plates(await t.look()), 2);
+    await t.ready('Trade');
+    await t.click('#interact');
+    for (const id of ['ale', 'rolls', 'pretzel']) await t.click(`[data-command="buy:${id}"]`);
+    const s = await t.read();
+    assert.deepEqual([s.gold, s.stock.ale.units, s.stock.rolls, s.stock.pretzel], [60 - 28, 40, { units: 10, value: 500 }, { units: 10, value: 800 }]);
+    assert.equal(s.today.purchases, 2800);
+    assert.ok(await t.page(`document.querySelector('[data-command="buy:ale"]').disabled`), 'no room for more ale');
+    await t.shot('supplier-desktop');
+    await t.click('#close');
+    await delay(100);
+    const stand = await t.look();
+    assert.equal(plates(stand), 0);
+    assert.ok(stand.props.some(id => id.endsWith('bread_rolls')) && stand.props.some(id => id.endsWith('pretzel')));
+    await t.click('[data-panel=stock]');
+    await t.click('[data-command="menu:pretzel"]');
+    assert.equal((await t.read()).menu.pretzel, false);
+    await t.shot('stock-desktop');
+  }),
+  scene('mixed orders are eaten and drunk, and every book balances', { speed: 6, save: base({ gold: 40, stage: 'tiki', reputation: 30, upgrades: ['counter', 'seating'], stock: shelf(60, 40, 40), lifetime: { ...fresh().lifetime } }) }, async t => {
+    let mixed = false, eating = false;
+    for (const end = Date.now() + 45000; Date.now() < end && !(mixed && eating && (await t.read()).lifetime.served >= 6); await delay(40)) {
+      await t.page('(()=>{const b=document.querySelector("#interact");if(!b.disabled&&!/Fill/.test(b.textContent))b.click();const p=document.querySelector("#panel");if(!p.hidden)document.querySelector("#close").click()})()');
+      const { guests } = await t.look();
+      mixed ||= guests.some(g => g.order && Object.keys(g.lines).length > 1);
+      eating ||= guests.some(g => g.mode === 'drinking' && (g.lines.rolls || g.lines.pretzel) && /^(order|idle)/.test(g.clip));
+    }
+    assert.ok(mixed, 'a mixed order'); assert.ok(eating, 'food is eaten without a mug');
+    balanced(await t.read(), { gold: 40, stock: 60 * 75 + 40 * 50 + 40 * 80 });
+    await t.click('[data-panel=books]');
+    await t.shot('ledger-desktop');
+  }),
+  scene('hire a bartender, watch the shift, pay one wage a day, report and rollover', { speed: 5, save: base({ gold: 60, stock: shelf(40, 20, 20), lifetime: { ...fresh().lifetime, served: 12 }, position: { x: 296, y: 196 } }) }, async t => {
+    const stock = 40 * 75 + 20 * 50 + 20 * 80;
+    await t.click('[data-panel=staff]');
+    await t.shot('staff-desktop');
+    await t.click('[data-command=hire]');
+    assert.equal((await t.read()).gold, 40);
+    await t.click('#close');
+    await t.wait('aleDebug().staff.duty==="arriving"');
+    assert.equal((await t.read()).gold, 35, 'the wage is taken as the shift starts');
+    await t.page(`(()=>{window.duties=[];const step=()=>{const d=aleDebug().staff,e=d.duty+':'+d.clip;if(duties.at(-1)!==e)duties.push(e);requestAnimationFrame(step)};step()})()`);
+    await t.wait('duties.some(d=>d.startsWith("serving:serve-south"))', 40000);
+    await t.shot('bartender-desktop');
+    await t.wait('document.querySelector("#panel-title").textContent==="End of day"&&!document.querySelector("#panel").hidden', 60000);
+    await t.shot('day-report-desktop');
+    const day = await t.read(), duties = await t.page('duties');
+    assert.ok(day.lifetime.served > 12, 'served without the owner');
+    assert.equal(day.lifetime.wages, 500);
+    assert.equal(day.history.at(-1).wages, 500);
+    assert.ok(day.history.at(-1).closing.inventory > 0);
+    balanced(day, { gold: 60, stock });
+    for (const seen of ['arriving:walk-', 'idle:idle-', 'preparing:', 'serving:serve-south', 'leaving:walk-', 'home']) assert.ok(duties.some(d => d.startsWith(seen)), seen + ' in ' + [...new Set(duties)]);
+    await t.click('[data-command=rota]');
+    await t.click('#close');
+    await delay(500);
+    assert.equal((await t.read()).lifetime.wages, 500, 'a day off costs nothing');
+  }),
+  scene('closing the stand keeps the line and lets nobody new join', { save: base({ stock: shelf(40, 10, 10), staff: [{ ...bartender, paidDay: 1 }], position: { x: 296, y: 196 } }) }, async t => {
+    await t.wait('aleDebug().guests.some(g=>g.mode==="queue")', 40000);
+    const { served } = (await t.read()).lifetime;
+    await t.mouse('#hours');
+    assert.equal((await t.read()).open, false);
+    await t.wait(`JSON.parse(localStorage.getItem('${key}')).lifetime.served>${served}`, 20000);
+    await t.wait('!aleDebug().guests.some(g=>["joining","queue"].includes(g.mode))', 20000);
+    assert.equal((await t.read()).lifetime.missed, 0);
+    await t.mouse('#hours');
+    assert.equal((await t.read()).open, true);
+  }),
+  scene('upgrades and stage change redraw the establishment and keep the merchant in place', { save: base({ gold: 400, reputation: 60, stock: shelf(40, 12, 12) }) }, async t => {
     await t.shot('stand-desktop');
     await t.click('[data-panel=build]');
-    for (const id of all.slice(1)) await t.click(`[data-command="upgrade:${id}"]`);
+    for (const id of all) await t.click(`[data-command="upgrade:${id}"]`);
     await t.shot('upgrades-desktop');
     await t.click('#close');
     await delay(300);
     await t.shot('stand-upgraded-desktop');
-    await t.hold('A', 'aleDebug().position.x<=276');
-    await t.hold('S', 'aleDebug().position.y>=350');
-    await t.ready('Trade');
-    await t.click('#interact');
-    const before = await t.read();
-    await t.shot('supplier-desktop');
-    await t.click('[data-command=buy]');
-    assert.equal((await t.read()).beer, before.beer + 20);
-    await t.click('#close');
-    await t.wait('aleDebug().kegs===2');
-    await t.click('[data-panel=stock]');
-    assert.ok(await t.page('document.querySelectorAll(".slot").length===11&&document.querySelector("#panel-content").innerText.includes("40 / 40")'));
-    await t.shot('stock-desktop');
-    await t.click('#close');
-  }),
-  scene('stage purchase keeps the merchant in place', { save: base({ gold: 300, reputation: 60, upgrades: all, mugs: [75, 75, 75], beer: 60, beerValue: 4500 }) }, async t => {
     await t.click('[data-panel=build]');
     await t.click('[data-command=tiki]');
     await t.click('#close');
     assert.ok(Math.abs((await t.look()).position.x - 400) < 1);
-    assert.equal((await t.read()).stage, 'tiki');
-    // Orders are random, so follow whatever the button offers until two customers are served.
-    for (const end = Date.now() + 15000; (await t.read()).lifetime.served < 2 && Date.now() < end; await delay(60))
-      await t.page('(()=>{const b=document.querySelector("#interact");if(!b.disabled)b.click()})()');
-    assert.ok((await t.read()).lifetime.served >= 2);
-    await t.wait('aleDebug().guests.some(g=>g.mode==="drinking")');
+    const s = await t.read();
+    assert.deepEqual([s.stage, s.today.capital], ['tiki', (400 - s.gold) * 100]);
+    await delay(300);
     await t.shot('tiki-upgraded-desktop');
   }),
-  scene('v0.1 save opens, keeps its books and frees a blocked position', { save: base({ stage: 'tiki', position: { x: 385, y: 224 }, gold: 31, reputation: 57, upgrades: ['counter'] }) }, async t => {
-    assert.deepEqual((await t.look()).position, { x: 296, y: 196 });
+  scene('a v0.2 save opens, migrates once, keeps its books and a copy of the original', { save: {
+    version: 1, position: { x: 385, y: 224 }, stage: 'tiki', day: 2, time: 40, open: true, gold: 31, beer: 12, beerValue: 900, mugs: [75, 75], till: 6, reputation: 57,
+    xp: { Hospitality: 116, Commerce: 87, Brewing: 70, Management: 44 }, upgrades: ['counter'], lifetime: { revenue: 9100, goods: 3000, expenses: 9900, served: 29 },
+    today: { revenue: 0, goods: 0, expenses: 0, served: 0 }, history: [{ day: 1, revenue: 9100, goods: 3000, expenses: 9900, served: 29 }], lastOrder: 41, tutorial: 6, intro: true, reducedMotion: false, lastSeen: 1766300000000 } }, async t => {
+    assert.deepEqual((await t.look()).position, { x: 296, y: 196 }, 'a blocked position is freed');
+    await t.wait(`JSON.parse(localStorage.getItem('${key}')).version===2`);
     const s = await t.read();
-    assert.deepEqual([s.gold, s.reputation, s.stage], [31, 57, 'tiki']);
+    assert.deepEqual([s.gold, s.reputation, s.stage, s.till, s.stock.ale, s.mugs, s.lifetime.revenue, s.lifetime.capital, s.lastOrder], [31, 57, 'tiki', 6, { units: 12, value: 900 }, [75, 75], 9100, 9900, 41]);
+    assert.equal(await t.page(`JSON.parse(localStorage.getItem('${key}:before-v03')).beer`), 12);
+    await t.open();
+    assert.equal((await t.read()).lifetime.revenue, 9100);
   }),
-  scene('portrait phone: touch route, crisp scale, no overflow', { width: 390, height: 844, ratio: 3, mobile: true, save: base({ position: { x: 296, y: 196 }, stage: 'tiki', upgrades: all, beer: 70, beerValue: 5000 }) }, async t => {
+  scene('a damaged and a newer save are left alone', { save: { ...base(), version: 3 } }, async t => {
+    assert.match(await t.page('document.querySelector("#message").textContent'), /newer version/);
+    assert.equal(await t.page('document.querySelector("#intro").open'), false);
+    await delay(3300);
+    assert.equal((await t.read()).version, 3);
+    await t.page(`localStorage.setItem('${key}','{broken')`);
+    await t.open();
+    await delay(3300);
+    assert.equal(await t.page(`localStorage.getItem('${key}')`), '{broken');
+    assert.match(await t.page('document.querySelector("#message").textContent'), /damaged/);
+  }),
+  scene('portrait phone: touch route, crisp scale, no overflow, rotation', { width: 390, height: 844, ratio: 3, mobile: true, save: base({ position: { x: 296, y: 196 }, stage: 'tiki', upgrades: all, stock: shelf(70, 30, 30), staff: [bartender], gold: 60 }) }, async t => {
     assert.ok(Number.isInteger((await t.look()).zoom));
     const box = await t.page('(()=>{const r=document.querySelector("[data-move=east]").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
     await t.cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [box] });
-    await t.wait('aleDebug().position.x>=390');
+    await t.wait('aleDebug().position.x>=370');
     await t.cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await t.ready('Pour');
-    await t.click('#interact');
-    await t.wait('!document.querySelector("#patience").hidden');
+    await t.wait('!document.querySelector("#patience").hidden', 40000);
     assert.ok(await fits(t), 'portrait overflow');
     await t.shot('tiki-mobile');
-    await t.click('[data-panel=stock]');
-    await t.shot('stock-mobile');
-    assert.ok(await t.page('document.querySelector("#panel").scrollWidth<=document.querySelector("#panel").clientWidth'));
+    for (const id of Object.keys(menus)) {
+      await t.click(`[data-panel=${id}]`);
+      assert.ok(await t.page('document.querySelector("#panel-content").scrollWidth<=document.querySelector("#panel-content").clientWidth'), id + ' overflows sideways');
+      if (id === 'stock' || id === 'books') await t.shot(id + '-mobile');
+    }
     await t.click('#close');
     // Rotate without reloading.
     await t.cdp('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 3, mobile: true });
     await t.wait('Math.abs(document.querySelector("#world canvas").getBoundingClientRect().width-document.querySelector("#world").clientWidth)<=2');
-    assert.ok(Number.isInteger((await t.look()).zoom) && await fits(t));
+    const turned = { zoom: (await t.look()).zoom, size: await t.page('[innerWidth,innerHeight,document.documentElement.scrollWidth,document.documentElement.scrollHeight].join()') };
+    assert.ok(Number.isInteger(turned.zoom) && await fits(t), JSON.stringify(turned));
+    // The merchant's head stays clear of the counters at the top once the view has settled.
+    await delay(1200);
+    assert.ok(await t.page(`(()=>{const v=document.querySelector('#world').getBoundingClientRect(),bar=document.querySelector('.world-ledger').getBoundingClientRect(),d=aleDebug(),k=d.zoom/devicePixelRatio;
+      return v.top+(d.position.y-d.view.y-58)*k>=bar.bottom})()`), 'merchant hidden in landscape');
     await t.shot('tiki-landscape');
+    // The longest order with a message under it still fits.
+    for (const [width, height] of [[844, 390], [390, 844], [360, 640]]) {
+      await t.cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true });
+      await delay(200);
+      assert.ok(await t.page(`(()=>{const put=(q,x)=>document.querySelector(q).textContent=x;document.querySelector('#patience').hidden=false;
+        put('#order','Goblin Merchant: 2 pale ales and 2 pretzels');put('#message',"The bartender started today's shift. Wage paid: 5 gold.");
+        return document.documentElement.scrollHeight<=innerHeight+3})()`), width + 'x' + height + ' overflows with a long order');
+    }
   }),
   scene('small phone and closed evening', { width: 360, height: 640, ratio: 2, mobile: true, save: base({ time: 164 }) }, async t => {
     await t.wait('document.querySelector("#hours").textContent==="Closed"');
     assert.ok(await fits(t), 'small phone overflow');
+    assert.ok(await t.page('[...document.querySelectorAll(".toolbar button")].every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().height>=44)'), 'menu buttons fit');
     await t.shot('night-mobile');
   }),
 ];
