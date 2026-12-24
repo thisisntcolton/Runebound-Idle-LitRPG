@@ -54,3 +54,9 @@ canvas{height:clamp(190px,47dvh,500px);aspect-ratio:auto}
 @media(max-width:400px){.arena-actions{padding-inline:12px}.arena-actions button{padding-inline:6px}.battle-report{padding-inline:12px}}
 
 .preparation-enter{background:#a66a35;color:#fff7e5;border-color:#d5a45e}
+.road{border-top:1px solid var(--line);margin-top:16px;padding-top:8px}
+.road h2{color:var(--gold);font-size:1.1rem}
+.road p,.road li{font-size:.84rem;line-height:1.5;overflow-wrap:anywhere}
+.road ul{padding-left:19px}
+.road summary{font-size:.9rem}
+.road select{width:100%;min-height:44px}

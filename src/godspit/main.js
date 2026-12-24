@@ -1,3 +1,5 @@
+import { equippedChampion, itemById, ranks } from './road.ts';
+import { renderRoad } from './road-ui.js';
 import { CLASSES, TICK_MS } from './duel.ts';
 import { DuelV3 } from './duel-v3.ts';
 import { restoreLoadout, weapons } from './strategy.ts';
@@ -94,6 +96,7 @@ function mount() {
     el('name').disabled = locked;
     const { profile, kit, id } = setup();
     showPreparation(profile, kit, id, locked);
+    renderRoad(el('road'), save, locked, next => { if (persist(next)) ready(); });
     el('create').hidden = Boolean(save) || readOnly;
     el('engage').disabled = el('fight').disabled = !renderer || !save || locked;
     for (const slot of ['weapon', 'armor']) {
@@ -144,9 +147,9 @@ function mount() {
     el('battleReport').hidden = true;
     el('battleReport').open = false;
     const { profile, kit, id } = setup();
-    el('skills').textContent = 'Equipped ability: ' + weapons[kit.weaponId].ability + '. Existence: ' + (profile.existenceTier ?? 'mortal') + '.';
+    el('skills').textContent = 'Equipped ability: ' + weapons[kit.weaponId].ability + '. Ascension: ' + ranks[profile.road?.rank ?? 0] + '.';
     el('phase').textContent = readOnly ? 'Champion save unavailable' : save ? 'Ready for battle' : 'Create your champion to enter';
-    current = new DuelV3({ ...profile.champion, kit }, rivalOffer(id, profile).fighter, 0).snapshot();
+    current = new DuelV3({ ...equippedChampion(profile, kit), kit }, rivalOffer(id, profile).fighter, 0).snapshot();
     if (save?.report) showReport(save.report);
     previous = current;
     renderer?.reset();
@@ -198,7 +201,7 @@ function mount() {
     const result = { player: 'Victory', enemy: 'Defeat', draw: 'Draw' }[outcome];
     const levelUp = next.champion.level > before.champion.level ? ` · Level ${next.champion.level}` : '';
     const xp = before.pending.engineVersion === 3 ? before.pending.rewards[outcome].xp : REWARDS[outcome].xp;
-    el('phase').textContent = `${result} · +${xp} XP · +${next.gold - before.gold} gold${levelUp}`;
+    el('phase').textContent = `${result} · +${xp} XP · +${next.gold - before.gold} gold${levelUp}${next.road?.lastLoot ? ' · Loot: ' + itemById(next.road.lastLoot).name : ''}${(next.road?.divinity ?? 0) > (before.road?.divinity ?? 0) ? ' · +1 Divinity' : ''}`;
     if (outcome === 'player') audio.play('victory');
     showReport(version === 3 ? next.report : undefined);
     updateControls();

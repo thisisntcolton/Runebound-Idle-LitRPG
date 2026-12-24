@@ -1,3 +1,4 @@
+import { freshRoad, validRoad, equippedChampion, rollAward, validAward, applyAward, type Road, type RoadAward } from './road.ts';
 import { existenceTiers, restoreLoadout, isArmor, isWeapon, isStance, type Loadout, type ExistenceTier, type StrategicFighter } from './strategy.ts';
 import { isRival, rivalOffer, type RivalId, type RewardTable } from './rivals.ts';
 import type { DuelV3 } from './duel-v3.ts';
@@ -18,6 +19,7 @@ export type StrategicPending = {
     enemy: StrategicFighter;
     rival: RivalId;
     rewards: RewardTable;
+    award?: RoadAward;
 };
 export type PendingDuel = LegacyPending | StrategicPending;
 
@@ -59,6 +61,7 @@ export type Save = {
     selectedRival?: RivalId;
     existenceTier?: ExistenceTier;
     report?: BattleReport;
+    road?: Road;
 };
 export const fresh = (classId: ClassId = 'berserker'): Save => ({ version: 1, champion: { name: CLASSES[classId].title, classId, level: 1, weapon: 0, armor: 0, stance: 'balanced' }, xp: 0, gold: 0, wins: 0, losses: 0, draws: 0, nextMatch: 1, pending: null });
 const integer = (x: unknown, min = 0, max = 1e9): x is number => typeof x === 'number' && Number.isInteger(x) && x >= min && x <= max;
@@ -82,7 +85,7 @@ function validKit(value: unknown): value is Loadout {
 }
 
 export function validStrategicPending(value: StrategicPending) {
-    return isRival(value.rival) && validKit(value.player.kit) && validKit(value.enemy.kit) &&
+    return (value.award === undefined || (validAward(value.award) && (value.award.trial === null || value.award.trial === value.rival))) && isRival(value.rival) && validKit(value.player.kit) && validKit(value.enemy.kit) &&
         sides.every(side => rewardFields.every(field => integer(value.rewards?.[side]?.[field], 0, 100)));
 }
 
@@ -94,7 +97,7 @@ function validReport(value: BattleReport | undefined) {
 }
 
 export function prepareSave(save: Save): Save {
-    return { ...save, strategyVersion: 1, kit: restoreLoadout(save.champion, save.kit),
+    return { ...save, road: save.road ?? freshRoad(), strategyVersion: 1, kit: restoreLoadout(save.champion, save.kit),
         selectedRival: isRival(save.selectedRival) ? save.selectedRival : 'practice',
         existenceTier: existenceTiers.includes(save.existenceTier!) ? save.existenceTier : 'mortal',
         report: validReport(save.report) ? save.report : undefined };
@@ -106,6 +109,7 @@ export function decode(raw: string | null): Save | null {
         if (!s || s.version !== 1 || !fighter(s.champion) || !['xp', 'gold', 'wins', 'losses', 'draws'].every(k => integer(s[k])) || !integer(s.nextMatch, 1) || !(s.pending === null || (integer(s.pending?.seed, 0, 0xffffffff) && fighter(s.pending.player) && fighter(s.pending.enemy) && supportedEngine(s.pending.engineVersion))))
             return null;
         if (s.pending?.engineVersion === 3 && !validStrategicPending(s.pending)) return null;
+        if (s.road !== undefined && !validRoad(s.road)) return null;
         if (s.strategyVersion !== undefined && s.strategyVersion !== 1) return null;
         return s.strategyVersion === 1 ? prepareSave(s) : s as Save;
     }
@@ -128,10 +132,13 @@ export function beginStrategic(s: Save, id: RivalId): Save {
     const offer = rivalOffer(id, s);
     if (!offer.available) return s;
     const next = prepareSave(s);
+    const seed = Math.imul(s.nextMatch, 2654435761) >>> 0;
+    const award = rollAward(next, id, seed);
+    if (offer.rewards.player.xp === 0 && !award.trial) award.item = null;
     return { ...next, selectedRival: id, pending: {
-        seed: Math.imul(s.nextMatch, 2654435761) >>> 0, engineVersion: 3, rival: id,
-        player: { ...next.champion, kit: restoreLoadout(next.champion, next.kit) },
-        enemy: offer.fighter, rewards: offer.rewards
+        seed, engineVersion: 3, rival: id,
+        player: { ...equippedChampion(next), kit: restoreLoadout(next.champion, next.kit) },
+        enemy: offer.fighter, rewards: offer.rewards, award
     } };
 }
 
@@ -150,7 +157,7 @@ export function settle(s: Save, seed: number, outcome: Outcome, match?: Match): 
         remainder -= level * 60;
         level++;
     }
-    return { ...s, ...(report && { report }), pending: null, nextMatch: s.nextMatch + 1, champion: { ...s.champion, level }, xp: remainder, gold: s.gold + reward.gold, wins: s.wins + Number(win), losses: s.losses + Number(outcome === 'enemy'), draws: s.draws + Number(outcome === 'draw') };
+    return { ...s, ...(pending.engineVersion === 3 && pending.award && { road: applyAward(s.road ?? freshRoad(), pending.award, win) }), ...(report && { report }), pending: null, nextMatch: s.nextMatch + 1, champion: { ...s.champion, level }, xp: remainder, gold: s.gold + reward.gold, wins: s.wins + Number(win), losses: s.losses + Number(outcome === 'enemy'), draws: s.draws + Number(outcome === 'draw') };
 }
 export function upgrade(s: Save, slot: 'weapon' | 'armor'): Save {
     const rank = s.champion[slot], cost = 25 + rank * 20;

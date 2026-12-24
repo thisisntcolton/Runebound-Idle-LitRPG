@@ -1,3 +1,4 @@
+import { equippedChampion } from './road.ts';
 import { DuelV3 } from './duel-v3.ts';
 import { rivalIds, rivalOffer } from './rivals.ts';
 import { armors, weapons, tacticsFor, restoreLoadout } from './strategy.ts';
@@ -24,7 +25,7 @@ export function updateKit(el, champion, selected, previous) {
 export function makePreparation(el) {
   let forecastKey, forecastLabel;
   return function render(profile, kit, selected, locked) {
-    const { champion } = profile;
+    const champion = equippedChampion(profile, kit);
     el('stance').value = kit.tactics.stance;
     el('weaponProfile').value = kit.weaponId;
     el('armorProfile').value = kit.armorId;
@@ -32,7 +33,7 @@ export function makePreparation(el) {
     for (const id of preparationControls) el(id).disabled = locked;
     for (const option of el('rival').options) {
       const offer = rivalOffer(option.value, profile);
-      option.textContent = offer.available ? offer.fighter.name : offer.fighter.name + ' (win a duel to unlock)';
+      option.textContent = offer.available ? offer.fighter.name : offer.fighter.name + ' (requires ' + offer.unlockText + ')';
       option.disabled = !offer.available;
     }
     const offer = rivalOffer(selected, profile);
@@ -57,6 +58,9 @@ export function makePreparation(el) {
     el('rivalMatchup').textContent = forecastLabel ?
       `${forecastLabel} estimate for this loadout and tactics. Results vary by duel.` : '';
     const { player: victory, enemy: loss } = offer.rewards;
-    el('rivalRewards').textContent = `Victory: ${victory.xp} XP, ${victory.gold} gold | Defeat: ${loss.xp} XP, ${loss.gold} gold.`;
+    const completed = profile.road?.completed.includes(selected);
+    const loot = offer.championship && !completed ? 'First victory: 1 Divinity + unowned equipment (while available).' :
+      victory.xp ? 'Victory: 25% equipment drop chance while unowned items remain. Completed championship XP/gold rewards are reduced.' : 'Overmatched: no XP, gold or equipment.';
+    el('rivalRewards').textContent = `Victory: ${victory.xp} XP, ${victory.gold} gold | Defeat: ${loss.xp} XP, ${loss.gold} gold. ${loot}`;
   };
 }
