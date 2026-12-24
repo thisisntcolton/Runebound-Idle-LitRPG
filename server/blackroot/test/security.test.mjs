@@ -26,3 +26,14 @@ test('persistence failure does not welcome an online identity',async()=>{
   try{client=await connect(service.port);client.send({type:'auth',protocol:1,ticket:await ticket(service.port,'DiskFailure')});assert.equal((await client.wait('error')).code,'persistence_unavailable');assert.equal(client.messages.some(m=>m.type==='welcome'),false);assert.equal(service.metrics().players,0);assert.equal((await fetch(`http://127.0.0.1:${service.port}/health`)).status,503);
   }finally{await client?.close();await service.close().catch(()=>{});}
 });
+test('logout revokes sessions and empty rooms expire without affecting identity',async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'br-cleanup-'));const store=await openStore({file:join(dir,'data.json')});
+  const service=await startService({store,origin,devPassword:password,port:0,reconnectMs:100,log:()=>{}});const clients=[];
+  try{
+    const client=await connect(service.port,{ticket:await ticket(service.port,'Cleanup')});clients.push(client);const resume=client.welcome.resume;
+    client.send({type:'join',mode:'create-private'});const room=(await client.wait('joined')).room;assert.ok(service.rooms.has(room.id));
+    client.send({type:'logout'});await new Promise(resolve=>client.socket.once('close',resolve));
+    const replay=await connect(service.port);clients.push(replay);replay.send({type:'auth',protocol:1,resume});assert.equal((await replay.wait('error')).code,'session_expired');
+    await delay(10200);assert.equal(service.rooms.has(room.id),false);assert.ok(store.data.accounts['dev:cleanup']);
+  }finally{await Promise.all(clients.map(c=>c.close()));await service.close();await rm(dir,{recursive:true,force:true});}
+});

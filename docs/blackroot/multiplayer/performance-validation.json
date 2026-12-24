@@ -1,0 +1,123 @@
+{
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32",
+    "scope": "single local process, synthetic WebSocket clients; browser FPS measured separately"
+  },
+  "results": [
+    {
+      "connections": 2,
+      "rooms": 1,
+      "seconds": 3.003,
+      "averageConnectJoinMs": 33,
+      "cpuOneCorePercent": 0,
+      "rssMiB": 63.7,
+      "outboundBytesPerPlayerSecond": 5057,
+      "inboundMessagesPerPlayerSecond": 15.7,
+      "maxSimulationMs": 0.141,
+      "snapshotsPerPlayer": 28
+    },
+    {
+      "connections": 4,
+      "rooms": 1,
+      "seconds": 3.004,
+      "averageConnectJoinMs": 33,
+      "cpuOneCorePercent": 0,
+      "rssMiB": 65.9,
+      "outboundBytesPerPlayerSecond": 7723,
+      "inboundMessagesPerPlayerSecond": 15.6,
+      "maxSimulationMs": 0.222,
+      "snapshotsPerPlayer": 28
+    },
+    {
+      "connections": 8,
+      "rooms": 1,
+      "seconds": 3.011,
+      "averageConnectJoinMs": 31,
+      "cpuOneCorePercent": 0,
+      "rssMiB": 62.94,
+      "outboundBytesPerPlayerSecond": 13354,
+      "inboundMessagesPerPlayerSecond": 15.9,
+      "maxSimulationMs": 0.108,
+      "snapshotsPerPlayer": 29
+    },
+    {
+      "connections": 16,
+      "rooms": 1,
+      "seconds": 3.014,
+      "averageConnectJoinMs": 32,
+      "cpuOneCorePercent": 1.56,
+      "rssMiB": 68.38,
+      "outboundBytesPerPlayerSecond": 25525,
+      "inboundMessagesPerPlayerSecond": 15.9,
+      "maxSimulationMs": 0.131,
+      "snapshotsPerPlayer": 32
+    },
+    {
+      "connections": 32,
+      "rooms": 2,
+      "seconds": 3.002,
+      "averageConnectJoinMs": 32,
+      "cpuOneCorePercent": 13.06,
+      "rssMiB": 78.81,
+      "outboundBytesPerPlayerSecond": 24888,
+      "inboundMessagesPerPlayerSecond": 16.3,
+      "maxSimulationMs": 0.168,
+      "snapshotsPerPlayer": 36
+    },
+    {
+      "connections": 64,
+      "rooms": 4,
+      "seconds": 3.006,
+      "averageConnectJoinMs": 31,
+      "cpuOneCorePercent": 14.01,
+      "rssMiB": 97.05,
+      "outboundBytesPerPlayerSecond": 25798,
+      "inboundMessagesPerPlayerSecond": 17,
+      "maxSimulationMs": 0.251,
+      "snapshotsPerPlayer": 46
+    },
+    {
+      "simulatedRoundTripLatencyMs": 50,
+      "jitterMs": 10,
+      "measuredRoomRoundTripMs": [
+        63,
+        110,
+        78,
+        77
+      ],
+      "snapshotDrops": 4,
+      "dropModel": "one in 25 application snapshots, not TCP packet loss",
+      "movementObserved": true,
+      "reconnected": true
+    },
+    {
+      "simulatedRoundTripLatencyMs": 100,
+      "jitterMs": 10,
+      "measuredRoomRoundTripMs": [
+        140,
+        140,
+        137,
+        122
+      ],
+      "snapshotDrops": 4,
+      "dropModel": "one in 25 application snapshots, not TCP packet loss",
+      "movementObserved": true,
+      "reconnected": true
+    },
+    {
+      "simulatedRoundTripLatencyMs": 200,
+      "jitterMs": 10,
+      "measuredRoomRoundTripMs": [
+        204,
+        232,
+        234,
+        247
+      ],
+      "snapshotDrops": 4,
+      "dropModel": "one in 25 application snapshots, not TCP packet loss",
+      "movementObserved": true,
+      "reconnected": true
+    }
+  ]
+}

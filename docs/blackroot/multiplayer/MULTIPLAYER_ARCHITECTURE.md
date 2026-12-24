@@ -15,7 +15,7 @@ The historical README/roadmap mentions v0.8.8a/v0.8.9; those are historical inte
 - Legacy Idle Realms Google authentication uses signed HttpOnly `rb_session`, `/api/auth/*`, `/api/me`, Neon users and private Runebound cloud saves. Neon credentials remain on Vercel.
 - Connected Worlds branch `3c73d74` adds separate Supabase account infrastructure and planned cloud-save boundaries, but no authoritative room server. It is unmerged. No safe automatic identity mapping exists between that UUID system and legacy accounts. Do not merge its hub/UI/auth changes merely to make this feature work.
 - No existing Blackroot WebSocket, multiplayer room, movement replication or online progression implementation was found in these branches.
-- Vercel functions remain ticket issuers, not persistent socket hosts. Existing other-game entry points, package lock, build configuration and deployment configuration are untouched.
+- Vercel functions remain ticket issuers, not persistent socket hosts. Existing other-game entry points, package lock and build configuration are untouched. The sole shared deployment-config change disables automatic deployments for this exact feature branch, preventing the authorized push from publishing a preview. Main/other branches are not disabled.
 
 ## Decision
 

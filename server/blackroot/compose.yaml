@@ -1,0 +1,19 @@
+# Optional local PostgreSQL. Requires Docker and your own local password.
+services:
+  database:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: blackroot_online
+      POSTGRES_USER: blackroot
+      POSTGRES_PASSWORD: ${BLACKROOT_DATABASE_PASSWORD:?Set a local database password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - blackroot_online_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blackroot -d blackroot_online"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  blackroot_online_data:
