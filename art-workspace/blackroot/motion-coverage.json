@@ -1052,262 +1052,587 @@
         "name": "Barnaby Crumbs",
         "id": 1,
         "portraitFrame": "npc-001",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-001-barnaby-crumbs-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-002-mabel-thistlewick",
         "name": "Mabel Thistlewick",
         "id": 2,
         "portraitFrame": "npc-002",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-002-mabel-thistlewick-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-003-garrick-iron-thumb",
         "name": "Garrick Iron-Thumb",
         "id": 3,
         "portraitFrame": "npc-003",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-003-garrick-iron-thumb-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-004-pippa-copperkettle",
         "name": "Pippa Copperkettle",
         "id": 4,
         "portraitFrame": "npc-004",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-004-pippa-copperkettle-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-005-old-man-fenwick",
         "name": "Old Man Fenwick",
         "id": 5,
         "portraitFrame": "npc-005",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-005-old-man-fenwick-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-006-tilly-loomwright",
         "name": "Tilly Loomwright",
         "id": 6,
         "portraitFrame": "npc-006",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-006-tilly-loomwright-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-007-humphrey-gilded-tooth",
         "name": "Humphrey Gilded-Tooth",
         "id": 7,
         "portraitFrame": "npc-007",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-007-humphrey-gilded-tooth-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-008-greta-turnip-chucker",
         "name": "Greta Turnip-Chucker",
         "id": 8,
         "portraitFrame": "npc-008",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-008-greta-turnip-chucker-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-009-cedric-ink-stain",
         "name": "Cedric Ink-Stain",
         "id": 9,
         "portraitFrame": "npc-009",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-009-cedric-ink-stain-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-010-bramwell-hogg",
         "name": "Bramwell Hogg",
         "id": 10,
         "portraitFrame": "npc-010",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-010-bramwell-hogg-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-011-wanda-wick-dipper",
         "name": "Wanda Wick-Dipper",
         "id": 11,
         "portraitFrame": "npc-011",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-011-wanda-wick-dipper-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-012-oswin-pebble-kicker",
         "name": "Oswin Pebble-Kicker",
         "id": 12,
         "portraitFrame": "npc-012",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-012-oswin-pebble-kicker-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-013-mirella-fizz-pot",
         "name": "Mirella Fizz-Pot",
         "id": 13,
         "portraitFrame": "npc-013",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-013-mirella-fizz-pot-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-014-doran-plank-splitter",
         "name": "Doran Plank-Splitter",
         "id": 14,
         "portraitFrame": "npc-014",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-014-doran-plank-splitter-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-015-beatrice-spoon-bender",
         "name": "Beatrice Spoon-Bender",
         "id": 15,
         "portraitFrame": "npc-015",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-015-beatrice-spoon-bender-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-016-neddy-mud-hopper",
         "name": "Neddy Mud-Hopper",
         "id": 16,
         "portraitFrame": "npc-016",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-016-neddy-mud-hopper-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-017-silas-feather-plucker",
         "name": "Silas Feather-Plucker",
         "id": 17,
         "portraitFrame": "npc-017",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-017-silas-feather-plucker-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-018-agatha-salt-pinch",
         "name": "Agatha Salt-Pinch",
         "id": 18,
         "portraitFrame": "npc-018",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-018-agatha-salt-pinch-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-019-jasper-cork-popper",
         "name": "Jasper Cork-Popper",
         "id": 19,
         "portraitFrame": "npc-019",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-019-jasper-cork-popper-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-020-nora-bell-ringer",
         "name": "Nora Bell-Ringer",
         "id": 20,
         "portraitFrame": "npc-020",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-020-nora-bell-ringer-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-021-toby-barrel-stave",
         "name": "Toby Barrel-Stave",
         "id": 21,
         "portraitFrame": "npc-021",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-021-toby-barrel-stave-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-022-clarissa-puddle-jumper",
         "name": "Clarissa Puddle-Jumper",
         "id": 22,
         "portraitFrame": "npc-022",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-022-clarissa-puddle-jumper-walk.png",
+            "action": "walk",
+            "directions": [
+              "east",
+              "west"
+            ],
+            "mirrored": [
+              "west"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-023-rupert-cheese-wheel",
         "name": "Rupert Cheese-Wheel",
         "id": 23,
         "portraitFrame": "npc-023",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-023-rupert-cheese-wheel-walk.png",
+            "action": "walk",
+            "directions": [
+              "east",
+              "west"
+            ],
+            "mirrored": [
+              "west"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-024-evelyn-quill-snapper",
         "name": "Evelyn Quill-Snapper",
         "id": 24,
         "portraitFrame": "npc-024",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-024-evelyn-quill-snapper-walk.png",
+            "action": "walk",
+            "directions": [
+              "east",
+              "west"
+            ],
+            "mirrored": [
+              "west"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       },
       {
         "actor": "npc-025-walter-chimney-sweep",
         "name": "Walter Chimney-Sweep",
         "id": 25,
         "portraitFrame": "npc-025",
-        "locomotion": false,
-        "clips": [],
-        "status": "pending",
-        "gap": "No world motion in this batch"
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-018-townsfolk",
+            "file": "runtime/npc-025-walter-chimney-sweep-walk.png",
+            "action": "walk",
+            "directions": [
+              "south",
+              "west",
+              "east",
+              "north"
+            ],
+            "mirrored": []
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
       }
     ]
   },
   "stats": {
-    "clips": 56,
-    "sourceMasters": 20,
-    "authoredFrames": 320,
-    "exportedFrames": 512,
+    "clips": 81,
+    "sourceMasters": 27,
+    "authoredFrames": 432,
+    "exportedFrames": 720,
     "regularCreatures": 27,
     "bosses": 7,
     "residents": 11,
-    "townsfolk": 0,
+    "townsfolk": 25,
     "roleActors": 3
   },
   "plannedOnlyCreatureIDs": [

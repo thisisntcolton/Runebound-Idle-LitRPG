@@ -36,7 +36,7 @@ Created 2026-12-24 against verified repository main `4c42e59f3c2c97dffc8be2adc38
 | BR-ART-015 | Visible equipment and synchronized overlays | Proposed; pilot first |
 | BR-ART-016 | Culinary ingredients, meals and packed food | Proposed |
 | BR-ART-017 | Angler’s Chronicle — 100 fish | Proposed; validate existing atlas |
-| BR-ART-018 | NPC roster, portraits and dialogue presentation | Proposed; prioritize active NPCs |
+| BR-ART-018 | NPC roster, portraits and dialogue presentation | Generated; partial motion wave — [review](BR-ART-018-townsfolk/README.md) |
 | BR-ART-019 | Combat feedback, status effects and ability icons | Proposed; current combat first |
 | BR-ART-020 | Mobile/desktop UI, map and Chronicle visual system | Proposed |
 | BR-ART-021 | War of the Tribes — faction, settlement and commander art | Conditional; divergent branch |

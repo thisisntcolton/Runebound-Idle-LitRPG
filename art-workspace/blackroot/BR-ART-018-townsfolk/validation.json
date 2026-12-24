@@ -1,0 +1,315 @@
+{
+  "pack": "BR-ART-018-townsfolk",
+  "checks": {
+    "exactAtlasDimensions": true,
+    "rgbaTransparency": true,
+    "allCellsNonempty": true,
+    "nativeFrameHashesDistinct": true,
+    "sourceCropEdgeFlags": 0,
+    "sha256Verified": true,
+    "visualContactReview": "Candidate sheets inspected in source and native contact views; small art/identity or pivot adjustments may still be needed.",
+    "gameplayTested": false
+  },
+  "clips": [
+    {
+      "file": "runtime/npc-001-barnaby-crumbs-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "caed6b7c65a1ce79ad27d0c8e7a77b3270dec14d86608057a1c549b201dea85b",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-002-mabel-thistlewick-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "fd36523cde3064c8eb6af06c2140779bb1da8d5aeb9489ffbd962a2ca6d5b330",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-003-garrick-iron-thumb-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "86065d9ded26bccff3b58cff086b98f83cce0f6f67dcfb2108c84e7fdfb4bb48",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-004-pippa-copperkettle-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "1a7130db5308943ce8f426624c93b3c987e4674f1b45293d794a3160607eb4f6",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-005-old-man-fenwick-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "222444533d162a74e0f9e91877517d3dc6eaf85cfd55a401c855d53a69494d68",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-006-tilly-loomwright-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "2e6bc94ed60c89d2f29574da348dd2efae847316721fbb80361af97a721688f9",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-007-humphrey-gilded-tooth-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "4d22b0666e086b2f3c1f7efc4b9a2e7deb752f5dd48acb20b1037cde9da7c3e6",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-008-greta-turnip-chucker-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "91dd5723811702f2aa8a0a101018d7a40f959bb0f226a2c61afcc361602ab1b7",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-009-cedric-ink-stain-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "da6f43260698c03ab14d89c878c1b05bae861f6011d9d51e97f634137aca174e",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-010-bramwell-hogg-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "d8cfb256e45b3f76a9477697ddcc93c77968110839b2ca24ec4464f8aaed5106",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-011-wanda-wick-dipper-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "85a98a93fcbd84dbf81128aa25d8dafe4c260e35d6bdf1026218661b2cbb48ba",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-012-oswin-pebble-kicker-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "bd384857430f9d65fed659eee841f48705af6fe750422db84834232a2a5d76ca",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-013-mirella-fizz-pot-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "dae2f63f54de54818178f0d9cb0dd6b135d30c52ed13973a505cb777b450cd23",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-014-doran-plank-splitter-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "5f8831ac4b5f3e3fe1c20ff233552b859c79ec17de23e0ec85a60bf60bb5edbb",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-015-beatrice-spoon-bender-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "6900cf2ed81f6a2177c0c932eb40e905b10ebdc1f3971f93fb21b0cc35d17575",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-016-neddy-mud-hopper-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "cab6ce1ee4de5f5584acef696450e2d5aca8d1ba13f5ee94a5f54446160f6deb",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-017-silas-feather-plucker-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "4be77b2f14ad8fe216565ee1907aa41dc5ca3024b8c88f8a493d15079f6f1c22",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-018-agatha-salt-pinch-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "7496bb4d80dd519265148715e405f60c3f5af540757b79f749afbc83bf5c56b5",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-019-jasper-cork-popper-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "5f4206fcffb1414f2498f6896729c3db67f24e925d2a16ac6383eabe6cabe379",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-020-nora-bell-ringer-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "f70ad786d53f46a2b44b896a1f1d15e21abb3b532e4aaa3b27289aeb7e3ca655",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-021-toby-barrel-stave-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "45c8689ba835a1e6f058a316b5cc7679be3f6a2738f61fdc24449f3060fff796",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-022-clarissa-puddle-jumper-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "2216432105454404dcb88abbd3c146f04723a28af1c2a6a89a5897a0c8897e1d",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-023-rupert-cheese-wheel-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "6ea4def28b9d20925542f82a12f6c95e681b8cee8b7c0b03a06a77de508ae26f",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-024-evelyn-quill-snapper-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "4557f23d3d6926c1dd54f36c5027156a7cad4c3404056f95dded69dea97f66ce",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/npc-025-walter-chimney-sweep-walk.png",
+      "dimensions": [
+        256,
+        320
+      ],
+      "frames": 16,
+      "authoredFrames": 16,
+      "uniqueFrames": 16,
+      "sha256": "514aee45dd99473a99e91c66199d0d5f6579a03e46af96ed3b314569176368c4",
+      "edgeWarnings": []
+    }
+  ]
+}

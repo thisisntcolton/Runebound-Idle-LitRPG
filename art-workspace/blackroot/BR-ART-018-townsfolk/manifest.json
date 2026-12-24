@@ -1,0 +1,6098 @@
+{
+  "pack": "BR-ART-018-townsfolk",
+  "heading": "Portrait-to-world townsfolk",
+  "sourceMainRef": "4c42e59f3c2c97dffc8be2adc381e92a919c0da6",
+  "scope": "Art-only production candidate, no runtime edits",
+  "status": "generated",
+  "reviewState": "geometry validated; owner and gameplay QA pending",
+  "notes": "Living full-body proposals derived from the exact first 25 registered townsfolk portrait frames. Four-pose walk cycles for each, most with mirrored opposite side; Walter has an independently generated four-direction sheet. Do not replace dialogue portraits: these are separate world actor assets. Other roster categories, additional directions and activity/idle states remain open.",
+  "sourceGroups": [
+    {
+      "key": "townsfolk-1",
+      "master": "source-art/townsfolk-1.png",
+      "originalDimensions": [
+        1199,
+        1312
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "townsfolk-2",
+      "master": "source-art/townsfolk-2.png",
+      "originalDimensions": [
+        1246,
+        1263
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "townsfolk-3",
+      "master": "source-art/townsfolk-3.png",
+      "originalDimensions": [
+        1269,
+        1240
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "townsfolk-4",
+      "master": "source-art/townsfolk-4.png",
+      "originalDimensions": [
+        1261,
+        1247
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "townsfolk-5",
+      "master": "source-art/townsfolk-5.png",
+      "originalDimensions": [
+        1216,
+        1293
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "townsfolk-6",
+      "master": "source-art/townsfolk-6.png",
+      "originalDimensions": [
+        1261,
+        1247
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "townsfolk-7",
+      "master": "source-art/townsfolk-7.png",
+      "originalDimensions": [
+        1266,
+        1242
+      ],
+      "edgeWarnings": []
+    }
+  ],
+  "clipCount": 25,
+  "authoredFrames": 112,
+  "exportedFrames": 208,
+  "clips": [
+    {
+      "actor": "npc-001-barnaby-crumbs",
+      "action": "walk",
+      "file": "runtime/npc-001-barnaby-crumbs-walk.png",
+      "sourceMaster": "source-art/townsfolk-1.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "sourceCrops": [
+        {
+          "x": 57,
+          "y": 15,
+          "w": 211,
+          "h": 276,
+          "n": 34773,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 352,
+          "y": 13,
+          "w": 187,
+          "h": 279,
+          "n": 30739,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 637,
+          "y": 16,
+          "w": 200,
+          "h": 273,
+          "n": 32961,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 934,
+          "y": 11,
+          "w": 180,
+          "h": 275,
+          "n": 28911,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 56,
+          "h": 73,
+          "n": 2452
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2181
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 53,
+          "h": 72,
+          "n": 2312
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 48,
+          "h": 73,
+          "n": 2050
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 56,
+          "h": 73,
+          "n": 2452
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2181
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 53,
+          "h": 72,
+          "n": 2312
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 48,
+          "h": 73,
+          "n": 2050
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "caed6b7c65a1ce79ad27d0c8e7a77b3270dec14d86608057a1c549b201dea85b",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Barnaby Crumbs",
+      "registryId": 1,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-001",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-002-mabel-thistlewick",
+      "action": "walk",
+      "file": "runtime/npc-002-mabel-thistlewick-walk.png",
+      "sourceMaster": "source-art/townsfolk-1.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "sourceCrops": [
+        {
+          "x": 69,
+          "y": 338,
+          "w": 181,
+          "h": 296,
+          "n": 34149,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 361,
+          "y": 336,
+          "w": 169,
+          "h": 293,
+          "n": 31158,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 644,
+          "y": 341,
+          "w": 179,
+          "h": 288,
+          "n": 33691,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 941,
+          "y": 335,
+          "w": 165,
+          "h": 290,
+          "n": 30050,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 9,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2135
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "w": 42,
+          "h": 73,
+          "n": 1948
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 45,
+          "h": 72,
+          "n": 2111
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 1889
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2135
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "w": 42,
+          "h": 73,
+          "n": 1948
+        },
+        {
+          "x": 10,
+          "y": 6,
+          "w": 45,
+          "h": 72,
+          "n": 2111
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 1889
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "fd36523cde3064c8eb6af06c2140779bb1da8d5aeb9489ffbd962a2ca6d5b330",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Mabel Thistlewick",
+      "registryId": 2,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-002",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-003-garrick-iron-thumb",
+      "action": "walk",
+      "file": "runtime/npc-003-garrick-iron-thumb-walk.png",
+      "sourceMaster": "source-art/townsfolk-1.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "sourceCrops": [
+        {
+          "x": 56,
+          "y": 680,
+          "w": 211,
+          "h": 281,
+          "n": 37241,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 350,
+          "y": 678,
+          "w": 186,
+          "h": 283,
+          "n": 32074,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 637,
+          "y": 680,
+          "w": 202,
+          "h": 281,
+          "n": 35433,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 935,
+          "y": 675,
+          "w": 182,
+          "h": 276,
+          "n": 30696,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2533
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2206
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 53,
+          "h": 73,
+          "n": 2414
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 48,
+          "h": 72,
+          "n": 2108
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2533
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2206
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 53,
+          "h": 73,
+          "n": 2414
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 48,
+          "h": 72,
+          "n": 2108
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "86065d9ded26bccff3b58cff086b98f83cce0f6f67dcfb2108c84e7fdfb4bb48",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Garrick Iron-Thumb",
+      "registryId": 3,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-003",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-004-pippa-copperkettle",
+      "action": "walk",
+      "file": "runtime/npc-004-pippa-copperkettle-walk.png",
+      "sourceMaster": "source-art/townsfolk-1.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "sourceCrops": [
+        {
+          "x": 72,
+          "y": 1008,
+          "w": 172,
+          "h": 288,
+          "n": 32987,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 364,
+          "y": 1004,
+          "w": 169,
+          "h": 289,
+          "n": 30711,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 647,
+          "y": 1008,
+          "w": 179,
+          "h": 281,
+          "n": 33234,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 935,
+          "y": 1002,
+          "w": 172,
+          "h": 284,
+          "n": 31035,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 10,
+          "y": 4,
+          "w": 44,
+          "h": 74,
+          "n": 2170
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 1994
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 46,
+          "h": 72,
+          "n": 2188
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "w": 44,
+          "h": 73,
+          "n": 2045
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 44,
+          "h": 74,
+          "n": 2170
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 1994
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 46,
+          "h": 72,
+          "n": 2188
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "w": 44,
+          "h": 73,
+          "n": 2045
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "1a7130db5308943ce8f426624c93b3c987e4674f1b45293d794a3160607eb4f6",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Pippa Copperkettle",
+      "registryId": 4,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-004",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-005-old-man-fenwick",
+      "action": "walk",
+      "file": "runtime/npc-005-old-man-fenwick-walk.png",
+      "sourceMaster": "source-art/townsfolk-2.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1246,
+        1263
+      ],
+      "sourceCrops": [
+        {
+          "x": 76,
+          "y": 16,
+          "w": 204,
+          "h": 269,
+          "n": 35627,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 368,
+          "y": 13,
+          "w": 208,
+          "h": 273,
+          "n": 34445,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 674,
+          "y": 13,
+          "w": 200,
+          "h": 273,
+          "n": 36037,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 971,
+          "y": 13,
+          "w": 199,
+          "h": 273,
+          "n": 33383,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2611
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 56,
+          "h": 74,
+          "n": 2531
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 54,
+          "h": 74,
+          "n": 2647
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 54,
+          "h": 74,
+          "n": 2461
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2611
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 56,
+          "h": 74,
+          "n": 2531
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 54,
+          "h": 74,
+          "n": 2647
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 54,
+          "h": 74,
+          "n": 2461
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "222444533d162a74e0f9e91877517d3dc6eaf85cfd55a401c855d53a69494d68",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Old Man Fenwick",
+      "registryId": 5,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-005",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-006-tilly-loomwright",
+      "action": "walk",
+      "file": "runtime/npc-006-tilly-loomwright-walk.png",
+      "sourceMaster": "source-art/townsfolk-2.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1246,
+        1263
+      ],
+      "sourceCrops": [
+        {
+          "x": 68,
+          "y": 320,
+          "w": 193,
+          "h": 282,
+          "n": 33170,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 365,
+          "y": 320,
+          "w": 192,
+          "h": 282,
+          "n": 30857,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 662,
+          "y": 320,
+          "w": 194,
+          "h": 282,
+          "n": 32896,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 968,
+          "y": 320,
+          "w": 183,
+          "h": 282,
+          "n": 30263,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2315
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2109
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2286
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2070
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2315
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2109
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2286
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2070
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "2e6bc94ed60c89d2f29574da348dd2efae847316721fbb80361af97a721688f9",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Tilly Loomwright",
+      "registryId": 6,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-006",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-007-humphrey-gilded-tooth",
+      "action": "walk",
+      "file": "runtime/npc-007-humphrey-gilded-tooth-walk.png",
+      "sourceMaster": "source-art/townsfolk-2.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1246,
+        1263
+      ],
+      "sourceCrops": [
+        {
+          "x": 67,
+          "y": 636,
+          "w": 210,
+          "h": 279,
+          "n": 39720,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 369,
+          "y": 632,
+          "w": 211,
+          "h": 285,
+          "n": 37762,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 665,
+          "y": 635,
+          "w": 220,
+          "h": 280,
+          "n": 39347,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 968,
+          "y": 633,
+          "w": 211,
+          "h": 282,
+          "n": 36261,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 55,
+          "h": 72,
+          "n": 2683
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2548
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 57,
+          "h": 73,
+          "n": 2651
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2458
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 55,
+          "h": 72,
+          "n": 2683
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2548
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 57,
+          "h": 73,
+          "n": 2651
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2458
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "4d22b0666e086b2f3c1f7efc4b9a2e7deb752f5dd48acb20b1037cde9da7c3e6",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Humphrey Gilded-Tooth",
+      "registryId": 7,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-007",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-008-greta-turnip-chucker",
+      "action": "walk",
+      "file": "runtime/npc-008-greta-turnip-chucker-walk.png",
+      "sourceMaster": "source-art/townsfolk-2.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1246,
+        1263
+      ],
+      "sourceCrops": [
+        {
+          "x": 84,
+          "y": 951,
+          "w": 179,
+          "h": 295,
+          "n": 34352,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 409,
+          "y": 945,
+          "w": 142,
+          "h": 301,
+          "n": 30344,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 688,
+          "y": 946,
+          "w": 168,
+          "h": 296,
+          "n": 34152,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1003,
+          "y": 946,
+          "w": 150,
+          "h": 300,
+          "n": 30603,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 10,
+          "y": 5,
+          "w": 44,
+          "h": 73,
+          "n": 2096
+        },
+        {
+          "x": 14,
+          "y": 4,
+          "w": 35,
+          "h": 74,
+          "n": 1851
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 2069
+        },
+        {
+          "x": 13,
+          "y": 4,
+          "w": 37,
+          "h": 74,
+          "n": 1878
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "w": 44,
+          "h": 73,
+          "n": 2096
+        },
+        {
+          "x": 15,
+          "y": 4,
+          "w": 35,
+          "h": 74,
+          "n": 1851
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 2069
+        },
+        {
+          "x": 14,
+          "y": 4,
+          "w": 37,
+          "h": 74,
+          "n": 1878
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "91dd5723811702f2aa8a0a101018d7a40f959bb0f226a2c61afcc361602ab1b7",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Greta Turnip-Chucker",
+      "registryId": 8,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-008",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-009-cedric-ink-stain",
+      "action": "walk",
+      "file": "runtime/npc-009-cedric-ink-stain-walk.png",
+      "sourceMaster": "source-art/townsfolk-3.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1269,
+        1240
+      ],
+      "sourceCrops": [
+        {
+          "x": 100,
+          "y": 14,
+          "w": 167,
+          "h": 285,
+          "n": 32038,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 397,
+          "y": 16,
+          "w": 160,
+          "h": 284,
+          "n": 28403,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 694,
+          "y": 18,
+          "w": 164,
+          "h": 284,
+          "n": 29822,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 999,
+          "y": 18,
+          "w": 159,
+          "h": 279,
+          "n": 29827,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 10,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 2138
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 42,
+          "h": 74,
+          "n": 1942
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 2042
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "w": 41,
+          "h": 72,
+          "n": 1990
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 2138
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 42,
+          "h": 74,
+          "n": 1942
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 2042
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "w": 41,
+          "h": 72,
+          "n": 1990
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "da6f43260698c03ab14d89c878c1b05bae861f6011d9d51e97f634137aca174e",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Cedric Ink-Stain",
+      "registryId": 9,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-009",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-010-bramwell-hogg",
+      "action": "walk",
+      "file": "runtime/npc-010-bramwell-hogg-walk.png",
+      "sourceMaster": "source-art/townsfolk-3.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1269,
+        1240
+      ],
+      "sourceCrops": [
+        {
+          "x": 83,
+          "y": 321,
+          "w": 179,
+          "h": 278,
+          "n": 31794,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 385,
+          "y": 322,
+          "w": 178,
+          "h": 277,
+          "n": 28140,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 687,
+          "y": 323,
+          "w": 183,
+          "h": 276,
+          "n": 29303,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 996,
+          "y": 323,
+          "w": 183,
+          "h": 276,
+          "n": 27706,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2265
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 1986
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 2078
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 1974
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2265
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 1986
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 2078
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 1974
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "d8cfb256e45b3f76a9477697ddcc93c77968110839b2ca24ec4464f8aaed5106",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Bramwell Hogg",
+      "registryId": 10,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-010",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-011-wanda-wick-dipper",
+      "action": "walk",
+      "file": "runtime/npc-011-wanda-wick-dipper-walk.png",
+      "sourceMaster": "source-art/townsfolk-3.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1269,
+        1240
+      ],
+      "sourceCrops": [
+        {
+          "x": 72,
+          "y": 627,
+          "w": 195,
+          "h": 275,
+          "n": 36037,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 377,
+          "y": 627,
+          "w": 186,
+          "h": 274,
+          "n": 31250,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 677,
+          "y": 628,
+          "w": 197,
+          "h": 274,
+          "n": 32118,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 989,
+          "y": 628,
+          "w": 185,
+          "h": 274,
+          "n": 31356,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2597
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2273
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2354
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2294
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2597
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2273
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2354
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2294
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "85a98a93fcbd84dbf81128aa25d8dafe4c260e35d6bdf1026218661b2cbb48ba",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Wanda Wick-Dipper",
+      "registryId": 11,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-011",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-012-oswin-pebble-kicker",
+      "action": "walk",
+      "file": "runtime/npc-012-oswin-pebble-kicker-walk.png",
+      "sourceMaster": "source-art/townsfolk-3.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1269,
+        1240
+      ],
+      "sourceCrops": [
+        {
+          "x": 68,
+          "y": 929,
+          "w": 207,
+          "h": 289,
+          "n": 32072,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 368,
+          "y": 929,
+          "w": 195,
+          "h": 289,
+          "n": 29245,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 669,
+          "y": 929,
+          "w": 198,
+          "h": 286,
+          "n": 31130,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 979,
+          "y": 929,
+          "w": 195,
+          "h": 283,
+          "n": 29122,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 5,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2108
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 1930
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 51,
+          "h": 73,
+          "n": 2054
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 50,
+          "h": 72,
+          "n": 1899
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2108
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 1930
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 51,
+          "h": 73,
+          "n": 2054
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 50,
+          "h": 72,
+          "n": 1899
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "bd384857430f9d65fed659eee841f48705af6fe750422db84834232a2a5d76ca",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Oswin Pebble-Kicker",
+      "registryId": 12,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-012",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-013-mirella-fizz-pot",
+      "action": "walk",
+      "file": "runtime/npc-013-mirella-fizz-pot-walk.png",
+      "sourceMaster": "source-art/townsfolk-4.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 128,
+          "y": 84,
+          "w": 135,
+          "h": 228,
+          "n": 21486,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 413,
+          "y": 81,
+          "w": 139,
+          "h": 231,
+          "n": 21467,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 693,
+          "y": 82,
+          "w": 136,
+          "h": 230,
+          "n": 21136,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 978,
+          "y": 82,
+          "w": 147,
+          "h": 231,
+          "n": 21446,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 10,
+          "y": 5,
+          "w": 43,
+          "h": 73,
+          "n": 2192
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2226
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 44,
+          "h": 74,
+          "n": 2194
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2190
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "w": 43,
+          "h": 73,
+          "n": 2192
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2226
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 44,
+          "h": 74,
+          "n": 2194
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2190
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "dae2f63f54de54818178f0d9cb0dd6b135d30c52ed13973a505cb777b450cd23",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Mirella Fizz-Pot",
+      "registryId": 13,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-013",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-014-doran-plank-splitter",
+      "action": "walk",
+      "file": "runtime/npc-014-doran-plank-splitter-walk.png",
+      "sourceMaster": "source-art/townsfolk-4.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 105,
+          "y": 361,
+          "w": 183,
+          "h": 234,
+          "n": 27644,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 398,
+          "y": 360,
+          "w": 169,
+          "h": 232,
+          "n": 25715,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 674,
+          "y": 361,
+          "w": 177,
+          "h": 234,
+          "n": 25848,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 960,
+          "y": 360,
+          "w": 178,
+          "h": 238,
+          "n": 26632,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 57,
+          "h": 73,
+          "n": 2681
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 53,
+          "h": 72,
+          "n": 2498
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2517
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2554
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 57,
+          "h": 73,
+          "n": 2681
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 53,
+          "h": 72,
+          "n": 2498
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2517
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2554
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "5f8831ac4b5f3e3fe1c20ff233552b859c79ec17de23e0ec85a60bf60bb5edbb",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Doran Plank-Splitter",
+      "registryId": 14,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-014",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-015-beatrice-spoon-bender",
+      "action": "walk",
+      "file": "runtime/npc-015-beatrice-spoon-bender-walk.png",
+      "sourceMaster": "source-art/townsfolk-4.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 101,
+          "y": 646,
+          "w": 166,
+          "h": 245,
+          "n": 24684,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 385,
+          "y": 645,
+          "w": 158,
+          "h": 246,
+          "n": 23924,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 670,
+          "y": 646,
+          "w": 163,
+          "h": 244,
+          "n": 23456,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 953,
+          "y": 646,
+          "w": 163,
+          "h": 244,
+          "n": 24418,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2248
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2192
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 2112
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 2195
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2248
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2192
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 2112
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 2195
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "6900cf2ed81f6a2177c0c932eb40e905b10ebdc1f3971f93fb21b0cc35d17575",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Beatrice Spoon-Bender",
+      "registryId": 15,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-015",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-016-neddy-mud-hopper",
+      "action": "walk",
+      "file": "runtime/npc-016-neddy-mud-hopper-walk.png",
+      "sourceMaster": "source-art/townsfolk-4.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 135,
+          "y": 944,
+          "w": 125,
+          "h": 225,
+          "n": 18835,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 417,
+          "y": 943,
+          "w": 125,
+          "h": 226,
+          "n": 18581,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 703,
+          "y": 943,
+          "w": 123,
+          "h": 228,
+          "n": 18059,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 987,
+          "y": 947,
+          "w": 126,
+          "h": 225,
+          "n": 18472,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 11,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 1987
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 1970
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "w": 40,
+          "h": 74,
+          "n": 1906
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 1945
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 1987
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 1970
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "w": 40,
+          "h": 74,
+          "n": 1906
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 1945
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "cab6ce1ee4de5f5584acef696450e2d5aca8d1ba13f5ee94a5f54446160f6deb",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Neddy Mud-Hopper",
+      "registryId": 16,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-016",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-017-silas-feather-plucker",
+      "action": "walk",
+      "file": "runtime/npc-017-silas-feather-plucker-walk.png",
+      "sourceMaster": "source-art/townsfolk-5.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1216,
+        1293
+      ],
+      "sourceCrops": [
+        {
+          "x": 49,
+          "y": 15,
+          "w": 214,
+          "h": 278,
+          "n": 36117,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 373,
+          "y": 10,
+          "w": 186,
+          "h": 283,
+          "n": 32279,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 666,
+          "y": 15,
+          "w": 199,
+          "h": 278,
+          "n": 33907,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 987,
+          "y": 15,
+          "w": 178,
+          "h": 278,
+          "n": 31011,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 56,
+          "h": 73,
+          "n": 2486
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2233
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 52,
+          "h": 73,
+          "n": 2333
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2153
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 56,
+          "h": 73,
+          "n": 2486
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2233
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 52,
+          "h": 73,
+          "n": 2333
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2153
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "4be77b2f14ad8fe216565ee1907aa41dc5ca3024b8c88f8a493d15079f6f1c22",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Silas Feather-Plucker",
+      "registryId": 17,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-017",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-018-agatha-salt-pinch",
+      "action": "walk",
+      "file": "runtime/npc-018-agatha-salt-pinch-walk.png",
+      "sourceMaster": "source-art/townsfolk-5.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1216,
+        1293
+      ],
+      "sourceCrops": [
+        {
+          "x": 79,
+          "y": 334,
+          "w": 168,
+          "h": 294,
+          "n": 34557,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 381,
+          "y": 330,
+          "w": 162,
+          "h": 294,
+          "n": 31981,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 686,
+          "y": 334,
+          "w": 163,
+          "h": 293,
+          "n": 31720,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 988,
+          "y": 334,
+          "w": 157,
+          "h": 292,
+          "n": 30670,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 11,
+          "y": 4,
+          "w": 42,
+          "h": 74,
+          "n": 2171
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 41,
+          "h": 74,
+          "n": 2032
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 41,
+          "h": 74,
+          "n": 2015
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "w": 40,
+          "h": 73,
+          "n": 1962
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 42,
+          "h": 74,
+          "n": 2171
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "w": 41,
+          "h": 74,
+          "n": 2032
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "w": 41,
+          "h": 74,
+          "n": 2015
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "w": 40,
+          "h": 73,
+          "n": 1962
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "7496bb4d80dd519265148715e405f60c3f5af540757b79f749afbc83bf5c56b5",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Agatha Salt-Pinch",
+      "registryId": 18,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-018",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-019-jasper-cork-popper",
+      "action": "walk",
+      "file": "runtime/npc-019-jasper-cork-popper-walk.png",
+      "sourceMaster": "source-art/townsfolk-5.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1216,
+        1293
+      ],
+      "sourceCrops": [
+        {
+          "x": 56,
+          "y": 665,
+          "w": 194,
+          "h": 280,
+          "n": 34057,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 376,
+          "y": 665,
+          "w": 178,
+          "h": 275,
+          "n": 29275,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 673,
+          "y": 665,
+          "w": 179,
+          "h": 280,
+          "n": 31925,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 991,
+          "y": 665,
+          "w": 167,
+          "h": 280,
+          "n": 28562,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2385
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2062
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2220
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 44,
+          "h": 74,
+          "n": 1991
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2385
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2062
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2220
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 44,
+          "h": 74,
+          "n": 1991
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "5f4206fcffb1414f2498f6896729c3db67f24e925d2a16ac6383eabe6cabe379",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Jasper Cork-Popper",
+      "registryId": 19,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-019",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-020-nora-bell-ringer",
+      "action": "walk",
+      "file": "runtime/npc-020-nora-bell-ringer-walk.png",
+      "sourceMaster": "source-art/townsfolk-5.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1216,
+        1293
+      ],
+      "sourceCrops": [
+        {
+          "x": 44,
+          "y": 984,
+          "w": 207,
+          "h": 295,
+          "n": 36026,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 356,
+          "y": 983,
+          "w": 195,
+          "h": 294,
+          "n": 32621,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 649,
+          "y": 984,
+          "w": 207,
+          "h": 295,
+          "n": 34572,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 963,
+          "y": 984,
+          "w": 188,
+          "h": 294,
+          "n": 31793,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2256
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2051
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2169
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2004
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2256
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2051
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2169
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2004
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "f70ad786d53f46a2b44b896a1f1d15e21abb3b532e4aaa3b27289aeb7e3ca655",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Nora Bell-Ringer",
+      "registryId": 20,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-020",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-021-toby-barrel-stave",
+      "action": "walk",
+      "file": "runtime/npc-021-toby-barrel-stave-walk.png",
+      "sourceMaster": "source-art/townsfolk-6.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 52,
+          "y": 17,
+          "w": 226,
+          "h": 270,
+          "n": 39887,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 367,
+          "y": 11,
+          "w": 214,
+          "h": 271,
+          "n": 37139,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 680,
+          "y": 27,
+          "w": 217,
+          "h": 263,
+          "n": 36836,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 996,
+          "y": 15,
+          "w": 228,
+          "h": 271,
+          "n": 37551,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 59,
+          "h": 71,
+          "n": 2746
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 56,
+          "h": 71,
+          "n": 2550
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 57,
+          "h": 69,
+          "n": 2542
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "w": 60,
+          "h": 71,
+          "n": 2601
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 59,
+          "h": 71,
+          "n": 2746
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 56,
+          "h": 71,
+          "n": 2550
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 57,
+          "h": 69,
+          "n": 2542
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "w": 60,
+          "h": 71,
+          "n": 2601
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "45c8689ba835a1e6f058a316b5cc7679be3f6a2738f61fdc24449f3060fff796",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Toby Barrel-Stave",
+      "registryId": 21,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-021",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-022-clarissa-puddle-jumper",
+      "action": "walk",
+      "file": "runtime/npc-022-clarissa-puddle-jumper-walk.png",
+      "sourceMaster": "source-art/townsfolk-6.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "east",
+        "west"
+      ],
+      "mirrored": [
+        "west"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 68,
+          "y": 326,
+          "w": 186,
+          "h": 269,
+          "n": 32470,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 391,
+          "y": 320,
+          "w": 173,
+          "h": 269,
+          "n": 29183,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 708,
+          "y": 329,
+          "w": 171,
+          "h": 261,
+          "n": 29942,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1021,
+          "y": 323,
+          "w": 165,
+          "h": 267,
+          "n": 28356,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2455
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2228
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 47,
+          "h": 72,
+          "n": 2269
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 45,
+          "h": 73,
+          "n": 2122
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2455
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2228
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 47,
+          "h": 72,
+          "n": 2269
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "w": 45,
+          "h": 73,
+          "n": 2122
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "2216432105454404dcb88abbd3c146f04723a28af1c2a6a89a5897a0c8897e1d",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Clarissa Puddle-Jumper",
+      "registryId": 22,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-022",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "east",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-right/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-left/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-023-rupert-cheese-wheel",
+      "action": "walk",
+      "file": "runtime/npc-023-rupert-cheese-wheel-walk.png",
+      "sourceMaster": "source-art/townsfolk-6.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "east",
+        "west"
+      ],
+      "mirrored": [
+        "west"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 67,
+          "y": 628,
+          "w": 207,
+          "h": 266,
+          "n": 35370,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 391,
+          "y": 623,
+          "w": 204,
+          "h": 271,
+          "n": 31995,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 702,
+          "y": 637,
+          "w": 204,
+          "h": 262,
+          "n": 32812,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1024,
+          "y": 622,
+          "w": 203,
+          "h": 272,
+          "n": 32038,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 56,
+          "h": 72,
+          "n": 2601
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2346
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 55,
+          "h": 71,
+          "n": 2394
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2364
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 56,
+          "h": 72,
+          "n": 2601
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2346
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 55,
+          "h": 71,
+          "n": 2394
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2364
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "6ea4def28b9d20925542f82a12f6c95e681b8cee8b7c0b03a06a77de508ae26f",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Rupert Cheese-Wheel",
+      "registryId": 23,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-023",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "east",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-right/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-left/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-024-evelyn-quill-snapper",
+      "action": "walk",
+      "file": "runtime/npc-024-evelyn-quill-snapper-walk.png",
+      "sourceMaster": "source-art/townsfolk-6.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "east",
+        "west"
+      ],
+      "mirrored": [
+        "west"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 73,
+          "y": 940,
+          "w": 177,
+          "h": 283,
+          "n": 34056,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 404,
+          "y": 937,
+          "w": 165,
+          "h": 285,
+          "n": 30329,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 718,
+          "y": 944,
+          "w": 173,
+          "h": 285,
+          "n": 32058,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1042,
+          "y": 937,
+          "w": 165,
+          "h": 282,
+          "n": 28868,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 9,
+          "y": 5,
+          "w": 46,
+          "h": 73,
+          "n": 2280
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 2046
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2160
+        },
+        {
+          "x": 10,
+          "y": 5,
+          "w": 43,
+          "h": 73,
+          "n": 1943
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 46,
+          "h": 73,
+          "n": 2280
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 2046
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2160
+        },
+        {
+          "x": 11,
+          "y": 5,
+          "w": 43,
+          "h": 73,
+          "n": 1943
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "4557f23d3d6926c1dd54f36c5027156a7cad4c3404056f95dded69dea97f66ce",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Evelyn Quill-Snapper",
+      "registryId": 24,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-024",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "east",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-right/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-left/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn opposite side for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored opposite side is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "npc-025-walter-chimney-sweep",
+      "action": "walk",
+      "file": "runtime/npc-025-walter-chimney-sweep-walk.png",
+      "sourceMaster": "source-art/townsfolk-7.png",
+      "sourceReference": "public/assets/orcvillage/npc/npc-atlas.png",
+      "designStatus": "portrait-anchored full-body proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1266,
+        1242
+      ],
+      "sourceCrops": [
+        {
+          "x": 86,
+          "y": 23,
+          "w": 197,
+          "h": 259,
+          "n": 32621,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 395,
+          "y": 23,
+          "w": 189,
+          "h": 259,
+          "n": 31124,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 700,
+          "y": 23,
+          "w": 190,
+          "h": 259,
+          "n": 31746,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1007,
+          "y": 23,
+          "w": 189,
+          "h": 259,
+          "n": 31594,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 88,
+          "y": 329,
+          "w": 185,
+          "h": 253,
+          "n": 30893,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 395,
+          "y": 330,
+          "w": 182,
+          "h": 252,
+          "n": 27500,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 697,
+          "y": 329,
+          "w": 181,
+          "h": 251,
+          "n": 28684,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1006,
+          "y": 330,
+          "w": 177,
+          "h": 252,
+          "n": 26449,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 84,
+          "y": 625,
+          "w": 181,
+          "h": 252,
+          "n": 29657,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 390,
+          "y": 625,
+          "w": 176,
+          "h": 250,
+          "n": 26380,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 695,
+          "y": 627,
+          "w": 176,
+          "h": 248,
+          "n": 28627,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1002,
+          "y": 628,
+          "w": 172,
+          "h": 247,
+          "n": 25298,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 84,
+          "y": 929,
+          "w": 169,
+          "h": 267,
+          "n": 30063,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 388,
+          "y": 929,
+          "w": 168,
+          "h": 259,
+          "n": 28636,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 694,
+          "y": 929,
+          "w": 177,
+          "h": 267,
+          "n": 29475,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1002,
+          "y": 928,
+          "w": 168,
+          "h": 266,
+          "n": 28856,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 55,
+          "h": 72,
+          "n": 2543
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 52,
+          "h": 72,
+          "n": 2376
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 53,
+          "h": 72,
+          "n": 2469
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 52,
+          "h": 72,
+          "n": 2420
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 51,
+          "h": 70,
+          "n": 2366
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 50,
+          "h": 70,
+          "n": 2097
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 50,
+          "h": 70,
+          "n": 2214
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 49,
+          "h": 70,
+          "n": 2037
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 50,
+          "h": 70,
+          "n": 2279
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 49,
+          "h": 69,
+          "n": 2027
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 49,
+          "h": 69,
+          "n": 2218
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "w": 48,
+          "h": 68,
+          "n": 1956
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2322
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 47,
+          "h": 72,
+          "n": 2238
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2273
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2244
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "514aee45dd99473a99e91c66199d0d5f6579a03e46af96ed3b314569176368c4",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "townsfolk",
+      "name": "Walter Chimney-Sweep",
+      "registryId": 25,
+      "legacyEncounter": null,
+      "portraitFrame": "npc-025",
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 9,
+              "x": 64,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 10,
+              "x": 128,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 11,
+              "x": 192,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 13,
+              "x": 64,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 14,
+              "x": 128,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 15,
+              "x": 192,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "All four direction rows independently generated.",
+      "gameVerified": false
+    }
+  ]
+}
