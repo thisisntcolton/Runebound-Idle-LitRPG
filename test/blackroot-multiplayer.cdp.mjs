@@ -88,4 +88,3 @@ try{
   }
   const result={passed:true,compiled,checks,physicalDevices:false};await writeFile(resolve('docs/blackroot/multiplayer/'+(compiled?'compiled-':'')+'browser-validation.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
 }finally{for(const client of runs)await client.close();}
-
