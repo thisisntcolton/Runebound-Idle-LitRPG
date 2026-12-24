@@ -1,68 +1,81 @@
 import Phaser from 'phaser';
 import assetMap from './assets.json';
+import { carriedMug, guestPose, MerchantAnimator, type Pose } from './animation.ts';
+import { characterId, characters, items, merchant, modules, textures, type CharacterId, type Region, type TextureId } from './art/registry.ts';
 import { customers } from './catalog.ts';
-import { mugCapacity, startPosition, type Point, type Save } from './business.ts';
-import { additions, blocked, collision, dimensions, landscape, type Scenery } from './layout.ts';
+import { startPosition, type Point, type Save } from './business.ts';
+import { anchor, depthOf, isRoof, plan, propRegion, requiredTextures, stockProps, stockYard, supplierGoods, tap, type Prop } from './establishment.ts';
+import { behindCounter, blocked, collision, dimensions, landscape, type Scenery } from './layout.ts';
 import type { Traffic } from './traffic.ts';
 
 type Art = keyof typeof assetMap;
 type Hooks = {
   save: () => Save; traffic: () => Traffic; direction: () => Point; tick: (seconds: number) => void;
+  pour: () => { elapsed: number; duration: number } | undefined;
   isPaused: () => boolean; ready: () => void; assetError: () => void;
 };
-const assets = Object.entries(assetMap) as Array<[Art, {file:string;origin:number[];width:number;height:number}]>;
-const xDirection = (x: number) => x < 0 ? 'west' : 'east';
-function artInfo(id: string) { return assetMap[id as Art]; }
+const legacy = assetMap as Record<string, { file: string; origin: number[]; width: number; height: number }>;
+const root = (file: string) => new URL('assets/ale-to-empire/' + file, document.baseURI).href;
+/** Ground drawn past the playable area so tall or wide views never show an empty edge. */
+const margin = 96;
+const frameName = (r: Region) => r.x + ',' + r.y + ',' + r.width + ',' + r.height;
+const coin = items['items.inventory_utility.coin_stack'].icon;
+const scenic: Art[] = [...new Set(landscape.map(item => item.art as Art)), 'terrain.grass_01', 'terrain.grass_02', 'terrain.grass_flowers',
+  'terrain.dirt_01', 'terrain.grass_north_dirt_south', 'terrain.dirt_north_grass_south',
+  'effects.reaction_happy', 'effects.reaction_angry', 'effects.reaction_delighted', 'effects.reaction_order_beer'];
 
-export function assetURL(id: Art) {
-  return new URL('assets/ale-to-empire/' + assetMap[id].file, document.baseURI).href;
+/** Largest whole number of device pixels per art pixel that still shows enough of the scene. */
+export function pixelScale(width: number, height: number, ratio: number) {
+  return Math.max(1, Math.floor(Math.min(width * ratio / 260, height * ratio / 200, 2 * ratio)));
 }
+
+type GuestView = { sprite: Phaser.GameObjects.Sprite; icon: Phaser.GameObjects.Image; mug: Phaser.GameObjects.Image; id: CharacterId };
 
 export class VillageScene extends Phaser.Scene {
   private hero!: Phaser.GameObjects.Sprite;
+  private animator = new MerchantAnimator();
   private built: Phaser.GameObjects.Image[] = [];
+  private roof: Phaser.GameObjects.Image[] = [];
+  private props: Phaser.GameObjects.Image[] = [];
   private buildKey = '';
+  private stockKey = '';
   private walls = collision({ stage: 'stand', upgrades: [] });
-  private guests = new Map<number, { sprite: Phaser.GameObjects.Image; icon: Phaser.GameObjects.Image }>();
-  private direction = 'south';
-  private mugs: Phaser.GameObjects.Image[] = [];
-  private mugKey = '';
+  private guests = new Map<number, GuestView>();
   private wash!: Phaser.GameObjects.Rectangle;
+  private till!: Phaser.GameObjects.Image;
+  private clock = 0;
+  private pose: Pose = { clip: 'idle-east', frame: 0 };
 
-  constructor(private hooks: Hooks) { super('roadside'); }
+  private hooks: Hooks;
+  constructor(hooks: Hooks) { super('roadside'); this.hooks = hooks; }
 
   preload() {
     this.load.on('loaderror', () => this.hooks.assetError());
-    for (const [id] of assets) {
-      if (id === 'characters.merchant_walk_atlas') this.load.spritesheet(id, assetURL(id), { frameWidth: 48, frameHeight: 64 });
-      else if (id === 'effects.effects_atlas') this.load.spritesheet(id, assetURL(id), { frameWidth: 32, frameHeight: 32 });
-      else this.load.image(id, assetURL(id));
-    }
+    for (const id of scenic) this.load.image(id, root(legacy[id]!.file));
+    this.load.spritesheet('effects.effects_atlas', root(legacy['effects.effects_atlas']!.file), { frameWidth: 32, frameHeight: 32 });
+    for (const actor of [merchant, ...Object.values(characters)])
+      this.load.spritesheet(actor.texture, root(textures[actor.texture].file), { frameWidth: actor.width, frameHeight: actor.height });
+    for (const id of requiredTextures()) this.load.image(id, root(textures[id].file));
   }
 
   create() {
-    for (let y = 16; y < dimensions.height; y += 32) for (let x = 16; x < dimensions.width; x += 32) {
-      const pattern = (x * 39 ^ y * 51 ^ (x * y / 64 | 0)) & 15;
-      const tile = y === 272 ? 'terrain.grass_north_dirt_south' : y === 368 ? 'terrain.dirt_north_grass_south' :
-        y > 272 && y < 368 ? 'terrain.dirt_01' : pattern === 2 ? 'terrain.grass_flowers' :
-        pattern < 6 ? 'terrain.grass_02' : 'terrain.grass_01';
-      this.add.image(x, y, tile).setDepth(-20);
-    }
+    this.ground();
     for (const item of landscape) this.scenery(item);
-    this.add.text(623, 194, 'Future plots', { fontFamily: 'Georgia', fontSize: '13px',
-      color: '#fff1cf', backgroundColor: '#302318', padding: { x: 6, y: 3 } }).setOrigin(.5, 1).setDepth(225);
-    this.mugs = Array.from({ length: 6 }, (_, index) => this.add.image(360 + index * 11, 218,
-      'props.empty_pewter_mug').setOrigin(.5, 1).setScale(.66).setDepth(232).setVisible(false));
-    for (const [index, dir] of ['south', 'west', 'east', 'north'].entries()) {
-      this.anims.create({ key: 'walk-' + dir, frames: this.anims.generateFrameNumbers('characters.merchant_walk_atlas',
-        { start: index * 4, end: index * 4 + 3 }), frameRate: 7, repeat: -1 });
-    }
+    this.add.text(676, 238, 'Future plots', { fontFamily: 'Georgia', fontSize: '10px',
+      color: '#fff1cf', backgroundColor: '#302318', padding: { x: 4, y: 2 } }).setOrigin(.5, 1).setDepth(238);
+    for (const prop of supplierGoods) this.prop(prop);
     this.anims.create({ key: 'sale-spark', frames: this.anims.generateFrameNumbers('effects.effects_atlas',
       { start: 0, end: 4 }), frameRate: 10 });
-    this.hero = this.add.sprite(startPosition.x, startPosition.y, 'characters.merchant_walk_atlas', 0).setOrigin(.5, .96875);
-    this.cameras.main.setBounds(0, 0, dimensions.width, dimensions.height).startFollow(this.hero, true, .14, .14);
-    this.wash = this.add.rectangle(dimensions.width / 2, dimensions.height / 2, dimensions.width, dimensions.height, 0x33283e, 0).setDepth(800);
-    const resize = () => this.cameras.main.setZoom(this.scale.width >= 1040 && this.scale.height >= 500 ? 1.55 : this.scale.width < 580 ? 1.15 : 1.25);
+    this.till = this.region(coin, 0, 0).setDepth(760).setVisible(false);
+    this.hero = this.add.sprite(startPosition.x, startPosition.y, merchant.texture, 0).setOrigin(merchant.origin[0], merchant.origin[1]);
+    this.cameras.main.setBounds(-margin, -margin, dimensions.width + margin * 2, dimensions.height + margin * 2)
+      .setRoundPixels(true).startFollow(this.hero, true, .14, .14, 0, -36);
+    this.wash = this.add.rectangle(-margin, -margin, dimensions.width + margin * 2, dimensions.height + margin * 2, 0x33283e)
+      .setOrigin(0).setAlpha(0).setDepth(800);
+    const resize = () => {
+      const ratio = 1 / this.scale.zoom;
+      this.cameras.main.setZoom(pixelScale(this.scale.width / ratio, this.scale.height / ratio, ratio));
+    };
     resize();
     this.scale.on('resize', resize);
     this.events.once('shutdown', () => this.scale.off('resize', resize));
@@ -77,19 +90,47 @@ export class VillageScene extends Phaser.Scene {
     this.syncBuilding(save);
     if (blocked(save.position, this.walls)) save.position = { ...startPosition };
     this.hero.setPosition(save.position.x, save.position.y).setDepth(save.position.y);
-    this.cameras.main.centerOn(this.hero.x, this.hero.y);
+    this.cameras.main.centerOn(this.hero.x, this.hero.y + 36);
   }
 
-  celebrate() {
+  /** Plays the hand-over after a committed sale. */
+  serve() {
+    this.animator.serve();
     if (!this.hero || this.hooks.save().reducedMotion) return;
-    const effect = this.add.sprite(415, 210, 'effects.effects_atlas').setDepth(750).play('sale-spark');
+    const effect = this.add.sprite(anchor.x + 15, anchor.y - 36, 'effects.effects_atlas').setDepth(750).play('sale-spark');
     effect.once('animationcomplete', () => effect.destroy());
   }
 
+  /** Read-only state for rendered tests. */
+  inspect() {
+    const guests = this.hooks.traffic().guests.map(g => ({ key: g.key, kind: g.kind, mode: g.mode, x: g.point.x, y: g.point.y,
+      moving: g.moving, ...guestPose(g) }));
+    return { position: { ...this.hooks.save().position }, pose: this.pose, guests, zoom: this.cameras.main.zoom,
+      kegs: stockProps(this.hooks.save()).filter(p => p.id.endsWith('keg')).length,
+      missing: this.children.list.filter(o => 'texture' in o && (o as Phaser.GameObjects.Image).texture.key === '__MISSING').length };
+  }
+
+  private ground() {
+    for (let y = 16 - margin; y < dimensions.height + margin; y += 32) for (let x = 16 - margin; x < dimensions.width + margin; x += 32) {
+      const pattern = (x * 39 ^ y * 51 ^ (x * y / 64 | 0)) & 15;
+      const tile: Art = y === 272 ? 'terrain.grass_north_dirt_south' : y === 368 ? 'terrain.dirt_north_grass_south' :
+        y > 272 && y < 368 ? 'terrain.dirt_01' : pattern === 2 ? 'terrain.grass_flowers' :
+        pattern < 6 ? 'terrain.grass_02' : 'terrain.grass_01';
+      this.add.image(x, y, tile).setDepth(-20);
+    }
+  }
+
+  /** Places an atlas rectangle by its manifest pivot, registering the frame on first use. */
+  private region(r: Region, x: number, y: number, texture: TextureId = r.texture) {
+    const name = frameName(r), sheet = this.textures.get(texture);
+    if (!sheet.has(name)) sheet.add(name, 0, r.x, r.y, r.width, r.height);
+    return this.add.image(x, y, texture, name).setOrigin(r.pivot[0]! / r.width, r.pivot[1]! / r.height);
+  }
+  private prop({ id, x, y, row }: Prop) { return this.region(propRegion(id), x, y).setDepth(row); }
   private scenery(item: Scenery) {
-    const art = artInfo(item.art);
+    const { origin } = legacy[item.art]!;
     return this.add.image(item.point.x, item.point.y, item.art)
-      .setOrigin(art.origin[0], art.origin[1]).setDepth(item.floor ? -3 : item.point.y);
+      .setOrigin(origin[0], origin[1]).setDepth(item.floor ? -3 : item.point.y);
   }
 
   private syncBuilding(s: Save) {
@@ -97,65 +138,77 @@ export class VillageScene extends Phaser.Scene {
     if (key === this.buildKey) return;
     this.buildKey = key;
     for (const object of this.built) object.destroy();
-    this.built = additions(s).map(item => {
-      const image = this.scenery(item);
-      if (item.art === 'props.cloth_awning') image.setDepth(222);
+    const { floor, pieces } = plan(s), yard = stockYard(s);
+    const tiles = Array.from({ length: floor.columns * floor.rows }, (_, i) => this.region(modules[floor.id],
+      floor.x + i % floor.columns * 32, floor.y + Math.floor(i / floor.columns) * 32).setDepth(-15));
+    this.roof = [];
+    const placed = pieces.map(piece => {
+      const image = this.region(modules[piece.id], piece.x, piece.y).setDepth(depthOf(piece));
+      if (isRoof(piece)) this.roof.push(image);
       return image;
     });
+    this.built = [...tiles, this.region(modules['stand.plank_stoop'], yard.x, yard.y + 2).setDepth(-3), ...placed];
     this.walls = collision(s);
+  }
+
+  private syncStock(s: Save) {
+    const list = stockProps(s), key = list.map(p => p.id + p.x + ',' + p.y).join('|');
+    if (key === this.stockKey) return;
+    this.stockKey = key;
+    for (const object of this.props) object.destroy();
+    this.props = list.map(item => this.prop(item));
   }
 
   update(_time: number, milliseconds: number) {
     const dt = Math.min(milliseconds / 1000, .05);
-    const s = this.hooks.save();
+    const s = this.hooks.save(), paused = this.hooks.isPaused();
     this.syncBuilding(s);
-    if (!this.hooks.isPaused()) {
-      const input = this.hooks.direction();
+    if (!paused) {
+      const input = this.hooks.direction(), p = s.position, before = { ...p };
       const length = Math.hypot(input.x, input.y);
       if (length) {
-        const p = s.position, dx = input.x / length * 138 * dt, dy = input.y / length * 138 * dt;
+        const dx = input.x / length * 138 * dt, dy = input.y / length * 138 * dt;
         if (!blocked({ x: p.x + dx, y: p.y }, this.walls)) p.x += dx;
         if (!blocked({ x: p.x, y: p.y + dy }, this.walls)) p.y += dy;
-        this.direction = Math.abs(input.x) > Math.abs(input.y) ? xDirection(input.x) : input.y < 0 ? 'north' : 'south';
-        this.hero.play('walk-' + this.direction, true);
-      } else this.idle();
-      this.hero.setPosition(Math.round(s.position.x), Math.round(s.position.y)).setDepth(s.position.y);
+      }
+      this.clock += dt;
       this.hooks.tick(dt);
-    } else this.idle();
-    const current = this.hooks.save(), count = mugCapacity(current);
-    const mugKey = count + ':' + current.mugs.length;
-    if (mugKey !== this.mugKey) {
-      this.mugKey = mugKey;
-      for (const [i, mug] of this.mugs.entries()) mug.setVisible(i < count)
-        .setTexture(i < current.mugs.length ? 'props.foaming_beer_mug' : 'props.empty_pewter_mug');
+      const now = this.hooks.save(), aim = tap(now);
+      this.pose = this.animator.update({ seconds: dt, moved: { x: p.x - before.x, y: p.y - before.y }, pour: this.hooks.pour(),
+        toTap: { x: aim.x - p.x, y: aim.y - p.y }, greet: behindCounter(p), still: now.reducedMotion });
+      this.hero.setFrame(this.pose.frame).setPosition(Math.round(p.x), Math.round(p.y)).setDepth(p.y);
     }
-    this.wash.setAlpha(s.time < 120 ? 0 : s.time < 165 ? .12 : .30);
-    this.renderGuests(this.hooks.traffic());
+    const current = this.hooks.save();
+    this.syncStock(current);
+    this.till.setVisible(current.till > 0).setPosition(anchor.x + 48,
+      anchor.y - 42 - (current.reducedMotion ? 0 : Math.round(Math.sin(this.clock * 3) * 2)));
+    const { x, y } = current.position, hidden = Math.abs(x - anchor.x) < 110 && y < anchor.y - 60 && y > anchor.y - 150;
+    for (const image of this.roof) image.setAlpha(hidden ? .4 : 1);
+    this.wash.setAlpha(current.time < 120 ? 0 : current.time < 165 ? .12 : .30);
+    this.renderGuests(this.hooks.traffic(), current.reducedMotion);
   }
 
-  private idle() {
-    this.hero.stop().setFrame(['south', 'west', 'east', 'north'].indexOf(this.direction) * 4);
-  }
-
-  private renderGuests(traffic: Traffic) {
-    const seen = new Set<number>();
+  private renderGuests(traffic: Traffic, still: boolean) {
+    const seen = new Set<number>(), order = traffic.order();
     for (const guest of traffic.guests) {
       seen.add(guest.key);
-      let pair = this.guests.get(guest.key);
-      if (!pair) {
-        const id = customers[guest.kind]!.art, art = artInfo(id);
-        pair = { sprite: this.add.image(0, 0, id).setOrigin(art.origin[0], art.origin[1]),
-          icon: this.add.image(0, 0, 'effects.reaction_order_beer').setDepth(700).setScale(.73) };
-        this.guests.set(guest.key, pair);
+      let view = this.guests.get(guest.key);
+      if (!view) {
+        const id = characterId(customers[guest.kind]!.art), actor = characters[id];
+        view = { id, sprite: this.add.sprite(0, 0, actor.texture, 0).setOrigin(actor.origin[0], actor.origin[1]),
+          mug: this.prop({ id: 'items.served_drinks.pale_ale', x: 0, y: 0, row: 0 }),
+          icon: this.add.image(0, 0, 'effects.reaction_order_beer').setDepth(700) };
+        this.guests.set(guest.key, view);
       }
-      const { x, y } = guest.point;
-      pair.sprite.setPosition(Math.round(x), Math.round(y)).setDepth(y);
-      pair.icon.setVisible(Boolean(guest.reaction || (guest === traffic.head && traffic.order())));
-      pair.icon.setTexture(guest.reaction ? 'effects.reaction_' + guest.reaction : 'effects.reaction_order_beer')
-        .setPosition(Math.round(x) + 18, Math.round(y) - pair.sprite.displayHeight + 4);
+      const x = Math.round(guest.point.x), y = Math.round(guest.point.y), mug = carriedMug(guest);
+      view.sprite.setFrame(guestPose(guest, still).frame).setPosition(x, y).setDepth(guest.point.y);
+      view.mug.setVisible(Boolean(mug)).setPosition(x + (mug?.x ?? 0), y + (mug?.y ?? 0)).setDepth(guest.point.y + .1);
+      view.icon.setVisible(Boolean(guest.reaction || (guest === traffic.head && order)))
+        .setTexture(guest.reaction ? 'effects.reaction_' + guest.reaction : 'effects.reaction_order_beer')
+        .setPosition(x + 20, y - characters[view.id].height + characters[view.id].top + 6);
     }
-    for (const [key, pair] of this.guests) if (!seen.has(key)) {
-      pair.sprite.destroy(); pair.icon.destroy(); this.guests.delete(key);
+    for (const [key, view] of this.guests) if (!seen.has(key)) {
+      view.sprite.destroy(); view.icon.destroy(); view.mug.destroy(); this.guests.delete(key);
     }
   }
 }
