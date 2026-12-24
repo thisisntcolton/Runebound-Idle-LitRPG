@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { resumeDuel } from '../src/godspit/versioned-duel.ts';
-import { begin, beginStrategic, fresh, settle } from '../src/godspit/progression.ts';
+import { begin, beginStrategic, fresh, prepareSave, settle } from '../src/godspit/progression.ts';
+import { tacticsFor } from '../src/godspit/strategy.ts';
 
 const chrome = process.env.GODSPIT_CHROME || 'http://127.0.0.1:9336';
 const url = process.env.GODSPIT_URL || 'http://127.0.0.1:4185/godspit.html';
@@ -100,6 +101,8 @@ try {
         await open(links[index]);
         await waitFor('Boolean(document.querySelector(' + JSON.stringify(root) + ')?.firstElementChild)');
       }
+      await open(links[5]);
+      await waitFor('document.querySelector("#world")?.childElementCount > 0');
     }
     await open(url);
     await waitFor('Boolean(document.querySelector("#playerName")?.textContent)');
@@ -272,6 +275,63 @@ try {
       await open('/index.html');
       await waitFor('document.querySelector(".continue-card[href*=godspit]")?.textContent.includes("Aster")');
       await open(url);
+      // Fixture exercises UI wiring; the pure road test separately earns all currency and ranks from fresh.
+      const trialProfile = prepareSave(fresh('knight'));
+      Object.assign(trialProfile, { wins: 3, gold: 100 });
+      Object.assign(trialProfile.champion, { level: 2, weapon: 4, armor: 4 });
+      trialProfile.kit.tactics = tacticsFor('defensive');
+      trialProfile.road.owned = ['victor-sword'];
+      await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify(trialProfile))})`);
+      await cdp('Page.reload');
+      await waitFor('document.querySelector("#owned-weapon") && !document.querySelector("#fight").disabled');
+      await evaluate(`document.querySelector('#road details').open = true;
+        const owned = document.querySelector('#owned-weapon');
+        owned.value = 'victor-sword'; owned.dispatchEvent(new Event('change'));
+        const rival = document.querySelector('#rival');
+        rival.value = 'mortalTrial'; rival.dispatchEvent(new Event('change'));`);
+      assert.equal(await evaluate(state + '.road.equipped.weapon'), 'victor-sword');
+      assert.equal(await evaluate('document.querySelector("#ascend").disabled'), true);
+      await evaluate('document.querySelector("#road").scrollIntoView({block:"start",behavior:"instant"})');
+      await screenshot('road-equipment-desktop');
+      await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+      await waitFor('innerWidth === 390');
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+      assert.equal(await evaluate('[...document.querySelectorAll("#road select,#road button")].every(e=>e.getBoundingClientRect().height>=44)'), true);
+      await evaluate('document.querySelector("#road").scrollIntoView({block:"start",behavior:"instant"})');
+      await screenshot('road-equipment-mobile');
+      await evaluate('document.querySelector("#speed").value="4"; document.querySelector("#fight").click()');
+      const trialPending = await evaluate(state + '.pending');
+      assert.equal(trialPending.player.weapon, 6);
+      assert.equal(trialPending.award.trial, 'mortalTrial');
+      assert.equal(await evaluate('document.querySelector("#owned-weapon").disabled'), true);
+      await cdp('Page.reload');
+      await waitFor('document.querySelector("#phase")?.textContent === "Combat in progress"');
+      await evaluate('document.querySelector("#speed").value="4"');
+      await waitFor(state + '.pending === null');
+      assert.equal(await evaluate(state + '.road.divinity'), 1);
+      assert.equal(await evaluate(state + '.road.completed[0]'), 'mortalTrial');
+      const beforeAscension = await evaluate(state);
+      await evaluate('document.querySelector("#prepare").click(); document.querySelector("#ascend").click()');
+      const ascended = await evaluate(state);
+      assert.equal(ascended.road.rank, 1);
+      assert.deepEqual(ascended.champion, beforeAscension.champion);
+      assert.equal(ascended.gold, beforeAscension.gold);
+      assert.equal(ascended.road.divinity, 1);
+      await evaluate('document.querySelector("#road").scrollIntoView({block:"start",behavior:"instant"})');
+      await screenshot('road-gladiator-mobile');
+      await cdp('Page.reload');
+      await waitFor('document.querySelector("#road")?.textContent.includes("Gladiator · 1 Divinity")');
+      assert.deepEqual(await evaluate(state), ascended);
+      const replay = beginStrategic(ascended, 'mortalTrial');
+      assert.equal(replay.pending.award.trial, null);
+      await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(JSON.stringify(replay))})`);
+      await cdp('Page.reload');
+      await waitFor('document.querySelector("#phase")?.textContent === "Combat in progress"');
+      await evaluate('document.querySelector("#speed").value="4"');
+      await waitFor(state + '.pending === null');
+      assert.equal(await evaluate(state + '.road.divinity'), 1);
+      assert.equal(await evaluate(state + '.road.completed.length'), 1);
+      await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
       const unsupported = JSON.stringify({ ...paid, pending: { ...pending, engineVersion: 99 } });
       await evaluate(`localStorage.setItem(${JSON.stringify(key)}, ${JSON.stringify(unsupported)})`);
       await cdp('Page.reload');
@@ -305,7 +365,7 @@ try {
       assert.deepEqual(await evaluate(state), paid);
     }
     assert.deepEqual(errors, []);
-    console.log('Passed arena WebGL, eight viewports, strategic preparation and matchups, gear upgrades, fallback, pending replay and exactly-once reload payout.');
+    console.log('Passed arena WebGL, eight viewports, strategy, gear upgrades, acquired equipment, championship reload/replay, no-reset ascension, fallback and exactly-once payout.');
   }
   await verifyDuel();
 } finally {

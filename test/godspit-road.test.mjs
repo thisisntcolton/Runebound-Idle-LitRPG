@@ -74,6 +74,22 @@ test('loot schedule is deterministic, bounded, and selects only unowned items', 
   assert.equal(rollAward(s, 'mortalTrial', 12).item, null);
 });
 
+test('overmatched farming has no loot; losing a trial never awards completion or Divinity', () => {
+  const veteran = prepareSave(fresh('knight'));
+  veteran.champion.level = 30;
+  veteran.nextMatch = 4;
+  assert.equal(beginStrategic(veteran, 'practice').pending.award.item, null);
+  const contender = prepareSave(fresh('knight'));
+  contender.champion.level = 2;
+  contender.wins = 3;
+  const begun = beginStrategic(contender, 'mortalTrial');
+  Object.assign(begun.pending.enemy, { level: 100, weapon: 20, armor: 20 });
+  const paid = fight(begun);
+  assert.equal(paid.report.outcome, 'enemy');
+  assert.deepEqual(paid.road, freshRoad());
+  assert.equal(rivalOffer('gladiatorTrial', { ...veteran, wins: 100 }).available, false);
+});
+
 test('fresh champion can earn all three championships and reach Legendary without injected currency or resets', () => {
   let s = prepareSave(fresh('knight'));
   s.kit.tactics = tacticsFor('defensive');
