@@ -1,17 +1,16 @@
 import Phaser from 'phaser';
 import assetMap from './assets.json';
-import { carriedMug, guestPose, MerchantAnimator, type Pose } from './animation.ts';
+import { carried, guestPose, MerchantAnimator, staffPose, type Pose } from './animation.ts';
 import { characterId, characters, items, merchant, modules, textures, type CharacterId, type Region, type TextureId } from './art/registry.ts';
-import { customers } from './catalog.ts';
-import { startPosition, type Point, type Save } from './business.ts';
-import { anchor, depthOf, isRoof, plan, propRegion, requiredTextures, stockProps, stockYard, supplierGoods, tap, type Prop } from './establishment.ts';
+import { customers, foodIds, productIds, products, type ProductId } from './catalog.ts';
+import { startPosition, type Lines, type Point, type Save } from './business.ts';
+import { anchor, depthOf, handheld, isRoof, plan, propRegion, requiredTextures, stockProps, stockYard, supplierGoods, tap, type Prop } from './establishment.ts';
 import { behindCounter, blocked, collision, dimensions, landscape, type Scenery } from './layout.ts';
-import type { Traffic } from './traffic.ts';
+import type { Shop } from './shop.ts';
 
 type Art = keyof typeof assetMap;
 type Hooks = {
-  save: () => Save; traffic: () => Traffic; direction: () => Point; tick: (seconds: number) => void;
-  pour: () => { elapsed: number; duration: number } | undefined;
+  shop: () => Shop; direction: () => Point; tick: (seconds: number) => void;
   isPaused: () => boolean; ready: () => void; assetError: () => void;
 };
 const legacy = assetMap as Record<string, { file: string; origin: number[]; width: number; height: number }>;
@@ -22,17 +21,32 @@ const frameName = (r: Region) => r.x + ',' + r.y + ',' + r.width + ',' + r.heigh
 const coin = items['items.inventory_utility.coin_stack'].icon;
 const scenic: Art[] = [...new Set(landscape.map(item => item.art as Art)), 'terrain.grass_01', 'terrain.grass_02', 'terrain.grass_flowers',
   'terrain.dirt_01', 'terrain.grass_north_dirt_south', 'terrain.dirt_north_grass_south',
-  'effects.reaction_happy', 'effects.reaction_angry', 'effects.reaction_delighted', 'effects.reaction_order_beer'];
+  'effects.reaction_happy', 'effects.reaction_angry', 'effects.reaction_delighted'];
 
 /** Largest whole number of device pixels per art pixel that still shows enough of the scene. */
 export function pixelScale(width: number, height: number, ratio: number) {
   return Math.max(1, Math.floor(Math.min(width * ratio / 260, height * ratio / 200, 2 * ratio)));
 }
 
-type GuestView = { sprite: Phaser.GameObjects.Sprite; icon: Phaser.GameObjects.Image; mug: Phaser.GameObjects.Image; id: CharacterId };
+type GuestView = {
+  sprite: Phaser.GameObjects.Sprite; reaction: Phaser.GameObjects.Image; id: CharacterId;
+  held?: Phaser.GameObjects.Image; holding?: ProductId; bubble?: Phaser.GameObjects.Container;
+};
+const bartenderTexture = 'bartender';
+/** The bartender is the merchant's own sheet in other colours: burgundy shirt, olive apron, dark hair. */
+function recolor(red: number, green: number, blue: number, row: number): [number, number, number] {
+  const light = (red + green + blue) / 3, shade = (r: number, g: number, b: number): [number, number, number] => [light * r, light * g, light * b];
+  if (light < 26) return [red, green, blue];
+  if (blue > red + 4) return shade(1.75, .72, .72);
+  const brown = red > green * 1.28 && green > blue * 1.05 && red < 175;
+  if (!brown) return [red, green, blue];
+  return row < 25 ? shade(.78, .68, .72) : row < 48 ? shade(.98, 1.14, .74) : [red, green, blue];
+}
 
 export class VillageScene extends Phaser.Scene {
   private hero!: Phaser.GameObjects.Sprite;
+  private staff!: Phaser.GameObjects.Sprite;
+  private plates!: Record<'merchant' | 'bartender', Phaser.GameObjects.Image>;
   private animator = new MerchantAnimator();
   private built: Phaser.GameObjects.Image[] = [];
   private roof: Phaser.GameObjects.Image[] = [];
@@ -64,10 +78,14 @@ export class VillageScene extends Phaser.Scene {
     this.add.text(676, 238, 'Future plots', { fontFamily: 'Georgia', fontSize: '10px',
       color: '#fff1cf', backgroundColor: '#302318', padding: { x: 4, y: 2 } }).setOrigin(.5, 1).setDepth(238);
     for (const prop of supplierGoods) this.prop(prop);
+    this.paintBartender();
     this.anims.create({ key: 'sale-spark', frames: this.anims.generateFrameNumbers('effects.effects_atlas',
       { start: 0, end: 4 }), frameRate: 10 });
     this.till = this.region(coin, 0, 0).setDepth(760).setVisible(false);
     this.hero = this.add.sprite(startPosition.x, startPosition.y, merchant.texture, 0).setOrigin(merchant.origin[0], merchant.origin[1]);
+    this.staff = this.add.sprite(0, 0, bartenderTexture, 0).setOrigin(merchant.origin[0], merchant.origin[1]).setVisible(false);
+    const plate = () => this.prop({ id: handheld.pretzel!, x: 0, y: 0, row: 0 }).setScale(.5).setVisible(false);
+    this.plates = { merchant: plate(), bartender: plate() };
     this.cameras.main.setBounds(-margin, -margin, dimensions.width + margin * 2, dimensions.height + margin * 2)
       .setRoundPixels(true).startFollow(this.hero, true, .14, .14, 0, -36);
     this.wash = this.add.rectangle(-margin, -margin, dimensions.width + margin * 2, dimensions.height + margin * 2, 0x33283e)
@@ -75,38 +93,53 @@ export class VillageScene extends Phaser.Scene {
     const resize = () => {
       const ratio = 1 / this.scale.zoom;
       this.cameras.main.setZoom(pixelScale(this.scale.width / ratio, this.scale.height / ratio, ratio));
+      this.cameras.main.setFollowOffset(0, -this.lead);
     };
     resize();
     this.scale.on('resize', resize);
     this.events.once('shutdown', () => this.scale.off('resize', resize));
-    this.syncBuilding(this.hooks.save());
+    this.syncBuilding(this.hooks.shop().save);
     this.reposition();
     this.hooks.ready();
   }
 
   reposition() {
     if (!this.hero) return;
-    const save = this.hooks.save();
+    const { save } = this.hooks.shop();
     this.syncBuilding(save);
     if (blocked(save.position, this.walls)) save.position = { ...startPosition };
     this.hero.setPosition(save.position.x, save.position.y).setDepth(save.position.y);
-    this.cameras.main.centerOn(this.hero.x, this.hero.y + 36);
+    this.cameras.main.centerOn(this.hero.x, this.hero.y + this.lead);
   }
 
+  /** How far the view looks ahead towards the road. A low window stays on the merchant, clear of the counters above. */
+  private get lead() { return this.cameras.main.height / this.cameras.main.zoom < 260 ? -8 : 36; }
+
   /** Plays the hand-over after a committed sale. */
-  serve() {
-    this.animator.serve();
-    if (!this.hero || this.hooks.save().reducedMotion) return;
+  serve(byMerchant: boolean, mug: boolean) {
+    if (byMerchant) this.animator.serve(mug);
+    if (!this.hero || this.hooks.shop().save.reducedMotion) return;
     const effect = this.add.sprite(anchor.x + 15, anchor.y - 36, 'effects.effects_atlas').setDepth(750).play('sale-spark');
     effect.once('animationcomplete', () => effect.destroy());
   }
 
+  /** Head and shoulders of the bartender, for the Staff page. */
+  portrait(target: HTMLCanvasElement) {
+    const sheet = this.textures.get(bartenderTexture).getSourceImage() as HTMLCanvasElement, brush = target.getContext('2d')!;
+    brush.imageSmoothingEnabled = false;
+    brush.drawImage(sheet, 4, merchant.height * 4, 40, 44, 0, 0, 40, 44);
+  }
+
   /** Read-only state for rendered tests. */
   inspect() {
-    const guests = this.hooks.traffic().guests.map(g => ({ key: g.key, kind: g.kind, mode: g.mode, x: g.point.x, y: g.point.y,
-      moving: g.moving, ...guestPose(g) }));
-    return { position: { ...this.hooks.save().position }, pose: this.pose, guests, zoom: this.cameras.main.zoom,
-      kegs: stockProps(this.hooks.save()).filter(p => p.id.endsWith('keg')).length,
+    const { save, traffic, bartender, service } = this.hooks.shop();
+    const guests = traffic.guests.map(g => ({ key: g.key, kind: g.kind, role: g.role, mode: g.mode, x: g.point.x, y: g.point.y,
+      moving: g.moving, direction: g.direction,
+      order: g.orderId, lines: g.lines, ...guestPose(g) }));
+    return { position: { ...save.position }, pose: this.pose, guests, zoom: this.cameras.main.zoom, view: { x: this.cameras.main.worldView.x, y: this.cameras.main.worldView.y }, order: traffic.order()?.id,
+      staff: { duty: bartender.duty, x: bartender.point.x, y: bartender.point.y, moving: bartender.moving, ...staffPose(bartender) },
+      work: [...service.work].map(([worker, work]) => ({ worker, order: work.order, need: work.need.length })),
+      props: stockProps(save).map(p => p.id), kegs: stockProps(save).filter(p => p.id.endsWith('keg')).length,
       missing: this.children.list.filter(o => 'texture' in o && (o as Phaser.GameObjects.Image).texture.key === '__MISSING').length };
   }
 
@@ -127,6 +160,30 @@ export class VillageScene extends Phaser.Scene {
     return this.add.image(x, y, texture, name).setOrigin(r.pivot[0]! / r.width, r.pivot[1]! / r.height);
   }
   private prop({ id, x, y, row }: Prop) { return this.region(propRegion(id), x, y).setDepth(row); }
+  private paintBartender() {
+    if (this.textures.exists(bartenderTexture)) return;
+    const source = this.textures.get(merchant.texture).getSourceImage() as HTMLImageElement;
+    const canvas = this.textures.createCanvas(bartenderTexture, source.width, source.height)!;
+    canvas.draw(0, 0, source);
+    const image = canvas.context.getImageData(0, 0, source.width, source.height), { data } = image;
+    for (let i = 0; i < data.length; i += 4) if (data[i + 3])
+      data.set(recolor(data[i]!, data[i + 1]!, data[i + 2]!, Math.floor(i / 4 / source.width) % merchant.height), i);
+    canvas.context.putImageData(image, 0, 0);
+    canvas.refresh();
+    const columns = source.width / merchant.width;
+    for (let frame = 0; frame < columns * source.height / merchant.height; frame++)
+      canvas.add(frame, 0, frame % columns * merchant.width, Math.floor(frame / columns) * merchant.height, merchant.width, merchant.height);
+  }
+
+  /** What a customer wants, shown above their head: one icon per unit. */
+  private bubble(lines: Lines) {
+    const wanted = productIds.flatMap(id => Array.from({ length: lines[id] ?? 0 }, () => id));
+    const width = wanted.length * 17 + 5, box = this.add.graphics();
+    box.fillStyle(0x3a2a1e).fillRect(-width / 2 - 1, -23, width + 2, 22).fillRect(-width / 2, -24, width, 24).fillRect(-2, 0, 4, 3)
+      .fillStyle(0xf7e8c6).fillRect(-width / 2, -23, width, 22).fillRect(-1, -1, 2, 3);
+    const icons = wanted.map((id, i) => this.region(items[products[id].icon].icon, -width / 2 + 11 + i * 17, -12).setScale(.5));
+    return this.add.container(0, 0, [box, ...icons]).setDepth(700);
+  }
   private scenery(item: Scenery) {
     const { origin } = legacy[item.art]!;
     return this.add.image(item.point.x, item.point.y, item.art)
@@ -161,7 +218,7 @@ export class VillageScene extends Phaser.Scene {
 
   update(_time: number, milliseconds: number) {
     const dt = Math.min(milliseconds / 1000, .05);
-    const s = this.hooks.save(), paused = this.hooks.isPaused();
+    const shop = this.hooks.shop(), s = shop.save, paused = this.hooks.isPaused();
     this.syncBuilding(s);
     if (!paused) {
       const input = this.hooks.direction(), p = s.position, before = { ...p };
@@ -173,42 +230,71 @@ export class VillageScene extends Phaser.Scene {
       }
       this.clock += dt;
       this.hooks.tick(dt);
-      const now = this.hooks.save(), aim = tap(now);
-      this.pose = this.animator.update({ seconds: dt, moved: { x: p.x - before.x, y: p.y - before.y }, pour: this.hooks.pour(),
+      const now = shop.save, aim = tap(now), task = shop.service.work.get('merchant')?.task;
+      this.pose = this.animator.update({ seconds: dt, moved: { x: p.x - before.x, y: p.y - before.y }, pour: task?.product === 'ale' ? { elapsed: task.elapsed, duration: task.length } : undefined,
         toTap: { x: aim.x - p.x, y: aim.y - p.y }, greet: behindCounter(p), still: now.reducedMotion });
       this.hero.setFrame(this.pose.frame).setPosition(Math.round(p.x), Math.round(p.y)).setDepth(p.y);
     }
-    const current = this.hooks.save();
+    const current = shop.save;
+    this.renderStaff(shop);
     this.syncStock(current);
-    this.till.setVisible(current.till > 0).setPosition(anchor.x + 48,
-      anchor.y - 42 - (current.reducedMotion ? 0 : Math.round(Math.sin(this.clock * 3) * 2)));
+    this.till.setVisible(current.till > 0).setPosition(anchor.x + 62,
+      anchor.y - 58 - (current.reducedMotion ? 0 : Math.round(Math.sin(this.clock * 3) * 2)));
     const { x, y } = current.position, hidden = Math.abs(x - anchor.x) < 110 && y < anchor.y - 60 && y > anchor.y - 150;
     for (const image of this.roof) image.setAlpha(hidden ? .4 : 1);
     this.wash.setAlpha(current.time < 120 ? 0 : current.time < 165 ? .12 : .30);
-    this.renderGuests(this.hooks.traffic(), current.reducedMotion);
+    this.renderGuests(shop.traffic, current.reducedMotion);
   }
 
-  private renderGuests(traffic: Traffic, still: boolean) {
-    const seen = new Set<number>(), order = traffic.order();
+  private renderStaff({ bartender, service, save }: Shop) {
+    const { x, y } = bartender.point;
+    this.staff.setVisible(bartender.present).setFrame(staffPose(bartender, save.reducedMotion).frame).setPosition(Math.round(x), Math.round(y)).setDepth(y);
+    const { position } = save, hands = { merchant: { ...position, facing: this.animator.facing }, bartender: { x, y, facing: bartender.facing } };
+    for (const worker of ['merchant', 'bartender'] as const) {
+      const product = service.work.get(worker)?.task?.product, at = hands[worker];
+      const food = product && foodIds.includes(product) ? handheld[product] : undefined;
+      this.plates[worker].setVisible(Boolean(food));
+      if (food) this.show(this.plates[worker], food).setPosition(Math.round(at.x) + (at.facing === 'west' ? -10 : at.facing === 'east' ? 10 : 4), Math.round(at.y) - 17).setDepth(at.y + .1);
+    }
+  }
+  /** Points an existing image at another item. */
+  private show(image: Phaser.GameObjects.Image, id: Prop['id']) {
+    const r = propRegion(id), name = frameName(r), sheet = this.textures.get(r.texture);
+    if (!sheet.has(name)) sheet.add(name, 0, r.x, r.y, r.width, r.height);
+    return image.setTexture(r.texture, name).setOrigin(r.pivot[0]! / r.width, r.pivot[1]! / r.height);
+  }
+
+  private renderGuests(traffic: Shop['traffic'], still: boolean) {
+    const seen = new Set<number>();
     for (const guest of traffic.guests) {
       seen.add(guest.key);
       let view = this.guests.get(guest.key);
       if (!view) {
         const id = characterId(customers[guest.kind]!.art), actor = characters[id];
         view = { id, sprite: this.add.sprite(0, 0, actor.texture, 0).setOrigin(actor.origin[0], actor.origin[1]),
-          mug: this.prop({ id: 'items.served_drinks.pale_ale', x: 0, y: 0, row: 0 }),
-          icon: this.add.image(0, 0, 'effects.reaction_order_beer').setDepth(700) };
+          reaction: this.add.image(0, 0, 'effects.reaction_happy').setDepth(700).setVisible(false) };
         this.guests.set(guest.key, view);
       }
-      const x = Math.round(guest.point.x), y = Math.round(guest.point.y), mug = carriedMug(guest);
-      view.sprite.setFrame(guestPose(guest, still).frame).setPosition(x, y).setDepth(guest.point.y);
-      view.mug.setVisible(Boolean(mug)).setPosition(x + (mug?.x ?? 0), y + (mug?.y ?? 0)).setDepth(guest.point.y + .1);
-      view.icon.setVisible(Boolean(guest.reaction || (guest === traffic.head && order)))
-        .setTexture(guest.reaction ? 'effects.reaction_' + guest.reaction : 'effects.reaction_order_beer')
-        .setPosition(x + 20, y - characters[view.id].height + characters[view.id].top + 6);
+      const x = Math.round(guest.point.x), y = Math.round(guest.point.y), held = carried(guest), actor = characters[view.id];
+      view.sprite.setFrame(guestPose(guest, still).frame).setDisplaySize(actor.width, actor.height + guest.build).setPosition(x, y).setDepth(guest.point.y);
+      if (held) {
+        view.held ??= this.prop({ id: 'items.served_drinks.pale_ale', x: 0, y: 0, row: 0 });
+        if (view.holding !== held.product) {
+          view.holding = held.product;
+          this.show(view.held, handheld[held.product] ?? products[held.product].icon).setScale(handheld[held.product] ? .5 : 1);
+        }
+        view.held.setPosition(x + held.x, y + held.y).setDepth(guest.point.y + .1);
+      }
+      view.held?.setVisible(Boolean(held));
+      const top = y - actor.height + actor.top - guest.build;
+      if (guest.mode === 'queue') view.bubble ??= this.bubble(guest.lines);
+      else { view.bubble?.destroy(); view.bubble = undefined; }
+      view.bubble?.setPosition(x, top + 1);
+      view.reaction.setVisible(Boolean(guest.reaction && guest.clock < 6));
+      if (guest.reaction) view.reaction.setTexture('effects.reaction_' + guest.reaction).setPosition(x + 20, top + 6);
     }
     for (const [key, view] of this.guests) if (!seen.has(key)) {
-      view.sprite.destroy(); view.icon.destroy(); view.mug.destroy(); this.guests.delete(key);
+      view.sprite.destroy(); view.reaction.destroy(); view.held?.destroy(); view.bubble?.destroy(); this.guests.delete(key);
     }
   }
 }

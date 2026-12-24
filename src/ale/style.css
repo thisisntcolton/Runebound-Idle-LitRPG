@@ -22,12 +22,13 @@ img{image-rendering:pixelated}
 .hub{display:inline-flex;align-items:center;justify-self:start;min-height:44px;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;text-decoration:none}
 .hub:hover{text-decoration:underline}
 .day{text-align:right;font-size:.84rem;font-variant-numeric:tabular-nums}
-.game{display:grid;grid-template-columns:minmax(0,1fr) clamp(225px,24vw,294px);flex:1;min-height:0;gap:10px}
-.world-panel,.service,.toolbar,dialog{border:1px solid var(--line);box-shadow:inset 0 0 0 3px #201a15,0 4px 20px #0005;background:var(--panel)}
+.game{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(225px,24vw,294px);flex:1;min-height:0;gap:10px}
+.world-panel,.service,.toolbar,.panel,dialog{border:1px solid var(--line);box-shadow:inset 0 0 0 3px #201a15,0 4px 20px #0005;background:var(--panel)}
 .world-panel{position:relative;min-width:0;height:clamp(370px,calc(100dvh - 154px),780px);overflow:hidden;border-radius:8px;background:#6d7a43}
 #world{position:absolute;inset:0;touch-action:none}
 canvas{display:block;image-rendering:pixelated}
 .world-ledger{position:absolute;top:10px;left:10px;display:flex;gap:3px;padding:5px;background:#2c251eea;border:1px solid #d3aa6e;border-radius:6px;box-shadow:0 3px 9px #0005;pointer-events:none}
+.world-ledger>span.out strong{color:#ff9d7d}
 .world-ledger>span{display:grid;grid-template-columns:32px auto;column-gap:4px;min-width:72px;padding:1px 6px;align-content:center}
 .world-ledger .art{grid-row:span 2;align-self:center}
 .world-ledger strong{font-size:.97rem;line-height:1;font-variant-numeric:tabular-nums;color:#fff0bd;text-align:left}
@@ -37,6 +38,8 @@ canvas{display:block;image-rendering:pixelated}
 .service{padding:17px 15px;border-radius:8px;background:linear-gradient(155deg,#483224,#2c221d 55%);display:flex;flex-direction:column;gap:14px}
 .service-heading,.mug-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .pill{background:#252820;color:#e6e5af;border:1px solid #777950;border-radius:10px;padding:2px 8px;font-size:.72rem;white-space:nowrap}
+button.pill{min-height:44px;min-width:78px;border-radius:22px;font-size:.8rem;padding:4px 14px}
+button.pill[aria-pressed=false]{background:#5b2a22;border-color:#c2825f;color:#ffdcc0}
 .order{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:8px;min-height:52px;padding:6px 8px;background:#221b17;border:1px solid #79593b;border-radius:5px}
 .order .art{display:grid;place-items:center;min-height:36px}
 .order strong,.order small{display:block}
@@ -48,7 +51,7 @@ progress{width:100%;height:8px;accent-color:#eabc69}
 .guide{color:#f0d7a4;line-height:1.4;font-size:.91rem;border-left:2px solid #e2ac60;padding-left:9px;min-height:36px}
 .message{font-size:.82rem;color:#f5cb85;min-height:24px}
 .key-hint{text-align:center;font-size:.73rem}
-.toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;gap:6px;border-radius:8px}
+.toolbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:5px;gap:6px;border-radius:8px}
 .toolbar button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;white-space:nowrap}
 .toolbar img{width:32px;height:32px}
 .pad{position:absolute;left:12px;bottom:12px;display:none;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:2px;touch-action:none}
@@ -59,6 +62,14 @@ progress{width:100%;height:8px;accent-color:#eabc69}
 .pad button[data-move=east]{grid-column:3;grid-row:2}
 .pad button:active{background:#39665c}
 dialog{color:var(--ink);width:min(540px,calc(100% - 22px));max-height:calc(100dvh - 28px);padding:0;border-radius:9px;overflow:auto}
+/* Ordinary menus sit over the scene and leave the toolbar free, so any menu can be closed or switched at once. */
+.panel{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 22px));max-height:calc(100% - 20px);display:flex;flex-direction:column;border-radius:9px;box-shadow:inset 0 0 0 3px #201a15,0 0 0 100vmax #14100b70,0 10px 34px #000a}
+.panel:focus{outline:none}
+.panel #panel-content{overflow:auto;overscroll-behavior:contain}
+.toolbar{position:relative;z-index:4}
+.toolbar button[aria-expanded=true]{background:#315d57;border-color:#e3c17d}
+.danger{background:#7a2e24;border-color:#d58d6c}
+.game{z-index:4}
 dialog::backdrop{background:#14100bd9}
 #intro{width:min(650px,calc(100% - 22px))}
 .intro-art{height:clamp(115px,40dvh,310px);overflow:hidden}
@@ -74,7 +85,13 @@ dialog::backdrop{background:#14100bd9}
 #panel-message{color:#f6cb7c}
 .shop-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:8px;padding:8px;background:#251f19;border:1px solid #795a42;border-radius:6px}
 .thumb{display:grid;place-items:center;overflow:hidden;height:56px}
-.offer{display:flex;align-items:center;gap:10px}
+.face{background:#1b1612;border:1px solid #a27a4c;border-radius:4px}
+.face canvas{image-rendering:pixelated}
+.terms{margin:0;padding:0 0 0 18px;font-size:.86rem;display:grid;gap:5px;color:var(--muted)}
+.slots.menu{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.slots.menu button{grid-column:2;min-height:44px;padding:4px 8px;font-size:.78rem}
+.slots.menu button[aria-pressed=false]{background:#3a2a22;border-color:#7d6349;color:var(--muted)}
+.book-list .total{font-weight:700;color:#ffe3a6;border-top:1px solid #8a653b;padding-top:5px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:0;padding:0;list-style:none}
 .slot{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 9px;padding:7px;background:#251f19;border:1px solid #795a42;border-radius:6px;font-size:.82rem;line-height:1.25}
 .slot-art{grid-row:span 2;display:grid;place-items:center;width:42px;height:42px;background:#1b1612;border:1px solid #a27a4c;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2a1e}
@@ -90,20 +107,22 @@ details summary{cursor:pointer;min-height:44px;align-content:center}
 @media(pointer:coarse),(max-width:760px){.pad{display:grid}.key-hint{display:none}}
 @media(max-width:760px) and (orientation:portrait){
  .shell{padding-inline:6px;gap:5px}.masthead{min-height:44px;gap:5px}.hub{font-size:.53rem;letter-spacing:.05em}.day{font-size:.64rem}
- .game{display:flex;flex-direction:column;gap:5px}.world-panel{height:clamp(270px,calc(100dvh - 300px),650px)}
+ .game{display:flex;flex-direction:column;gap:5px}.world-panel{height:clamp(270px,calc(100dvh - 328px),650px)}
  .service{padding:6px 8px;gap:5px;display:grid;grid-template-columns:minmax(0,1fr) auto}
- .service-heading{display:none}.order{min-height:40px;padding:0 5px;grid-template-columns:40px 1fr;gap:4px}
+ .service-heading{grid-column:2;grid-row:1}.service-heading h2{display:none}.mug-row{grid-column:1/-1}.order{min-height:40px;padding:0 5px;grid-template-columns:40px 1fr;gap:4px}
  .order strong{font-size:.77rem}.order small{font-size:.66rem}.mug-row{font-size:.69rem;padding:2px 4px}.mug-row .sprite{--s:.5}
  .service progress{grid-column:1/-1;height:4px}.guide{grid-column:1/-1;font-size:.78rem;min-height:0}
  .interact,.message{grid-column:1/-1}.message{font-size:.73rem;min-height:15px}
  .toolbar{gap:4px;padding:4px}.toolbar button{flex-direction:column;gap:1px;padding:3px 1px;font-size:.72rem}.toolbar .sprite{--s:.5}.toolbar img{width:16px;height:16px}
- .world-ledger{top:6px;left:6px;padding:3px}.world-ledger>span{min-width:62px;padding:1px 3px}.world-location{top:7px;right:6px;font-size:.75rem;padding:5px}
+ .world-ledger{top:6px;left:6px;padding:3px}.world-ledger .sprite{--s:.5}.world-ledger>span{grid-template-columns:16px auto;min-width:42px;padding:1px 3px}.world-location{top:52px;right:auto;left:6px;font-size:.75rem;padding:4px 6px}
 }
 @media(max-height:520px) and (orientation:landscape){
  .shell{gap:4px}.masthead{min-height:34px}.masthead h1{font-size:1.18rem}.hub{min-height:32px}
  .game{grid-template-columns:minmax(0,1fr) minmax(157px,26vw);gap:5px}
- .world-panel{height:max(215px,calc(100dvh - 100px))}
+ .world-panel{height:max(215px,calc(100dvh - 104px))}
  .service{padding:6px;gap:4px}.service h2{font-size:1rem}.service .order{min-height:37px;padding:2px 5px}
  .mug-row .sprite,.toolbar .sprite{--s:.5}.toolbar img{width:16px;height:16px}.toolbar button{padding:4px}.guide,.message{font-size:.72rem;min-height:0}
  .toolbar{padding:3px}.toolbar button{min-height:44px}
+ /* An order can take three lines here; the button already says what to do with it. */
+ .service{max-height:calc(100dvh - 104px);min-height:215px;overflow-y:auto}.service:has(#patience:not([hidden])) .guide{display:none}
 }

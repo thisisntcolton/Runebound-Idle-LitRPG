@@ -41,7 +41,7 @@ export function collision(s: BuildingState): Rect[] {
       return footprint && !piece.resting ? [rect(piece.x, piece.y, footprint)] : [];
     }),
     // The barrel yard and the supplier's goods keep one footprint however much stock is on show.
-    rect(yard.x, yard.y, [60, 30]), rect(209, 432, [48, 32]),
+    rect(yard.x, yard.y, [60, 30]), rect(203, 440, [72, 40]),
   ];
 }
 
