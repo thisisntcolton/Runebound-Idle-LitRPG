@@ -18,9 +18,9 @@
     <section class="world-panel" aria-label="Roadside scene">
       <div id="world" role="img" aria-label="Pixel-art roadside with your beer stand and the supplier cart"></div>
       <div class="world-ledger" aria-label="Business inventory">
-        <span><img src="./assets/ale-to-empire/icons/gold_coin.png" alt=""><strong id="gold">25</strong><small>Gold</small></span>
-        <span><img src="./assets/ale-to-empire/icons/beer.png" alt=""><strong id="beer">20</strong><small>Beer</small></span>
-        <span><img src="./assets/ale-to-empire/icons/reputation.png" alt=""><strong id="reputation">0</strong><small>Rep</small></span>
+        <span><i class="art" data-item="items.inventory_utility.gold_coin"></i><strong id="gold">25</strong><small>Gold</small></span>
+        <span><i class="art" data-item="items.containers_supply.sealed_ale_cask"></i><strong id="beer">20</strong><small>Beer</small></span>
+        <span><i class="art" data-item="items.inventory_utility.reputation"></i><strong id="reputation">0</strong><small>Rep</small></span>
       </div>
       <p id="location" class="world-location">Beer Stand</p>
       <p id="loading" class="loading" role="status">Opening the roadside...</p>
@@ -34,12 +34,12 @@
     <aside class="service" aria-label="Counter">
       <div class="service-heading"><h2>Counter</h2><span id="hours" class="pill">Open</span></div>
       <div class="order">
-        <img id="guest-portrait" src="./assets/ale-to-empire/icons/beer.png" alt="">
+        <span id="guest-portrait" class="art"></span>
         <div><strong id="order">Waiting for travelers</strong><small id="queue"></small></div>
       </div>
       <progress id="patience" aria-label="Current customer patience" max="100" value="100" hidden></progress>
-      <div class="mug-row"><span><img src="./assets/ale-to-empire/icons/empty_mug.png" alt=""><b id="mugs">0 / 2</b> filled</span>
-        <span><img src="./assets/ale-to-empire/icons/coin_stack.png" alt=""><b id="till">0</b> at till</span></div>
+      <div class="mug-row"><span><i class="art" data-item="items.served_drinks.pale_ale"></i><b id="mugs">0 / 2</b> filled</span>
+        <span><i class="art" data-item="items.inventory_utility.coin_stack"></i><b id="till">0</b> at till</span></div>
       <p id="guide" class="guide">Approach the beer stand.</p>
       <button id="interact" class="primary interact" type="button" disabled>Approach the stand</button>
       <small class="key-hint">Move: WASD or arrows · Interact: E</small>
@@ -47,9 +47,10 @@
     </aside>
   </main>
   <nav class="toolbar" aria-label="Business menus">
-    <button type="button" data-panel="supply"><img src="./assets/ale-to-empire/ui/shop_badge.png" alt="">Supplier</button>
-    <button type="button" data-panel="build"><img src="./assets/ale-to-empire/icons/hammer.png" alt="">Upgrades</button>
-    <button type="button" data-panel="books"><img src="./assets/ale-to-empire/icons/ledger.png" alt="">Ledger</button>
+    <button type="button" data-panel="supply"><i class="art" data-item="items.inventory_utility.supply_token"></i>Supplier</button>
+    <button type="button" data-panel="build"><i class="art" data-item="items.inventory_utility.hammer"></i>Upgrades</button>
+    <button type="button" data-panel="stock"><i class="art" data-item="items.containers_supply.food_crate"></i>Stock</button>
+    <button type="button" data-panel="books"><i class="art" data-item="items.inventory_utility.ledger"></i>Ledger</button>
     <button type="button" data-panel="settings"><img src="./assets/ale-to-empire/ui/gear.png" alt="">Settings</button>
   </nav>
 </div>

@@ -1,10 +1,16 @@
-# G6-001: From Ale to Empire — Humble Beginnings
+# From Ale to Empire
+
+**Current version: v0.2, Living Establishment.** It animates the merchant and customers, builds both stages from modules and shows stock in the world. Read the [integration report](./INTEGRATION-REPORT-V02.md) for what changed and the [audit and plan](./AUDIT-AND-PLAN-V02.md) for why. Economy, progression and saves are unchanged from v0.1, which the rest of this page describes. Where the two differ on presentation, the report is current.
+
+Tests: `node --test test/ale.test.mjs test/ale-art.test.mjs`, then, with the preview server and isolated Chrome described below, `node test/ale.browser.mjs` and `node test/ale-living.browser.mjs`.
+
+# G6-001: Humble Beginnings (v0.1)
 
 From Ale to Empire is a playable v0.1 preview on the Idle Realms game directory. A rejected adventurer starts trading from a roadside beer stand. The existing five game routes and save stores are independent; this branch is based on `main` at `1bb0e1e`, without merging other development branches.
 
 ## Play the demonstration
 
-Open the Game 6 card, then start or skip the opening. Use WASD or the arrow keys and **E** on desktop; use the directional pad and the visible action button on touch screens. Walk to the counter to pour and serve. Filled mugs are reusable: serving returns the empty cup immediately. Collect the till before bringing gold to the supplier cart south of the road. The menu can show prices from anywhere, but purchasing stock requires standing at the cart and buying upgrades requires being at the stand.
+Open the Game 6 card, then start or skip the opening. Use WASD or the arrow keys and **E** on desktop; use the directional pad and the visible action button on touch screens. Step behind the counter to pour and serve. Filled mugs are reusable: serving returns the empty cup immediately. Collect the till before bringing gold to the supplier cart south of the road. The menu can show prices from anywhere, but purchasing stock requires standing at the cart and buying upgrades requires being at the stand.
 
 - Start with 25 gold and 20 servings. Stand beer sells for 2 gold; a replacement barrel costs 15 gold for 20 servings. The seven traveler profiles have different group orders, patience, and tipping behavior. They walk along the road, may stop, wait in a bounded FIFO line, then leave with a visible reaction. They use the supplied static art rather than fabricated walk cycles.
 - Storage, counter, mugs, advertising, seating, quick-pour tap, and awning all have real effects and place their respective props. The Tiki Bar costs **85 gold and 20 reputation**, replaces the building and its collision footprint, adds capacity, increases traffic, speeds pouring and sells beer for 3 gold. Shack, Store, Restaurant, and Merchant Corporation are catalogued but not purchasable.

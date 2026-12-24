@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { fresh, transact, advance, net, inventoryValue, eligibility, beerCapacity, mugCapacity,
   queueCapacity, pourTime, patience, price } from '../src/ale/business.ts';
 import { market, stages, upgrades, SAVE_KEY } from '../src/ale/catalog.ts';
-import { Traffic } from '../src/ale/traffic.ts';
+import { Traffic, drinkingSpots } from '../src/ale/traffic.ts';
 import { BusinessStore, decode } from '../src/ale/save.ts';
 import { blocked, collision, supplier, counter } from '../src/ale/layout.ts';
 
@@ -103,7 +103,8 @@ test('traffic, queue and patience stay bounded and customers leave instead of ge
   for(let frame=0;frame<24000;frame++){
     traffic.update(.05,s);
     assert.ok(traffic.waiting<=queueCapacity(s));
-    assert.ok(traffic.guests.length<=11);
+    assert.ok(traffic.travelers<=11);
+    assert.ok(traffic.guests.length<=11+drinkingSpots(s).length);
     for (const guest of traffic.guests) {
       designs.add(guest.kind);
       if(guest.reaction==='angry')angry.add(guest.key);
@@ -174,6 +175,6 @@ test('runtime manifest references real PNGs and keeps both service zones clear',
     assert.equal(data.readUInt32BE(20),art.height);
   }
   const walls=collision({...fresh(),stage:'tiki',upgrades:Object.keys(upgrades)});
-  assert.ok(!blocked({x:counter.x,y:counter.y+10},walls));
+  assert.ok(!blocked(counter,walls));
   assert.ok(!blocked(supplier,walls));
 });

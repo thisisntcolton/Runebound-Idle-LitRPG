@@ -1,0 +1,872 @@
+{
+  "tileSize": 32,
+  "coordinateSystem": "logical pixels; top left canvas; placements use each sprite pivot; ordering follows array (roof overlays last)",
+  "recipes": [
+    {
+      "preview": "previews/01_beer_stand_uncovered.png",
+      "title": "Beer stand with detached canopy hidden",
+      "width": 480,
+      "height": 320,
+      "baseTile": "terrain.grass",
+      "ground": [
+        {
+          "id": "terrain.packed_dirt",
+          "x": 0,
+          "y": 224,
+          "width": 480,
+          "height": 64
+        },
+        {
+          "id": "terrain.deck_planks",
+          "x": 176,
+          "y": 128,
+          "width": 128,
+          "height": 96
+        }
+      ],
+      "placements": [
+        {
+          "id": "stand.wood_screen",
+          "x": 240,
+          "y": 150,
+          "layer": "structure"
+        },
+        {
+          "id": "stand.log_bracket_post",
+          "x": 190,
+          "y": 193,
+          "layer": "structure"
+        },
+        {
+          "id": "stand.log_upright",
+          "x": 290,
+          "y": 193,
+          "layer": "structure"
+        },
+        {
+          "id": "service.tapped_keg",
+          "x": 212,
+          "y": 173,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.upright_barrel",
+          "x": 273,
+          "y": 173,
+          "layer": "furniture"
+        },
+        {
+          "id": "stand.counter_center",
+          "x": 240,
+          "y": 222,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.stacked_crates",
+          "x": 166,
+          "y": 214,
+          "layer": "furniture"
+        },
+        {
+          "id": "stand.tankard_signpost",
+          "x": 316,
+          "y": 213,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 187,
+          "y": 154,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "seating.bench_horizontal",
+          "x": 366,
+          "y": 207,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.potted_plant",
+          "x": 147,
+          "y": 212,
+          "layer": "furniture"
+        }
+      ],
+      "note": "Composited illustration using pack sprites; characters are scale references from existing game assets; not a screenshot or collision-tested map."
+    },
+    {
+      "preview": "previews/01_beer_stand.png",
+      "title": "Roadside beer stand with separate canopy",
+      "width": 480,
+      "height": 320,
+      "baseTile": "terrain.grass",
+      "ground": [
+        {
+          "id": "terrain.packed_dirt",
+          "x": 0,
+          "y": 224,
+          "width": 480,
+          "height": 64
+        },
+        {
+          "id": "terrain.deck_planks",
+          "x": 176,
+          "y": 128,
+          "width": 128,
+          "height": 96
+        }
+      ],
+      "placements": [
+        {
+          "id": "stand.wood_screen",
+          "x": 240,
+          "y": 150,
+          "layer": "structure"
+        },
+        {
+          "id": "stand.log_bracket_post",
+          "x": 190,
+          "y": 193,
+          "layer": "structure"
+        },
+        {
+          "id": "stand.log_upright",
+          "x": 290,
+          "y": 193,
+          "layer": "structure"
+        },
+        {
+          "id": "service.tapped_keg",
+          "x": 212,
+          "y": 173,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.upright_barrel",
+          "x": 273,
+          "y": 173,
+          "layer": "furniture"
+        },
+        {
+          "id": "stand.counter_center",
+          "x": 240,
+          "y": 222,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.stacked_crates",
+          "x": 166,
+          "y": 214,
+          "layer": "furniture"
+        },
+        {
+          "id": "stand.tankard_signpost",
+          "x": 316,
+          "y": 213,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 187,
+          "y": 154,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "seating.bench_horizontal",
+          "x": 366,
+          "y": 207,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.potted_plant",
+          "x": 147,
+          "y": 212,
+          "layer": "furniture"
+        },
+        {
+          "id": "stand.timber_crossbeam",
+          "x": 240,
+          "y": 119,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "stand.olive_canopy",
+          "x": 240,
+          "y": 160,
+          "layer": "roof_overlay"
+        }
+      ],
+      "note": "Composited illustration using pack sprites; characters are scale references from existing game assets; not a screenshot or collision-tested map."
+    },
+    {
+      "preview": "previews/02_tiki_pavilion_uncovered.png",
+      "title": "Tiki pavilion; roof hidden for interior access",
+      "width": 512,
+      "height": 352,
+      "baseTile": "terrain.grass",
+      "ground": [
+        {
+          "id": "terrain.packed_dirt",
+          "x": 0,
+          "y": 256,
+          "width": 512,
+          "height": 64
+        },
+        {
+          "id": "terrain.deck_planks",
+          "x": 96,
+          "y": 128,
+          "width": 320,
+          "height": 128
+        },
+        {
+          "id": "terrain.sand",
+          "x": 64,
+          "y": 224,
+          "width": 64,
+          "height": 32
+        }
+      ],
+      "placements": [
+        {
+          "id": "tiki.corner_pillar",
+          "x": 169,
+          "y": 222,
+          "layer": "structure"
+        },
+        {
+          "id": "tiki.corner_pillar",
+          "x": 343,
+          "y": 222,
+          "layer": "structure"
+        },
+        {
+          "id": "tiki.bottle_shelf",
+          "x": 256,
+          "y": 163,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.double_keg_rack",
+          "x": 199,
+          "y": 186,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.tankard_shelf",
+          "x": 325,
+          "y": 185,
+          "layer": "furniture"
+        },
+        {
+          "id": "tiki.counter_left",
+          "x": 200,
+          "y": 230,
+          "layer": "furniture"
+        },
+        {
+          "id": "tiki.counter_center",
+          "x": 256,
+          "y": 230,
+          "layer": "furniture"
+        },
+        {
+          "id": "tiki.counter_right",
+          "x": 312,
+          "y": 230,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.bar_stool",
+          "x": 200,
+          "y": 254,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.bar_stool",
+          "x": 256,
+          "y": 254,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.bar_stool",
+          "x": 312,
+          "y": 254,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.potted_plant",
+          "x": 121,
+          "y": 246,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.potted_plant",
+          "x": 390,
+          "y": 246,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.standing_lantern",
+          "x": 420,
+          "y": 264,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.picnic_table",
+          "x": 75,
+          "y": 247,
+          "layer": "furniture"
+        },
+        {
+          "id": "tiki.hanging_vine",
+          "x": 169,
+          "y": 159,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 169,
+          "y": 174,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 343,
+          "y": 174,
+          "layer": "wall_attachment"
+        }
+      ],
+      "note": "Composited illustration using pack sprites; characters are scale references from existing game assets; not a screenshot or collision-tested map."
+    },
+    {
+      "preview": "previews/02_tiki_pavilion.png",
+      "title": "Tiki pavilion with independent thatched roof panels",
+      "width": 512,
+      "height": 352,
+      "baseTile": "terrain.grass",
+      "ground": [
+        {
+          "id": "terrain.packed_dirt",
+          "x": 0,
+          "y": 256,
+          "width": 512,
+          "height": 64
+        },
+        {
+          "id": "terrain.deck_planks",
+          "x": 96,
+          "y": 128,
+          "width": 320,
+          "height": 128
+        },
+        {
+          "id": "terrain.sand",
+          "x": 64,
+          "y": 224,
+          "width": 64,
+          "height": 32
+        }
+      ],
+      "placements": [
+        {
+          "id": "tiki.corner_pillar",
+          "x": 169,
+          "y": 222,
+          "layer": "structure"
+        },
+        {
+          "id": "tiki.corner_pillar",
+          "x": 343,
+          "y": 222,
+          "layer": "structure"
+        },
+        {
+          "id": "tiki.bottle_shelf",
+          "x": 256,
+          "y": 163,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.double_keg_rack",
+          "x": 199,
+          "y": 186,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.tankard_shelf",
+          "x": 325,
+          "y": 185,
+          "layer": "furniture"
+        },
+        {
+          "id": "tiki.counter_left",
+          "x": 200,
+          "y": 230,
+          "layer": "furniture"
+        },
+        {
+          "id": "tiki.counter_center",
+          "x": 256,
+          "y": 230,
+          "layer": "furniture"
+        },
+        {
+          "id": "tiki.counter_right",
+          "x": 312,
+          "y": 230,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.bar_stool",
+          "x": 200,
+          "y": 254,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.bar_stool",
+          "x": 256,
+          "y": 254,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.bar_stool",
+          "x": 312,
+          "y": 254,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.potted_plant",
+          "x": 121,
+          "y": 246,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.potted_plant",
+          "x": 390,
+          "y": 246,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.standing_lantern",
+          "x": 420,
+          "y": 264,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.picnic_table",
+          "x": 75,
+          "y": 247,
+          "layer": "furniture"
+        },
+        {
+          "id": "tiki.hanging_vine",
+          "x": 169,
+          "y": 159,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 169,
+          "y": 174,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 343,
+          "y": 174,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "tiki.thatch_left",
+          "x": 193,
+          "y": 155,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "tiki.thatch_right",
+          "x": 319,
+          "y": 155,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "tiki.thatch_center",
+          "x": 256,
+          "y": 155,
+          "layer": "roof_overlay"
+        }
+      ],
+      "note": "Composited illustration using pack sprites; characters are scale references from existing game assets; not a screenshot or collision-tested map."
+    },
+    {
+      "preview": "previews/03_tavern_interior.png",
+      "title": "Tavern interior cutaway with modular fixtures",
+      "width": 576,
+      "height": 416,
+      "baseTile": null,
+      "ground": [
+        {
+          "id": "terrain.oak_planks",
+          "x": 64,
+          "y": 96,
+          "width": 448,
+          "height": 288
+        },
+        {
+          "id": "terrain.cobble",
+          "x": 64,
+          "y": 384,
+          "width": 448,
+          "height": 32
+        }
+      ],
+      "placements": [
+        {
+          "id": "architecture.back_wall_plain",
+          "x": 112,
+          "y": 100,
+          "layer": "structure"
+        },
+        {
+          "id": "architecture.back_wall_window",
+          "x": 200,
+          "y": 100,
+          "layer": "structure"
+        },
+        {
+          "id": "architecture.back_wall_closed_door",
+          "x": 288,
+          "y": 100,
+          "layer": "structure"
+        },
+        {
+          "id": "architecture.back_wall_window",
+          "x": 376,
+          "y": 100,
+          "layer": "structure"
+        },
+        {
+          "id": "architecture.back_wall_open_door",
+          "x": 464,
+          "y": 100,
+          "layer": "structure"
+        },
+        {
+          "id": "architecture.wall_left_return",
+          "x": 66,
+          "y": 159,
+          "layer": "structure"
+        },
+        {
+          "id": "architecture.wall_right_return",
+          "x": 510,
+          "y": 159,
+          "layer": "structure"
+        },
+        {
+          "id": "architecture.fireplace",
+          "x": 112,
+          "y": 164,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 180,
+          "y": 97,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 395,
+          "y": 97,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "decor.banner_red",
+          "x": 112,
+          "y": 89,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "service.tankard_shelf",
+          "x": 397,
+          "y": 173,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.bottle_shelf",
+          "x": 462,
+          "y": 173,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.double_keg_rack",
+          "x": 338,
+          "y": 183,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.wash_basin",
+          "x": 478,
+          "y": 229,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.bar_left",
+          "x": 338,
+          "y": 239,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.bar_center",
+          "x": 395,
+          "y": 239,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.bar_right",
+          "x": 452,
+          "y": 239,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.bar_stool",
+          "x": 338,
+          "y": 261,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.bar_stool",
+          "x": 395,
+          "y": 261,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.bar_stool",
+          "x": 452,
+          "y": 261,
+          "layer": "furniture"
+        },
+        {
+          "id": "roof_trim.rug_burgundy",
+          "x": 205,
+          "y": 270,
+          "layer": "floor_overlay"
+        },
+        {
+          "id": "roof_trim.rug_green",
+          "x": 371,
+          "y": 363,
+          "layer": "floor_overlay"
+        },
+        {
+          "id": "seating.chair_north",
+          "x": 201,
+          "y": 202,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.chair_east",
+          "x": 158,
+          "y": 239,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.chair_west",
+          "x": 244,
+          "y": 239,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.table_round",
+          "x": 201,
+          "y": 242,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.chair_south",
+          "x": 201,
+          "y": 273,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.chair_north",
+          "x": 178,
+          "y": 308,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.chair_north",
+          "x": 227,
+          "y": 308,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.table_horizontal",
+          "x": 202,
+          "y": 337,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.chair_south",
+          "x": 179,
+          "y": 361,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.chair_south",
+          "x": 228,
+          "y": 361,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.booth_green",
+          "x": 374,
+          "y": 319,
+          "layer": "furniture"
+        },
+        {
+          "id": "seating.table_horizontal",
+          "x": 374,
+          "y": 346,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.potted_plant",
+          "x": 90,
+          "y": 367,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.grain_sacks",
+          "x": 485,
+          "y": 368,
+          "layer": "furniture"
+        }
+      ],
+      "note": "Composited illustration using pack sprites; characters are scale references from existing game assets; not a screenshot or collision-tested map."
+    },
+    {
+      "preview": "previews/04_tavern_facade.png",
+      "title": "Street-facing tavern facade assembled from wall and roof modules",
+      "width": 480,
+      "height": 320,
+      "baseTile": "terrain.grass",
+      "ground": [
+        {
+          "id": "terrain.cobble",
+          "x": 0,
+          "y": 216,
+          "width": 480,
+          "height": 64
+        },
+        {
+          "id": "terrain.deck_planks",
+          "x": 104,
+          "y": 192,
+          "width": 288,
+          "height": 32
+        }
+      ],
+      "placements": [
+        {
+          "id": "architecture.back_wall_window",
+          "x": 152,
+          "y": 196,
+          "layer": "structure"
+        },
+        {
+          "id": "architecture.back_wall_closed_door",
+          "x": 240,
+          "y": 196,
+          "layer": "structure"
+        },
+        {
+          "id": "architecture.back_wall_window",
+          "x": 328,
+          "y": 196,
+          "layer": "structure"
+        },
+        {
+          "id": "roof_trim.roof_left",
+          "x": 120,
+          "y": 124,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "roof_trim.roof_right",
+          "x": 360,
+          "y": 124,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "roof_trim.roof_center",
+          "x": 176,
+          "y": 124,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "roof_trim.roof_center",
+          "x": 240,
+          "y": 124,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "roof_trim.roof_center",
+          "x": 304,
+          "y": 124,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "roof_trim.chimney",
+          "x": 150,
+          "y": 90,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "roof_trim.dormer_window",
+          "x": 250,
+          "y": 106,
+          "layer": "roof_overlay"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 199,
+          "y": 182,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "decor.wall_lantern",
+          "x": 282,
+          "y": 182,
+          "layer": "wall_attachment"
+        },
+        {
+          "id": "roof_trim.straw_mat",
+          "x": 240,
+          "y": 217,
+          "layer": "floor_overlay"
+        },
+        {
+          "id": "stand.tankard_signpost",
+          "x": 365,
+          "y": 217,
+          "layer": "furniture"
+        },
+        {
+          "id": "service.upright_barrel",
+          "x": 116,
+          "y": 211,
+          "layer": "furniture"
+        },
+        {
+          "id": "decor.potted_plant",
+          "x": 325,
+          "y": 213,
+          "layer": "furniture"
+        }
+      ],
+      "note": "Composited illustration using pack sprites; characters are scale references from existing game assets; not a screenshot or collision-tested map."
+    }
+  ]
+}

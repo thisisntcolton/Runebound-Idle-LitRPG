@@ -1,7 +1,7 @@
 import { market, skills, stages, upgrades, type Skill, type Stage, type Upgrade } from './catalog.ts';
 
 export type Point = { x: number; y: number };
-export const startPosition: Point = { x: 386, y: 283 };
+export const startPosition: Point = { x: 296, y: 196 };
 export type Ledger = { revenue: number; goods: number; expenses: number; served: number };
 type Journal = Ledger & { day: number };
 export type Order = { id: number; quantity: 1 | 2; satisfaction: number; tips: boolean };

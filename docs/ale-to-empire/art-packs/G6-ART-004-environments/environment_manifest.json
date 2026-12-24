@@ -1,0 +1,7288 @@
+{
+  "packId": "G6-ART-004",
+  "game": "From Ale to Empire",
+  "schemaVersion": 1,
+  "logicalTileSize": 32,
+  "textureFiltering": "nearest",
+  "coordinateSystem": "top-left pixel coordinates",
+  "layout": {
+    "architectureJoin": "Nominal 32px tile-based placement; overlap or tune spacing using reference layouts. Artwork is not a guaranteed seamless construction mesh.",
+    "drawLayers": [
+      "ground",
+      "floor_overlay",
+      "structure",
+      "furniture",
+      "wall_attachment",
+      "roof_overlay"
+    ],
+    "pivot": "Per-sprite pivotPixels is authoritative. Non-ground assets use a bottom-aligned pivot; some asymmetric posts use the actual base center. Roof overlays are independent and do not block pathing."
+  },
+  "groups": {
+    "stand": {
+      "title": "Beer stand construction",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "cellWidth": 128,
+        "cellHeight": 128,
+        "columns": 4,
+        "rows": 4,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256": "4d277c112f13b303a29ce489d623ed983b6c48dd28afbaa959e6cecaefc32170"
+      },
+      "sourceMaster": "source-art/stand_structure.png",
+      "assetIDs": [
+        "stand.log_upright",
+        "stand.log_bracket_post",
+        "stand.timber_crossbeam",
+        "stand.timber_diagonal_brace",
+        "stand.counter_center",
+        "stand.counter_left",
+        "stand.counter_right",
+        "stand.counter_corner",
+        "stand.olive_canopy",
+        "stand.striped_canopy",
+        "stand.shingle_canopy",
+        "stand.olive_valance",
+        "stand.wood_screen",
+        "stand.side_rail",
+        "stand.plank_stoop",
+        "stand.tankard_signpost"
+      ]
+    },
+    "tiki": {
+      "title": "Tiki construction",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "cellWidth": 128,
+        "cellHeight": 128,
+        "columns": 4,
+        "rows": 4,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256": "bc542fed4ce98eaec0d7392e76153367dfb33b3434f1da8ad412fbc7fffb0369"
+      },
+      "sourceMaster": "source-art/tiki_structure.png",
+      "assetIDs": [
+        "tiki.rope_post",
+        "tiki.corner_pillar",
+        "tiki.rope_beam",
+        "tiki.diagonal_brace",
+        "tiki.thatch_center",
+        "tiki.thatch_left",
+        "tiki.thatch_right",
+        "tiki.thatch_corner",
+        "tiki.thatch_eave",
+        "tiki.thatch_umbrella",
+        "tiki.burgundy_curtain",
+        "tiki.hanging_vine",
+        "tiki.counter_center",
+        "tiki.counter_left",
+        "tiki.counter_right",
+        "tiki.bottle_shelf"
+      ]
+    },
+    "architecture": {
+      "title": "Tavern architecture and cutaway walls",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "cellWidth": 128,
+        "cellHeight": 128,
+        "columns": 4,
+        "rows": 4,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256": "e69aa39d3e4ea84f8bac3d990edbd1e041008fd044f7fe38641aae25e5ea2d47"
+      },
+      "sourceMaster": "source-art/tavern_architecture.png",
+      "assetIDs": [
+        "architecture.back_wall_plain",
+        "architecture.back_wall_window",
+        "architecture.back_wall_closed_door",
+        "architecture.back_wall_open_door",
+        "architecture.wall_left_end",
+        "architecture.wall_right_end",
+        "architecture.wall_left_return",
+        "architecture.wall_right_return",
+        "architecture.fireplace",
+        "architecture.chimney_panel",
+        "architecture.timber_pillar",
+        "architecture.stone_pillar",
+        "architecture.divider_horizontal",
+        "architecture.divider_vertical",
+        "architecture.stairs_north",
+        "architecture.stair_landing"
+      ]
+    },
+    "service": {
+      "title": "Service, storage and brewing",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "cellWidth": 128,
+        "cellHeight": 128,
+        "columns": 4,
+        "rows": 4,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256": "86beaa0ce79ab0bae67f0aef9b551cdf6d78a6fb1bd8fc1fd869b8e8f62c9022"
+      },
+      "sourceMaster": "source-art/service_furniture.png",
+      "assetIDs": [
+        "service.bar_center",
+        "service.bar_left",
+        "service.bar_right",
+        "service.bar_corner",
+        "service.tapped_keg",
+        "service.upright_barrel",
+        "service.double_keg_rack",
+        "service.triple_barrel_rack",
+        "service.tankard_shelf",
+        "service.bottle_shelf",
+        "service.empty_shelf",
+        "service.sideboard",
+        "service.wash_basin",
+        "service.brewing_workbench",
+        "service.brass_tap_stand",
+        "service.cash_desk"
+      ]
+    },
+    "seating": {
+      "title": "Tables and seating",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "cellWidth": 128,
+        "cellHeight": 128,
+        "columns": 4,
+        "rows": 4,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256": "ee05b3e20acce390780417c7dbe2086d3a9f07da07f9d7df30951bb551f805fc"
+      },
+      "sourceMaster": "source-art/guest_furniture.png",
+      "assetIDs": [
+        "seating.table_horizontal",
+        "seating.table_vertical",
+        "seating.table_round",
+        "seating.table_square",
+        "seating.chair_south",
+        "seating.chair_west",
+        "seating.chair_east",
+        "seating.chair_north",
+        "seating.bench_horizontal",
+        "seating.bench_vertical",
+        "seating.bar_stool",
+        "seating.low_stool",
+        "seating.picnic_table",
+        "seating.booth_burgundy",
+        "seating.booth_green",
+        "seating.umbrella_table"
+      ]
+    },
+    "decor": {
+      "title": "Decor, lighting and utilities",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "cellWidth": 128,
+        "cellHeight": 128,
+        "columns": 4,
+        "rows": 4,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256": "b17a5183a0403ed577cc279f9ddcc8a335347fda22761292aa9c87df2ce6bbb1"
+      },
+      "sourceMaster": "source-art/decor_utility.png",
+      "assetIDs": [
+        "decor.wall_lantern",
+        "decor.standing_lantern",
+        "decor.candle",
+        "decor.chandelier",
+        "decor.tankard_sign",
+        "decor.chalkboard",
+        "decor.banner_red",
+        "decor.banner_olive",
+        "decor.stacked_crates",
+        "decor.grain_sacks",
+        "decor.firewood",
+        "decor.supply_basket",
+        "decor.potted_plant",
+        "decor.hanging_plant",
+        "decor.rail_fence",
+        "decor.fence_gate"
+      ]
+    },
+    "roof_trim": {
+      "title": "Roof, thresholds and floor decor",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "cellWidth": 128,
+        "cellHeight": 128,
+        "columns": 4,
+        "rows": 4,
+        "dimensions": [
+          512,
+          512
+        ],
+        "sha256": "3c5035eaf3954c0a34a08cee7a4fc841d7205a476dbb1b716be5ce78cb7b4338"
+      },
+      "sourceMaster": "source-art/tavern_roof_trim.png",
+      "assetIDs": [
+        "roof_trim.roof_left",
+        "roof_trim.roof_center",
+        "roof_trim.roof_right",
+        "roof_trim.gable_front",
+        "roof_trim.eave_trim",
+        "roof_trim.ridge_beam",
+        "roof_trim.chimney",
+        "roof_trim.dormer_window",
+        "roof_trim.floor_border_horizontal",
+        "roof_trim.floor_border_vertical",
+        "roof_trim.floor_border_corner",
+        "roof_trim.stone_threshold",
+        "roof_trim.rug_burgundy",
+        "roof_trim.rug_green",
+        "roof_trim.rug_round",
+        "roof_trim.straw_mat"
+      ]
+    },
+    "terrain": {
+      "title": "Floor and terrain textures",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "cellWidth": 32,
+        "cellHeight": 32,
+        "columns": 4,
+        "rows": 4,
+        "dimensions": [
+          128,
+          128
+        ],
+        "sha256": "a732506e18f3594b634b84a3787acedcda3b8e69c72350d5d250f0cef22a9a22"
+      },
+      "sourceMaster": "source-art/floor_tiles.png",
+      "assetIDs": [
+        "terrain.oak_planks",
+        "terrain.walnut_planks",
+        "terrain.pine_planks",
+        "terrain.oak_parquet",
+        "terrain.cobble",
+        "terrain.sandstone",
+        "terrain.slate",
+        "terrain.brick",
+        "terrain.packed_dirt",
+        "terrain.grass",
+        "terrain.sand",
+        "terrain.gravel",
+        "terrain.carpet_burgundy",
+        "terrain.carpet_green",
+        "terrain.reed_mat",
+        "terrain.deck_planks"
+      ]
+    }
+  },
+  "assets": {
+    "stand.log_upright": {
+      "id": "stand.log_upright",
+      "name": "log upright",
+      "sprite": "runtime/stand/log_upright.png",
+      "width": 32,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        16,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 8,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "Post ground anchor; attach beams near top.",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 0,
+        "x": 48,
+        "y": 40,
+        "w": 32,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 0,
+        "crop": {
+          "x": 139,
+          "y": 68,
+          "w": 79,
+          "h": 219,
+          "count": 10517
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 4,
+        "w": 30,
+        "h": 82,
+        "count": 1457
+      },
+      "placement": {
+        "x": 1,
+        "y": 4,
+        "w": 30,
+        "h": 82
+      },
+      "sha256": "e488bcb1455ee80d83f355691e9479293743c7066cb590db03297ca20dc3cf05"
+    },
+    "stand.log_bracket_post": {
+      "id": "stand.log_bracket_post",
+      "name": "log bracket post",
+      "sprite": "runtime/stand/log_bracket_post.png",
+      "width": 72,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.2777777777777778,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        20,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 8,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 1,
+        "x": 156,
+        "y": 40,
+        "w": 72,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 1,
+        "crop": {
+          "x": 407,
+          "y": 63,
+          "w": 168,
+          "h": 224,
+          "count": 17759
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 5,
+        "y": 4,
+        "w": 61,
+        "h": 82,
+        "count": 2390
+      },
+      "placement": {
+        "x": 5,
+        "y": 4,
+        "w": 61,
+        "h": 82
+      },
+      "sha256": "6c44b5f95e7f60f005e1843a8c3b4cc4292bcd27e0005b8fcad8c8500d9e7af2"
+    },
+    "stand.timber_crossbeam": {
+      "id": "stand.timber_crossbeam",
+      "name": "timber crossbeam",
+      "sprite": "runtime/stand/timber_crossbeam.png",
+      "width": 96,
+      "height": 24,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivotPixels": [
+        48,
+        22
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 2,
+        "x": 272,
+        "y": 104,
+        "w": 96,
+        "h": 24
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 2,
+        "crop": {
+          "x": 665,
+          "y": 123,
+          "w": 289,
+          "h": 65,
+          "count": 15073
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 1,
+        "w": 93,
+        "h": 21,
+        "count": 1574
+      },
+      "placement": {
+        "x": 1,
+        "y": 1,
+        "w": 93,
+        "h": 21
+      },
+      "sha256": "a9cf75cf3b79dfc5766b1a10bae8afdce523fcaf0af35aa5099cd1cabba040d7"
+    },
+    "stand.timber_diagonal_brace": {
+      "id": "stand.timber_diagonal_brace",
+      "name": "timber diagonal brace",
+      "sprite": "runtime/stand/timber_diagonal_brace.png",
+      "width": 32,
+      "height": 40,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        16,
+        38
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 3,
+        "x": 432,
+        "y": 88,
+        "w": 32,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 3,
+        "crop": {
+          "x": 1087,
+          "y": 120,
+          "w": 110,
+          "h": 111,
+          "count": 6420
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 30,
+        "h": 30,
+        "count": 477
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 30,
+        "h": 30
+      },
+      "sha256": "0b8c10a20774ef712f8dfb821531f7c338c5ba107af89e18936eb19afa46f6d3"
+    },
+    "stand.counter_center": {
+      "id": "stand.counter_center",
+      "name": "counter center",
+      "sprite": "runtime/stand/counter_center.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 58,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "Straight section; repeat/overlap the dark end seams.",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 4,
+        "x": 32,
+        "y": 208,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 4,
+        "crop": {
+          "x": 42,
+          "y": 397,
+          "w": 270,
+          "h": 158,
+          "count": 39757
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 10,
+        "w": 62,
+        "h": 36,
+        "count": 2090
+      },
+      "placement": {
+        "x": 1,
+        "y": 10,
+        "w": 62,
+        "h": 36
+      },
+      "sha256": "3336ab73ab34ac6d1b7ce35d0e9f3082e420e091cd1accc1da40b99e8e3b9969"
+    },
+    "stand.counter_left": {
+      "id": "stand.counter_left",
+      "name": "counter left",
+      "sprite": "runtime/stand/counter_left.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 40,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 5,
+        "x": 160,
+        "y": 208,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 5,
+        "crop": {
+          "x": 411,
+          "y": 396,
+          "w": 178,
+          "h": 159,
+          "count": 25324
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 10,
+        "y": 8,
+        "w": 43,
+        "h": 38,
+        "count": 1462
+      },
+      "placement": {
+        "x": 10,
+        "y": 8,
+        "w": 43,
+        "h": 38
+      },
+      "sha256": "28610fda2e6a754ecc8690f7363a7c683562710b79346f197627cdb9463440e4"
+    },
+    "stand.counter_right": {
+      "id": "stand.counter_right",
+      "name": "counter right",
+      "sprite": "runtime/stand/counter_right.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 40,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 6,
+        "x": 288,
+        "y": 208,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 6,
+        "crop": {
+          "x": 722,
+          "y": 396,
+          "w": 180,
+          "h": 159,
+          "count": 25479
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 10,
+        "y": 8,
+        "w": 43,
+        "h": 38,
+        "count": 1476
+      },
+      "placement": {
+        "x": 10,
+        "y": 8,
+        "w": 43,
+        "h": 38
+      },
+      "sha256": "43cdcca0b54e696cc62fa4d451293e8685019e166f20f81fcf94ba62ed46fe5a"
+    },
+    "stand.counter_corner": {
+      "id": "stand.counter_corner",
+      "name": "counter corner",
+      "sprite": "runtime/stand/counter_corner.png",
+      "width": 64,
+      "height": 56,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9642857142857143
+      ],
+      "pivotPixels": [
+        32,
+        54
+      ],
+      "recommendedFootprint": {
+        "width": 52,
+        "height": 18,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 7,
+        "x": 416,
+        "y": 200,
+        "w": 64,
+        "h": 56
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 7,
+        "crop": {
+          "x": 1014,
+          "y": 378,
+          "w": 245,
+          "h": 180,
+          "count": 35275
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 62,
+        "h": 46,
+        "count": 2272
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 62,
+        "h": 46
+      },
+      "sha256": "85aeff7dcbf9bee93314961412a7f2e5ae19ae040b2fc7ecad8c4d5e94a7aac1"
+    },
+    "stand.olive_canopy": {
+      "id": "stand.olive_canopy",
+      "name": "olive canopy",
+      "sprite": "runtime/stand/olive_canopy.png",
+      "width": 112,
+      "height": 56,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9642857142857143
+      ],
+      "pivotPixels": [
+        56,
+        54
+      ],
+      "recommendedFootprint": null,
+      "notes": "Independent roof; place above posts, not part of collision.",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 8,
+        "x": 8,
+        "y": 328,
+        "w": 112,
+        "h": 56
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 8,
+        "crop": {
+          "x": 32,
+          "y": 686,
+          "w": 274,
+          "h": 141,
+          "count": 27945
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 4,
+        "y": 1,
+        "w": 103,
+        "h": 53,
+        "count": 3939
+      },
+      "placement": {
+        "x": 4,
+        "y": 1,
+        "w": 103,
+        "h": 53
+      },
+      "sha256": "6a599e0b04a81cfa3114155ebe4d1a4770d1ec2397a359924236f1bb43fc26a1"
+    },
+    "stand.striped_canopy": {
+      "id": "stand.striped_canopy",
+      "name": "striped canopy",
+      "sprite": "runtime/stand/striped_canopy.png",
+      "width": 112,
+      "height": 56,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9642857142857143
+      ],
+      "pivotPixels": [
+        56,
+        54
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 9,
+        "x": 136,
+        "y": 328,
+        "w": 112,
+        "h": 56
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 9,
+        "crop": {
+          "x": 351,
+          "y": 685,
+          "w": 282,
+          "h": 129,
+          "count": 31715
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 4,
+        "w": 110,
+        "h": 50,
+        "count": 4797
+      },
+      "placement": {
+        "x": 1,
+        "y": 4,
+        "w": 110,
+        "h": 50
+      },
+      "sha256": "becdc34ecbebdf391b824430a1083c521b2c76457587f4980464ac9927ee6376"
+    },
+    "stand.shingle_canopy": {
+      "id": "stand.shingle_canopy",
+      "name": "shingle canopy",
+      "sprite": "runtime/stand/shingle_canopy.png",
+      "width": 112,
+      "height": 56,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9642857142857143
+      ],
+      "pivotPixels": [
+        56,
+        54
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 10,
+        "x": 264,
+        "y": 328,
+        "w": 112,
+        "h": 56
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 10,
+        "crop": {
+          "x": 679,
+          "y": 684,
+          "w": 283,
+          "h": 136,
+          "count": 35234
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 1,
+        "w": 110,
+        "h": 53,
+        "count": 5359
+      },
+      "placement": {
+        "x": 1,
+        "y": 1,
+        "w": 110,
+        "h": 53
+      },
+      "sha256": "5ea21c21b9254aec090fafed45e6c463d05e3b0d326bca36bbe5eecf37d97bda"
+    },
+    "stand.olive_valance": {
+      "id": "stand.olive_valance",
+      "name": "olive valance",
+      "sprite": "runtime/stand/olive_valance.png",
+      "width": 96,
+      "height": 24,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivotPixels": [
+        48,
+        22
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 11,
+        "x": 400,
+        "y": 360,
+        "w": 96,
+        "h": 24
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 11,
+        "crop": {
+          "x": 1006,
+          "y": 698,
+          "w": 272,
+          "h": 103,
+          "count": 18688
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 20,
+        "y": 1,
+        "w": 55,
+        "h": 21,
+        "count": 778
+      },
+      "placement": {
+        "x": 20,
+        "y": 1,
+        "w": 55,
+        "h": 21
+      },
+      "sha256": "32ba3f7cb9042f6d3aafcb0007b1dec87442ebc543b78c725271de04e4d90616"
+    },
+    "stand.wood_screen": {
+      "id": "stand.wood_screen",
+      "name": "wood screen",
+      "sprite": "runtime/stand/wood_screen.png",
+      "width": 64,
+      "height": 72,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        32,
+        70
+      ],
+      "recommendedFootprint": {
+        "width": 58,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 12,
+        "x": 32,
+        "y": 440,
+        "w": 64,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 12,
+        "crop": {
+          "x": 43,
+          "y": 911,
+          "w": 261,
+          "h": 213,
+          "count": 43653
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 19,
+        "w": 62,
+        "h": 51,
+        "count": 2476
+      },
+      "placement": {
+        "x": 1,
+        "y": 19,
+        "w": 62,
+        "h": 51
+      },
+      "sha256": "03d18c2cffa059217eab2cbba290a84b97ad58485ecd58041a3f2b86466cee5b"
+    },
+    "stand.side_rail": {
+      "id": "stand.side_rail",
+      "name": "side rail",
+      "sprite": "runtime/stand/side_rail.png",
+      "width": 64,
+      "height": 40,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        32,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 54,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 13,
+        "x": 160,
+        "y": 472,
+        "w": 64,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 13,
+        "crop": {
+          "x": 366,
+          "y": 971,
+          "w": 252,
+          "h": 151,
+          "count": 26716
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 37,
+        "count": 1623
+      },
+      "placement": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 37
+      },
+      "sha256": "a9965c7b4c0099d391eb060f6e4a99b539fe4f610e889c577add46287385b0bb"
+    },
+    "stand.plank_stoop": {
+      "id": "stand.plank_stoop",
+      "name": "plank stoop",
+      "sprite": "runtime/stand/plank_stoop.png",
+      "width": 64,
+      "height": 32,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.9375
+      ],
+      "pivotPixels": [
+        32,
+        30
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 14,
+        "x": 288,
+        "y": 480,
+        "w": 64,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 14,
+        "crop": {
+          "x": 689,
+          "y": 994,
+          "w": 245,
+          "h": 118,
+          "count": 23244
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 1,
+        "w": 60,
+        "h": 29,
+        "count": 1419
+      },
+      "placement": {
+        "x": 2,
+        "y": 1,
+        "w": 60,
+        "h": 29
+      },
+      "sha256": "7316154db6861dc14f6ae9c0d718984a7db9c728c00ad2929d7ed6728a576583"
+    },
+    "stand.tankard_signpost": {
+      "id": "stand.tankard_signpost",
+      "name": "tankard signpost",
+      "sprite": "runtime/stand/tankard_signpost.png",
+      "width": 64,
+      "height": 72,
+      "layer": "furniture",
+      "origin": [
+        0.1875,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        12,
+        70
+      ],
+      "recommendedFootprint": {
+        "width": 10,
+        "height": 10,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/stand.png",
+        "index": 15,
+        "x": 416,
+        "y": 440,
+        "w": 64,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/stand_structure.png",
+        "cellIndex": 15,
+        "crop": {
+          "x": 1039,
+          "y": 893,
+          "w": 215,
+          "h": 239,
+          "count": 32186
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 69,
+        "count": 2681
+      },
+      "placement": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 69
+      },
+      "sha256": "a13dd2431df0d7af8fd2165ae915f72c0b9828df587ca655d0ec2a00eb1e1e24"
+    },
+    "tiki.rope_post": {
+      "id": "tiki.rope_post",
+      "name": "rope post",
+      "sprite": "runtime/tiki/rope_post.png",
+      "width": 24,
+      "height": 96,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9791666666666666
+      ],
+      "pivotPixels": [
+        12,
+        94
+      ],
+      "recommendedFootprint": {
+        "width": 8,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 0,
+        "x": 52,
+        "y": 32,
+        "w": 24,
+        "h": 96
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 0,
+        "crop": {
+          "x": 137,
+          "y": 37,
+          "w": 67,
+          "h": 282,
+          "count": 15692
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 8,
+        "w": 20,
+        "h": 86,
+        "count": 1440
+      },
+      "placement": {
+        "x": 2,
+        "y": 8,
+        "w": 20,
+        "h": 86
+      },
+      "sha256": "41b3119300c8772220d49947dd2bcf810242683135c110bcf20cb48f2264d844"
+    },
+    "tiki.corner_pillar": {
+      "id": "tiki.corner_pillar",
+      "name": "corner pillar",
+      "sprite": "runtime/tiki/corner_pillar.png",
+      "width": 64,
+      "height": 96,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9791666666666666
+      ],
+      "pivotPixels": [
+        32,
+        94
+      ],
+      "recommendedFootprint": {
+        "width": 12,
+        "height": 10,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 1,
+        "x": 160,
+        "y": 32,
+        "w": 64,
+        "h": 96
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 1,
+        "crop": {
+          "x": 378,
+          "y": 37,
+          "w": 200,
+          "h": 282,
+          "count": 32969
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 61,
+        "h": 86,
+        "count": 3069
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 61,
+        "h": 86
+      },
+      "sha256": "2f00e9f68dcbe792b859ade02c314d5149fc72c6c199bc23630e106fb264cd09"
+    },
+    "tiki.rope_beam": {
+      "id": "tiki.rope_beam",
+      "name": "rope beam",
+      "sprite": "runtime/tiki/rope_beam.png",
+      "width": 96,
+      "height": 24,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivotPixels": [
+        48,
+        22
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 2,
+        "x": 272,
+        "y": 104,
+        "w": 96,
+        "h": 24
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 2,
+        "crop": {
+          "x": 646,
+          "y": 155,
+          "w": 289,
+          "h": 59,
+          "count": 14026
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 3,
+        "w": 94,
+        "h": 19,
+        "count": 1429
+      },
+      "placement": {
+        "x": 1,
+        "y": 3,
+        "w": 94,
+        "h": 19
+      },
+      "sha256": "14cc4566cfdbd0e22176229f1b475fd52960f87e23daa6b3b4ea2f533fb0c25a"
+    },
+    "tiki.diagonal_brace": {
+      "id": "tiki.diagonal_brace",
+      "name": "diagonal brace",
+      "sprite": "runtime/tiki/diagonal_brace.png",
+      "width": 32,
+      "height": 40,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        16,
+        38
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 3,
+        "x": 432,
+        "y": 88,
+        "w": 32,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 3,
+        "crop": {
+          "x": 1045,
+          "y": 120,
+          "w": 139,
+          "h": 145,
+          "count": 11897
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 7,
+        "w": 30,
+        "h": 31,
+        "count": 555
+      },
+      "placement": {
+        "x": 1,
+        "y": 7,
+        "w": 30,
+        "h": 31
+      },
+      "sha256": "32e45c51fda7d1753ec01e4cce08eba60b624a7dd153b461186dcdd8760fa625"
+    },
+    "tiki.thatch_center": {
+      "id": "tiki.thatch_center",
+      "name": "thatch center",
+      "sprite": "runtime/tiki/thatch_center.png",
+      "width": 96,
+      "height": 64,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        48,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 4,
+        "x": 16,
+        "y": 192,
+        "w": 96,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 4,
+        "crop": {
+          "x": 16,
+          "y": 403,
+          "w": 307,
+          "h": 197,
+          "count": 42553
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 3,
+        "w": 92,
+        "h": 59,
+        "count": 3827
+      },
+      "placement": {
+        "x": 2,
+        "y": 3,
+        "w": 92,
+        "h": 59
+      },
+      "sha256": "dd4dff0c7dcacf13e6120098def778d77c249a0fb990c1da6f5725a02c4e05cd"
+    },
+    "tiki.thatch_left": {
+      "id": "tiki.thatch_left",
+      "name": "thatch left",
+      "sprite": "runtime/tiki/thatch_left.png",
+      "width": 80,
+      "height": 64,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        40,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 5,
+        "x": 152,
+        "y": 192,
+        "w": 80,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 5,
+        "crop": {
+          "x": 349,
+          "y": 403,
+          "w": 241,
+          "h": 204,
+          "count": 28009
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 5,
+        "y": 3,
+        "w": 70,
+        "h": 59,
+        "count": 2356
+      },
+      "placement": {
+        "x": 5,
+        "y": 3,
+        "w": 70,
+        "h": 59
+      },
+      "sha256": "06c1da4a1dd2e89c58b477af795d5ed51e7b970000f22fc8ab875ca8250c3e55"
+    },
+    "tiki.thatch_right": {
+      "id": "tiki.thatch_right",
+      "name": "thatch right",
+      "sprite": "runtime/tiki/thatch_right.png",
+      "width": 80,
+      "height": 64,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        40,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 6,
+        "x": 280,
+        "y": 192,
+        "w": 80,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 6,
+        "crop": {
+          "x": 688,
+          "y": 403,
+          "w": 236,
+          "h": 202,
+          "count": 27549
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 5,
+        "y": 3,
+        "w": 69,
+        "h": 59,
+        "count": 2352
+      },
+      "placement": {
+        "x": 5,
+        "y": 3,
+        "w": 69,
+        "h": 59
+      },
+      "sha256": "31fd545c36b1f922cd4bc09325234aba207b993e5ef827cdf9d485acb2501336"
+    },
+    "tiki.thatch_corner": {
+      "id": "tiki.thatch_corner",
+      "name": "thatch corner",
+      "sprite": "runtime/tiki/thatch_corner.png",
+      "width": 80,
+      "height": 72,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        40,
+        70
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 7,
+        "x": 408,
+        "y": 184,
+        "w": 80,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 7,
+        "crop": {
+          "x": 966,
+          "y": 384,
+          "w": 289,
+          "h": 217,
+          "count": 36628
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 11,
+        "w": 78,
+        "h": 59,
+        "count": 2684
+      },
+      "placement": {
+        "x": 1,
+        "y": 11,
+        "w": 78,
+        "h": 59
+      },
+      "sha256": "2f199c5695e282435fdde3c74b745b9d5db9bf0ffe92be1b77c6dd96c6295870"
+    },
+    "tiki.thatch_eave": {
+      "id": "tiki.thatch_eave",
+      "name": "thatch eave",
+      "sprite": "runtime/tiki/thatch_eave.png",
+      "width": 96,
+      "height": 32,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9375
+      ],
+      "pivotPixels": [
+        48,
+        30
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 8,
+        "x": 16,
+        "y": 352,
+        "w": 96,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 8,
+        "crop": {
+          "x": 17,
+          "y": 736,
+          "w": 304,
+          "h": 105,
+          "count": 24978
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 6,
+        "y": 1,
+        "w": 84,
+        "h": 29,
+        "count": 1920
+      },
+      "placement": {
+        "x": 6,
+        "y": 1,
+        "w": 84,
+        "h": 29
+      },
+      "sha256": "b108d43500c565b85afd6a4db72562c49ca1c22bc5c7aba39c623b69cfe935db"
+    },
+    "tiki.thatch_umbrella": {
+      "id": "tiki.thatch_umbrella",
+      "name": "thatch umbrella",
+      "sprite": "runtime/tiki/thatch_umbrella.png",
+      "width": 96,
+      "height": 72,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        48,
+        70
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 9,
+        "x": 144,
+        "y": 312,
+        "w": 96,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 9,
+        "crop": {
+          "x": 343,
+          "y": 669,
+          "w": 267,
+          "h": 142,
+          "count": 22969
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 20,
+        "w": 94,
+        "h": 50,
+        "count": 2836
+      },
+      "placement": {
+        "x": 1,
+        "y": 20,
+        "w": 94,
+        "h": 50
+      },
+      "sha256": "33b0dfc9a0900e41184a3d003ff3ebd7ecce34930e7aaee591a509d2986f7d5c"
+    },
+    "tiki.burgundy_curtain": {
+      "id": "tiki.burgundy_curtain",
+      "name": "burgundy curtain",
+      "sprite": "runtime/tiki/burgundy_curtain.png",
+      "width": 80,
+      "height": 64,
+      "layer": "wall_attachment",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        40,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 10,
+        "x": 280,
+        "y": 320,
+        "w": 80,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 10,
+        "crop": {
+          "x": 659,
+          "y": 695,
+          "w": 257,
+          "h": 206,
+          "count": 33445
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 1,
+        "w": 76,
+        "h": 61,
+        "count": 2928
+      },
+      "placement": {
+        "x": 2,
+        "y": 1,
+        "w": 76,
+        "h": 61
+      },
+      "sha256": "cc3a081980466653f12fdf695c161b6a742ba5e6f6eabb49c7446747aa50be78"
+    },
+    "tiki.hanging_vine": {
+      "id": "tiki.hanging_vine",
+      "name": "hanging vine",
+      "sprite": "runtime/tiki/hanging_vine.png",
+      "width": 80,
+      "height": 48,
+      "layer": "wall_attachment",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        40,
+        46
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 11,
+        "x": 408,
+        "y": 336,
+        "w": 80,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 11,
+        "crop": {
+          "x": 968,
+          "y": 700,
+          "w": 282,
+          "h": 187,
+          "count": 26454
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 6,
+        "y": 1,
+        "w": 68,
+        "h": 45,
+        "count": 1537
+      },
+      "placement": {
+        "x": 6,
+        "y": 1,
+        "w": 68,
+        "h": 45
+      },
+      "sha256": "e338ae2889a54bde23bfebe96932699c0ef8db4a3dcbb474b1297ac3bd1e055a"
+    },
+    "tiki.counter_center": {
+      "id": "tiki.counter_center",
+      "name": "counter center",
+      "sprite": "runtime/tiki/counter_center.png",
+      "width": 80,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        40,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 72,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 12,
+        "x": 24,
+        "y": 464,
+        "w": 80,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 12,
+        "crop": {
+          "x": 20,
+          "y": 1020,
+          "w": 333,
+          "h": 169,
+          "count": 53602
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 6,
+        "w": 78,
+        "h": 40,
+        "count": 2976
+      },
+      "placement": {
+        "x": 1,
+        "y": 6,
+        "w": 78,
+        "h": 40
+      },
+      "sha256": "34b61db5f125d8ffb529fb8dc3d658c003a3ae5a4852bbe7c2e8860aee192b73"
+    },
+    "tiki.counter_left": {
+      "id": "tiki.counter_left",
+      "name": "counter left",
+      "sprite": "runtime/tiki/counter_left.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 40,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 13,
+        "x": 160,
+        "y": 464,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 13,
+        "crop": {
+          "x": 442,
+          "y": 1001,
+          "w": 154,
+          "h": 203,
+          "count": 25866
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 15,
+        "y": 1,
+        "w": 34,
+        "h": 45,
+        "count": 1253
+      },
+      "placement": {
+        "x": 15,
+        "y": 1,
+        "w": 34,
+        "h": 45
+      },
+      "sha256": "5c7fb78b3c6b0b7d98b4c8e27b11607c60316cddac6abe82331fcf71f09401ad"
+    },
+    "tiki.counter_right": {
+      "id": "tiki.counter_right",
+      "name": "counter right",
+      "sprite": "runtime/tiki/counter_right.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 40,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 14,
+        "x": 288,
+        "y": 464,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 14,
+        "crop": {
+          "x": 677,
+          "y": 1001,
+          "w": 158,
+          "h": 203,
+          "count": 26486
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 14,
+        "y": 1,
+        "w": 35,
+        "h": 45,
+        "count": 1312
+      },
+      "placement": {
+        "x": 14,
+        "y": 1,
+        "w": 35,
+        "h": 45
+      },
+      "sha256": "1f346474aff38fc5fe81f6c14ff691217549d433d63fdd0282461809e7adfee1"
+    },
+    "tiki.bottle_shelf": {
+      "id": "tiki.bottle_shelf",
+      "name": "bottle shelf",
+      "sprite": "runtime/tiki/bottle_shelf.png",
+      "width": 64,
+      "height": 72,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        32,
+        70
+      ],
+      "recommendedFootprint": {
+        "width": 56,
+        "height": 12,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/tiki.png",
+        "index": 15,
+        "x": 416,
+        "y": 440,
+        "w": 64,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/tiki_structure.png",
+        "cellIndex": 15,
+        "crop": {
+          "x": 972,
+          "y": 975,
+          "w": 266,
+          "h": 235,
+          "count": 56718
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 15,
+        "w": 62,
+        "h": 55,
+        "count": 3111
+      },
+      "placement": {
+        "x": 1,
+        "y": 15,
+        "w": 62,
+        "h": 55
+      },
+      "sha256": "e53dda68ac4cf20e07c72a59f154b59c6a5ebe345388b2cd36d71bbe90eb6635"
+    },
+    "architecture.back_wall_plain": {
+      "id": "architecture.back_wall_plain",
+      "name": "back wall plain",
+      "sprite": "runtime/architecture/back_wall_plain.png",
+      "width": 96,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        48,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 94,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "Nominal three-tile width; overlap framing at joins.",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 0,
+        "x": 16,
+        "y": 40,
+        "w": 96,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 0,
+        "crop": {
+          "x": 40,
+          "y": 60,
+          "w": 264,
+          "h": 217,
+          "count": 53441
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 10,
+        "w": 92,
+        "h": 76,
+        "count": 6550
+      },
+      "placement": {
+        "x": 2,
+        "y": 10,
+        "w": 92,
+        "h": 76
+      },
+      "sha256": "dd8cf97097937c306f2c95392373a0f910a824565879e165638fe78041d97bae"
+    },
+    "architecture.back_wall_window": {
+      "id": "architecture.back_wall_window",
+      "name": "back wall window",
+      "sprite": "runtime/architecture/back_wall_window.png",
+      "width": 96,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        48,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 94,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 1,
+        "x": 144,
+        "y": 40,
+        "w": 96,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 1,
+        "crop": {
+          "x": 356,
+          "y": 60,
+          "w": 257,
+          "h": 217,
+          "count": 52813
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 3,
+        "y": 10,
+        "w": 90,
+        "h": 76,
+        "count": 6480
+      },
+      "placement": {
+        "x": 3,
+        "y": 10,
+        "w": 90,
+        "h": 76
+      },
+      "sha256": "6123f7749757a6c7e61cdb33e05aefceb37fd8d0fc10aff9ac5bc3cf3f121a7d"
+    },
+    "architecture.back_wall_closed_door": {
+      "id": "architecture.back_wall_closed_door",
+      "name": "back wall closed door",
+      "sprite": "runtime/architecture/back_wall_closed_door.png",
+      "width": 96,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        48,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 94,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 2,
+        "x": 272,
+        "y": 40,
+        "w": 96,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 2,
+        "crop": {
+          "x": 665,
+          "y": 60,
+          "w": 259,
+          "h": 217,
+          "count": 53334
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 10,
+        "w": 91,
+        "h": 76,
+        "count": 6560
+      },
+      "placement": {
+        "x": 2,
+        "y": 10,
+        "w": 91,
+        "h": 76
+      },
+      "sha256": "78e7fa51bbf373ee101619cd36576296d8110f365ba760628263f919c1dca529"
+    },
+    "architecture.back_wall_open_door": {
+      "id": "architecture.back_wall_open_door",
+      "name": "back wall open door",
+      "sprite": "runtime/architecture/back_wall_open_door.png",
+      "width": 96,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        48,
+        86
+      ],
+      "recommendedFootprint": null,
+      "notes": "Doorway: add split collisions either side in game.",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 3,
+        "x": 400,
+        "y": 40,
+        "w": 96,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 3,
+        "crop": {
+          "x": 979,
+          "y": 60,
+          "w": 260,
+          "h": 217,
+          "count": 53252
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 10,
+        "w": 91,
+        "h": 76,
+        "count": 6559
+      },
+      "placement": {
+        "x": 2,
+        "y": 10,
+        "w": 91,
+        "h": 76
+      },
+      "sha256": "4e9565e6bc87c29e34f1189982391e3df95f6e0e8873e80544d3637ebe72f831"
+    },
+    "architecture.wall_left_end": {
+      "id": "architecture.wall_left_end",
+      "name": "wall left end",
+      "sprite": "runtime/architecture/wall_left_end.png",
+      "width": 40,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        20,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 12,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 4,
+        "x": 44,
+        "y": 168,
+        "w": 40,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 4,
+        "crop": {
+          "x": 116,
+          "y": 349,
+          "w": 121,
+          "h": 239,
+          "count": 24725
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 11,
+        "w": 38,
+        "h": 75,
+        "count": 2415
+      },
+      "placement": {
+        "x": 1,
+        "y": 11,
+        "w": 38,
+        "h": 75
+      },
+      "sha256": "c830ac1c8ccdca287e564176d3fb61dac7766cd0f17acc23cd77ecc8fde4831d"
+    },
+    "architecture.wall_right_end": {
+      "id": "architecture.wall_right_end",
+      "name": "wall right end",
+      "sprite": "runtime/architecture/wall_right_end.png",
+      "width": 40,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        20,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 12,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 5,
+        "x": 172,
+        "y": 168,
+        "w": 40,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 5,
+        "crop": {
+          "x": 419,
+          "y": 350,
+          "w": 118,
+          "h": 238,
+          "count": 24251
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 10,
+        "w": 38,
+        "h": 76,
+        "count": 2496
+      },
+      "placement": {
+        "x": 1,
+        "y": 10,
+        "w": 38,
+        "h": 76
+      },
+      "sha256": "97c79e5cec70637af157c06fd7e52114b2c9b3ea02b79fafb5be192f49aa8f08"
+    },
+    "architecture.wall_left_return": {
+      "id": "architecture.wall_left_return",
+      "name": "wall left return",
+      "sprite": "runtime/architecture/wall_left_return.png",
+      "width": 64,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        32,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 12,
+        "height": 48,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 6,
+        "x": 288,
+        "y": 168,
+        "w": 64,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 6,
+        "crop": {
+          "x": 745,
+          "y": 350,
+          "w": 88,
+          "h": 243,
+          "count": 17654
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 16,
+        "y": 1,
+        "w": 31,
+        "h": 85,
+        "count": 2176
+      },
+      "placement": {
+        "x": 16,
+        "y": 1,
+        "w": 31,
+        "h": 85
+      },
+      "sha256": "31fae00292be6ed47a60f466d4b09cf7625f358b2cc434bcdc3c49be1eadc69f"
+    },
+    "architecture.wall_right_return": {
+      "id": "architecture.wall_right_return",
+      "name": "wall right return",
+      "sprite": "runtime/architecture/wall_right_return.png",
+      "width": 64,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        32,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 12,
+        "height": 48,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 7,
+        "x": 416,
+        "y": 168,
+        "w": 64,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 7,
+        "crop": {
+          "x": 1073,
+          "y": 350,
+          "w": 85,
+          "h": 242,
+          "count": 17096
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 17,
+        "y": 1,
+        "w": 30,
+        "h": 85,
+        "count": 2118
+      },
+      "placement": {
+        "x": 17,
+        "y": 1,
+        "w": 30,
+        "h": 85
+      },
+      "sha256": "3155d6e3ddcefdd5f52962be3f57d0e0ed3ef27a4a9db74bbca30d28d44535ad"
+    },
+    "architecture.fireplace": {
+      "id": "architecture.fireplace",
+      "name": "fireplace",
+      "sprite": "runtime/architecture/fireplace.png",
+      "width": 64,
+      "height": 80,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.975
+      ],
+      "pivotPixels": [
+        32,
+        78
+      ],
+      "recommendedFootprint": {
+        "width": 52,
+        "height": 20,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 8,
+        "x": 32,
+        "y": 304,
+        "w": 64,
+        "h": 80
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 8,
+        "crop": {
+          "x": 56,
+          "y": 647,
+          "w": 227,
+          "h": 257,
+          "count": 46823
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 62,
+        "h": 70,
+        "count": 3478
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 62,
+        "h": 70
+      },
+      "sha256": "1a6ea1a50cda6f99659dc82688619433b1f13ddf930ad7ac6a2ac5b5d6e86ef7"
+    },
+    "architecture.chimney_panel": {
+      "id": "architecture.chimney_panel",
+      "name": "chimney panel",
+      "sprite": "runtime/architecture/chimney_panel.png",
+      "width": 40,
+      "height": 80,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.975
+      ],
+      "pivotPixels": [
+        20,
+        78
+      ],
+      "recommendedFootprint": {
+        "width": 24,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 9,
+        "x": 172,
+        "y": 304,
+        "w": 40,
+        "h": 80
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 9,
+        "crop": {
+          "x": 379,
+          "y": 647,
+          "w": 203,
+          "h": 252,
+          "count": 41991
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 31,
+        "w": 38,
+        "h": 47,
+        "count": 1476
+      },
+      "placement": {
+        "x": 1,
+        "y": 31,
+        "w": 38,
+        "h": 47
+      },
+      "sha256": "d8df2d868343e6fa6d5b104f2b75de5080868fa207371ab078c44364d0881d44"
+    },
+    "architecture.timber_pillar": {
+      "id": "architecture.timber_pillar",
+      "name": "timber pillar",
+      "sprite": "runtime/architecture/timber_pillar.png",
+      "width": 40,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        20,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 12,
+        "height": 12,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 10,
+        "x": 300,
+        "y": 296,
+        "w": 40,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 10,
+        "crop": {
+          "x": 736,
+          "y": 647,
+          "w": 122,
+          "h": 255,
+          "count": 16651
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 7,
+        "w": 38,
+        "h": 79,
+        "count": 1623
+      },
+      "placement": {
+        "x": 1,
+        "y": 7,
+        "w": 38,
+        "h": 79
+      },
+      "sha256": "ce4079274f9ec1d3d7cea657b7d054a75f5461ea56de32b896b8778a0865b2bb"
+    },
+    "architecture.stone_pillar": {
+      "id": "architecture.stone_pillar",
+      "name": "stone pillar",
+      "sprite": "runtime/architecture/stone_pillar.png",
+      "width": 40,
+      "height": 88,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.9772727272727273
+      ],
+      "pivotPixels": [
+        20,
+        86
+      ],
+      "recommendedFootprint": {
+        "width": 16,
+        "height": 16,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 11,
+        "x": 428,
+        "y": 296,
+        "w": 40,
+        "h": 88
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 11,
+        "crop": {
+          "x": 1045,
+          "y": 644,
+          "w": 120,
+          "h": 258,
+          "count": 20266
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 4,
+        "w": 38,
+        "h": 82,
+        "count": 2042
+      },
+      "placement": {
+        "x": 1,
+        "y": 4,
+        "w": 38,
+        "h": 82
+      },
+      "sha256": "0b2455b4db4d5dd9eee6b3c694b5d239c927d4f8e60287d983b5aa950bc240a5"
+    },
+    "architecture.divider_horizontal": {
+      "id": "architecture.divider_horizontal",
+      "name": "divider horizontal",
+      "sprite": "runtime/architecture/divider_horizontal.png",
+      "width": 64,
+      "height": 40,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        32,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 56,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 12,
+        "x": 32,
+        "y": 472,
+        "w": 64,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 12,
+        "crop": {
+          "x": 45,
+          "y": 1026,
+          "w": 253,
+          "h": 125,
+          "count": 28108
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 7,
+        "w": 62,
+        "h": 31,
+        "count": 1706
+      },
+      "placement": {
+        "x": 1,
+        "y": 7,
+        "w": 62,
+        "h": 31
+      },
+      "sha256": "584b4133bbd4be2be902bf29df9e47665953be55af0009408a6e13f2b590b3c6"
+    },
+    "architecture.divider_vertical": {
+      "id": "architecture.divider_vertical",
+      "name": "divider vertical",
+      "sprite": "runtime/architecture/divider_vertical.png",
+      "width": 40,
+      "height": 64,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        20,
+        62
+      ],
+      "recommendedFootprint": {
+        "width": 8,
+        "height": 48,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 13,
+        "x": 172,
+        "y": 448,
+        "w": 40,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 13,
+        "crop": {
+          "x": 402,
+          "y": 1007,
+          "w": 153,
+          "h": 156,
+          "count": 20492
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 23,
+        "w": 38,
+        "h": 39,
+        "count": 1278
+      },
+      "placement": {
+        "x": 1,
+        "y": 23,
+        "w": 38,
+        "h": 39
+      },
+      "sha256": "7803a9142a6acef5f216fc0b8382ba88cdc572affc8c8badc5fbda1ff6b022ce"
+    },
+    "architecture.stairs_north": {
+      "id": "architecture.stairs_north",
+      "name": "stairs north",
+      "sprite": "runtime/architecture/stairs_north.png",
+      "width": 64,
+      "height": 80,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.975
+      ],
+      "pivotPixels": [
+        32,
+        78
+      ],
+      "recommendedFootprint": null,
+      "notes": "Visual only; traversal and collisions belong to gameplay.",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 14,
+        "x": 288,
+        "y": 432,
+        "w": 64,
+        "h": 80
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 14,
+        "crop": {
+          "x": 699,
+          "y": 948,
+          "w": 193,
+          "h": 248,
+          "count": 38899
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 1,
+        "w": 60,
+        "h": 77,
+        "count": 3740
+      },
+      "placement": {
+        "x": 2,
+        "y": 1,
+        "w": 60,
+        "h": 77
+      },
+      "sha256": "6d3790ad913bef57f6ff1dac059386ef548ee42a828c2a7f035dc33cf7a46a0e"
+    },
+    "architecture.stair_landing": {
+      "id": "architecture.stair_landing",
+      "name": "stair landing",
+      "sprite": "runtime/architecture/stair_landing.png",
+      "width": 64,
+      "height": 40,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        32,
+        38
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/architecture.png",
+        "index": 15,
+        "x": 416,
+        "y": 472,
+        "w": 64,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/tavern_architecture.png",
+        "cellIndex": 15,
+        "crop": {
+          "x": 997,
+          "y": 1007,
+          "w": 235,
+          "h": 176,
+          "count": 32456
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 7,
+        "y": 1,
+        "w": 49,
+        "h": 37,
+        "count": 1410
+      },
+      "placement": {
+        "x": 7,
+        "y": 1,
+        "w": 49,
+        "h": 37
+      },
+      "sha256": "0d2e37970755ae8e64ada1d4024b184f7540d3c0b97edfed13062b31fe2b1f37"
+    },
+    "service.bar_center": {
+      "id": "service.bar_center",
+      "name": "bar center",
+      "sprite": "runtime/service/bar_center.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 58,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 0,
+        "x": 32,
+        "y": 80,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 0,
+        "crop": {
+          "x": 27,
+          "y": 71,
+          "w": 278,
+          "h": 170,
+          "count": 43685
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 62,
+        "h": 38,
+        "count": 2178
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 62,
+        "h": 38
+      },
+      "sha256": "67ca92c917e522afa502832a481e4e65215847c80f7d421397e2556ecc86511f"
+    },
+    "service.bar_left": {
+      "id": "service.bar_left",
+      "name": "bar left",
+      "sprite": "runtime/service/bar_left.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 40,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 1,
+        "x": 160,
+        "y": 80,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 1,
+        "crop": {
+          "x": 373,
+          "y": 69,
+          "w": 238,
+          "h": 172,
+          "count": 37200
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 5,
+        "y": 8,
+        "w": 53,
+        "h": 38,
+        "count": 1833
+      },
+      "placement": {
+        "x": 5,
+        "y": 8,
+        "w": 53,
+        "h": 38
+      },
+      "sha256": "f10ac982e74ea45ed958102d4ce371cbfe32d077ef56502b3b73244b1a2e0a7b"
+    },
+    "service.bar_right": {
+      "id": "service.bar_right",
+      "name": "bar right",
+      "sprite": "runtime/service/bar_right.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 40,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 2,
+        "x": 288,
+        "y": 80,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 2,
+        "crop": {
+          "x": 697,
+          "y": 69,
+          "w": 235,
+          "h": 171,
+          "count": 36714
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 6,
+        "y": 8,
+        "w": 52,
+        "h": 38,
+        "count": 1799
+      },
+      "placement": {
+        "x": 6,
+        "y": 8,
+        "w": 52,
+        "h": 38
+      },
+      "sha256": "d218bdd31d39f93e2984785887a0178141f2712c996e0f5871535d5797fdea60"
+    },
+    "service.bar_corner": {
+      "id": "service.bar_corner",
+      "name": "bar corner",
+      "sprite": "runtime/service/bar_corner.png",
+      "width": 64,
+      "height": 56,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9642857142857143
+      ],
+      "pivotPixels": [
+        32,
+        54
+      ],
+      "recommendedFootprint": {
+        "width": 50,
+        "height": 20,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 3,
+        "x": 416,
+        "y": 72,
+        "w": 64,
+        "h": 56
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 3,
+        "crop": {
+          "x": 1005,
+          "y": 33,
+          "w": 253,
+          "h": 215,
+          "count": 41568
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 53,
+        "count": 2528
+      },
+      "placement": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 53
+      },
+      "sha256": "8b2f91a96093b8b050f926151bb8e167334f7669f6c93fe8da4a572fbc309ae0"
+    },
+    "service.tapped_keg": {
+      "id": "service.tapped_keg",
+      "name": "tapped keg",
+      "sprite": "runtime/service/tapped_keg.png",
+      "width": 32,
+      "height": 40,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        16,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 18,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 4,
+        "x": 48,
+        "y": 216,
+        "w": 32,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 4,
+        "crop": {
+          "x": 73,
+          "y": 335,
+          "w": 179,
+          "h": 195,
+          "count": 27618
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 5,
+        "w": 30,
+        "h": 33,
+        "count": 782
+      },
+      "placement": {
+        "x": 1,
+        "y": 5,
+        "w": 30,
+        "h": 33
+      },
+      "sha256": "fa5cc9fb036b4e2a39f5845b6c04dfb425cce4c581a47dc45670cde4e335bdec"
+    },
+    "service.upright_barrel": {
+      "id": "service.upright_barrel",
+      "name": "upright barrel",
+      "sprite": "runtime/service/upright_barrel.png",
+      "width": 32,
+      "height": 40,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        16,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 18,
+        "height": 18,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 5,
+        "x": 176,
+        "y": 216,
+        "w": 32,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 5,
+        "crop": {
+          "x": 383,
+          "y": 328,
+          "w": 149,
+          "h": 200,
+          "count": 25875
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 1,
+        "w": 28,
+        "h": 37,
+        "count": 898
+      },
+      "placement": {
+        "x": 2,
+        "y": 1,
+        "w": 28,
+        "h": 37
+      },
+      "sha256": "cd0d1569049f79d250b83dbed5c85a5d03d1a2df29ff5e8f3e6b15553620feb5"
+    },
+    "service.double_keg_rack": {
+      "id": "service.double_keg_rack",
+      "name": "double keg rack",
+      "sprite": "runtime/service/double_keg_rack.png",
+      "width": 64,
+      "height": 56,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9642857142857143
+      ],
+      "pivotPixels": [
+        32,
+        54
+      ],
+      "recommendedFootprint": {
+        "width": 52,
+        "height": 16,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 6,
+        "x": 288,
+        "y": 200,
+        "w": 64,
+        "h": 56
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 6,
+        "crop": {
+          "x": 623,
+          "y": 337,
+          "w": 289,
+          "h": 191,
+          "count": 44631
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 13,
+        "w": 62,
+        "h": 41,
+        "count": 2045
+      },
+      "placement": {
+        "x": 1,
+        "y": 13,
+        "w": 62,
+        "h": 41
+      },
+      "sha256": "45c042391ddc7a6d16d538cbcecf6b1ee0f15fd7e9c29bf98ba95849a71f2f3f"
+    },
+    "service.triple_barrel_rack": {
+      "id": "service.triple_barrel_rack",
+      "name": "triple barrel rack",
+      "sprite": "runtime/service/triple_barrel_rack.png",
+      "width": 80,
+      "height": 64,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        40,
+        62
+      ],
+      "recommendedFootprint": {
+        "width": 68,
+        "height": 18,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 7,
+        "x": 408,
+        "y": 192,
+        "w": 80,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 7,
+        "crop": {
+          "x": 964,
+          "y": 332,
+          "w": 332,
+          "h": 198,
+          "count": 58531
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 15,
+        "w": 78,
+        "h": 47,
+        "count": 3282
+      },
+      "placement": {
+        "x": 1,
+        "y": 15,
+        "w": 78,
+        "h": 47
+      },
+      "sha256": "872b45930e48bb12de41b2f010789a8a5f10b62ebc1efe4b6d5ac55c5258f2e3"
+    },
+    "service.tankard_shelf": {
+      "id": "service.tankard_shelf",
+      "name": "tankard shelf",
+      "sprite": "runtime/service/tankard_shelf.png",
+      "width": 64,
+      "height": 80,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.975
+      ],
+      "pivotPixels": [
+        32,
+        78
+      ],
+      "recommendedFootprint": {
+        "width": 54,
+        "height": 12,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 8,
+        "x": 32,
+        "y": 304,
+        "w": 64,
+        "h": 80
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 8,
+        "crop": {
+          "x": 41,
+          "y": 573,
+          "w": 244,
+          "h": 280,
+          "count": 60734
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 7,
+        "w": 62,
+        "h": 71,
+        "count": 3936
+      },
+      "placement": {
+        "x": 1,
+        "y": 7,
+        "w": 62,
+        "h": 71
+      },
+      "sha256": "73c4041828d0424441ca99e473f442640a83293b7939bac9b81d18a9b4553686"
+    },
+    "service.bottle_shelf": {
+      "id": "service.bottle_shelf",
+      "name": "bottle shelf",
+      "sprite": "runtime/service/bottle_shelf.png",
+      "width": 64,
+      "height": 80,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.975
+      ],
+      "pivotPixels": [
+        32,
+        78
+      ],
+      "recommendedFootprint": {
+        "width": 54,
+        "height": 12,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 9,
+        "x": 160,
+        "y": 304,
+        "w": 64,
+        "h": 80
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 9,
+        "crop": {
+          "x": 371,
+          "y": 573,
+          "w": 241,
+          "h": 279,
+          "count": 59746
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 6,
+        "w": 62,
+        "h": 72,
+        "count": 3954
+      },
+      "placement": {
+        "x": 1,
+        "y": 6,
+        "w": 62,
+        "h": 72
+      },
+      "sha256": "4c5ab92593d113c17c84e61efde33686c3ae63d8da742ba277147f4fc0d7c1be"
+    },
+    "service.empty_shelf": {
+      "id": "service.empty_shelf",
+      "name": "empty shelf",
+      "sprite": "runtime/service/empty_shelf.png",
+      "width": 64,
+      "height": 80,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.975
+      ],
+      "pivotPixels": [
+        32,
+        78
+      ],
+      "recommendedFootprint": {
+        "width": 54,
+        "height": 12,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 10,
+        "x": 288,
+        "y": 304,
+        "w": 64,
+        "h": 80
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 10,
+        "crop": {
+          "x": 695,
+          "y": 573,
+          "w": 242,
+          "h": 279,
+          "count": 59561
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 7,
+        "w": 62,
+        "h": 71,
+        "count": 3860
+      },
+      "placement": {
+        "x": 1,
+        "y": 7,
+        "w": 62,
+        "h": 71
+      },
+      "sha256": "aca185edabdd36eeaeeec42d7696bc2949e45fe3bca66491089de21c05efc833"
+    },
+    "service.sideboard": {
+      "id": "service.sideboard",
+      "name": "sideboard",
+      "sprite": "runtime/service/sideboard.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 56,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 11,
+        "x": 416,
+        "y": 336,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 11,
+        "crop": {
+          "x": 999,
+          "y": 650,
+          "w": 292,
+          "h": 199,
+          "count": 52102
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 4,
+        "w": 62,
+        "h": 42,
+        "count": 2313
+      },
+      "placement": {
+        "x": 1,
+        "y": 4,
+        "w": 62,
+        "h": 42
+      },
+      "sha256": "91d9afa91b8cca169bc8ec411a5b8ae88c00074918fc4d9e6a227b358e56a2b2"
+    },
+    "service.wash_basin": {
+      "id": "service.wash_basin",
+      "name": "wash basin",
+      "sprite": "runtime/service/wash_basin.png",
+      "width": 40,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        20,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 28,
+        "height": 18,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 12,
+        "x": 44,
+        "y": 464,
+        "w": 40,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 12,
+        "crop": {
+          "x": 53,
+          "y": 917,
+          "w": 210,
+          "h": 235,
+          "count": 33731
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 3,
+        "w": 38,
+        "h": 43,
+        "count": 1120
+      },
+      "placement": {
+        "x": 1,
+        "y": 3,
+        "w": 38,
+        "h": 43
+      },
+      "sha256": "fe569568403bf5de26a50189443d925816c31df43cb463c8b188015fdd94f0ad"
+    },
+    "service.brewing_workbench": {
+      "id": "service.brewing_workbench",
+      "name": "brewing workbench",
+      "sprite": "runtime/service/brewing_workbench.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 54,
+        "height": 18,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 13,
+        "x": 160,
+        "y": 464,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 13,
+        "crop": {
+          "x": 339,
+          "y": 907,
+          "w": 299,
+          "h": 243,
+          "count": 54378
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 4,
+        "y": 1,
+        "w": 55,
+        "h": 45,
+        "count": 1864
+      },
+      "placement": {
+        "x": 4,
+        "y": 1,
+        "w": 55,
+        "h": 45
+      },
+      "sha256": "37f6b134c01fc08346e47c180a48c3843f49c5ac303d2427c6edef0f102f34a1"
+    },
+    "service.brass_tap_stand": {
+      "id": "service.brass_tap_stand",
+      "name": "brass tap stand",
+      "sprite": "runtime/service/brass_tap_stand.png",
+      "width": 32,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        16,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 16,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 14,
+        "x": 304,
+        "y": 464,
+        "w": 32,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 14,
+        "crop": {
+          "x": 704,
+          "y": 893,
+          "w": 200,
+          "h": 260,
+          "count": 20803
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 7,
+        "w": 30,
+        "h": 39,
+        "count": 470
+      },
+      "placement": {
+        "x": 1,
+        "y": 7,
+        "w": 30,
+        "h": 39
+      },
+      "sha256": "6b2e7629384f7ea42e8e157619f44903e767af416e6ebbf36fbc2dd417158e8f"
+    },
+    "service.cash_desk": {
+      "id": "service.cash_desk",
+      "name": "cash desk",
+      "sprite": "runtime/service/cash_desk.png",
+      "width": 48,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        24,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 38,
+        "height": 16,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/service.png",
+        "index": 15,
+        "x": 424,
+        "y": 464,
+        "w": 48,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/service_furniture.png",
+        "cellIndex": 15,
+        "crop": {
+          "x": 972,
+          "y": 920,
+          "w": 315,
+          "h": 231,
+          "count": 56712
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 12,
+        "w": 46,
+        "h": 34,
+        "count": 1210
+      },
+      "placement": {
+        "x": 1,
+        "y": 12,
+        "w": 46,
+        "h": 34
+      },
+      "sha256": "fddebacd5f7d46552d87afff220b1e637182517c4fcc19678dba263141d0e7d1"
+    },
+    "seating.table_horizontal": {
+      "id": "seating.table_horizontal",
+      "name": "table horizontal",
+      "sprite": "runtime/seating/table_horizontal.png",
+      "width": 80,
+      "height": 56,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9642857142857143
+      ],
+      "pivotPixels": [
+        40,
+        54
+      ],
+      "recommendedFootprint": {
+        "width": 70,
+        "height": 32,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 0,
+        "x": 24,
+        "y": 72,
+        "w": 80,
+        "h": 56
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 0,
+        "crop": {
+          "x": 49,
+          "y": 99,
+          "w": 276,
+          "h": 163,
+          "count": 31735
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 78,
+        "h": 46,
+        "count": 2543
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 78,
+        "h": 46
+      },
+      "sha256": "0c861c0fbaad9dc1a335a808013a3e9f08f1305d13bc06bd971366de46b0362a"
+    },
+    "seating.table_vertical": {
+      "id": "seating.table_vertical",
+      "name": "table vertical",
+      "sprite": "runtime/seating/table_vertical.png",
+      "width": 56,
+      "height": 80,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.975
+      ],
+      "pivotPixels": [
+        28,
+        78
+      ],
+      "recommendedFootprint": {
+        "width": 38,
+        "height": 58,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 1,
+        "x": 164,
+        "y": 48,
+        "w": 56,
+        "h": 80
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 1,
+        "crop": {
+          "x": 416,
+          "y": 44,
+          "w": 154,
+          "h": 243,
+          "count": 32402
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 3,
+        "y": 1,
+        "w": 49,
+        "h": 77,
+        "count": 3286
+      },
+      "placement": {
+        "x": 3,
+        "y": 1,
+        "w": 49,
+        "h": 77
+      },
+      "sha256": "eace396411b868cde3c33045cad4dc3e19bdb4a5e6e486b970a970efe6e6f9d8"
+    },
+    "seating.table_round": {
+      "id": "seating.table_round",
+      "name": "table round",
+      "sprite": "runtime/seating/table_round.png",
+      "width": 64,
+      "height": 56,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9642857142857143
+      ],
+      "pivotPixels": [
+        32,
+        54
+      ],
+      "recommendedFootprint": {
+        "width": 48,
+        "height": 34,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 2,
+        "x": 288,
+        "y": 72,
+        "w": 64,
+        "h": 56
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 2,
+        "crop": {
+          "x": 698,
+          "y": 76,
+          "w": 194,
+          "h": 197,
+          "count": 27549
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 6,
+        "y": 1,
+        "w": 52,
+        "h": 53,
+        "count": 1993
+      },
+      "placement": {
+        "x": 6,
+        "y": 1,
+        "w": 52,
+        "h": 53
+      },
+      "sha256": "73778658c76f31b821ac6681661f8e7fbadfa79e646d10de9c44eafec0257872"
+    },
+    "seating.table_square": {
+      "id": "seating.table_square",
+      "name": "table square",
+      "sprite": "runtime/seating/table_square.png",
+      "width": 48,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        24,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 36,
+        "height": 28,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 3,
+        "x": 424,
+        "y": 80,
+        "w": 48,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 3,
+        "crop": {
+          "x": 1018,
+          "y": 82,
+          "w": 166,
+          "h": 187,
+          "count": 25339
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 4,
+        "y": 1,
+        "w": 40,
+        "h": 45,
+        "count": 1468
+      },
+      "placement": {
+        "x": 4,
+        "y": 1,
+        "w": 40,
+        "h": 45
+      },
+      "sha256": "f36bcd67b4127fa25de4900e3ecc14ed064ae0194c361de453142bfefe877163"
+    },
+    "seating.chair_south": {
+      "id": "seating.chair_south",
+      "name": "chair south",
+      "sprite": "runtime/seating/chair_south.png",
+      "width": 32,
+      "height": 40,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        16,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 18,
+        "height": 16,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 4,
+        "x": 48,
+        "y": 216,
+        "w": 32,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 4,
+        "crop": {
+          "x": 115,
+          "y": 365,
+          "w": 127,
+          "h": 218,
+          "count": 22445
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 5,
+        "y": 1,
+        "w": 22,
+        "h": 37,
+        "count": 638
+      },
+      "placement": {
+        "x": 5,
+        "y": 1,
+        "w": 22,
+        "h": 37
+      },
+      "sha256": "950893d19d62c0e93160477c3df4543c4388aeefc536355b0682cbf0447a8e03"
+    },
+    "seating.chair_west": {
+      "id": "seating.chair_west",
+      "name": "chair west",
+      "sprite": "runtime/seating/chair_west.png",
+      "width": 32,
+      "height": 40,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        16,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 18,
+        "height": 16,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 5,
+        "x": 176,
+        "y": 216,
+        "w": 32,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 5,
+        "crop": {
+          "x": 411,
+          "y": 365,
+          "w": 132,
+          "h": 216,
+          "count": 15232
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 4,
+        "y": 1,
+        "w": 23,
+        "h": 37,
+        "count": 443
+      },
+      "placement": {
+        "x": 4,
+        "y": 1,
+        "w": 23,
+        "h": 37
+      },
+      "sha256": "bc120e2e4835d4e8630257b0b05af6f2e851ba85c167af3796bbd69843ccd09a"
+    },
+    "seating.chair_east": {
+      "id": "seating.chair_east",
+      "name": "chair east",
+      "sprite": "runtime/seating/chair_east.png",
+      "width": 32,
+      "height": 40,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        16,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 18,
+        "height": 16,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 6,
+        "x": 304,
+        "y": 216,
+        "w": 32,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 6,
+        "crop": {
+          "x": 733,
+          "y": 365,
+          "w": 129,
+          "h": 215,
+          "count": 14941
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 5,
+        "y": 1,
+        "w": 22,
+        "h": 37,
+        "count": 426
+      },
+      "placement": {
+        "x": 5,
+        "y": 1,
+        "w": 22,
+        "h": 37
+      },
+      "sha256": "464af50b8bb2a8e243d601c4e7aec467cb079cacdd41daf3a2119f285a07c0de"
+    },
+    "seating.chair_north": {
+      "id": "seating.chair_north",
+      "name": "chair north",
+      "sprite": "runtime/seating/chair_north.png",
+      "width": 32,
+      "height": 40,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        16,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 18,
+        "height": 16,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 7,
+        "x": 432,
+        "y": 216,
+        "w": 32,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 7,
+        "crop": {
+          "x": 1035,
+          "y": 372,
+          "w": 128,
+          "h": 209,
+          "count": 21169
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 4,
+        "y": 1,
+        "w": 23,
+        "h": 37,
+        "count": 666
+      },
+      "placement": {
+        "x": 4,
+        "y": 1,
+        "w": 23,
+        "h": 37
+      },
+      "sha256": "8024749f6ff0cd360c47592ff0667058bd0b3454cf25f54946daa1f923c2163c"
+    },
+    "seating.bench_horizontal": {
+      "id": "seating.bench_horizontal",
+      "name": "bench horizontal",
+      "sprite": "runtime/seating/bench_horizontal.png",
+      "width": 64,
+      "height": 32,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9375
+      ],
+      "pivotPixels": [
+        32,
+        30
+      ],
+      "recommendedFootprint": {
+        "width": 54,
+        "height": 12,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 8,
+        "x": 32,
+        "y": 352,
+        "w": 64,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 8,
+        "crop": {
+          "x": 39,
+          "y": 728,
+          "w": 286,
+          "h": 120,
+          "count": 24091
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 4,
+        "w": 62,
+        "h": 26,
+        "count": 1137
+      },
+      "placement": {
+        "x": 1,
+        "y": 4,
+        "w": 62,
+        "h": 26
+      },
+      "sha256": "9a759852547daa90cca10324a96d17c05e6ae4e79135663e2d25ba58edee2a02"
+    },
+    "seating.bench_vertical": {
+      "id": "seating.bench_vertical",
+      "name": "bench vertical",
+      "sprite": "runtime/seating/bench_vertical.png",
+      "width": 32,
+      "height": 64,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        16,
+        62
+      ],
+      "recommendedFootprint": {
+        "width": 14,
+        "height": 48,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 9,
+        "x": 176,
+        "y": 320,
+        "w": 32,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 9,
+        "crop": {
+          "x": 437,
+          "y": 653,
+          "w": 103,
+          "h": 223,
+          "count": 19313
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 1,
+        "w": 28,
+        "h": 61,
+        "count": 1434
+      },
+      "placement": {
+        "x": 2,
+        "y": 1,
+        "w": 28,
+        "h": 61
+      },
+      "sha256": "edfd690a9fc0e7d693668308f01f888ea127339166e86e264eef83213b73203d"
+    },
+    "seating.bar_stool": {
+      "id": "seating.bar_stool",
+      "name": "bar stool",
+      "sprite": "runtime/seating/bar_stool.png",
+      "width": 24,
+      "height": 32,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9375
+      ],
+      "pivotPixels": [
+        12,
+        30
+      ],
+      "recommendedFootprint": {
+        "width": 16,
+        "height": 12,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 10,
+        "x": 308,
+        "y": 352,
+        "w": 24,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 10,
+        "crop": {
+          "x": 725,
+          "y": 677,
+          "w": 136,
+          "h": 183,
+          "count": 18616
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 1,
+        "w": 22,
+        "h": 29,
+        "count": 478
+      },
+      "placement": {
+        "x": 1,
+        "y": 1,
+        "w": 22,
+        "h": 29
+      },
+      "sha256": "b6fcafc60d46590aeb31462c3a82d4cb391d6356696ec3ab93c1135cf3ac18c5"
+    },
+    "seating.low_stool": {
+      "id": "seating.low_stool",
+      "name": "low stool",
+      "sprite": "runtime/seating/low_stool.png",
+      "width": 24,
+      "height": 24,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivotPixels": [
+        12,
+        22
+      ],
+      "recommendedFootprint": {
+        "width": 16,
+        "height": 12,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 11,
+        "x": 436,
+        "y": 360,
+        "w": 24,
+        "h": 24
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 11,
+        "crop": {
+          "x": 1030,
+          "y": 732,
+          "w": 134,
+          "h": 121,
+          "count": 13171
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 2,
+        "w": 22,
+        "h": 20,
+        "count": 359
+      },
+      "placement": {
+        "x": 1,
+        "y": 2,
+        "w": 22,
+        "h": 20
+      },
+      "sha256": "e3d5c5b596a02701dd719ae8a805e8e2bfb80ca60a20c150fc5fd2b7e43c9400"
+    },
+    "seating.picnic_table": {
+      "id": "seating.picnic_table",
+      "name": "picnic table",
+      "sprite": "runtime/seating/picnic_table.png",
+      "width": 96,
+      "height": 72,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        48,
+        70
+      ],
+      "recommendedFootprint": {
+        "width": 82,
+        "height": 42,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 12,
+        "x": 16,
+        "y": 440,
+        "w": 96,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 12,
+        "crop": {
+          "x": 28,
+          "y": 977,
+          "w": 293,
+          "h": 193,
+          "count": 41551
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 94,
+        "h": 62,
+        "count": 4318
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 94,
+        "h": 62
+      },
+      "sha256": "1753a10f77476a894ca14c3785582e9693a8af339fe1b0fc2e5a90de788d644d"
+    },
+    "seating.booth_burgundy": {
+      "id": "seating.booth_burgundy",
+      "name": "booth burgundy",
+      "sprite": "runtime/seating/booth_burgundy.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 58,
+        "height": 22,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 13,
+        "x": 160,
+        "y": 464,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 13,
+        "crop": {
+          "x": 364,
+          "y": 958,
+          "w": 240,
+          "h": 232,
+          "count": 49760
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 8,
+        "y": 1,
+        "w": 47,
+        "h": 45,
+        "count": 1876
+      },
+      "placement": {
+        "x": 8,
+        "y": 1,
+        "w": 47,
+        "h": 45
+      },
+      "sha256": "40f7b041329a3d7c5bebca7ef5f01e329d7930c027648afa0c97950db0edd907"
+    },
+    "seating.booth_green": {
+      "id": "seating.booth_green",
+      "name": "booth green",
+      "sprite": "runtime/seating/booth_green.png",
+      "width": 64,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        32,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 58,
+        "height": 22,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 14,
+        "x": 288,
+        "y": 464,
+        "w": 64,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 14,
+        "crop": {
+          "x": 661,
+          "y": 958,
+          "w": 239,
+          "h": 232,
+          "count": 49614
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 9,
+        "y": 1,
+        "w": 46,
+        "h": 45,
+        "count": 1838
+      },
+      "placement": {
+        "x": 9,
+        "y": 1,
+        "w": 46,
+        "h": 45
+      },
+      "sha256": "f6e689d869b04520d0a3ff498f420a49da568e398903d41a4c8a83c7a9d8206b"
+    },
+    "seating.umbrella_table": {
+      "id": "seating.umbrella_table",
+      "name": "umbrella table",
+      "sprite": "runtime/seating/umbrella_table.png",
+      "width": 80,
+      "height": 104,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9807692307692307
+      ],
+      "pivotPixels": [
+        40,
+        102
+      ],
+      "recommendedFootprint": {
+        "width": 42,
+        "height": 32,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/seating.png",
+        "index": 15,
+        "x": 408,
+        "y": 408,
+        "w": 80,
+        "h": 104
+      },
+      "source": {
+        "file": "source-art/guest_furniture.png",
+        "cellIndex": 15,
+        "crop": {
+          "x": 981,
+          "y": 915,
+          "w": 232,
+          "h": 281,
+          "count": 34311
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 78,
+        "h": 94,
+        "count": 3855
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 78,
+        "h": 94
+      },
+      "sha256": "fea70b732df1191b526eda9124b77309ed6bb516ed631ababe64192a199fbced"
+    },
+    "decor.wall_lantern": {
+      "id": "decor.wall_lantern",
+      "name": "wall lantern",
+      "sprite": "runtime/decor/wall_lantern.png",
+      "width": 24,
+      "height": 32,
+      "layer": "wall_attachment",
+      "origin": [
+        0.5,
+        0.9375
+      ],
+      "pivotPixels": [
+        12,
+        30
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 0,
+        "x": 52,
+        "y": 96,
+        "w": 24,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 0,
+        "crop": {
+          "x": 85,
+          "y": 86,
+          "w": 160,
+          "h": 193,
+          "count": 18830
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 3,
+        "w": 22,
+        "h": 27,
+        "count": 362
+      },
+      "placement": {
+        "x": 1,
+        "y": 3,
+        "w": 22,
+        "h": 27
+      },
+      "sha256": "487ab7b5b99fee2b27d47f1a81363c06a498f717a63d15da010ace9310b8f727"
+    },
+    "decor.standing_lantern": {
+      "id": "decor.standing_lantern",
+      "name": "standing lantern",
+      "sprite": "runtime/decor/standing_lantern.png",
+      "width": 40,
+      "height": 72,
+      "layer": "furniture",
+      "origin": [
+        0.425,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        17,
+        70
+      ],
+      "recommendedFootprint": {
+        "width": 8,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 1,
+        "x": 172,
+        "y": 56,
+        "w": 40,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 1,
+        "crop": {
+          "x": 396,
+          "y": 37,
+          "w": 149,
+          "h": 265,
+          "count": 18280
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 2,
+        "w": 37,
+        "h": 68,
+        "count": 1190
+      },
+      "placement": {
+        "x": 1,
+        "y": 2,
+        "w": 38,
+        "h": 68
+      },
+      "sha256": "f9638db8775f8d0efb53047dd735010babd59fc962c03ae596fd1bf10f67f5c9"
+    },
+    "decor.candle": {
+      "id": "decor.candle",
+      "name": "candle",
+      "sprite": "runtime/decor/candle.png",
+      "width": 16,
+      "height": 24,
+      "layer": "wall_attachment",
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivotPixels": [
+        8,
+        22
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 2,
+        "x": 312,
+        "y": 104,
+        "w": 16,
+        "h": 24
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 2,
+        "crop": {
+          "x": 705,
+          "y": 83,
+          "w": 159,
+          "h": 197,
+          "count": 12107
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 5,
+        "w": 14,
+        "h": 17,
+        "count": 97
+      },
+      "placement": {
+        "x": 1,
+        "y": 5,
+        "w": 14,
+        "h": 17
+      },
+      "sha256": "5ddc2c5e8759402a54220404563ad1faa41cf7e68f575123c53eb2e5dd7090b1"
+    },
+    "decor.chandelier": {
+      "id": "decor.chandelier",
+      "name": "chandelier",
+      "sprite": "runtime/decor/chandelier.png",
+      "width": 48,
+      "height": 48,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        24,
+        46
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 3,
+        "x": 424,
+        "y": 80,
+        "w": 48,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 3,
+        "crop": {
+          "x": 984,
+          "y": 48,
+          "w": 200,
+          "h": 227,
+          "count": 21246
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 4,
+        "y": 1,
+        "w": 40,
+        "h": 45,
+        "count": 843
+      },
+      "placement": {
+        "x": 4,
+        "y": 1,
+        "w": 40,
+        "h": 45
+      },
+      "sha256": "16da0819f402e76e18c1d5d2811c7a12a32ee46bdaedbdcd6dcd5dcd052a5b25"
+    },
+    "decor.tankard_sign": {
+      "id": "decor.tankard_sign",
+      "name": "tankard sign",
+      "sprite": "runtime/decor/tankard_sign.png",
+      "width": 40,
+      "height": 48,
+      "layer": "wall_attachment",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        20,
+        46
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 4,
+        "x": 44,
+        "y": 208,
+        "w": 40,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 4,
+        "crop": {
+          "x": 53,
+          "y": 348,
+          "w": 218,
+          "h": 248,
+          "count": 38689
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 3,
+        "w": 38,
+        "h": 43,
+        "count": 1161
+      },
+      "placement": {
+        "x": 1,
+        "y": 3,
+        "w": 38,
+        "h": 43
+      },
+      "sha256": "1688b913447ff234c9a40486530e3bd366bb12aa52b408dfee114240bf7192d0"
+    },
+    "decor.chalkboard": {
+      "id": "decor.chalkboard",
+      "name": "chalkboard",
+      "sprite": "runtime/decor/chalkboard.png",
+      "width": 32,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        16,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 20,
+        "height": 10,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 5,
+        "x": 176,
+        "y": 208,
+        "w": 32,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 5,
+        "crop": {
+          "x": 350,
+          "y": 365,
+          "w": 251,
+          "h": 230,
+          "count": 38776
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 19,
+        "w": 30,
+        "h": 27,
+        "count": 547
+      },
+      "placement": {
+        "x": 1,
+        "y": 19,
+        "w": 30,
+        "h": 27
+      },
+      "sha256": "5effa268bcf2e3ef5292b67859838b82d826e4d108b6826acc1421e9b8785c26"
+    },
+    "decor.banner_red": {
+      "id": "decor.banner_red",
+      "name": "banner red",
+      "sprite": "runtime/decor/banner_red.png",
+      "width": 40,
+      "height": 48,
+      "layer": "wall_attachment",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        20,
+        46
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 6,
+        "x": 300,
+        "y": 208,
+        "w": 40,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 6,
+        "crop": {
+          "x": 656,
+          "y": 353,
+          "w": 235,
+          "h": 258,
+          "count": 38796
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 4,
+        "w": 38,
+        "h": 42,
+        "count": 1018
+      },
+      "placement": {
+        "x": 1,
+        "y": 4,
+        "w": 38,
+        "h": 42
+      },
+      "sha256": "af2bc5bfe8271f8563360cf34730b658c5dc00a7456e46d159b319562d92e39f"
+    },
+    "decor.banner_olive": {
+      "id": "decor.banner_olive",
+      "name": "banner olive",
+      "sprite": "runtime/decor/banner_olive.png",
+      "width": 40,
+      "height": 48,
+      "layer": "wall_attachment",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        20,
+        46
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 7,
+        "x": 428,
+        "y": 208,
+        "w": 40,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 7,
+        "crop": {
+          "x": 968,
+          "y": 353,
+          "w": 235,
+          "h": 258,
+          "count": 38706
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 4,
+        "w": 38,
+        "h": 42,
+        "count": 1012
+      },
+      "placement": {
+        "x": 1,
+        "y": 4,
+        "w": 38,
+        "h": 42
+      },
+      "sha256": "c598ea2f3832329a75f5409a5ae2fd6fcd496ca13f8d332eaff5149368b99ecc"
+    },
+    "decor.stacked_crates": {
+      "id": "decor.stacked_crates",
+      "name": "stacked crates",
+      "sprite": "runtime/decor/stacked_crates.png",
+      "width": 48,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        24,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 36,
+        "height": 18,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 8,
+        "x": 40,
+        "y": 336,
+        "w": 48,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 8,
+        "crop": {
+          "x": 28,
+          "y": 663,
+          "w": 268,
+          "h": 238,
+          "count": 44051
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 5,
+        "w": 45,
+        "h": 41,
+        "count": 1284
+      },
+      "placement": {
+        "x": 1,
+        "y": 5,
+        "w": 46,
+        "h": 41
+      },
+      "sha256": "bef952de57f2e7a5732bd13ade9b09c25331ced9b0a2306c9173e9434a1c857f"
+    },
+    "decor.grain_sacks": {
+      "id": "decor.grain_sacks",
+      "name": "grain sacks",
+      "sprite": "runtime/decor/grain_sacks.png",
+      "width": 48,
+      "height": 40,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        24,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 36,
+        "height": 18,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 9,
+        "x": 168,
+        "y": 344,
+        "w": 48,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 9,
+        "crop": {
+          "x": 339,
+          "y": 663,
+          "w": 258,
+          "h": 238,
+          "count": 43295
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 4,
+        "y": 1,
+        "w": 40,
+        "h": 37,
+        "count": 1053
+      },
+      "placement": {
+        "x": 4,
+        "y": 1,
+        "w": 40,
+        "h": 37
+      },
+      "sha256": "e73ff052bfdf07af9f0d355b5b646bddf3639298cf45c81391c99299a48fd8e6"
+    },
+    "decor.firewood": {
+      "id": "decor.firewood",
+      "name": "firewood",
+      "sprite": "runtime/decor/firewood.png",
+      "width": 48,
+      "height": 36,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9444444444444444
+      ],
+      "pivotPixels": [
+        24,
+        34
+      ],
+      "recommendedFootprint": {
+        "width": 36,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 10,
+        "x": 296,
+        "y": 348,
+        "w": 48,
+        "h": 36
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 10,
+        "crop": {
+          "x": 628,
+          "y": 690,
+          "w": 292,
+          "h": 205,
+          "count": 37865
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 2,
+        "w": 46,
+        "h": 32,
+        "count": 927
+      },
+      "placement": {
+        "x": 1,
+        "y": 2,
+        "w": 46,
+        "h": 32
+      },
+      "sha256": "c4c48993b03547473925cc7ec4aaea68eb1209afb45683d194af5d8a5d328c6e"
+    },
+    "decor.supply_basket": {
+      "id": "decor.supply_basket",
+      "name": "supply basket",
+      "sprite": "runtime/decor/supply_basket.png",
+      "width": 32,
+      "height": 32,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9375
+      ],
+      "pivotPixels": [
+        16,
+        30
+      ],
+      "recommendedFootprint": {
+        "width": 22,
+        "height": 14,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 11,
+        "x": 432,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 11,
+        "crop": {
+          "x": 984,
+          "y": 659,
+          "w": 225,
+          "h": 240,
+          "count": 36523
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 1,
+        "w": 27,
+        "h": 29,
+        "count": 536
+      },
+      "placement": {
+        "x": 2,
+        "y": 1,
+        "w": 27,
+        "h": 29
+      },
+      "sha256": "97ff3e22d65b269a17201a7003472618b158011aba05b6511f86ea653def50fb"
+    },
+    "decor.potted_plant": {
+      "id": "decor.potted_plant",
+      "name": "potted plant",
+      "sprite": "runtime/decor/potted_plant.png",
+      "width": 32,
+      "height": 48,
+      "layer": "furniture",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        16,
+        46
+      ],
+      "recommendedFootprint": {
+        "width": 18,
+        "height": 12,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 12,
+        "x": 48,
+        "y": 464,
+        "w": 32,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 12,
+        "crop": {
+          "x": 49,
+          "y": 966,
+          "w": 231,
+          "h": 237,
+          "count": 33152
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 15,
+        "w": 30,
+        "h": 31,
+        "count": 565
+      },
+      "placement": {
+        "x": 1,
+        "y": 15,
+        "w": 30,
+        "h": 31
+      },
+      "sha256": "df10f6624d83af14aa69e2628ee61ba1c8061de42097ab149bdfd8ce31e6692c"
+    },
+    "decor.hanging_plant": {
+      "id": "decor.hanging_plant",
+      "name": "hanging plant",
+      "sprite": "runtime/decor/hanging_plant.png",
+      "width": 32,
+      "height": 48,
+      "layer": "wall_attachment",
+      "origin": [
+        0.5,
+        0.9583333333333334
+      ],
+      "pivotPixels": [
+        16,
+        46
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 13,
+        "x": 176,
+        "y": 464,
+        "w": 32,
+        "h": 48
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 13,
+        "crop": {
+          "x": 349,
+          "y": 944,
+          "w": 207,
+          "h": 279,
+          "count": 24545
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 6,
+        "w": 30,
+        "h": 40,
+        "count": 509
+      },
+      "placement": {
+        "x": 1,
+        "y": 6,
+        "w": 30,
+        "h": 40
+      },
+      "sha256": "5b33285d6b7b2e921a80b8c3543587df2c484fc765a1474d57364349ad7e39b2"
+    },
+    "decor.rail_fence": {
+      "id": "decor.rail_fence",
+      "name": "rail fence",
+      "sprite": "runtime/decor/rail_fence.png",
+      "width": 64,
+      "height": 40,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        32,
+        38
+      ],
+      "recommendedFootprint": {
+        "width": 52,
+        "height": 8,
+        "relativeToAnchor": "bottom-center"
+      },
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 14,
+        "x": 288,
+        "y": 472,
+        "w": 64,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 14,
+        "crop": {
+          "x": 618,
+          "y": 1010,
+          "w": 283,
+          "h": 176,
+          "count": 29971
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 3,
+        "y": 1,
+        "w": 58,
+        "h": 37,
+        "count": 1326
+      },
+      "placement": {
+        "x": 2,
+        "y": 1,
+        "w": 59,
+        "h": 37
+      },
+      "sha256": "0cbd3e34c62e67bd9a0abc87d4db619ba9d0cc7d66ed1b6d7848c5f366e8f2d7"
+    },
+    "decor.fence_gate": {
+      "id": "decor.fence_gate",
+      "name": "fence gate",
+      "sprite": "runtime/decor/fence_gate.png",
+      "width": 64,
+      "height": 40,
+      "layer": "structure",
+      "origin": [
+        0.5,
+        0.95
+      ],
+      "pivotPixels": [
+        32,
+        38
+      ],
+      "recommendedFootprint": null,
+      "notes": "Gate collision depends on state.",
+      "atlas": {
+        "file": "runtime/atlases/decor.png",
+        "index": 15,
+        "x": 416,
+        "y": 472,
+        "w": 64,
+        "h": 40
+      },
+      "source": {
+        "file": "source-art/decor_utility.png",
+        "cellIndex": 15,
+        "crop": {
+          "x": 943,
+          "y": 1001,
+          "w": 279,
+          "h": 192,
+          "count": 40623
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 5,
+        "y": 1,
+        "w": 53,
+        "h": 37,
+        "count": 1499
+      },
+      "placement": {
+        "x": 5,
+        "y": 1,
+        "w": 54,
+        "h": 37
+      },
+      "sha256": "64657ebf9cf92ab032bd5d1443259db3690dbbc99441e66181ba75acbbad614e"
+    },
+    "roof_trim.roof_left": {
+      "id": "roof_trim.roof_left",
+      "name": "roof left",
+      "sprite": "runtime/roof_trim/roof_left.png",
+      "width": 64,
+      "height": 72,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        32,
+        70
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 0,
+        "x": 32,
+        "y": 56,
+        "w": 64,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 0,
+        "crop": {
+          "x": 46,
+          "y": 88,
+          "w": 225,
+          "h": 244,
+          "count": 35568
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 3,
+        "w": 62,
+        "h": 67,
+        "count": 2685
+      },
+      "placement": {
+        "x": 1,
+        "y": 3,
+        "w": 62,
+        "h": 67
+      },
+      "sha256": "7651845bb557150041d2430eb3c2806a3473bba2d367180007f2b9de606f6633"
+    },
+    "roof_trim.roof_center": {
+      "id": "roof_trim.roof_center",
+      "name": "roof center",
+      "sprite": "runtime/roof_trim/roof_center.png",
+      "width": 96,
+      "height": 72,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        48,
+        70
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 1,
+        "x": 144,
+        "y": 56,
+        "w": 96,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 1,
+        "crop": {
+          "x": 309,
+          "y": 88,
+          "w": 320,
+          "h": 244,
+          "count": 64363
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 3,
+        "y": 2,
+        "w": 89,
+        "h": 68,
+        "count": 4973
+      },
+      "placement": {
+        "x": 3,
+        "y": 2,
+        "w": 89,
+        "h": 68
+      },
+      "sha256": "ef8c88e9f60b9bc589f91c2feff0d8a87853f91a449956b2e0af4932d0fd2709"
+    },
+    "roof_trim.roof_right": {
+      "id": "roof_trim.roof_right",
+      "name": "roof right",
+      "sprite": "runtime/roof_trim/roof_right.png",
+      "width": 64,
+      "height": 72,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9722222222222222
+      ],
+      "pivotPixels": [
+        32,
+        70
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 2,
+        "x": 288,
+        "y": 56,
+        "w": 64,
+        "h": 72
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 2,
+        "crop": {
+          "x": 674,
+          "y": 88,
+          "w": 214,
+          "h": 244,
+          "count": 34123
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 2,
+        "y": 2,
+        "w": 60,
+        "h": 68,
+        "count": 2664
+      },
+      "placement": {
+        "x": 2,
+        "y": 2,
+        "w": 60,
+        "h": 68
+      },
+      "sha256": "01bceb01505b4825dd962e8571a3f1c5543dc2bc3c4e2e0849de673ffb1352db"
+    },
+    "roof_trim.gable_front": {
+      "id": "roof_trim.gable_front",
+      "name": "gable front",
+      "sprite": "runtime/roof_trim/gable_front.png",
+      "width": 80,
+      "height": 64,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        40,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 3,
+        "x": 408,
+        "y": 64,
+        "w": 80,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 3,
+        "crop": {
+          "x": 929,
+          "y": 105,
+          "w": 288,
+          "h": 216,
+          "count": 39164
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 4,
+        "w": 78,
+        "h": 58,
+        "count": 2840
+      },
+      "placement": {
+        "x": 1,
+        "y": 4,
+        "w": 78,
+        "h": 58
+      },
+      "sha256": "b3a5bf94fcc8423dfa236803499988021fef30f6e3e12f9ef61699b9ad7184a9"
+    },
+    "roof_trim.eave_trim": {
+      "id": "roof_trim.eave_trim",
+      "name": "eave trim",
+      "sprite": "runtime/roof_trim/eave_trim.png",
+      "width": 96,
+      "height": 24,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivotPixels": [
+        48,
+        22
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 4,
+        "x": 16,
+        "y": 232,
+        "w": 96,
+        "h": 24
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 4,
+        "crop": {
+          "x": 30,
+          "y": 493,
+          "w": 278,
+          "h": 91,
+          "count": 20323
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 16,
+        "y": 1,
+        "w": 64,
+        "h": 21,
+        "count": 1072
+      },
+      "placement": {
+        "x": 16,
+        "y": 1,
+        "w": 64,
+        "h": 21
+      },
+      "sha256": "9ffa6a763b30a32b9e5a464ba9f7dffac0d07f85e0ce37baa7852a0414d44210"
+    },
+    "roof_trim.ridge_beam": {
+      "id": "roof_trim.ridge_beam",
+      "name": "ridge beam",
+      "sprite": "runtime/roof_trim/ridge_beam.png",
+      "width": 96,
+      "height": 24,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivotPixels": [
+        48,
+        22
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 5,
+        "x": 144,
+        "y": 232,
+        "w": 96,
+        "h": 24
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 5,
+        "crop": {
+          "x": 336,
+          "y": 511,
+          "w": 286,
+          "h": 46,
+          "count": 11501
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 7,
+        "w": 94,
+        "h": 15,
+        "count": 1246
+      },
+      "placement": {
+        "x": 1,
+        "y": 7,
+        "w": 94,
+        "h": 15
+      },
+      "sha256": "2850c7a919907d1b4641ad41fc4ff2efab15be705a8c12a41adcf5568459099a"
+    },
+    "roof_trim.chimney": {
+      "id": "roof_trim.chimney",
+      "name": "chimney",
+      "sprite": "runtime/roof_trim/chimney.png",
+      "width": 40,
+      "height": 64,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        20,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 6,
+        "x": 300,
+        "y": 192,
+        "w": 40,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 6,
+        "crop": {
+          "x": 693,
+          "y": 404,
+          "w": 151,
+          "h": 223,
+          "count": 27648
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 6,
+        "w": 38,
+        "h": 56,
+        "count": 1732
+      },
+      "placement": {
+        "x": 1,
+        "y": 6,
+        "w": 38,
+        "h": 56
+      },
+      "sha256": "55a9c0f954517f34f2c37c1aeb00c565870ad0695c03b2418f11416397ae7c49"
+    },
+    "roof_trim.dormer_window": {
+      "id": "roof_trim.dormer_window",
+      "name": "dormer window",
+      "sprite": "runtime/roof_trim/dormer_window.png",
+      "width": 48,
+      "height": 56,
+      "layer": "roof_overlay",
+      "origin": [
+        0.5,
+        0.9642857142857143
+      ],
+      "pivotPixels": [
+        24,
+        54
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 7,
+        "x": 424,
+        "y": 200,
+        "w": 48,
+        "h": 56
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 7,
+        "crop": {
+          "x": 960,
+          "y": 399,
+          "w": 233,
+          "h": 231,
+          "count": 35850
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 46,
+        "h": 46,
+        "count": 1412
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 46,
+        "h": 46
+      },
+      "sha256": "3a70ef9c5074031cf1a90b7cd17405a106ee488cd0bfc7f66a02ccf74f4784fa"
+    },
+    "roof_trim.floor_border_horizontal": {
+      "id": "roof_trim.floor_border_horizontal",
+      "name": "floor border horizontal",
+      "sprite": "runtime/roof_trim/floor_border_horizontal.png",
+      "width": 64,
+      "height": 16,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.875
+      ],
+      "pivotPixels": [
+        32,
+        14
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 8,
+        "x": 32,
+        "y": 368,
+        "w": 64,
+        "h": 16
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 8,
+        "crop": {
+          "x": 33,
+          "y": 770,
+          "w": 269,
+          "h": 56,
+          "count": 15055
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 13,
+        "count": 806
+      },
+      "placement": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 13
+      },
+      "sha256": "bc95c9ad0e4b1365ed1f9045abd1f84e192b878d55798e74a6517c0b5fe92f43"
+    },
+    "roof_trim.floor_border_vertical": {
+      "id": "roof_trim.floor_border_vertical",
+      "name": "floor border vertical",
+      "sprite": "runtime/roof_trim/floor_border_vertical.png",
+      "width": 16,
+      "height": 64,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        8,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 9,
+        "x": 184,
+        "y": 320,
+        "w": 16,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 9,
+        "crop": {
+          "x": 444,
+          "y": 680,
+          "w": 53,
+          "h": 227,
+          "count": 12031
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 2,
+        "w": 14,
+        "h": 60,
+        "count": 840
+      },
+      "placement": {
+        "x": 1,
+        "y": 2,
+        "w": 14,
+        "h": 60
+      },
+      "sha256": "d234747fe2b2460a5a8ff350be015ad82c6e8271a631e8e57dbc889ba5e7cf61"
+    },
+    "roof_trim.floor_border_corner": {
+      "id": "roof_trim.floor_border_corner",
+      "name": "floor border corner",
+      "sprite": "runtime/roof_trim/floor_border_corner.png",
+      "width": 32,
+      "height": 32,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.9375
+      ],
+      "pivotPixels": [
+        16,
+        30
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 10,
+        "x": 304,
+        "y": 352,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 10,
+        "crop": {
+          "x": 687,
+          "y": 725,
+          "w": 173,
+          "h": 162,
+          "count": 16860
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 2,
+        "w": 30,
+        "h": 28,
+        "count": 512
+      },
+      "placement": {
+        "x": 1,
+        "y": 2,
+        "w": 30,
+        "h": 28
+      },
+      "sha256": "8284c7bd508dbd7e20bdb103d8bd85e4bb0591c44c0969f6bfeba2ddbee14133"
+    },
+    "roof_trim.stone_threshold": {
+      "id": "roof_trim.stone_threshold",
+      "name": "stone threshold",
+      "sprite": "runtime/roof_trim/stone_threshold.png",
+      "width": 64,
+      "height": 24,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivotPixels": [
+        32,
+        22
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 11,
+        "x": 416,
+        "y": 360,
+        "w": 64,
+        "h": 24
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 11,
+        "crop": {
+          "x": 954,
+          "y": 772,
+          "w": 271,
+          "h": 54,
+          "count": 14250
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 10,
+        "w": 62,
+        "h": 12,
+        "count": 727
+      },
+      "placement": {
+        "x": 1,
+        "y": 10,
+        "w": 62,
+        "h": 12
+      },
+      "sha256": "b4b07492b98a4d3c8a8afd813a23eea170f2b3a86a8735f75fee3b799cb0616b"
+    },
+    "roof_trim.rug_burgundy": {
+      "id": "roof_trim.rug_burgundy",
+      "name": "rug burgundy",
+      "sprite": "runtime/roof_trim/rug_burgundy.png",
+      "width": 96,
+      "height": 64,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        48,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 12,
+        "x": 16,
+        "y": 448,
+        "w": 96,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 12,
+        "crop": {
+          "x": 37,
+          "y": 1002,
+          "w": 259,
+          "h": 152,
+          "count": 38022
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 7,
+        "w": 94,
+        "h": 55,
+        "count": 4996
+      },
+      "placement": {
+        "x": 1,
+        "y": 7,
+        "w": 94,
+        "h": 55
+      },
+      "sha256": "af7b763efa92b933a1a4b72da2910f6bdfa31d9733d81ea564945f120e5bf8ac"
+    },
+    "roof_trim.rug_green": {
+      "id": "roof_trim.rug_green",
+      "name": "rug green",
+      "sprite": "runtime/roof_trim/rug_green.png",
+      "width": 96,
+      "height": 64,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        48,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 13,
+        "x": 144,
+        "y": 448,
+        "w": 96,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 13,
+        "crop": {
+          "x": 357,
+          "y": 1003,
+          "w": 257,
+          "h": 148,
+          "count": 36580
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 8,
+        "w": 94,
+        "h": 54,
+        "count": 4906
+      },
+      "placement": {
+        "x": 1,
+        "y": 8,
+        "w": 94,
+        "h": 54
+      },
+      "sha256": "e73e903cbcfbc93f2a92c87efeb5ce61ab234f8c8cb62f04f87f40d0cb983d4f"
+    },
+    "roof_trim.rug_round": {
+      "id": "roof_trim.rug_round",
+      "name": "rug round",
+      "sprite": "runtime/roof_trim/rug_round.png",
+      "width": 64,
+      "height": 64,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.96875
+      ],
+      "pivotPixels": [
+        32,
+        62
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 14,
+        "x": 288,
+        "y": 448,
+        "w": 64,
+        "h": 64
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 14,
+        "crop": {
+          "x": 680,
+          "y": 986,
+          "w": 187,
+          "h": 184,
+          "count": 26997
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 61,
+        "count": 2960
+      },
+      "placement": {
+        "x": 1,
+        "y": 1,
+        "w": 62,
+        "h": 61
+      },
+      "sha256": "cf5cd5f2b8f0f368449003833d945217eed32f982fb60a8edf35207ef61c2143"
+    },
+    "roof_trim.straw_mat": {
+      "id": "roof_trim.straw_mat",
+      "name": "straw mat",
+      "sprite": "runtime/roof_trim/straw_mat.png",
+      "width": 48,
+      "height": 32,
+      "layer": "floor_overlay",
+      "origin": [
+        0.5,
+        0.9375
+      ],
+      "pivotPixels": [
+        24,
+        30
+      ],
+      "recommendedFootprint": null,
+      "notes": "",
+      "atlas": {
+        "file": "runtime/atlases/roof_trim.png",
+        "index": 15,
+        "x": 424,
+        "y": 480,
+        "w": 48,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/tavern_roof_trim.png",
+        "cellIndex": 15,
+        "crop": {
+          "x": 974,
+          "y": 1013,
+          "w": 224,
+          "h": 127,
+          "count": 27464
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 1,
+        "y": 4,
+        "w": 46,
+        "h": 26,
+        "count": 1164
+      },
+      "placement": {
+        "x": 1,
+        "y": 4,
+        "w": 46,
+        "h": 26
+      },
+      "sha256": "46278499a0d3f4e874cb3bde3d158ae81f0a38f074ac4412752d9e63db18489c"
+    },
+    "terrain.oak_planks": {
+      "id": "terrain.oak_planks",
+      "name": "oak planks",
+      "sprite": "runtime/terrain/oak_planks.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 0,
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 0,
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "w": 314,
+          "h": 314,
+          "count": 98596
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "3f2f3e849cae750c46c219e4280a2ebf65af6bf5fa70ed843bec6f2a4c816646",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 6.45,
+        "topBottomMeanRgbDifference": 7.03
+      }
+    },
+    "terrain.walnut_planks": {
+      "id": "terrain.walnut_planks",
+      "name": "walnut planks",
+      "sprite": "runtime/terrain/walnut_planks.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 1,
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 1,
+        "crop": {
+          "x": 314,
+          "y": 0,
+          "w": 313,
+          "h": 314,
+          "count": 98282
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "8a53da3b6ea77aba18414350de60f75b4098936e9809ba924d808aac5da23119",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 6.18,
+        "topBottomMeanRgbDifference": 13
+      }
+    },
+    "terrain.pine_planks": {
+      "id": "terrain.pine_planks",
+      "name": "pine planks",
+      "sprite": "runtime/terrain/pine_planks.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 2,
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 2,
+        "crop": {
+          "x": 627,
+          "y": 0,
+          "w": 314,
+          "h": 314,
+          "count": 98596
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "2ec9a686e698197b2b2ec6d6ffc04ac0111cce8a2beacc1364872f185a3bbe0b",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 10.58,
+        "topBottomMeanRgbDifference": 28.28
+      }
+    },
+    "terrain.oak_parquet": {
+      "id": "terrain.oak_parquet",
+      "name": "oak parquet",
+      "sprite": "runtime/terrain/oak_parquet.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 3,
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 3,
+        "crop": {
+          "x": 941,
+          "y": 0,
+          "w": 313,
+          "h": 314,
+          "count": 98282
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "e06b553da5c4380ff945ae035ef2781c227724d8ff0e5f92f5f4d7dfb4bd4c05",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 6.4,
+        "topBottomMeanRgbDifference": 9.68
+      }
+    },
+    "terrain.cobble": {
+      "id": "terrain.cobble",
+      "name": "cobble",
+      "sprite": "runtime/terrain/cobble.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 4,
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 4,
+        "crop": {
+          "x": 0,
+          "y": 314,
+          "w": 314,
+          "h": 313,
+          "count": 98282
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "c4eb0136fc4a8d8f7b46683154e42fad3b23a0a9477152673a0d2a00362ca521",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 11.97,
+        "topBottomMeanRgbDifference": 12.1
+      }
+    },
+    "terrain.sandstone": {
+      "id": "terrain.sandstone",
+      "name": "sandstone",
+      "sprite": "runtime/terrain/sandstone.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 5,
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 5,
+        "crop": {
+          "x": 314,
+          "y": 314,
+          "w": 313,
+          "h": 313,
+          "count": 97969
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "fa92db0796d197ccfd0aba2616dd20c4b9631113f8f8af0a4a91a6d7df3b19b9",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 12.7,
+        "topBottomMeanRgbDifference": 9.09
+      }
+    },
+    "terrain.slate": {
+      "id": "terrain.slate",
+      "name": "slate",
+      "sprite": "runtime/terrain/slate.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 6,
+        "x": 64,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 6,
+        "crop": {
+          "x": 627,
+          "y": 314,
+          "w": 314,
+          "h": 313,
+          "count": 98282
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "7a10d8b0446a8acb8fa435de0c5323e1390c219b3163e312d812d0f7af383909",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 14,
+        "topBottomMeanRgbDifference": 9.03
+      }
+    },
+    "terrain.brick": {
+      "id": "terrain.brick",
+      "name": "brick",
+      "sprite": "runtime/terrain/brick.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 7,
+        "x": 96,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 7,
+        "crop": {
+          "x": 941,
+          "y": 314,
+          "w": 313,
+          "h": 313,
+          "count": 97969
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "2ecaf3fbe86d26d94cade3d04c8797217f8b6c0f33dcb43526851c0295350991",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 6.01,
+        "topBottomMeanRgbDifference": 14.86
+      }
+    },
+    "terrain.packed_dirt": {
+      "id": "terrain.packed_dirt",
+      "name": "packed dirt",
+      "sprite": "runtime/terrain/packed_dirt.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 8,
+        "x": 0,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 8,
+        "crop": {
+          "x": 0,
+          "y": 627,
+          "w": 314,
+          "h": 314,
+          "count": 98596
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "b388669f00830d3c2c180e35077bacbdeb46c902140f13db8b2798f37303c03c",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 8.02,
+        "topBottomMeanRgbDifference": 12.22
+      }
+    },
+    "terrain.grass": {
+      "id": "terrain.grass",
+      "name": "grass",
+      "sprite": "runtime/terrain/grass.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 9,
+        "x": 32,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 9,
+        "crop": {
+          "x": 314,
+          "y": 627,
+          "w": 313,
+          "h": 314,
+          "count": 98282
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "9e9410305b7acaad07370a64da95a71dcfc8b858c9788394407a4e998d4eb612",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 16.39,
+        "topBottomMeanRgbDifference": 15.1
+      }
+    },
+    "terrain.sand": {
+      "id": "terrain.sand",
+      "name": "sand",
+      "sprite": "runtime/terrain/sand.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 10,
+        "x": 64,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 10,
+        "crop": {
+          "x": 627,
+          "y": 627,
+          "w": 314,
+          "h": 314,
+          "count": 98596
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "6f3e0372f6a63f0204cdf82888a1285f4bf773c2432bf45d6496789fd1a41fca",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 8.25,
+        "topBottomMeanRgbDifference": 8.45
+      }
+    },
+    "terrain.gravel": {
+      "id": "terrain.gravel",
+      "name": "gravel",
+      "sprite": "runtime/terrain/gravel.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 11,
+        "x": 96,
+        "y": 64,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 11,
+        "crop": {
+          "x": 941,
+          "y": 627,
+          "w": 313,
+          "h": 314,
+          "count": 98282
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "adf4bf7f841f179a2f58ed28d4b95d142bf22deedb4cc89277867c84ca929625",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 17.06,
+        "topBottomMeanRgbDifference": 22.36
+      }
+    },
+    "terrain.carpet_burgundy": {
+      "id": "terrain.carpet_burgundy",
+      "name": "carpet burgundy",
+      "sprite": "runtime/terrain/carpet_burgundy.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 12,
+        "x": 0,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 12,
+        "crop": {
+          "x": 0,
+          "y": 941,
+          "w": 314,
+          "h": 313,
+          "count": 98282
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "3ac4bd761d0cbf4ba8f386adf8926e3498139cfb69bd9a3d196af575f66bb13b",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 10.45,
+        "topBottomMeanRgbDifference": 9.42
+      }
+    },
+    "terrain.carpet_green": {
+      "id": "terrain.carpet_green",
+      "name": "carpet green",
+      "sprite": "runtime/terrain/carpet_green.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 13,
+        "x": 32,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 13,
+        "crop": {
+          "x": 314,
+          "y": 941,
+          "w": 313,
+          "h": 313,
+          "count": 97969
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "b687dd79f1f821a35f4c9e60814d7cd6d886ece520a9ad072a63e49924f98e71",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 12.32,
+        "topBottomMeanRgbDifference": 8.33
+      }
+    },
+    "terrain.reed_mat": {
+      "id": "terrain.reed_mat",
+      "name": "reed mat",
+      "sprite": "runtime/terrain/reed_mat.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 14,
+        "x": 64,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 14,
+        "crop": {
+          "x": 627,
+          "y": 941,
+          "w": 314,
+          "h": 313,
+          "count": 98282
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "4c4fda062009abc3b1899bdd8a54803eb8911d3a3804341ebe7cf2907520b3f6",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 9.79,
+        "topBottomMeanRgbDifference": 31.54
+      }
+    },
+    "terrain.deck_planks": {
+      "id": "terrain.deck_planks",
+      "name": "deck planks",
+      "sprite": "runtime/terrain/deck_planks.png",
+      "width": 32,
+      "height": 32,
+      "layer": "ground",
+      "origin": [
+        0,
+        0
+      ],
+      "pivotPixels": [
+        0,
+        0
+      ],
+      "recommendedFootprint": null,
+      "notes": "Full tile; review repeating boundaries before production.",
+      "atlas": {
+        "file": "runtime/atlases/terrain.png",
+        "index": 15,
+        "x": 96,
+        "y": 96,
+        "w": 32,
+        "h": 32
+      },
+      "source": {
+        "file": "source-art/floor_tiles.png",
+        "cellIndex": 15,
+        "crop": {
+          "x": 941,
+          "y": 941,
+          "w": 313,
+          "h": 313,
+          "count": 97969
+        },
+        "edgeFlag": false
+      },
+      "alphaBounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32,
+        "count": 1024
+      },
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "sha256": "2f3cac009ea13ce2a5a4a5f9379e426340d71ff5fbde214cd9fe200debdca231",
+      "seamDiagnostic": {
+        "leftRightMeanRgbDifference": 13.94,
+        "topBottomMeanRgbDifference": 6.05
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "scope": "Native PNG geometry, alpha bounds, atlas-region pixel equality and reference integrity; no live game or pathfinding tests.",
+  "assetCount": 128,
+  "fullTileCount": 16,
+  "transparentObjectCount": 112,
+  "atlasCount": 8,
+  "sourceMasterCount": 8,
+  "uniqueAssetIDs": true,
+  "errors": [],
+  "sourceCellEdgeFlags": [],
+  "sourceMasterSha256": {
+    "source-art/stand_structure.png": "445b1a86c8a2d3faccddd7547ee7cf703dc81610437adb7cd0a57162d3dd842b",
+    "source-art/tiki_structure.png": "37c0f855321deab989bb78c8ae543a86f428138afda36d6305c8a13351a1199d",
+    "source-art/tavern_architecture.png": "d71cb06f24fdec3ac1e051a4f1cf6433fe322f9e710a83b6f6a94fed76eb65db",
+    "source-art/service_furniture.png": "abe257c457dea617268ad4713f02eaae2602f95d87ccbc650d32e85c4bd17d77",
+    "source-art/guest_furniture.png": "2f9c2215784d079cd11c7d3faf9cb9ff94007a1cecfe32dc5a7bcf6e13e1a1f6",
+    "source-art/decor_utility.png": "5bb3a7683c1ec1236f385c90e74c87c854fd15b5e5de7cd433ccae18b3bac6b6",
+    "source-art/tavern_roof_trim.png": "f626469f011a8ee22a116f187dccbd945a2a7dbf81effebba1131d8964a974fd",
+    "source-art/floor_tiles.png": "62d37a558a9d7b75b6ab60b4a745feeefc1c9f35d79e12b02c2264bb681d6f87"
+  },
+  "groups": {
+    "stand": {
+      "assets": 16,
+      "atlasDimensions": [
+        512,
+        512
+      ],
+      "sha256": "4d277c112f13b303a29ce489d623ed983b6c48dd28afbaa959e6cecaefc32170"
+    },
+    "tiki": {
+      "assets": 16,
+      "atlasDimensions": [
+        512,
+        512
+      ],
+      "sha256": "bc542fed4ce98eaec0d7392e76153367dfb33b3434f1da8ad412fbc7fffb0369"
+    },
+    "architecture": {
+      "assets": 16,
+      "atlasDimensions": [
+        512,
+        512
+      ],
+      "sha256": "e69aa39d3e4ea84f8bac3d990edbd1e041008fd044f7fe38641aae25e5ea2d47"
+    },
+    "service": {
+      "assets": 16,
+      "atlasDimensions": [
+        512,
+        512
+      ],
+      "sha256": "86beaa0ce79ab0bae67f0aef9b551cdf6d78a6fb1bd8fc1fd869b8e8f62c9022"
+    },
+    "seating": {
+      "assets": 16,
+      "atlasDimensions": [
+        512,
+        512
+      ],
+      "sha256": "ee05b3e20acce390780417c7dbe2086d3a9f07da07f9d7df30951bb551f805fc"
+    },
+    "decor": {
+      "assets": 16,
+      "atlasDimensions": [
+        512,
+        512
+      ],
+      "sha256": "b17a5183a0403ed577cc279f9ddcc8a335347fda22761292aa9c87df2ce6bbb1"
+    },
+    "roof_trim": {
+      "assets": 16,
+      "atlasDimensions": [
+        512,
+        512
+      ],
+      "sha256": "3c5035eaf3954c0a34a08cee7a4fc841d7205a476dbb1b716be5ce78cb7b4338"
+    },
+    "terrain": {
+      "assets": 16,
+      "atlasDimensions": [
+        128,
+        128
+      ],
+      "sha256": "a732506e18f3594b634b84a3787acedcda3b8e69c72350d5d250f0cef22a9a22"
+    }
+  },
+  "tiles": {
+    "terrain.oak_planks": {
+      "leftRightMeanRgbDifference": 6.45,
+      "topBottomMeanRgbDifference": 7.03
+    },
+    "terrain.walnut_planks": {
+      "leftRightMeanRgbDifference": 6.18,
+      "topBottomMeanRgbDifference": 13
+    },
+    "terrain.pine_planks": {
+      "leftRightMeanRgbDifference": 10.58,
+      "topBottomMeanRgbDifference": 28.28
+    },
+    "terrain.oak_parquet": {
+      "leftRightMeanRgbDifference": 6.4,
+      "topBottomMeanRgbDifference": 9.68
+    },
+    "terrain.cobble": {
+      "leftRightMeanRgbDifference": 11.97,
+      "topBottomMeanRgbDifference": 12.1
+    },
+    "terrain.sandstone": {
+      "leftRightMeanRgbDifference": 12.7,
+      "topBottomMeanRgbDifference": 9.09
+    },
+    "terrain.slate": {
+      "leftRightMeanRgbDifference": 14,
+      "topBottomMeanRgbDifference": 9.03
+    },
+    "terrain.brick": {
+      "leftRightMeanRgbDifference": 6.01,
+      "topBottomMeanRgbDifference": 14.86
+    },
+    "terrain.packed_dirt": {
+      "leftRightMeanRgbDifference": 8.02,
+      "topBottomMeanRgbDifference": 12.22
+    },
+    "terrain.grass": {
+      "leftRightMeanRgbDifference": 16.39,
+      "topBottomMeanRgbDifference": 15.1
+    },
+    "terrain.sand": {
+      "leftRightMeanRgbDifference": 8.25,
+      "topBottomMeanRgbDifference": 8.45
+    },
+    "terrain.gravel": {
+      "leftRightMeanRgbDifference": 17.06,
+      "topBottomMeanRgbDifference": 22.36
+    },
+    "terrain.carpet_burgundy": {
+      "leftRightMeanRgbDifference": 10.45,
+      "topBottomMeanRgbDifference": 9.42
+    },
+    "terrain.carpet_green": {
+      "leftRightMeanRgbDifference": 12.32,
+      "topBottomMeanRgbDifference": 8.33
+    },
+    "terrain.reed_mat": {
+      "leftRightMeanRgbDifference": 9.79,
+      "topBottomMeanRgbDifference": 31.54
+    },
+    "terrain.deck_planks": {
+      "leftRightMeanRgbDifference": 13.94,
+      "topBottomMeanRgbDifference": 6.05
+    }
+  },
+  "previewCount": 6,
+  "passed": true,
+  "notes": [
+    "Floor tile seam diagnostic is mean absolute edge RGB difference, not a mathematical seamlessness certification.",
+    "Source-edge flags identify cells with alpha pixels close to original grid cuts; visual inspection of the extracted sprites is required.",
+    "Recommended collision rectangles are illustrative and require in-game pathfinding and interaction tests."
+  ]
+}

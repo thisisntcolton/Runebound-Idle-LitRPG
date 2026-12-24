@@ -2,10 +2,13 @@ import Phaser from 'phaser';
 import { SAVE_KEY, customers, market, skills, stages, upgrades, type Upgrade } from './catalog.ts';
 import { advance, beerCapacity, eligibility, emergency, fresh, gold, inventoryValue, level,
   mugCapacity, net, openNow, period, pourTime, price, transact, type Save } from './business.ts';
-import { counter, near, supplier } from './layout.ts';
+import { characterId, itemIcon, modules, portrait, sprite, type ItemId, type ModuleId } from './art/registry.ts';
+import { behindCounter, near, supplier } from './layout.ts';
 import { BusinessStore } from './save.ts';
 import { Traffic } from './traffic.ts';
-import { assetURL, VillageScene } from './world.ts';
+import { anchor } from './establishment.ts';
+import { stockSlots } from './stock.ts';
+import { VillageScene } from './world.ts';
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const store = new BusinessStore({
@@ -21,15 +24,15 @@ const touch = new Map<number, string>();
 const keyboard: Record<string, string> = { KeyW:'north', ArrowUp:'north', KeyS:'south', ArrowDown:'south',
   KeyA:'west', ArrowLeft:'west', KeyD:'east', ArrowRight:'east' };
 const ceremony = [
-  'Walk north to the beer stand.', 'Pour your first beer at the counter.', 'Serve the first traveler at the counter.',
+  'Step behind the counter of your beer stand.', 'Pour your first beer at the counter.', 'Serve the first traveler at the counter.',
   'Collect the payment from the till.', 'Visit the supplier cart for replacement beer.', 'Buy your first upgrade at the stand.',
   'Grow the business: reach 85 gold and 20 reputation for the Tiki Bar.'
 ];
 const labels = ['Beer Stand', 'Tiki Bar'] as const;
-type Page = 'supply' | 'build' | 'books' | 'settings' | 'reset' | 'summary';
+type Page = 'stock' | 'supply' | 'build' | 'books' | 'settings' | 'reset' | 'summary';
 type Action = 'pour' | 'serve' | 'collect' | 'supplier' | 'wait';
 let page: Page = 'books';
-let ready = false, loadError = false, resetting = false, pendingPour = 0, loadedTime = 0, uiTime = 0;
+let ready = false, loadError = false, resetting = false, pendingPour = 0, pourLength = 0, loadedTime = 0, uiTime = 0;
 let eventText = '';
 let daySummary = false;
 let displayKey = '';
@@ -38,7 +41,7 @@ const storageMessage = () => store.status === 'corrupt' ? 'Save damaged. Reset i
   store.status === 'conflict' ? 'Your save changed in another tab. Reload to continue.' :
   store.status === 'unavailable' ? 'Saving unavailable. Progress is only in this tab.' : '';
 const paused = () => resetting || !ready || intro.open || panel.open || document.hidden || store.status === 'corrupt' || store.status === 'conflict';
-const atCounter = () => near(save.position, counter, 43);
+const atCounter = () => behindCounter(save.position);
 const atSupplier = () => near(save.position, supplier, 42);
 
 function message(text: string) {
@@ -65,7 +68,7 @@ function prompt(): { action: Action; text: string; available: boolean } {
     return { action:'wait', text:save.mugs.length ? 'Waiting for an order' : 'Restock at the supplier', available:false };
   }
   if (atSupplier()) return { action:'supplier', text:'Trade with supplier', available:true };
-  return { action:'wait', text:'Approach the stand or cart', available:false };
+  return { action:'wait', text:near(save.position, anchor, 90) ? 'Step behind the counter' : 'Approach the stand or cart', available:false };
 }
 
 function render() {
@@ -88,9 +91,7 @@ function render() {
   el('order').textContent = order && head ? customers[head.kind]!.name + ': ' + order.quantity + (order.quantity === 1 ? ' beer' : ' beers')
     : openNow(save) ? 'Waiting for travelers' : period(save) === 'Night' ? 'Closed for the night' : 'Closed by owner';
   el('queue').textContent = traffic.waiting ? traffic.waiting + ' in line' : price(save) + ' gold per beer';
-  const portrait = el<HTMLImageElement>('guest-portrait'), art = head && order ? customers[head.kind]!.art : 'icons.beer';
-  const url = assetURL(art);
-  if (portrait.src !== url) portrait.src = url;
+  el('guest-portrait').innerHTML = head && order ? sprite(portrait(characterId(customers[head.kind]!.art))) : itemIcon('items.served_drinks.pale_ale');
   el<HTMLProgressElement>('patience').hidden = !order;
   el<HTMLProgressElement>('patience').value = patience;
   el('guide').textContent = save.stage === 'tiki' && save.tutorial >= 6 ? 'Your Tiki Bar is open for business. Keep serving and growing.' : ceremony[save.tutorial]!;
@@ -105,13 +106,13 @@ function interact() {
   if (!available) return;
   switch (action) {
     case 'pour':
-      pendingPour = pourTime(save);
+      pendingPour = pourLength = pourTime(save);
       break;
     case 'serve': {
       const order = traffic.order();
       if (order && apply({ type:'serve', order })) {
         traffic.complete(order.id);
-        world.celebrate();
+        world.serve();
         message('Order served. Your payment is at the till.');
       }
       break;
@@ -152,34 +153,47 @@ const journalRows = (row: Save['today']) => `
   <dt>Operating and upgrade expenses</dt><dd>${gold(row.expenses)}</dd>
   <dt>Net profit</dt><dd>${gold(net(row))}</dd>
   <dt>Customers served</dt><dd>${row.served}</dd>`;
+function thumbnail(art: string) {
+  const region = modules[art as ModuleId];
+  return sprite(region, region.width > 64 || region.height > 56 ? 'half' : '');
+}
+function stockPage() {
+  const slots = stockSlots(save).map(slot => `<li class="slot"><span class="slot-art">${itemIcon(slot.item)}</span>
+    <span>${slot.name}</span><strong>${slot.count}${slot.capacity === undefined ? '' : ' / ' + slot.capacity}</strong></li>`).join('');
+  const built = save.upgrades.map(id => `<li class="slot built"><span class="slot-art">${thumbnail(upgrades[id].art)}</span>
+    <span>${upgrades[id].name}</span><small>${upgrades[id].benefit}</small></li>`).join('');
+  return `<h3>On hand</h3><ul class="slots">${slots}</ul><h3>Fixtures</h3>` +
+    (built ? `<ul class="slots">${built}</ul>` : '<p>Nothing added to the stand yet. See Upgrades.</p>');
+}
 function shopRows() {
   const stage = stages[1], stageReason = eligibility(save, 'tiki');
   const row = (name: string, text: string, art: string, action: string, label: string, disabled: boolean) =>
-    `<article class="shop-row"><img src="assets/ale-to-empire/${art}" alt=""><div><strong>${name}</strong><small>${text}</small></div><button type="button" data-command="${action}" ${disabled ? 'disabled' : ''}>${label}</button></article>`;
+    `<article class="shop-row"><span class="thumb">${thumbnail(art)}</span><div><strong>${name}</strong><small>${text}</small></div><button type="button" data-command="${action}" ${disabled ? 'disabled' : ''}>${label}</button></article>`;
   return (!atCounter() ? '<p>Return to the beer stand to purchase upgrades.</p>' : '') +
     row(stage.name, '+20 storage, +2 mugs, larger queue, 3 gold per serving. ' + (stageReason ?? 'Ready to build.'),
-      'structures/02_tiki_bar.png', 'tiki', stage.price + ' gold', Boolean(stageReason || !atCounter())) +
+      stage.art, 'tiki', stage.price + ' gold', Boolean(stageReason || !atCounter())) +
     Object.entries(upgrades).map(([id, item]) => {
       const reason = eligibility(save, id as Upgrade);
-      return row(item.name, item.benefit + '. ' + (reason ?? 'Ready to build.'), item.art.replace('.', '/') + '.png',
+      return row(item.name, item.benefit + '. ' + (reason ?? 'Ready to build.'), item.art,
         'upgrade:' + id, item.price + ' gold', Boolean(reason || !atCounter()));
-    }).join('') + '<p><small>Later stages: ' + stages.slice(2).map(item => item.name).join(', ') + ' (locked in v0.1).</small></p>';
+    }).join('') + '<p><small>Later stages: ' + stages.slice(2).map(item => item.name).join(', ') + ' (not open yet).</small></p>';
 }
 
 function paintPanel() {
   const titles: Record<Page, string> = {
-    supply:'Supplier', build:'Business upgrades', books:'Business ledger', settings:'Settings',
+    stock:'Stock', supply:'Supplier', build:'Business upgrades', books:'Business ledger', settings:'Settings',
     reset:'Start a new game?', summary:'End of day'
   };
   el('panel-title').textContent = titles[page];
   el('panel-message').textContent = storageMessage();
   const options: Record<Page, () => string> = {
+    stock: stockPage,
     supply: () => {
       const aid = emergency(save), disabled = !atSupplier() || (!aid && (save.gold < market.barrelPrice ||
         save.beer + market.barrelSize > beerCapacity(save)));
       return `<p>${save.beer} / ${beerCapacity(save)} servings in storage. ${save.gold} gold on hand.</p>
-        <p>${aid ? 'The merchant offers three complimentary servings to help you reopen.' :
-          'A barrel contains 20 servings and costs 15 gold. Stock value is charged to cost of goods when beer sells.'}</p>
+        <div class="offer">${itemIcon('items.containers_supply.sealed_ale_cask')}<p>${aid ? 'The merchant offers three complimentary servings to help you reopen.' :
+          'A barrel contains 20 servings and costs 15 gold. Stock value is charged to cost of goods when beer sells.'}</p></div>
         ${!atSupplier() ? '<p>Walk south to the supplier cart to trade.</p>' : ''}
         <button class="primary" type="button" data-command="buy" ${disabled ? 'disabled' : ''}>${aid ? 'Take recovery stock' : 'Buy barrel · 15 gold'}</button>`;
     },
@@ -281,7 +295,10 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-move]')
     button.addEventListener(name, event => { touch.delete(event.pointerId); });
 }
 
+for (const slot of document.querySelectorAll<HTMLElement>('[data-item]')) slot.innerHTML = itemIcon(slot.dataset.item as ItemId);
+
 const world = new VillageScene({
+  pour: () => pendingPour > 0 ? { elapsed:pourLength - pendingPour, duration:pourLength } : undefined,
   save: () => save, traffic: () => traffic, isPaused: paused, tick,
   direction: () => {
     const keys = new Set([...held, ...touch.values()]);
@@ -296,11 +313,19 @@ const world = new VillageScene({
   }
 });
 const parent = el('world');
+// The canvas is sized in device pixels so that every art pixel covers a whole number of them.
+const density = () => Math.min(3, Math.max(1, window.devicePixelRatio || 1));
 const game = new Phaser.Game({
   type: Phaser.CANVAS, parent, pixelArt: true, backgroundColor:'#6d7a43',
-  scale: { mode:Phaser.Scale.RESIZE, width:parent.clientWidth, height:parent.clientHeight }, scene:[world]
+  scale: { mode:Phaser.Scale.NONE, width:Math.round(parent.clientWidth * density()),
+    height:Math.round(parent.clientHeight * density()), zoom:1 / density() }, scene:[world]
 });
-const resize = new ResizeObserver(() => {
-  if (parent.clientWidth > 0 && parent.clientHeight > 0) game.scale.resize(parent.clientWidth, parent.clientHeight);
-});
-resize.observe(parent);
+const fit = () => {
+  if (!parent.clientWidth || !parent.clientHeight) return;
+  game.scale.setZoom(1 / density());
+  game.scale.resize(Math.round(parent.clientWidth * density()), Math.round(parent.clientHeight * density()));
+};
+new ResizeObserver(fit).observe(parent);
+window.addEventListener('resize', fit);
+// Read-only snapshot for rendered tests and bug reports: open the page with ?ale-debug.
+if (new URLSearchParams(location.search).has('ale-debug')) Object.assign(window, { aleDebug: () => world.inspect() });

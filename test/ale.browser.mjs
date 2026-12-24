@@ -81,7 +81,7 @@ try{
   await screenshot('opening');
   await click('#skip');
   assert.equal((await read()).gold,25);
-  await hold('W',300);
+  await hold('D',650);
   await at('Pour');
   await hold('E',35);
   await at('Serve');
@@ -97,7 +97,7 @@ try{
   console.log('PASS hub launch, opening, walking, pour, serve and collect through ordinary controls');
 
   async function supply(){
-    await hold('A',795);await hold('S',835);
+    await hold('A',795);await hold('S',1190);
     await at('Trade');
     await hold('E',35);
     await wait('document.querySelector("#panel").open');
@@ -107,8 +107,8 @@ try{
     assert.equal(after.gold,before.gold-15);
     assert.equal(after.beer,before.beer+20);
     await close();
-    await hold('D',795);await hold('W',835);
-    await wait('!document.querySelector("#interact").textContent.includes("Approach")');
+    await hold('W',1190);await hold('D',795);
+    await wait('!/Approach|Step/.test(document.querySelector("#interact").textContent)');
   }
   await supply();
   assert.equal((await read()).tutorial,5);
@@ -171,11 +171,11 @@ try{
     if(width===390){
       await screenshot('tiki-mobile');
       const pos=(await read()).position;
-      const target=await evalPage('(()=>{const r=document.querySelector("[data-move=south]").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
+      const target=await evalPage('(()=>{const r=document.querySelector("[data-move=west]").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
       await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[target]});
       await delay(320);
       await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-      await wait(`${stored}.position.y>${pos.y+12}`,6000);
+      await wait(`${stored}.position.x<${pos.x-12}`,6000);
       await click('[data-panel=settings]');
       const time=(await read()).time;
       await delay(900);

@@ -1,0 +1,122 @@
+{
+  "scope": "File/atlas integrity, alpha margins, native dimensions, placement geometry; no integration or game tests.",
+  "itemCount": 128,
+  "inventoryIconCount": 128,
+  "tabletopSpriteCount": 112,
+  "atlasCount": 15,
+  "masterCount": 8,
+  "errors": [],
+  "sourceCellEdgeFlags": [],
+  "groups": {
+    "served_drinks": {
+      "iconCount": 16,
+      "worldCount": 16,
+      "iconAtlas": [
+        128,
+        128
+      ],
+      "worldAtlas": [
+        192,
+        192
+      ]
+    },
+    "bottled_drinks": {
+      "iconCount": 16,
+      "worldCount": 16,
+      "iconAtlas": [
+        128,
+        128
+      ],
+      "worldAtlas": [
+        192,
+        192
+      ]
+    },
+    "brewing_ingredients": {
+      "iconCount": 16,
+      "worldCount": 16,
+      "iconAtlas": [
+        128,
+        128
+      ],
+      "worldAtlas": [
+        192,
+        192
+      ]
+    },
+    "pantry_ingredients": {
+      "iconCount": 16,
+      "worldCount": 16,
+      "iconAtlas": [
+        128,
+        128
+      ],
+      "worldAtlas": [
+        192,
+        192
+      ]
+    },
+    "prepared_meals": {
+      "iconCount": 16,
+      "worldCount": 16,
+      "iconAtlas": [
+        128,
+        128
+      ],
+      "worldAtlas": [
+        192,
+        192
+      ]
+    },
+    "bakery_snacks": {
+      "iconCount": 16,
+      "worldCount": 16,
+      "iconAtlas": [
+        128,
+        128
+      ],
+      "worldAtlas": [
+        192,
+        192
+      ]
+    },
+    "containers_supply": {
+      "iconCount": 16,
+      "worldCount": 16,
+      "iconAtlas": [
+        128,
+        128
+      ],
+      "worldAtlas": [
+        192,
+        192
+      ]
+    },
+    "inventory_utility": {
+      "iconCount": 16,
+      "worldCount": 0,
+      "iconAtlas": [
+        128,
+        128
+      ],
+      "worldAtlas": null
+    }
+  },
+  "sourceMasterSha256": {
+    "source-art/served_drinks.png": "9b4eeef635916407681efc3236135b87e036b930e915fac48ebf30916c9bd50d",
+    "source-art/bottled_drinks.png": "52516e410a2710f01e2d3c282a2629aadfc2347feba6138891a595e084b1a4be",
+    "source-art/brewing_ingredients.png": "071f8fe416d51fecc7ebdc801fc9f90800fbd7351552225bb241bdbb1e1ba707",
+    "source-art/pantry_ingredients.png": "9bb4d9853002f541716a0f3c6220ebc31a1ffaad178a83a5f36da3755eec6761",
+    "source-art/prepared_meals.png": "cf0055c2f106e25ce634c0f200064ee8520a8135676bedc36c7d87df880217db",
+    "source-art/bakery_snacks.png": "8a293ac81dfe21018ae7c1f8eece0193ffc9ceb291cda7ced1461e986acd83ae",
+    "source-art/containers_supply.png": "e26308765a2b53afcbfa134fbe3db3f1ecc40b10aafb0a0fc323fb14c5fa7ff4",
+    "source-art/inventory_utility.png": "22923b6b000f91b56b85149c37917142836490ce88ce8c67f1318e071f75d1da"
+  },
+  "passed": true,
+  "notes": [
+    "Source masters were generated from the existing original art references and technically normalized to the runtime dimensions.",
+    "Source-cell edge flags must be visually reviewed; output sprites have transparent edge margins.",
+    "The same source silhouette supplies each icon and its world version; world art is a static prop, not an equipped character animation or physical collision object.",
+    "Legacy IDs are advisory cross-references; no current asset has been replaced."
+  ]
+}
