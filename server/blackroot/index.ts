@@ -1,11 +1,10 @@
 import { resolve } from 'node:path';
 import { openStore } from './store.js';
 import { startService } from './service.js';
+import { configuration } from './config.js';
 const env=process.env;
-const number=(name:string,fallback:number)=>{const value=Number(env[name]??fallback);if(!Number.isFinite(value))throw new Error('invalid_'+name.toLowerCase());return value;};
-const production=env.NODE_ENV==='production';
-if(production&&(env.BLACKROOT_DEV_PASSWORD||!env.BLACKROOT_DATABASE_URL||!env.BLACKROOT_APP_ORIGIN?.startsWith('https://')))throw new Error('production_requires_https_database_and_no_dev_login');
-const store=await openStore({databaseUrl:env.BLACKROOT_DATABASE_URL,file:resolve(env.BLACKROOT_DATA_FILE??'data/online.json')});
-const service=await startService({store,origin:env.BLACKROOT_APP_ORIGIN??'http://127.0.0.1:4195',host:env.HOST??'127.0.0.1',port:number('PORT',8787),enabled:env.BLACKROOT_ONLINE_ENABLED==='true',ticketSecret:env.BLACKROOT_TICKET_SECRET,devPassword:production?undefined:env.BLACKROOT_DEV_PASSWORD,capacity:number('BLACKROOT_ROOM_CAPACITY',16),simulationHz:number('BLACKROOT_SIMULATION_HZ',20),snapshotHz:number('BLACKROOT_SNAPSHOT_HZ',10)});
+const config=configuration(env);
+const store=await openStore({databaseUrl:config.databaseUrl,file:config.hosted?undefined:resolve(env.BLACKROOT_DATA_FILE??'data/online.json')});
+const service=await startService({store,...config.options});
 let closing=false;
-for(const signal of ['SIGINT','SIGTERM'])process.on(signal,async()=>{if(closing)return;closing=true;await service.close();process.exit(0);});
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,async()=>{if(closing)return;closing=true;try{await service.close();process.exit(0);}catch{console.error(JSON.stringify({service:'blackroot-online',event:'shutdown_persistence_failed'}));process.exit(1);}});

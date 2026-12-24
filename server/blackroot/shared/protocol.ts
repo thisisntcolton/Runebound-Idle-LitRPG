@@ -28,9 +28,13 @@ export type ClientMessage =
   | { type:'chat'; text:string }
   | { type:'social'; action:'mute'|'unmute'|'block'|'unblock'|'report'; target:string; reason?:string }
   | { type:'invite' }
+  | { type:'renew';ticket:string }
+  | { type:'preferences';chatVisible:boolean }
   | { type:'logout' };
 export type ServerMessage = Snapshot | ChatLine
-  | { type:'welcome'; playerId:string; name:string; resume:string; expires:number; protocol:number; region:typeof REGION }
+  | { type:'welcome'; playerId:string; name:string; resume:string; expires:number; protocol:number; region:typeof REGION;preferences?:{chatVisible:boolean} }
+  | { type:'renewed';resume:string;expires:number }
+  | { type:'preferences';preferences:{chatVisible:boolean} }
   | { type:'rooms'; rooms:RoomInfo[] }
   | { type:'joined'; room:RoomInfo }
   | { type:'left' }

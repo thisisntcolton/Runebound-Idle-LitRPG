@@ -3,6 +3,7 @@ import { paintTerrain } from '../assets/Terrain';
 import { Joystick } from '../ui/Joystick';
 import type { ResponsiveUIManager } from '../ui/ResponsiveUIManager';
 import { OnlineClient } from './Client';
+import { developmentLoginEnabled } from './configuration';
 import { move, REGION, type PlayerState, type ServerMessage } from '../../../server/blackroot/shared/protocol';
 import './online.css';
 
@@ -11,6 +12,7 @@ export class OnlineScene extends Phaser.Scene {
   private client!:OnlineClient;private ui!:HTMLElement;private status!:HTMLElement;private roomLabel!:HTMLElement;
   private messages!:HTMLElement;private roster!:HTMLElement;private login!:HTMLFormElement;private roomControls!:HTMLElement;
   private worldMenu!:HTMLDetailsElement;
+  private chatDetails!:HTMLDetailsElement;private chatVisibility!:HTMLInputElement;
   private joystick!:Joystick;private actors=new Map<string,{sprite:Phaser.GameObjects.Sprite;label:Phaser.GameObjects.Text;state:PlayerState;samples:{at:number;x:number;y:number}[]}>();
   private cursors?:Phaser.Types.Input.Keyboard.CursorKeys;private keys?:Record<string,Phaser.Input.Keyboard.Key>;
   private pending:{seq:number;x:number;y:number;dt:number}[]=[];private local={x:180,y:280};
@@ -57,7 +59,7 @@ export class OnlineScene extends Phaser.Scene {
     this.worldMenu=node('details','',this.ui);this.worldMenu.id='br-world-menu';this.worldMenu.open=true;node('summary','World controls',this.worldMenu);
     node('p','Social clearing · No combat, gathering or offline progression is available online yet.',this.worldMenu).className='br-restrictions';
     this.login=node('form','',this.worldMenu);this.login.id='br-login';
-    if(import.meta.env.VITE_BLACKROOT_DEV_LOGIN==='true'){
+    if(developmentLoginEnabled()){
       const nameLabel=node('label','Local test name ',this.login);const name=node('input','',nameLabel);name.name='name';name.required=true;name.pattern='[a-zA-Z0-9_]{3,24}';name.maxLength=24;name.autocomplete='username';
       const passwordLabel=node('label','Development password ',this.login);const password=node('input','',passwordLabel);password.name='password';password.type='password';password.required=true;password.autocomplete='current-password';
       node('small','Loopback development accounts only — not production authentication.',this.login);
@@ -76,7 +78,8 @@ export class OnlineScene extends Phaser.Scene {
     this.roomLabel=node('p','Not in a world',this.ui);this.roomLabel.id='br-room';
     const actions=node('div','',this.worldMenu);this.button(actions,'Leave World',()=>this.client.send({type:'leave'}));this.button(actions,'Get Invitation',()=>this.client.send({type:'invite'}));this.button(actions,'Logout',()=>{this.client.close(true);this.login.hidden=false;this.roomControls.hidden=true;});
     this.roster=node('details','',this.ui);node('summary','Players',this.roster);node('div','',this.roster).id='br-roster';
-    const chat=node('details','',this.ui);chat.id='br-chat';node('summary','Room chat',chat);chat.addEventListener('toggle',()=>{this.chatOpen=chat.open;});
+    const visibilityLabel=node('label','Show room chat ',this.worldMenu);this.chatVisibility=node('input','',visibilityLabel);this.chatVisibility.name='chatVisible';this.chatVisibility.type='checkbox';this.chatVisibility.checked=true;this.chatVisibility.addEventListener('change',()=>this.client.send({type:'preferences',chatVisible:this.chatVisibility.checked}));
+    const chat=node('details','',this.ui);this.chatDetails=chat;chat.id='br-chat';node('summary','Room chat',chat);chat.addEventListener('toggle',()=>{this.chatOpen=chat.open;});
     this.messages=node('div','',chat);this.messages.id='br-messages';this.messages.setAttribute('role','log');this.messages.setAttribute('aria-live','polite');
     const chatForm=node('form','',chat);const chatLabel=node('label','Message ',chatForm);const input=node('input','',chatLabel);input.name='message';input.maxLength=240;input.autocomplete='off';input.required=true;
     node('button','Send',chatForm).type='submit';chatForm.addEventListener('submit',event=>{event.preventDefault();this.client.send({type:'chat',text:input.value});input.value='';});
@@ -86,7 +89,8 @@ export class OnlineScene extends Phaser.Scene {
   }
   private receive(message:ServerMessage){
     switch(message.type){
-      case 'welcome':this.login.hidden=true;this.roomControls.hidden=false;this.client.send({type:'rooms'});break;
+      case 'welcome':this.login.hidden=true;this.roomControls.hidden=false;this.chatVisibility.checked=message.preferences?.chatVisible!==false;this.chatDetails.hidden=!this.chatVisibility.checked;this.client.send({type:'rooms'});break;
+      case 'preferences':this.chatVisibility.checked=message.preferences.chatVisible;this.chatDetails.hidden=!message.preferences.chatVisible;if(!message.preferences.chatVisible){this.chatDetails.open=false;this.chatOpen=false;}break;
       case 'rooms':{
         const list=this.ui.querySelector('#br-public-worlds')!;list.replaceChildren();for(const room of message.rooms)this.button(list as HTMLElement,`${room.name} · ${room.count}/${room.capacity}`,()=>this.client.send({type:'join',mode:'public',roomId:room.id}));break;
       }
@@ -114,7 +118,7 @@ export class OnlineScene extends Phaser.Scene {
       }
       case 'invite':this.status.textContent='Private invitation code: '+message.code;this.status.dataset.invite=message.code;this.worldMenu.open=false;break;
       case 'social':this.status.textContent=`${message.action} saved`;break;
-      case 'error':this.status.textContent=message.code.replaceAll('_',' ');if(['session_expired','invalid_ticket','authentication_required','duplicate_session','version_mismatch'].includes(message.code)){this.login.hidden=false;this.roomControls.hidden=true;}break;
+      case 'error':this.status.textContent=message.code.replaceAll('_',' ');if(['session_expired','invalid_ticket','authentication_required','duplicate_session','version_mismatch','tester_access_denied','account_suspended','access_revoked'].includes(message.code)){this.login.hidden=false;this.roomControls.hidden=true;}break;
     }
   }
   private rosterIds='';

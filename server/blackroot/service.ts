@@ -3,6 +3,8 @@ import { createHash, createHmac, randomBytes, randomUUID, timingSafeEqual } from
 import { WebSocket, WebSocketServer } from 'ws';
 import { PROTOCOL, REGION, move, type ClientMessage, type ServerMessage, type PlayerState, type RoomInfo, type ChatLine } from './shared/protocol.js';
 import type { Account, Store } from './store.js';
+import { restrictions } from './moderation.js';
+import { adminHandler } from './admin.js';
 
 interface Room { info:RoomInfo; code:string; members:Map<string,Peer>; history:ChatLine[]; emptyAt:number }
 interface Peer {
@@ -14,12 +16,15 @@ export interface Options {
   store:Store; origin:string; host?:string; port?:number; enabled?:boolean;
   ticketSecret?:string; devPassword?:string; capacity?:number; simulationHz?:number; snapshotHz?:number;
   sessionMs?:number; reconnectMs?:number; maxRooms?:number; log?:(event:Record<string,unknown>)=>void;
+  ticketScope?:string; testerIds?:Set<string>; requireTesterAccess?:boolean; maxConnections?:number;
+  authorizedMs?:number;chatEnabled?:boolean;adminKeys?:Record<string,string>;
 }
 export async function startService(options:Options) {
   const {store}=options;const host=options.host??'127.0.0.1';const origin=new URL(options.origin).origin;
   const loopback=['127.0.0.1','localhost','::1'].includes(host);
   if(options.devPassword&&(!loopback||!['localhost','127.0.0.1','[::1]'].includes(new URL(origin).hostname)))throw new Error('dev_auth_requires_loopback');
   if(!options.devPassword&&(!options.ticketSecret||options.ticketSecret.length<32))throw new Error('ticket_secret_required');
+  if(options.requireTesterAccess&&!options.testerIds?.size)throw new Error('tester_allowlist_required');
   const log=options.log??(event=>console.log(JSON.stringify({service:'blackroot-online',...event})));
   const rooms=new Map<string,Room>();const peers=new Set<Peer>();const active=new Map<string,Peer>();
   store.data.tickets??={};
@@ -28,11 +33,18 @@ export async function startService(options:Options) {
   const snapshotHz=Math.min(simulationHz,Math.max(2,options.snapshotHz??10));
   const capacity=Math.min(16,Math.max(2,options.capacity??16));
   const sessionMs=options.sessionMs??86400000;const reconnectMs=options.reconnectMs??30000;
-  let tick=0;let enabled=options.enabled!==false;let persistenceHealthy=true;let bytesOut=0;let messagesIn=0;
+  let tick=0;let enabled=options.enabled!==false&&store.data.control?.online!==false;let chatEnabled=options.chatEnabled!==false&&store.data.control?.chatEnabled!==false;
+  let persistenceHealthy=true;let storageFault=false;let drained=false;let bytesOut=0;let messagesIn=0;
+  store.data.actions??=[];
+  const counters={connections:0,connectionFailures:0,authFailures:0,databaseFailures:0,errors:0,unexpectedDisconnects:0,reconnections:0};
+  let cpu=process.cpuUsage(),cpuAt=performance.now(),cpuPercent=0;
   let simulationMaxMs=0;let lastSimulation=performance.now();
   let authQueue:Promise<void>=Promise.resolve();
   const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
-  const persist=async()=>{try{await store.persist();persistenceHealthy=true;}catch{persistenceHealthy=false;log({event:'persistence_failed'});throw new Error('persistence_unavailable');}};
+  const persist=async()=>{if(drained||storageFault)throw new Error('persistence_unavailable');try{await store.persist();}catch{persistenceHealthy=false;storageFault=true;counters.databaseFailures++;for(const peer of peers)setImmediate(()=>peer.socket.close(1011,'persistence_unavailable'));log({event:'persistence_failed'});throw new Error('persistence_unavailable');}};
+  const metrics=()=>({players:active.size,rooms:rooms.size,bytesOut,messagesIn,simulationMaxMs,rss:process.memoryUsage().rss,heapUsed:process.memoryUsage().heapUsed,tick,cpuOneCorePercent:cpuPercent,uptimeSeconds:process.uptime(),enabled,chatEnabled,ready:enabled&&persistenceHealthy&&!drained,counters:{...counters},database:store.metrics?.()});
+  const permitted=(accountId:string)=>!options.testerIds||options.testerIds.has(accountId);
+  const enforce=()=>{for(const peer of active.values())if(peer.account&&(!permitted(peer.account.id)||restrictions(store.data,peer.account.id).suspended)){if(peer.tokenHash)delete store.data.sessions[peer.tokenHash];peer.socket.close(4004,'access_revoked');}};
   const send=(peer:Peer,message:ServerMessage)=>{
     if(peer.socket.readyState!==WebSocket.OPEN)return;
     if(peer.socket.bufferedAmount>128*1024){peer.socket.close(1013,'slow_client');return;}
@@ -43,7 +55,7 @@ export async function startService(options:Options) {
     const now=Date.now();let bucket=map.get(key);if(!bucket||now-bucket.at>=windowMs){bucket={at:now,count:0};map.set(key,bucket);}return ++bucket.count<=max;
   };
   const broadcast=(room:Room,line:ChatLine)=>{
-    for(const member of room.members.values())if(member.account&&!member.account.blocked.includes(line.playerId)&&!member.account.muted.includes(line.playerId))send(member,line);
+    for(const member of room.members.values())if(member.account&&member.account.preferences?.chatVisible!==false&&!member.account.blocked.includes(line.playerId)&&!member.account.muted.includes(line.playerId))send(member,line);
   };
   const system=(room:Room,text:string)=>broadcast(room,{type:'chat',id:randomUUID(),playerId:'system',name:'World',text,at:Date.now(),system:true});
   const refresh=(room:Room)=>{room.info.count=room.members.size;if(!room.members.size)room.emptyAt=Date.now();};
@@ -68,34 +80,43 @@ export async function startService(options:Options) {
     if(rooms.size>=(options.maxRooms??64))throw new Error('world_capacity');
     const id=randomUUID();const room:Room={info:{id,name:isPrivate?'Private clearing':'Ironwood clearing '+(rooms.size+1),count:0,capacity,owner:peer.account!.characterId,private:isPrivate},code:randomBytes(12).toString('base64url'),members:new Map(),history:[],emptyAt:Date.now()};rooms.set(id,room);return room;
   };
-  const authenticate=async(peer:Peer,message:Extract<ClientMessage,{type:'auth'}>)=>{
-    if(message.protocol!==PROTOCOL)throw new Error('version_mismatch');
-    if(peer.account)throw new Error('already_authenticated');
-    let account:Account|undefined;let oldRoom:string|undefined;
-    if(message.resume){
-      const key=hash(message.resume);const session=store.data.sessions[key];
-      if(!session||session.expires<Date.now())throw new Error('session_expired');
-      account=store.data.accounts[session.accountId];oldRoom=session.roomId;delete store.data.sessions[key];
-    }else if(message.ticket){
-      if(message.ticket.length>2048)throw new Error('invalid_ticket');
-      const [payload,sig,extra]=message.ticket.split('.');
-      if(extra||!payload||!sig)throw new Error('invalid_ticket');
+  const ticketIdentity=(ticket:unknown)=>{
+      if(typeof ticket!=='string'||ticket.length>2048)throw new Error('invalid_ticket');
+      const [payload,sig,extra]=ticket.split('.');if(extra||!payload||!sig)throw new Error('invalid_ticket');
       const expected=createHmac('sha256',options.ticketSecret??options.devPassword!).update(payload).digest();
       const actual=Buffer.from(sig,'base64url');if(actual.length!==expected.length||!timingSafeEqual(actual,expected))throw new Error('invalid_ticket');
       const data=JSON.parse(Buffer.from(payload,'base64url').toString());
-      if(data.aud!=='blackroot-online'||typeof data.sub!=='string'||!data.sub||data.sub.length>160||['__proto__','constructor','prototype'].includes(data.sub)||typeof data.name!=='string'||!/^[a-zA-Z0-9 _-]{1,24}$/.test(data.name)||typeof data.jti!=='string'||data.jti.length>100||data.exp<Date.now()/1000||data.exp>Date.now()/1000+65||!Number.isFinite(data.exp)||Object.hasOwn(store.data.tickets,data.jti))throw new Error('invalid_ticket');
+      if(data.aud!=='blackroot-online'||(options.ticketScope&&data.scope!==options.ticketScope)||typeof data.sub!=='string'||!data.sub||data.sub.length>160||['__proto__','constructor','prototype'].includes(data.sub)||typeof data.name!=='string'||!/^[a-zA-Z0-9 _-]{1,24}$/.test(data.name)||typeof data.jti!=='string'||!/^[0-9a-f-]{36}$/.test(data.jti)||data.exp<Date.now()/1000||data.exp>Date.now()/1000+65||!Number.isFinite(data.exp)||Object.hasOwn(store.data.tickets,data.jti))throw new Error('invalid_ticket');
+      return data as {sub:string;name:string;jti:string;exp:number};
+  };
+  const authenticate=async(peer:Peer,message:Extract<ClientMessage,{type:'auth'}>)=>{
+    if(message.protocol!==PROTOCOL)throw new Error('version_mismatch');
+    if(peer.account)throw new Error('already_authenticated');
+    let account:Account|undefined;let oldRoom:string|undefined;let authorizedUntil=Date.now()+(options.authorizedMs??sessionMs);
+    if(message.resume){
+      const key=hash(message.resume);const session=store.data.sessions[key];
+      if(!session||session.expires<Date.now()||(session.authorizedUntil??session.expires)<Date.now())throw new Error('session_expired');
+      authorizedUntil=session.authorizedUntil??session.expires;
+      account=store.data.accounts[session.accountId];oldRoom=session.roomId;delete store.data.sessions[key];
+    }else if(message.ticket){
+      const data=ticketIdentity(message.ticket);
+      if(!permitted(data.sub))throw new Error('tester_access_denied');
       store.data.tickets[data.jti]=data.exp*1000;
       account=(Object.hasOwn(store.data.accounts,data.sub)?store.data.accounts[data.sub]:undefined)??{id:data.sub,name:data.name,characterId:randomUUID(),muted:[],blocked:[]};
       account.name=data.name;store.data.accounts[data.sub]=account;
     }
     if(!account)throw new Error('authentication_required');
+    if(!permitted(account.id))throw new Error('tester_access_denied');
+    if(restrictions(store.data,account.id).suspended)throw new Error('account_suspended');
+    account.appearance??={model:'gruk'};account.preferences??={chatVisible:true};
     const previous=active.get(account.id);
     if(previous){oldRoom=oldRoom??previous.room?.info.id;leave(previous,false);if(previous.tokenHash)delete store.data.sessions[previous.tokenHash];previous.socket.close(4001,'duplicate_session');}
     for(const [key,session]of Object.entries(store.data.sessions))if(session.accountId===account.id)delete store.data.sessions[key];
-    const token=randomBytes(32).toString('base64url');peer.tokenHash=hash(token);peer.account=account;peer.expires=Date.now()+sessionMs;
-    store.data.sessions[peer.tokenHash]={accountId:account.id,expires:peer.expires};
+    const token=randomBytes(32).toString('base64url');peer.tokenHash=hash(token);peer.account=account;peer.expires=Math.min(Date.now()+sessionMs,authorizedUntil);
+    store.data.sessions[peer.tokenHash]={accountId:account.id,expires:peer.expires,authorizedUntil};
     await persist();if(peer.socket.readyState!==WebSocket.OPEN){delete store.data.sessions[peer.tokenHash];await persist();return;}active.set(account.id,peer);clearTimeout(peer.authTimer);
-    send(peer,{type:'welcome',playerId:account.characterId,name:account.name,resume:token,expires:peer.expires,protocol:PROTOCOL,region:REGION});
+    send(peer,{type:'welcome',playerId:account.characterId,name:account.name,resume:token,expires:peer.expires,protocol:PROTOCOL,region:REGION,preferences:account.preferences});
+    if(message.resume)counters.reconnections++;
     if(oldRoom&&rooms.has(oldRoom)){try{join(peer,rooms.get(oldRoom)!);}catch{error(peer,'reconnect_room_full',true);}}
     log({event:'authenticated',playerId:account.characterId});
   };
@@ -109,7 +130,16 @@ export async function startService(options:Options) {
     if(peer.expires<Date.now()){peer.socket.close(4003,'session_expired');return;}
     if(!persistenceHealthy)throw new Error('persistence_unavailable');
     const account=peer.account;
+    if(!permitted(account.id)||restrictions(store.data,account.id).suspended){peer.socket.close(4004,'access_revoked');return;}
     switch(data.type){
+      case 'renew':{
+        const identity=ticketIdentity(data.ticket);if(identity.sub!==account.id)throw new Error('invalid_ticket');
+        store.data.tickets[identity.jti]=identity.exp*1000;const token=randomBytes(32).toString('base64url');delete store.data.sessions[peer.tokenHash!];peer.tokenHash=hash(token);peer.expires=Date.now()+(options.authorizedMs??sessionMs);
+        store.data.sessions[peer.tokenHash]={accountId:account.id,expires:peer.expires,authorizedUntil:peer.expires,...(peer.room?{roomId:peer.room.info.id}:{})};await persist();send(peer,{type:'renewed',resume:token,expires:peer.expires});break;
+      }
+      case 'preferences':
+        if(typeof data.chatVisible!=='boolean'||Object.keys(data).some(k=>!['type','chatVisible'].includes(k)))throw new Error('invalid_preferences');
+        account.preferences={chatVisible:data.chatVisible};await persist();send(peer,{type:'preferences',preferences:account.preferences});break;
       case 'rooms':
         if(!rate(peer.rates,'rooms',2,1000))throw new Error('rate_limited');
         send(peer,{type:'rooms',rooms:[...rooms.values()].filter(r=>!r.info.private).map(r=>r.info)});break;
@@ -129,6 +159,8 @@ export async function startService(options:Options) {
         if(!Number.isSafeInteger(data.seq)||data.seq<=peer.seq||data.seq>peer.seq+10000||!Number.isFinite(data.x)||!Number.isFinite(data.y)||Math.abs(data.x)>1||Math.abs(data.y)>1||Object.keys(data).some(k=>!['type','seq','x','y'].includes(k)))throw new Error('invalid_input');
         peer.seq=data.seq;peer.x=data.x;peer.y=data.y;peer.lastInput=Date.now();break;
       case 'chat': {
+        if(!chatEnabled)throw new Error('chat_disabled');
+        if(restrictions(store.data,account.id).chat)throw new Error('chat_restricted');
         if(!peer.room)throw new Error('not_in_room');
         if(typeof data.text!=='string'||!data.text.trim()||data.text.length>240||/[\u0000-\u001f\u007f]/.test(data.text))throw new Error('invalid_chat');
         if(Date.now()-peer.lastChat<750||!rate(peer.rates,'chat',10,15000))throw new Error('chat_rate_limited');
@@ -158,9 +190,23 @@ export async function startService(options:Options) {
     }
   };
   const allowed=(req:IncomingMessage)=>req.headers.origin===origin;
+  const admin=adminHandler({store,keys:options.adminKeys??{},persist,metrics,enforce,control:async data=>{
+    if(drained||storageFault)throw new Error('service_restart_required');
+    if(Object.keys(data).some(key=>!['online','chatEnabled','drain'].includes(key))||!Object.keys(data).length)throw new Error('invalid_control');
+    if(data.online!==undefined&&typeof data.online!=='boolean'||data.chatEnabled!==undefined&&typeof data.chatEnabled!=='boolean'||data.drain!==undefined&&data.drain!==true)throw new Error('invalid_control');
+    if(data.online===true&&options.enabled===false||data.chatEnabled===true&&options.chatEnabled===false)throw new Error('online_configuration_disabled');
+    const next={online:typeof data.online==='boolean'?data.online:enabled,chatEnabled:typeof data.chatEnabled==='boolean'?data.chatEnabled:chatEnabled};
+    store.data.control=next;await persist();enabled=data.drain===true?false:next.online;chatEnabled=next.chatEnabled;
+    if(!enabled)for(const peer of peers)peer.socket.close(1012,'online_disabled');
+    log({event:'operator_control',online:enabled,chatEnabled,drain:data.drain===true});
+    if(data.drain===true){drained=true;await store.close();}
+  }});
   const http=createServer(async(req,res)=>{
     const json=(value:unknown,status=200)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(allowed(req)?{'Access-Control-Allow-Origin':origin,'Vary':'Origin'}:{})});res.end(JSON.stringify(value));};
     if(req.url==='/health'&&req.method==='GET'){json({ok:enabled&&persistenceHealthy,protocol:PROTOCOL,players:active.size,rooms:rooms.size},enabled&&persistenceHealthy?200:503);return;}
+    if(req.url==='/live'&&req.method==='GET'){json({ok:true});return;}
+    if(req.url==='/ready'&&req.method==='GET'){const ok=enabled&&persistenceHealthy&&!drained;json({ok,protocol:PROTOCOL},ok?200:503);return;}
+    if(req.url?.startsWith('/admin/')){if(!rate(httpRates,'admin:'+(req.socket.remoteAddress??''),60,60000)){json({error:'rate_limited'},429);return;}await admin(req,res);return;}
     if(!allowed(req)){json({error:'invalid_origin'},403);return;}
     if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, GET, OPTIONS','Vary':'Origin'});res.end();return;}
     if(!enabled){json({error:'online_disabled'},503);return;}
@@ -178,10 +224,11 @@ export async function startService(options:Options) {
   const wss=new WebSocketServer({noServer:true,maxPayload:4096,perMessageDeflate:false});
   http.headersTimeout=5000;http.requestTimeout=10000;
   http.on('upgrade',(req,socket,head)=>{
-    if(!enabled||!persistenceHealthy||req.url!=='/ws'||!allowed(req)||peers.size>=1024||!rate(httpRates,'ws:'+(req.socket.remoteAddress??''),120,60000)){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
+    if(!enabled||!persistenceHealthy||drained||req.url!=='/ws'||!allowed(req)||peers.size>=(options.maxConnections??1024)||!rate(httpRates,'ws:'+(req.socket.remoteAddress??''),120,60000)){counters.connectionFailures++;socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
     wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));
   });
   wss.on('connection',(socket:WebSocket)=>{
+    counters.connections++;
     const peer:Peer={socket,x:0,y:0,seq:0,lastInput:0,lastChat:0,rates:new Map(),alive:true,expires:0};peers.add(peer);
     peer.authTimer=setTimeout(()=>socket.close(4003,'authentication_timeout'),5000);
     let chain=Promise.resolve();let queued=0;
@@ -191,19 +238,22 @@ export async function startService(options:Options) {
       if(++queued>100){socket.close(1008,'message_flood');return;}
       chain=chain.then(()=>message(peer,raw as Buffer)).catch(err=>{
         const code=err instanceof SyntaxError?'invalid_message':err instanceof Error?err.message:'invalid_message';
-        const allowedCodes=/^(invalid_|authentication_|already_|version_|session_|room_|world_|rate_|chat_|not_|invite_|player_|social_|unsupported_|persistence_)/;
+        counters.errors++;if(!peer.account)counters.authFailures++;
+        const allowedCodes=/^(invalid_|authentication_|already_|version_|session_|room_|world_|rate_|chat_|not_|invite_|player_|social_|unsupported_|persistence_|tester_|account_)/;
         error(peer,allowedCodes.test(code)?code:'invalid_message');
         if(code==='persistence_unavailable')socket.close(1011,'persistence_unavailable');
       }).finally(()=>{queued--;});
     });
-    socket.on('pong',()=>{peer.alive=true;});socket.on('error',()=>{});
-    socket.on('close',()=>{
+    socket.on('pong',()=>{peer.alive=true;});socket.on('error',()=>{counters.errors++;});
+    socket.on('close',code=>{
+      if(![1000,1001,4001,4004].includes(code))counters.unexpectedDisconnects++;
       clearTimeout(peer.authTimer);peers.delete(peer);
       if(peer.account&&active.get(peer.account.id)===peer){active.delete(peer.account.id);leave(peer,false);void persist().catch(()=>{});}
     });
   });
   const simulation=setInterval(()=>{
     const start=performance.now();const dt=Math.min(.1,(start-lastSimulation)/1000);lastSimulation=start;tick++;
+    if(!persistenceHealthy||drained)return;
     for(const peer of active.values()){
       if(peer.expires<Date.now()){peer.socket.close(4003,'session_expired');continue;}
       if(!peer.state||!peer.room)continue;
@@ -222,6 +272,7 @@ export async function startService(options:Options) {
     }
   },1000/snapshotHz);
   const maintenance=setInterval(()=>{
+    if(drained||storageFault)return;
     const now=Date.now();for(const [key,expiry]of Object.entries(store.data.tickets))if(expiry<now)delete store.data.tickets[key];
     for(const [key,bucket]of httpRates)if(now-bucket.at>60000)httpRates.delete(key);
     for(const [key,session]of Object.entries(store.data.sessions))if(session.expires<now)delete store.data.sessions[key];
@@ -230,14 +281,20 @@ export async function startService(options:Options) {
     store.data.reports=store.data.reports.filter(r=>r.at>now-30*86400000);
     void persist().catch(()=>{});
   },10000);
+  let probing=false;
+  const monitor=setInterval(async()=>{
+    const now=performance.now(),usage=process.cpuUsage(cpu);cpu=process.cpuUsage();cpuPercent=(usage.user+usage.system)/1000/Math.max(1,now-cpuAt)*100;cpuAt=now;
+    if(probing||drained||storageFault||!store.health)return;probing=true;
+    try{if(!await store.health()){persistenceHealthy=false;storageFault=true;counters.databaseFailures++;for(const peer of peers)peer.socket.close(1011,'persistence_unavailable');log({event:'database_health_failed'});}}finally{probing=false;}
+  },1000);
   await new Promise<void>((resolve,reject)=>{http.once('error',reject);http.listen(options.port??8787,host,resolve);});
   const address=http.address();const port=typeof address==='object'&&address?address.port:0;
   log({event:'listening',host,port,simulationHz,snapshotHz,devAuth:!!options.devPassword});
   return {
-    port,rooms,store,metrics:()=>({players:active.size,rooms:rooms.size,bytesOut,messagesIn,simulationMaxMs,rss:process.memoryUsage().rss,tick}),
+    port,rooms,store,metrics,
     setEnabled(value:boolean){enabled=value;if(!value)for(const peer of peers)peer.socket.close(1012,'online_disabled');},
-    async close(){enabled=false;clearInterval(simulation);clearInterval(snapshots);clearInterval(maintenance);for(const peer of peers){leave(peer,false);peer.socket.close(1012,'server_restart');}
-      let persistenceError:unknown;try{await persist();}catch(error){persistenceError=error;}
+    async close(){enabled=false;clearInterval(simulation);clearInterval(snapshots);clearInterval(maintenance);clearInterval(monitor);for(const peer of peers){leave(peer,false);peer.socket.close(1012,'server_restart');}
+      let persistenceError:unknown;if(!drained)try{await persist();}catch(error){persistenceError=error;}
       await new Promise<void>(resolve=>{wss.close(()=>resolve());setTimeout(()=>{for(const peer of peers)peer.socket.terminate();resolve();},1000).unref();});
       await new Promise<void>(resolve=>http.close(()=>resolve()));await store.close();if(persistenceError)throw persistenceError;}
   };
