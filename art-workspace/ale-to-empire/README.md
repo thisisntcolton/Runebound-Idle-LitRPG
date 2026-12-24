@@ -7,7 +7,7 @@ The original G6-ART-001 starter pack documentation and source art remain in [doc
 | Pack | Content | Status |
 | --- | --- | --- |
 | [G6-ART-002](G6-ART-002-merchant/) | Merchant idle, walk, pour, serve; all four directions, 64 frames; recommended and legacy-compatible atlas | Art prepared; in-game validation pending |
-| G6-ART-003 | Customer archetypes and animation library | Proposed |
+| [G6-ART-003](G6-ART-003-customers/) | Seven customers; four directional idle, walk, order, receive, drink, pay clips; 280 frames | Art prepared; in-game validation pending |
 | G6-ART-004 | Beer Stand and Tiki Bar environments | Proposed |
 | G6-ART-005 | Drinks, ingredients, food, inventory icons | Proposed |
 | G6-ART-006 | Modular buildings and interior components | Proposed |
