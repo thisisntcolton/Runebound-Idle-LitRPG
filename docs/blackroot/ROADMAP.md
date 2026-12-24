@@ -5,6 +5,7 @@
 1. Validate the [v0.16 defense loop](BLOOD-AND-BORDERS.md) on installed iOS and Android, including assignments, combat, retreat, warning readability and rotation.
 2. Play a natural multi-day campaign; tune provisional hostility and raid pacing, and profile repeated path failures during a long rendered session.
 3. Commission directional resident and defense sheets and the alarm in the [village art manifest](VILLAGE-ART-MANIFEST.md). Preserve existing civilian crop, delivery and rest requirements.
+4. Commission the missing action, idle and north/south art in the order listed in [LIVING-TRIBE.md](LIVING-TRIBE.md).
 
 ## Archived roadmap
 
