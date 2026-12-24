@@ -1,0 +1,7515 @@
+{
+  "pack": "BR-ART-005-creatures",
+  "heading": "Wilderness locomotion — first-pass coverage",
+  "sourceMainRef": "4c42e59f3c2c97dffc8be2adc381e92a919c0da6",
+  "scope": "Art-only production candidate, no runtime edits",
+  "status": "generated",
+  "reviewState": "geometry validated; owner and gameplay QA pending",
+  "notes": "Every distinct current regular creature ID plus legacy Rabbit. Wolf and goblin scout have independent 4-way walk cycles; others have an authored west/front-left cycle plus mirrored east. Three legacy boss candidates are also here because their source shares the Mossback Troll sheet. All official attack/hurt/death/idle rows and most south/north rows still require production. No stand-in for a missing final gameplay texture.",
+  "sourceGroups": [
+    {
+      "key": "goblin-walk",
+      "master": "source-art/goblin-walk.png",
+      "originalDimensions": [
+        1247,
+        1261
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "wildlife-a",
+      "master": "source-art/wildlife-a.png",
+      "originalDimensions": [
+        1312,
+        1199
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "wildlife-b",
+      "master": "source-art/wildlife-b.png",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "wildlife-c",
+      "master": "source-art/wildlife-c.png",
+      "originalDimensions": [
+        1263,
+        1246
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "wildlife-d",
+      "master": "source-art/wildlife-d.png",
+      "originalDimensions": [
+        1261,
+        1247
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "wildlife-e",
+      "master": "source-art/wildlife-e.png",
+      "originalDimensions": [
+        1247,
+        1261
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "wildlife-f",
+      "master": "source-art/wildlife-f.png",
+      "originalDimensions": [
+        1261,
+        1247
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "wildlife-g",
+      "master": "source-art/wildlife-g.png",
+      "originalDimensions": [
+        1230,
+        1278
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "wolf-walk",
+      "master": "source-art/wolf-walk.png",
+      "originalDimensions": [
+        1380,
+        1140
+      ],
+      "edgeWarnings": []
+    }
+  ],
+  "clipCount": 30,
+  "authoredFrames": 144,
+  "exportedFrames": 256,
+  "clips": [
+    {
+      "actor": "goblin-scout",
+      "action": "walk",
+      "file": "runtime/goblin-scout-walk.png",
+      "sourceMaster": "source-art/goblin-walk.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/goblin-scout-motion.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 10,
+      "loop": true,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1247,
+        1261
+      ],
+      "sourceCrops": [
+        {
+          "x": 127,
+          "y": 90,
+          "w": 150,
+          "h": 160,
+          "n": 14299,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 413,
+          "y": 90,
+          "w": 143,
+          "h": 155,
+          "n": 13067,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 691,
+          "y": 93,
+          "w": 151,
+          "h": 157,
+          "n": 14042,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 984,
+          "y": 87,
+          "w": 139,
+          "h": 158,
+          "n": 12846,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 123,
+          "y": 385,
+          "w": 134,
+          "h": 154,
+          "n": 12728,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 411,
+          "y": 377,
+          "w": 120,
+          "h": 157,
+          "n": 11376,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 688,
+          "y": 381,
+          "w": 140,
+          "h": 159,
+          "n": 13322,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 980,
+          "y": 381,
+          "w": 120,
+          "h": 153,
+          "n": 11234,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 139,
+          "y": 673,
+          "w": 132,
+          "h": 149,
+          "n": 11884,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 430,
+          "y": 663,
+          "w": 115,
+          "h": 159,
+          "n": 10908,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 697,
+          "y": 668,
+          "w": 140,
+          "h": 152,
+          "n": 12436,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 999,
+          "y": 666,
+          "w": 117,
+          "h": 153,
+          "n": 10709,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 132,
+          "y": 954,
+          "w": 134,
+          "h": 148,
+          "n": 12056,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 420,
+          "y": 946,
+          "w": 126,
+          "h": 156,
+          "n": 11929,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 702,
+          "y": 954,
+          "w": 130,
+          "h": 148,
+          "n": 11809,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 985,
+          "y": 949,
+          "w": 131,
+          "h": 147,
+          "n": 11188,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 25,
+          "h": 27,
+          "n": 403
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 24,
+          "h": 26,
+          "n": 358
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 25,
+          "h": 26,
+          "n": 393
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 364
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 23,
+          "h": 26,
+          "n": 369
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 20,
+          "h": 26,
+          "n": 310
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 24,
+          "h": 27,
+          "n": 385
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 20,
+          "h": 26,
+          "n": 320
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 22,
+          "h": 25,
+          "n": 333
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 19,
+          "h": 27,
+          "n": 309
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 24,
+          "h": 26,
+          "n": 356
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 20,
+          "h": 26,
+          "n": 311
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 23,
+          "h": 25,
+          "n": 348
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 21,
+          "h": 26,
+          "n": 325
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 22,
+          "h": 25,
+          "n": 338
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 22,
+          "h": 25,
+          "n": 311
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "3c2b3e03d96237ac97a78a552103def9e980868e76f6a939369f1f12b987d0ee",
+      "frameDurationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Goblin Scout",
+      "registryId": "wilds.creature.goblin-scout",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 64,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 9,
+              "x": 32,
+              "y": 64,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 10,
+              "x": 64,
+              "y": 64,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 11,
+              "x": 96,
+              "y": 64,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 96,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 13,
+              "x": 32,
+              "y": 96,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 14,
+              "x": 64,
+              "y": 96,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 15,
+              "x": 96,
+              "y": 96,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "All four direction rows independently generated.",
+      "gameVerified": false
+    },
+    {
+      "actor": "rabbit",
+      "action": "walk",
+      "file": "runtime/rabbit-walk.png",
+      "sourceMaster": "source-art/wildlife-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/rabbit.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "sourceCrops": [
+        {
+          "x": 98,
+          "y": 84,
+          "w": 156,
+          "h": 172,
+          "n": 15440,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 423,
+          "y": 65,
+          "w": 149,
+          "h": 191,
+          "n": 14366,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 729,
+          "y": 42,
+          "w": 184,
+          "h": 187,
+          "n": 15203,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1039,
+          "y": 74,
+          "w": 170,
+          "h": 184,
+          "n": 16614,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 22,
+          "h": 24,
+          "n": 303
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 21,
+          "h": 27,
+          "n": 287
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "w": 26,
+          "h": 26,
+          "n": 297
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 24,
+          "h": 26,
+          "n": 325
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "w": 22,
+          "h": 24,
+          "n": 303
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 21,
+          "h": 27,
+          "n": 287
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "w": 26,
+          "h": 26,
+          "n": 297
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 24,
+          "h": 26,
+          "n": 325
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "1e43c4985a313835d077bf23ffe24f0bad11bbec533a208fca63978c4ac201ea",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Rabbit",
+      "registryId": null,
+      "legacyEncounter": "Rabbit",
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "wild-boar",
+      "action": "walk",
+      "file": "runtime/wild-boar-walk.png",
+      "sourceMaster": "source-art/wildlife-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/wild-boar.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "sourceCrops": [
+        {
+          "x": 56,
+          "y": 357,
+          "w": 234,
+          "h": 193,
+          "n": 29153,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 378,
+          "y": 353,
+          "w": 237,
+          "h": 190,
+          "n": 28411,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 693,
+          "y": 348,
+          "w": 240,
+          "h": 202,
+          "n": 29223,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1012,
+          "y": 357,
+          "w": 244,
+          "h": 193,
+          "n": 29125,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 27,
+          "h": 22,
+          "n": 386
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 27,
+          "h": 22,
+          "n": 375
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 28,
+          "h": 23,
+          "n": 390
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 381
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 27,
+          "h": 22,
+          "n": 386
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 27,
+          "h": 22,
+          "n": 375
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 28,
+          "h": 23,
+          "n": 390
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 381
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "6643aad042a7649b75c8edb59e4e6ac9a42e0ccd3ad829a8477578dac410492e",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Wild Boar",
+      "registryId": "wilds.creature.wild-boar",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "meadow-deer",
+      "action": "walk",
+      "file": "runtime/meadow-deer-walk.png",
+      "sourceMaster": "source-art/wildlife-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/deer.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "sourceCrops": [
+        {
+          "x": 66,
+          "y": 622,
+          "w": 208,
+          "h": 242,
+          "n": 22994,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 382,
+          "y": 623,
+          "w": 204,
+          "h": 238,
+          "n": 21149,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 697,
+          "y": 626,
+          "w": 234,
+          "h": 238,
+          "n": 22103,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1019,
+          "y": 629,
+          "w": 229,
+          "h": 235,
+          "n": 21945,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 286
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 275
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 26,
+          "h": 27,
+          "n": 273
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 26,
+          "h": 26,
+          "n": 283
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 286
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 275
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 26,
+          "h": 27,
+          "n": 273
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 26,
+          "h": 26,
+          "n": 283
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "6f4778ae3af9d46afd751b212ae18a48529470a43799c257f0d74ebf0d42250d",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Meadow Deer",
+      "registryId": "wilds.creature.meadow-deer",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "red-fox",
+      "action": "walk",
+      "file": "runtime/red-fox-walk.png",
+      "sourceMaster": "source-art/wildlife-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/red-fox.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "sourceCrops": [
+        {
+          "x": 56,
+          "y": 990,
+          "w": 236,
+          "h": 147,
+          "n": 20269,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 371,
+          "y": 983,
+          "w": 250,
+          "h": 150,
+          "n": 20349,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 686,
+          "y": 991,
+          "w": 251,
+          "h": 149,
+          "n": 20522,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1008,
+          "y": 993,
+          "w": 248,
+          "h": 147,
+          "n": 20104,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 3,
+          "y": 15,
+          "w": 26,
+          "h": 16,
+          "n": 239
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "w": 28,
+          "h": 17,
+          "n": 261
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "w": 28,
+          "h": 17,
+          "n": 261
+        },
+        {
+          "x": 2,
+          "y": 15,
+          "w": 28,
+          "h": 16,
+          "n": 245
+        },
+        {
+          "x": 3,
+          "y": 15,
+          "w": 26,
+          "h": 16,
+          "n": 239
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "w": 28,
+          "h": 17,
+          "n": 261
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "w": 28,
+          "h": 17,
+          "n": 261
+        },
+        {
+          "x": 2,
+          "y": 15,
+          "w": 28,
+          "h": 16,
+          "n": 245
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "3b304ba0b7309479878ead0c9ba019e01e7121e286ccfec9aeba01b0cc8768fc",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Red Fox",
+      "registryId": "wilds.creature.red-fox",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "giant-rat",
+      "action": "locomotion",
+      "file": "runtime/giant-rat-locomotion.png",
+      "sourceMaster": "source-art/wildlife-b.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/giant-rat.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 10,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceCrops": [
+        {
+          "x": 40,
+          "y": 90,
+          "w": 246,
+          "h": 165,
+          "n": 22231,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 356,
+          "y": 90,
+          "w": 245,
+          "h": 159,
+          "n": 20852,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 666,
+          "y": 86,
+          "w": 244,
+          "h": 163,
+          "n": 21661,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 983,
+          "y": 86,
+          "w": 242,
+          "h": 175,
+          "n": 21188,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 12,
+          "w": 28,
+          "h": 19,
+          "n": 291
+        },
+        {
+          "x": 2,
+          "y": 13,
+          "w": 28,
+          "h": 18,
+          "n": 269
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "w": 28,
+          "h": 19,
+          "n": 292
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "w": 28,
+          "h": 20,
+          "n": 281
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "w": 28,
+          "h": 19,
+          "n": 291
+        },
+        {
+          "x": 2,
+          "y": 13,
+          "w": 28,
+          "h": 18,
+          "n": 269
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "w": 28,
+          "h": 19,
+          "n": 292
+        },
+        {
+          "x": 2,
+          "y": 11,
+          "w": 28,
+          "h": 20,
+          "n": 281
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "ddfd67649035483f9031c2f32769cf4d640d1ea2b877fe7fbbb0a19b98cf3c6a",
+      "frameDurationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Giant Rat",
+      "registryId": "wilds.creature.giant-rat",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "cave-spider",
+      "action": "locomotion",
+      "file": "runtime/cave-spider-locomotion.png",
+      "sourceMaster": "source-art/wildlife-b.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/cave-spider.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 10,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceCrops": [
+        {
+          "x": 34,
+          "y": 388,
+          "w": 241,
+          "h": 191,
+          "n": 25429,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 351,
+          "y": 383,
+          "w": 242,
+          "h": 196,
+          "n": 23186,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 657,
+          "y": 383,
+          "w": 245,
+          "h": 195,
+          "n": 24561,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 978,
+          "y": 379,
+          "w": 241,
+          "h": 200,
+          "n": 23049,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 344
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 301
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 317
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 28,
+          "h": 23,
+          "n": 306
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 344
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 301
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 317
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 28,
+          "h": 23,
+          "n": 306
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "30c416c46d45b354160b8b3009f0b1bd4fbce6ba67e7dd4276d0a4f27e6e7a96",
+      "frameDurationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Cave Spider",
+      "registryId": "wilds.creature.cave-spider",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "forest-slime",
+      "action": "locomotion",
+      "file": "runtime/forest-slime-locomotion.png",
+      "sourceMaster": "source-art/wildlife-b.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/forest-slime.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 7,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceCrops": [
+        {
+          "x": 60,
+          "y": 726,
+          "w": 200,
+          "h": 134,
+          "n": 19657,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 352,
+          "y": 760,
+          "w": 244,
+          "h": 105,
+          "n": 18138,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 686,
+          "y": 719,
+          "w": 216,
+          "h": 141,
+          "n": 21263,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 997,
+          "y": 719,
+          "w": 202,
+          "h": 146,
+          "n": 21051,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 16,
+          "w": 23,
+          "h": 15,
+          "n": 252
+        },
+        {
+          "x": 2,
+          "y": 19,
+          "w": 28,
+          "h": 12,
+          "n": 243
+        },
+        {
+          "x": 3,
+          "y": 15,
+          "w": 25,
+          "h": 16,
+          "n": 278
+        },
+        {
+          "x": 4,
+          "y": 14,
+          "w": 23,
+          "h": 17,
+          "n": 278
+        },
+        {
+          "x": 5,
+          "y": 16,
+          "w": 23,
+          "h": 15,
+          "n": 252
+        },
+        {
+          "x": 2,
+          "y": 19,
+          "w": 28,
+          "h": 12,
+          "n": 243
+        },
+        {
+          "x": 4,
+          "y": 15,
+          "w": 25,
+          "h": 16,
+          "n": 278
+        },
+        {
+          "x": 5,
+          "y": 14,
+          "w": 23,
+          "h": 17,
+          "n": 278
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "6053fd13b52df16e98a8dd80977026d6e75b06861ecb179a9b9dbcfc0d0fc394",
+      "frameDurationsMs": [
+        143,
+        143,
+        143,
+        143
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Forest Slime",
+      "registryId": "wilds.creature.forest-slime",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "giant-hornet",
+      "action": "locomotion",
+      "file": "runtime/giant-hornet-locomotion.png",
+      "sourceMaster": "source-art/wildlife-b.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/giant-hornet.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 12,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceCrops": [
+        {
+          "x": 39,
+          "y": 967,
+          "w": 236,
+          "h": 243,
+          "n": 27942,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 351,
+          "y": 1001,
+          "w": 241,
+          "h": 193,
+          "n": 22755,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 656,
+          "y": 1035,
+          "w": 246,
+          "h": 162,
+          "n": 18506,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 979,
+          "y": 992,
+          "w": 238,
+          "h": 205,
+          "n": 23938,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 26,
+          "h": 27,
+          "n": 349
+        },
+        {
+          "x": 2,
+          "y": 8,
+          "w": 27,
+          "h": 21,
+          "n": 282
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "w": 27,
+          "h": 18,
+          "n": 229
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 26,
+          "h": 23,
+          "n": 289
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 26,
+          "h": 27,
+          "n": 349
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "w": 27,
+          "h": 21,
+          "n": 282
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "w": 27,
+          "h": 18,
+          "n": 229
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 26,
+          "h": 23,
+          "n": 289
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "f4f14e71b40b0a61011830c332a20a281c876e2d7bb61b30f192d967fba1944d",
+      "frameDurationsMs": [
+        83,
+        83,
+        83,
+        83
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Giant Hornet",
+      "registryId": "wilds.creature.giant-hornet",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "young-treant",
+      "action": "walk",
+      "file": "runtime/young-treant-walk.png",
+      "sourceMaster": "source-art/wildlife-c.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/young-treant.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 7,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1263,
+        1246
+      ],
+      "sourceCrops": [
+        {
+          "x": 63,
+          "y": 58,
+          "w": 180,
+          "h": 203,
+          "n": 24697,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 379,
+          "y": 48,
+          "w": 187,
+          "h": 213,
+          "n": 23579,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 697,
+          "y": 53,
+          "w": 189,
+          "h": 216,
+          "n": 22783,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1013,
+          "y": 43,
+          "w": 183,
+          "h": 218,
+          "n": 22345,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 22,
+          "h": 25,
+          "n": 379
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 23,
+          "h": 26,
+          "n": 358
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 345
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 350
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 22,
+          "h": 25,
+          "n": 379
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 23,
+          "h": 26,
+          "n": 358
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 345
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 350
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "1e6f5e200e40bbff8c10dcca099723aece1bb21502c8631af137447787b0e00c",
+      "frameDurationsMs": [
+        143,
+        143,
+        143,
+        143
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Young Treant",
+      "registryId": "wilds.creature.young-treant",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "restless-skeleton",
+      "action": "walk",
+      "file": "runtime/restless-skeleton-walk.png",
+      "sourceMaster": "source-art/wildlife-c.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/restless-skeleton.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1263,
+        1246
+      ],
+      "sourceCrops": [
+        {
+          "x": 62,
+          "y": 362,
+          "w": 191,
+          "h": 211,
+          "n": 20793,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 390,
+          "y": 352,
+          "w": 178,
+          "h": 208,
+          "n": 19469,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 692,
+          "y": 359,
+          "w": 187,
+          "h": 209,
+          "n": 20158,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1035,
+          "y": 352,
+          "w": 158,
+          "h": 208,
+          "n": 17863,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 24,
+          "h": 27,
+          "n": 334
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 323
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 24,
+          "h": 27,
+          "n": 334
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 20,
+          "h": 27,
+          "n": 293
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 24,
+          "h": 27,
+          "n": 334
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 323
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 24,
+          "h": 27,
+          "n": 334
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 20,
+          "h": 27,
+          "n": 293
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "90676e4288c830b46b88e2e8a053f304ac2e42dec776840ae9c56df6c7550157",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Restless Skeleton",
+      "registryId": "wilds.creature.restless-skeleton",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "goblin-warrior",
+      "action": "walk",
+      "file": "runtime/goblin-warrior-walk.png",
+      "sourceMaster": "source-art/wildlife-c.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1263,
+        1246
+      ],
+      "sourceCrops": [
+        {
+          "x": 62,
+          "y": 683,
+          "w": 175,
+          "h": 188,
+          "n": 18499,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 390,
+          "y": 664,
+          "w": 166,
+          "h": 199,
+          "n": 17129,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 697,
+          "y": 672,
+          "w": 177,
+          "h": 199,
+          "n": 19248,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1027,
+          "y": 660,
+          "w": 166,
+          "h": 198,
+          "n": 17346,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 24,
+          "h": 26,
+          "n": 346
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 319
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 24,
+          "h": 27,
+          "n": 349
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 323
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 24,
+          "h": 26,
+          "n": 346
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 319
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 24,
+          "h": 27,
+          "n": 349
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 323
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "15dfc5a93d71709c0377e77f30326ab89f9bdb8092f116d034868c8f8357ad03",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Goblin Warrior",
+      "registryId": "wilds.creature.goblin-warrior",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "dire-wolf",
+      "action": "walk",
+      "file": "runtime/dire-wolf-walk.png",
+      "sourceMaster": "source-art/wildlife-c.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1263,
+        1246
+      ],
+      "sourceCrops": [
+        {
+          "x": 43,
+          "y": 988,
+          "w": 237,
+          "h": 189,
+          "n": 25290,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 368,
+          "y": 984,
+          "w": 223,
+          "h": 186,
+          "n": 23967,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 673,
+          "y": 992,
+          "w": 238,
+          "h": 181,
+          "n": 25105,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1001,
+          "y": 979,
+          "w": 235,
+          "h": 178,
+          "n": 24571,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 15,
+          "w": 60,
+          "h": 48,
+          "n": 1623
+        },
+        {
+          "x": 4,
+          "y": 16,
+          "w": 56,
+          "h": 47,
+          "n": 1507
+        },
+        {
+          "x": 2,
+          "y": 17,
+          "w": 60,
+          "h": 46,
+          "n": 1608
+        },
+        {
+          "x": 2,
+          "y": 18,
+          "w": 59,
+          "h": 45,
+          "n": 1553
+        },
+        {
+          "x": 2,
+          "y": 15,
+          "w": 60,
+          "h": 48,
+          "n": 1623
+        },
+        {
+          "x": 4,
+          "y": 16,
+          "w": 56,
+          "h": 47,
+          "n": 1507
+        },
+        {
+          "x": 2,
+          "y": 17,
+          "w": 60,
+          "h": 46,
+          "n": 1608
+        },
+        {
+          "x": 3,
+          "y": 18,
+          "w": 59,
+          "h": 45,
+          "n": 1553
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "37034865def66541d980b796ab3a50b71cabdf149d68a597e82c2ee7b31674e6",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Dire Wolf",
+      "registryId": "wilds.creature.dire-wolf",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "venomfang-snake",
+      "action": "locomotion",
+      "file": "runtime/venomfang-snake-locomotion.png",
+      "sourceMaster": "source-art/wildlife-d.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 48,
+          "y": 95,
+          "w": 234,
+          "h": 153,
+          "n": 16897,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 353,
+          "y": 92,
+          "w": 223,
+          "h": 156,
+          "n": 17556,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 653,
+          "y": 90,
+          "w": 248,
+          "h": 154,
+          "n": 18293,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 955,
+          "y": 79,
+          "w": 260,
+          "h": 153,
+          "n": 18046,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 3,
+          "y": 15,
+          "w": 25,
+          "h": 16,
+          "n": 190
+        },
+        {
+          "x": 4,
+          "y": 14,
+          "w": 24,
+          "h": 17,
+          "n": 206
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "w": 27,
+          "h": 17,
+          "n": 219
+        },
+        {
+          "x": 2,
+          "y": 15,
+          "w": 28,
+          "h": 16,
+          "n": 201
+        },
+        {
+          "x": 4,
+          "y": 15,
+          "w": 25,
+          "h": 16,
+          "n": 190
+        },
+        {
+          "x": 4,
+          "y": 14,
+          "w": 24,
+          "h": 17,
+          "n": 206
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "w": 27,
+          "h": 17,
+          "n": 219
+        },
+        {
+          "x": 2,
+          "y": 15,
+          "w": 28,
+          "h": 16,
+          "n": 201
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "1dceb6c01586f8c22dce74c09849ba7b5ac41e54d1033b13b644e13725628e7e",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Venomfang Snake",
+      "registryId": "wilds.creature.venomfang-snake",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "giant-forest-spider",
+      "action": "locomotion",
+      "file": "runtime/giant-forest-spider-locomotion.png",
+      "sourceMaster": "source-art/wildlife-d.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 31,
+          "y": 346,
+          "w": 256,
+          "h": 209,
+          "n": 28351,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 335,
+          "y": 342,
+          "w": 267,
+          "h": 213,
+          "n": 29035,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 657,
+          "y": 339,
+          "w": 256,
+          "h": 208,
+          "n": 28590,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 962,
+          "y": 340,
+          "w": 268,
+          "h": 214,
+          "n": 29295,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 27,
+          "h": 21,
+          "n": 314
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 311
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 27,
+          "h": 22,
+          "n": 317
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 313
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 27,
+          "h": 21,
+          "n": 314
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 311
+        },
+        {
+          "x": 3,
+          "y": 9,
+          "w": 27,
+          "h": 22,
+          "n": 317
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 28,
+          "h": 22,
+          "n": 313
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "8ff2bc7a019e5526a6a5a89d5dd3beed90d15a18d035f5593ed891d1984c4f9f",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Giant Forest Spider",
+      "registryId": "wilds.creature.giant-forest-spider",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "black-bear",
+      "action": "locomotion",
+      "file": "runtime/black-bear-locomotion.png",
+      "sourceMaster": "source-art/wildlife-d.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 35,
+          "y": 628,
+          "w": 259,
+          "h": 203,
+          "n": 36267,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 350,
+          "y": 626,
+          "w": 249,
+          "h": 203,
+          "n": 33709,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 659,
+          "y": 620,
+          "w": 259,
+          "h": 197,
+          "n": 35326,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 973,
+          "y": 626,
+          "w": 255,
+          "h": 200,
+          "n": 33290,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 16,
+          "w": 60,
+          "h": 47,
+          "n": 1944
+        },
+        {
+          "x": 3,
+          "y": 16,
+          "w": 58,
+          "h": 47,
+          "n": 1814
+        },
+        {
+          "x": 2,
+          "y": 17,
+          "w": 60,
+          "h": 46,
+          "n": 1916
+        },
+        {
+          "x": 2,
+          "y": 17,
+          "w": 59,
+          "h": 46,
+          "n": 1764
+        },
+        {
+          "x": 2,
+          "y": 16,
+          "w": 60,
+          "h": 47,
+          "n": 1944
+        },
+        {
+          "x": 3,
+          "y": 16,
+          "w": 58,
+          "h": 47,
+          "n": 1814
+        },
+        {
+          "x": 2,
+          "y": 17,
+          "w": 60,
+          "h": 46,
+          "n": 1916
+        },
+        {
+          "x": 3,
+          "y": 17,
+          "w": 59,
+          "h": 46,
+          "n": 1764
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "5550f3a094faf0f62405d3c362fc78f0243b4e9f66db1e7f1a7fb7f8d3adffca",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Black Bear",
+      "registryId": "wilds.creature.black-bear",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "corrupted-treant",
+      "action": "locomotion",
+      "file": "runtime/corrupted-treant-locomotion.png",
+      "sourceMaster": "source-art/wildlife-d.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "fps": 7,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 31,
+          "y": 882,
+          "w": 275,
+          "h": 303,
+          "n": 46047,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 355,
+          "y": 885,
+          "w": 258,
+          "h": 302,
+          "n": 41261,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 664,
+          "y": 886,
+          "w": 236,
+          "h": 304,
+          "n": 38843,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 959,
+          "y": 889,
+          "w": 250,
+          "h": 304,
+          "n": 40553,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 5,
+          "y": 4,
+          "w": 53,
+          "h": 59,
+          "n": 1724
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 50,
+          "h": 58,
+          "n": 1566
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 46,
+          "h": 59,
+          "n": 1463
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 49,
+          "h": 59,
+          "n": 1541
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 53,
+          "h": 59,
+          "n": 1724
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 50,
+          "h": 58,
+          "n": 1566
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 46,
+          "h": 59,
+          "n": 1463
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 49,
+          "h": 59,
+          "n": 1541
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "303efd386c76ce0092c3138c4a7d478ea1c7d61f373a99bbe41f6e29aab014f9",
+      "frameDurationsMs": [
+        143,
+        143,
+        143,
+        143
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Corrupted Treant",
+      "registryId": "wilds.creature.corrupted-treant",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "goblin-berserker",
+      "action": "walk",
+      "file": "runtime/goblin-berserker-walk.png",
+      "sourceMaster": "source-art/wildlife-e.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1247,
+        1261
+      ],
+      "sourceCrops": [
+        {
+          "x": 66,
+          "y": 97,
+          "w": 219,
+          "h": 191,
+          "n": 25723,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 357,
+          "y": 93,
+          "w": 221,
+          "h": 193,
+          "n": 24650,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 642,
+          "y": 88,
+          "w": 219,
+          "h": 199,
+          "n": 24710,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 938,
+          "y": 84,
+          "w": 229,
+          "h": 203,
+          "n": 25662,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 27,
+          "h": 23,
+          "n": 382
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "w": 27,
+          "h": 24,
+          "n": 381
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "w": 27,
+          "h": 24,
+          "n": 367
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 28,
+          "h": 25,
+          "n": 390
+        },
+        {
+          "x": 3,
+          "y": 8,
+          "w": 27,
+          "h": 23,
+          "n": 382
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 27,
+          "h": 24,
+          "n": 381
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 27,
+          "h": 24,
+          "n": 367
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 28,
+          "h": 25,
+          "n": 390
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "f7d94a70092e220cd14c160163b0094ddf40ed1c25c26b823983c12707e432e8",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Goblin Berserker",
+      "registryId": "wilds.creature.goblin-berserker",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "goblin-scavenger",
+      "action": "walk",
+      "file": "runtime/goblin-scavenger-walk.png",
+      "sourceMaster": "source-art/wildlife-e.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1247,
+        1261
+      ],
+      "sourceCrops": [
+        {
+          "x": 94,
+          "y": 387,
+          "w": 186,
+          "h": 187,
+          "n": 23113,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 388,
+          "y": 383,
+          "w": 178,
+          "h": 191,
+          "n": 20837,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 674,
+          "y": 387,
+          "w": 184,
+          "h": 188,
+          "n": 21462,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 973,
+          "y": 384,
+          "w": 189,
+          "h": 191,
+          "n": 22176,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 26,
+          "h": 26,
+          "n": 449
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 25,
+          "h": 27,
+          "n": 411
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 26,
+          "h": 27,
+          "n": 432
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "w": 27,
+          "h": 27,
+          "n": 444
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 26,
+          "h": 26,
+          "n": 449
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 25,
+          "h": 27,
+          "n": 411
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 26,
+          "h": 27,
+          "n": 432
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 27,
+          "h": 27,
+          "n": 444
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "4d044dcefb24453bcbbdd8e3fa2a7a986b297e9a24c8d260f291e7b536c4433a",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Goblin Scavenger",
+      "registryId": "wilds.creature.goblin-scavenger",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "goblin-archer",
+      "action": "walk",
+      "file": "runtime/goblin-archer-walk.png",
+      "sourceMaster": "source-art/wildlife-e.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1247,
+        1261
+      ],
+      "sourceCrops": [
+        {
+          "x": 87,
+          "y": 678,
+          "w": 172,
+          "h": 201,
+          "n": 17568,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 390,
+          "y": 679,
+          "w": 155,
+          "h": 199,
+          "n": 15339,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 680,
+          "y": 674,
+          "w": 170,
+          "h": 204,
+          "n": 16289,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 974,
+          "y": 675,
+          "w": 164,
+          "h": 204,
+          "n": 16167,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 313
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 21,
+          "h": 26,
+          "n": 271
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 22,
+          "h": 27,
+          "n": 290
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 22,
+          "h": 27,
+          "n": 287
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 23,
+          "h": 27,
+          "n": 313
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 21,
+          "h": 26,
+          "n": 271
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 22,
+          "h": 27,
+          "n": 290
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 22,
+          "h": 27,
+          "n": 287
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "66af3792fd8cf81a78e987896b5e83041601f18b0ddcd9fce2e67c7ab5e221e5",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Goblin Archer",
+      "registryId": "wilds.creature.goblin-archer",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "grave-ghoul",
+      "action": "walk",
+      "file": "runtime/grave-ghoul-walk.png",
+      "sourceMaster": "source-art/wildlife-e.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1247,
+        1261
+      ],
+      "sourceCrops": [
+        {
+          "x": 81,
+          "y": 981,
+          "w": 194,
+          "h": 201,
+          "n": 19416,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 402,
+          "y": 974,
+          "w": 160,
+          "h": 206,
+          "n": 17115,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 658,
+          "y": 974,
+          "w": 198,
+          "h": 210,
+          "n": 19031,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 990,
+          "y": 974,
+          "w": 173,
+          "h": 205,
+          "n": 17167,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 25,
+          "h": 26,
+          "n": 322
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 21,
+          "h": 26,
+          "n": 288
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 25,
+          "h": 27,
+          "n": 304
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 22,
+          "h": 26,
+          "n": 275
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 25,
+          "h": 26,
+          "n": 322
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 21,
+          "h": 26,
+          "n": 288
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 25,
+          "h": 27,
+          "n": 304
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 22,
+          "h": 26,
+          "n": 275
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "d99f79cb0be82a68e2158c2f6233512fe52105d41fe79f91ce103c24e2e89671",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Grave Ghoul",
+      "registryId": "wilds.creature.grave-ghoul",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "bandit-cutthroat",
+      "action": "walk",
+      "file": "runtime/bandit-cutthroat-walk.png",
+      "sourceMaster": "source-art/wildlife-f.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 63,
+          "y": 54,
+          "w": 212,
+          "h": 237,
+          "n": 29325,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 379,
+          "y": 48,
+          "w": 192,
+          "h": 243,
+          "n": 25246,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 677,
+          "y": 60,
+          "w": 209,
+          "h": 231,
+          "n": 28150,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1012,
+          "y": 45,
+          "w": 186,
+          "h": 246,
+          "n": 26458,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 23,
+          "h": 26,
+          "n": 344
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 21,
+          "h": 27,
+          "n": 304
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 23,
+          "h": 25,
+          "n": 340
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 20,
+          "h": 27,
+          "n": 312
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 23,
+          "h": 26,
+          "n": 344
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 21,
+          "h": 27,
+          "n": 304
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 23,
+          "h": 25,
+          "n": 340
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 20,
+          "h": 27,
+          "n": 312
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "b33f84b45a65836b0aaefdf45c5b79b5b3ea1c986de4b5afbb271de2baf99b5e",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Bandit Cutthroat",
+      "registryId": "wilds.creature.bandit-cutthroat",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "bandit-enforcer",
+      "action": "walk",
+      "file": "runtime/bandit-enforcer-walk.png",
+      "sourceMaster": "source-art/wildlife-f.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 28,
+          "y": 349,
+          "w": 269,
+          "h": 265,
+          "n": 42804,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 341,
+          "y": 338,
+          "w": 255,
+          "h": 280,
+          "n": 39239,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 643,
+          "y": 350,
+          "w": 271,
+          "h": 264,
+          "n": 43319,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 962,
+          "y": 338,
+          "w": 261,
+          "h": 276,
+          "n": 40802,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 3,
+          "y": 5,
+          "w": 26,
+          "h": 26,
+          "n": 408
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 25,
+          "h": 27,
+          "n": 374
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 26,
+          "h": 25,
+          "n": 395
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 25,
+          "h": 27,
+          "n": 384
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "w": 26,
+          "h": 26,
+          "n": 408
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 25,
+          "h": 27,
+          "n": 374
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 26,
+          "h": 25,
+          "n": 395
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 25,
+          "h": 27,
+          "n": 384
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "d6652a8afb8065c955e8d1064d7dfa2530f2b74c8fe4c1b5bfaad3fa38892182",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Bandit Enforcer",
+      "registryId": "wilds.creature.bandit-enforcer",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "bandit-scout",
+      "action": "walk",
+      "file": "runtime/bandit-scout-walk.png",
+      "sourceMaster": "source-art/wildlife-f.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 81,
+          "y": 670,
+          "w": 213,
+          "h": 242,
+          "n": 29824,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 396,
+          "y": 656,
+          "w": 194,
+          "h": 252,
+          "n": 27673,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 699,
+          "y": 675,
+          "w": 215,
+          "h": 237,
+          "n": 29694,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1018,
+          "y": 656,
+          "w": 208,
+          "h": 255,
+          "n": 26738,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 23,
+          "h": 26,
+          "n": 341
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 21,
+          "h": 27,
+          "n": 322
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 23,
+          "h": 25,
+          "n": 343
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 22,
+          "h": 27,
+          "n": 299
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 23,
+          "h": 26,
+          "n": 341
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 21,
+          "h": 27,
+          "n": 322
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 23,
+          "h": 25,
+          "n": 343
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 22,
+          "h": 27,
+          "n": 299
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "d4908f92d8dcbe98b9a011e07aafc313facaaf9578422e2aae3efdfa3f350d0e",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Bandit Scout",
+      "registryId": "wilds.creature.bandit-scout",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "marsh-lurker",
+      "action": "walk",
+      "file": "runtime/marsh-lurker-walk.png",
+      "sourceMaster": "source-art/wildlife-f.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCrops": [
+        {
+          "x": 19,
+          "y": 1016,
+          "w": 281,
+          "h": 171,
+          "n": 29223,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 356,
+          "y": 1008,
+          "w": 252,
+          "h": 175,
+          "n": 28262,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 646,
+          "y": 1020,
+          "w": 274,
+          "h": 166,
+          "n": 29760,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 976,
+          "y": 1009,
+          "w": 263,
+          "h": 174,
+          "n": 28556,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 26,
+          "w": 60,
+          "h": 37,
+          "n": 1351
+        },
+        {
+          "x": 5,
+          "y": 26,
+          "w": 54,
+          "h": 37,
+          "n": 1271
+        },
+        {
+          "x": 2,
+          "y": 28,
+          "w": 59,
+          "h": 35,
+          "n": 1339
+        },
+        {
+          "x": 4,
+          "y": 26,
+          "w": 56,
+          "h": 37,
+          "n": 1290
+        },
+        {
+          "x": 2,
+          "y": 26,
+          "w": 60,
+          "h": 37,
+          "n": 1351
+        },
+        {
+          "x": 5,
+          "y": 26,
+          "w": 54,
+          "h": 37,
+          "n": 1271
+        },
+        {
+          "x": 3,
+          "y": 28,
+          "w": 59,
+          "h": 35,
+          "n": 1339
+        },
+        {
+          "x": 4,
+          "y": 26,
+          "w": 56,
+          "h": 37,
+          "n": 1290
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "bf48dfd8129bab980eec55a38b0dd73d061b1ce2f7ec542b97401571091cac5a",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Marsh Lurker",
+      "registryId": "wilds.creature.marsh-lurker",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "mossback-troll",
+      "action": "locomotion",
+      "file": "runtime/mossback-troll-locomotion.png",
+      "sourceMaster": "source-art/wildlife-g.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "fps": 7,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1230,
+        1278
+      ],
+      "sourceCrops": [
+        {
+          "x": 47,
+          "y": 91,
+          "w": 258,
+          "h": 221,
+          "n": 37617,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 365,
+          "y": 85,
+          "w": 222,
+          "h": 231,
+          "n": 33968,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 658,
+          "y": 91,
+          "w": 219,
+          "h": 229,
+          "n": 33918,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 959,
+          "y": 85,
+          "w": 220,
+          "h": 231,
+          "n": 30685,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 12,
+          "w": 60,
+          "h": 51,
+          "n": 2017
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 52,
+          "h": 54,
+          "n": 1869
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 51,
+          "h": 53,
+          "n": 1831
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 51,
+          "h": 54,
+          "n": 1660
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "w": 60,
+          "h": 51,
+          "n": 2017
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 52,
+          "h": 54,
+          "n": 1869
+        },
+        {
+          "x": 7,
+          "y": 10,
+          "w": 51,
+          "h": 53,
+          "n": 1831
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "w": 51,
+          "h": 54,
+          "n": 1660
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "3c25523cc4914eca347885cbd6b6de2e110a30320be66c663b03d226fc7e0cde",
+      "frameDurationsMs": [
+        143,
+        143,
+        143,
+        143
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Mossback Troll",
+      "registryId": "wilds.creature.mossback-troll",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "goblin-king",
+      "action": "locomotion",
+      "file": "runtime/goblin-king-locomotion.png",
+      "sourceMaster": "source-art/wildlife-g.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1230,
+        1278
+      ],
+      "sourceCrops": [
+        {
+          "x": 71,
+          "y": 390,
+          "w": 230,
+          "h": 228,
+          "n": 31368,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 386,
+          "y": 386,
+          "w": 202,
+          "h": 229,
+          "n": 28632,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 678,
+          "y": 389,
+          "w": 211,
+          "h": 223,
+          "n": 29407,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 980,
+          "y": 390,
+          "w": 199,
+          "h": 222,
+          "n": 26501,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 59,
+          "h": 59,
+          "n": 2091
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 59,
+          "n": 1891
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 54,
+          "h": 57,
+          "n": 1916
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 51,
+          "h": 57,
+          "n": 1732
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 59,
+          "h": 59,
+          "n": 2091
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 59,
+          "n": 1891
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 54,
+          "h": 57,
+          "n": 1916
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 51,
+          "h": 57,
+          "n": 1732
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "8b62315bf68c94d75a236da86066b93edf7bb503807426420931d4dfdbc81906",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "boss",
+      "name": "Goblin King",
+      "registryId": null,
+      "legacyEncounter": "Goblin King",
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Standalone motion clip; existing runtime unchanged.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "rabbit-king",
+      "action": "locomotion",
+      "file": "runtime/rabbit-king-locomotion.png",
+      "sourceMaster": "source-art/wildlife-g.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1230,
+        1278
+      ],
+      "sourceCrops": [
+        {
+          "x": 59,
+          "y": 700,
+          "w": 220,
+          "h": 212,
+          "n": 28769,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 360,
+          "y": 683,
+          "w": 204,
+          "h": 227,
+          "n": 27174,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 644,
+          "y": 674,
+          "w": 245,
+          "h": 214,
+          "n": 28898,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 964,
+          "y": 694,
+          "w": 215,
+          "h": 226,
+          "n": 28993,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 7,
+          "y": 9,
+          "w": 52,
+          "h": 52,
+          "n": 1729
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 49,
+          "h": 56,
+          "n": 1642
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "w": 59,
+          "h": 52,
+          "n": 1722
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 53,
+          "h": 55,
+          "n": 1750
+        },
+        {
+          "x": 5,
+          "y": 9,
+          "w": 52,
+          "h": 52,
+          "n": 1729
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 49,
+          "h": 56,
+          "n": 1642
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "w": 59,
+          "h": 52,
+          "n": 1722
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 53,
+          "h": 55,
+          "n": 1750
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "1e0d6c7d3841d50678b01b5c6c229e4da2245b1c096affd5ede132e2cc70bcd5",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "boss",
+      "name": "Rabbit King",
+      "registryId": null,
+      "legacyEncounter": "Rabbit King",
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Standalone motion clip; existing runtime unchanged.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "fenrir-the-white-fang",
+      "action": "locomotion",
+      "file": "runtime/fenrir-the-white-fang-locomotion.png",
+      "sourceMaster": "source-art/wildlife-g.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        62
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1230,
+        1278
+      ],
+      "sourceCrops": [
+        {
+          "x": 51,
+          "y": 1003,
+          "w": 276,
+          "h": 198,
+          "n": 31415,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 351,
+          "y": 997,
+          "w": 248,
+          "h": 193,
+          "n": 29160,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 638,
+          "y": 1002,
+          "w": 271,
+          "h": 199,
+          "n": 30895,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 940,
+          "y": 995,
+          "w": 268,
+          "h": 199,
+          "n": 29597,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 20,
+          "w": 60,
+          "h": 43,
+          "n": 1479
+        },
+        {
+          "x": 5,
+          "y": 21,
+          "w": 54,
+          "h": 42,
+          "n": 1393
+        },
+        {
+          "x": 2,
+          "y": 20,
+          "w": 59,
+          "h": 43,
+          "n": 1453
+        },
+        {
+          "x": 3,
+          "y": 20,
+          "w": 58,
+          "h": 43,
+          "n": 1385
+        },
+        {
+          "x": 2,
+          "y": 20,
+          "w": 60,
+          "h": 43,
+          "n": 1479
+        },
+        {
+          "x": 5,
+          "y": 21,
+          "w": 54,
+          "h": 42,
+          "n": 1393
+        },
+        {
+          "x": 3,
+          "y": 20,
+          "w": 59,
+          "h": 43,
+          "n": 1453
+        },
+        {
+          "x": 3,
+          "y": 20,
+          "w": 58,
+          "h": 43,
+          "n": 1385
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "41061127f4116513d4df9a6ce6f27317e04a20151760b96179f44b60a0ac89e6",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "boss",
+      "name": "Fenrir the White Fang",
+      "registryId": null,
+      "legacyEncounter": "Fenrir the White Fang",
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 64,
+              "width": 64,
+              "height": 64
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Standalone motion clip; existing runtime unchanged.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "forest-wolf",
+      "action": "walk",
+      "file": "runtime/forest-wolf-walk.png",
+      "sourceMaster": "source-art/wolf-walk.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/forest-wolf.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        16,
+        30
+      ],
+      "fps": 10,
+      "loop": true,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1380,
+        1140
+      ],
+      "sourceCrops": [
+        {
+          "x": 159,
+          "y": 74,
+          "w": 109,
+          "h": 190,
+          "n": 14524,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 471,
+          "y": 72,
+          "w": 124,
+          "h": 197,
+          "n": 15470,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 791,
+          "y": 72,
+          "w": 112,
+          "h": 197,
+          "n": 14715,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1110,
+          "y": 72,
+          "w": 120,
+          "h": 193,
+          "n": 14369,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 92,
+          "y": 357,
+          "w": 238,
+          "h": 158,
+          "n": 22934,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 407,
+          "y": 354,
+          "w": 243,
+          "h": 154,
+          "n": 21373,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 722,
+          "y": 360,
+          "w": 255,
+          "h": 148,
+          "n": 20865,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1042,
+          "y": 358,
+          "w": 245,
+          "h": 156,
+          "n": 20726,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 101,
+          "y": 616,
+          "w": 230,
+          "h": 156,
+          "n": 21288,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 407,
+          "y": 611,
+          "w": 242,
+          "h": 151,
+          "n": 21005,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 718,
+          "y": 619,
+          "w": 258,
+          "h": 152,
+          "n": 21995,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1049,
+          "y": 619,
+          "w": 248,
+          "h": 150,
+          "n": 21297,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 161,
+          "y": 860,
+          "w": 109,
+          "h": 206,
+          "n": 16167,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 476,
+          "y": 861,
+          "w": 111,
+          "h": 208,
+          "n": 15504,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 796,
+          "y": 860,
+          "w": 111,
+          "h": 207,
+          "n": 15625,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1114,
+          "y": 860,
+          "w": 108,
+          "h": 207,
+          "n": 15635,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 10,
+          "y": 10,
+          "w": 12,
+          "h": 21,
+          "n": 173
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "w": 13,
+          "h": 21,
+          "n": 168
+        },
+        {
+          "x": 10,
+          "y": 10,
+          "w": 12,
+          "h": 21,
+          "n": 167
+        },
+        {
+          "x": 9,
+          "y": 10,
+          "w": 13,
+          "h": 21,
+          "n": 165
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "w": 26,
+          "h": 17,
+          "n": 272
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "w": 26,
+          "h": 17,
+          "n": 250
+        },
+        {
+          "x": 2,
+          "y": 15,
+          "w": 28,
+          "h": 16,
+          "n": 256
+        },
+        {
+          "x": 2,
+          "y": 14,
+          "w": 27,
+          "h": 17,
+          "n": 244
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "w": 25,
+          "h": 17,
+          "n": 250
+        },
+        {
+          "x": 3,
+          "y": 15,
+          "w": 26,
+          "h": 16,
+          "n": 239
+        },
+        {
+          "x": 2,
+          "y": 15,
+          "w": 28,
+          "h": 16,
+          "n": 250
+        },
+        {
+          "x": 2,
+          "y": 15,
+          "w": 27,
+          "h": 16,
+          "n": 251
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 12,
+          "h": 22,
+          "n": 189
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 12,
+          "h": 23,
+          "n": 180
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 12,
+          "h": 22,
+          "n": 179
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 12,
+          "h": 22,
+          "n": 185
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "a64fb604014a2ef2d3599f72f9cb526fff59a51694e234f1b6a7be14e8f29caa",
+      "frameDurationsMs": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "regular-creature",
+      "name": "Forest Wolf",
+      "registryId": "wilds.creature.forest-wolf",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 1,
+              "x": 32,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 2,
+              "x": 64,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 3,
+              "x": 96,
+              "y": 0,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 5,
+              "x": 32,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 6,
+              "x": 64,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 7,
+              "x": 96,
+              "y": 32,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 64,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 9,
+              "x": 32,
+              "y": 64,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 10,
+              "x": 64,
+              "y": 64,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 11,
+              "x": 96,
+              "y": 64,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 96,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 13,
+              "x": 32,
+              "y": 96,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 14,
+              "x": 64,
+              "y": 96,
+              "width": 32,
+              "height": 32
+            },
+            {
+              "index": 15,
+              "x": 96,
+              "y": 96,
+              "width": 32,
+              "height": 32
+            }
+          ]
+        }
+      ],
+      "missingDirections": [],
+      "textureFilter": "nearest",
+      "frameContract": "Locomotion only; not current official 18-column all-state sheet.",
+      "notes": "All four direction rows independently generated.",
+      "gameVerified": false
+    }
+  ]
+}

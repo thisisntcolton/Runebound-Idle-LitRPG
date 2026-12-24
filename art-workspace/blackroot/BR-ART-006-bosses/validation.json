@@ -1,0 +1,63 @@
+{
+  "pack": "BR-ART-006-bosses",
+  "checks": {
+    "exactAtlasDimensions": true,
+    "rgbaTransparency": true,
+    "allCellsNonempty": true,
+    "nativeFrameHashesDistinct": true,
+    "sourceCropEdgeFlags": 0,
+    "sha256Verified": true,
+    "visualContactReview": "Candidate sheets inspected in source and native contact views; small art/identity or pivot adjustments may still be needed.",
+    "gameplayTested": false
+  },
+  "clips": [
+    {
+      "file": "runtime/bristleback-walk.png",
+      "dimensions": [
+        384,
+        192
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "8fca5750f778bbdd26f908dec92e5e0384745ec6703f09781221a829db48f8d3",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/broodmother-walk.png",
+      "dimensions": [
+        384,
+        192
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "c50141809944e59f454de9ecf3d471deb1c55ea5a4ac604589a99e7d6d03903f",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/copperback-guardian-walk.png",
+      "dimensions": [
+        384,
+        192
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "83985e0e81ca844b719f7c344b4eb2c262afc3da5c5af0da3b5baad7b7a992a1",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/forgotten-sentinel-walk.png",
+      "dimensions": [
+        384,
+        192
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "f28c007fdbe110900b9d26f9cfe7bbc7af6c682822fbd59fa4ea362e90a4b59a",
+      "edgeWarnings": []
+    }
+  ]
+}

@@ -12,16 +12,19 @@ Created 2026-12-24 against verified repository main `4c42e59f3c2c97dffc8be2adc38
 - [Catalog snapshot](catalog-snapshot.json) — stable existing catalog IDs and the separate faction/art specification backlogs; a starting checklist, not proof every referenced entry has unique art.
 - [Pack tracker](roadmap.json) — machine-readable pack IDs, priority, dependencies, branch gates and production status.
 
+- [Living world motion — wave 01](MOTION-WAVE-01.md) — authored sprite clips, motion previews, exact coverage and gaps.
+- [Motion coverage](motion-coverage.json) — registered identity mapping and unfinished roster.
+
 ## Production index
 
 | Pack | Focus | Status |
 | --- | --- | --- |
-| BR-ART-001 | Gruk — canonical character, idle and locomotion | Proposed; first assignment |
-| BR-ART-002 | Gruk — gathering, profession and survival actions | Proposed |
-| BR-ART-003 | Gruk — weapon-family combat action sheets | Proposed |
-| BR-ART-004 | Village residents, Urga and frontier survivors | Proposed |
-| BR-ART-005 | Wilderness creature directional library | Proposed |
-| BR-ART-006 | Bosses and distinctive creature variants | Proposed |
+| BR-ART-001 | Gruk — canonical character, idle and locomotion | Generated; partial motion wave — [review](BR-ART-001-gruk/README.md) |
+| BR-ART-002 | Gruk — gathering, profession and survival actions | Generated; partial motion wave — [review](BR-ART-002-gruk-work/README.md) |
+| BR-ART-003 | Gruk — weapon-family combat action sheets | Generated; partial motion wave — [review](BR-ART-003-gruk-combat/README.md) |
+| BR-ART-004 | Village residents, Urga and frontier survivors | Generated; partial motion wave — [review](BR-ART-004-villagers/README.md) |
+| BR-ART-005 | Wilderness creature directional library | Generated; partial motion wave — [review](BR-ART-005-creatures/README.md) |
+| BR-ART-006 | Bosses and distinctive creature variants | Generated; partial motion wave — [review](BR-ART-006-bosses/README.md) |
 | BR-ART-007 | Blackroot modular exteriors and defenses | Proposed |
 | BR-ART-008 | Village interiors, furnishings and workstations | Proposed |
 | BR-ART-009 | Village terrain, roads and settlement-life effects | Proposed |

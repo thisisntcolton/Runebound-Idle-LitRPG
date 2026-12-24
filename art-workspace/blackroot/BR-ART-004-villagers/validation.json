@@ -1,0 +1,231 @@
+{
+  "pack": "BR-ART-004-villagers",
+  "checks": {
+    "exactAtlasDimensions": true,
+    "rgbaTransparency": true,
+    "allCellsNonempty": true,
+    "nativeFrameHashesDistinct": true,
+    "sourceCropEdgeFlags": 0,
+    "sha256Verified": true,
+    "visualContactReview": "Candidate sheets inspected in source and native contact views; small art/identity or pivot adjustments may still be needed.",
+    "gameplayTested": false
+  },
+  "clips": [
+    {
+      "file": "runtime/brok-flintthumb-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "9a6ef1aed608b72efb7eb72c590e70bae336615437b8fffc769e175b1a4386fb",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/morga-bellkeeper-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "ea6b647b750f2f807f407fb04e295bfc63ac94493b353cf8e984c714d79a102b",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/brena-waxhand-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "75b7040550776bf608eb4eb7d901ab5b85e867709e1bb10f6ce474d71e58d364",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/nara-splitbark-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "c0990f20ecad647a4e92029d4782cec42e37c727f6d84c7c564395db8bd2898b",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/thorn-stonewake-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "8801c4d9f12b6c543fa377b0fecb1566f60073b23e7e17275818f50e679eee35",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/role-guard-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "bf4916ad8873ca308640f3b691ee0aa9a24302b75d72ee76d457accf184b7007",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/role-fisher-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "1641a8325d72f2f3c7ebbea67924fdf4d338097a7fb923deb639c6c02da28be2",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/role-cook-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "d6bd36226d14111e39ea378e6efa761ca8e089913b5171a5533299bd1951720d",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/vasha-pitchbinder-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "1cdbf62c2583aadec86f39a6e43c07d05462607fc66c9450153426868212046a",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/drega-reedcutter-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "b81233bee52689a1375c7086c8f8884040993c64e3699b134e5163806ebc644d",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/korr-mosswise-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "67a189e8d844c4ab32ef7b24430d6bf091f173b02e38fd9911a27bb525abcdd4",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/urga-walk.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "1f137a8dacc112c49bd7526ef1f834eac20e517e3ad0516fed0c650b6175b7dc",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/talla-reedhand-work.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "b988ef747a5facc1d4db1d51f79629bc0c83365bd16c5b970b284360f14465dd",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/rusk-thornbinder-work.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "73658321483608ad28cd70cf9f082db68c5cc55555511c87d2d9c6f99c92c001",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/brok-flintthumb-work.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "53084c02d70de31a0c7bf5bc3bcda939042fffe4953d4ef5ed4ce7ca7c518ceb",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/brena-waxhand-work.png",
+      "dimensions": [
+        256,
+        160
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "9e659a4e046a85e97bfaa77a44b9044efcaa73c6c35e095a067bed140fdf4bd4",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/rusk-thornbinder-walk.png",
+      "dimensions": [
+        256,
+        320
+      ],
+      "frames": 16,
+      "authoredFrames": 16,
+      "uniqueFrames": 16,
+      "sha256": "c201e43babaec8f2aad43c4bed0e8a749218c52e9ca639f4ce18462f895a4bb6",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/talla-reedhand-walk.png",
+      "dimensions": [
+        256,
+        320
+      ],
+      "frames": 16,
+      "authoredFrames": 16,
+      "uniqueFrames": 16,
+      "sha256": "7729bd0a06c4d67b8bc8b26be1537af39d3590ca5905fe2fcbb655bcec44e26d",
+      "edgeWarnings": []
+    }
+  ]
+}

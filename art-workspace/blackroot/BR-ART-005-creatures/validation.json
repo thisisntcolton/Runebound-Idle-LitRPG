@@ -1,0 +1,375 @@
+{
+  "pack": "BR-ART-005-creatures",
+  "checks": {
+    "exactAtlasDimensions": true,
+    "rgbaTransparency": true,
+    "allCellsNonempty": true,
+    "nativeFrameHashesDistinct": true,
+    "sourceCropEdgeFlags": 0,
+    "sha256Verified": true,
+    "visualContactReview": "Candidate sheets inspected in source and native contact views; small art/identity or pivot adjustments may still be needed.",
+    "gameplayTested": false
+  },
+  "clips": [
+    {
+      "file": "runtime/goblin-scout-walk.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 16,
+      "authoredFrames": 16,
+      "uniqueFrames": 16,
+      "sha256": "3c2b3e03d96237ac97a78a552103def9e980868e76f6a939369f1f12b987d0ee",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/rabbit-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "1e43c4985a313835d077bf23ffe24f0bad11bbec533a208fca63978c4ac201ea",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/wild-boar-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "6643aad042a7649b75c8edb59e4e6ac9a42e0ccd3ad829a8477578dac410492e",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/meadow-deer-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "6f4778ae3af9d46afd751b212ae18a48529470a43799c257f0d74ebf0d42250d",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/red-fox-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "3b304ba0b7309479878ead0c9ba019e01e7121e286ccfec9aeba01b0cc8768fc",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/giant-rat-locomotion.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "ddfd67649035483f9031c2f32769cf4d640d1ea2b877fe7fbbb0a19b98cf3c6a",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/cave-spider-locomotion.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "30c416c46d45b354160b8b3009f0b1bd4fbce6ba67e7dd4276d0a4f27e6e7a96",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/forest-slime-locomotion.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "6053fd13b52df16e98a8dd80977026d6e75b06861ecb179a9b9dbcfc0d0fc394",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/giant-hornet-locomotion.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "f4f14e71b40b0a61011830c332a20a281c876e2d7bb61b30f192d967fba1944d",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/young-treant-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "1e6f5e200e40bbff8c10dcca099723aece1bb21502c8631af137447787b0e00c",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/restless-skeleton-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "90676e4288c830b46b88e2e8a053f304ac2e42dec776840ae9c56df6c7550157",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/goblin-warrior-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "15dfc5a93d71709c0377e77f30326ab89f9bdb8092f116d034868c8f8357ad03",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/dire-wolf-walk.png",
+      "dimensions": [
+        256,
+        128
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "37034865def66541d980b796ab3a50b71cabdf149d68a597e82c2ee7b31674e6",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/venomfang-snake-locomotion.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "1dceb6c01586f8c22dce74c09849ba7b5ac41e54d1033b13b644e13725628e7e",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/giant-forest-spider-locomotion.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "8ff2bc7a019e5526a6a5a89d5dd3beed90d15a18d035f5593ed891d1984c4f9f",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/black-bear-locomotion.png",
+      "dimensions": [
+        256,
+        128
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "5550f3a094faf0f62405d3c362fc78f0243b4e9f66db1e7f1a7fb7f8d3adffca",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/corrupted-treant-locomotion.png",
+      "dimensions": [
+        256,
+        128
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "303efd386c76ce0092c3138c4a7d478ea1c7d61f373a99bbe41f6e29aab014f9",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/goblin-berserker-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "f7d94a70092e220cd14c160163b0094ddf40ed1c25c26b823983c12707e432e8",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/goblin-scavenger-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "4d044dcefb24453bcbbdd8e3fa2a7a986b297e9a24c8d260f291e7b536c4433a",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/goblin-archer-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "66af3792fd8cf81a78e987896b5e83041601f18b0ddcd9fce2e67c7ab5e221e5",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/grave-ghoul-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "d99f79cb0be82a68e2158c2f6233512fe52105d41fe79f91ce103c24e2e89671",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/bandit-cutthroat-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "b33f84b45a65836b0aaefdf45c5b79b5b3ea1c986de4b5afbb271de2baf99b5e",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/bandit-enforcer-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "d6652a8afb8065c955e8d1064d7dfa2530f2b74c8fe4c1b5bfaad3fa38892182",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/bandit-scout-walk.png",
+      "dimensions": [
+        128,
+        64
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "d4908f92d8dcbe98b9a011e07aafc313facaaf9578422e2aae3efdfa3f350d0e",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/marsh-lurker-walk.png",
+      "dimensions": [
+        256,
+        128
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "bf48dfd8129bab980eec55a38b0dd73d061b1ce2f7ec542b97401571091cac5a",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/mossback-troll-locomotion.png",
+      "dimensions": [
+        256,
+        128
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "3c25523cc4914eca347885cbd6b6de2e110a30320be66c663b03d226fc7e0cde",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/goblin-king-locomotion.png",
+      "dimensions": [
+        256,
+        128
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "8b62315bf68c94d75a236da86066b93edf7bb503807426420931d4dfdbc81906",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/rabbit-king-locomotion.png",
+      "dimensions": [
+        256,
+        128
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "1e0d6c7d3841d50678b01b5c6c229e4da2245b1c096affd5ede132e2cc70bcd5",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/fenrir-the-white-fang-locomotion.png",
+      "dimensions": [
+        256,
+        128
+      ],
+      "frames": 8,
+      "authoredFrames": 4,
+      "uniqueFrames": 8,
+      "sha256": "41061127f4116513d4df9a6ce6f27317e04a20151760b96179f44b60a0ac89e6",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/forest-wolf-walk.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "frames": 16,
+      "authoredFrames": 16,
+      "uniqueFrames": 16,
+      "sha256": "a64fb604014a2ef2d3599f72f9cb526fff59a51694e234f1b6a7be14e8f29caa",
+      "edgeWarnings": []
+    }
+  ]
+}

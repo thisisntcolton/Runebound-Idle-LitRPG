@@ -1,0 +1,39 @@
+{
+  "pack": "BR-ART-001-gruk",
+  "checks": {
+    "exactAtlasDimensions": true,
+    "rgbaTransparency": true,
+    "allCellsNonempty": true,
+    "nativeFrameHashesDistinct": true,
+    "sourceCropEdgeFlags": 0,
+    "sha256Verified": true,
+    "visualContactReview": "Candidate sheets inspected in source and native contact views; small art/identity or pivot adjustments may still be needed.",
+    "gameplayTested": false
+  },
+  "clips": [
+    {
+      "file": "runtime/gruk-idle.png",
+      "dimensions": [
+        192,
+        224
+      ],
+      "frames": 16,
+      "authoredFrames": 16,
+      "uniqueFrames": 16,
+      "sha256": "02c23ed9759185b931eef46f86392d9991efee386fa247c94ef677f94eaf827b",
+      "edgeWarnings": []
+    },
+    {
+      "file": "runtime/gruk-walk.png",
+      "dimensions": [
+        192,
+        224
+      ],
+      "frames": 16,
+      "authoredFrames": 16,
+      "uniqueFrames": 16,
+      "sha256": "20c18e815465daa008a47463aa1691aa227dfe081be481fd0aff2f7868c80e9d",
+      "edgeWarnings": []
+    }
+  ]
+}

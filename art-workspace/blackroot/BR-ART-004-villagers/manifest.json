@@ -1,0 +1,4716 @@
+{
+  "pack": "BR-ART-004-villagers",
+  "heading": "Living residents and worker roles",
+  "sourceMainRef": "4c42e59f3c2c97dffc8be2adc381e92a919c0da6",
+  "scope": "Art-only production candidate, no runtime edits",
+  "status": "generated",
+  "reviewState": "geometry validated; owner and gameplay QA pending",
+  "notes": "Ten frontier survivor IDs and Urga, plus guard, fisher and cook role actors. Talla and Rusk have four-way movement; other survivors currently have a hand-drawn side cycle plus mirrored east. Four job-action pilots for Talla, Rusk, Brok and Brena. For Vasha, Drega, Korr and Urga, clothing/body ideas are proposals for owner review, not established portrait canon. Remaining idle, carry, deposit, sit and directional job states are open.",
+  "sourceGroups": [
+    {
+      "key": "residents-a",
+      "master": "source-art/residents-a.png",
+      "originalDimensions": [
+        1305,
+        1206
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "residents-b",
+      "master": "source-art/residents-b.png",
+      "originalDimensions": [
+        1122,
+        1402
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "residents-c",
+      "master": "source-art/residents-c.png",
+      "originalDimensions": [
+        1122,
+        1402
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "residents-work",
+      "master": "source-art/residents-work.png",
+      "originalDimensions": [
+        1122,
+        1402
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "rusk-walk",
+      "master": "source-art/rusk-walk.png",
+      "originalDimensions": [
+        1122,
+        1402
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "talla-walk",
+      "master": "source-art/talla-walk.png",
+      "originalDimensions": [
+        1283,
+        1226
+      ],
+      "edgeWarnings": []
+    }
+  ],
+  "clipCount": 18,
+  "authoredFrames": 96,
+  "exportedFrames": 160,
+  "clips": [
+    {
+      "actor": "brok-flintthumb",
+      "action": "walk",
+      "file": "runtime/brok-flintthumb-walk.png",
+      "sourceMaster": "source-art/residents-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/miner.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1305,
+        1206
+      ],
+      "sourceCrops": [
+        {
+          "x": 66,
+          "y": 30,
+          "w": 206,
+          "h": 247,
+          "n": 33742,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 409,
+          "y": 30,
+          "w": 169,
+          "h": 246,
+          "n": 29878,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 717,
+          "y": 34,
+          "w": 183,
+          "h": 242,
+          "n": 29277,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1049,
+          "y": 31,
+          "w": 172,
+          "h": 242,
+          "n": 28628,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 6,
+          "w": 60,
+          "h": 72,
+          "n": 2880
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 49,
+          "h": 72,
+          "n": 2544
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 53,
+          "h": 70,
+          "n": 2456
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 50,
+          "h": 70,
+          "n": 2408
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "w": 60,
+          "h": 72,
+          "n": 2880
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 49,
+          "h": 72,
+          "n": 2544
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 53,
+          "h": 70,
+          "n": 2456
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "w": 50,
+          "h": 70,
+          "n": 2408
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "9a6ef1aed608b72efb7eb72c590e70bae336615437b8fffc769e175b1a4386fb",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Brok Flintthumb",
+      "registryId": 12003,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "morga-bellkeeper",
+      "action": "walk",
+      "file": "runtime/morga-bellkeeper-walk.png",
+      "sourceMaster": "source-art/residents-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/tinkerer.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1305,
+        1206
+      ],
+      "sourceCrops": [
+        {
+          "x": 77,
+          "y": 322,
+          "w": 181,
+          "h": 254,
+          "n": 31033,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 414,
+          "y": 317,
+          "w": 169,
+          "h": 255,
+          "n": 28323,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 725,
+          "y": 322,
+          "w": 173,
+          "h": 250,
+          "n": 28734,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1051,
+          "y": 322,
+          "w": 169,
+          "h": 249,
+          "n": 27077,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 5,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2648
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2374
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 50,
+          "h": 73,
+          "n": 2418
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 49,
+          "h": 72,
+          "n": 2280
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2648
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2374
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 50,
+          "h": 73,
+          "n": 2418
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 49,
+          "h": 72,
+          "n": 2280
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "ea6b647b750f2f807f407fb04e295bfc63ac94493b353cf8e984c714d79a102b",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Morga Bellkeeper",
+      "registryId": 12004,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "brena-waxhand",
+      "action": "walk",
+      "file": "runtime/brena-waxhand-walk.png",
+      "sourceMaster": "source-art/residents-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/farmer.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1305,
+        1206
+      ],
+      "sourceCrops": [
+        {
+          "x": 79,
+          "y": 621,
+          "w": 185,
+          "h": 247,
+          "n": 30866,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 409,
+          "y": 615,
+          "w": 170,
+          "h": 257,
+          "n": 28894,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 731,
+          "y": 624,
+          "w": 168,
+          "h": 245,
+          "n": 27989,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1052,
+          "y": 615,
+          "w": 163,
+          "h": 251,
+          "n": 28139,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 53,
+          "h": 71,
+          "n": 2547
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2389
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 48,
+          "h": 71,
+          "n": 2322
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 47,
+          "h": 72,
+          "n": 2342
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "w": 53,
+          "h": 71,
+          "n": 2547
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2389
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 48,
+          "h": 71,
+          "n": 2322
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 47,
+          "h": 72,
+          "n": 2342
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "75b7040550776bf608eb4eb7d901ab5b85e867709e1bb10f6ce474d71e58d364",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Brena Waxhand",
+      "registryId": 12005,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "nara-splitbark",
+      "action": "walk",
+      "file": "runtime/nara-splitbark-walk.png",
+      "sourceMaster": "source-art/residents-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/crafter.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1305,
+        1206
+      ],
+      "sourceCrops": [
+        {
+          "x": 73,
+          "y": 912,
+          "w": 198,
+          "h": 256,
+          "n": 33143,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 409,
+          "y": 909,
+          "w": 177,
+          "h": 260,
+          "n": 29662,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 722,
+          "y": 912,
+          "w": 185,
+          "h": 255,
+          "n": 30943,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1044,
+          "y": 913,
+          "w": 193,
+          "h": 254,
+          "n": 29331,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 56,
+          "h": 73,
+          "n": 2668
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2394
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 53,
+          "h": 73,
+          "n": 2557
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 55,
+          "h": 72,
+          "n": 2357
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 56,
+          "h": 73,
+          "n": 2668
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 50,
+          "h": 74,
+          "n": 2394
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 53,
+          "h": 73,
+          "n": 2557
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 55,
+          "h": 72,
+          "n": 2357
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "c0990f20ecad647a4e92029d4782cec42e37c727f6d84c7c564395db8bd2898b",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Nara Splitbark",
+      "registryId": 12009,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "thorn-stonewake",
+      "action": "walk",
+      "file": "runtime/thorn-stonewake-walk.png",
+      "sourceMaster": "source-art/residents-b.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/scout.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 34,
+          "y": 25,
+          "w": 202,
+          "h": 285,
+          "n": 37972,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 342,
+          "y": 22,
+          "w": 177,
+          "h": 288,
+          "n": 36605,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 614,
+          "y": 25,
+          "w": 184,
+          "h": 285,
+          "n": 36674,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 905,
+          "y": 22,
+          "w": 172,
+          "h": 287,
+          "n": 34581,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 5,
+          "w": 52,
+          "h": 73,
+          "n": 2503
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2384
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2391
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 44,
+          "h": 74,
+          "n": 2275
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 52,
+          "h": 73,
+          "n": 2503
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2384
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2391
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 44,
+          "h": 74,
+          "n": 2275
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "8801c4d9f12b6c543fa377b0fecb1566f60073b23e7e17275818f50e679eee35",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Thorn Stonewake",
+      "registryId": 12010,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "role-guard",
+      "action": "walk",
+      "file": "runtime/role-guard-walk.png",
+      "sourceMaster": "source-art/residents-b.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/guard.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 38,
+          "y": 378,
+          "w": 217,
+          "h": 283,
+          "n": 39270,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 342,
+          "y": 376,
+          "w": 182,
+          "h": 285,
+          "n": 35149,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 602,
+          "y": 378,
+          "w": 210,
+          "h": 283,
+          "n": 37413,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 905,
+          "y": 379,
+          "w": 181,
+          "h": 282,
+          "n": 33895,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 5,
+          "w": 56,
+          "h": 73,
+          "n": 2606
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2356
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2524
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2266
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "w": 56,
+          "h": 73,
+          "n": 2606
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2356
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 55,
+          "h": 73,
+          "n": 2524
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2266
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "bf4916ad8873ca308640f3b691ee0aa9a24302b75d72ee76d457accf184b7007",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "role-actor",
+      "name": "Role Guard",
+      "registryId": null,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "role-fisher",
+      "action": "walk",
+      "file": "runtime/role-fisher-walk.png",
+      "sourceMaster": "source-art/residents-b.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/fisher.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 34,
+          "y": 721,
+          "w": 209,
+          "h": 294,
+          "n": 40287,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 313,
+          "y": 720,
+          "w": 210,
+          "h": 293,
+          "n": 34958,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 597,
+          "y": 721,
+          "w": 206,
+          "h": 295,
+          "n": 37855,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 876,
+          "y": 721,
+          "w": 212,
+          "h": 294,
+          "n": 34128,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2511
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 53,
+          "h": 73,
+          "n": 2207
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2387
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2153
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2511
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 53,
+          "h": 73,
+          "n": 2207
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 52,
+          "h": 74,
+          "n": 2387
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2153
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "1641a8325d72f2f3c7ebbea67924fdf4d338097a7fb923deb639c6c02da28be2",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "role-actor",
+      "name": "Role Fisher",
+      "registryId": null,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "role-cook",
+      "action": "walk",
+      "file": "runtime/role-cook-walk.png",
+      "sourceMaster": "source-art/residents-b.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/cook.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 47,
+          "y": 1072,
+          "w": 184,
+          "h": 301,
+          "n": 36229,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 337,
+          "y": 1072,
+          "w": 172,
+          "h": 301,
+          "n": 33441,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 616,
+          "y": 1073,
+          "w": 176,
+          "h": 301,
+          "n": 34976,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 901,
+          "y": 1072,
+          "w": 171,
+          "h": 301,
+          "n": 32595,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 9,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2187
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 42,
+          "h": 74,
+          "n": 2012
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 2108
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 42,
+          "h": 74,
+          "n": 1969
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2187
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 42,
+          "h": 74,
+          "n": 2012
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 43,
+          "h": 74,
+          "n": 2108
+        },
+        {
+          "x": 11,
+          "y": 4,
+          "w": 42,
+          "h": 74,
+          "n": 1969
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "d6bd36226d14111e39ea378e6efa761ca8e089913b5171a5533299bd1951720d",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "role-actor",
+      "name": "Role Cook",
+      "registryId": null,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "vasha-pitchbinder",
+      "action": "walk",
+      "file": "runtime/vasha-pitchbinder-walk.png",
+      "sourceMaster": "source-art/residents-c.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 53,
+          "y": 41,
+          "w": 194,
+          "h": 280,
+          "n": 37882,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 341,
+          "y": 41,
+          "w": 182,
+          "h": 284,
+          "n": 34908,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 615,
+          "y": 41,
+          "w": 185,
+          "h": 280,
+          "n": 34240,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 894,
+          "y": 41,
+          "w": 175,
+          "h": 278,
+          "n": 33394,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 5,
+          "w": 51,
+          "h": 73,
+          "n": 2591
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2343
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 48,
+          "h": 73,
+          "n": 2315
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 46,
+          "h": 72,
+          "n": 2280
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 51,
+          "h": 73,
+          "n": 2591
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2343
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 48,
+          "h": 73,
+          "n": 2315
+        },
+        {
+          "x": 9,
+          "y": 6,
+          "w": 46,
+          "h": 72,
+          "n": 2280
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "1cdbf62c2583aadec86f39a6e43c07d05462607fc66c9450153426868212046a",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Vasha Pitchbinder",
+      "registryId": 12002,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "drega-reedcutter",
+      "action": "walk",
+      "file": "runtime/drega-reedcutter-walk.png",
+      "sourceMaster": "source-art/residents-c.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 53,
+          "y": 385,
+          "w": 200,
+          "h": 288,
+          "n": 39801,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 333,
+          "y": 385,
+          "w": 196,
+          "h": 285,
+          "n": 36309,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 606,
+          "y": 385,
+          "w": 199,
+          "h": 285,
+          "n": 37403,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 888,
+          "y": 386,
+          "w": 198,
+          "h": 282,
+          "n": 36723,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2607
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 50,
+          "h": 73,
+          "n": 2381
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 51,
+          "h": 73,
+          "n": 2437
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 51,
+          "h": 72,
+          "n": 2409
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 51,
+          "h": 74,
+          "n": 2607
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 50,
+          "h": 73,
+          "n": 2381
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 51,
+          "h": 73,
+          "n": 2437
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 51,
+          "h": 72,
+          "n": 2409
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "b81233bee52689a1375c7086c8f8884040993c64e3699b134e5163806ebc644d",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Drega Reedcutter",
+      "registryId": 12007,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "korr-mosswise",
+      "action": "walk",
+      "file": "runtime/korr-mosswise-walk.png",
+      "sourceMaster": "source-art/residents-c.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 47,
+          "y": 738,
+          "w": 206,
+          "h": 275,
+          "n": 42156,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 330,
+          "y": 734,
+          "w": 203,
+          "h": 274,
+          "n": 40095,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 607,
+          "y": 740,
+          "w": 205,
+          "h": 274,
+          "n": 41173,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 887,
+          "y": 740,
+          "w": 195,
+          "h": 271,
+          "n": 39361,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 3034
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2944
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2987
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 52,
+          "h": 73,
+          "n": 2826
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 3034
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2944
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 55,
+          "h": 74,
+          "n": 2987
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "w": 52,
+          "h": 73,
+          "n": 2826
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "67a189e8d844c4ab32ef7b24430d6bf091f173b02e38fd9911a27bb525abcdd4",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Korr Mosswise",
+      "registryId": 12008,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "urga",
+      "action": "walk",
+      "file": "runtime/urga-walk.png",
+      "sourceMaster": "source-art/residents-c.png",
+      "sourceReference": null,
+      "designStatus": "new design proposal",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 38,
+          "y": 1074,
+          "w": 216,
+          "h": 297,
+          "n": 44375,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 336,
+          "y": 1072,
+          "w": 199,
+          "h": 299,
+          "n": 39555,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 600,
+          "y": 1074,
+          "w": 213,
+          "h": 297,
+          "n": 41212,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 897,
+          "y": 1075,
+          "w": 192,
+          "h": 295,
+          "n": 39138,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 5,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2720
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2406
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2558
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 48,
+          "h": 73,
+          "n": 2433
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2720
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 49,
+          "h": 74,
+          "n": 2406
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "w": 53,
+          "h": 74,
+          "n": 2558
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 48,
+          "h": 73,
+          "n": 2433
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "1f137a8dacc112c49bd7526ef1f834eac20e517e3ad0516fed0c650b6175b7dc",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Urga",
+      "registryId": null,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "talla-reedhand",
+      "action": "work",
+      "file": "runtime/talla-reedhand-work.png",
+      "sourceMaster": "source-art/residents-work.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/herbalist.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 34,
+          "y": 48,
+          "w": 212,
+          "h": 262,
+          "n": 36565,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 328,
+          "y": 52,
+          "w": 199,
+          "h": 257,
+          "n": 37184,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 612,
+          "y": 41,
+          "w": 188,
+          "h": 269,
+          "n": 35792,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 892,
+          "y": 29,
+          "w": 182,
+          "h": 281,
+          "n": 36074,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 9,
+          "w": 56,
+          "h": 69,
+          "n": 2556
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 52,
+          "h": 68,
+          "n": 2580
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 50,
+          "h": 71,
+          "n": 2516
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2522
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 56,
+          "h": 69,
+          "n": 2556
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 52,
+          "h": 68,
+          "n": 2580
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 50,
+          "h": 71,
+          "n": 2516
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 48,
+          "h": 74,
+          "n": 2522
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "b988ef747a5facc1d4db1d51f79629bc0c83365bd16c5b970b284360f14465dd",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Talla Reedhand",
+      "registryId": 12001,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "rusk-thornbinder",
+      "action": "work",
+      "file": "runtime/rusk-thornbinder-work.png",
+      "sourceMaster": "source-art/residents-work.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/woodcutter.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 34,
+          "y": 382,
+          "w": 226,
+          "h": 274,
+          "n": 37867,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 304,
+          "y": 369,
+          "w": 219,
+          "h": 287,
+          "n": 36741,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 577,
+          "y": 400,
+          "w": 239,
+          "h": 273,
+          "n": 37373,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 867,
+          "y": 382,
+          "w": 227,
+          "h": 281,
+          "n": 38101,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 57,
+          "h": 69,
+          "n": 2409
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 55,
+          "h": 72,
+          "n": 2308
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 60,
+          "h": 69,
+          "n": 2359
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "w": 57,
+          "h": 71,
+          "n": 2414
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "w": 57,
+          "h": 69,
+          "n": 2409
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "w": 55,
+          "h": 72,
+          "n": 2308
+        },
+        {
+          "x": 2,
+          "y": 9,
+          "w": 60,
+          "h": 69,
+          "n": 2359
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "w": 57,
+          "h": 71,
+          "n": 2414
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "73658321483608ad28cd70cf9f082db68c5cc55555511c87d2d9c6f99c92c001",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Rusk Thornbinder",
+      "registryId": 12006,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "brok-flintthumb",
+      "action": "work",
+      "file": "runtime/brok-flintthumb-work.png",
+      "sourceMaster": "source-art/residents-work.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/miner.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 15,
+          "y": 723,
+          "w": 241,
+          "h": 277,
+          "n": 42016,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 312,
+          "y": 696,
+          "w": 228,
+          "h": 300,
+          "n": 42841,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 561,
+          "y": 762,
+          "w": 256,
+          "h": 243,
+          "n": 40672,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 852,
+          "y": 727,
+          "w": 246,
+          "h": 271,
+          "n": 42788,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 13,
+          "w": 56,
+          "h": 65,
+          "n": 2288
+        },
+        {
+          "x": 5,
+          "y": 8,
+          "w": 53,
+          "h": 70,
+          "n": 2323
+        },
+        {
+          "x": 2,
+          "y": 21,
+          "w": 60,
+          "h": 57,
+          "n": 2234
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "w": 58,
+          "h": 64,
+          "n": 2380
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "w": 56,
+          "h": 65,
+          "n": 2288
+        },
+        {
+          "x": 6,
+          "y": 8,
+          "w": 53,
+          "h": 70,
+          "n": 2323
+        },
+        {
+          "x": 2,
+          "y": 21,
+          "w": 60,
+          "h": 57,
+          "n": 2234
+        },
+        {
+          "x": 3,
+          "y": 14,
+          "w": 58,
+          "h": 64,
+          "n": 2380
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "53084c02d70de31a0c7bf5bc3bcda939042fffe4953d4ef5ed4ce7ca7c518ceb",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Brok Flintthumb",
+      "registryId": 12003,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "brena-waxhand",
+      "action": "work",
+      "file": "runtime/brena-waxhand-work.png",
+      "sourceMaster": "source-art/residents-work.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/farmer.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 63,
+          "y": 1066,
+          "w": 172,
+          "h": 307,
+          "n": 39495,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 324,
+          "y": 1064,
+          "w": 188,
+          "h": 309,
+          "n": 40708,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 553,
+          "y": 1065,
+          "w": 252,
+          "h": 308,
+          "n": 41547,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 880,
+          "y": 1065,
+          "w": 206,
+          "h": 308,
+          "n": 41156,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 11,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 2241
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2337
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "w": 60,
+          "h": 73,
+          "n": 2357
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 2320
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "w": 41,
+          "h": 73,
+          "n": 2241
+        },
+        {
+          "x": 10,
+          "y": 4,
+          "w": 45,
+          "h": 74,
+          "n": 2337
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "w": 60,
+          "h": 73,
+          "n": 2357
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 49,
+          "h": 73,
+          "n": 2320
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "9e659a4e046a85e97bfaa77a44b9044efcaa73c6c35e095a067bed140fdf4bd4",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Brena Waxhand",
+      "registryId": 12005,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "rusk-thornbinder",
+      "action": "walk",
+      "file": "runtime/rusk-thornbinder-walk.png",
+      "sourceMaster": "source-art/rusk-walk.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/woodcutter-motion.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1122,
+        1402
+      ],
+      "sourceCrops": [
+        {
+          "x": 42,
+          "y": 19,
+          "w": 193,
+          "h": 302,
+          "n": 34971,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 320,
+          "y": 18,
+          "w": 195,
+          "h": 292,
+          "n": 33361,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 603,
+          "y": 19,
+          "w": 190,
+          "h": 298,
+          "n": 34181,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 881,
+          "y": 19,
+          "w": 193,
+          "h": 273,
+          "n": 32494,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 40,
+          "y": 370,
+          "w": 184,
+          "h": 282,
+          "n": 30664,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 343,
+          "y": 370,
+          "w": 137,
+          "h": 275,
+          "n": 25137,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 613,
+          "y": 370,
+          "w": 184,
+          "h": 280,
+          "n": 29459,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 909,
+          "y": 370,
+          "w": 132,
+          "h": 275,
+          "n": 24813,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 48,
+          "y": 723,
+          "w": 180,
+          "h": 284,
+          "n": 30222,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 352,
+          "y": 723,
+          "w": 133,
+          "h": 276,
+          "n": 24019,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 597,
+          "y": 723,
+          "w": 192,
+          "h": 284,
+          "n": 29948,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 916,
+          "y": 723,
+          "w": 136,
+          "h": 276,
+          "n": 24113,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 48,
+          "y": 1078,
+          "w": 190,
+          "h": 294,
+          "n": 32726,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 323,
+          "y": 1074,
+          "w": 191,
+          "h": 289,
+          "n": 31170,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 601,
+          "y": 1076,
+          "w": 191,
+          "h": 296,
+          "n": 32778,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 881,
+          "y": 1075,
+          "w": 192,
+          "h": 274,
+          "n": 30086,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 8,
+          "y": 4,
+          "w": 47,
+          "h": 74,
+          "n": 2092
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 48,
+          "h": 72,
+          "n": 2033
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2081
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "w": 47,
+          "h": 67,
+          "n": 1937
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "w": 45,
+          "h": 69,
+          "n": 1846
+        },
+        {
+          "x": 15,
+          "y": 11,
+          "w": 34,
+          "h": 67,
+          "n": 1519
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "w": 45,
+          "h": 69,
+          "n": 1788
+        },
+        {
+          "x": 16,
+          "y": 11,
+          "w": 32,
+          "h": 67,
+          "n": 1470
+        },
+        {
+          "x": 10,
+          "y": 8,
+          "w": 44,
+          "h": 70,
+          "n": 1822
+        },
+        {
+          "x": 15,
+          "y": 10,
+          "w": 33,
+          "h": 68,
+          "n": 1481
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 47,
+          "h": 70,
+          "n": 1809
+        },
+        {
+          "x": 15,
+          "y": 10,
+          "w": 33,
+          "h": 68,
+          "n": 1454
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 47,
+          "h": 72,
+          "n": 1981
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 47,
+          "h": 71,
+          "n": 1884
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 47,
+          "h": 73,
+          "n": 2004
+        },
+        {
+          "x": 8,
+          "y": 11,
+          "w": 47,
+          "h": 67,
+          "n": 1803
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "c201e43babaec8f2aad43c4bed0e8a749218c52e9ca639f4ce18462f895a4bb6",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Rusk Thornbinder",
+      "registryId": 12006,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 9,
+              "x": 64,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 10,
+              "x": 128,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 11,
+              "x": 192,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 13,
+              "x": 64,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 14,
+              "x": 128,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 15,
+              "x": 192,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "All four direction rows independently generated.",
+      "gameVerified": false
+    },
+    {
+      "actor": "talla-reedhand",
+      "action": "walk",
+      "file": "runtime/talla-reedhand-walk.png",
+      "sourceMaster": "source-art/talla-walk.png",
+      "sourceReference": "public/assets/blackroot/beyond/survivors/herbalist.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 64,
+      "frameHeight": 80,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        77
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1283,
+        1226
+      ],
+      "sourceCrops": [
+        {
+          "x": 154,
+          "y": 35,
+          "w": 138,
+          "h": 260,
+          "n": 24615,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 436,
+          "y": 35,
+          "w": 135,
+          "h": 254,
+          "n": 23448,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 720,
+          "y": 36,
+          "w": 133,
+          "h": 259,
+          "n": 24524,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 999,
+          "y": 36,
+          "w": 134,
+          "h": 259,
+          "n": 24090,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 146,
+          "y": 332,
+          "w": 147,
+          "h": 250,
+          "n": 23994,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 438,
+          "y": 333,
+          "w": 136,
+          "h": 250,
+          "n": 21536,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 700,
+          "y": 331,
+          "w": 157,
+          "h": 249,
+          "n": 23857,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1004,
+          "y": 332,
+          "w": 140,
+          "h": 250,
+          "n": 20933,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 145,
+          "y": 625,
+          "w": 157,
+          "h": 249,
+          "n": 23001,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 433,
+          "y": 622,
+          "w": 135,
+          "h": 251,
+          "n": 20668,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 711,
+          "y": 625,
+          "w": 163,
+          "h": 249,
+          "n": 23416,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 999,
+          "y": 623,
+          "w": 136,
+          "h": 252,
+          "n": 20427,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 153,
+          "y": 920,
+          "w": 139,
+          "h": 265,
+          "n": 23777,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 433,
+          "y": 916,
+          "w": 138,
+          "h": 260,
+          "n": 23345,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 714,
+          "y": 918,
+          "w": 139,
+          "h": 267,
+          "n": 23752,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 994,
+          "y": 917,
+          "w": 138,
+          "h": 259,
+          "n": 23093,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 13,
+          "y": 6,
+          "w": 38,
+          "h": 72,
+          "n": 1870
+        },
+        {
+          "x": 13,
+          "y": 8,
+          "w": 37,
+          "h": 70,
+          "n": 1782
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "w": 37,
+          "h": 72,
+          "n": 1883
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "w": 37,
+          "h": 72,
+          "n": 1851
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 41,
+          "h": 69,
+          "n": 1863
+        },
+        {
+          "x": 13,
+          "y": 9,
+          "w": 38,
+          "h": 69,
+          "n": 1662
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 44,
+          "h": 69,
+          "n": 1853
+        },
+        {
+          "x": 12,
+          "y": 9,
+          "w": 39,
+          "h": 69,
+          "n": 1617
+        },
+        {
+          "x": 10,
+          "y": 9,
+          "w": 44,
+          "h": 69,
+          "n": 1788
+        },
+        {
+          "x": 13,
+          "y": 8,
+          "w": 37,
+          "h": 70,
+          "n": 1596
+        },
+        {
+          "x": 9,
+          "y": 9,
+          "w": 45,
+          "h": 69,
+          "n": 1792
+        },
+        {
+          "x": 13,
+          "y": 8,
+          "w": 38,
+          "h": 70,
+          "n": 1590
+        },
+        {
+          "x": 12,
+          "y": 5,
+          "w": 39,
+          "h": 73,
+          "n": 1837
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "w": 38,
+          "h": 72,
+          "n": 1781
+        },
+        {
+          "x": 12,
+          "y": 4,
+          "w": 39,
+          "h": 74,
+          "n": 1860
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "w": 38,
+          "h": 72,
+          "n": 1751
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "7729bd0a06c4d67b8bc8b26be1537af39d3590ca5905fe2fcbb655bcec44e26d",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "resident",
+      "name": "Talla Reedhand",
+      "registryId": 12001,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 80,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 9,
+              "x": 64,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 10,
+              "x": 128,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 11,
+              "x": 192,
+              "y": 160,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 13,
+              "x": 64,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 14,
+              "x": 128,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            },
+            {
+              "index": 15,
+              "x": 192,
+              "y": 240,
+              "width": 64,
+              "height": 80
+            }
+          ]
+        }
+      ],
+      "missingDirections": [],
+      "textureFilter": "nearest",
+      "frameContract": "Resident motion candidate, 64x80 cells; not current 16-row state contract.",
+      "notes": "All four direction rows independently generated.",
+      "gameVerified": false
+    }
+  ]
+}

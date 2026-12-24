@@ -21,77 +21,89 @@
       "title": "Gruk — canonical character, idle and locomotion",
       "priority": "P0",
       "phase": "A",
-      "status": "proposed",
+      "status": "generated",
       "dependencies": [],
       "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
-      "artDeliverables": 0,
-      "notes": "First recommended production assignment; identity and legacy grid first."
+      "artDeliverables": 2,
+      "notes": "Wave 01 partial production — Four-direction walk and restrained idle. Separate 4×4 atlases at 48×56, (24,52) pivot. Walk 9 fps; idle 5 fps. Use the existing game base sheet until integration is separately approved. Geometry checked, owner / runtime QA pending.",
+      "packPath": "BR-ART-001-gruk",
+      "motionWave": "MOTION-WAVE-01.md"
     },
     {
       "id": "BR-ART-002",
       "title": "Gruk — gathering, profession and survival actions",
       "priority": "P0",
       "phase": "A",
-      "status": "proposed",
+      "status": "generated",
       "dependencies": [
         "BR-ART-001"
       ],
       "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
-      "artDeliverables": 0,
-      "notes": ""
+      "artDeliverables": 1,
+      "notes": "Wave 01 partial production — One four-direction four-pose chopping candidate. The 64×72 extended action canvas keeps the axe in frame (32,64) pivot. Existing pickaxe/gather/harvest/bucket/fish/club and 6-frame legacy chop sheets stay untouched. Further scale, contact-pivot and loop transition review needed. Geometry checked, owner / runtime QA pending.",
+      "packPath": "BR-ART-002-gruk-work",
+      "motionWave": "MOTION-WAVE-01.md"
     },
     {
       "id": "BR-ART-003",
       "title": "Gruk — weapon-family combat action sheets",
       "priority": "P0",
       "phase": "A",
-      "status": "proposed",
+      "status": "generated",
       "dependencies": [
         "BR-ART-001"
       ],
       "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
-      "artDeliverables": 0,
-      "notes": ""
+      "artDeliverables": 1,
+      "notes": "Wave 01 partial production — Four independent directions, ready/windup/strike/recovery. The 64×72 extended action canvas preserves weapon reach. Strike frame includes drawn swing trail; decide whether to separate effect in next pass. Non-looping; no hitbox/timing gameplay changes. Other weapon types, hurt and death remain open. Geometry checked, owner / runtime QA pending.",
+      "packPath": "BR-ART-003-gruk-combat",
+      "motionWave": "MOTION-WAVE-01.md"
     },
     {
       "id": "BR-ART-004",
       "title": "Village residents, Urga and frontier survivors",
       "priority": "P0",
       "phase": "A",
-      "status": "proposed",
+      "status": "generated",
       "dependencies": [
         "BR-ART-001",
         "BR-ART-002"
       ],
       "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
-      "artDeliverables": 0,
-      "notes": ""
+      "artDeliverables": 18,
+      "notes": "Wave 01 partial production — Ten frontier survivor IDs and Urga, plus guard, fisher and cook role actors. Talla and Rusk have four-way movement; other survivors currently have a hand-drawn side cycle plus mirrored east. Four job-action pilots for Talla, Rusk, Brok and Brena. For Vasha, Drega, Korr and Urga, clothing/body ideas are proposals for owner review, not established portrait canon. Remaining idle, carry, deposit, sit and directional job states are open. Geometry checked, owner / runtime QA pending.",
+      "packPath": "BR-ART-004-villagers",
+      "motionWave": "MOTION-WAVE-01.md"
     },
     {
       "id": "BR-ART-005",
       "title": "Wilderness creature directional library",
       "priority": "P0",
       "phase": "A",
-      "status": "proposed",
+      "status": "generated",
       "dependencies": [
         "BR-ART-001"
       ],
       "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
-      "artDeliverables": 0,
-      "notes": ""
+      "artDeliverables": 30,
+      "notes": "Wave 01 partial production — Every distinct current regular creature ID plus legacy Rabbit. Wolf and goblin scout have independent 4-way walk cycles; others have an authored west/front-left cycle plus mirrored east. Three legacy boss candidates are also here because their source shares the Mossback Troll sheet. All official attack/hurt/death/idle rows and most south/north rows still require production. No stand-in for a missing final gameplay texture. Geometry checked, owner / runtime QA pending.",
+      "packPath": "BR-ART-005-creatures",
+      "motionWave": "MOTION-WAVE-01.md"
     },
     {
       "id": "BR-ART-006",
       "title": "Bosses and distinctive creature variants",
       "priority": "P1",
       "phase": "B",
-      "status": "proposed",
+      "status": "generated",
       "dependencies": [
         "BR-ART-005"
       ],
       "branchGate": "Fresh main or specifically approved target gameplay branch; runtime integration separate",
-      "artDeliverables": 0,
-      "notes": ""
+      "artDeliverables": 4,
+      "notes": "Wave 01 partial production — Four frontier bosses reference their existing sprite artwork. Side/three-quarter motion plus mirrored east. Additional legacy boss motions are in BR-ART-005-creatures. Boss attack windups, encounter telegraphs, hurt/death and other directions remain open. Geometry checked, owner / runtime QA pending.",
+      "packPath": "BR-ART-006-bosses",
+      "motionWave": "MOTION-WAVE-01.md"
     },
     {
       "id": "BR-ART-007",

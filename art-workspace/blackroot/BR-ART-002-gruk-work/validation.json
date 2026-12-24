@@ -1,0 +1,27 @@
+{
+  "pack": "BR-ART-002-gruk-work",
+  "checks": {
+    "exactAtlasDimensions": true,
+    "rgbaTransparency": true,
+    "allCellsNonempty": true,
+    "nativeFrameHashesDistinct": true,
+    "sourceCropEdgeFlags": 0,
+    "sha256Verified": true,
+    "visualContactReview": "Candidate sheets inspected in source and native contact views; small art/identity or pivot adjustments may still be needed.",
+    "gameplayTested": false
+  },
+  "clips": [
+    {
+      "file": "runtime/gruk-chop.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frames": 16,
+      "authoredFrames": 16,
+      "uniqueFrames": 16,
+      "sha256": "379509215423503723e50dd40207595776ccd5b73351f769f7ef74df794a35bc",
+      "edgeWarnings": []
+    }
+  ]
+}

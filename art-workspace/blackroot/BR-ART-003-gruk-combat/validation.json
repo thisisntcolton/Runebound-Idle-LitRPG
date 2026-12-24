@@ -1,0 +1,27 @@
+{
+  "pack": "BR-ART-003-gruk-combat",
+  "checks": {
+    "exactAtlasDimensions": true,
+    "rgbaTransparency": true,
+    "allCellsNonempty": true,
+    "nativeFrameHashesDistinct": true,
+    "sourceCropEdgeFlags": 0,
+    "sha256Verified": true,
+    "visualContactReview": "Candidate sheets inspected in source and native contact views; small art/identity or pivot adjustments may still be needed.",
+    "gameplayTested": false
+  },
+  "clips": [
+    {
+      "file": "runtime/gruk-axe-attack.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frames": 16,
+      "authoredFrames": 16,
+      "uniqueFrames": 16,
+      "sha256": "5c2e37fad49773ea9003007263d6ca8e4a118ff746ba69d15c8d5e4ad5ef1670",
+      "edgeWarnings": []
+    }
+  ]
+}

@@ -1,0 +1,1845 @@
+{
+  "sourceMainRef": "4c42e59f3c2c97dffc8be2adc381e92a919c0da6",
+  "status": "generated",
+  "coverage": {
+    "regular-creature": [
+      {
+        "actor": "wild-boar",
+        "name": "Wild Boar",
+        "id": "wilds.creature.wild-boar",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/wild-boar-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "forest-wolf",
+        "name": "Forest Wolf",
+        "id": "wilds.creature.forest-wolf",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/forest-wolf-walk.png",
+            "action": "walk",
+            "directions": [
+              "south",
+              "west",
+              "east",
+              "north"
+            ],
+            "mirrored": []
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "venomfang-snake",
+        "name": "Venomfang Snake",
+        "id": "wilds.creature.venomfang-snake",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/venomfang-snake-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "giant-forest-spider",
+        "name": "Giant Forest Spider",
+        "id": "wilds.creature.giant-forest-spider",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/giant-forest-spider-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "giant-rat",
+        "name": "Giant Rat",
+        "id": "wilds.creature.giant-rat",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/giant-rat-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "goblin-scout",
+        "name": "Goblin Scout",
+        "id": "wilds.creature.goblin-scout",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/goblin-scout-walk.png",
+            "action": "walk",
+            "directions": [
+              "south",
+              "west",
+              "east",
+              "north"
+            ],
+            "mirrored": []
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "goblin-warrior",
+        "name": "Goblin Warrior",
+        "id": "wilds.creature.goblin-warrior",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/goblin-warrior-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "goblin-berserker",
+        "name": "Goblin Berserker",
+        "id": "wilds.creature.goblin-berserker",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/goblin-berserker-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "bandit-cutthroat",
+        "name": "Bandit Cutthroat",
+        "id": "wilds.creature.bandit-cutthroat",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/bandit-cutthroat-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "bandit-enforcer",
+        "name": "Bandit Enforcer",
+        "id": "wilds.creature.bandit-enforcer",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/bandit-enforcer-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "black-bear",
+        "name": "Black Bear",
+        "id": "wilds.creature.black-bear",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/black-bear-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "dire-wolf",
+        "name": "Dire Wolf",
+        "id": "wilds.creature.dire-wolf",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/dire-wolf-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "marsh-lurker",
+        "name": "Marsh Lurker",
+        "id": "wilds.creature.marsh-lurker",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/marsh-lurker-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "mossback-troll",
+        "name": "Mossback Troll",
+        "id": "wilds.creature.mossback-troll",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/mossback-troll-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "restless-skeleton",
+        "name": "Restless Skeleton",
+        "id": "wilds.creature.restless-skeleton",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/restless-skeleton-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "grave-ghoul",
+        "name": "Grave Ghoul",
+        "id": "wilds.creature.grave-ghoul",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/grave-ghoul-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "corrupted-treant",
+        "name": "Corrupted Treant",
+        "id": "wilds.creature.corrupted-treant",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/corrupted-treant-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "meadow-deer",
+        "name": "Meadow Deer",
+        "id": "wilds.creature.meadow-deer",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/meadow-deer-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "red-fox",
+        "name": "Red Fox",
+        "id": "wilds.creature.red-fox",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/red-fox-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "giant-hornet",
+        "name": "Giant Hornet",
+        "id": "wilds.creature.giant-hornet",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/giant-hornet-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "cave-spider",
+        "name": "Cave Spider",
+        "id": "wilds.creature.cave-spider",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/cave-spider-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "forest-slime",
+        "name": "Forest Slime",
+        "id": "wilds.creature.forest-slime",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/forest-slime-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "young-treant",
+        "name": "Young Treant",
+        "id": "wilds.creature.young-treant",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/young-treant-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "goblin-scavenger",
+        "name": "Goblin Scavenger",
+        "id": "wilds.creature.goblin-scavenger",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/goblin-scavenger-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "goblin-archer",
+        "name": "Goblin Archer",
+        "id": "wilds.creature.goblin-archer",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/goblin-archer-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "bandit-scout",
+        "name": "Bandit Scout",
+        "id": "wilds.creature.bandit-scout",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/bandit-scout-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "rabbit",
+        "name": "Rabbit",
+        "id": null,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/rabbit-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      }
+    ],
+    "boss": [
+      {
+        "actor": "bristleback",
+        "name": "Bristleback",
+        "id": "wilds.creature.bristleback",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-006-bosses",
+            "file": "runtime/bristleback-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "broodmother",
+        "name": "The Broodmother",
+        "id": "wilds.creature.broodmother",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-006-bosses",
+            "file": "runtime/broodmother-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "copperback-guardian",
+        "name": "Copperback Guardian",
+        "id": "wilds.creature.copperback",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-006-bosses",
+            "file": "runtime/copperback-guardian-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "forgotten-sentinel",
+        "name": "The Forgotten Sentinel",
+        "id": "wilds.creature.forgotten-sentinel",
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-006-bosses",
+            "file": "runtime/forgotten-sentinel-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "goblin-king",
+        "name": "Goblin King",
+        "id": null,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/goblin-king-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "rabbit-king",
+        "name": "Rabbit King",
+        "id": null,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/rabbit-king-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "fenrir-the-white-fang",
+        "name": "Fenrir The White Fang",
+        "id": null,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-005-creatures",
+            "file": "runtime/fenrir-the-white-fang-locomotion.png",
+            "action": "locomotion",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      }
+    ],
+    "resident": [
+      {
+        "actor": "talla-reedhand",
+        "name": "Talla Reedhand",
+        "id": 12001,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/talla-reedhand-work.png",
+            "action": "work",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          },
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/talla-reedhand-walk.png",
+            "action": "walk",
+            "directions": [
+              "south",
+              "west",
+              "east",
+              "north"
+            ],
+            "mirrored": []
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "vasha-pitchbinder",
+        "name": "Vasha Pitchbinder",
+        "id": 12002,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/vasha-pitchbinder-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "brok-flintthumb",
+        "name": "Brok Flintthumb",
+        "id": 12003,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/brok-flintthumb-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          },
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/brok-flintthumb-work.png",
+            "action": "work",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "morga-bellkeeper",
+        "name": "Morga Bellkeeper",
+        "id": 12004,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/morga-bellkeeper-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "brena-waxhand",
+        "name": "Brena Waxhand",
+        "id": 12005,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/brena-waxhand-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          },
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/brena-waxhand-work.png",
+            "action": "work",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "rusk-thornbinder",
+        "name": "Rusk Thornbinder",
+        "id": 12006,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/rusk-thornbinder-work.png",
+            "action": "work",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          },
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/rusk-thornbinder-walk.png",
+            "action": "walk",
+            "directions": [
+              "south",
+              "west",
+              "east",
+              "north"
+            ],
+            "mirrored": []
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "drega-reedcutter",
+        "name": "Drega Reedcutter",
+        "id": 12007,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/drega-reedcutter-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "korr-mosswise",
+        "name": "Korr Mosswise",
+        "id": 12008,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/korr-mosswise-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "nara-splitbark",
+        "name": "Nara Splitbark",
+        "id": 12009,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/nara-splitbark-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "thorn-stonewake",
+        "name": "Thorn Stonewake",
+        "id": 12010,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/thorn-stonewake-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      },
+      {
+        "actor": "urga",
+        "name": "Urga",
+        "id": null,
+        "locomotion": true,
+        "clips": [
+          {
+            "pack": "BR-ART-004-villagers",
+            "file": "runtime/urga-walk.png",
+            "action": "walk",
+            "directions": [
+              "west",
+              "east"
+            ],
+            "mirrored": [
+              "east"
+            ]
+          }
+        ],
+        "status": "generated",
+        "gap": "Full action suite and independent missing directions pending; owner/in-engine review pending"
+      }
+    ],
+    "townsfolk": [
+      {
+        "actor": "npc-001-barnaby-crumbs",
+        "name": "Barnaby Crumbs",
+        "id": 1,
+        "portraitFrame": "npc-001",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-002-mabel-thistlewick",
+        "name": "Mabel Thistlewick",
+        "id": 2,
+        "portraitFrame": "npc-002",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-003-garrick-iron-thumb",
+        "name": "Garrick Iron-Thumb",
+        "id": 3,
+        "portraitFrame": "npc-003",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-004-pippa-copperkettle",
+        "name": "Pippa Copperkettle",
+        "id": 4,
+        "portraitFrame": "npc-004",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-005-old-man-fenwick",
+        "name": "Old Man Fenwick",
+        "id": 5,
+        "portraitFrame": "npc-005",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-006-tilly-loomwright",
+        "name": "Tilly Loomwright",
+        "id": 6,
+        "portraitFrame": "npc-006",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-007-humphrey-gilded-tooth",
+        "name": "Humphrey Gilded-Tooth",
+        "id": 7,
+        "portraitFrame": "npc-007",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-008-greta-turnip-chucker",
+        "name": "Greta Turnip-Chucker",
+        "id": 8,
+        "portraitFrame": "npc-008",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-009-cedric-ink-stain",
+        "name": "Cedric Ink-Stain",
+        "id": 9,
+        "portraitFrame": "npc-009",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-010-bramwell-hogg",
+        "name": "Bramwell Hogg",
+        "id": 10,
+        "portraitFrame": "npc-010",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-011-wanda-wick-dipper",
+        "name": "Wanda Wick-Dipper",
+        "id": 11,
+        "portraitFrame": "npc-011",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-012-oswin-pebble-kicker",
+        "name": "Oswin Pebble-Kicker",
+        "id": 12,
+        "portraitFrame": "npc-012",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-013-mirella-fizz-pot",
+        "name": "Mirella Fizz-Pot",
+        "id": 13,
+        "portraitFrame": "npc-013",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-014-doran-plank-splitter",
+        "name": "Doran Plank-Splitter",
+        "id": 14,
+        "portraitFrame": "npc-014",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-015-beatrice-spoon-bender",
+        "name": "Beatrice Spoon-Bender",
+        "id": 15,
+        "portraitFrame": "npc-015",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-016-neddy-mud-hopper",
+        "name": "Neddy Mud-Hopper",
+        "id": 16,
+        "portraitFrame": "npc-016",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-017-silas-feather-plucker",
+        "name": "Silas Feather-Plucker",
+        "id": 17,
+        "portraitFrame": "npc-017",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-018-agatha-salt-pinch",
+        "name": "Agatha Salt-Pinch",
+        "id": 18,
+        "portraitFrame": "npc-018",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-019-jasper-cork-popper",
+        "name": "Jasper Cork-Popper",
+        "id": 19,
+        "portraitFrame": "npc-019",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-020-nora-bell-ringer",
+        "name": "Nora Bell-Ringer",
+        "id": 20,
+        "portraitFrame": "npc-020",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-021-toby-barrel-stave",
+        "name": "Toby Barrel-Stave",
+        "id": 21,
+        "portraitFrame": "npc-021",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-022-clarissa-puddle-jumper",
+        "name": "Clarissa Puddle-Jumper",
+        "id": 22,
+        "portraitFrame": "npc-022",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-023-rupert-cheese-wheel",
+        "name": "Rupert Cheese-Wheel",
+        "id": 23,
+        "portraitFrame": "npc-023",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-024-evelyn-quill-snapper",
+        "name": "Evelyn Quill-Snapper",
+        "id": 24,
+        "portraitFrame": "npc-024",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      },
+      {
+        "actor": "npc-025-walter-chimney-sweep",
+        "name": "Walter Chimney-Sweep",
+        "id": 25,
+        "portraitFrame": "npc-025",
+        "locomotion": false,
+        "clips": [],
+        "status": "pending",
+        "gap": "No world motion in this batch"
+      }
+    ]
+  },
+  "stats": {
+    "clips": 56,
+    "sourceMasters": 20,
+    "authoredFrames": 320,
+    "exportedFrames": 512,
+    "regularCreatures": 27,
+    "bosses": 7,
+    "residents": 11,
+    "townsfolk": 0,
+    "roleActors": 3
+  },
+  "plannedOnlyCreatureIDs": [
+    "wilds.creature.goblin-shaman",
+    "wilds.creature.wandering-spirit"
+  ],
+  "otherPortraitRoster": [
+    {
+      "id": 26,
+      "name": "Captain Vane",
+      "category": "Soldiers",
+      "frame": "npc-026",
+      "status": "pending"
+    },
+    {
+      "id": 27,
+      "name": "Private Turnip",
+      "category": "Soldiers",
+      "frame": "npc-027",
+      "status": "pending"
+    },
+    {
+      "id": 28,
+      "name": "Sergeant Grimjaw",
+      "category": "Soldiers",
+      "frame": "npc-028",
+      "status": "pending"
+    },
+    {
+      "id": 29,
+      "name": "Lysandra Blade-Dancer",
+      "category": "Soldiers",
+      "frame": "npc-029",
+      "status": "pending"
+    },
+    {
+      "id": 30,
+      "name": "Brog the Half-Tusk",
+      "category": "Soldiers",
+      "frame": "npc-030",
+      "status": "pending"
+    },
+    {
+      "id": 31,
+      "name": "Sir Reginald Puddlefoot",
+      "category": "Soldiers",
+      "frame": "npc-031",
+      "status": "pending"
+    },
+    {
+      "id": 32,
+      "name": "Morganna Crossbow",
+      "category": "Soldiers",
+      "frame": "npc-032",
+      "status": "pending"
+    },
+    {
+      "id": 33,
+      "name": "Corporal Dull-Pike",
+      "category": "Soldiers",
+      "frame": "npc-033",
+      "status": "pending"
+    },
+    {
+      "id": 34,
+      "name": "Kaelen Shield-Biter",
+      "category": "Soldiers",
+      "frame": "npc-034",
+      "status": "pending"
+    },
+    {
+      "id": 35,
+      "name": "Hilda Iron-Belly",
+      "category": "Soldiers",
+      "frame": "npc-035",
+      "status": "pending"
+    },
+    {
+      "id": 36,
+      "name": "Vesper Shadow-Cloak",
+      "category": "Soldiers",
+      "frame": "npc-036",
+      "status": "pending"
+    },
+    {
+      "id": 37,
+      "name": "Gideon Torch-Bearer",
+      "category": "Soldiers",
+      "frame": "npc-037",
+      "status": "pending"
+    },
+    {
+      "id": 38,
+      "name": "Commander Thorne",
+      "category": "Soldiers",
+      "frame": "npc-038",
+      "status": "pending"
+    },
+    {
+      "id": 39,
+      "name": "Pip Short-Bow",
+      "category": "Soldiers",
+      "frame": "npc-039",
+      "status": "pending"
+    },
+    {
+      "id": 40,
+      "name": "Thaddeus Rust-Plate",
+      "category": "Soldiers",
+      "frame": "npc-040",
+      "status": "pending"
+    },
+    {
+      "id": 41,
+      "name": "Zara Whip-Crack",
+      "category": "Soldiers",
+      "frame": "npc-041",
+      "status": "pending"
+    },
+    {
+      "id": 42,
+      "name": "Orin Pike-Warden",
+      "category": "Soldiers",
+      "frame": "npc-042",
+      "status": "pending"
+    },
+    {
+      "id": 43,
+      "name": "Freya Frost-Axe",
+      "category": "Soldiers",
+      "frame": "npc-043",
+      "status": "pending"
+    },
+    {
+      "id": 44,
+      "name": "Malakor the Mild",
+      "category": "Soldiers",
+      "frame": "npc-044",
+      "status": "pending"
+    },
+    {
+      "id": 45,
+      "name": "Bennie Banner-Boy",
+      "category": "Soldiers",
+      "frame": "npc-045",
+      "status": "pending"
+    },
+    {
+      "id": 46,
+      "name": "Archmage Fizzlebop",
+      "category": "Mages",
+      "frame": "npc-046",
+      "status": "pending"
+    },
+    {
+      "id": 47,
+      "name": "Willow Moss-Hair",
+      "category": "Mages",
+      "frame": "npc-047",
+      "status": "pending"
+    },
+    {
+      "id": 48,
+      "name": "Mordecai Bone-Rattler",
+      "category": "Mages",
+      "frame": "npc-048",
+      "status": "pending"
+    },
+    {
+      "id": 49,
+      "name": "Sybil Crystal-Gazer",
+      "category": "Mages",
+      "frame": "npc-049",
+      "status": "pending"
+    },
+    {
+      "id": 50,
+      "name": "Brother Barnaby",
+      "category": "Mages",
+      "frame": "npc-050",
+      "status": "pending"
+    },
+    {
+      "id": 51,
+      "name": "Zoltan the Adequate",
+      "category": "Mages",
+      "frame": "npc-051",
+      "status": "pending"
+    },
+    {
+      "id": 52,
+      "name": "Miriam Star-Watcher",
+      "category": "Mages",
+      "frame": "npc-052",
+      "status": "pending"
+    },
+    {
+      "id": 53,
+      "name": "Fester the Bog-Witch",
+      "category": "Mages",
+      "frame": "npc-053",
+      "status": "pending"
+    },
+    {
+      "id": 54,
+      "name": "ignatius Spark-Fingers",
+      "category": "Mages",
+      "frame": "npc-054",
+      "status": "pending"
+    },
+    {
+      "id": 55,
+      "name": "Opal Rune-Carver",
+      "category": "Mages",
+      "frame": "npc-055",
+      "status": "pending"
+    },
+    {
+      "id": 56,
+      "name": "Professor Quibble",
+      "category": "Mages",
+      "frame": "npc-056",
+      "status": "pending"
+    },
+    {
+      "id": 57,
+      "name": "luna Moon-Puddle",
+      "category": "Mages",
+      "frame": "npc-057",
+      "status": "pending"
+    },
+    {
+      "id": 58,
+      "name": "Cornelius Toad-Stool",
+      "category": "Mages",
+      "frame": "npc-058",
+      "status": "pending"
+    },
+    {
+      "id": 59,
+      "name": "Vespera Soul-Weigher",
+      "category": "Mages",
+      "frame": "npc-059",
+      "status": "pending"
+    },
+    {
+      "id": 60,
+      "name": "Balthazar Dust-Cloak",
+      "category": "Mages",
+      "frame": "npc-060",
+      "status": "pending"
+    },
+    {
+      "id": 61,
+      "name": "Fern Dew-Drop",
+      "category": "Mages",
+      "frame": "npc-061",
+      "status": "pending"
+    },
+    {
+      "id": 62,
+      "name": "Grimwald Hex-Spinner",
+      "category": "Mages",
+      "frame": "npc-062",
+      "status": "pending"
+    },
+    {
+      "id": 63,
+      "name": "Alaric Scroll-Hoarder",
+      "category": "Mages",
+      "frame": "npc-063",
+      "status": "pending"
+    },
+    {
+      "id": 64,
+      "name": "Nyx Shadow-Mender",
+      "category": "Mages",
+      "frame": "npc-064",
+      "status": "pending"
+    },
+    {
+      "id": 65,
+      "name": "Hector Potion-Taster",
+      "category": "Mages",
+      "frame": "npc-065",
+      "status": "pending"
+    },
+    {
+      "id": 66,
+      "name": "Captain Barnacle-Bill",
+      "category": "Travelers",
+      "frame": "npc-066",
+      "status": "pending"
+    },
+    {
+      "id": 67,
+      "name": "Salty Pete",
+      "category": "Travelers",
+      "frame": "npc-067",
+      "status": "pending"
+    },
+    {
+      "id": 68,
+      "name": "Grognar the Mild-Mannered",
+      "category": "Travelers",
+      "frame": "npc-068",
+      "status": "pending"
+    },
+    {
+      "id": 69,
+      "name": "Trixie Coin-Flip",
+      "category": "Travelers",
+      "frame": "npc-069",
+      "status": "pending"
+    },
+    {
+      "id": 70,
+      "name": "Old Man River-Reed",
+      "category": "Travelers",
+      "frame": "npc-070",
+      "status": "pending"
+    },
+    {
+      "id": 71,
+      "name": "Barnaby Driftwood",
+      "category": "Travelers",
+      "frame": "npc-071",
+      "status": "pending"
+    },
+    {
+      "id": 72,
+      "name": "Marigold Wagon-Wheel",
+      "category": "Travelers",
+      "frame": "npc-072",
+      "status": "pending"
+    },
+    {
+      "id": 73,
+      "name": "Skeever-Tooth Sam",
+      "category": "Travelers",
+      "frame": "npc-073",
+      "status": "pending"
+    },
+    {
+      "id": 74,
+      "name": "Jolene Banjo-Strummer",
+      "category": "Travelers",
+      "frame": "npc-074",
+      "status": "pending"
+    },
+    {
+      "id": 75,
+      "name": "Digger Dan",
+      "category": "Travelers",
+      "frame": "npc-075",
+      "status": "pending"
+    },
+    {
+      "id": 76,
+      "name": "Flibbertigibbet",
+      "category": "Travelers",
+      "frame": "npc-076",
+      "status": "pending"
+    },
+    {
+      "id": 77,
+      "name": "Roderick Road-Worn",
+      "category": "Travelers",
+      "frame": "npc-077",
+      "status": "pending"
+    },
+    {
+      "id": 78,
+      "name": "Bessy Bridge-Troll",
+      "category": "Travelers",
+      "frame": "npc-078",
+      "status": "pending"
+    },
+    {
+      "id": 79,
+      "name": "Cletus Mud-Lark",
+      "category": "Travelers",
+      "frame": "npc-079",
+      "status": "pending"
+    },
+    {
+      "id": 80,
+      "name": "Vance Vault-Cracker",
+      "category": "Travelers",
+      "frame": "npc-080",
+      "status": "pending"
+    },
+    {
+      "id": 81,
+      "name": "Mina Moth-Catcher",
+      "category": "Travelers",
+      "frame": "npc-081",
+      "status": "pending"
+    },
+    {
+      "id": 82,
+      "name": "Gordy Goblin-Tosser",
+      "category": "Travelers",
+      "frame": "npc-082",
+      "status": "pending"
+    },
+    {
+      "id": 83,
+      "name": "Sorrowful Sam",
+      "category": "Travelers",
+      "frame": "npc-083",
+      "status": "pending"
+    },
+    {
+      "id": 84,
+      "name": "Pippin Puddle-Skiff",
+      "category": "Travelers",
+      "frame": "npc-084",
+      "status": "pending"
+    },
+    {
+      "id": 85,
+      "name": "Krag Bone-Chewer",
+      "category": "Travelers",
+      "frame": "npc-085",
+      "status": "pending"
+    },
+    {
+      "id": 86,
+      "name": "Lord Reginald Snoot",
+      "category": "Nobles",
+      "frame": "npc-086",
+      "status": "pending"
+    },
+    {
+      "id": 87,
+      "name": "Lady Genevieve Faint-Heart",
+      "category": "Nobles",
+      "frame": "npc-087",
+      "status": "pending"
+    },
+    {
+      "id": 88,
+      "name": "Tax-Collector Peabody",
+      "category": "Nobles",
+      "frame": "npc-088",
+      "status": "pending"
+    },
+    {
+      "id": 89,
+      "name": "Mayor Butterball",
+      "category": "Nobles",
+      "frame": "npc-089",
+      "status": "pending"
+    },
+    {
+      "id": 90,
+      "name": "Judge Hard-Gavel",
+      "category": "Nobles",
+      "frame": "npc-090",
+      "status": "pending"
+    },
+    {
+      "id": 91,
+      "name": "Sir Cedric the Shiny",
+      "category": "Nobles",
+      "frame": "npc-091",
+      "status": "pending"
+    },
+    {
+      "id": 92,
+      "name": "Duchess Von Pumpernickel",
+      "category": "Nobles",
+      "frame": "npc-092",
+      "status": "pending"
+    },
+    {
+      "id": 93,
+      "name": "Clerk Barnaby",
+      "category": "Nobles",
+      "frame": "npc-093",
+      "status": "pending"
+    },
+    {
+      "id": 94,
+      "name": "Baronet Fop-Doodle",
+      "category": "Nobles",
+      "frame": "npc-094",
+      "status": "pending"
+    },
+    {
+      "id": 95,
+      "name": "Arch-Inquisitor Mumble",
+      "category": "Nobles",
+      "frame": "npc-095",
+      "status": "pending"
+    },
+    {
+      "id": 96,
+      "name": "Countess Velvet-Glove",
+      "category": "Nobles",
+      "frame": "npc-096",
+      "status": "pending"
+    },
+    {
+      "id": 97,
+      "name": "Herald Trumpet-Blast",
+      "category": "Nobles",
+      "frame": "npc-097",
+      "status": "pending"
+    },
+    {
+      "id": 98,
+      "name": "Sir Galahad the Lost",
+      "category": "Nobles",
+      "frame": "npc-098",
+      "status": "pending"
+    },
+    {
+      "id": 99,
+      "name": "The Masked Turnip",
+      "category": "Nobles",
+      "frame": "npc-099",
+      "status": "pending"
+    },
+    {
+      "id": 100,
+      "name": "The Mysterious Stranger",
+      "category": "Nobles",
+      "frame": "npc-100",
+      "status": "pending"
+    }
+  ],
+  "geometry": "RGBA and frame grid checked; art approval/gameplay verification pending"
+}

@@ -1,0 +1,949 @@
+{
+  "pack": "BR-ART-006-bosses",
+  "heading": "Distinct frontier bosses — locomotion pilot",
+  "sourceMainRef": "4c42e59f3c2c97dffc8be2adc381e92a919c0da6",
+  "scope": "Art-only production candidate, no runtime edits",
+  "status": "generated",
+  "reviewState": "geometry validated; owner and gameplay QA pending",
+  "notes": "Four frontier bosses reference their existing sprite artwork. Side/three-quarter motion plus mirrored east. Additional legacy boss motions are in BR-ART-005-creatures. Boss attack windups, encounter telegraphs, hurt/death and other directions remain open.",
+  "sourceGroups": [
+    {
+      "key": "bosses-a",
+      "master": "source-art/bosses-a.png",
+      "originalDimensions": [
+        1274,
+        1235
+      ],
+      "edgeWarnings": []
+    }
+  ],
+  "clipCount": 4,
+  "authoredFrames": 16,
+  "exportedFrames": 32,
+  "clips": [
+    {
+      "actor": "bristleback",
+      "action": "walk",
+      "file": "runtime/bristleback-walk.png",
+      "sourceMaster": "source-art/bosses-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/bristleback.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        48,
+        94
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1274,
+        1235
+      ],
+      "sourceCrops": [
+        {
+          "x": 47,
+          "y": 31,
+          "w": 243,
+          "h": 228,
+          "n": 38573,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 361,
+          "y": 32,
+          "w": 245,
+          "h": 227,
+          "n": 38061,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 669,
+          "y": 38,
+          "w": 254,
+          "h": 231,
+          "n": 37486,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 984,
+          "y": 37,
+          "w": 256,
+          "h": 232,
+          "n": 38309,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 13,
+          "w": 87,
+          "h": 82,
+          "n": 4960
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "w": 88,
+          "h": 82,
+          "n": 4954
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "w": 91,
+          "h": 83,
+          "n": 4824
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "w": 92,
+          "h": 83,
+          "n": 4924
+        },
+        {
+          "x": 5,
+          "y": 13,
+          "w": 87,
+          "h": 82,
+          "n": 4960
+        },
+        {
+          "x": 4,
+          "y": 13,
+          "w": 88,
+          "h": 82,
+          "n": 4954
+        },
+        {
+          "x": 3,
+          "y": 12,
+          "w": 91,
+          "h": 83,
+          "n": 4824
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "w": 92,
+          "h": 83,
+          "n": 4924
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "8fca5750f778bbdd26f908dec92e5e0384745ec6703f09781221a829db48f8d3",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "boss",
+      "name": "Bristleback",
+      "registryId": "wilds.creature.bristleback",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 1,
+              "x": 96,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 2,
+              "x": 192,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 3,
+              "x": 288,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 5,
+              "x": 96,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 6,
+              "x": 192,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 7,
+              "x": 288,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Standalone motion clip; existing runtime unchanged.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "broodmother",
+      "action": "walk",
+      "file": "runtime/broodmother-walk.png",
+      "sourceMaster": "source-art/bosses-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/broodmother.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        48,
+        94
+      ],
+      "fps": 8,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1274,
+        1235
+      ],
+      "sourceCrops": [
+        {
+          "x": 39,
+          "y": 340,
+          "w": 257,
+          "h": 219,
+          "n": 33502,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 360,
+          "y": 340,
+          "w": 250,
+          "h": 219,
+          "n": 30968,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 669,
+          "y": 341,
+          "w": 258,
+          "h": 220,
+          "n": 30124,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 996,
+          "y": 337,
+          "w": 247,
+          "h": 224,
+          "n": 30790,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 2,
+          "y": 17,
+          "w": 92,
+          "h": 78,
+          "n": 4276
+        },
+        {
+          "x": 3,
+          "y": 17,
+          "w": 89,
+          "h": 78,
+          "n": 3930
+        },
+        {
+          "x": 2,
+          "y": 17,
+          "w": 92,
+          "h": 78,
+          "n": 3795
+        },
+        {
+          "x": 4,
+          "y": 15,
+          "w": 88,
+          "h": 80,
+          "n": 3924
+        },
+        {
+          "x": 2,
+          "y": 17,
+          "w": 92,
+          "h": 78,
+          "n": 4276
+        },
+        {
+          "x": 4,
+          "y": 17,
+          "w": 89,
+          "h": 78,
+          "n": 3930
+        },
+        {
+          "x": 2,
+          "y": 17,
+          "w": 92,
+          "h": 78,
+          "n": 3795
+        },
+        {
+          "x": 4,
+          "y": 15,
+          "w": 88,
+          "h": 80,
+          "n": 3924
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "c50141809944e59f454de9ecf3d471deb1c55ea5a4ac604589a99e7d6d03903f",
+      "frameDurationsMs": [
+        125,
+        125,
+        125,
+        125
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "boss",
+      "name": "The Broodmother",
+      "registryId": "wilds.creature.broodmother",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 1,
+              "x": 96,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 2,
+              "x": 192,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 3,
+              "x": 288,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 5,
+              "x": 96,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 6,
+              "x": 192,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 7,
+              "x": 288,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Standalone motion clip; existing runtime unchanged.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "copperback-guardian",
+      "action": "walk",
+      "file": "runtime/copperback-guardian-walk.png",
+      "sourceMaster": "source-art/bosses-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/copperback-guardian.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        48,
+        94
+      ],
+      "fps": 7,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1274,
+        1235
+      ],
+      "sourceCrops": [
+        {
+          "x": 49,
+          "y": 612,
+          "w": 249,
+          "h": 233,
+          "n": 36254,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 352,
+          "y": 613,
+          "w": 259,
+          "h": 232,
+          "n": 32813,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 673,
+          "y": 616,
+          "w": 246,
+          "h": 237,
+          "n": 33885,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 996,
+          "y": 613,
+          "w": 236,
+          "h": 240,
+          "n": 34399,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 4,
+          "y": 12,
+          "w": 88,
+          "h": 83,
+          "n": 4570
+        },
+        {
+          "x": 2,
+          "y": 13,
+          "w": 92,
+          "h": 82,
+          "n": 4126
+        },
+        {
+          "x": 4,
+          "y": 11,
+          "w": 87,
+          "h": 84,
+          "n": 4241
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 84,
+          "h": 85,
+          "n": 4345
+        },
+        {
+          "x": 4,
+          "y": 12,
+          "w": 88,
+          "h": 83,
+          "n": 4570
+        },
+        {
+          "x": 2,
+          "y": 13,
+          "w": 92,
+          "h": 82,
+          "n": 4126
+        },
+        {
+          "x": 5,
+          "y": 11,
+          "w": 87,
+          "h": 84,
+          "n": 4241
+        },
+        {
+          "x": 6,
+          "y": 10,
+          "w": 84,
+          "h": 85,
+          "n": 4345
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "83985e0e81ca844b719f7c344b4eb2c262afc3da5c5af0da3b5baad7b7a992a1",
+      "frameDurationsMs": [
+        143,
+        143,
+        143,
+        143
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "boss",
+      "name": "Copperback Guardian",
+      "registryId": "wilds.creature.copperback",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 1,
+              "x": 96,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 2,
+              "x": 192,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 3,
+              "x": 288,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 5,
+              "x": 96,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 6,
+              "x": 192,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 7,
+              "x": 288,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Standalone motion clip; existing runtime unchanged.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    },
+    {
+      "actor": "forgotten-sentinel",
+      "action": "walk",
+      "file": "runtime/forgotten-sentinel-walk.png",
+      "sourceMaster": "source-art/bosses-a.png",
+      "sourceReference": "public/assets/blackroot/beyond/creatures/forgotten-sentinel.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "columns": 4,
+      "rows": 2,
+      "directions": [
+        "west",
+        "east"
+      ],
+      "mirrored": [
+        "east"
+      ],
+      "pivot": [
+        48,
+        94
+      ],
+      "fps": 7,
+      "loop": true,
+      "frameCount": 8,
+      "uniqueNativeFrames": 8,
+      "sourceFrames": 4,
+      "sourceSize": [
+        1274,
+        1235
+      ],
+      "sourceCrops": [
+        {
+          "x": 50,
+          "y": 900,
+          "w": 237,
+          "h": 250,
+          "n": 35291,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 355,
+          "y": 902,
+          "w": 250,
+          "h": 252,
+          "n": 35430,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 672,
+          "y": 903,
+          "w": 250,
+          "h": 257,
+          "n": 34987,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 991,
+          "y": 904,
+          "w": 242,
+          "h": 255,
+          "n": 35447,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 6,
+          "y": 6,
+          "w": 84,
+          "h": 89,
+          "n": 4443
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "w": 89,
+          "h": 89,
+          "n": 4462
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "w": 89,
+          "h": 91,
+          "n": 4402
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 86,
+          "h": 90,
+          "n": 4435
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "w": 84,
+          "h": 89,
+          "n": 4443
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "w": 89,
+          "h": 89,
+          "n": 4462
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "w": 89,
+          "h": 91,
+          "n": 4402
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "w": 86,
+          "h": 90,
+          "n": 4435
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "f28c007fdbe110900b9d26f9cfe7bbc7af6c682822fbd59fa4ea362e90a4b59a",
+      "frameDurationsMs": [
+        143,
+        143,
+        143,
+        143
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "boss",
+      "name": "The Forgotten Sentinel",
+      "registryId": "wilds.creature.forgotten-sentinel",
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "west",
+          "row": 0,
+          "derived": false,
+          "orientation": "front-left/profile candidate",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 1,
+              "x": 96,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 2,
+              "x": 192,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 3,
+              "x": 288,
+              "y": 0,
+              "width": 96,
+              "height": 96
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 1,
+          "derived": true,
+          "orientation": "mirrored front-right/profile candidate",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 5,
+              "x": 96,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 6,
+              "x": 192,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            },
+            {
+              "index": 7,
+              "x": 288,
+              "y": 96,
+              "width": 96,
+              "height": 96
+            }
+          ]
+        }
+      ],
+      "missingDirections": [
+        "south",
+        "north",
+        "independently drawn east for asymmetric poses"
+      ],
+      "textureFilter": "nearest",
+      "frameContract": "Standalone motion clip; existing runtime unchanged.",
+      "notes": "Mirrored east is a preview/implementation option; equipment handedness may flip, do not call it independently authored.",
+      "gameVerified": false
+    }
+  ]
+}

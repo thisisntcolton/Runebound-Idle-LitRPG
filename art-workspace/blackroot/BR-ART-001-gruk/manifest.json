@@ -1,0 +1,984 @@
+{
+  "pack": "BR-ART-001-gruk",
+  "heading": "Gruk — locomotion & idle",
+  "sourceMainRef": "4c42e59f3c2c97dffc8be2adc381e92a919c0da6",
+  "scope": "Art-only production candidate, no runtime edits",
+  "status": "generated",
+  "reviewState": "geometry validated; owner and gameplay QA pending",
+  "notes": "Four-direction walk and restrained idle. Separate 4×4 atlases at 48×56, (24,52) pivot. Walk 9 fps; idle 5 fps. Use the existing game base sheet until integration is separately approved.",
+  "sourceGroups": [
+    {
+      "key": "gruk-idle",
+      "master": "source-art/gruk-idle.png",
+      "originalDimensions": [
+        1262,
+        1246
+      ],
+      "edgeWarnings": []
+    },
+    {
+      "key": "gruk-walk",
+      "master": "source-art/gruk-walk.png",
+      "originalDimensions": [
+        1190,
+        1322
+      ],
+      "edgeWarnings": []
+    }
+  ],
+  "clipCount": 2,
+  "authoredFrames": 32,
+  "exportedFrames": 32,
+  "clips": [
+    {
+      "actor": "gruk",
+      "action": "idle",
+      "file": "runtime/gruk-idle.png",
+      "sourceMaster": "source-art/gruk-idle.png",
+      "sourceReference": "src/orcvillage/assets/sprites/gruk.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 48,
+      "frameHeight": 56,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        24,
+        52
+      ],
+      "fps": 5,
+      "loop": true,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1262,
+        1246
+      ],
+      "sourceCrops": [
+        {
+          "x": 112,
+          "y": 57,
+          "w": 158,
+          "h": 229,
+          "n": 23829,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 404,
+          "y": 54,
+          "w": 158,
+          "h": 232,
+          "n": 24009,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 693,
+          "y": 61,
+          "w": 163,
+          "h": 230,
+          "n": 24077,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 987,
+          "y": 64,
+          "w": 162,
+          "h": 227,
+          "n": 23889,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 139,
+          "y": 360,
+          "w": 109,
+          "h": 230,
+          "n": 18526,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 433,
+          "y": 357,
+          "w": 106,
+          "h": 233,
+          "n": 18858,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 721,
+          "y": 360,
+          "w": 111,
+          "h": 230,
+          "n": 19040,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1016,
+          "y": 365,
+          "w": 111,
+          "h": 225,
+          "n": 18509,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 131,
+          "y": 652,
+          "w": 103,
+          "h": 234,
+          "n": 17824,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 423,
+          "y": 647,
+          "w": 103,
+          "h": 237,
+          "n": 18030,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 713,
+          "y": 657,
+          "w": 107,
+          "h": 229,
+          "n": 18192,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 1006,
+          "y": 657,
+          "w": 105,
+          "h": 227,
+          "n": 17764,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 112,
+          "y": 946,
+          "w": 159,
+          "h": 239,
+          "n": 24643,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 403,
+          "y": 945,
+          "w": 161,
+          "h": 240,
+          "n": 25218,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 694,
+          "y": 951,
+          "w": 162,
+          "h": 235,
+          "n": 24494,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 987,
+          "y": 956,
+          "w": 163,
+          "h": 230,
+          "n": 24797,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 8,
+          "y": 6,
+          "w": 32,
+          "h": 47,
+          "n": 991
+        },
+        {
+          "x": 8,
+          "y": 6,
+          "w": 32,
+          "h": 47,
+          "n": 995
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 33,
+          "h": 47,
+          "n": 997
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "w": 33,
+          "h": 46,
+          "n": 1001
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "w": 22,
+          "h": 47,
+          "n": 766
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "w": 22,
+          "h": 48,
+          "n": 805
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "w": 23,
+          "h": 47,
+          "n": 812
+        },
+        {
+          "x": 12,
+          "y": 7,
+          "w": 23,
+          "h": 46,
+          "n": 786
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "w": 21,
+          "h": 48,
+          "n": 750
+        },
+        {
+          "x": 13,
+          "y": 5,
+          "w": 21,
+          "h": 48,
+          "n": 745
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "w": 22,
+          "h": 47,
+          "n": 771
+        },
+        {
+          "x": 13,
+          "y": 7,
+          "w": 21,
+          "h": 46,
+          "n": 719
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 32,
+          "h": 49,
+          "n": 1012
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "w": 33,
+          "h": 49,
+          "n": 1056
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 33,
+          "h": 48,
+          "n": 1016
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "w": 33,
+          "h": 47,
+          "n": 1028
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "02c23ed9759185b931eef46f86392d9991efee386fa247c94ef677f94eaf827b",
+      "frameDurationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "hero",
+      "name": "Gruk",
+      "registryId": null,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 1,
+              "x": 48,
+              "y": 0,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 2,
+              "x": 96,
+              "y": 0,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 3,
+              "x": 144,
+              "y": 0,
+              "width": 48,
+              "height": 56
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 56,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 5,
+              "x": 48,
+              "y": 56,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 6,
+              "x": 96,
+              "y": 56,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 7,
+              "x": 144,
+              "y": 56,
+              "width": 48,
+              "height": 56
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 112,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 9,
+              "x": 48,
+              "y": 112,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 10,
+              "x": 96,
+              "y": 112,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 11,
+              "x": 144,
+              "y": 112,
+              "width": 48,
+              "height": 56
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 168,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 13,
+              "x": 48,
+              "y": 168,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 14,
+              "x": 96,
+              "y": 168,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 15,
+              "x": 144,
+              "y": 168,
+              "width": 48,
+              "height": 56
+            }
+          ]
+        }
+      ],
+      "missingDirections": [],
+      "textureFilter": "nearest",
+      "frameContract": "Standalone motion clip; existing runtime unchanged.",
+      "notes": "All four direction rows independently generated.",
+      "gameVerified": false
+    },
+    {
+      "actor": "gruk",
+      "action": "walk",
+      "file": "runtime/gruk-walk.png",
+      "sourceMaster": "source-art/gruk-walk.png",
+      "sourceReference": "src/orcvillage/assets/sprites/gruk.png",
+      "designStatus": "reference-matched candidate",
+      "frameWidth": 48,
+      "frameHeight": 56,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        24,
+        52
+      ],
+      "fps": 9,
+      "loop": true,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1190,
+        1322
+      ],
+      "sourceCrops": [
+        {
+          "x": 104,
+          "y": 85,
+          "w": 148,
+          "h": 218,
+          "n": 20542,
+          "row": 0,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 381,
+          "y": 84,
+          "w": 147,
+          "h": 218,
+          "n": 19955,
+          "row": 0,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 659,
+          "y": 86,
+          "w": 150,
+          "h": 216,
+          "n": 21128,
+          "row": 0,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 939,
+          "y": 81,
+          "w": 141,
+          "h": 221,
+          "n": 19746,
+          "row": 0,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 104,
+          "y": 393,
+          "w": 139,
+          "h": 209,
+          "n": 17647,
+          "row": 1,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 399,
+          "y": 390,
+          "w": 109,
+          "h": 212,
+          "n": 15137,
+          "row": 1,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 671,
+          "y": 393,
+          "w": 134,
+          "h": 209,
+          "n": 17845,
+          "row": 1,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 961,
+          "y": 390,
+          "w": 107,
+          "h": 212,
+          "n": 16167,
+          "row": 1,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 104,
+          "y": 699,
+          "w": 142,
+          "h": 209,
+          "n": 17403,
+          "row": 2,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 406,
+          "y": 695,
+          "w": 102,
+          "h": 213,
+          "n": 14292,
+          "row": 2,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 653,
+          "y": 702,
+          "w": 142,
+          "h": 206,
+          "n": 18305,
+          "row": 2,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 946,
+          "y": 699,
+          "w": 117,
+          "h": 209,
+          "n": 15338,
+          "row": 2,
+          "col": 3,
+          "edge": false
+        },
+        {
+          "x": 104,
+          "y": 1019,
+          "w": 146,
+          "h": 220,
+          "n": 20018,
+          "row": 3,
+          "col": 0,
+          "edge": false
+        },
+        {
+          "x": 383,
+          "y": 1016,
+          "w": 143,
+          "h": 222,
+          "n": 19389,
+          "row": 3,
+          "col": 1,
+          "edge": false
+        },
+        {
+          "x": 659,
+          "y": 1020,
+          "w": 150,
+          "h": 218,
+          "n": 20743,
+          "row": 3,
+          "col": 2,
+          "edge": false
+        },
+        {
+          "x": 937,
+          "y": 1016,
+          "w": 145,
+          "h": 222,
+          "n": 19891,
+          "row": 3,
+          "col": 3,
+          "edge": false
+        }
+      ],
+      "nativeBounds": [
+        {
+          "x": 7,
+          "y": 5,
+          "w": 33,
+          "h": 48,
+          "n": 1008
+        },
+        {
+          "x": 8,
+          "y": 5,
+          "w": 32,
+          "h": 48,
+          "n": 955
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 33,
+          "h": 48,
+          "n": 1030
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 31,
+          "h": 49,
+          "n": 962
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 31,
+          "h": 46,
+          "n": 866
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "w": 24,
+          "h": 47,
+          "n": 732
+        },
+        {
+          "x": 9,
+          "y": 7,
+          "w": 30,
+          "h": 46,
+          "n": 883
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "w": 24,
+          "h": 47,
+          "n": 811
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 31,
+          "h": 46,
+          "n": 831
+        },
+        {
+          "x": 12,
+          "y": 6,
+          "w": 23,
+          "h": 47,
+          "n": 706
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 31,
+          "h": 45,
+          "n": 863
+        },
+        {
+          "x": 11,
+          "y": 7,
+          "w": 26,
+          "h": 46,
+          "n": 747
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 32,
+          "h": 49,
+          "n": 980
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 32,
+          "h": 49,
+          "n": 957
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "w": 33,
+          "h": 48,
+          "n": 998
+        },
+        {
+          "x": 8,
+          "y": 4,
+          "w": 32,
+          "h": 49,
+          "n": 974
+        }
+      ],
+      "edgeWarnings": [],
+      "sha256": "20c18e815465daa008a47463aa1691aa227dfe081be481fd0aff2f7868c80e9d",
+      "frameDurationsMs": [
+        111,
+        111,
+        111,
+        111
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "category": "hero",
+      "name": "Gruk",
+      "registryId": null,
+      "legacyEncounter": null,
+      "portraitFrame": null,
+      "sourceMasterNote": "Lossless PNG review-resolution copy (point-sampled to fit 768px); original generated image preserved in the generation history. Source crop coordinates refer to original full-size master.",
+      "nativeStatus": "Geometry validated; visual and in-engine approval pending",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 1,
+              "x": 48,
+              "y": 0,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 2,
+              "x": 96,
+              "y": 0,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 3,
+              "x": 144,
+              "y": 0,
+              "width": 48,
+              "height": 56
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 56,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 5,
+              "x": 48,
+              "y": 56,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 6,
+              "x": 96,
+              "y": 56,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 7,
+              "x": 144,
+              "y": 56,
+              "width": 48,
+              "height": 56
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 112,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 9,
+              "x": 48,
+              "y": 112,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 10,
+              "x": 96,
+              "y": 112,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 11,
+              "x": 144,
+              "y": 112,
+              "width": 48,
+              "height": 56
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "orientation": "cardinal",
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 168,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 13,
+              "x": 48,
+              "y": 168,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 14,
+              "x": 96,
+              "y": 168,
+              "width": 48,
+              "height": 56
+            },
+            {
+              "index": 15,
+              "x": 144,
+              "y": 168,
+              "width": 48,
+              "height": 56
+            }
+          ]
+        }
+      ],
+      "missingDirections": [],
+      "textureFilter": "nearest",
+      "frameContract": "Standalone motion clip; existing runtime unchanged.",
+      "notes": "All four direction rows independently generated.",
+      "gameVerified": false
+    }
+  ]
+}
