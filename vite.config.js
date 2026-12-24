@@ -9,6 +9,8 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 // Vercel exposes the commit it is building from; locally there is none, and
 // "local" is a more honest answer than a stale SHA.
 const commit = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || 'local';
+// Ship infrastructure without exposing multiplayer on the live main release.
+const blackrootOfflineRelease = process.env.VERCEL_ENV === 'production' && process.env.VERCEL_GIT_COMMIT_REF === 'main';
 const godsPitEnabled = process.env.VERCEL_ENV
   ? ['production', 'preview', 'development'].includes(process.env.VERCEL_ENV)
   : !process.env.VERCEL;
@@ -16,6 +18,10 @@ const godsPitEnabled = process.env.VERCEL_ENV
 export default defineConfig({
   base: './',
   define: {
+    ...(blackrootOfflineRelease ? {
+      'import.meta.env.VITE_BLACKROOT_ONLINE_ENABLED': JSON.stringify('false'),
+      'import.meta.env.VITE_BLACKROOT_DEV_LOGIN': JSON.stringify('false'),
+    } : {}),
     __APP_VERSION__: JSON.stringify(pkg.version),
     __GODS_PIT_PREVIEW__: JSON.stringify(godsPitEnabled),
     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),

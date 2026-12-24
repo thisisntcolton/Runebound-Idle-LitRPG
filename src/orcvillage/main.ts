@@ -11,6 +11,10 @@ import { installMobilePreferences } from './ui/MobilePreferences';
 import { installSettingsPosition } from './ui/SettingsPosition';
 import { mobileViewport, ViewportHeight } from './ui/ViewportHeight';
 import { resizeGameToParent } from './ui/ResizeGame';
+import { OnlineScene, onlineEnabled, installOnlineEntry } from './online/OnlineScene';
+
+installOnlineEntry();
+const onlineMode=onlineEnabled()&&new URLSearchParams(location.search).get('online')==='1';
 
 const parent = document.getElementById('game')!;
 const viewportHeight = new ViewportHeight();
@@ -48,7 +52,7 @@ const game = new Phaser.Game({
   type: Phaser.AUTO, parent, width: 360, height: 640,
   pixelArt: true, backgroundColor: '#283322',
   scale: { mode: Phaser.Scale.RESIZE, autoCenter: Phaser.Scale.CENTER_BOTH },
-  input: { activePointers: 3 }, scene: [MainScene],
+  input: { activePointers: 3 }, scene: [onlineMode?OnlineScene:MainScene],
 });
 let frame = 0;
 function scheduleResize() {

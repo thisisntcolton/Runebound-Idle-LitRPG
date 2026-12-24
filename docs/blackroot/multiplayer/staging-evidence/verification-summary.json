@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-24",
+  "sourceCheckpoint": "e0b17ce5aa39fa6a8b8ffa409f3b6b0dc7ec7a5c",
+  "productionBaseline": "195ba3f",
+  "serverTests": {
+    "passed": 25,
+    "failed": 0
+  },
+  "realPostgreSQL": {
+    "version": "17.7",
+    "passed": 10,
+    "failed": 0,
+    "includesStoppedDatabaseFailureCase": true
+  },
+  "sharedGameTests": {
+    "passed": 57,
+    "failed": 0
+  },
+  "existingBlackrootFiles": {
+    "passed": 48,
+    "failed": 0
+  },
+  "frontendTypecheck": "passed",
+  "serverBuild": "passed",
+  "defaultAndStagingBuilds": "passed",
+  "serverRuntimeAuditVulnerabilities": 0,
+  "railwayTemplate": {
+    "sdk": "3.26.0",
+    "typeDiagnostics": 0,
+    "applied": false
+  },
+  "defaultDisabledEntrySmoke": {
+    "pages": 7,
+    "status": 200,
+    "pageErrors": 0,
+    "onlineUi": 0
+  },
+  "browserEvidence": "compiled-browser-validation.json",
+  "loadEvidence": "postgres-load.json",
+  "hostedGoogleOAuth": "unrun",
+  "internetStaging": "not provisioned or deployed",
+  "physicalDevices": "unrun",
+  "dockerImageExecution": "unrun",
+  "backupRestoreDrill": "unrun"
+}

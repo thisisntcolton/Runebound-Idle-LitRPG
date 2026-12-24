@@ -1,0 +1,6 @@
+-- Historical prototype bootstrap is superseded by versioned migrations.
+-- Configure BLACKROOT_DATABASE_URL securely, then run:
+--   npm run build
+--   npm run migrate
+-- See migrations/001_online_relations.sql and 002_control_state.sql.
+-- Never run migrations against the production Idle Realms database.
