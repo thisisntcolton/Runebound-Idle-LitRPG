@@ -9,7 +9,7 @@ The original G6-ART-001 starter pack documentation and source art remain in [doc
 | [G6-ART-002](G6-ART-002-merchant/) | Merchant idle, walk, pour, serve; all four directions, 64 frames; recommended and legacy-compatible atlas | Art prepared; in-game validation pending |
 | [G6-ART-003](G6-ART-003-customers/) | Seven customers; four directional idle, walk, order, receive, drink, pay clips; 280 frames | Art prepared; in-game validation pending |
 | [G6-ART-004](G6-ART-004-environments/) | Modular beer stand, tiki bar, tavern architecture, furniture, decor, roofs and 32px terrain; 128 modules | Art prepared; in-game validation pending |
-| G6-ART-005 | Drinks, ingredients, food, inventory icons | Proposed |
+| [G6-ART-005](G6-ART-005-consumables/) | Drinks, brewing ingredients, pantry, food, inventory and world icons; 128 icons and 112 tabletop sprites | Art prepared; in-game validation pending |
 | G6-ART-006 | Modular buildings and interior components | Proposed |
 | G6-ART-007 | Employees and specialist workers | Proposed |
 | G6-ART-008 | Towns, markets and trading environments | Proposed |
