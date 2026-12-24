@@ -30,6 +30,7 @@ export async function startService(options:Options) {
   const sessionMs=options.sessionMs??86400000;const reconnectMs=options.reconnectMs??30000;
   let tick=0;let enabled=options.enabled!==false;let persistenceHealthy=true;let bytesOut=0;let messagesIn=0;
   let simulationMaxMs=0;let lastSimulation=performance.now();
+  let authQueue:Promise<void>=Promise.resolve();
   const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
   const persist=async()=>{try{await store.persist();persistenceHealthy=true;}catch{persistenceHealthy=false;log({event:'persistence_failed'});throw new Error('persistence_unavailable');}};
   const send=(peer:Peer,message:ServerMessage)=>{
@@ -90,6 +91,7 @@ export async function startService(options:Options) {
     if(!account)throw new Error('authentication_required');
     const previous=active.get(account.id);
     if(previous){oldRoom=oldRoom??previous.room?.info.id;leave(previous,false);if(previous.tokenHash)delete store.data.sessions[previous.tokenHash];previous.socket.close(4001,'duplicate_session');}
+    for(const [key,session]of Object.entries(store.data.sessions))if(session.accountId===account.id)delete store.data.sessions[key];
     const token=randomBytes(32).toString('base64url');peer.tokenHash=hash(token);peer.account=account;peer.expires=Date.now()+sessionMs;
     store.data.sessions[peer.tokenHash]={accountId:account.id,expires:peer.expires};
     await persist();if(peer.socket.readyState!==WebSocket.OPEN){delete store.data.sessions[peer.tokenHash];await persist();return;}active.set(account.id,peer);clearTimeout(peer.authTimer);
@@ -102,7 +104,7 @@ export async function startService(options:Options) {
     if(!rate(peer.rates,'all',80,1000))throw new Error('rate_limited');
     const data=JSON.parse(raw.toString());
     if(!data||typeof data!=='object'||Array.isArray(data)||typeof data.type!=='string')throw new Error('invalid_message');
-    if(data.type==='auth'){await authenticate(peer,data);return;}
+    if(data.type==='auth'){const operation=authQueue.then(()=>authenticate(peer,data));authQueue=operation.catch(()=>{});await operation;return;}
     if(!peer.account)throw new Error('authentication_required');
     if(peer.expires<Date.now()){peer.socket.close(4003,'session_expired');return;}
     if(!persistenceHealthy)throw new Error('persistence_unavailable');
@@ -147,7 +149,7 @@ export async function startService(options:Options) {
         }else if(data.action==='report'){
           if(typeof data.reason!=='string'||data.reason.trim().length<3||data.reason.length>300||!rate(peer.rates,'report',3,60000))throw new Error('invalid_report');
           store.data.reports.push({id:randomUUID(),reporter:account.characterId,target:target.characterId,reason:data.reason.trim(),at:Date.now(),roomId:peer.room.info.id,evidence:peer.room.history.filter(l=>l.playerId===target.characterId).slice(-10).map(l=>({text:l.text,at:l.at}))});
-          store.data.reports=store.data.reports.filter(r=>r.at>Date.now()-30*86400000);
+          store.data.reports=store.data.reports.filter(r=>r.at>Date.now()-30*86400000).slice(-10000);
         }else throw new Error('invalid_social');
         await persist();send(peer,{type:'social',action:data.action,target:data.target});break;
       }
@@ -174,6 +176,7 @@ export async function startService(options:Options) {
     }catch{json({error:'invalid_request'},400);}
   });
   const wss=new WebSocketServer({noServer:true,maxPayload:4096,perMessageDeflate:false});
+  http.headersTimeout=5000;http.requestTimeout=10000;
   http.on('upgrade',(req,socket,head)=>{
     if(!enabled||!persistenceHealthy||req.url!=='/ws'||!allowed(req)||peers.size>=1024||!rate(httpRates,'ws:'+(req.socket.remoteAddress??''),120,60000)){socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');return;}
     wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));
@@ -183,6 +186,7 @@ export async function startService(options:Options) {
     peer.authTimer=setTimeout(()=>socket.close(4003,'authentication_timeout'),5000);
     let chain=Promise.resolve();let queued=0;
     socket.on('message',(raw,isBinary)=>{
+      if(!rate(peer.rates,'wire',100,1000)){socket.close(1008,'message_flood');return;}
       if(isBinary){error(peer,'invalid_message');return;}
       if(++queued>100){socket.close(1008,'message_flood');return;}
       chain=chain.then(()=>message(peer,raw as Buffer)).catch(err=>{
@@ -233,8 +237,9 @@ export async function startService(options:Options) {
     port,rooms,store,metrics:()=>({players:active.size,rooms:rooms.size,bytesOut,messagesIn,simulationMaxMs,rss:process.memoryUsage().rss,tick}),
     setEnabled(value:boolean){enabled=value;if(!value)for(const peer of peers)peer.socket.close(1012,'online_disabled');},
     async close(){enabled=false;clearInterval(simulation);clearInterval(snapshots);clearInterval(maintenance);for(const peer of peers){leave(peer,false);peer.socket.close(1012,'server_restart');}
-      await persist();await new Promise<void>(resolve=>{wss.close(()=>resolve());setTimeout(()=>{for(const peer of peers)peer.socket.terminate();resolve();},1000).unref();});
-      await new Promise<void>(resolve=>http.close(()=>resolve()));await store.close();}
+      let persistenceError:unknown;try{await persist();}catch(error){persistenceError=error;}
+      await new Promise<void>(resolve=>{wss.close(()=>resolve());setTimeout(()=>{for(const peer of peers)peer.socket.terminate();resolve();},1000).unref();});
+      await new Promise<void>(resolve=>http.close(()=>resolve()));await store.close();if(persistenceError)throw persistenceError;}
   };
 }
 function equalSecret(a:string,b:string){const first=createHash('sha256').update(a).digest(),second=createHash('sha256').update(b).digest();return timingSafeEqual(first,second);}
