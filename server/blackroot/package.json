@@ -4,9 +4,12 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/copy-migrations.mjs",
     "start": "node dist/server/blackroot/index.js",
-    "test": "npm run build && node --test test/*.test.mjs"
+    "migrate": "node dist/server/blackroot/migrate.js",
+    "admin": "node dist/server/blackroot/admin-cli.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:postgres": "npm run build && node --test test/postgres.integration.mjs"
   },
   "dependencies": { "ws": "^8.18.3", "pg": "^8.16.3" },
   "devDependencies": { "@types/ws": "^8.18.1", "@types/pg": "^8.15.5", "@types/node": "^22.15.0", "typescript": "^5.8.3" }
