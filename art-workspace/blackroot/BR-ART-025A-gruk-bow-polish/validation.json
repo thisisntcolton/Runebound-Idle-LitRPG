@@ -1,0 +1,110 @@
+{
+  "pack": "BR-ART-025A-gruk-bow-polish",
+  "clipCount": 4,
+  "totalFrames": 48,
+  "geometryPass": true,
+  "reports": [
+    {
+      "id": "bow",
+      "columns": 4,
+      "rows": 4,
+      "cellSize": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "nonemptyFrames": 16,
+      "distinctFrames": 16,
+      "minMargin": 6,
+      "binaryAlpha": true,
+      "neutralLightEdgePixels": 5,
+      "opaquePixels": 16077,
+      "heightRange": [
+        45,
+        52
+      ],
+      "sha256": "5c02b30ba39d2d889f48ab64ac668458a8a3335f0d903b0ee343612f7a01012b",
+      "geometryPass": true
+    },
+    {
+      "id": "gather-clean",
+      "columns": 4,
+      "rows": 4,
+      "cellSize": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "nonemptyFrames": 16,
+      "distinctFrames": 16,
+      "minMargin": 7,
+      "binaryAlpha": true,
+      "neutralLightEdgePixels": 0,
+      "opaquePixels": 15218,
+      "heightRange": [
+        35,
+        48
+      ],
+      "sha256": "6b6755a28c9371531701297a664ee78fecd28e4364e5b7ce73e77da916c5a979",
+      "geometryPass": true
+    },
+    {
+      "id": "rest-breath",
+      "columns": 2,
+      "rows": 4,
+      "cellSize": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "nonemptyFrames": 8,
+      "distinctFrames": 8,
+      "minMargin": 7,
+      "binaryAlpha": true,
+      "neutralLightEdgePixels": 0,
+      "opaquePixels": 6815,
+      "heightRange": [
+        35,
+        39
+      ],
+      "sha256": "e71988851c9e6b948fc54379d8508e53783c192f7377795f11c3881de89554cd",
+      "geometryPass": true
+    },
+    {
+      "id": "sleep-breath",
+      "columns": 2,
+      "rows": 4,
+      "cellSize": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "nonemptyFrames": 8,
+      "distinctFrames": 8,
+      "minMargin": 6,
+      "binaryAlpha": true,
+      "neutralLightEdgePixels": 0,
+      "opaquePixels": 6836,
+      "heightRange": [
+        23,
+        31
+      ],
+      "sha256": "c169b0ff08b9b38c651e063d358b392fae1c668f3a90918b4ea5e882d9b5e2fa",
+      "geometryPass": true
+    }
+  ],
+  "edgeMetric": "Count of opaque boundary pixels min RGB≥160 & max-min≤45. This is only a pale-neutral heuristic, not proof of seamless visual appearance.",
+  "runtimeVerified": false
+}

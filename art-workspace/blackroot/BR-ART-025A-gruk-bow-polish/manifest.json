@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": 1,
+  "pack": "BR-ART-025A-gruk-bow-polish",
+  "heading": "Blackroot – Gruk bow and finishing polish",
+  "scope": "Art-only follow-up; retain all earlier assets; no runtime code/merge/deploy",
+  "status": "generated",
+  "dependencies": [
+    "BR-ART-025"
+  ],
+  "reviewState": "geometry checked, owner/runtime QA pending",
+  "clipCount": 4,
+  "authoredFrames": 48,
+  "exportedFrames": 48,
+  "directions": [
+    "south",
+    "west",
+    "east",
+    "north"
+  ],
+  "clips": [
+    {
+      "actor": "gruk",
+      "action": "bow",
+      "variant": "bow",
+      "file": "runtime/gruk-bow.png",
+      "sourceMasters": [
+        "source-art/gruk-bow.png",
+        "source-art/gruk-bow-depth.png"
+      ],
+      "preview": "previews/gruk-bow-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "pivot": [
+        32,
+        64
+      ],
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "frameCount": 16,
+      "loop": false,
+      "frameDurationsMs": [
+        140,
+        280,
+        80,
+        200
+      ],
+      "phaseNames": [
+        "ready",
+        "draw",
+        "release",
+        "recover"
+      ],
+      "contactFrame": 2,
+      "textureFilter": "nearest",
+      "sha256": "5c02b30ba39d2d889f48ab64ac668458a8a3335f0d903b0ee343612f7a01012b",
+      "nativeBounds": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 17,
+          "y": 18,
+          "w": 31,
+          "h": 47,
+          "pixels": 1027
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 16,
+          "y": 18,
+          "w": 32,
+          "h": 47,
+          "pixels": 996
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 16,
+          "y": 18,
+          "w": 33,
+          "h": 47,
+          "pixels": 1015
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 17,
+          "y": 18,
+          "w": 30,
+          "h": 47,
+          "pixels": 997
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 15,
+          "y": 18,
+          "w": 30,
+          "h": 47,
+          "pixels": 931
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 7,
+          "y": 19,
+          "w": 40,
+          "h": 46,
+          "pixels": 1114
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 9,
+          "y": 18,
+          "w": 39,
+          "h": 47,
+          "pixels": 1105
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 14,
+          "y": 19,
+          "w": 29,
+          "h": 46,
+          "pixels": 930
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 20,
+          "y": 19,
+          "w": 30,
+          "h": 46,
+          "pixels": 952
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 18,
+          "y": 19,
+          "w": 40,
+          "h": 46,
+          "pixels": 1097
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 17,
+          "y": 20,
+          "w": 39,
+          "h": 45,
+          "pixels": 1074
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 21,
+          "y": 20,
+          "w": 30,
+          "h": 45,
+          "pixels": 925
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 17,
+          "y": 13,
+          "w": 30,
+          "h": 52,
+          "pixels": 934
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 16,
+          "y": 13,
+          "w": 32,
+          "h": 52,
+          "pixels": 1000
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 16,
+          "y": 14,
+          "w": 32,
+          "h": 51,
+          "pixels": 1004
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 17,
+          "y": 13,
+          "w": 31,
+          "h": 52,
+          "pixels": 976
+        }
+      ],
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 9,
+              "x": 64,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 10,
+              "x": 128,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 11,
+              "x": 192,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 13,
+              "x": 64,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 14,
+              "x": 128,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 15,
+              "x": 192,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        }
+      ],
+      "notes": "New four-direction bow. South/north reauthored separately for depth aiming; west/east from the original bow source. Release frame is index 2; actual projectile owned by simulation.",
+      "gameVerified": false
+    },
+    {
+      "actor": "gruk",
+      "action": "gather",
+      "variant": "gather-clean",
+      "file": "runtime/gruk-gather-clean.png",
+      "sourceMasters": [
+        "source-art/gruk-gather-clean.png"
+      ],
+      "preview": "previews/gruk-gather-clean-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "pivot": [
+        32,
+        64
+      ],
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "frameCount": 16,
+      "loop": false,
+      "frameDurationsMs": [
+        150,
+        180,
+        200,
+        150
+      ],
+      "phaseNames": [
+        "ready",
+        "reach",
+        "collect",
+        "recover"
+      ],
+      "contactFrame": 2,
+      "textureFilter": "nearest",
+      "sha256": "6b6755a28c9371531701297a664ee78fecd28e4364e5b7ce73e77da916c5a979",
+      "nativeBounds": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 15,
+          "y": 18,
+          "w": 33,
+          "h": 47,
+          "pixels": 1062
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 17,
+          "y": 25,
+          "w": 34,
+          "h": 40,
+          "pixels": 997
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 16,
+          "y": 30,
+          "w": 34,
+          "h": 35,
+          "pixels": 875
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 16,
+          "y": 19,
+          "w": 33,
+          "h": 46,
+          "pixels": 1051
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 20,
+          "y": 19,
+          "w": 24,
+          "h": 46,
+          "pixels": 832
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 13,
+          "y": 24,
+          "w": 36,
+          "h": 41,
+          "pixels": 953
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 12,
+          "y": 30,
+          "w": 39,
+          "h": 35,
+          "pixels": 951
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 13,
+          "y": 19,
+          "w": 28,
+          "h": 46,
+          "pixels": 898
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 21,
+          "y": 18,
+          "w": 23,
+          "h": 47,
+          "pixels": 809
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 20,
+          "y": 23,
+          "w": 31,
+          "h": 42,
+          "pixels": 877
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 16,
+          "y": 29,
+          "w": 34,
+          "h": 36,
+          "pixels": 875
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 21,
+          "y": 19,
+          "w": 28,
+          "h": 46,
+          "pixels": 879
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 15,
+          "y": 17,
+          "w": 34,
+          "h": 48,
+          "pixels": 1106
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 16,
+          "y": 24,
+          "w": 35,
+          "h": 41,
+          "pixels": 979
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 12,
+          "y": 29,
+          "w": 38,
+          "h": 36,
+          "pixels": 944
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 14,
+          "y": 17,
+          "w": 36,
+          "h": 48,
+          "pixels": 1130
+        }
+      ],
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 2,
+              "x": 128,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 3,
+              "x": 192,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 6,
+              "x": 128,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 7,
+              "x": 192,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 9,
+              "x": 64,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 10,
+              "x": 128,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 11,
+              "x": 192,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 13,
+              "x": 64,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 14,
+              "x": 128,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 15,
+              "x": 192,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        }
+      ],
+      "notes": "Replacement candidate, same gather action. Dark silhouette and baked pale outline correction; source independently generated, appearance should be reviewed in-game.",
+      "gameVerified": false
+    },
+    {
+      "actor": "gruk",
+      "action": "rest-breath",
+      "variant": "rest-breath",
+      "file": "runtime/gruk-rest-breath.png",
+      "sourceMasters": [
+        "source-art/gruk-breathing.png"
+      ],
+      "preview": "previews/gruk-rest-breath-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "pivot": [
+        32,
+        64
+      ],
+      "columns": 2,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "frameCount": 8,
+      "loop": true,
+      "frameDurationsMs": [
+        850,
+        850
+      ],
+      "phaseNames": [
+        "neutral seated",
+        "inhale"
+      ],
+      "contactFrame": null,
+      "textureFilter": "nearest",
+      "sha256": "e71988851c9e6b948fc54379d8508e53783c192f7377795f11c3881de89554cd",
+      "nativeBounds": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 14,
+          "y": 27,
+          "w": 35,
+          "h": 38,
+          "pixels": 929
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 14,
+          "y": 26,
+          "w": 35,
+          "h": 39,
+          "pixels": 952
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 17,
+          "y": 29,
+          "w": 31,
+          "h": 36,
+          "pixels": 781
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 17,
+          "y": 28,
+          "w": 31,
+          "h": 37,
+          "pixels": 812
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 16,
+          "y": 30,
+          "w": 32,
+          "h": 35,
+          "pixels": 777
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 16,
+          "y": 29,
+          "w": 32,
+          "h": 36,
+          "pixels": 785
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 15,
+          "y": 30,
+          "w": 35,
+          "h": 35,
+          "pixels": 876
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 15,
+          "y": 30,
+          "w": 36,
+          "h": 35,
+          "pixels": 903
+        }
+      ],
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 2,
+              "x": 0,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 3,
+              "x": 64,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 6,
+              "x": 0,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 7,
+              "x": 64,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        }
+      ],
+      "notes": "After seated settle pose, loop at low cadence. Matching endpoint size; slight shifts in new independent poses are possible.",
+      "gameVerified": false
+    },
+    {
+      "actor": "gruk",
+      "action": "sleep-breath",
+      "variant": "sleep-breath",
+      "file": "runtime/gruk-sleep-breath.png",
+      "sourceMasters": [
+        "source-art/gruk-breathing.png"
+      ],
+      "preview": "previews/gruk-sleep-breath-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "pivot": [
+        32,
+        64
+      ],
+      "columns": 2,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "frameCount": 8,
+      "loop": true,
+      "frameDurationsMs": [
+        1000,
+        1000
+      ],
+      "phaseNames": [
+        "neutral asleep",
+        "inhale"
+      ],
+      "contactFrame": null,
+      "textureFilter": "nearest",
+      "sha256": "c169b0ff08b9b38c651e063d358b392fae1c668f3a90918b4ea5e882d9b5e2fa",
+      "nativeBounds": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 11,
+          "y": 34,
+          "w": 42,
+          "h": 31,
+          "pixels": 860
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 11,
+          "y": 34,
+          "w": 42,
+          "h": 31,
+          "pixels": 859
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 7,
+          "y": 42,
+          "w": 51,
+          "h": 23,
+          "pixels": 880
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 7,
+          "y": 42,
+          "w": 51,
+          "h": 23,
+          "pixels": 892
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 6,
+          "y": 42,
+          "w": 51,
+          "h": 23,
+          "pixels": 881
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 6,
+          "y": 42,
+          "w": 52,
+          "h": 23,
+          "pixels": 873
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 11,
+          "y": 36,
+          "w": 42,
+          "h": 29,
+          "pixels": 786
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 11,
+          "y": 35,
+          "w": 42,
+          "h": 30,
+          "pixels": 805
+        }
+      ],
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 1,
+              "x": 64,
+              "y": 0,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 2,
+              "x": 0,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 3,
+              "x": 64,
+              "y": 72,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 5,
+              "x": 64,
+              "y": 144,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 6,
+              "x": 0,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            },
+            {
+              "index": 7,
+              "x": 64,
+              "y": 216,
+              "width": 64,
+              "height": 72
+            }
+          ]
+        }
+      ],
+      "notes": "After sleeping settle pose, loop at low cadence. Keep original entry/exit clips and game sleep state.",
+      "gameVerified": false
+    }
+  ],
+  "notes": [
+    "Bow release and foraging contact columns are zero-based 2, align with existing simulation event.",
+    "Rest and sleep breathing are optional loop candidates, transition from existing settle pose.",
+    "All cells exactly 64×72 with pivot [32,64]. Some bow bounds exceed standing body height because raised bow/arrow tip; keep existing world render scale.",
+    "Independently generated poses, no programmatic mirrored rows. Prior pack untouched."
+  ]
+}

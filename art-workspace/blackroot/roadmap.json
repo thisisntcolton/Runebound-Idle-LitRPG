@@ -386,6 +386,20 @@
       "packPath": "BR-ART-025-gruk-actions"
     },
     {
+      "id": "BR-ART-025A",
+      "title": "Gruk — bow, foraging and rest polish",
+      "priority": "P0",
+      "phase": "A",
+      "status": "generated",
+      "dependencies": [
+        "BR-ART-025"
+      ],
+      "branchGate": "Separate owner-approved Living Tribe integration; unchanged simulation and online scene",
+      "artDeliverables": 4,
+      "notes": "Four exact 64×72 cell sheets / 48 individually generated poses. Bow ready/draw/release/recover, cleaned gather replacement, optional seated/sleeping 2-frame loops. Geometry checked, all previews and manifest supplied; in-game QA pending.",
+      "packPath": "BR-ART-025A-gruk-bow-polish"
+    },
+    {
       "id": "BR-ART-026",
       "title": "Frontier boss combat — directional attack, hurt and defeat",
       "priority": "P0",

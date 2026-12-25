@@ -44,6 +44,7 @@ Created 2026-12-24 against verified repository main `4c42e59f3c2c97dffc8be2adc38
 | BR-ART-023 | Connected Tribes — multiplayer presentation and cosmetics | Conditional; no hosted readiness implied |
 | BR-ART-024 | Future territories, dungeons, tribal/endgame and audio | Conditional; content/design approval |
 | BR-ART-025 | Gruk — directional work, hauling, combat reactions and rest | Generated; 11 clips, 176 authored poses — [review](BR-ART-025-gruk-actions/README.md) |
+| BR-ART-025A | Gruk — bow, clean foraging, seated/sleeping breathing | Generated; 4 atlases, 48 poses — [review](BR-ART-025A-gruk-bow-polish/README.md) |
 | BR-ART-026 | Frontier boss combat — attack, hurt and defeat in four directions | Generated; 12 atlases, 192 authored poses — [review](BR-ART-026-frontier-boss-combat/README.md) |
 
 A pack may be split into independently reviewable sub-batches; confirm its roster and technical requirements against the integration branch immediately before producing the art. Numbers are stable tracking IDs, not a promised chronological release schedule. Existing art that passes review is retained, not duplicated for the sake of counts.
