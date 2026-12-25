@@ -1,0 +1,51 @@
+id,name,group,kind,prerequisite_proposal,objective_proposal,reward_proposal,repeatable,status
+rbx_q001,Read the Tracks,bridge,side,Hunting unlock; existing early tutorial complete,Complete 10 Hedge Tracks hunts; collect 5 Hare Pelts,Trail Survey Token + modest gold,no,proposed
+rbx_q002,Trail Test,bridge,side,rbx_q001; Hunting 10,Win 5 Sunlit Meadow fights while training one combat style; make 3 Trail Rations,Tome of Measured Cut,no,proposed
+rbx_q003,Leather in Layers,bridge,side,rbx_q001; Leatherworking unlock,Tan 5 Hedge Leather and craft Trail Jerkin once,Tanner Guild Stamp + Tome of Bracework,no,proposed
+rbx_q004,Supply Hearthwick,bridge,side,rbx_q002 and rbx_q003,Deliver 5 Trail Rations and 3 Hedge Leather to existing town request action,Quartermaster Pennant + gold,no,proposed
+rbx_q005,Spring Loaded,bridge,side,Artificing unlock; Mining 10,"Craft 3 Horn Gears and 2 Calibrated Springs, then calibrate one device",First Clockwork Cog + Tome of Field Spark,no,proposed
+rbx_q006,Lantern in the Dark,bridge,side,rbx_q005; Runecrafting 20,Craft Veil Lantern and defeat any 5 Hollowdeep enemies with it equipped,Tome of Soul Thread,no,proposed
+rbx_q007,Totem and Oath,bridge,side,rbx_q003; Smithing 25,Craft Raincall Totem or Oathkeeper Mace and survive 5 Forest or Caves fights,Oath Ribbon + Tome of Grounding,no,proposed
+rbx_q008,The First Winding,bridge,side,rbx_q005,Make 3 Winding Oil; use one in a fight and actually win it,Focus Phial ×2 + gold,no,proposed
+rbx_q009,The Duskward Outfit,bridge,side,rbx_q003; Leatherworking 45,"Craft and equip Dusk Hood, Jerkin and Treads (count unique crafted/equipped IDs)",Existing greater_rune + gold,no,proposed
+rbx_q010,Preparation for the Spire,bridge,side,rbx_q008 and rbx_q009; Dragonspire accessible,"Make 5 Hunter Broth, defeat 3 Spire Drakes with food available, then return to Journal",Modest gold + existing rune reward,no,proposed
+rbx_q011,The Road through Ash,cinderwake,main,Lifetime Aurelion clear + last_flame completed,Enter rbx_cinderwake and defeat rbx_cinderwake_ashling ×5 and rbx_cinderwake_glassback ×5,5 Ashglass Fragment + regional recipe discovery,no,proposed
+rbx_q012,Keeper of the Vent,cinderwake,main,rbx_q011,"Defeat rbx_cinderwake_warden ×3, craft Tempered Ashglass once, prepare a regional consumable",Tempered Ashglass ×2 + unlock boss eligibility,no,proposed
+rbx_q013,Embers at Rest,cinderwake,main,rbx_q012,"First authoritative clear of rbx_cinderwake_boss (single clear flag, not repeat count)",Vharos Seal + next region discovery (subject to Era) + one-time gold,no,proposed
+rbx_q014,A Glasswright’s Problem,cinderwake,side,rbx_q011,Craft Heatshield Lining ×3; deliver 2 to Hearthwick via contract,Warded Cinderplate ×2 + gold,no,proposed
+rbx_q015,The Cooling Ward,cinderwake,side,rbx_q011,Defeat rbx_cinderwake_pyrewisp ×8; discover its Codex entry and one listed drop,Pyrewisp Ember ×3 + recipe hint,no,proposed
+rbx_q016,Horns for Hearthwick,cinderwake,side,rbx_q011,Craft 5 Embertrail Skewer and 2 Coalward Elixir; win 3 regional fights using a supply once,Cinderwake Stew ×2 + gold,no,proposed
+rbx_q017,Lanterns in the Smoke,cinderwake,side,rbx_q012,Equip one Ashglass Edge or any of the five regional weapons; defeat rbx_cinderwake_warden ×3,Tempered Ashglass ×2 + bounded contract reward,no,proposed
+rbx_q018,The Last Ember,cinderwake,side,rbx_q013,"Discover all five regional bestiary entries, and finish 3 side quests in this region",Last Ember Keepsake + cosmetic house record,no,proposed
+rbx_q019,A Map in the Water,glassmarsh,main,Era II and rbx_q013 (previous boss chapter clear),Enter rbx_glassmarsh and defeat rbx_glassmarsh_reedstalker ×5 and rbx_glassmarsh_shell ×5,5 Reedstalker Hide + regional recipe discovery,no,proposed
+rbx_q020,False Trails,glassmarsh,main,rbx_q019,"Defeat rbx_glassmarsh_hunter ×3, craft Polished Heartglass once, prepare a regional consumable",Polished Heartglass ×2 + unlock boss eligibility,no,proposed
+rbx_q021,The Fractured Reflection,glassmarsh,main,rbx_q020,"First authoritative clear of rbx_glassmarsh_boss (single clear flag, not repeat count)",Selith Seal + next region discovery (subject to Era) + one-time gold,no,proposed
+rbx_q022,Prisms for the Tannery,glassmarsh,side,rbx_q019,Craft Prism Inlay ×3; deliver 2 to Hearthwick via contract,Hunter Prism ×2 + gold,no,proposed
+rbx_q023,Beneath the Reeds,glassmarsh,side,rbx_q019,Defeat rbx_glassmarsh_moth ×8; discover its Codex entry and one listed drop,Mirrormoth Scale ×3 + recipe hint,no,proposed
+rbx_q024,Stillwater Supper,glassmarsh,side,rbx_q019,Craft 5 Fen Game Roast and 2 Stillwater Elixir; win 3 regional fights using a supply once,Prismroot Chowder ×2 + gold,no,proposed
+rbx_q025,The Hunter’s Glint,glassmarsh,side,rbx_q020,Equip one Mirrorsteel Saber or any of the five regional weapons; defeat rbx_glassmarsh_hunter ×3,Polished Heartglass ×2 + bounded contract reward,no,proposed
+rbx_q026,One Unbroken Mirror,glassmarsh,side,rbx_q021,"Discover all five regional bestiary entries, and finish 3 side quests in this region",Unbroken Mirror Token + cosmetic house record,no,proposed
+rbx_q027,Permission to Read,archive,main,Era II and rbx_q021 (previous boss chapter clear),Enter rbx_archive and defeat rbx_archive_inkbound ×5 and rbx_archive_indexer ×5,5 Living Ink + regional recipe discovery,no,proposed
+rbx_q028,The Censor’s Stamp,archive,main,rbx_q027,"Defeat rbx_archive_censor ×3, craft Bound Index Plate once, prepare a regional consumable",Bound Index Plate ×2 + unlock boss eligibility,no,proposed
+rbx_q029,The Broken Index,archive,main,rbx_q028,"First authoritative clear of rbx_archive_boss (single clear flag, not repeat count)",Curator Seal + next region discovery (subject to Era) + one-time gold,no,proposed
+rbx_q030,Ink for the Ledger,archive,side,rbx_q027,Craft Glyph Circuit ×3; deliver 2 to Hearthwick via contract,Censor Sealplate ×2 + gold,no,proposed
+rbx_q031,A Binding That Holds,archive,side,rbx_q027,Defeat rbx_archive_dreadleaf ×8; discover its Codex entry and one listed drop,Dreadleaf Fiber ×3 + recipe hint,no,proposed
+rbx_q032,Pages on the Wind,archive,side,rbx_q027,Craft 5 Scribe Trail Meal and 2 Sealproof Elixir; win 3 regional fights using a supply once,Archive Broth ×2 + gold,no,proposed
+rbx_q033,Break the Seal,archive,side,rbx_q028,Equip one Indexblade or any of the five regional weapons; defeat rbx_archive_censor ×3,Bound Index Plate ×2 + bounded contract reward,no,proposed
+rbx_q034,The Unbound Page,archive,side,rbx_q029,"Discover all five regional bestiary entries, and finish 3 side quests in this region",First Unbound Page + cosmetic house record,no,proposed
+rbx_q035,The Engine Still Turns,engineworks,main,Era II and rbx_q029 (previous boss chapter clear),Enter rbx_engineworks and defeat rbx_engineworks_spark ×5 and rbx_engineworks_piston ×5,5 Spark Filament + regional recipe discovery,no,proposed
+rbx_q036,Foreman’s Passage,engineworks,main,rbx_q035,"Defeat rbx_engineworks_foreman ×3, craft Astral Alloy Plate once, prepare a regional consumable",Astral Alloy Plate ×2 + unlock boss eligibility,no,proposed
+rbx_q037,The Meridian Falls,engineworks,main,rbx_q036,"First authoritative clear of rbx_engineworks_boss (single clear flag, not repeat count)",Meridian Seal + next region discovery (subject to Era) + one-time gold,no,proposed
+rbx_q038,A Spring from Starlight,engineworks,side,rbx_q035,Craft Heat Sink Module ×3; deliver 2 to Hearthwick via contract,Foreman Gear ×2 + gold,no,proposed
+rbx_q039,A Lens for the Gate,engineworks,side,rbx_q035,Defeat rbx_engineworks_orb ×8; discover its Codex entry and one listed drop,Orrery Lens ×3 + recipe hint,no,proposed
+rbx_q040,Coolant for the Long Fight,engineworks,side,rbx_q035,Craft 5 Foundry Ration and 2 Overheat Elixir; win 3 regional fights using a supply once,Starlight Stew ×2 + gold,no,proposed
+rbx_q041,Calibrate the Pulse,engineworks,side,rbx_q036,Equip one Meridian Blade or any of the five regional weapons; defeat rbx_engineworks_foreman ×3,Astral Alloy Plate ×2 + bounded contract reward,no,proposed
+rbx_q042,The Sleeping Orrery,engineworks,side,rbx_q037,"Discover all five regional bestiary entries, and finish 3 side quests in this region",Dormant Orrery Model + cosmetic house record,no,proposed
+rbx_q043,Where the Map Ends,crown,main,Era II and rbx_q037 (previous boss chapter clear),Enter rbx_crown and defeat rbx_crown_echo ×5 and rbx_crown_quill ×5,5 Echo Silk + regional recipe discovery,no,proposed
+rbx_q044,The Herald’s Promise,crown,main,rbx_q043,"Defeat rbx_crown_herald ×3, craft Dawnforged Plate once, prepare a regional consumable",Dawnforged Plate ×2 + unlock boss eligibility,no,proposed
+rbx_q045,The Unwritten Sovereign,crown,main,rbx_q044,"First authoritative clear of rbx_crown_boss (single clear flag, not repeat count)",Sovereign Seal + next region discovery (subject to Era) + one-time gold,no,proposed
+rbx_q046,Silks of the Horizon,crown,side,rbx_q043,Craft Dawn Thread Assembly ×3; deliver 2 to Hearthwick via contract,Horizon Sigil ×2 + gold,no,proposed
+rbx_q047,Rations for the Last Dawn,crown,side,rbx_q043,Defeat rbx_crown_knight ×8; discover its Codex entry and one listed drop,Unwritten Scrap ×3 + recipe hint,no,proposed
+rbx_q048,A Crown Without Throne,crown,side,rbx_q043,Craft 5 Starquill Roast and 2 Horizon Warding Elixir; win 3 regional fights using a supply once,Last Dawn Banquet ×2 + gold,no,proposed
+rbx_q049,Beyond the Final Phase,crown,side,rbx_q044,Equip one Dawnedge or any of the five regional weapons; defeat rbx_crown_herald ×3,Dawnforged Plate ×2 + bounded contract reward,no,proposed
+rbx_q050,What We Carry Home,crown,side,rbx_q045,"Discover all five regional bestiary entries, and finish 3 side quests in this region",Unwritten Crown Trophy + cosmetic house record,no,proposed

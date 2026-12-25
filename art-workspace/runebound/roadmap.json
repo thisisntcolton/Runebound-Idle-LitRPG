@@ -1,0 +1,395 @@
+{
+  "runbook": "RB-EXP-001",
+  "title": "Beyond the Last Flame",
+  "version": "0.1",
+  "date": "2026-12-24",
+  "baselineMain": "758721c1ef4dfd756c65817fe58a41a8139e2e98",
+  "status": "design-proposed",
+  "scope": "planning and art roadmap only; no runtime/production changes",
+  "targets": {
+    "quests": 50,
+    "achievements": 30,
+    "items": 200,
+    "zones": 5,
+    "newCombatEnemies": 25,
+    "classes": 5,
+    "skills": 3,
+    "tomeItemsIncludedIn200": 20
+  },
+  "existing": {
+    "permanentQuests": 43,
+    "bounties": 5,
+    "achievements": 97,
+    "items": 196,
+    "regularZones": 5,
+    "conditionalZones": 1,
+    "zoneMonsters": 18,
+    "classes": 8,
+    "trainableSkills": 9,
+    "combatSkills": 4
+  },
+  "catalogs": {
+    "quests": "quests.csv",
+    "achievements": "achievements.csv",
+    "items": "items.csv",
+    "zones": "ZONES.md",
+    "classesAndSkills": "CLASSES-SKILLS.md",
+    "art": "AUTO-BATTLER-ART.md"
+  },
+  "workPackages": [
+    {
+      "id": "RB-EXP-000",
+      "title": "Audit regression and progression fixes",
+      "owner": "Codex",
+      "priority": "P0",
+      "dependencies": [],
+      "status": "proposed",
+      "acceptance": [
+        "Reproduce previous audit risks on fresh baseline",
+        "Agree XP and Ascension decisions; no real save edit"
+      ]
+    },
+    {
+      "id": "RB-ART-002",
+      "title": "Auto-battle vertical slice art",
+      "owner": "ChatGPT",
+      "priority": "P0",
+      "dependencies": [],
+      "status": "proposed",
+      "acceptance": [
+        "Hero base/appearance pilot, slime, boar, wolf",
+        "Two stages, basic combat FX, exact manifest, previews and visual review"
+      ]
+    },
+    {
+      "id": "RB-COM-001",
+      "title": "Presentation-only auto-battle renderer",
+      "owner": "Codex",
+      "priority": "P0",
+      "dependencies": [
+        "RB-ART-002"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Fixed seed parity and combat activity preservation",
+        "Legacy fast/text fallback, mobile/keyboard/route checks"
+      ]
+    },
+    {
+      "id": "RB-ART-003",
+      "title": "Original enemy roster and arenas",
+      "owner": "ChatGPT",
+      "priority": "P1",
+      "dependencies": [
+        "RB-ART-002"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "15 other registered zone enemies plus stage coverage",
+        "Rift/Descent/Vigil/guards gap list"
+      ]
+    },
+    {
+      "id": "RB-PROG-001",
+      "title": "New skill and Era/Ascension compatibility contract",
+      "owner": "Codex",
+      "priority": "P0",
+      "dependencies": [
+        "RB-EXP-000"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Owner approval of 99/199/299 scope and migration",
+        "Server-first known-skill and leaderboard rollout; old save round trip"
+      ]
+    },
+    {
+      "id": "RB-ART-004",
+      "title": "13 class identities and hero overlays",
+      "owner": "ChatGPT",
+      "priority": "P1",
+      "dependencies": [
+        "RB-ART-002",
+        "RB-COM-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Eight existing + five candidate classes",
+        "5 signatures with real state triggers; weapon/appearance mapping"
+      ]
+    },
+    {
+      "id": "RB-LOOP-001",
+      "title": "Three skills and bridge content",
+      "owner": "Codex",
+      "priority": "P1",
+      "dependencies": [
+        "RB-PROG-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Hunting, Leatherworking, Artificing and cross-skill DAG",
+        "50 bridge item IDs and 10 quests; reachability and offline/hireling parity"
+      ]
+    },
+    {
+      "id": "RB-CLASS-001",
+      "title": "Five class expansion",
+      "owner": "Codex",
+      "priority": "P1",
+      "dependencies": [
+        "RB-PROG-001",
+        "RB-ART-004",
+        "RB-LOOP-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Necromancer, Shaman, Paladin, Artificer, Druid",
+        "Talent/mastery/account migration and all-class sim"
+      ]
+    },
+    {
+      "id": "RB-ART-005",
+      "title": "Inventory, workshop and reward icon program",
+      "owner": "ChatGPT",
+      "priority": "P1",
+      "dependencies": [
+        "RB-ART-002"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "200 approved unique new inventory icons across six content batches",
+        "Existing item gaps plus 3 skill workstations, achievement/trophy assets; no double count"
+      ]
+    },
+    {
+      "id": "RB-ART-006",
+      "title": "Cinderwake Expanse stage and enemy art",
+      "owner": "ChatGPT",
+      "priority": "P1",
+      "dependencies": [
+        "RB-ART-003",
+        "RB-ART-005"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Five original 2D enemy animation kits and stage",
+        "Regional 30 icons allocated from RB-ART-005; boss tells and preview"
+      ]
+    },
+    {
+      "id": "RB-ZONE-001",
+      "title": "Cinderwake Expanse region release",
+      "owner": "Codex",
+      "priority": "P1",
+      "dependencies": [
+        "RB-PROG-001",
+        "RB-CLASS-001",
+        "RB-LOOP-001",
+        "RB-ART-006"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "5 opponents, 8 quests (3 main/5 side), 30 inventory IDs",
+        "First clear and replay, economy and 13-class calibration"
+      ]
+    },
+    {
+      "id": "RB-ART-007",
+      "title": "Mirrorfen stage and enemy art",
+      "owner": "ChatGPT",
+      "priority": "P1",
+      "dependencies": [
+        "RB-ART-003",
+        "RB-ART-005",
+        "RB-ZONE-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Five original 2D enemy animation kits and stage",
+        "Regional 30 icons allocated from RB-ART-005; boss tells and preview"
+      ]
+    },
+    {
+      "id": "RB-ZONE-002",
+      "title": "Mirrorfen region release",
+      "owner": "Codex",
+      "priority": "P1",
+      "dependencies": [
+        "RB-PROG-001",
+        "RB-CLASS-001",
+        "RB-LOOP-001",
+        "RB-ART-007",
+        "RB-ZONE-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "5 opponents, 8 quests (3 main/5 side), 30 inventory IDs",
+        "First clear and replay, economy and 13-class calibration"
+      ]
+    },
+    {
+      "id": "RB-ART-008",
+      "title": "The Hollow Archive stage and enemy art",
+      "owner": "ChatGPT",
+      "priority": "P2",
+      "dependencies": [
+        "RB-ART-003",
+        "RB-ART-005",
+        "RB-ZONE-002"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Five original 2D enemy animation kits and stage",
+        "Regional 30 icons allocated from RB-ART-005; boss tells and preview"
+      ]
+    },
+    {
+      "id": "RB-ZONE-003",
+      "title": "The Hollow Archive region release",
+      "owner": "Codex",
+      "priority": "P2",
+      "dependencies": [
+        "RB-PROG-001",
+        "RB-CLASS-001",
+        "RB-LOOP-001",
+        "RB-ART-008",
+        "RB-ZONE-002"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "5 opponents, 8 quests (3 main/5 side), 30 inventory IDs",
+        "First clear and replay, economy and 13-class calibration"
+      ]
+    },
+    {
+      "id": "RB-ART-009",
+      "title": "Astral Engineworks stage and enemy art",
+      "owner": "ChatGPT",
+      "priority": "P2",
+      "dependencies": [
+        "RB-ART-003",
+        "RB-ART-005",
+        "RB-ZONE-003"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Five original 2D enemy animation kits and stage",
+        "Regional 30 icons allocated from RB-ART-005; boss tells and preview"
+      ]
+    },
+    {
+      "id": "RB-ZONE-004",
+      "title": "Astral Engineworks region release",
+      "owner": "Codex",
+      "priority": "P2",
+      "dependencies": [
+        "RB-PROG-001",
+        "RB-CLASS-001",
+        "RB-LOOP-001",
+        "RB-ART-009",
+        "RB-ZONE-003"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "5 opponents, 8 quests (3 main/5 side), 30 inventory IDs",
+        "First clear and replay, economy and 13-class calibration"
+      ]
+    },
+    {
+      "id": "RB-ART-010",
+      "title": "The Unwritten Crown stage and enemy art",
+      "owner": "ChatGPT",
+      "priority": "P2",
+      "dependencies": [
+        "RB-ART-003",
+        "RB-ART-005",
+        "RB-ZONE-004"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Five original 2D enemy animation kits and stage",
+        "Regional 30 icons allocated from RB-ART-005; boss tells and preview"
+      ]
+    },
+    {
+      "id": "RB-ZONE-005",
+      "title": "The Unwritten Crown region release",
+      "owner": "Codex",
+      "priority": "P2",
+      "dependencies": [
+        "RB-PROG-001",
+        "RB-CLASS-001",
+        "RB-LOOP-001",
+        "RB-ART-010",
+        "RB-ZONE-004"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "5 opponents, 8 quests (3 main/5 side), 30 inventory IDs",
+        "First clear and replay, economy and 13-class calibration"
+      ]
+    },
+    {
+      "id": "RB-ACH-001",
+      "title": "Achievement and trophy program",
+      "owner": "Codex + ChatGPT",
+      "priority": "P2",
+      "dependencies": [
+        "RB-LOOP-001",
+        "RB-CLASS-001",
+        "RB-ZONE-005"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "30 permanent unique conditions",
+        "ID and title recognition, no duplicated first-clear prizes"
+      ]
+    },
+    {
+      "id": "RB-UI-003",
+      "title": "Journal, codex, class and workshop UI refinements",
+      "owner": "ChatGPT + Codex",
+      "priority": "P2",
+      "dependencies": [
+        "RB-COM-001",
+        "RB-LOOP-001"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Keep five hubs and prior route/state",
+        "Existing first, accessibility and responsive testing"
+      ]
+    },
+    {
+      "id": "RB-ART-011",
+      "title": "Living Hearthwick ambient art",
+      "owner": "ChatGPT",
+      "priority": "P2",
+      "dependencies": [
+        "RB-ART-005"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "Source-matched work stations, pets/NPCs, trophy display",
+        "No duplicate village engine"
+      ]
+    },
+    {
+      "id": "RB-EXP-VERIFY",
+      "title": "Final release review",
+      "owner": "Codex",
+      "priority": "P0",
+      "dependencies": [
+        "RB-ACH-001",
+        "RB-ZONE-005",
+        "RB-UI-003"
+      ],
+      "status": "proposed",
+      "acceptance": [
+        "All 50/30/200/5/5 targets reviewed",
+        "Production tests, real playtest and rollback review; no deployment without owner approval"
+      ]
+    }
+  ]
+}

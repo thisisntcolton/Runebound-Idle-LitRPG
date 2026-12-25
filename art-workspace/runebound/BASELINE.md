@@ -1,0 +1,41 @@
+# Current-state audit — RB-EXP-001
+
+Read-only GitHub review: main `758721c1ef4dfd756c65817fe58a41a8139e2e98`. Evaluated the declarative content registries locally for counts and inspected gameplay, UI, validation and release files. No live session, full playthrough, user save or server deployment was accessed in this turn. The previous RB-AUD-003 report is supplied by the owner in conversation (not found as a committed file at this ref); observed source still supports its core concerns. Re-run the audit harness before changes.
+
+| System | Verified source / finding |
+|---|---|
+| Skills | [src/data/skills.js](https://github.com/thisisntcolton/Runebound-Idle-LitRPG/blob/758721c1ef4dfd756c65817fe58a41a8139e2e98/src/data/skills.js) — 9 active trainables: Woodcutting, Mining, Fishing, Smithing, Cooking, Alchemy, Farming, Thieving, Runecrafting; 4 combat: Attack, Strength, Defense, Hitpoints. Actions per trainable: 8,8,8,43,20,19,9,9,12 (136). Most gathering gap from 60–65 to 105–106; endgame last actions at 165–182. |
+| Classes | [src/data/classes.js](https://github.com/thisisntcolton/Runebound-Idle-LitRPG/blob/758721c1ef4dfd756c65817fe58a41a8139e2e98/src/data/classes.js), [talents.js](https://github.com/thisisntcolton/Runebound-Idle-LitRPG/blob/758721c1ef4dfd756c65817fe58a41a8139e2e98/src/data/talents.js) — Rogue, Ranger, Mage, Priest, Artisan, Warden, Beastmaster, Wanderer. Class choice char Lv10, per-cycle trees, Level 50 class XP, Mastery concept, Era II ascendant tier. |
+| Combat | src/data/monsters.js: Meadow, Forest, Caves, Peaks, Dragonspire each 3 enemies; Aurelion Lv95, 3200 HP, attack 300, maxHit 95, defense 350, 3000 ms attack interval. Conditional Era II Syndicate Camp has 3 enemies. Separate combat modes: 4 dungeons/rifts, unstable rift, Descent, world boss and guards. |
+| Simulation | src/core/loop.js ticks at nominal 100 ms; src/systems/combat.js advances actual player/enemy timers and real rolls, consumes food, manages strikes/guard/utility, pet damage and DoT. src/core/events.js exposes hit, kill, death, XP, loot; src/ui/render.js updates actual bars, damage splats and rerenders on kill. Combat already automatic, presentation is not. |
+| Campaign | src/data/quests.js: 18 main, 5 side, 20 deeds = 43 permanent quest definitions, plus 5 bounty templates. Last Flame precedes Not In Kansas Anymore, Back-Taxes, Don't Touch the Dog, Deep Grey. Existing Era II systems must survive. |
+| Items | src/data/items.js: 196 IDs, 65 resource, 21 food, 49 equipment, 12 potion, 10 valuable, 15 egg, 24 tome. 7 active equipment slots; tiered loot tables and crafting. |
+| Achievements | src/data/achievements.js: 97, 49 with titles. Existing title validation and counters must continue to work. |
+| Other gameplay | src/data/home.js: 30 furniture definitions, 4 rooms. src/data/pets.js: 15 species. src/data/expeditions.js: 7 destinations. src/data/adventure.js: 24 chains (not the same as quests). Town economy, legacy residents, ledger, salvage, Codex and public leaderboard already exist; avoid duplicate standalone systems. |
+| Art/UI | docs/runebound-reimagined-status.md and docs/runebound-production-20261223.md record the A Realm Reimagined production release (87 mapped runtime PNGs used; 105 unused candidates excluded). Five hubs Town, Hero, Skills, Combat, Journal. src/ui/realm-art.js explicitly maps 23 item IDs, 7 monster IDs, 2 combat-zone IDs, 6 ability IDs (some shared), 9 furniture IDs. Other IDs use existing icons; tomes share red book. src/ui/heroart.js draws customizable portrait bust via SVG parts in 140×160 box; no full-body appearance contract. src/ui/panels.js combat has two portraits, HP and attack bars, food, abilities and other mode banners. A new sprite scene must not discard these features. |
+| Persistence | src/core/xp.js frozen 1–99, linear second band 100–199. src/core/state.js caps by Era, calculates total earned levels and character/combat level; src/systems/prestige.js resets skills on Ascend apart from explicit carry perk. src/core/save.js local v1; api/_lib/validate.js reconstructs known SKILL_IDS and derives leaderboard levels, caps questsDone at 100. Current online validation is structural, not strong anti-cheat. |
+
+## P0 progression and data prerequisites (from RB-AUD-003)
+
+| Risk | Present evidence / next test |
+|---|---|
+| Adventure XP outsized | src/systems/adventure.js applyEffects passes `n * xu * mult` to addXp; previous audit's simulator/live discrepancy (~20x) requires reproduction, confirm intended formula vs sim. Compare active and idle rate relative to skill/combat, agree correction and treatment of already earned XP; no retroactive confiscation assumed. |
+| Mastery reloading | syncMasteries marks classProgress.masteredAt for every historically mastered class; awardMastery refuses a truthy marker. Test cap → ascend → reload → cap same class; should earn exactly one new stack per eligible cycle, persist old counts, no duplicate awards. |
+| Era II salvage objective | not_kansas requests 20 scrap_code loot, salvage emits salvage-collected not loot; quest counters listen to loot. Correct source-specific progress to count intended salvage results once (including relevant offline collection), validate no duplicate progress and sensible existing-save reconciliation. |
+| Syndicate enemy definitions | repo_camp monsters have no maxHit and use old flat chance loot arrays, unlike combat resolver's expected shape. Normalize explicit maxHit + supported tiered loot profile; verify enemies harm hero, drops are useful, recovery flag correct. |
+| Late Ascension pacing | earned skill level totals and unbounded unspent shards influence time; threshold eventually maxes at 850. Reproduce current balance; tune soft caps/diminishing returns/new-rank gate without erasing past earned XP. |
+| Era/Ascension conflict | Break the Cycle is separate from repeatable Ascension, requiring four ascensions and Aurelion lifetime clear; 199 cap exists, but subsequent resets discard advanced levels except carry. Owner decision on preservation, earned bank, third era/299 before persistence contract. |
+| Extra skill registry impact | API whitelist imports SKILL_IDS and drops unknown IDs; validate new fields before client ships; calculate char level base, Ascend eligibility, shard payouts, XP caps, hireling slots, achievement threshold and rankings fairly. Existing server-derived level calculations need consistency with earned cap rules. Validate new skill level 1 default and legacy rankings; no accidental power from specialty's free levels. |
+| Quest scale and identity | API currently clamps questsDone to 100; 93 permanent quests fits now, but count only validated known completed quest IDs, eliminate artificial cap if season/content grows, test legacy and new completion counts. Preserve existing completion keys across Ascension, no double claim. |
+| RNG isolation | src/ui/render.js uses Math.random for loot text position. New renderer must use separate decorative deterministic values or independent cosmetic PRNG; do not consume global gameplay RNG in combat display; parity fixtures must account for existing cosmetic calls. |
+
+## Mechanical facts that shape the art
+
+- Combat styles train Attack/Strength/Defense; other actions and hirelings leverage skill registry. Keep authority in existing combat loop (kill, death, skill XP, consumables), not an animator.
+- Offline combat currently explicitly camps and clears the activity in src/systems/offline.js. Do not sell the visual auto-battler as offline combat until separately implemented.
+- Existing hero customization bust remains the source of appearance info. New full-body layers are separate presentation and must faithfully approximate saved look without changing it.
+- Existing assets are original Runebound, not Blackroot imports. Maintain actual runtime mapping, and use native fallback for unmapped opponents. Runtime assets + QA source copies are separate from source masters and mockups.
+
+## Verification scope
+
+This baseline is a repository inspection, not a game benchmark. The previous owner's audit timing/error values are historical testimony. The new expansion's numbers and names are design proposals, not live mechanics. Release status describes the recorded release docs, not a fresh production verification.

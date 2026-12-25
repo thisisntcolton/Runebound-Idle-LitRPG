@@ -1,0 +1,84 @@
+# Runebound — Beyond the Last Flame
+## Expansion production runbook · RB-EXP-001 · design draft v0.1
+
+**Owner:** Colton Hahne · **Game:** Runebound, Idle Realms · **Date:** December 24, 2026  
+**Source-of-truth baseline:** main at `758721c1ef4dfd756c65817fe58a41a8139e2e98`. This runbook lives on the art-only branch for review. No proposed feature is implemented, balanced, deployed or authorized for production by this document.
+
+## Creative goal
+
+Make Runebound a watchable, build-driven idle fantasy RPG: a player creates a hero, sees that exact hero fight, chooses a build and preparation, automates resource work, wins meaningful gear, develops Hearthwick, and returns with a reason to take another journey. Keep the distinctive System/Administrator LitRPG story and the recently shipped A Realm Reimagined parchment, stone, wood and bronze UI. Do not turn it into an unrelated action RPG, another Blackroot, or a gacha/competitive roster builder.
+
+Aurelion, the Last Flame remains the culmination of the original Dragonspire campaign. Beyond him, an original five-region sequential expedition investigates who is sustaining the System after the player learns that its boundaries are artificial. Preserve the existing Era II Wastes, Descent, Ledger, Syndicate, Vigil and Road. The expansion is a continuation, not a replacement.
+
+## What already exists (verified registry)
+
+| Registry | Baseline | Draft addition | Target after this runbook |
+|---|---:|---:|---:|
+| Permanent quests, side quests and deeds | 43 | 50 | 93 |
+| Rotating bounty templates (separate) | 5 | 0 | 5 |
+| Achievements | 97 | 30 | 127 |
+| Inventory items (including generated gear, eggs and tomes) | 196 | 200 | 396 |
+| Regular campaign regions / conditional Syndicate camp | 5 + 1 | 5 | 10 + 1 |
+| Region monster definitions | 18 | 25 | 43 |
+| Classes | 8 | 5 | 13 |
+| Trainable skills / combat skills | 9 + 4 | 3 + 0 | 12 + 4 |
+| Learnable combat abilities | 24 | 20 tome concepts within the 200 items | 44 if approved |
+| Rift dungeons / Road chains / expedition destinations | 4 / 24 / 7 | integrate existing | no committed increase |
+
+These totals are registry counts, not a count of every generated Descent enemy, world boss, story choice or piece of furniture. Actual totals may change if the baseline advances; preserve the exact **net new** counts. See [BASELINE.md](BASELINE.md) for source evidence and caveats.
+
+## Player loops
+
+| Horizon | Choice | Reward / next reason to play |
+|---|---|---|
+| Seconds | Choose opponent, fighting style, ability loadout and food; watch strikes, misses, blocks, effects | Real progress in hitpoints, skill XP, gold and drops |
+| Minutes | Choose safer farm vs challenge, swap gear and fight again; hunt, tan, forge, cook, craft | Upgrade loadout, supply next battle, finish objectives |
+| Session | Quest chapters, regional hunts, one-shot boss attempts, contracts, skill upgrades and hirelings | Unlock the next region, cosmetics, recipes and blueprints |
+| Days | Build Hearthwick production networks, furniture sets and trophy displays; train a different class; expeditions | New build opportunities, community identity, completing collections |
+| Long term | Ascension and Masteries (after fixes), post-Aurelion gates, Era II continuation, cap goals | Permanent milestones, new class mastery, earned titles and trophies |
+
+**Design guardrails:** one active primary activity stays the default; hirelings, existing town and pet systems retain their current roles. Materials have at least one sink; no mandatory daily streak or daily login penalty. First-clear quest/achievement rewards once, no reset farming. Boss clear gates cannot be bypassed by class bonuses or Priest's current numeric-level bypass. Optional repeat targets remain repeatable. Existing saves, titles, cosmetics, NPCs and mastered classes stay intact.
+
+## Runbook index
+
+- [BASELINE.md](BASELINE.md): current code/art audit and progression P0 blockers.
+- [AUTO-BATTLER-ART.md](AUTO-BATTLER-ART.md): animated combat design, asset direction, specifications and quality gates.
+- [CLASSES-SKILLS.md](CLASSES-SKILLS.md): 5 paths, 3 skills, talent/mastery direction and economic loops.
+- [ZONES.md](ZONES.md): five sequential post-Aurelion regions and 25 proposed enemies.
+- [quests.csv](quests.csv): 50 named new quests, prerequisites, objective concepts and one-time rewards.
+- [achievements.csv](achievements.csv): 30 named, measurable new achievements and reward concepts.
+- [items.csv](items.csv): 200 named, unique proposed items, type, acquisition, sink and art brief.
+- [roadmap.json](roadmap.json): stable work-package IDs, dependencies, acceptance criteria and status.
+- [VALIDATION.md](VALIDATION.md): catalog counts and implementation/test boundaries.
+
+## Implementation and art production workstream
+
+| ID | Deliverable | Owner / priority | Gate |
+|---|---|---|---|
+| RB-EXP-000 | Confirm current baseline, resolve RB-AUD-003 progression blockers and existing Era II bugs | Codex, P0 | reproduce against current code, approve migration and pacing |
+| RB-ART-002 | Auto-battle vertical slice: existing neutral hero, matching appearance pilot, Slime/Boar/Wolf, Meadow/Forest arenas, VFX | ChatGPT, P0 | visual approval and manifest |
+| RB-COM-001 | Event-driven combat renderer and all existing controls retained; legacy fast/text mode | Codex, P0 | exact mechanical parity, no new gameplay |
+| RB-ART-003 | Base enemy animation/arena coverage: 18 registered creatures incl. Aurelion and Syndicate; existing Rift/Descent/Vigil scope catalog | ChatGPT, P1 | match source roster, avoid duplicate pilot assets |
+| RB-PROG-001 | Progression/migration contract and 3-skill pilot; cloud validator first where needed | Codex, P0/P1 | same legacy XP, no ranking inflation, review 99/199/299 decision |
+| RB-ART-004 | 8 existing + 5 new class archetypes, appearance overlays and class FX | ChatGPT, P1 | equipment/appearance pilot verified |
+| RB-CLASS-001 | 5 paths in stages (Paladin, Necromancer first; then Shaman, Artificer, Druid) | Codex, P1 | signatures, talent trees and Mastery parity, 13-class sim |
+| RB-LOOP-001 | Hunting, Leatherworking and Artificing; combat preparation presets, contracts and codex collection loop | Codex, P1 | 50 bridge items, 10 bridge quests, migration and economy tests |
+| RB-ART-005 | Existing inventory icon backlog, 200 new item icons, ability/trophy art, skill scenes | ChatGPT, P1/P2 | exactly registered identity and legibility |
+| RB-ZONE-001–005 | Five sequential region releases, 5 enemies, 8 quests and 30 items each | ChatGPT art + Codex gameplay, P1/P2 | previous region stable, simulation and gameplay QA |
+| RB-ACH-001 | 30 permanent achievements with title/trophy links | Codex + ChatGPT, P2 | non-repeatable persistent, achievement tests |
+| RB-UI-003 | Living quest journal, Codex, equipment/drops, region map, class cards, skill workshops | ChatGPT + Codex, P2 | responsive, accessible, no removed features |
+| RB-EXP-VERIFY | Regression, performance, long playthrough, old saves, release report | Codex, P0 | user approval before merge/deploy |
+
+Execution is incremental: art and presentation pilot can start concurrently with bug reproduction; potentially destructive progress and content additions wait on the progression contract. Each region is its own feature increment, not a 200-item big bang. Content review and balance are gates, not implied acceptance of invented numbers.
+
+## Owner decisions before production
+
+1. Approve one-hero auto-battler rather than recruiting/managing a full party. Companions/summons can be visible but no second combat economy in V1.
+2. Keep active/visible battle automatic, but leave offline combat camping unchanged in the visual-only milestone. Later optional offline auto-farm needs a separate economic simulation and confirmation.
+3. Approve final progression contract: do not reset levels 100–199 unexpectedly; decide whether to preserve post-cap earned levels on Ascension, and whether a third cap at 299 is a later separate Era. Keep 1–99 XP curve frozen. Resolve earned Adventure XP policy before migration; no confiscation assumed.
+4. Approve five-region names and story, 3 initial skills and class concepts, 50/30/200 catalogs; exact stats, prices, recipes, reward amounts and drop rates remain provisional.
+5. Authoritative cloud-save and ranking compatibility must ship before adding skill IDs. NFTs/Idle Hub trophy export are optional non-gameplay future integrations, not this expansion's dependency.
+
+## First Codex assignment after art pilot is approved
+
+Create an isolated feature branch from the latest agreed Runebound main; read AGENTS.md, the saved audit and this runbook. Reproduce blockers and document baseline/test results. Implement the combat scene as a read-only presentation of the existing simulation, using the approved RB-ART-002 texture manifest once available. Preserve all mechanics, existing screens, save schema, RNG, offline policy, retreat, HP, auto-food and ability controls. Do not implement new items/classes/zones, modify other games, reset saves, deploy or substitute generated artwork. Provide deterministic before/after outcome checks, desktop/mobile screenshots, missing-art IDs, tests and a review recommendation. Pause before altering progression or authoring migrations: the owner must approve those choices first.

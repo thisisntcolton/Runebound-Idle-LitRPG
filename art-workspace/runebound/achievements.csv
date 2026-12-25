@@ -1,0 +1,31 @@
+id,name,group,condition_proposal,reward_proposal,permanent,status
+rbx_a001,Beyond the Embers,combat,First authoritative clear of rbx_cinderwake_boss,Unique Cinderwake boss emblem + cosmetic title candidate,yes,proposed
+rbx_a002,Through the Looking Fen,combat,First authoritative clear of rbx_glassmarsh_boss,Unique Mirrorfen boss emblem + cosmetic title candidate,yes,proposed
+rbx_a003,Unfiled,combat,First authoritative clear of rbx_archive_boss,Unique Archive boss emblem + cosmetic title candidate,yes,proposed
+rbx_a004,Turned the Engine,combat,First authoritative clear of rbx_engineworks_boss,Unique Engineworks boss emblem + cosmetic title candidate,yes,proposed
+rbx_a005,Beyond the Crown,combat,First authoritative clear of rbx_crown_boss,Unique Crown boss emblem + cosmetic title candidate,yes,proposed
+rbx_a006,No Fear of the Flame,combat,Clear Vharos without a death during this attempt,Ember ward emblem,yes,proposed
+rbx_a007,A Reflection Held,combat,Clear Selith with one actual Guard proc and no death,Mirror ward emblem,yes,proposed
+rbx_a008,The Seal is Broken,combat,Clear Curator after successfully interrupting one real charge,Archive seal emblem,yes,proposed
+rbx_a009,Last Gear Turning,combat,Clear Meridian during a true overheat window,Clockwork emblem,yes,proposed
+rbx_a010,Five Horizons,combat,"Clear all five new bosses in lifetime, distinct IDs",Title: Beyond the Last Flame,yes,proposed
+rbx_a011,Keeper of the Departed,class,"Earn first permanent Mastery for necromancer; record 50 real Soul Debt spectral follow-up activations during eligible play (lifetime, per class)",Necromancer mastery crest + title candidate,yes,proposed
+rbx_a012,Voice of Three Totems,class,"Earn first permanent Mastery for shaman; record 50 real Totem Cycle proc activations during eligible play (lifetime, per class)",Shaman mastery crest + title candidate,yes,proposed
+rbx_a013,Oath Unbroken,class,"Earn first permanent Mastery for paladin; record 50 real Resolve spend activations during eligible play (lifetime, per class)",Paladin mastery crest + title candidate,yes,proposed
+rbx_a014,Inventor of Tomorrow,class,"Earn first permanent Mastery for artificer; record 50 real Clockwork Charge proc activations during eligible play (lifetime, per class)",Artificer mastery crest + title candidate,yes,proposed
+rbx_a015,Where Roots Remember,class,"Earn first permanent Mastery for druid; record 50 real Verdant Cycle proc activations during eligible play (lifetime, per class)",Druid mastery crest + title candidate,yes,proposed
+rbx_a016,A Clean Trail,skills,Hunting earned level 50 (not class bonus),Hunter badge,yes,proposed
+rbx_a017,Master Tanner,skills,Leatherworking earned level 99,Title: Master Tanner,yes,proposed
+rbx_a018,Clockwork Artisan,skills,Artificing earned level 99,Title: Clockwork Artisan,yes,proposed
+rbx_a019,The Supply Chain,skills,Complete 100 valid new-skill crafts producing 10 distinct new inventory IDs,Craftsman emblem,yes,proposed
+rbx_a020,Work Beyond the Ceiling,skills,Reach earned Lv150 in one new skill after approved cap unlock,Ascendant workshop badge,yes,proposed
+rbx_a021,First Steps Beyond,journal,Complete rbx_q011,Quest emblem,yes,proposed
+rbx_a022,A New Chapter,journal,Complete 10 distinct expansion quests,Journal emblem,yes,proposed
+rbx_a023,Chronicler of the Five,journal,Complete all 15 new main quests,Title: Chronicler of the Five,yes,proposed
+rbx_a024,Every Trail Leads Home,journal,Complete all 50 expansion quests once,Title: Beyond the Map,yes,proposed
+rbx_a025,Bestiary of the Unwritten,journal,Discover all 25 distinct expansion enemy IDs,Bestiary trophy emblem,yes,proposed
+rbx_a026,An Armory Reimagined,collection,Obtain 15 distinct new equipment IDs (lifetime discovery),Armory crest,yes,proposed
+rbx_a027,The Shelf That Remembers,collection,Acquire all five regional boss seals; permanent flag not item held now,Trophy room plaque concept,yes,proposed
+rbx_a028,The Complete Collector,collection,"Discover 100 distinct new item IDs, excluding duplicated stacks",Collector title candidate,yes,proposed
+rbx_a029,Every Relic Has a Story,collection,Discover all 200 expansion item IDs via valid acquisition routes,Title: Relic Curator,yes,proposed
+rbx_a030,Paths Beyond the Loop,collection,Earn at least one legitimate Mastery of each of the five new classes,Title: Fivefold Path,yes,proposed
