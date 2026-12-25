@@ -23,3 +23,9 @@ Environment atlas cells contain one prop each. The first three cells in each reg
 Road art is layered over continuous ground; the artistic road source has natural irregular edges, while the autojoin mask-derived tiles enforce repeatable edge connections. Roads should be authored centerlines with variable width, turns, junctions and appropriate terrain collision, not baked into unrelated rectangular rooms.
 
 The pack is not permission to rename existing locations, replace saves, retune battle stats or write to main. A new gameplay feature branch should integrate incrementally. Keep the current local worktree and any other feature branch untouched.
+
+## Additional review artifacts
+
+- `design/world-topology.png`: schematic connections. Grey edges are legacy; gold proposed walking routes; dashed cyan intentionally separate transfers.
+- `design/creature-motion-profiles.json`: per-species visual locomotion/cadence hints, keeping physical speed and hit logic engine-owned.
+- `regions/<id>/layout-preview.webp`: a **technical blockout** assembled from the actual art pack, demonstrating basic scale and path/terrain placement. It is not a finished map, collision mask, or a mandate for repetitive texture tiling; use layered variation and curved terrain transitions in production.

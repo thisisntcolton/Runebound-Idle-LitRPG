@@ -1,0 +1,18 @@
+{
+  "regions": 21,
+  "legacy": 11,
+  "new": 10,
+  "connectedFromBlackroot": 21,
+  "links": 28,
+  "uniqueSpecies": 40,
+  "cityResidentIds": [
+    1,
+    3,
+    18,
+    68,
+    8,
+    70
+  ],
+  "designPointBounds": "pass",
+  "notice": "Design registry geometry only, runtime gates/collisions/reachability not tested"
+}

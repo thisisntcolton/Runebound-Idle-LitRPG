@@ -667,7 +667,7 @@
         ]
       }
     ],
-    "sha256": "fc21e1a90ec9c9d671ab64b9ec3c46e4c024c7ccca55b120e9a2318f92236920",
+    "sha256": "5cc2035697f33686e7a0e3e57d012880cec17745f22c9b7e7a2056ba1ea0db9b",
     "portsValidated": true,
     "notes": "Sampled from original dirt/stone art; 14 generated connector masks. Slots 14/15 intentionally unused. Use authored bridge props from road atlas, with collision authored separately. Pixel edges align; routes still need actual navigation tests."
   },

@@ -1,0 +1,487 @@
+{
+  "key": "depth",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.3033666806902661,
+  "sourceEdges": [
+    [
+      0,
+      5
+    ]
+  ],
+  "sourceFile": "regions/star-fall/depth-source.webp",
+  "sourceSha256": "f678b3d5e71fc79803b838bb8fb67e290d28e08e98273111f99bd4035edc36e4",
+  "outputs": [
+    {
+      "id": "moon-antler",
+      "file": "regions/star-fall/moon-antler-depth.png",
+      "sha256": "72fb2f6a59995998aec39c7898ad0c422df99636f47000ed1db6ee45d73ae5c4",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            39,
+            29,
+            35,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            39,
+            30,
+            35,
+            51
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            39,
+            32,
+            35,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            39,
+            43,
+            35,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            40,
+            27,
+            32,
+            54
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            40,
+            27,
+            32,
+            54
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            40,
+            27,
+            32,
+            54
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            40,
+            27,
+            32,
+            54
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.25120772946859904,
+      "actualIdleHeight": 52,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "starling-fox",
+      "file": "regions/star-fall/starling-fox-depth.png",
+      "sha256": "c421af7284aeb1c64501c197f2e15b285733a7c882c575c10ca4edc431711fc4",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            40,
+            43,
+            33,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            39,
+            43,
+            34,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            39,
+            42,
+            34,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            40,
+            44,
+            33,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            39,
+            44,
+            34,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            40,
+            44,
+            32,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            40,
+            46,
+            32,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            39,
+            48,
+            34,
+            33
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2122905027932961,
+      "actualIdleHeight": 38,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "astral-mantis",
+      "file": "regions/star-fall/astral-mantis-depth.png",
+      "sha256": "5ff4e366bc8e72a16a5d92a6c9f08ae2e81e08a6b22e9dfece2bcbdc39eba461",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            36,
+            29,
+            41,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            37,
+            29,
+            39,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            38,
+            28,
+            37,
+            53
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            33,
+            29,
+            47,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            39,
+            25,
+            34,
+            56
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            38,
+            25,
+            36,
+            56
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            39,
+            25,
+            35,
+            56
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            35,
+            28,
+            42,
+            53
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.29213483146067415,
+      "actualIdleHeight": 52,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "meteor-tortoise",
+      "file": "regions/star-fall/meteor-tortoise-depth.png",
+      "sha256": "e491c56efce6f3a4f496146993055f0ee023c69df55f7cc06cf2668cc47d9f30",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            37,
+            39,
+            39,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            38,
+            38,
+            37,
+            43
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            38,
+            39,
+            37,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            37,
+            39,
+            39,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            37,
+            41,
+            39,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            38,
+            41,
+            37,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            38,
+            41,
+            36,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            37,
+            48,
+            39,
+            33
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.22826086956521738,
+      "actualIdleHeight": 42,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

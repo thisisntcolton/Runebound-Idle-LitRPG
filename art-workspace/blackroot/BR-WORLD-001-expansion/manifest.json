@@ -1,7 +1,7 @@
 {
   "pack": "BR-WORLD-001",
   "name": "The Connected Frontier",
-  "status": "art/design only, not integrated",
+  "status": "First-pass art coverage complete for 10 regions and 40 species; integration and gameplay QA pending",
   "baseline": "758721c1ef4dfd756c65817fe58a41a8139e2e98",
   "regions": [
     {
@@ -58,7 +58,10 @@
         ]
       },
       "status": "side sprites + modular kit available",
-      "motionPreview": "regions/drowned-ghor-basin/motion-preview.gif"
+      "motionPreview": "regions/drowned-ghor-basin/motion-preview.gif",
+      "layoutPreview": "regions/drowned-ghor-basin/layout-preview.webp",
+      "layoutPreviewSha256": "ab48d5bb540795a0b6e69898e9ae5544b321565ddac5af552beac87ced1e4623",
+      "motionPreviewSha256": "2781cc95e58afc3edaffe7faeef2c78862a862d203f6b528bb1c19fbc8e4800f"
     },
     {
       "id": "amber-coast",
@@ -101,7 +104,10 @@
         ]
       },
       "status": "side sprites + modular kit available",
-      "motionPreview": "regions/amber-coast/motion-preview.gif"
+      "motionPreview": "regions/amber-coast/motion-preview.gif",
+      "layoutPreview": "regions/amber-coast/layout-preview.webp",
+      "layoutPreviewSha256": "7eaf091932fad443409df6ebf55d735c21e083ca281ae85bc459720557c6d33c",
+      "motionPreviewSha256": "fe0539746d67c07fe8bc6f0e7d105e8091cc37ccbc7e025fd24cbfe20b859d8e"
     },
     {
       "id": "deep-root",
@@ -148,7 +154,10 @@
         ]
       },
       "status": "side sprites + modular kit available",
-      "motionPreview": "regions/deep-root/motion-preview.gif"
+      "motionPreview": "regions/deep-root/motion-preview.gif",
+      "layoutPreview": "regions/deep-root/layout-preview.webp",
+      "layoutPreviewSha256": "b7613f1cf892d83c7e10342184b0aee2114bc85367fd01304baa9437590b9771",
+      "motionPreviewSha256": "5fa01d6bd5a88c9536bf5dee34bb19a67fe4d8351e865f9a7749f29e957dcff9"
     },
     {
       "id": "salt-flats",
@@ -171,6 +180,15 @@
           "source": "regions/salt-flats/depth-source.webp",
           "sourceEdges": [],
           "outputs": 4
+        },
+        {
+          "key": "environment",
+          "manifest": "regions/salt-flats/environment-manifest.json",
+          "source": "regions/salt-flats/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/salt-flats/environment-atlas.png",
+          "groundTiles": 3
         }
       ],
       "design": {
@@ -181,8 +199,11 @@
           1024
         ]
       },
-      "status": "partial art",
-      "motionPreview": "regions/salt-flats/motion-preview.gif"
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/salt-flats/motion-preview.gif",
+      "layoutPreview": "regions/salt-flats/layout-preview.webp",
+      "layoutPreviewSha256": "2429fdc66f88174c4c40ccf037db73f3ff590e410068c535dc72645e33d22c7c",
+      "motionPreviewSha256": "311e26cedd5229d349084d3812092a31ffcce7ef46c138a1d25328b00575f1fe"
     },
     {
       "id": "ashen-hold",
@@ -238,7 +259,10 @@
         ]
       },
       "status": "side sprites + modular kit available",
-      "motionPreview": "regions/ashen-hold/motion-preview.gif"
+      "motionPreview": "regions/ashen-hold/motion-preview.gif",
+      "layoutPreview": "regions/ashen-hold/layout-preview.webp",
+      "layoutPreviewSha256": "5bc849d15d1fdeff9f66c5481c692cd4c39ab6adab1f3cc73a39c8402d92a0a2",
+      "motionPreviewSha256": "e1e9882b98cb267d5a0ca2c20c8aecfbf7fe424e7576838466ab2abb65786541"
     },
     {
       "id": "blood-fang",
@@ -260,6 +284,13 @@
           "outputs": 4
         },
         {
+          "key": "depth",
+          "manifest": "regions/blood-fang/depth-manifest.json",
+          "source": "regions/blood-fang/depth-source.webp",
+          "sourceEdges": [],
+          "outputs": 4
+        },
+        {
           "key": "environment",
           "manifest": "regions/blood-fang/environment-manifest.json",
           "source": "regions/blood-fang/environment-source.webp",
@@ -278,7 +309,10 @@
         ]
       },
       "status": "side sprites + modular kit available",
-      "motionPreview": "regions/blood-fang/motion-preview.gif"
+      "motionPreview": "regions/blood-fang/motion-preview.gif",
+      "layoutPreview": "regions/blood-fang/layout-preview.webp",
+      "layoutPreviewSha256": "43fb9eb1fbb12dd69782eb8f73ccea56f789ebcbd4c0f2b6a85b2f880ce90d12",
+      "motionPreviewSha256": "ba7b14e2d6bf388763780c0160efd636fce4f2bff9bdd7ed6031e31dff514f2e"
     },
     {
       "id": "frost-fang",
@@ -305,6 +339,15 @@
           "source": "regions/frost-fang/depth-source.webp",
           "sourceEdges": [],
           "outputs": 4
+        },
+        {
+          "key": "environment",
+          "manifest": "regions/frost-fang/environment-manifest.json",
+          "source": "regions/frost-fang/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/frost-fang/environment-atlas.png",
+          "groundTiles": 3
         }
       ],
       "design": {
@@ -315,12 +358,50 @@
           1024
         ]
       },
-      "status": "partial art",
-      "motionPreview": "regions/frost-fang/motion-preview.gif"
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/frost-fang/motion-preview.gif",
+      "layoutPreview": "regions/frost-fang/layout-preview.webp",
+      "layoutPreviewSha256": "936aa3b880c0e03f9b7a7ef1344e237e79ea5d145fbef63945216bd30e0a14cb",
+      "motionPreviewSha256": "63a44cf7e41ac3a26018a3708ce217609911dc479f40dfcc699bd5f88061d844"
     },
     {
       "id": "spire-isles",
       "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/spire-isles/creatures-manifest.json",
+          "source": "regions/spire-isles/creatures-source.webp",
+          "sourceEdges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "depth",
+          "manifest": "regions/spire-isles/depth-manifest.json",
+          "source": "regions/spire-isles/depth-source.webp",
+          "sourceEdges": [],
+          "outputs": 4
+        },
         {
           "key": "environment",
           "manifest": "regions/spire-isles/environment-manifest.json",
@@ -339,7 +420,11 @@
           960
         ]
       },
-      "status": "partial art"
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/spire-isles/motion-preview.gif",
+      "layoutPreview": "regions/spire-isles/layout-preview.webp",
+      "layoutPreviewSha256": "c65db9393fefebc1cf87b9f82b811b4a8367bac70132bc0560ca060c4bd2eb41",
+      "motionPreviewSha256": "4cc14b58c5659485a0c8f5098ea7bf44295363018586f5a829fbc131e1a05b63"
     },
     {
       "id": "obsidian-maw",
@@ -386,11 +471,50 @@
         ]
       },
       "status": "side sprites + modular kit available",
-      "motionPreview": "regions/obsidian-maw/motion-preview.gif"
+      "motionPreview": "regions/obsidian-maw/motion-preview.gif",
+      "layoutPreview": "regions/obsidian-maw/layout-preview.webp",
+      "layoutPreviewSha256": "77eca372dc06cf12321f66059a2235e117b2560ee38f9b89aa4374da4ff9370e",
+      "motionPreviewSha256": "d2762aae254348dcf0d0189cbb5ecbae4ce432bc9bf467b8687a5ff18370a8e1"
     },
     {
       "id": "star-fall",
       "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/star-fall/creatures-manifest.json",
+          "source": "regions/star-fall/creatures-source.webp",
+          "sourceEdges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "depth",
+          "manifest": "regions/star-fall/depth-manifest.json",
+          "source": "regions/star-fall/depth-source.webp",
+          "sourceEdges": [
+            [
+              0,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
         {
           "key": "environment",
           "manifest": "regions/star-fall/environment-manifest.json",
@@ -409,7 +533,11 @@
           960
         ]
       },
-      "status": "partial art"
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/star-fall/motion-preview.gif",
+      "layoutPreview": "regions/star-fall/layout-preview.webp",
+      "layoutPreviewSha256": "b70efeb30f810db03f61ad1f56d96c847648a2f6034a0e553f548f13002c619f",
+      "motionPreviewSha256": "b16f92af1d15a8ffc5b044fd96698262b344b926bad9a488bc3f7dfb9ed43be8"
     }
   ],
   "shared": [
@@ -440,15 +568,19 @@
   "counts": {
     "regionsPlanned": 10,
     "creaturesPlanned": 40,
-    "speciesWithSide": 32,
-    "speciesWithDepth": 28,
-    "environmentKits": 8,
-    "regionalAssets": 96,
-    "groundTiles": 24,
+    "speciesWithSide": 40,
+    "speciesWithDepth": 40,
+    "environmentKits": 10,
+    "regionalAssets": 120,
+    "groundTiles": 30,
     "roadAutojoinTiles": 14,
     "cityProps": 12,
-    "sidePoseCells": 512,
-    "depthPoseCells": 224
+    "sidePoseCells": 640,
+    "depthPoseCells": 320,
+    "regionalLayoutPreviews": 10,
+    "regionalMotionPreviews": 10,
+    "originalCreaturePoseCells": 640,
+    "mirroredWestCells": 320
   },
   "issues": [
     {
@@ -579,6 +711,33 @@
       ]
     },
     {
+      "region": "spire-isles",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
       "region": "obsidian-maw",
       "key": "creatures",
       "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
@@ -589,6 +748,40 @@
         ],
         [
           1,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "star-fall",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "star-fall",
+      "key": "depth",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          0,
           5
         ]
       ]
@@ -703,8 +896,18 @@
     }
   },
   "completion": {
-    "allTenRegionalKits": false,
-    "allFortyEastWest": false,
-    "allFortyDepth": false
-  }
+    "allTenRegionalKits": true,
+    "allFortyEastWest": true,
+    "allFortyDepth": true,
+    "allTenLayoutPreviews": true
+  },
+  "sharedConcept": {
+    "file": "shared/riverhaven-layout.webp",
+    "sha256": "678a411696957ceab05950769c29accb72aabcf4ace5e055bf3c97ae57cc7849"
+  },
+  "designValidation": {
+    "file": "design/design-validation.json",
+    "sha256": "e2bad299c008588bb9c5130db86d960d8329194e75aa7ebca8c3199e414e4215"
+  },
+  "hashesChecked": 155
 }

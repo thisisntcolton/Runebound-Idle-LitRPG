@@ -412,6 +412,23 @@
       "artDeliverables": 12,
       "notes": "Four original frontier bosses (Bristleback, Broodmother, Copperback Guardian, Forgotten Sentinel); 12 independent 4x4 directional action atlases, 192 authored source poses, high-resolution source review copies, 12 contact sheets, 4 animated previews. Geometry verified; owner/runtime QA pending. Three legacy bosses plus full-direction idle and walk are later waves.",
       "packPath": "BR-ART-026-frontier-boss-combat"
+    },
+    {
+      "id": "BR-WORLD-001",
+      "title": "The Connected Frontier — ten new regions, forty species, Riverhaven and connected roads",
+      "priority": "P0",
+      "phase": "world-expansion",
+      "status": "generated",
+      "dependencies": [
+        "BR-ART-005",
+        "BR-ART-009",
+        "BR-ART-011",
+        "BR-ART-012"
+      ],
+      "branchGate": "Owner-approved isolated gameplay branch; required region/save migration and outdoor streaming; no main/production changes",
+      "artDeliverables": 125,
+      "notes": "80 creature PNG atlases (40 east/mirrored-west and 40 north/south companion; 960 runtime cells, including 320 mirrored), 10 regional 12-cell environment atlases, 30 ground textures, 2 road atlases and 2 road texture PNGs, 1 city environment atlas; city concept, region layout prototypes, 28-link graph and implementation handoff. First-pass animation coverage; north/south lack independent hurt/defeat and full stride; final gameplay QA pending.",
+      "packPath": "BR-WORLD-001-expansion"
     }
   ]
 }

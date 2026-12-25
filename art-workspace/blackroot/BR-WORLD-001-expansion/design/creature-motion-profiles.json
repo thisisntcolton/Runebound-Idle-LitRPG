@@ -1,0 +1,1892 @@
+{
+  "status": "presentation-only proposed per-species motion hints",
+  "notes": [
+    "Scale cadence from actual ground distance; do not change movement speed to fit art.",
+    "Use side attack timing from resolver; front/back idle-to-contact; authored contact does not deal damage.",
+    "Flight/hover visual y offset must not alter hitboxes or depth sort.",
+    "Depth hurt and defeat use documented last side pose fallback unless independent depth animations become available.",
+    "Idle can breathe subtly using existing visual controller; no new authored idle cycle."
+  ],
+  "species": [
+    {
+      "id": "wilds.creature.reedstalker",
+      "region": "drowned-ghor-basin",
+      "locomotion": "wader",
+      "spriteHeight": 46,
+      "attackFamily": "peck",
+      "nominalVisualStridePx": 23,
+      "referenceFrameMs": 130,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.miremaw",
+      "region": "drowned-ghor-basin",
+      "locomotion": "crawl",
+      "spriteHeight": 40,
+      "attackFamily": "bite",
+      "nominalVisualStridePx": 16,
+      "referenceFrameMs": 150,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.lantern-toad",
+      "region": "drowned-ghor-basin",
+      "locomotion": "hop",
+      "spriteHeight": 36,
+      "attackFamily": "tongue lash",
+      "nominalVisualStridePx": 18,
+      "referenceFrameMs": 145,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.peat-wight",
+      "region": "drowned-ghor-basin",
+      "locomotion": "biped",
+      "spriteHeight": 52,
+      "attackFamily": "claw swipe",
+      "nominalVisualStridePx": 21,
+      "referenceFrameMs": 130,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.shellback-crab",
+      "region": "amber-coast",
+      "locomotion": "scuttle",
+      "spriteHeight": 32,
+      "attackFamily": "pinch",
+      "nominalVisualStridePx": 14,
+      "referenceFrameMs": 95,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.dune-jackal",
+      "region": "amber-coast",
+      "locomotion": "quadruped",
+      "spriteHeight": 38,
+      "attackFamily": "bite",
+      "nominalVisualStridePx": 23,
+      "referenceFrameMs": 115,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.reef-stalker",
+      "region": "amber-coast",
+      "locomotion": "biped",
+      "spriteHeight": 49,
+      "attackFamily": "slash",
+      "nominalVisualStridePx": 21,
+      "referenceFrameMs": 130,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.wreck-gull",
+      "region": "amber-coast",
+      "locomotion": "flight",
+      "spriteHeight": 36,
+      "attackFamily": "dive",
+      "nominalVisualStridePx": 24,
+      "referenceFrameMs": 120,
+      "footstepAudio": false,
+      "hoverOffsetPx": 5,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.rootborer",
+      "region": "deep-root",
+      "locomotion": "crawl",
+      "spriteHeight": 32,
+      "attackFamily": "snap",
+      "nominalVisualStridePx": 16,
+      "referenceFrameMs": 150,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.glowcap-crawler",
+      "region": "deep-root",
+      "locomotion": "crawl",
+      "spriteHeight": 40,
+      "attackFamily": "spore puff",
+      "nominalVisualStridePx": 16,
+      "referenceFrameMs": 150,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.blind-stonebat",
+      "region": "deep-root",
+      "locomotion": "flight",
+      "spriteHeight": 36,
+      "attackFamily": "swoop",
+      "nominalVisualStridePx": 24,
+      "referenceFrameMs": 120,
+      "footstepAudio": false,
+      "hoverOffsetPx": 5,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.veinworm",
+      "region": "deep-root",
+      "locomotion": "slither",
+      "spriteHeight": 42,
+      "attackFamily": "coil strike",
+      "nominalVisualStridePx": 20,
+      "referenceFrameMs": 155,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.saltstinger",
+      "region": "salt-flats",
+      "locomotion": "scuttle",
+      "spriteHeight": 34,
+      "attackFamily": "sting",
+      "nominalVisualStridePx": 14,
+      "referenceFrameMs": 95,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.brine-skimmer",
+      "region": "salt-flats",
+      "locomotion": "scuttle",
+      "spriteHeight": 34,
+      "attackFamily": "thrust",
+      "nominalVisualStridePx": 14,
+      "referenceFrameMs": 95,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.bleached-loper",
+      "region": "salt-flats",
+      "locomotion": "quadruped",
+      "spriteHeight": 52,
+      "attackFamily": "charge",
+      "nominalVisualStridePx": 23,
+      "referenceFrameMs": 115,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.crustback",
+      "region": "salt-flats",
+      "locomotion": "crawl",
+      "spriteHeight": 40,
+      "attackFamily": "slam",
+      "nominalVisualStridePx": 16,
+      "referenceFrameMs": 150,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.cinder-squire",
+      "region": "ashen-hold",
+      "locomotion": "biped",
+      "spriteHeight": 48,
+      "attackFamily": "sword sweep",
+      "nominalVisualStridePx": 21,
+      "referenceFrameMs": 130,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.ash-moth",
+      "region": "ashen-hold",
+      "locomotion": "flight",
+      "spriteHeight": 35,
+      "attackFamily": "wing buffet",
+      "nominalVisualStridePx": 24,
+      "referenceFrameMs": 120,
+      "footstepAudio": false,
+      "hoverOffsetPx": 5,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.basalt-hound",
+      "region": "ashen-hold",
+      "locomotion": "quadruped",
+      "spriteHeight": 39,
+      "attackFamily": "bite",
+      "nominalVisualStridePx": 23,
+      "referenceFrameMs": 115,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.relic-mimic",
+      "region": "ashen-hold",
+      "locomotion": "hop",
+      "spriteHeight": 35,
+      "attackFamily": "chomp",
+      "nominalVisualStridePx": 18,
+      "referenceFrameMs": 145,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.fang-pit-hyena",
+      "region": "blood-fang",
+      "locomotion": "quadruped",
+      "spriteHeight": 38,
+      "attackFamily": "bite",
+      "nominalVisualStridePx": 23,
+      "referenceFrameMs": 115,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.scarhide-bruiser",
+      "region": "blood-fang",
+      "locomotion": "biped",
+      "spriteHeight": 53,
+      "attackFamily": "maul",
+      "nominalVisualStridePx": 21,
+      "referenceFrameMs": 130,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.ridge-ram",
+      "region": "blood-fang",
+      "locomotion": "quadruped",
+      "spriteHeight": 43,
+      "attackFamily": "headbutt",
+      "nominalVisualStridePx": 23,
+      "referenceFrameMs": 115,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.clan-razorhawk",
+      "region": "blood-fang",
+      "locomotion": "flight",
+      "spriteHeight": 39,
+      "attackFamily": "talon rake",
+      "nominalVisualStridePx": 24,
+      "referenceFrameMs": 120,
+      "footstepAudio": false,
+      "hoverOffsetPx": 5,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.snowshoe-hare",
+      "region": "frost-fang",
+      "locomotion": "hop",
+      "spriteHeight": 30,
+      "attackFamily": "kick",
+      "nominalVisualStridePx": 18,
+      "referenceFrameMs": 145,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.frost-mane-lynx",
+      "region": "frost-fang",
+      "locomotion": "quadruped",
+      "spriteHeight": 40,
+      "attackFamily": "pounce",
+      "nominalVisualStridePx": 23,
+      "referenceFrameMs": 115,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.icehorn-yak",
+      "region": "frost-fang",
+      "locomotion": "heavy",
+      "spriteHeight": 52,
+      "attackFamily": "horn thrust",
+      "nominalVisualStridePx": 26,
+      "referenceFrameMs": 165,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.rime-wisp",
+      "region": "frost-fang",
+      "locomotion": "hover",
+      "spriteHeight": 36,
+      "attackFamily": "frost burst",
+      "nominalVisualStridePx": 24,
+      "referenceFrameMs": 180,
+      "footstepAudio": false,
+      "hoverOffsetPx": 5,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.stormglass-gull",
+      "region": "spire-isles",
+      "locomotion": "flight",
+      "spriteHeight": 38,
+      "attackFamily": "wing slash",
+      "nominalVisualStridePx": 24,
+      "referenceFrameMs": 120,
+      "footstepAudio": false,
+      "hoverOffsetPx": 5,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.spire-lizard",
+      "region": "spire-isles",
+      "locomotion": "crawl",
+      "spriteHeight": 38,
+      "attackFamily": "tail whip",
+      "nominalVisualStridePx": 16,
+      "referenceFrameMs": 150,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.tide-urchin",
+      "region": "spire-isles",
+      "locomotion": "scuttle",
+      "spriteHeight": 33,
+      "attackFamily": "bristle",
+      "nominalVisualStridePx": 14,
+      "referenceFrameMs": 95,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.squall-sprite",
+      "region": "spire-isles",
+      "locomotion": "hover",
+      "spriteHeight": 42,
+      "attackFamily": "gust",
+      "nominalVisualStridePx": 24,
+      "referenceFrameMs": 180,
+      "footstepAudio": false,
+      "hoverOffsetPx": 5,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.magma-skink",
+      "region": "obsidian-maw",
+      "locomotion": "crawl",
+      "spriteHeight": 36,
+      "attackFamily": "bite",
+      "nominalVisualStridePx": 16,
+      "referenceFrameMs": 150,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.sulfur-tick",
+      "region": "obsidian-maw",
+      "locomotion": "scuttle",
+      "spriteHeight": 30,
+      "attackFamily": "jab",
+      "nominalVisualStridePx": 14,
+      "referenceFrameMs": 95,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.glassback-ram",
+      "region": "obsidian-maw",
+      "locomotion": "heavy",
+      "spriteHeight": 48,
+      "attackFamily": "charge",
+      "nominalVisualStridePx": 26,
+      "referenceFrameMs": 165,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.slag-forgekin",
+      "region": "obsidian-maw",
+      "locomotion": "heavy",
+      "spriteHeight": 54,
+      "attackFamily": "slam",
+      "nominalVisualStridePx": 26,
+      "referenceFrameMs": 165,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.moon-antler",
+      "region": "star-fall",
+      "locomotion": "quadruped",
+      "spriteHeight": 52,
+      "attackFamily": "antler jab",
+      "nominalVisualStridePx": 23,
+      "referenceFrameMs": 115,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.starling-fox",
+      "region": "star-fall",
+      "locomotion": "quadruped",
+      "spriteHeight": 38,
+      "attackFamily": "bite",
+      "nominalVisualStridePx": 23,
+      "referenceFrameMs": 115,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.astral-mantis",
+      "region": "star-fall",
+      "locomotion": "scuttle",
+      "spriteHeight": 52,
+      "attackFamily": "scythe strike",
+      "nominalVisualStridePx": 14,
+      "referenceFrameMs": 95,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    },
+    {
+      "id": "wilds.creature.meteor-tortoise",
+      "region": "star-fall",
+      "locomotion": "heavy",
+      "spriteHeight": 42,
+      "attackFamily": "shell slam",
+      "nominalVisualStridePx": 26,
+      "referenceFrameMs": 165,
+      "footstepAudio": true,
+      "hoverOffsetPx": 0,
+      "behavior": "visual tuning only; engine owns actual motion/damage",
+      "clip": {
+        "sideIdle": [
+          0
+        ],
+        "sideWalk": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "sideWindup": 4,
+        "sideContact": 5,
+        "sideHurt": [
+          6,
+          0
+        ],
+        "sideDefeat": [
+          6,
+          7
+        ],
+        "southIdle": 0,
+        "southWalk": [
+          1,
+          2,
+          1
+        ],
+        "southContact": 3,
+        "northIdle": 4,
+        "northWalk": [
+          5,
+          6,
+          5
+        ],
+        "northContact": 7
+      }
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "key": "depth",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.29622100006482205,
+  "sourceEdges": [],
+  "sourceFile": "regions/spire-isles/depth-source.webp",
+  "sourceSha256": "4be3ceec8fe97361cbd4d0ba6226075bd86b3ac1ba90d88f840b561409d88b75",
+  "outputs": [
+    {
+      "id": "stormglass-gull",
+      "file": "regions/spire-isles/stormglass-gull-depth.png",
+      "sha256": "6b421a3eb04e2de9d82589e6431785fb060e94b6392070202c7d5d14509aa4c4",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            41,
+            43,
+            30,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            40,
+            44,
+            32,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            40,
+            45,
+            32,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            35,
+            49,
+            43,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            43,
+            41,
+            27,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            42,
+            44,
+            29,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            41,
+            44,
+            30,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            36,
+            40,
+            41,
+            41
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2261904761904762,
+      "actualIdleHeight": 38,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "spire-lizard",
+      "file": "regions/spire-isles/spire-lizard-depth.png",
+      "sha256": "04ddd08ad2cca8f498bd9d650af266077d6f3375d00a913fc8460a06c5fca560",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            38,
+            43,
+            36,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            39,
+            44,
+            34,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            39,
+            44,
+            35,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            37,
+            43,
+            38,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            39,
+            39,
+            34,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            41,
+            40,
+            31,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            41,
+            39,
+            31,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            39,
+            38,
+            34,
+            43
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.25,
+      "actualIdleHeight": 38,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "tide-urchin",
+      "file": "regions/spire-isles/tide-urchin-depth.png",
+      "sha256": "b14d66bdd90c028d104ec4906ad71872338b92f2d78fd6b75d8b39fc545f8487",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            39,
+            48,
+            35,
+            33
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            40,
+            49,
+            33,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            40,
+            50,
+            33,
+            31
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            39,
+            51,
+            35,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            39,
+            50,
+            34,
+            31
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            39,
+            49,
+            34,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            39,
+            50,
+            34,
+            31
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            39,
+            55,
+            35,
+            26
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.19411764705882353,
+      "actualIdleHeight": 33,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "squall-sprite",
+      "file": "regions/spire-isles/squall-sprite-depth.png",
+      "sha256": "a4d50b61c314cf6eb65a3f8611d2d8240407c6e24162c9c44024bf78db737ac4",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            38,
+            39,
+            37,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            37,
+            39,
+            39,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            37,
+            39,
+            39,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            34,
+            42,
+            44,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            37,
+            42,
+            38,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            36,
+            42,
+            41,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            37,
+            38,
+            38,
+            43
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            33,
+            45,
+            47,
+            36
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.24,
+      "actualIdleHeight": 42,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

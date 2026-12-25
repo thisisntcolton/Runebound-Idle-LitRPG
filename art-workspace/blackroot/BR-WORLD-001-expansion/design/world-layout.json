@@ -1184,7 +1184,8 @@
               ]
             ]
           }
-        ]
+        ],
+        "preview": "regions/salt-flats/layout-preview.webp"
       }
     },
     {
@@ -1727,7 +1728,8 @@
               ]
             ]
           }
-        ]
+        ],
+        "preview": "regions/blood-fang/layout-preview.webp"
       }
     },
     {
@@ -1988,7 +1990,8 @@
               ]
             ]
           }
-        ]
+        ],
+        "preview": "regions/frost-fang/layout-preview.webp"
       }
     },
     {
@@ -2236,7 +2239,8 @@
               ]
             ]
           }
-        ]
+        ],
+        "preview": "regions/spire-isles/layout-preview.webp"
       }
     },
     {
@@ -2517,7 +2521,8 @@
               ]
             ]
           }
-        ]
+        ],
+        "preview": "regions/obsidian-maw/layout-preview.webp"
       }
     },
     {
@@ -2782,7 +2787,8 @@
               ]
             ]
           }
-        ]
+        ],
+        "preview": "regions/star-fall/layout-preview.webp"
       }
     }
   ],
