@@ -1,0 +1,491 @@
+{
+  "key": "depth",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.29318008208254265,
+  "sourceEdges": [
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      5
+    ]
+  ],
+  "sourceFile": "regions/ashen-hold/depth-source.webp",
+  "sourceSha256": "7c2f64b891a8c29b12e441b41ab7fd70de13e4ef7eabbb870b1cf068e474623f",
+  "outputs": [
+    {
+      "id": "cinder-squire",
+      "file": "regions/ashen-hold/cinder-squire-depth.png",
+      "sha256": "f846fafbec56a8f81f7fd27f04b46094d0e2d1b43501bc85b4422dfd79ccf02e",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            35,
+            33,
+            42,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            38,
+            32,
+            37,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            37,
+            34,
+            39,
+            47
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            35,
+            35,
+            42,
+            46
+          ],
+          "edge": true
+        },
+        {
+          "index": 4,
+          "bounds": [
+            36,
+            34,
+            40,
+            47
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            36,
+            33,
+            41,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            36,
+            34,
+            40,
+            47
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            35,
+            26,
+            42,
+            55
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2774566473988439,
+      "actualIdleHeight": 48,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "ash-moth",
+      "file": "regions/ashen-hold/ash-moth-depth.png",
+      "sha256": "8c9cc4907b0a26aadd4b56f7d4478709ca50b377a004cc1bec7de3db193abb16",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            36,
+            46,
+            41,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            37,
+            45,
+            38,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            35,
+            45,
+            42,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            32,
+            41,
+            49,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            37,
+            44,
+            38,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            37,
+            40,
+            39,
+            41
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            37,
+            43,
+            38,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            33,
+            44,
+            47,
+            37
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2517985611510791,
+      "actualIdleHeight": 35,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "basalt-hound",
+      "file": "regions/ashen-hold/basalt-hound-depth.png",
+      "sha256": "390b103615d87b4fc6669474fea56a64ee82ee9366c663a9f9a030d23d695cc6",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            40,
+            42,
+            33,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            39,
+            40,
+            34,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            39,
+            43,
+            34,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            38,
+            40,
+            36,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            41,
+            41,
+            30,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            41,
+            40,
+            30,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            41,
+            40,
+            31,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            42,
+            30,
+            28,
+            51
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2565789473684211,
+      "actualIdleHeight": 39,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "relic-mimic",
+      "file": "regions/ashen-hold/relic-mimic-depth.png",
+      "sha256": "cbfb8c1e584881bcd1ecd1fabf72f9cc6aa8a802f558768ecffd7ee5fbabf796",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            36,
+            46,
+            41,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            36,
+            45,
+            40,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            36,
+            45,
+            40,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            36,
+            41,
+            41,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            35,
+            47,
+            43,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            36,
+            45,
+            40,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            37,
+            45,
+            39,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            33,
+            37,
+            47,
+            44
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.28225806451612906,
+      "actualIdleHeight": 35,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

@@ -280,7 +280,7 @@
         32,
         32
       ],
-      "sha256": "e7b8fb3df10865fb25e2b3bc129ace257ebc8b4cadefc5d95f654949e1e3489e",
+      "sha256": "a52c96f75d5373e1db6b6bc3d3ef07e8e880238c27dfdd4fff9833b88f8ef8a8",
       "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
     },
     {
@@ -290,7 +290,7 @@
         32,
         32
       ],
-      "sha256": "3501e38783f76203b90d9f398d39b352e22a261a9f80447714c2af436e1b3707",
+      "sha256": "13c1238c7903032344baada8d34169d96e7cbd5fda35a1fb7f78a1a615e9df9a",
       "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
     },
     {
@@ -300,7 +300,7 @@
         32,
         32
       ],
-      "sha256": "c41960b923bfd3825d44424a2f4158a3ee2e31d34b1ea33c5ae1c8d43fc74220",
+      "sha256": "2e6981e0e055bec2be286216bf335e8e3d3b1d2e638571e45454923c4a3a7344",
       "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
     }
   ],

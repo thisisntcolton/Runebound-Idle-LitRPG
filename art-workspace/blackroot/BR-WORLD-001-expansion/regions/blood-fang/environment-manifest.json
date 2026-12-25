@@ -1,0 +1,308 @@
+{
+  "key": "environment",
+  "source": [
+    1448,
+    1086
+  ],
+  "alpha": 0.3998389853789567,
+  "sourceEdges": [],
+  "sourceFile": "regions/blood-fang/environment-source.webp",
+  "sourceSha256": "d34e0243a721ff0c46d4f7ddc4191fe5cc23913d39181914fda763bb14f59a69",
+  "outputs": [
+    {
+      "id": "trampled-earth",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "red-rock",
+      "index": 1,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dry-grass",
+      "index": 2,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "palisade",
+      "index": 3,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        30,
+        112,
+        90
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "clan-banner",
+      "index": 4,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        32,
+        8,
+        64,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "watch-platform",
+      "index": 5,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        22,
+        8,
+        85,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "training-marker",
+      "index": 6,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        32,
+        112,
+        88
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "weapon-rack",
+      "index": 7,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        24,
+        112,
+        96
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "war-drum",
+      "index": 8,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        14,
+        8,
+        100,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "prickle-shrub",
+      "index": 9,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        19,
+        112,
+        101
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "supply-crate",
+      "index": 10,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        33,
+        112,
+        87
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "iron-gate",
+      "index": 11,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        35,
+        112,
+        85
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    }
+  ],
+  "atlas": "regions/blood-fang/environment-atlas.png",
+  "sha256": "8149672f08fd112593b00bce9c5a56abb142bd966a531e24fd23abc0d65c578e",
+  "cell": [
+    128,
+    128
+  ],
+  "grid": [
+    4,
+    3
+  ],
+  "groundTiles": [
+    {
+      "id": "trampled-earth",
+      "file": "regions/blood-fang/ground-trampled-earth.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "79802a0720d6057174de857d89a2f6fdc40dad69c56bebcc60da6609989d79a1",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "red-rock",
+      "file": "regions/blood-fang/ground-red-rock.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c16238df09f33a4b92d093983097b2ae5ae538aa7ed58fe3185766661fafb9f2",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "dry-grass",
+      "file": "regions/blood-fang/ground-dry-grass.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "af64c9e25d8957b0b085bfc3a9c277f0a8bd5b51d6c9293467c4b723c28ae675",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

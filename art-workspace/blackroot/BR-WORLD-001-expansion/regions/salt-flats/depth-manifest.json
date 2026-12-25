@@ -1,0 +1,482 @@
+{
+  "key": "depth",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.30078396581461647,
+  "sourceEdges": [],
+  "sourceFile": "regions/salt-flats/depth-source.webp",
+  "sourceSha256": "06cad88e1bfb4ef6155195334ae30690f7328ba1536b0bf9cf6e8137eca7a4b0",
+  "outputs": [
+    {
+      "id": "saltstinger",
+      "file": "regions/salt-flats/saltstinger-depth.png",
+      "sha256": "6c2c6f145a0b2dede6c9f36870f5e2b51d3161158a50d5d5a34d59b65dab2882",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            42,
+            47,
+            29,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            42,
+            47,
+            28,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            42,
+            47,
+            29,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            40,
+            51,
+            32,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            42,
+            50,
+            28,
+            31
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            42,
+            48,
+            28,
+            33
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            43,
+            46,
+            27,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            42,
+            52,
+            28,
+            29
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.18478260869565216,
+      "actualIdleHeight": 34,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "brine-skimmer",
+      "file": "regions/salt-flats/brine-skimmer-depth.png",
+      "sha256": "985996103230308e147b8e3b8be289ec02ccb0f4d269762fdccb2c46d4e92540",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            40,
+            47,
+            32,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            41,
+            47,
+            30,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            41,
+            47,
+            31,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            39,
+            47,
+            34,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            41,
+            47,
+            30,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            41,
+            49,
+            31,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            41,
+            49,
+            31,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            39,
+            53,
+            34,
+            28
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2125,
+      "actualIdleHeight": 34,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "bleached-loper",
+      "file": "regions/salt-flats/bleached-loper-depth.png",
+      "sha256": "444e829fa162eb49ee13ddf6b41ad5b8f8ab31c9716e4069af881533e9d02541",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            44,
+            29,
+            25,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            43,
+            28,
+            26,
+            53
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            43,
+            28,
+            27,
+            53
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            37,
+            37,
+            38,
+            44
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            44,
+            27,
+            25,
+            54
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            44,
+            26,
+            25,
+            55
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            44,
+            30,
+            25,
+            51
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            39,
+            32,
+            35,
+            49
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.26666666666666666,
+      "actualIdleHeight": 52,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "crustback",
+      "file": "regions/salt-flats/crustback-depth.png",
+      "sha256": "bbc943c8614c071010dce622aad2d4db43af0ebe382372298c84a6629b123023",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            35,
+            41,
+            43,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            36,
+            40,
+            41,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            36,
+            39,
+            41,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            34,
+            45,
+            44,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            35,
+            42,
+            42,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            36,
+            41,
+            40,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            36,
+            41,
+            40,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            34,
+            45,
+            44,
+            36
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2564102564102564,
+      "actualIdleHeight": 40,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

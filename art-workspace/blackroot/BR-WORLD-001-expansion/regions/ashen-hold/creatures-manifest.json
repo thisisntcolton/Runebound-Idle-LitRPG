@@ -1,0 +1,495 @@
+{
+  "key": "creatures",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.30341434398152445,
+  "sourceEdges": [
+    [
+      0,
+      5
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "sourceFile": "regions/ashen-hold/creatures-source.webp",
+  "sourceSha256": "8dab0422248b52dce6f2a4676fbda2391139cc9f987471d34be3f8f599594daa",
+  "outputs": [
+    {
+      "id": "cinder-squire",
+      "file": "regions/ashen-hold/cinder-squire.png",
+      "sha256": "da58c449b4659eb4425a85568f4e767cac85a1fea127a937246af6993bfece9f",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            34,
+            33,
+            45,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            33,
+            35,
+            47,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            34,
+            35,
+            45,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            34,
+            36,
+            44,
+            45
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            33,
+            25,
+            47,
+            56
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            26,
+            38,
+            61,
+            43
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            35,
+            37,
+            42,
+            44
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            30,
+            57,
+            53,
+            24
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2807017543859649,
+      "actualIdleHeight": 48,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "ash-moth",
+      "file": "regions/ashen-hold/ash-moth.png",
+      "sha256": "bcf3da475b0c807fb6d6162117ec9444e22722f200e9f0d7f472b15c678ea1fb",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            36,
+            46,
+            41,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            35,
+            47,
+            42,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            36,
+            48,
+            41,
+            33
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            35,
+            47,
+            43,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            36,
+            42,
+            40,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            31,
+            45,
+            51,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            35,
+            50,
+            43,
+            31
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            33,
+            61,
+            47,
+            20
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.23026315789473684,
+      "actualIdleHeight": 35,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "basalt-hound",
+      "file": "regions/ashen-hold/basalt-hound.png",
+      "sha256": "cf9e03412aabbebbb7db995d451b5ff40d2d7c5aa81cc93dc1737831ca7ed1f3",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            31,
+            42,
+            51,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            31,
+            43,
+            51,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            30,
+            44,
+            53,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            30,
+            44,
+            52,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            32,
+            41,
+            48,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            25,
+            43,
+            62,
+            38
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            32,
+            33,
+            48,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            29,
+            58,
+            55,
+            23
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2746478873239437,
+      "actualIdleHeight": 39,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "relic-mimic",
+      "file": "regions/ashen-hold/relic-mimic.png",
+      "sha256": "94b8b88dfd3c8aa3ea32b3547305ee93856a1032d661461cb90ff7bdb8086b3d",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            33,
+            46,
+            47,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            35,
+            45,
+            43,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            33,
+            46,
+            47,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            33,
+            46,
+            46,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            33,
+            40,
+            46,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            32,
+            35,
+            48,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            35,
+            38,
+            43,
+            43
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            28,
+            54,
+            56,
+            27
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2777777777777778,
+      "actualIdleHeight": 35,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

@@ -1,0 +1,308 @@
+{
+  "key": "environment",
+  "source": [
+    1448,
+    1086
+  ],
+  "alpha": 0.3416556016808604,
+  "sourceEdges": [],
+  "sourceFile": "regions/obsidian-maw/environment-source.webp",
+  "sourceSha256": "6dbb729ddef8f71f6f4614523e0d47ea5dcc7774b084d315a06318131cf85e43",
+  "outputs": [
+    {
+      "id": "obsidian-gravel",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        9,
+        112,
+        111
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "charred-ground",
+      "index": 1,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "lava-edge",
+      "index": 2,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        9,
+        112,
+        111
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "obsidian-shards",
+      "index": 3,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        9,
+        8,
+        111,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "molten-fissure",
+      "index": 4,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        31,
+        112,
+        89
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "basalt-column",
+      "index": 5,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        10,
+        8,
+        108,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "red-ore",
+      "index": 6,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        27,
+        112,
+        93
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "bridge-support",
+      "index": 7,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        13,
+        8,
+        103,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "charred-tree",
+      "index": 8,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        14,
+        8,
+        101,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "smoldering-vent",
+      "index": 9,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        12,
+        8,
+        104,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "cinder-mound",
+      "index": 10,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        44,
+        112,
+        76
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "lava-pool",
+      "index": 11,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        49,
+        112,
+        71
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    }
+  ],
+  "atlas": "regions/obsidian-maw/environment-atlas.png",
+  "sha256": "a3e3f9a443b2679318016438f8c26a1505d3b43ff2bf55c9b34f621f5c28b737",
+  "cell": [
+    128,
+    128
+  ],
+  "grid": [
+    4,
+    3
+  ],
+  "groundTiles": [
+    {
+      "id": "obsidian-gravel",
+      "file": "regions/obsidian-maw/ground-obsidian-gravel.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "76850ee2e2f3edc925a7548dde4fc01e6cb7fb79fa56462769f9154400dec277",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "charred-ground",
+      "file": "regions/obsidian-maw/ground-charred-ground.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "162dc0b8727c730e0405bea2152fe8c89e177a31e84a182f0dc5ad81459e363a",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "lava-edge",
+      "file": "regions/obsidian-maw/ground-lava-edge.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "00cee996eb1d7db4af6d517a5538783789d7028c965665924bf610ec4e660e64",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

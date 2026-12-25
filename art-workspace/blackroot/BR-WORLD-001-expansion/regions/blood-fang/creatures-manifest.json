@@ -1,0 +1,495 @@
+{
+  "key": "creatures",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.36622820675446033,
+  "sourceEdges": [
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "sourceFile": "regions/blood-fang/creatures-source.webp",
+  "sourceSha256": "5e934902fa1084508bef1cf5e9983961a01d951f003dae535a06d7061574e265",
+  "outputs": [
+    {
+      "id": "fang-pit-hyena",
+      "file": "regions/blood-fang/fang-pit-hyena.png",
+      "sha256": "2b5dd201b0e58c32093acd536a0f632cd332345bd6c054455053949581214759",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            33,
+            43,
+            47,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            32,
+            46,
+            48,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            33,
+            47,
+            47,
+            34
+          ],
+          "edge": true
+        },
+        {
+          "index": 3,
+          "bounds": [
+            33,
+            48,
+            46,
+            33
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            33,
+            41,
+            47,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            33,
+            47,
+            47,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            35,
+            46,
+            43,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            33,
+            57,
+            47,
+            24
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2375,
+      "actualIdleHeight": 38,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "scarhide-bruiser",
+      "file": "regions/blood-fang/scarhide-bruiser.png",
+      "sha256": "086a4df3bc42d0501da1d26557bcc4a05b69e835717a48a4817fa8a7c07b9529",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            30,
+            28,
+            53,
+            53
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            32,
+            29,
+            49,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            34,
+            30,
+            45,
+            51
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            31,
+            32,
+            50,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            35,
+            25,
+            42,
+            56
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            29,
+            31,
+            55,
+            50
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            33,
+            32,
+            46,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            29,
+            46,
+            55,
+            35
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2717948717948718,
+      "actualIdleHeight": 53,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "ridge-ram",
+      "file": "regions/blood-fang/ridge-ram.png",
+      "sha256": "b8e65aff5579053e3c8fa5ce600b2d6f3aef5fcb37608953110a21f2538dcfe2",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            32,
+            38,
+            48,
+            43
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            31,
+            40,
+            50,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            32,
+            42,
+            49,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            31,
+            41,
+            50,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            33,
+            34,
+            46,
+            47
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            27,
+            44,
+            58,
+            37
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            34,
+            36,
+            45,
+            45
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            30,
+            53,
+            53,
+            28
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.25903614457831325,
+      "actualIdleHeight": 43,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "clan-razorhawk",
+      "file": "regions/blood-fang/clan-razorhawk.png",
+      "sha256": "197775c9e9eb655a0e1b73daad79c1e9b1d29236860eeb8201c5fb6276c9db63",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            34,
+            42,
+            44,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            33,
+            45,
+            46,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            33,
+            47,
+            46,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            33,
+            46,
+            47,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            33,
+            35,
+            47,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            32,
+            37,
+            49,
+            44
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            34,
+            42,
+            45,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            32,
+            58,
+            48,
+            23
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.23636363636363636,
+      "actualIdleHeight": 39,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

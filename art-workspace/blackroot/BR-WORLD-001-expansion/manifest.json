@@ -164,6 +164,13 @@
             ]
           ],
           "outputs": 4
+        },
+        {
+          "key": "depth",
+          "manifest": "regions/salt-flats/depth-manifest.json",
+          "source": "regions/salt-flats/depth-source.webp",
+          "sourceEdges": [],
+          "outputs": 4
         }
       ],
       "design": {
@@ -179,27 +186,230 @@
     },
     {
       "id": "ashen-hold",
-      "status": "art pending"
+      "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/ashen-hold/creatures-manifest.json",
+          "source": "regions/ashen-hold/creatures-source.webp",
+          "sourceEdges": [
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "depth",
+          "manifest": "regions/ashen-hold/depth-manifest.json",
+          "source": "regions/ashen-hold/depth-source.webp",
+          "sourceEdges": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "environment",
+          "manifest": "regions/ashen-hold/environment-manifest.json",
+          "source": "regions/ashen-hold/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/ashen-hold/environment-atlas.png",
+          "groundTiles": 3
+        }
+      ],
+      "design": {
+        "numericId": 15,
+        "name": "Ashen-Hold Ruins",
+        "size": [
+          1280,
+          960
+        ]
+      },
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/ashen-hold/motion-preview.gif"
     },
     {
       "id": "blood-fang",
-      "status": "art pending"
+      "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/blood-fang/creatures-manifest.json",
+          "source": "regions/blood-fang/creatures-source.webp",
+          "sourceEdges": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "environment",
+          "manifest": "regions/blood-fang/environment-manifest.json",
+          "source": "regions/blood-fang/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/blood-fang/environment-atlas.png",
+          "groundTiles": 3
+        }
+      ],
+      "design": {
+        "numericId": 16,
+        "name": "Blood-Fang Bastion",
+        "size": [
+          1280,
+          960
+        ]
+      },
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/blood-fang/motion-preview.gif"
     },
     {
       "id": "frost-fang",
-      "status": "art pending"
+      "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/frost-fang/creatures-manifest.json",
+          "source": "regions/frost-fang/creatures-source.webp",
+          "sourceEdges": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "depth",
+          "manifest": "regions/frost-fang/depth-manifest.json",
+          "source": "regions/frost-fang/depth-source.webp",
+          "sourceEdges": [],
+          "outputs": 4
+        }
+      ],
+      "design": {
+        "numericId": 17,
+        "name": "Frost-Fang Tundra",
+        "size": [
+          1440,
+          1024
+        ]
+      },
+      "status": "partial art",
+      "motionPreview": "regions/frost-fang/motion-preview.gif"
     },
     {
       "id": "spire-isles",
-      "status": "art pending"
+      "art": [
+        {
+          "key": "environment",
+          "manifest": "regions/spire-isles/environment-manifest.json",
+          "source": "regions/spire-isles/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/spire-isles/environment-atlas.png",
+          "groundTiles": 3
+        }
+      ],
+      "design": {
+        "numericId": 18,
+        "name": "Shattered Spire Isles",
+        "size": [
+          1280,
+          960
+        ]
+      },
+      "status": "partial art"
     },
     {
       "id": "obsidian-maw",
-      "status": "art pending"
+      "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/obsidian-maw/creatures-manifest.json",
+          "source": "regions/obsidian-maw/creatures-source.webp",
+          "sourceEdges": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "depth",
+          "manifest": "regions/obsidian-maw/depth-manifest.json",
+          "source": "regions/obsidian-maw/depth-source.webp",
+          "sourceEdges": [],
+          "outputs": 4
+        },
+        {
+          "key": "environment",
+          "manifest": "regions/obsidian-maw/environment-manifest.json",
+          "source": "regions/obsidian-maw/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/obsidian-maw/environment-atlas.png",
+          "groundTiles": 3
+        }
+      ],
+      "design": {
+        "numericId": 19,
+        "name": "Obsidian Maw",
+        "size": [
+          1280,
+          960
+        ]
+      },
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/obsidian-maw/motion-preview.gif"
     },
     {
       "id": "star-fall",
-      "status": "art pending"
+      "art": [
+        {
+          "key": "environment",
+          "manifest": "regions/star-fall/environment-manifest.json",
+          "source": "regions/star-fall/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/star-fall/environment-atlas.png",
+          "groundTiles": 3
+        }
+      ],
+      "design": {
+        "numericId": 20,
+        "name": "Star-Fall Sanctuary",
+        "size": [
+          1440,
+          960
+        ]
+      },
+      "status": "partial art"
     }
   ],
   "shared": [
@@ -230,15 +440,15 @@
   "counts": {
     "regionsPlanned": 10,
     "creaturesPlanned": 40,
-    "speciesWithSide": 16,
-    "speciesWithDepth": 12,
-    "environmentKits": 3,
-    "regionalAssets": 36,
-    "groundTiles": 9,
+    "speciesWithSide": 32,
+    "speciesWithDepth": 28,
+    "environmentKits": 8,
+    "regionalAssets": 96,
+    "groundTiles": 24,
     "roadAutojoinTiles": 14,
     "cityProps": 12,
-    "sidePoseCells": 256,
-    "depthPoseCells": 96
+    "sidePoseCells": 512,
+    "depthPoseCells": 224
   },
   "issues": [
     {
@@ -302,6 +512,81 @@
       "key": "creatures",
       "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
       "cells": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "ashen-hold",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "ashen-hold",
+      "key": "depth",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "blood-fang",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "frost-fang",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "obsidian-maw",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          0,
+          5
+        ],
         [
           1,
           5

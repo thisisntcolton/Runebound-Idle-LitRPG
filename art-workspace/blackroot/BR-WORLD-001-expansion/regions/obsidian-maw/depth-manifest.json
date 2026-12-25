@@ -1,0 +1,482 @@
+{
+  "key": "depth",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.2987840141134183,
+  "sourceEdges": [],
+  "sourceFile": "regions/obsidian-maw/depth-source.webp",
+  "sourceSha256": "e2ba75fa6f77b95278f157dafb4811c218dab1a1f62b86b3c06967dfbeec0c5b",
+  "outputs": [
+    {
+      "id": "magma-skink",
+      "file": "regions/obsidian-maw/magma-skink-depth.png",
+      "sha256": "a51a6938078ee0072afc6820c1219e187273044a41f1a22ed5433b60f799c94d",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            42,
+            45,
+            29,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            42,
+            45,
+            29,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            41,
+            46,
+            30,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            42,
+            46,
+            29,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            42,
+            45,
+            28,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            42,
+            43,
+            28,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            42,
+            44,
+            28,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            42,
+            44,
+            28,
+            37
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.24161073825503357,
+      "actualIdleHeight": 36,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "sulfur-tick",
+      "file": "regions/obsidian-maw/sulfur-tick-depth.png",
+      "sha256": "092ad342562f8e9042b9ae60f522cdd12670d66acd15d4028c661389186f2448",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            39,
+            51,
+            35,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            38,
+            49,
+            36,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            39,
+            50,
+            35,
+            31
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            38,
+            51,
+            37,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            39,
+            52,
+            34,
+            29
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            40,
+            49,
+            33,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            40,
+            53,
+            33,
+            28
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            39,
+            52,
+            34,
+            29
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.23622047244094488,
+      "actualIdleHeight": 30,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "glassback-ram",
+      "file": "regions/obsidian-maw/glassback-ram-depth.png",
+      "sha256": "f62f7ab236410d06ec647200a3d9fbf3a289d8a66289af8be90a92a3d8d2f122",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            35,
+            33,
+            42,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            36,
+            29,
+            40,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            35,
+            33,
+            42,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            35,
+            33,
+            42,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            38,
+            35,
+            37,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            37,
+            32,
+            39,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            37,
+            32,
+            39,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            36,
+            32,
+            41,
+            49
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2823529411764706,
+      "actualIdleHeight": 48,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "slag-forgekin",
+      "file": "regions/obsidian-maw/slag-forgekin-depth.png",
+      "sha256": "19a397bdd0c6a090b8de9442c9320a71e20c66336de57a6ea339940e323c18d1",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            27,
+            27,
+            59,
+            54
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            30,
+            25,
+            52,
+            56
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            28,
+            28,
+            56,
+            53
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            26,
+            27,
+            61,
+            54
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            27,
+            26,
+            58,
+            55
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            28,
+            26,
+            57,
+            55
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            28,
+            29,
+            56,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            27,
+            25,
+            58,
+            56
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.34177215189873417,
+      "actualIdleHeight": 54,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

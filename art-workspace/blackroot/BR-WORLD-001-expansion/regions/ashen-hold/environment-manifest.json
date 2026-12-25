@@ -1,0 +1,308 @@
+{
+  "key": "environment",
+  "source": [
+    1448,
+    1086
+  ],
+  "alpha": 0.35589255008495874,
+  "sourceEdges": [],
+  "sourceFile": "regions/ashen-hold/environment-source.webp",
+  "sourceSha256": "5cca48bc0413f131af92269773af64ee5e3ff2b498b93911831b45e047fe48da",
+  "outputs": [
+    {
+      "id": "basalt-paving",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "ash-floor",
+      "index": 1,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dark-gravel",
+      "index": 2,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        9,
+        112,
+        111
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "broken-pillar",
+      "index": 3,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        16,
+        8,
+        97,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "ruined-arch",
+      "index": 4,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        24,
+        112,
+        96
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "fallen-wall",
+      "index": 5,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        40,
+        112,
+        80
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "rune-slab",
+      "index": 6,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        11,
+        8,
+        106,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "ember-brazier",
+      "index": 7,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        19,
+        8,
+        91,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "rubble",
+      "index": 8,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        53,
+        112,
+        67
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "ancestral-statue",
+      "index": 9,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        20,
+        8,
+        89,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dead-thorn",
+      "index": 10,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        13,
+        8,
+        103,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "stone-stair",
+      "index": 11,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        38,
+        112,
+        82
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    }
+  ],
+  "atlas": "regions/ashen-hold/environment-atlas.png",
+  "sha256": "d3df31686833e040a4ddaefeca51bdcfbc3ada63e7e625c65301d07d54d939a0",
+  "cell": [
+    128,
+    128
+  ],
+  "grid": [
+    4,
+    3
+  ],
+  "groundTiles": [
+    {
+      "id": "basalt-paving",
+      "file": "regions/ashen-hold/ground-basalt-paving.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "e4c11f353155b509c8da5e378cf4ce5c953dfa92e2c1fc7cbd951086baa196b9",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "ash-floor",
+      "file": "regions/ashen-hold/ground-ash-floor.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "0b12f9b94853885ee04f965765641177edc07fe19548caa1eb6a682612cc13c6",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "dark-gravel",
+      "file": "regions/ashen-hold/ground-dark-gravel.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "06a402b7d6c4035e3340273812648b1625faefd5d3fe35acc8b5c18f073be6a5",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

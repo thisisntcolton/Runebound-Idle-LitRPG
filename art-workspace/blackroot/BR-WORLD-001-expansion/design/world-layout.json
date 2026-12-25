@@ -345,7 +345,38 @@
               ]
             ]
           }
-        ]
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "north",
+            "width": 64,
+            "points": [
+              [
+                620,
+                60
+              ],
+              [
+                620,
+                60
+              ]
+            ]
+          },
+          {
+            "entrance": "east",
+            "width": 64,
+            "points": [
+              [
+                1140,
+                720
+              ],
+              [
+                1140,
+                720
+              ]
+            ]
+          }
+        ],
+        "preview": "regions/drowned-ghor-basin/layout-preview.webp"
       }
     },
     {
@@ -578,7 +609,52 @@
               ]
             ]
           }
-        ]
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "west",
+            "width": 64,
+            "points": [
+              [
+                60,
+                520
+              ],
+              [
+                60,
+                520
+              ]
+            ]
+          },
+          {
+            "entrance": "south",
+            "width": 64,
+            "points": [
+              [
+                780,
+                900
+              ],
+              [
+                780,
+                900
+              ]
+            ]
+          },
+          {
+            "entrance": "east",
+            "width": 64,
+            "points": [
+              [
+                1380,
+                540
+              ],
+              [
+                780,
+                900
+              ]
+            ]
+          }
+        ],
+        "preview": "regions/amber-coast/layout-preview.webp"
       }
     },
     {
@@ -696,7 +772,7 @@
             540,
             610
           ],
-          "asset": "deep-iron",
+          "asset": "root-shrine",
           "keepClearRadius": 75
         },
         "safeRest": {
@@ -816,7 +892,38 @@
               ]
             ]
           }
-        ]
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "west",
+            "width": 64,
+            "points": [
+              [
+                60,
+                520
+              ],
+              [
+                60,
+                520
+              ]
+            ]
+          },
+          {
+            "entrance": "north",
+            "width": 64,
+            "points": [
+              [
+                650,
+                60
+              ],
+              [
+                650,
+                60
+              ]
+            ]
+          }
+        ],
+        "preview": "regions/deep-root/layout-preview.webp"
       }
     },
     {
@@ -934,7 +1041,7 @@
             690,
             480
           ],
-          "asset": "stone-cairn",
+          "asset": "bleached-ribs",
           "keepClearRadius": 75
         },
         "safeRest": {
@@ -1044,6 +1151,36 @@
               [
                 1120,
                 820
+              ]
+            ]
+          }
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "west",
+            "width": 64,
+            "points": [
+              [
+                60,
+                720
+              ],
+              [
+                60,
+                720
+              ]
+            ]
+          },
+          {
+            "entrance": "north",
+            "width": 64,
+            "points": [
+              [
+                780,
+                60
+              ],
+              [
+                780,
+                60
               ]
             ]
           }
@@ -1171,7 +1308,7 @@
             670,
             500
           ],
-          "asset": "fallen-wall",
+          "asset": "ruined-arch",
           "keepClearRadius": 75
         },
         "safeRest": {
@@ -1284,7 +1421,52 @@
               ]
             ]
           }
-        ]
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "east",
+            "width": 64,
+            "points": [
+              [
+                1220,
+                520
+              ],
+              [
+                1220,
+                520
+              ]
+            ]
+          },
+          {
+            "entrance": "west",
+            "width": 64,
+            "points": [
+              [
+                60,
+                520
+              ],
+              [
+                60,
+                520
+              ]
+            ]
+          },
+          {
+            "entrance": "north",
+            "width": 64,
+            "points": [
+              [
+                620,
+                60
+              ],
+              [
+                670,
+                500
+              ]
+            ]
+          }
+        ],
+        "preview": "regions/ashen-hold/layout-preview.webp"
       }
     },
     {
@@ -1402,7 +1584,7 @@
             680,
             470
           ],
-          "asset": "watch-platform",
+          "asset": "training-marker",
           "keepClearRadius": 75
         },
         "safeRest": {
@@ -1512,6 +1694,36 @@
               [
                 985,
                 755
+              ]
+            ]
+          }
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "east",
+            "width": 64,
+            "points": [
+              [
+                1220,
+                520
+              ],
+              [
+                1220,
+                520
+              ]
+            ]
+          },
+          {
+            "entrance": "north",
+            "width": 64,
+            "points": [
+              [
+                600,
+                60
+              ],
+              [
+                600,
+                60
               ]
             ]
           }
@@ -1633,7 +1845,7 @@
             580,
             530
           ],
-          "asset": "ice-cairn",
+          "asset": "ice-arch",
           "keepClearRadius": 75
         },
         "safeRest": {
@@ -1743,6 +1955,36 @@
               [
                 290,
                 820
+              ]
+            ]
+          }
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "south",
+            "width": 64,
+            "points": [
+              [
+                700,
+                964
+              ],
+              [
+                700,
+                964
+              ]
+            ]
+          },
+          {
+            "entrance": "west",
+            "width": 64,
+            "points": [
+              [
+                60,
+                475
+              ],
+              [
+                60,
+                475
               ]
             ]
           }
@@ -1978,6 +2220,22 @@
               ]
             ]
           }
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "west",
+            "width": 64,
+            "points": [
+              [
+                60,
+                515
+              ],
+              [
+                60,
+                515
+              ]
+            ]
+          }
         ]
       }
     },
@@ -2056,6 +2314,12 @@
           "x": 1220,
           "y": 520,
           "width": 64
+        },
+        {
+          "side": "southeast",
+          "x": 1100,
+          "y": 900,
+          "width": 64
         }
       ],
       "purpose": "Wide scorched causeway between lava basins; obsidian bridge is a telegraphed safe crossing.",
@@ -2096,7 +2360,7 @@
             655,
             520
           ],
-          "asset": "basalt-column",
+          "asset": "bridge-support",
           "keepClearRadius": 75
         },
         "safeRest": {
@@ -2206,6 +2470,50 @@
               [
                 1030,
                 785
+              ]
+            ]
+          }
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "south",
+            "width": 64,
+            "points": [
+              [
+                620,
+                900
+              ],
+              [
+                620,
+                900
+              ]
+            ]
+          },
+          {
+            "entrance": "east",
+            "width": 64,
+            "points": [
+              [
+                1220,
+                520
+              ],
+              [
+                1220,
+                520
+              ]
+            ]
+          },
+          {
+            "entrance": "southeast",
+            "width": 64,
+            "points": [
+              [
+                1100,
+                900
+              ],
+              [
+                1220,
+                520
               ]
             ]
           }
@@ -2331,7 +2639,7 @@
             715,
             455
           ],
-          "asset": "star-fragment",
+          "asset": "celestial-monolith",
           "keepClearRadius": 75
         },
         "safeRest": {
@@ -2444,6 +2752,36 @@
               ]
             ]
           }
+        ],
+        "entranceSpurs": [
+          {
+            "entrance": "east",
+            "width": 64,
+            "points": [
+              [
+                1380,
+                475
+              ],
+              [
+                1380,
+                475
+              ]
+            ]
+          },
+          {
+            "entrance": "west",
+            "width": 64,
+            "points": [
+              [
+                60,
+                520
+              ],
+              [
+                60,
+                520
+              ]
+            ]
+          }
         ]
       }
     }
@@ -2541,7 +2879,15 @@
       "arrivalSide": "north",
       "length": 420,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "south",
+      "aAnchor": {
+        "status": "existing geometry; resolve against current branch and preserve route"
+      },
+      "bAnchor": {
+        "x": 620,
+        "y": 60
+      }
     },
     {
       "a": "drowned-ghor-basin",
@@ -2551,7 +2897,16 @@
       "arrivalSide": "west",
       "length": 640,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "east",
+      "aAnchor": {
+        "x": 1140,
+        "y": 720
+      },
+      "bAnchor": {
+        "x": 60,
+        "y": 720
+      }
     },
     {
       "a": "riverhaven",
@@ -2561,7 +2916,15 @@
       "arrivalSide": "west",
       "length": 560,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "east",
+      "aAnchor": {
+        "status": "existing geometry; resolve against current branch and preserve route"
+      },
+      "bAnchor": {
+        "x": 60,
+        "y": 520
+      }
     },
     {
       "a": "amber-coast",
@@ -2571,7 +2934,16 @@
       "arrivalSide": "north",
       "length": 580,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "south",
+      "aAnchor": {
+        "x": 780,
+        "y": 900
+      },
+      "bAnchor": {
+        "x": 780,
+        "y": 60
+      }
     },
     {
       "a": "blackroot",
@@ -2581,7 +2953,15 @@
       "arrivalSide": "north",
       "length": 0,
       "bidirectional": true,
-      "transfer": "explicit transfer"
+      "transfer": "explicit transfer",
+      "departureSide": "cellar",
+      "aAnchor": {
+        "status": "existing geometry; resolve against current branch and preserve route"
+      },
+      "bAnchor": {
+        "x": 650,
+        "y": 60
+      }
     },
     {
       "a": "abandoned-mine",
@@ -2591,7 +2971,15 @@
       "arrivalSide": "west",
       "length": 320,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "gallery",
+      "aAnchor": {
+        "status": "existing geometry; resolve against current branch and preserve route"
+      },
+      "bAnchor": {
+        "x": 60,
+        "y": 520
+      }
     },
     {
       "a": "ashen-peaks",
@@ -2601,7 +2989,15 @@
       "arrivalSide": "east",
       "length": 520,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "west",
+      "aAnchor": {
+        "status": "existing geometry; resolve against current branch and preserve route"
+      },
+      "bAnchor": {
+        "x": 1220,
+        "y": 520
+      }
     },
     {
       "a": "ashen-hold",
@@ -2611,7 +3007,16 @@
       "arrivalSide": "east",
       "length": 480,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "west",
+      "aAnchor": {
+        "x": 60,
+        "y": 520
+      },
+      "bAnchor": {
+        "x": 1220,
+        "y": 520
+      }
     },
     {
       "a": "ashen-peaks",
@@ -2621,7 +3026,15 @@
       "arrivalSide": "south",
       "length": 600,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "north",
+      "aAnchor": {
+        "status": "existing geometry; resolve against current branch and preserve route"
+      },
+      "bAnchor": {
+        "x": 700,
+        "y": 964
+      }
     },
     {
       "a": "amber-coast",
@@ -2631,17 +3044,35 @@
       "arrivalSide": "west",
       "length": 0,
       "bidirectional": true,
-      "transfer": "explicit transfer"
+      "transfer": "explicit transfer",
+      "departureSide": "east",
+      "aAnchor": {
+        "x": 1380,
+        "y": 540
+      },
+      "bAnchor": {
+        "x": 60,
+        "y": 515
+      }
     },
     {
       "a": "ashen-hold",
       "b": "obsidian-maw",
       "kind": "heat-safe pass",
       "gate": "open heat-safe route",
-      "arrivalSide": "south",
+      "arrivalSide": "southeast",
       "length": 640,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "north",
+      "aAnchor": {
+        "x": 620,
+        "y": 60
+      },
+      "bAnchor": {
+        "x": 1100,
+        "y": 900
+      }
     },
     {
       "a": "blood-fang",
@@ -2651,7 +3082,16 @@
       "arrivalSide": "south",
       "length": 500,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "north",
+      "aAnchor": {
+        "x": 600,
+        "y": 60
+      },
+      "bAnchor": {
+        "x": 620,
+        "y": 900
+      }
     },
     {
       "a": "frost-fang",
@@ -2661,7 +3101,16 @@
       "arrivalSide": "east",
       "length": 560,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "west",
+      "aAnchor": {
+        "x": 60,
+        "y": 475
+      },
+      "bAnchor": {
+        "x": 1380,
+        "y": 475
+      }
     },
     {
       "a": "obsidian-maw",
@@ -2671,7 +3120,16 @@
       "arrivalSide": "west",
       "length": 480,
       "bidirectional": true,
-      "transfer": "continuous walk"
+      "transfer": "continuous walk",
+      "departureSide": "east",
+      "aAnchor": {
+        "x": 1220,
+        "y": 520
+      },
+      "bAnchor": {
+        "x": 60,
+        "y": 520
+      }
     }
   ],
   "notes": [

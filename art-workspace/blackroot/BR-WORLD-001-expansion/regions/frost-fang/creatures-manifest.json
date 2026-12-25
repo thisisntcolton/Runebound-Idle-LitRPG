@@ -1,0 +1,495 @@
+{
+  "key": "creatures",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.31939489227460666,
+  "sourceEdges": [
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "sourceFile": "regions/frost-fang/creatures-source.webp",
+  "sourceSha256": "53e4d74d6716e390600dce59b096a0ac9c61265b1b80b18d811461efe3e396ce",
+  "outputs": [
+    {
+      "id": "snowshoe-hare",
+      "file": "regions/frost-fang/snowshoe-hare.png",
+      "sha256": "bd007948de000d80a1d1411458131245ae44795abfc3936ad578f6b1d5ae85ad",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            40,
+            51,
+            32,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            40,
+            51,
+            32,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            38,
+            53,
+            36,
+            28
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            40,
+            53,
+            33,
+            28
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            43,
+            49,
+            26,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            39,
+            49,
+            34,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            43,
+            51,
+            27,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            40,
+            64,
+            33,
+            17
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.1935483870967742,
+      "actualIdleHeight": 30,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "frost-mane-lynx",
+      "file": "regions/frost-fang/frost-mane-lynx.png",
+      "sha256": "f792655c6610ae665066efe8f1b06b32c9e50500a20e676b599987c81f838bb5",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            36,
+            41,
+            41,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            35,
+            43,
+            43,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            33,
+            45,
+            46,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            34,
+            44,
+            44,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            36,
+            45,
+            41,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            32,
+            44,
+            48,
+            37
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            36,
+            41,
+            41,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            34,
+            58,
+            44,
+            23
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.22598870056497175,
+      "actualIdleHeight": 40,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "icehorn-yak",
+      "file": "regions/frost-fang/icehorn-yak.png",
+      "sha256": "7160d84892c834388e47fc58b349dc394db9bd24cbc8c7581507259276b936eb",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            27,
+            29,
+            58,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            26,
+            32,
+            60,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            26,
+            35,
+            61,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            27,
+            32,
+            59,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            28,
+            26,
+            57,
+            55
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            23,
+            38,
+            66,
+            43
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            30,
+            27,
+            53,
+            54
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            26,
+            46,
+            61,
+            35
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2937853107344633,
+      "actualIdleHeight": 52,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "rime-wisp",
+      "file": "regions/frost-fang/rime-wisp.png",
+      "sha256": "5dfd7071325e2452795cdb0a8b5839f4b0a6013158ba30f46302d19f3799d77e",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            37,
+            45,
+            38,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            35,
+            46,
+            42,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            34,
+            49,
+            45,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            36,
+            44,
+            41,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            37,
+            40,
+            39,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            31,
+            41,
+            51,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            34,
+            44,
+            44,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            32,
+            61,
+            48,
+            20
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.24,
+      "actualIdleHeight": 36,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

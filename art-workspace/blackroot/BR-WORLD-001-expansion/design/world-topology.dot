@@ -1,0 +1,64 @@
+graph world {
+graph [bgcolor="#1f211d", pad="0.5", outputorder="edgesfirst", label="BLACKROOT — THE CONNECTED FRONTIER   |   schematic routes, not literal map scale", labelloc=t, fontname="DejaVu Sans", fontsize=22, fontcolor="#f0ddba", overlap=false, splines=true];
+node [shape=box, style="filled,rounded", fontname="DejaVu Sans", fontsize=11, fontcolor="#181b19", color="#efe0c6", margin="0.12,0.11", penwidth=1.2];
+edge [color="#b1a58d", penwidth=1.5];
+"ashen-peaks" [label="Ashen Peaks",pos="0,0!",fillcolor="#aaafa0"];
+"deep-ironwood" [label="Deep Ironwood",pos="180,0!",fillcolor="#aaafa0"];
+"goblin-territory" [label="Goblin Territory",pos="360,0!",fillcolor="#aaafa0"];
+"hunters-glade" [label="Hunter’s Glade",pos="0,-115!",fillcolor="#aaafa0"];
+"blackroot" [label="Blackroot",pos="180,-115!",fillcolor="#e5ca96"];
+"riverbend" [label="Riverbend",pos="360,-115!",fillcolor="#aaafa0"];
+"abandoned-mine" [label="Abandoned Mine",pos="0,-230!",fillcolor="#aaafa0"];
+"outer-woods" [label="Outer Woods",pos="180,-230!",fillcolor="#aaafa0"];
+"bandit-camp" [label="Bandit Camp",pos="360,-230!",fillcolor="#aaafa0"];
+"riverhaven" [label="Riverhaven",pos="540,-115!",fillcolor="#e5ca96"];
+"whispering-bog" [label="Whispering Bog",pos="540,-230!",fillcolor="#aaafa0"];
+"drowned-ghor-basin" [label="Drowned Ghor Basin
+NEW • 11",pos="540,-345!",fillcolor="#52675a",fontcolor="#f8ebd5"];
+"amber-coast" [label="Amber Coast
+NEW • 12",pos="720,-115!",fillcolor="#b69a62",fontcolor="#151b1e"];
+"deep-root" [label="Deep-Root Caverns
+NEW • 13",pos="-72,-293.25!",fillcolor="#646c57",fontcolor="#f8ebd5"];
+"salt-flats" [label="Sunken Salt-Flats
+NEW • 14",pos="720,-345!",fillcolor="#bba88b",fontcolor="#151b1e"];
+"ashen-hold" [label="Ashen-Hold Ruins
+NEW • 15",pos="-180,0!",fillcolor="#7b6f60",fontcolor="#f8ebd5"];
+"blood-fang" [label="Blood-Fang Bastion
+NEW • 16",pos="-360,0!",fillcolor="#8a5a4b",fontcolor="#f8ebd5"];
+"frost-fang" [label="Frost-Fang Tundra
+NEW • 17",pos="0,115!",fillcolor="#a2b9c7",fontcolor="#151b1e"];
+"spire-isles" [label="Shattered Spire Isles
+NEW • 18",pos="900,-115!",fillcolor="#49767e",fontcolor="#f8ebd5"];
+"obsidian-maw" [label="Obsidian Maw
+NEW • 19",pos="-360,115!",fillcolor="#7f4e3d",fontcolor="#f8ebd5"];
+"star-fall" [label="Star-Fall Sanctuary
+NEW • 20",pos="-180,115!",fillcolor="#7773a0",fontcolor="#f8ebd5"];
+"ashen-peaks" -- "deep-ironwood" [color="#959987",style="solid",penwidth=1.3];
+"ashen-peaks" -- "hunters-glade" [color="#959987",style="solid",penwidth=1.3];
+"deep-ironwood" -- "goblin-territory" [color="#959987",style="solid",penwidth=1.3];
+"deep-ironwood" -- "blackroot" [color="#959987",style="solid",penwidth=1.3];
+"goblin-territory" -- "riverbend" [color="#959987",style="solid",penwidth=1.3];
+"hunters-glade" -- "blackroot" [color="#959987",style="solid",penwidth=1.3];
+"hunters-glade" -- "abandoned-mine" [color="#959987",style="solid",penwidth=1.3];
+"blackroot" -- "riverbend" [color="#959987",style="solid",penwidth=1.3];
+"blackroot" -- "outer-woods" [color="#959987",style="solid",penwidth=1.3];
+"riverbend" -- "bandit-camp" [color="#959987",style="solid",penwidth=1.3];
+"abandoned-mine" -- "outer-woods" [color="#959987",style="solid",penwidth=1.3];
+"outer-woods" -- "bandit-camp" [color="#959987",style="solid",penwidth=1.3];
+"riverbend" -- "riverhaven" [color="#959987",style="solid",penwidth=1.3];
+"riverbend" -- "whispering-bog" [color="#959987",style="solid",penwidth=1.3];
+"whispering-bog" -- "drowned-ghor-basin" [color="#d2a768",style="solid",penwidth=2.5];
+"drowned-ghor-basin" -- "salt-flats" [color="#d2a768",style="solid",penwidth=2.5];
+"riverhaven" -- "amber-coast" [color="#d2a768",style="solid",penwidth=2.5];
+"amber-coast" -- "salt-flats" [color="#d2a768",style="solid",penwidth=2.5];
+"blackroot" -- "deep-root" [color="#a1cbd5",style="dashed",penwidth=2.5];
+"abandoned-mine" -- "deep-root" [color="#d2a768",style="solid",penwidth=2.5];
+"ashen-peaks" -- "ashen-hold" [color="#d2a768",style="solid",penwidth=2.5];
+"ashen-hold" -- "blood-fang" [color="#d2a768",style="solid",penwidth=2.5];
+"ashen-peaks" -- "frost-fang" [color="#d2a768",style="solid",penwidth=2.5];
+"amber-coast" -- "spire-isles" [color="#a1cbd5",style="dashed",penwidth=2.5];
+"ashen-hold" -- "obsidian-maw" [color="#d2a768",style="solid",penwidth=2.5];
+"blood-fang" -- "obsidian-maw" [color="#d2a768",style="solid",penwidth=2.5];
+"frost-fang" -- "star-fall" [color="#d2a768",style="solid",penwidth=2.5];
+"obsidian-maw" -- "star-fall" [color="#d2a768",style="solid",penwidth=2.5];
+}
