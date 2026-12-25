@@ -1,0 +1,5957 @@
+{
+  "schemaVersion": 1,
+  "pack": "BR-ART-025-gruk-actions",
+  "requestedWorkingName": "BR-ART-011 (Phase II conversation; already reserved for regional environment art in existing tracker)",
+  "heading": "Gruk — directional work, hauling, combat reactions and rest",
+  "sourceArtBranchRef": "fe3e0e8f924c887f47d7b62d5db4d126eabbbc05",
+  "scope": "Art-only production candidate; no gameplay code modified",
+  "status": "generated",
+  "reviewState": "geometry checked and visual contact sheets inspected; owner and engine QA pending",
+  "references": [
+    {
+      "path": "../BR-ART-001-gruk/runtime/gruk-idle.png",
+      "gitBlob": "24d25cfec50df9678b6bafca66a7d0476c94592b"
+    },
+    {
+      "path": "../BR-ART-001-gruk/source-art/gruk-idle.png",
+      "gitBlob": "d7935e6df1e67572ba40790d46f1eb034c454bb7"
+    },
+    {
+      "path": "../BR-ART-001-gruk/source-art/gruk-walk.png",
+      "gitBlob": "57e2767fc8f6d02e81b734b032aa06bc8cc4b72a"
+    },
+    {
+      "path": "../BR-ART-002-gruk-work/runtime/gruk-chop.png",
+      "gitBlob": "2517f4e733e33943c4d052546ea7cd826a449b0b"
+    }
+  ],
+  "existingClipsPreserved": [
+    "../BR-ART-001-gruk/runtime/gruk-idle.png",
+    "../BR-ART-001-gruk/runtime/gruk-walk.png",
+    "../BR-ART-002-gruk-work/runtime/gruk-chop.png",
+    "../BR-ART-003-gruk-combat/runtime/gruk-axe-attack.png"
+  ],
+  "clipCount": 11,
+  "authoredFrames": 176,
+  "exportedFrames": 176,
+  "clips": [
+    {
+      "actor": "gruk",
+      "action": "pickaxe",
+      "gameKeySuggestion": "pickaxe",
+      "assetId": "gruk-pickaxe",
+      "label": "Mining",
+      "file": "runtime/gruk-pickaxe.png",
+      "sourceMaster": "source-art/gruk-pickaxe.png",
+      "sourceGenerationFile": "exec-b3a94cae-de16-4471-b481-e2a88c1b9bd0.png",
+      "sourceOriginalDimensions": [
+        1263,
+        1246
+      ],
+      "sourceReviewDimensions": [
+        768,
+        758
+      ],
+      "preview": "previews/gruk-pickaxe-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 12,
+      "loop": false,
+      "holdLast": false,
+      "visualContactFrame": 2,
+      "poses": "ready, lift, ground strike, recover",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            85,
+            53,
+            180,
+            229
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            311
+          ],
+          "nativePlacement": [
+            11,
+            18,
+            37,
+            47
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            376,
+            31,
+            177,
+            248
+          ],
+          "sourceCell": [
+            316,
+            0,
+            631,
+            311
+          ],
+          "nativePlacement": [
+            10,
+            14,
+            36,
+            51
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            700,
+            72,
+            157,
+            219
+          ],
+          "sourceCell": [
+            631,
+            0,
+            947,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            20,
+            32,
+            45
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            977,
+            53,
+            180,
+            229
+          ],
+          "sourceCell": [
+            947,
+            0,
+            1263,
+            311
+          ],
+          "nativePlacement": [
+            12,
+            18,
+            37,
+            47
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            92,
+            355,
+            173,
+            227
+          ],
+          "sourceCell": [
+            0,
+            311,
+            316,
+            617
+          ],
+          "nativePlacement": [
+            9,
+            18,
+            36,
+            47
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            391,
+            330,
+            171,
+            250
+          ],
+          "sourceCell": [
+            316,
+            311,
+            631,
+            617
+          ],
+          "nativePlacement": [
+            12,
+            13,
+            35,
+            52
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            665,
+            371,
+            213,
+            211
+          ],
+          "sourceCell": [
+            631,
+            311,
+            947,
+            617
+          ],
+          "nativePlacement": [
+            10,
+            22,
+            44,
+            43
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            983,
+            355,
+            173,
+            226
+          ],
+          "sourceCell": [
+            947,
+            311,
+            1263,
+            617
+          ],
+          "nativePlacement": [
+            9,
+            18,
+            36,
+            47
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            107,
+            654,
+            169,
+            222
+          ],
+          "sourceCell": [
+            0,
+            617,
+            316,
+            917
+          ],
+          "nativePlacement": [
+            19,
+            19,
+            35,
+            46
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            397,
+            620,
+            156,
+            256
+          ],
+          "sourceCell": [
+            316,
+            617,
+            631,
+            917
+          ],
+          "nativePlacement": [
+            17,
+            12,
+            32,
+            53
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            666,
+            669,
+            216,
+            210
+          ],
+          "sourceCell": [
+            631,
+            617,
+            947,
+            917
+          ],
+          "nativePlacement": [
+            10,
+            22,
+            45,
+            43
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1001,
+            654,
+            170,
+            222
+          ],
+          "sourceCell": [
+            947,
+            617,
+            1263,
+            917
+          ],
+          "nativePlacement": [
+            19,
+            19,
+            35,
+            46
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            82,
+            941,
+            189,
+            242
+          ],
+          "sourceCell": [
+            0,
+            917,
+            316,
+            1246
+          ],
+          "nativePlacement": [
+            10,
+            15,
+            39,
+            50
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            403,
+            920,
+            169,
+            262
+          ],
+          "sourceCell": [
+            316,
+            917,
+            631,
+            1246
+          ],
+          "nativePlacement": [
+            16,
+            11,
+            35,
+            54
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            678,
+            965,
+            186,
+            218
+          ],
+          "sourceCell": [
+            631,
+            917,
+            947,
+            1246
+          ],
+          "nativePlacement": [
+            13,
+            20,
+            38,
+            45
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            979,
+            944,
+            186,
+            239
+          ],
+          "sourceCell": [
+            947,
+            917,
+            1263,
+            1246
+          ],
+          "nativePlacement": [
+            10,
+            16,
+            38,
+            49
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.20614035087719298,
+      "sha256": "0221e1756608a960f7b51c3cdee7254ff1caa79e9a37b7ebeef29a12001c99c9",
+      "sourceSha256": "e05aff43d14e36e6386b09552eddd0378b6011c5ef33cd758dc251845bbad48d",
+      "previewSha256": "5c6ccfd523f19aa1deb1df2f3af948da7ffa43b939f2f496f74d123bf408e9a3",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "gather",
+      "gameKeySuggestion": "gather",
+      "assetId": "gruk-gather",
+      "label": "Foraging",
+      "file": "runtime/gruk-gather.png",
+      "sourceMaster": "source-art/gruk-gather.png",
+      "sourceGenerationFile": "exec-4956334f-ff24-49fb-9582-1382dd2259d5.png",
+      "sourceOriginalDimensions": [
+        1263,
+        1246
+      ],
+      "sourceReviewDimensions": [
+        768,
+        758
+      ],
+      "preview": "previews/gruk-gather-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 10,
+      "loop": false,
+      "holdLast": false,
+      "visualContactFrame": 2,
+      "poses": "stand, bend/reach, grasp herbs, rise",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            106,
+            50,
+            166,
+            236
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            311
+          ],
+          "nativePlacement": [
+            15,
+            17,
+            33,
+            48
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            395,
+            84,
+            171,
+            202
+          ],
+          "sourceCell": [
+            316,
+            0,
+            631,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            24,
+            34,
+            41
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            697,
+            117,
+            162,
+            175
+          ],
+          "sourceCell": [
+            631,
+            0,
+            947,
+            311
+          ],
+          "nativePlacement": [
+            17,
+            30,
+            33,
+            35
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            989,
+            61,
+            167,
+            228
+          ],
+          "sourceCell": [
+            947,
+            0,
+            1263,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            34,
+            46
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            130,
+            355,
+            114,
+            229
+          ],
+          "sourceCell": [
+            0,
+            311,
+            316,
+            623
+          ],
+          "nativePlacement": [
+            20,
+            19,
+            23,
+            46
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            386,
+            380,
+            175,
+            204
+          ],
+          "sourceCell": [
+            316,
+            311,
+            631,
+            623
+          ],
+          "nativePlacement": [
+            13,
+            24,
+            35,
+            41
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            676,
+            411,
+            191,
+            173
+          ],
+          "sourceCell": [
+            631,
+            311,
+            947,
+            623
+          ],
+          "nativePlacement": [
+            13,
+            30,
+            38,
+            35
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            989,
+            355,
+            149,
+            229
+          ],
+          "sourceCell": [
+            947,
+            311,
+            1263,
+            623
+          ],
+          "nativePlacement": [
+            12,
+            19,
+            30,
+            46
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            122,
+            643,
+            114,
+            232
+          ],
+          "sourceCell": [
+            0,
+            623,
+            316,
+            933
+          ],
+          "nativePlacement": [
+            20,
+            18,
+            23,
+            47
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            396,
+            667,
+            150,
+            208
+          ],
+          "sourceCell": [
+            316,
+            623,
+            631,
+            933
+          ],
+          "nativePlacement": [
+            21,
+            23,
+            30,
+            42
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            686,
+            698,
+            165,
+            177
+          ],
+          "sourceCell": [
+            631,
+            623,
+            947,
+            933
+          ],
+          "nativePlacement": [
+            16,
+            29,
+            33,
+            36
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1004,
+            644,
+            137,
+            231
+          ],
+          "sourceCell": [
+            947,
+            623,
+            1263,
+            933
+          ],
+          "nativePlacement": [
+            22,
+            19,
+            28,
+            46
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            105,
+            936,
+            167,
+            235
+          ],
+          "sourceCell": [
+            0,
+            933,
+            316,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            18,
+            34,
+            47
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            396,
+            970,
+            176,
+            201
+          ],
+          "sourceCell": [
+            316,
+            933,
+            631,
+            1246
+          ],
+          "nativePlacement": [
+            16,
+            25,
+            35,
+            40
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            685,
+            1004,
+            186,
+            167
+          ],
+          "sourceCell": [
+            631,
+            933,
+            947,
+            1246
+          ],
+          "nativePlacement": [
+            13,
+            31,
+            37,
+            34
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            986,
+            940,
+            174,
+            232
+          ],
+          "sourceCell": [
+            947,
+            933,
+            1263,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            18,
+            35,
+            47
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.2012847965738758,
+      "sha256": "195d677cb7c6d28cb807447b7e8c0c8686f1b1feaa44d0472036307274849f2a",
+      "sourceSha256": "80cc65c2496323f74288afeed9217410f24af4a9ce32086c1bef4ee732d957d1",
+      "previewSha256": "d5e0922a48e5e259bf905b475abdbf0002d8bb8d9b710c85e9694088563d0aa8",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "harvest",
+      "gameKeySuggestion": "harvest",
+      "assetId": "gruk-harvest",
+      "label": "Harvesting",
+      "file": "runtime/gruk-harvest.png",
+      "sourceMaster": "source-art/gruk-harvest.png",
+      "sourceGenerationFile": "exec-b7ed1914-0541-4be2-8777-323a9e9c5329.png",
+      "sourceOriginalDimensions": [
+        1266,
+        1243
+      ],
+      "sourceReviewDimensions": [
+        768,
+        754
+      ],
+      "preview": "previews/gruk-harvest-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 10,
+      "loop": false,
+      "holdLast": false,
+      "visualContactFrame": 2,
+      "poses": "ready, crouch/reach, cut, rise",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            83,
+            48,
+            178,
+            236
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            311
+          ],
+          "nativePlacement": [
+            13,
+            17,
+            36,
+            48
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            380,
+            75,
+            187,
+            210
+          ],
+          "sourceCell": [
+            316,
+            0,
+            633,
+            311
+          ],
+          "nativePlacement": [
+            12,
+            23,
+            38,
+            42
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            689,
+            94,
+            180,
+            191
+          ],
+          "sourceCell": [
+            633,
+            0,
+            949,
+            311
+          ],
+          "nativePlacement": [
+            14,
+            26,
+            36,
+            39
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            992,
+            51,
+            178,
+            233
+          ],
+          "sourceCell": [
+            949,
+            0,
+            1266,
+            311
+          ],
+          "nativePlacement": [
+            14,
+            18,
+            36,
+            47
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            95,
+            355,
+            138,
+            230
+          ],
+          "sourceCell": [
+            0,
+            311,
+            316,
+            621
+          ],
+          "nativePlacement": [
+            15,
+            19,
+            28,
+            46
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            381,
+            374,
+            186,
+            209
+          ],
+          "sourceCell": [
+            316,
+            311,
+            633,
+            621
+          ],
+          "nativePlacement": [
+            10,
+            23,
+            38,
+            42
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            676,
+            395,
+            203,
+            189
+          ],
+          "sourceCell": [
+            633,
+            311,
+            949,
+            621
+          ],
+          "nativePlacement": [
+            10,
+            27,
+            41,
+            38
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1003,
+            357,
+            137,
+            228
+          ],
+          "sourceCell": [
+            949,
+            311,
+            1266,
+            621
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            28,
+            46
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            110,
+            649,
+            134,
+            228
+          ],
+          "sourceCell": [
+            0,
+            621,
+            316,
+            932
+          ],
+          "nativePlacement": [
+            20,
+            19,
+            27,
+            46
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            393,
+            675,
+            174,
+            202
+          ],
+          "sourceCell": [
+            316,
+            621,
+            633,
+            932
+          ],
+          "nativePlacement": [
+            15,
+            24,
+            35,
+            41
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            694,
+            697,
+            178,
+            180
+          ],
+          "sourceCell": [
+            633,
+            621,
+            949,
+            932
+          ],
+          "nativePlacement": [
+            15,
+            29,
+            36,
+            36
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1019,
+            652,
+            135,
+            225
+          ],
+          "sourceCell": [
+            949,
+            621,
+            1266,
+            932
+          ],
+          "nativePlacement": [
+            19,
+            20,
+            27,
+            45
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            85,
+            940,
+            196,
+            247
+          ],
+          "sourceCell": [
+            0,
+            932,
+            316,
+            1243
+          ],
+          "nativePlacement": [
+            14,
+            15,
+            40,
+            50
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            386,
+            975,
+            201,
+            212
+          ],
+          "sourceCell": [
+            316,
+            932,
+            633,
+            1243
+          ],
+          "nativePlacement": [
+            14,
+            22,
+            41,
+            43
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            675,
+            1000,
+            194,
+            187
+          ],
+          "sourceCell": [
+            633,
+            932,
+            949,
+            1243
+          ],
+          "nativePlacement": [
+            13,
+            27,
+            39,
+            38
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            982,
+            943,
+            201,
+            244
+          ],
+          "sourceCell": [
+            949,
+            932,
+            1266,
+            1243
+          ],
+          "nativePlacement": [
+            11,
+            16,
+            41,
+            49
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.2017167381974249,
+      "sha256": "0d2dc1ba3a8d6b3fa336dd8e350c81bafe1179884e4a17ceb136e88df82aa07f",
+      "sourceSha256": "029eac24bff969cfd8302d34e46d7d3efccf252071e3efc5eb48918660626fed",
+      "previewSha256": "b79b31d69051604589b5ab4bbd44ee7a57fd2def7c09560eb290fcbdaac62192",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "bucket",
+      "gameKeySuggestion": "bucket",
+      "assetId": "gruk-bucket",
+      "label": "Collect water",
+      "file": "runtime/gruk-bucket.png",
+      "sourceMaster": "source-art/gruk-bucket.png",
+      "sourceGenerationFile": "exec-b3cd2af1-de2d-4744-af87-569dbc044fe6.png",
+      "sourceOriginalDimensions": [
+        1263,
+        1246
+      ],
+      "sourceReviewDimensions": [
+        768,
+        758
+      ],
+      "preview": "previews/gruk-bucket-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 8,
+      "loop": false,
+      "holdLast": false,
+      "visualContactFrame": 2,
+      "poses": "hold, lower, lift, settle",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            85,
+            57,
+            180,
+            232
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            315
+          ],
+          "nativePlacement": [
+            16,
+            18,
+            36,
+            47
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            409,
+            93,
+            147,
+            220
+          ],
+          "sourceCell": [
+            316,
+            0,
+            631,
+            315
+          ],
+          "nativePlacement": [
+            17,
+            26,
+            30,
+            44
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            713,
+            62,
+            145,
+            227
+          ],
+          "sourceCell": [
+            631,
+            0,
+            947,
+            315
+          ],
+          "nativePlacement": [
+            18,
+            19,
+            29,
+            46
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            993,
+            57,
+            182,
+            232
+          ],
+          "sourceCell": [
+            947,
+            0,
+            1263,
+            315
+          ],
+          "nativePlacement": [
+            16,
+            18,
+            37,
+            47
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            134,
+            355,
+            108,
+            234
+          ],
+          "sourceCell": [
+            0,
+            315,
+            316,
+            623
+          ],
+          "nativePlacement": [
+            23,
+            18,
+            22,
+            47
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            414,
+            388,
+            139,
+            215
+          ],
+          "sourceCell": [
+            316,
+            315,
+            631,
+            623
+          ],
+          "nativePlacement": [
+            14,
+            25,
+            28,
+            43
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            707,
+            362,
+            131,
+            228
+          ],
+          "sourceCell": [
+            631,
+            315,
+            947,
+            623
+          ],
+          "nativePlacement": [
+            18,
+            19,
+            26,
+            46
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1043,
+            355,
+            109,
+            234
+          ],
+          "sourceCell": [
+            947,
+            315,
+            1263,
+            623
+          ],
+          "nativePlacement": [
+            22,
+            18,
+            22,
+            47
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            124,
+            647,
+            103,
+            230
+          ],
+          "sourceCell": [
+            0,
+            623,
+            316,
+            934
+          ],
+          "nativePlacement": [
+            21,
+            19,
+            21,
+            46
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            405,
+            675,
+            142,
+            213
+          ],
+          "sourceCell": [
+            316,
+            623,
+            631,
+            934
+          ],
+          "nativePlacement": [
+            22,
+            24,
+            29,
+            43
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            715,
+            655,
+            135,
+            221
+          ],
+          "sourceCell": [
+            631,
+            623,
+            947,
+            934
+          ],
+          "nativePlacement": [
+            20,
+            20,
+            27,
+            45
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1028,
+            647,
+            107,
+            229
+          ],
+          "sourceCell": [
+            947,
+            623,
+            1263,
+            934
+          ],
+          "nativePlacement": [
+            20,
+            19,
+            22,
+            46
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            103,
+            937,
+            178,
+            236
+          ],
+          "sourceCell": [
+            0,
+            934,
+            316,
+            1246
+          ],
+          "nativePlacement": [
+            12,
+            17,
+            36,
+            48
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            414,
+            979,
+            140,
+            203
+          ],
+          "sourceCell": [
+            316,
+            934,
+            631,
+            1246
+          ],
+          "nativePlacement": [
+            18,
+            26,
+            28,
+            41
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            713,
+            954,
+            142,
+            221
+          ],
+          "sourceCell": [
+            631,
+            934,
+            947,
+            1246
+          ],
+          "nativePlacement": [
+            17,
+            20,
+            29,
+            45
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1006,
+            937,
+            189,
+            237
+          ],
+          "sourceCell": [
+            947,
+            934,
+            1263,
+            1246
+          ],
+          "nativePlacement": [
+            10,
+            17,
+            38,
+            48
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.2017167381974249,
+      "sha256": "7f74ad90d0cccce2bd31fbc4c4b5abe020d599c085147c08604089ac1ee96a98",
+      "sourceSha256": "ae241e5aba6f67514b2ef285b6c4a11557df82f0caffe56fdae94d3bf6c4c292",
+      "previewSha256": "5cee37e95a4bbaea9c30dbf0a8c96edb676f17f18f82489d8739cb65d393f148",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline.",
+        "Lowering poses were manually ground-aligned by 2–5 native pixels so the bucket can extend below the boots."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "fish",
+      "gameKeySuggestion": "fish",
+      "assetId": "gruk-fish",
+      "label": "Fishing",
+      "file": "runtime/gruk-fish.png",
+      "sourceMaster": "source-art/gruk-fish.png",
+      "sourceGenerationFile": "exec-2a43b055-fad9-4528-ac4d-c917a925820b.png",
+      "sourceOriginalDimensions": [
+        1268,
+        1240
+      ],
+      "sourceReviewDimensions": [
+        768,
+        751
+      ],
+      "preview": "previews/gruk-fish-contact.png",
+      "frameWidth": 96,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        48,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 8,
+      "loop": false,
+      "holdLast": false,
+      "visualContactFrame": 2,
+      "poses": "ready, raise/cast, tension, recover",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            94,
+            63,
+            167,
+            215
+          ],
+          "sourceCell": [
+            0,
+            0,
+            317,
+            310
+          ],
+          "nativePlacement": [
+            33,
+            20,
+            35,
+            45
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            96,
+            0,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            389,
+            29,
+            165,
+            249
+          ],
+          "sourceCell": [
+            317,
+            0,
+            634,
+            310
+          ],
+          "nativePlacement": [
+            33,
+            13,
+            34,
+            52
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            682,
+            69,
+            261,
+            209
+          ],
+          "sourceCell": [
+            634,
+            0,
+            951,
+            310
+          ],
+          "nativePlacement": [
+            35,
+            21,
+            55,
+            44
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            288,
+            0,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            1001,
+            69,
+            194,
+            209
+          ],
+          "sourceCell": [
+            951,
+            0,
+            1268,
+            310
+          ],
+          "nativePlacement": [
+            35,
+            21,
+            41,
+            44
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            64,
+            358,
+            180,
+            225
+          ],
+          "sourceCell": [
+            0,
+            310,
+            317,
+            620
+          ],
+          "nativePlacement": [
+            21,
+            18,
+            38,
+            47
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            96,
+            72,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            337,
+            330,
+            212,
+            251
+          ],
+          "sourceCell": [
+            317,
+            310,
+            588,
+            620
+          ],
+          "nativePlacement": [
+            17,
+            13,
+            44,
+            52
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            591,
+            365,
+            277,
+            218
+          ],
+          "sourceCell": [
+            588,
+            310,
+            951,
+            620
+          ],
+          "nativePlacement": [
+            4,
+            19,
+            58,
+            46
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            288,
+            72,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            965,
+            365,
+            194,
+            220
+          ],
+          "sourceCell": [
+            951,
+            310,
+            1268,
+            620
+          ],
+          "nativePlacement": [
+            19,
+            19,
+            41,
+            46
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            98,
+            656,
+            173,
+            225
+          ],
+          "sourceCell": [
+            0,
+            620,
+            317,
+            928
+          ],
+          "nativePlacement": [
+            38,
+            18,
+            36,
+            47
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            96,
+            144,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            389,
+            629,
+            197,
+            250
+          ],
+          "sourceCell": [
+            317,
+            620,
+            634,
+            928
+          ],
+          "nativePlacement": [
+            35,
+            13,
+            41,
+            52
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            673,
+            667,
+            279,
+            214
+          ],
+          "sourceCell": [
+            634,
+            620,
+            954,
+            928
+          ],
+          "nativePlacement": [
+            35,
+            20,
+            58,
+            45
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            288,
+            144,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            1006,
+            668,
+            191,
+            213
+          ],
+          "sourceCell": [
+            954,
+            620,
+            1268,
+            928
+          ],
+          "nativePlacement": [
+            37,
+            21,
+            40,
+            44
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            76,
+            962,
+            180,
+            227
+          ],
+          "sourceCell": [
+            0,
+            928,
+            317,
+            1240
+          ],
+          "nativePlacement": [
+            32,
+            18,
+            38,
+            47
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            96,
+            216,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            373,
+            931,
+            197,
+            258
+          ],
+          "sourceCell": [
+            317,
+            928,
+            634,
+            1240
+          ],
+          "nativePlacement": [
+            35,
+            11,
+            41,
+            54
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            660,
+            969,
+            271,
+            220
+          ],
+          "sourceCell": [
+            634,
+            928,
+            951,
+            1240
+          ],
+          "nativePlacement": [
+            34,
+            19,
+            57,
+            46
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            288,
+            216,
+            96,
+            72
+          ],
+          "sourceCrop": [
+            990,
+            972,
+            173,
+            217
+          ],
+          "sourceCell": [
+            951,
+            928,
+            1268,
+            1240
+          ],
+          "nativePlacement": [
+            35,
+            20,
+            36,
+            45
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.2088888888888889,
+      "sha256": "3979dac9779df1ca2738612dd337d8ec57e3077e7d36acc85f60d3617283bc9f",
+      "sourceSha256": "a9236a099e64d73411fa5abd2a6e3b32992da962274392abe0fb392cc3ae35e2",
+      "previewSha256": "686b49f6fbe0e664605807fe1059d3a4c8bde1b6b8cbd357bdb3c04a02338012",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline.",
+        "Fishing rod/bobber is preserved in a wider 96×72 cell with pivot (48,64); some thin line pixels become intermittent at native size. Verify a separate runtime line effect if necessary."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "club",
+      "gameKeySuggestion": "club",
+      "assetId": "gruk-club",
+      "label": "Club attack",
+      "file": "runtime/gruk-club.png",
+      "sourceMaster": "source-art/gruk-club.png",
+      "sourceGenerationFile": "exec-9e3fc9de-db0e-4472-aae9-a0bb7837c1b0.png",
+      "sourceOriginalDimensions": [
+        1263,
+        1246
+      ],
+      "sourceReviewDimensions": [
+        768,
+        758
+      ],
+      "preview": "previews/gruk-club-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 12,
+      "loop": false,
+      "holdLast": false,
+      "visualContactFrame": 2,
+      "poses": "guard, windup, strike, recover",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            96,
+            61,
+            158,
+            227
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            311
+          ],
+          "nativePlacement": [
+            13,
+            17,
+            33,
+            48
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            391,
+            24,
+            162,
+            264
+          ],
+          "sourceCell": [
+            316,
+            0,
+            631,
+            311
+          ],
+          "nativePlacement": [
+            13,
+            9,
+            34,
+            56
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            692,
+            65,
+            189,
+            227
+          ],
+          "sourceCell": [
+            631,
+            0,
+            947,
+            311
+          ],
+          "nativePlacement": [
+            12,
+            17,
+            40,
+            48
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            995,
+            65,
+            162,
+            223
+          ],
+          "sourceCell": [
+            947,
+            0,
+            1263,
+            311
+          ],
+          "nativePlacement": [
+            13,
+            18,
+            34,
+            47
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            93,
+            363,
+            159,
+            221
+          ],
+          "sourceCell": [
+            0,
+            311,
+            316,
+            620
+          ],
+          "nativePlacement": [
+            12,
+            19,
+            33,
+            46
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            407,
+            334,
+            155,
+            249
+          ],
+          "sourceCell": [
+            316,
+            311,
+            631,
+            620
+          ],
+          "nativePlacement": [
+            15,
+            13,
+            33,
+            52
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            648,
+            365,
+            234,
+            218
+          ],
+          "sourceCell": [
+            631,
+            311,
+            947,
+            620
+          ],
+          "nativePlacement": [
+            6,
+            19,
+            49,
+            46
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            992,
+            364,
+            156,
+            221
+          ],
+          "sourceCell": [
+            947,
+            311,
+            1263,
+            620
+          ],
+          "nativePlacement": [
+            11,
+            19,
+            33,
+            46
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            116,
+            660,
+            156,
+            214
+          ],
+          "sourceCell": [
+            0,
+            620,
+            316,
+            920
+          ],
+          "nativePlacement": [
+            19,
+            20,
+            33,
+            45
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            399,
+            623,
+            150,
+            250
+          ],
+          "sourceCell": [
+            316,
+            620,
+            631,
+            920
+          ],
+          "nativePlacement": [
+            17,
+            12,
+            32,
+            53
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            671,
+            660,
+            226,
+            213
+          ],
+          "sourceCell": [
+            631,
+            620,
+            947,
+            920
+          ],
+          "nativePlacement": [
+            10,
+            20,
+            48,
+            45
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1020,
+            663,
+            157,
+            211
+          ],
+          "sourceCell": [
+            947,
+            620,
+            1263,
+            920
+          ],
+          "nativePlacement": [
+            21,
+            21,
+            33,
+            44
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            110,
+            955,
+            171,
+            226
+          ],
+          "sourceCell": [
+            0,
+            920,
+            316,
+            1246
+          ],
+          "nativePlacement": [
+            17,
+            17,
+            36,
+            48
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            397,
+            923,
+            161,
+            258
+          ],
+          "sourceCell": [
+            316,
+            920,
+            631,
+            1246
+          ],
+          "nativePlacement": [
+            17,
+            11,
+            34,
+            54
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            678,
+            962,
+            221,
+            220
+          ],
+          "sourceCell": [
+            631,
+            920,
+            947,
+            1246
+          ],
+          "nativePlacement": [
+            14,
+            19,
+            46,
+            46
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1012,
+            956,
+            168,
+            225
+          ],
+          "sourceCell": [
+            947,
+            920,
+            1263,
+            1246
+          ],
+          "nativePlacement": [
+            18,
+            18,
+            35,
+            47
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.21029082774049218,
+      "sha256": "3827cf1279a759f8a1c9e59086afa4514e05252cff3a810eb7818300a162381d",
+      "sourceSha256": "f106ea59ac5c2475a4ca0764282d8ea30b8a4a3b2c4eefbbfb5286e3ed1b50bb",
+      "previewSha256": "e1bf2707f229d05aae17d8f8f10ba5c40f3416cfc6dd590c91737f4de6593820",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "carry",
+      "gameKeySuggestion": "carry",
+      "assetId": "gruk-carry",
+      "label": "Carry logs",
+      "file": "runtime/gruk-carry.png",
+      "sourceMaster": "source-art/gruk-carry.png",
+      "sourceGenerationFile": "exec-ddae6653-ba40-4ff9-8b0b-5bb799c11018.png",
+      "sourceOriginalDimensions": [
+        1263,
+        1246
+      ],
+      "sourceReviewDimensions": [
+        768,
+        758
+      ],
+      "preview": "previews/gruk-carry-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 9,
+      "loop": true,
+      "holdLast": false,
+      "visualContactFrame": null,
+      "poses": "four alternating stride poses",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            100,
+            50,
+            162,
+            237
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            17,
+            33,
+            48
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            398,
+            45,
+            162,
+            242
+          ],
+          "sourceCell": [
+            316,
+            0,
+            631,
+            311
+          ],
+          "nativePlacement": [
+            17,
+            16,
+            33,
+            49
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            697,
+            56,
+            164,
+            231
+          ],
+          "sourceCell": [
+            631,
+            0,
+            947,
+            311
+          ],
+          "nativePlacement": [
+            17,
+            18,
+            33,
+            47
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            998,
+            50,
+            163,
+            237
+          ],
+          "sourceCell": [
+            947,
+            0,
+            1263,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            17,
+            33,
+            48
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            100,
+            354,
+            145,
+            230
+          ],
+          "sourceCell": [
+            0,
+            311,
+            316,
+            623
+          ],
+          "nativePlacement": [
+            15,
+            19,
+            29,
+            46
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            400,
+            351,
+            148,
+            230
+          ],
+          "sourceCell": [
+            316,
+            311,
+            631,
+            623
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            30,
+            46
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            696,
+            354,
+            137,
+            230
+          ],
+          "sourceCell": [
+            631,
+            311,
+            947,
+            623
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            28,
+            46
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1000,
+            356,
+            142,
+            228
+          ],
+          "sourceCell": [
+            947,
+            311,
+            1263,
+            623
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            29,
+            46
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            110,
+            648,
+            142,
+            228
+          ],
+          "sourceCell": [
+            0,
+            623,
+            316,
+            934
+          ],
+          "nativePlacement": [
+            20,
+            19,
+            29,
+            46
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            402,
+            646,
+            148,
+            230
+          ],
+          "sourceCell": [
+            316,
+            623,
+            631,
+            934
+          ],
+          "nativePlacement": [
+            18,
+            19,
+            30,
+            46
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            712,
+            653,
+            140,
+            225
+          ],
+          "sourceCell": [
+            631,
+            623,
+            947,
+            934
+          ],
+          "nativePlacement": [
+            20,
+            20,
+            28,
+            45
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1006,
+            653,
+            146,
+            225
+          ],
+          "sourceCell": [
+            947,
+            623,
+            1263,
+            934
+          ],
+          "nativePlacement": [
+            19,
+            20,
+            29,
+            45
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            95,
+            939,
+            172,
+            236
+          ],
+          "sourceCell": [
+            0,
+            934,
+            316,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            17,
+            35,
+            48
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            390,
+            938,
+            174,
+            237
+          ],
+          "sourceCell": [
+            316,
+            934,
+            631,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            17,
+            35,
+            48
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            694,
+            946,
+            171,
+            229
+          ],
+          "sourceCell": [
+            631,
+            934,
+            947,
+            1246
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            34,
+            46
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            992,
+            943,
+            171,
+            232
+          ],
+          "sourceCell": [
+            947,
+            934,
+            1263,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            18,
+            34,
+            47
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.2017167381974249,
+      "sha256": "a9025a3a04181458f3fe320244bd3221b90d5a11aa96ee40f322d783c37ca70f",
+      "sourceSha256": "5ebde8b4048816b13ae884a80b6bde68f0af2aebd956126a41d9d9ac50185fd9",
+      "previewSha256": "9d6194311539766817fd9eb79dfc38c1d4811ac10de44117bd3a9a4bade76960",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "hurt",
+      "gameKeySuggestion": "hurt",
+      "assetId": "gruk-hurt",
+      "label": "Hurt reaction",
+      "file": "runtime/gruk-hurt.png",
+      "sourceMaster": "source-art/gruk-hurt.png",
+      "sourceGenerationFile": "exec-7cae3d89-62c5-43e4-b03a-369301ff47cb.png",
+      "sourceOriginalDimensions": [
+        1263,
+        1246
+      ],
+      "sourceReviewDimensions": [
+        768,
+        758
+      ],
+      "preview": "previews/gruk-hurt-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 12,
+      "loop": false,
+      "holdLast": false,
+      "visualContactFrame": null,
+      "poses": "ready, recoil, stagger, recover",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            109,
+            59,
+            161,
+            227
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            311
+          ],
+          "nativePlacement": [
+            15,
+            18,
+            33,
+            47
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            401,
+            62,
+            165,
+            224
+          ],
+          "sourceCell": [
+            316,
+            0,
+            631,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            34,
+            46
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            707,
+            71,
+            146,
+            215
+          ],
+          "sourceCell": [
+            631,
+            0,
+            947,
+            311
+          ],
+          "nativePlacement": [
+            18,
+            21,
+            30,
+            44
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            995,
+            64,
+            164,
+            222
+          ],
+          "sourceCell": [
+            947,
+            0,
+            1263,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            34,
+            46
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            137,
+            357,
+            109,
+            228
+          ],
+          "sourceCell": [
+            0,
+            311,
+            316,
+            623
+          ],
+          "nativePlacement": [
+            21,
+            18,
+            23,
+            47
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            402,
+            357,
+            137,
+            228
+          ],
+          "sourceCell": [
+            316,
+            311,
+            631,
+            623
+          ],
+          "nativePlacement": [
+            17,
+            18,
+            28,
+            47
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            707,
+            366,
+            148,
+            219
+          ],
+          "sourceCell": [
+            631,
+            311,
+            947,
+            623
+          ],
+          "nativePlacement": [
+            19,
+            20,
+            31,
+            45
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1012,
+            359,
+            117,
+            226
+          ],
+          "sourceCell": [
+            947,
+            311,
+            1263,
+            623
+          ],
+          "nativePlacement": [
+            20,
+            18,
+            24,
+            47
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            130,
+            650,
+            103,
+            225
+          ],
+          "sourceCell": [
+            0,
+            623,
+            316,
+            934
+          ],
+          "nativePlacement": [
+            20,
+            19,
+            21,
+            46
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            416,
+            650,
+            139,
+            225
+          ],
+          "sourceCell": [
+            316,
+            623,
+            631,
+            934
+          ],
+          "nativePlacement": [
+            19,
+            19,
+            29,
+            46
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            698,
+            665,
+            146,
+            210
+          ],
+          "sourceCell": [
+            631,
+            623,
+            947,
+            934
+          ],
+          "nativePlacement": [
+            14,
+            22,
+            30,
+            43
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1014,
+            652,
+            115,
+            223
+          ],
+          "sourceCell": [
+            947,
+            623,
+            1263,
+            934
+          ],
+          "nativePlacement": [
+            20,
+            19,
+            24,
+            46
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            111,
+            939,
+            159,
+            230
+          ],
+          "sourceCell": [
+            0,
+            934,
+            316,
+            1246
+          ],
+          "nativePlacement": [
+            16,
+            17,
+            33,
+            48
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            402,
+            945,
+            165,
+            225
+          ],
+          "sourceCell": [
+            316,
+            934,
+            631,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            19,
+            34,
+            46
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            705,
+            959,
+            152,
+            210
+          ],
+          "sourceCell": [
+            631,
+            934,
+            947,
+            1246
+          ],
+          "nativePlacement": [
+            18,
+            22,
+            31,
+            43
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1000,
+            946,
+            156,
+            223
+          ],
+          "sourceCell": [
+            947,
+            934,
+            1263,
+            1246
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            32,
+            46
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.20659340659340658,
+      "sha256": "ce524c07e11a0a8fa59bf325cc0a521d874a9cf7f180335e157dcc32a74151e6",
+      "sourceSha256": "4a40063709dd174d7cab6c6fdcc3cc172fcb24afa8da87a179a5315b01c283a8",
+      "previewSha256": "951b1337efad040499253405a3efec9ee12a9f19a10bffcde24cd8de50c7c02a",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "death",
+      "gameKeySuggestion": "death",
+      "assetId": "gruk-death",
+      "label": "Defeat",
+      "file": "runtime/gruk-death.png",
+      "sourceMaster": "source-art/gruk-death.png",
+      "sourceGenerationFile": "exec-b9bbacef-52a7-4594-84eb-790997b64412.png",
+      "sourceOriginalDimensions": [
+        1263,
+        1246
+      ],
+      "sourceReviewDimensions": [
+        768,
+        758
+      ],
+      "preview": "previews/gruk-death-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 6,
+      "loop": false,
+      "holdLast": true,
+      "visualContactFrame": null,
+      "poses": "stagger, kneel, collapse, down",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            95,
+            51,
+            158,
+            223
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            32,
+            46
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            388,
+            68,
+            192,
+            205
+          ],
+          "sourceCell": [
+            316,
+            0,
+            631,
+            311
+          ],
+          "nativePlacement": [
+            13,
+            23,
+            39,
+            42
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            706,
+            97,
+            144,
+            176
+          ],
+          "sourceCell": [
+            631,
+            0,
+            947,
+            311
+          ],
+          "nativePlacement": [
+            17,
+            29,
+            30,
+            36
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            975,
+            177,
+            212,
+            101
+          ],
+          "sourceCell": [
+            947,
+            0,
+            1263,
+            311
+          ],
+          "nativePlacement": [
+            13,
+            44,
+            44,
+            21
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            120,
+            344,
+            110,
+            228
+          ],
+          "sourceCell": [
+            0,
+            311,
+            316,
+            623
+          ],
+          "nativePlacement": [
+            21,
+            18,
+            23,
+            47
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            386,
+            359,
+            151,
+            213
+          ],
+          "sourceCell": [
+            316,
+            311,
+            631,
+            623
+          ],
+          "nativePlacement": [
+            18,
+            21,
+            31,
+            44
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            690,
+            388,
+            152,
+            184
+          ],
+          "sourceCell": [
+            631,
+            311,
+            947,
+            623
+          ],
+          "nativePlacement": [
+            14,
+            27,
+            31,
+            38
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            955,
+            471,
+            259,
+            101
+          ],
+          "sourceCell": [
+            947,
+            311,
+            1263,
+            623
+          ],
+          "nativePlacement": [
+            6,
+            44,
+            53,
+            21
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            112,
+            638,
+            110,
+            229
+          ],
+          "sourceCell": [
+            0,
+            623,
+            316,
+            931
+          ],
+          "nativePlacement": [
+            21,
+            18,
+            23,
+            47
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            390,
+            654,
+            156,
+            212
+          ],
+          "sourceCell": [
+            316,
+            623,
+            631,
+            931
+          ],
+          "nativePlacement": [
+            15,
+            21,
+            32,
+            44
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            691,
+            681,
+            151,
+            184
+          ],
+          "sourceCell": [
+            631,
+            623,
+            947,
+            931
+          ],
+          "nativePlacement": [
+            18,
+            27,
+            31,
+            38
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            955,
+            768,
+            259,
+            97
+          ],
+          "sourceCell": [
+            947,
+            623,
+            1263,
+            931
+          ],
+          "nativePlacement": [
+            7,
+            45,
+            53,
+            20
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            91,
+            934,
+            162,
+            236
+          ],
+          "sourceCell": [
+            0,
+            931,
+            316,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            16,
+            33,
+            49
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            370,
+            958,
+            198,
+            212
+          ],
+          "sourceCell": [
+            316,
+            931,
+            631,
+            1246
+          ],
+          "nativePlacement": [
+            11,
+            21,
+            41,
+            44
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            698,
+            983,
+            144,
+            190
+          ],
+          "sourceCell": [
+            631,
+            931,
+            947,
+            1246
+          ],
+          "nativePlacement": [
+            17,
+            26,
+            30,
+            39
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            973,
+            1066,
+            218,
+            107
+          ],
+          "sourceCell": [
+            947,
+            931,
+            1263,
+            1246
+          ],
+          "nativePlacement": [
+            14,
+            43,
+            45,
+            22
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.20568927789934355,
+      "sha256": "7046a4883c03ea9f4092d0fa7687c63c8e868c161541c50b07e696a45197fde8",
+      "sourceSha256": "3e8dcef7dc852412e2f28978638bfa47b71ac1866770e3fac48c80c69ef4a9f2",
+      "previewSha256": "b6ef244ced507d41287a8029cb3f275e859ba22a06f2b4a40237f1b660d0ce66",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "rest",
+      "gameKeySuggestion": "rest",
+      "assetId": "gruk-rest",
+      "label": "Seated rest",
+      "file": "runtime/gruk-rest.png",
+      "sourceMaster": "source-art/gruk-rest.png",
+      "sourceGenerationFile": "exec-505135de-e400-41c1-b72d-f328ca9f6198.png",
+      "sourceOriginalDimensions": [
+        1263,
+        1246
+      ],
+      "sourceReviewDimensions": [
+        768,
+        758
+      ],
+      "preview": "previews/gruk-rest-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 5,
+      "loop": false,
+      "holdLast": true,
+      "visualContactFrame": null,
+      "poses": "stand, squat, settle, seated",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            107,
+            52,
+            166,
+            234
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            311
+          ],
+          "nativePlacement": [
+            15,
+            18,
+            33,
+            47
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            403,
+            66,
+            168,
+            220
+          ],
+          "sourceCell": [
+            316,
+            0,
+            631,
+            311
+          ],
+          "nativePlacement": [
+            15,
+            21,
+            34,
+            44
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            693,
+            92,
+            178,
+            195
+          ],
+          "sourceCell": [
+            631,
+            0,
+            947,
+            311
+          ],
+          "nativePlacement": [
+            14,
+            26,
+            36,
+            39
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            995,
+            98,
+            174,
+            189
+          ],
+          "sourceCell": [
+            947,
+            0,
+            1263,
+            311
+          ],
+          "nativePlacement": [
+            14,
+            27,
+            35,
+            38
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            136,
+            352,
+            116,
+            233
+          ],
+          "sourceCell": [
+            0,
+            311,
+            316,
+            623
+          ],
+          "nativePlacement": [
+            21,
+            18,
+            23,
+            47
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            421,
+            367,
+            128,
+            218
+          ],
+          "sourceCell": [
+            316,
+            311,
+            631,
+            623
+          ],
+          "nativePlacement": [
+            19,
+            21,
+            26,
+            44
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            696,
+            401,
+            155,
+            184
+          ],
+          "sourceCell": [
+            631,
+            311,
+            947,
+            623
+          ],
+          "nativePlacement": [
+            18,
+            28,
+            31,
+            37
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            995,
+            408,
+            155,
+            177
+          ],
+          "sourceCell": [
+            947,
+            311,
+            1263,
+            623
+          ],
+          "nativePlacement": [
+            17,
+            29,
+            31,
+            36
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            134,
+            641,
+            105,
+            233
+          ],
+          "sourceCell": [
+            0,
+            623,
+            316,
+            932
+          ],
+          "nativePlacement": [
+            22,
+            18,
+            21,
+            47
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            412,
+            654,
+            126,
+            220
+          ],
+          "sourceCell": [
+            316,
+            623,
+            631,
+            932
+          ],
+          "nativePlacement": [
+            20,
+            21,
+            25,
+            44
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            703,
+            688,
+            155,
+            186
+          ],
+          "sourceCell": [
+            631,
+            623,
+            947,
+            932
+          ],
+          "nativePlacement": [
+            16,
+            28,
+            31,
+            37
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            1008,
+            698,
+            158,
+            176
+          ],
+          "sourceCell": [
+            947,
+            623,
+            1263,
+            932
+          ],
+          "nativePlacement": [
+            16,
+            30,
+            32,
+            35
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            110,
+            935,
+            161,
+            237
+          ],
+          "sourceCell": [
+            0,
+            932,
+            316,
+            1246
+          ],
+          "nativePlacement": [
+            16,
+            17,
+            32,
+            48
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            398,
+            953,
+            170,
+            219
+          ],
+          "sourceCell": [
+            316,
+            932,
+            631,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            21,
+            34,
+            44
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            691,
+            980,
+            176,
+            190
+          ],
+          "sourceCell": [
+            631,
+            932,
+            947,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            27,
+            35,
+            38
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            995,
+            996,
+            173,
+            176
+          ],
+          "sourceCell": [
+            947,
+            932,
+            1263,
+            1246
+          ],
+          "nativePlacement": [
+            15,
+            30,
+            35,
+            35
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.2012847965738758,
+      "sha256": "15e447c146acb614051cfd71dba05fcb382e1fd7a3c6f715c4130be14615ed86",
+      "sourceSha256": "c2cf8dab6755e031291827120fcc69125c6aeba1135ee3d0d5a1584dff6c0b66",
+      "previewSha256": "5a51976b5372956013034fea4e48fd84c0135072adf00efe0bd6c05db7e20630",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline."
+      ]
+    },
+    {
+      "actor": "gruk",
+      "action": "sleep",
+      "gameKeySuggestion": "sleep",
+      "assetId": "gruk-sleep",
+      "label": "Sleep transition",
+      "file": "runtime/gruk-sleep.png",
+      "sourceMaster": "source-art/gruk-sleep.png",
+      "sourceGenerationFile": "exec-7a9d64e1-98c7-47a6-9cdc-c4b0450008d4.png",
+      "sourceOriginalDimensions": [
+        1263,
+        1246
+      ],
+      "sourceReviewDimensions": [
+        768,
+        758
+      ],
+      "preview": "previews/gruk-sleep-contact.png",
+      "frameWidth": 64,
+      "frameHeight": 72,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        32,
+        64
+      ],
+      "origin": [
+        0.5,
+        0.8888888888888888
+      ],
+      "frameCount": 16,
+      "sourceFrames": 16,
+      "uniqueNativeFrames": 16,
+      "fps": 5,
+      "loop": false,
+      "holdLast": true,
+      "visualContactFrame": null,
+      "poses": "stand, kneel, lower, sleeping",
+      "frames": [
+        {
+          "index": 0,
+          "row": 0,
+          "column": 0,
+          "direction": "south",
+          "rectangle": [
+            0,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            97,
+            51,
+            149,
+            219
+          ],
+          "sourceCell": [
+            0,
+            0,
+            316,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            19,
+            31,
+            46
+          ]
+        },
+        {
+          "index": 1,
+          "row": 0,
+          "column": 1,
+          "direction": "south",
+          "rectangle": [
+            64,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            397,
+            76,
+            147,
+            191
+          ],
+          "sourceCell": [
+            316,
+            0,
+            631,
+            311
+          ],
+          "nativePlacement": [
+            16,
+            25,
+            31,
+            40
+          ]
+        },
+        {
+          "index": 2,
+          "row": 0,
+          "column": 2,
+          "direction": "south",
+          "rectangle": [
+            128,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            680,
+            96,
+            197,
+            169
+          ],
+          "sourceCell": [
+            631,
+            0,
+            947,
+            311
+          ],
+          "nativePlacement": [
+            11,
+            29,
+            41,
+            36
+          ]
+        },
+        {
+          "index": 3,
+          "row": 0,
+          "column": 3,
+          "direction": "south",
+          "rectangle": [
+            192,
+            0,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            983,
+            127,
+            198,
+            146
+          ],
+          "sourceCell": [
+            947,
+            0,
+            1263,
+            311
+          ],
+          "nativePlacement": [
+            11,
+            34,
+            42,
+            31
+          ]
+        },
+        {
+          "index": 4,
+          "row": 1,
+          "column": 0,
+          "direction": "west",
+          "rectangle": [
+            0,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            118,
+            344,
+            108,
+            225
+          ],
+          "sourceCell": [
+            0,
+            311,
+            316,
+            623
+          ],
+          "nativePlacement": [
+            21,
+            18,
+            23,
+            47
+          ]
+        },
+        {
+          "index": 5,
+          "row": 1,
+          "column": 1,
+          "direction": "west",
+          "rectangle": [
+            64,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            395,
+            367,
+            152,
+            198
+          ],
+          "sourceCell": [
+            316,
+            311,
+            631,
+            623
+          ],
+          "nativePlacement": [
+            14,
+            23,
+            32,
+            42
+          ]
+        },
+        {
+          "index": 6,
+          "row": 1,
+          "column": 2,
+          "direction": "west",
+          "rectangle": [
+            128,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            673,
+            393,
+            208,
+            168
+          ],
+          "sourceCell": [
+            631,
+            311,
+            947,
+            623
+          ],
+          "nativePlacement": [
+            9,
+            30,
+            44,
+            35
+          ]
+        },
+        {
+          "index": 7,
+          "row": 1,
+          "column": 3,
+          "direction": "west",
+          "rectangle": [
+            192,
+            72,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            960,
+            453,
+            243,
+            108
+          ],
+          "sourceCell": [
+            947,
+            311,
+            1263,
+            623
+          ],
+          "nativePlacement": [
+            7,
+            42,
+            51,
+            23
+          ]
+        },
+        {
+          "index": 8,
+          "row": 2,
+          "column": 0,
+          "direction": "east",
+          "rectangle": [
+            0,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            110,
+            636,
+            109,
+            222
+          ],
+          "sourceCell": [
+            0,
+            623,
+            316,
+            930
+          ],
+          "nativePlacement": [
+            21,
+            18,
+            23,
+            47
+          ]
+        },
+        {
+          "index": 9,
+          "row": 2,
+          "column": 1,
+          "direction": "east",
+          "rectangle": [
+            64,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            388,
+            660,
+            151,
+            194
+          ],
+          "sourceCell": [
+            316,
+            623,
+            631,
+            930
+          ],
+          "nativePlacement": [
+            19,
+            24,
+            32,
+            41
+          ]
+        },
+        {
+          "index": 10,
+          "row": 2,
+          "column": 2,
+          "direction": "east",
+          "rectangle": [
+            128,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            657,
+            684,
+            203,
+            172
+          ],
+          "sourceCell": [
+            631,
+            623,
+            947,
+            930
+          ],
+          "nativePlacement": [
+            13,
+            29,
+            43,
+            36
+          ]
+        },
+        {
+          "index": 11,
+          "row": 2,
+          "column": 3,
+          "direction": "east",
+          "rectangle": [
+            192,
+            144,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            957,
+            746,
+            243,
+            110
+          ],
+          "sourceCell": [
+            947,
+            623,
+            1263,
+            930
+          ],
+          "nativePlacement": [
+            6,
+            42,
+            51,
+            23
+          ]
+        },
+        {
+          "index": 12,
+          "row": 3,
+          "column": 0,
+          "direction": "north",
+          "rectangle": [
+            0,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            93,
+            933,
+            156,
+            234
+          ],
+          "sourceCell": [
+            0,
+            930,
+            316,
+            1246
+          ],
+          "nativePlacement": [
+            16,
+            16,
+            33,
+            49
+          ]
+        },
+        {
+          "index": 13,
+          "row": 3,
+          "column": 1,
+          "direction": "north",
+          "rectangle": [
+            64,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            401,
+            968,
+            147,
+            199
+          ],
+          "sourceCell": [
+            316,
+            930,
+            631,
+            1246
+          ],
+          "nativePlacement": [
+            17,
+            23,
+            31,
+            42
+          ]
+        },
+        {
+          "index": 14,
+          "row": 3,
+          "column": 2,
+          "direction": "north",
+          "rectangle": [
+            128,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            677,
+            1000,
+            199,
+            164
+          ],
+          "sourceCell": [
+            631,
+            930,
+            947,
+            1246
+          ],
+          "nativePlacement": [
+            11,
+            31,
+            42,
+            34
+          ]
+        },
+        {
+          "index": 15,
+          "row": 3,
+          "column": 3,
+          "direction": "north",
+          "rectangle": [
+            192,
+            216,
+            64,
+            72
+          ],
+          "sourceCrop": [
+            982,
+            1037,
+            199,
+            138
+          ],
+          "sourceCell": [
+            947,
+            930,
+            1263,
+            1246
+          ],
+          "nativePlacement": [
+            11,
+            36,
+            42,
+            29
+          ]
+        }
+      ],
+      "uniformSourceScale": 0.21029082774049218,
+      "sha256": "0d07973926c6ff200feca05bebb789c9a043ae2eea20cae3e28fb13523b30949",
+      "sourceSha256": "8db8c0f13ffc15fbd9547576d2a099c080ed665271444fa2f0af218dc92ded9a",
+      "previewSha256": "77eefac2257a70472001ba3c5ac4056fa02e8da64fcdf8d1951d0ac226d88e83",
+      "designStatus": "reference-matched candidate; not integrated",
+      "notes": [
+        "Frame timing proposals only; gameplay actions and contact timing remain simulation-owned.",
+        "Art is authored with four independent direction rows, not mirrored by the cropping pipeline."
+      ]
+    }
+  ],
+  "limitations": [
+    "Four key poses per direction, rather than the legacy six-frame tools. Adapt data registration, not gameplay durations.",
+    "Candidate Gruk artwork is reference-guided, not pixel-identical across generated poses. Inspect body size, costume details, tool orientation, contact alignment, and transition to idle in engine.",
+    "Seated and sleeping are entry/settled poses, not separate continuously breathing loops. Use hold-last or later breathing art; do not loop the stand-to-rest transition.",
+    "Hurt and defeat are non-graphic; no separate effect or animation-driven damage.",
+    "Clean alpha crops use no per-pose rescaling; one common scale per clip and common foot baseline. Source samples normalized with nearest-neighbor. Preview backgrounds are not runtime sprites.",
+    "No physical device, gameplay, save, memory or live tests performed."
+  ],
+  "previewComparison": "previews/reference-comparison.png"
+}

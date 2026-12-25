@@ -368,6 +368,22 @@
       "branchGate": "Approve future features/geography/audio separately",
       "artDeliverables": 0,
       "notes": ""
+    },
+    {
+      "id": "BR-ART-025",
+      "title": "Gruk — complete directional action pack",
+      "priority": "P0",
+      "phase": "A",
+      "status": "generated",
+      "dependencies": [
+        "BR-ART-001",
+        "BR-ART-002",
+        "BR-ART-003"
+      ],
+      "branchGate": "Separate owner-approved Living Tribe integration; retain prior clips and saves",
+      "artDeliverables": 11,
+      "notes": "Phase II working label BR-ART-011 conflicted with the original environment assignment; BR-ART-025 preserves both. 11 directional 4x4 atlases (176 authored frames), contact previews, source copies, manifest and validation. Geometry checks pass, engine/owner QA pending.",
+      "packPath": "BR-ART-025-gruk-actions"
     }
   ]
 }

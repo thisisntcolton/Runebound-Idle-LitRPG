@@ -1,0 +1,335 @@
+{
+  "pack": "BR-ART-025-gruk-actions",
+  "checkedAt": "2026-12-24",
+  "status": "generated art geometry checked; in-engine QA pending",
+  "deliveredClips": 11,
+  "expectedClips": 11,
+  "missing": [],
+  "exportedFrames": 176,
+  "emptyFrames": 0,
+  "allAlphaBinary": true,
+  "allGridGeometry": true,
+  "allDistinctFrames": true,
+  "perClip": [
+    {
+      "action": "pickaxe",
+      "file": "runtime/gruk-pickaxe.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 7,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "0221e1756608a960f7b51c3cdee7254ff1caa79e9a37b7ebeef29a12001c99c9",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.24823886158589514,
+        "finalOpaqueFraction": 0.24823886158589514
+      }
+    },
+    {
+      "action": "gather",
+      "file": "runtime/gruk-gather.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 7,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "195d677cb7c6d28cb807447b7e8c0c8686f1b1feaa44d0472036307274849f2a",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": false,
+        "originalOpaqueFraction": 0.6483950541971839,
+        "finalOpaqueFraction": 0.23265264364573127
+      }
+    },
+    {
+      "action": "harvest",
+      "file": "runtime/gruk-harvest.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 7,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "0d2dc1ba3a8d6b3fa336dd8e350c81bafe1179884e4a17ceb136e88df82aa07f",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.23881985564659725,
+        "finalOpaqueFraction": 0.23881985564659725
+      }
+    },
+    {
+      "action": "bucket",
+      "file": "runtime/gruk-bucket.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 2,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "7f74ad90d0cccce2bd31fbc4c4b5abe020d599c085147c08604089ac1ee96a98",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.22455515607187657,
+        "finalOpaqueFraction": 0.22455515607187657
+      }
+    },
+    {
+      "action": "fish",
+      "file": "runtime/gruk-fish.png",
+      "dimensions": [
+        384,
+        288
+      ],
+      "frameDimensions": [
+        96,
+        72
+      ],
+      "pivot": [
+        48,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 3,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "3979dac9779df1ca2738612dd337d8ec57e3077e7d36acc85f60d3617283bc9f",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.21992342525694514,
+        "finalOpaqueFraction": 0.21992342525694514
+      }
+    },
+    {
+      "action": "club",
+      "file": "runtime/gruk-club.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 4,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "3827cf1279a759f8a1c9e59086afa4514e05252cff3a810eb7818300a162381d",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.24077745539487247,
+        "finalOpaqueFraction": 0.24077745539487247
+      }
+    },
+    {
+      "action": "carry",
+      "file": "runtime/gruk-carry.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 7,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "a9025a3a04181458f3fe320244bd3221b90d5a11aa96ee40f322d783c37ca70f",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.23647993452365065,
+        "finalOpaqueFraction": 0.23647993452365065
+      }
+    },
+    {
+      "action": "hurt",
+      "file": "runtime/gruk-hurt.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 7,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "ce524c07e11a0a8fa59bf325cc0a521d874a9cf7f180335e157dcc32a74151e6",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.2123107483138442,
+        "finalOpaqueFraction": 0.2123107483138442
+      }
+    },
+    {
+      "action": "death",
+      "file": "runtime/gruk-death.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 4,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "7046a4883c03ea9f4092d0fa7687c63c8e868c161541c50b07e696a45197fde8",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.19932477514745522,
+        "finalOpaqueFraction": 0.19932477514745522
+      }
+    },
+    {
+      "action": "rest",
+      "file": "runtime/gruk-rest.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 7,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "15e447c146acb614051cfd71dba05fcb382e1fd7a3c6f715c4130be14615ed86",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.22351238928943165,
+        "finalOpaqueFraction": 0.22351238928943165
+      }
+    },
+    {
+      "action": "sleep",
+      "file": "runtime/gruk-sleep.png",
+      "dimensions": [
+        256,
+        288
+      ],
+      "frameDimensions": [
+        64,
+        72
+      ],
+      "pivot": [
+        32,
+        64
+      ],
+      "frames": 16,
+      "nonempty": 16,
+      "distinct": 16,
+      "minTransparentMargin": 6,
+      "sourceCellEdgeWarnings": [],
+      "binaryAlpha": true,
+      "sha256": "0d07973926c6ff200feca05bebb789c9a043ae2eea20cae3e28fb13523b30949",
+      "sourceAlphaCleanup": {
+        "usedOriginalAlpha": true,
+        "originalOpaqueFraction": 0.20295126510931577,
+        "finalOpaqueFraction": 0.20295126510931577
+      }
+    }
+  ],
+  "notTested": [
+    "integration/runtime",
+    "save compatibility",
+    "performance",
+    "physical devices"
+  ],
+  "validationNotes": "Distinct pixel hash is not proof of natural motion. Review contact sheets and animation preview; final acceptance requires actual rendered transitions and tool contact in the Living Tribe worktree.",
+  "knownVisualLimitations": [
+    "Thin fishing line may look intermittent at native pixel scale; inspect in engine.",
+    "Rest/sleep are transitions with hold-last, not independent breathing or wake cycles.",
+    "Minor per-pose detail/handedness variation requires owner review."
+  ]
+}
