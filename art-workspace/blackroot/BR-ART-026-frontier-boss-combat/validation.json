@@ -1,0 +1,264 @@
+{
+  "pack": "BR-ART-026-frontier-boss-combat",
+  "clipCount": 12,
+  "authoredFrames": 192,
+  "exportedFrames": 192,
+  "expectedClips": 12,
+  "geometryPass": true,
+  "all12ClipsPresent": true,
+  "verified": "Pixel dimensions, opaque/transparent alpha, nonempty and unique frames, positive margins, SHA-256. This is not a visual approval or runtime test.",
+  "reports": [
+    {
+      "actor": "bristleback",
+      "action": "attack",
+      "cellSize": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 6,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.36363636363636365,
+      "sha256": "dfe9c1bea326d4e929828738e9fc52d6b5b23156f91ecaa9d2fa36e7f23f05a9",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "bristleback",
+      "action": "hurt",
+      "cellSize": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 7,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.3735763097949886,
+      "sha256": "4f64528bd49d283ff4dff983e8480e2a8417ebe6e106922e99302502b1984554",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "bristleback",
+      "action": "death",
+      "cellSize": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 7,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.3445378151260504,
+      "sha256": "adae80caee1dabfe6d1a9ad8bf4d6e044b963ee38774650b13a58203e729b396",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "broodmother",
+      "action": "attack",
+      "cellSize": [
+        160,
+        128
+      ],
+      "pivot": [
+        80,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 3,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.39593908629441626,
+      "sha256": "cecd52b40cf2a4ea72e075ec91e30b9297aefdf9e1b5a91e056e2a582b0cc8a7",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "broodmother",
+      "action": "hurt",
+      "cellSize": [
+        152,
+        128
+      ],
+      "pivot": [
+        76,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 3,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.3759036144578313,
+      "sha256": "3403ed697b3c9bea438477635657d9d387d1ef160fce1c20de361723ff3bcfc8",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "broodmother",
+      "action": "death",
+      "cellSize": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 7,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.3577981651376147,
+      "sha256": "275329be856d71b2234207f67031884149afa249bb806474779c73ae5970370a",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "copperback-guardian",
+      "action": "attack",
+      "cellSize": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 7,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.36086956521739133,
+      "sha256": "67db94df2309516d27c62c97251443b1d08963832eb49370f550d924fbfe18fc",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "copperback-guardian",
+      "action": "hurt",
+      "cellSize": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 7,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.3465553235908142,
+      "sha256": "96932e8f4b6a47cf04784019dac5558f373716690af85f19db28a5862d7e3350",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "copperback-guardian",
+      "action": "death",
+      "cellSize": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 7,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.33535353535353535,
+      "sha256": "d92026c66c1ece811c96a02a39f6b59511e1312a87ca3d111c30ed2a0a0f9351",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "forgotten-sentinel",
+      "action": "attack",
+      "cellSize": [
+        144,
+        128
+      ],
+      "pivot": [
+        72,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 4,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.37473684210526315,
+      "sha256": "24bcfa9c69018827f21a4c0ebcae80e9b43d5c57d97e8caaf3b47eb6166c00e6",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "forgotten-sentinel",
+      "action": "hurt",
+      "cellSize": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 7,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.3662551440329218,
+      "sha256": "45a1547b8ace88f00d2b263f6d63d667e5c30c408680dfb81dc188cd9b34387b",
+      "geometryPass": true,
+      "reviewNotes": []
+    },
+    {
+      "actor": "forgotten-sentinel",
+      "action": "death",
+      "cellSize": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "nonempty": 16,
+      "distinctFrames": 16,
+      "minMargin": 1,
+      "sourceEdges": [],
+      "binaryAlpha": true,
+      "sourceToRuntimeScale": 0.37160751565762007,
+      "sha256": "d4834d9439c77d8418c478d78756cf62586f17acbd44d46fb50f4ef5de971615",
+      "geometryPass": true,
+      "reviewNotes": []
+    }
+  ]
+}

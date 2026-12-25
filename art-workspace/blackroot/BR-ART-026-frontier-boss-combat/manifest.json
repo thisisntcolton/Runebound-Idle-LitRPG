@@ -1,0 +1,5173 @@
+{
+  "pack": "BR-ART-026-frontier-boss-combat",
+  "heading": "Blackroot – Frontier boss combat animation pilot",
+  "status": "generated",
+  "scope": "Art-only production candidates; no runtime edits",
+  "baseArtRef": "3bcd12db6da7153ad9a96c643a5fe8778b32e48a",
+  "dependencies": [
+    "BR-ART-006"
+  ],
+  "reviewState": "geometry checked; owner and gameplay QA pending",
+  "notes": "Independent generated directional poses, not mirrored frames. North/south designs extrapolate from the existing side artwork. Four key poses per direction, intended one-shot clips; exact timing and orientation require in-game review. Source copies are cleaned review-resolution PNGs. Runtime scale uses original walk first-pose height as the target; canvas can expand without changing world collision size.",
+  "clipCount": 12,
+  "authoredFrames": 192,
+  "exportedFrames": 192,
+  "directions": [
+    "south",
+    "west",
+    "east",
+    "north"
+  ],
+  "clips": [
+    {
+      "actor": "bristleback",
+      "name": "Bristleback",
+      "registryId": "wilds.creature.bristleback",
+      "category": "boss",
+      "action": "attack",
+      "file": "runtime/bristleback-attack.png",
+      "sourceMaster": "source-art/bristleback-attack.png",
+      "preview": "previews/bristleback-attack-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/bristleback-walk.png",
+      "sourceReferenceBlob": "83270a10a8b6eec9ba18abae8c0c68e4814d4822",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        64,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1247,
+        1261
+      ],
+      "sourceCopySize": [
+        506,
+        512
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 58,
+          "y": 46,
+          "w": 214,
+          "h": 241
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 365,
+          "y": 51,
+          "w": 218,
+          "h": 233
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 662,
+          "y": 66,
+          "w": 228,
+          "h": 220
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 969,
+          "y": 50,
+          "w": 223,
+          "h": 237
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 34,
+          "y": 357,
+          "w": 252,
+          "h": 229
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 337,
+          "y": 369,
+          "w": 256,
+          "h": 215
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 623,
+          "y": 380,
+          "w": 285,
+          "h": 206
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 953,
+          "y": 362,
+          "w": 253,
+          "h": 224
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 48,
+          "y": 663,
+          "w": 244,
+          "h": 222
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 349,
+          "y": 671,
+          "w": 259,
+          "h": 205
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 645,
+          "y": 683,
+          "w": 274,
+          "h": 199
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 967,
+          "y": 663,
+          "w": 247,
+          "h": 222
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 59,
+          "y": 955,
+          "w": 221,
+          "h": 241
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 365,
+          "y": 959,
+          "w": 217,
+          "h": 231
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 668,
+          "y": 983,
+          "w": 218,
+          "h": 207
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 975,
+          "y": 952,
+          "w": 218,
+          "h": 244
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 78,
+          "h": 88,
+          "x": 25,
+          "y": 33
+        },
+        {
+          "w": 79,
+          "h": 85,
+          "x": 24,
+          "y": 36
+        },
+        {
+          "w": 83,
+          "h": 80,
+          "x": 26,
+          "y": 41
+        },
+        {
+          "w": 81,
+          "h": 86,
+          "x": 27,
+          "y": 35
+        },
+        {
+          "w": 92,
+          "h": 83,
+          "x": 14,
+          "y": 38
+        },
+        {
+          "w": 93,
+          "h": 78,
+          "x": 18,
+          "y": 43
+        },
+        {
+          "w": 104,
+          "h": 75,
+          "x": 18,
+          "y": 46
+        },
+        {
+          "w": 92,
+          "h": 81,
+          "x": 18,
+          "y": 40
+        },
+        {
+          "w": 89,
+          "h": 81,
+          "x": 24,
+          "y": 40
+        },
+        {
+          "w": 94,
+          "h": 75,
+          "x": 19,
+          "y": 46
+        },
+        {
+          "w": 100,
+          "h": 72,
+          "x": 9,
+          "y": 49
+        },
+        {
+          "w": 90,
+          "h": 81,
+          "x": 21,
+          "y": 40
+        },
+        {
+          "w": 80,
+          "h": 88,
+          "x": 24,
+          "y": 33
+        },
+        {
+          "w": 79,
+          "h": 84,
+          "x": 26,
+          "y": 37
+        },
+        {
+          "w": 79,
+          "h": 75,
+          "x": 24,
+          "y": 46
+        },
+        {
+          "w": 79,
+          "h": 89,
+          "x": 25,
+          "y": 32
+        }
+      ],
+      "sha256": "dfe9c1bea326d4e929828738e9fc52d6b5b23156f91ecaa9d2fa36e7f23f05a9",
+      "sourceSha256": "8685d2dc84e1ba1ba3016091051d4977ed504d54c3a8aa7fdce12d3ef1b2cc75",
+      "frameDurationsMs": [
+        120,
+        250,
+        110,
+        220
+      ],
+      "phaseNames": [
+        "ready",
+        "windup",
+        "strike",
+        "recover"
+      ],
+      "endBehavior": "return-to-engine-selected-state",
+      "visualContactFrame": 2,
+      "attackDescription": "Tusks lowered, powerful forward charge.",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 128,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 256,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 384,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 128,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 256,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 384,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 128,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 256,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 384,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 128,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 256,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 384,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "bristleback",
+      "name": "Bristleback",
+      "registryId": "wilds.creature.bristleback",
+      "category": "boss",
+      "action": "hurt",
+      "file": "runtime/bristleback-hurt.png",
+      "sourceMaster": "source-art/bristleback-hurt.png",
+      "preview": "previews/bristleback-hurt-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/bristleback-walk.png",
+      "sourceReferenceBlob": "83270a10a8b6eec9ba18abae8c0c68e4814d4822",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        64,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1266,
+        1243
+      ],
+      "sourceCopySize": [
+        512,
+        503
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 50,
+          "y": 36,
+          "w": 223,
+          "h": 241
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 362,
+          "y": 24,
+          "w": 218,
+          "h": 253
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 674,
+          "y": 36,
+          "w": 232,
+          "h": 241
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 994,
+          "y": 36,
+          "w": 223,
+          "h": 241
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 27,
+          "y": 352,
+          "w": 262,
+          "h": 220
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 352,
+          "y": 333,
+          "w": 247,
+          "h": 239
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 666,
+          "y": 336,
+          "w": 245,
+          "h": 236
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 972,
+          "y": 351,
+          "w": 264,
+          "h": 221
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 38,
+          "y": 646,
+          "w": 259,
+          "h": 219
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 354,
+          "y": 636,
+          "w": 237,
+          "h": 230
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 666,
+          "y": 639,
+          "w": 234,
+          "h": 227
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 979,
+          "y": 646,
+          "w": 263,
+          "h": 220
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 46,
+          "y": 934,
+          "w": 227,
+          "h": 253
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 359,
+          "y": 927,
+          "w": 227,
+          "h": 257
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 672,
+          "y": 934,
+          "w": 224,
+          "h": 253
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 992,
+          "y": 933,
+          "w": 231,
+          "h": 254
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 83,
+          "h": 90,
+          "x": 23,
+          "y": 31
+        },
+        {
+          "w": 81,
+          "h": 95,
+          "x": 23,
+          "y": 26
+        },
+        {
+          "w": 87,
+          "h": 90,
+          "x": 18,
+          "y": 31
+        },
+        {
+          "w": 83,
+          "h": 90,
+          "x": 22,
+          "y": 31
+        },
+        {
+          "w": 98,
+          "h": 82,
+          "x": 15,
+          "y": 39
+        },
+        {
+          "w": 92,
+          "h": 89,
+          "x": 17,
+          "y": 32
+        },
+        {
+          "w": 92,
+          "h": 88,
+          "x": 11,
+          "y": 33
+        },
+        {
+          "w": 99,
+          "h": 83,
+          "x": 15,
+          "y": 38
+        },
+        {
+          "w": 97,
+          "h": 82,
+          "x": 18,
+          "y": 39
+        },
+        {
+          "w": 89,
+          "h": 86,
+          "x": 22,
+          "y": 35
+        },
+        {
+          "w": 87,
+          "h": 85,
+          "x": 22,
+          "y": 36
+        },
+        {
+          "w": 98,
+          "h": 82,
+          "x": 16,
+          "y": 39
+        },
+        {
+          "w": 85,
+          "h": 95,
+          "x": 22,
+          "y": 26
+        },
+        {
+          "w": 85,
+          "h": 96,
+          "x": 22,
+          "y": 25
+        },
+        {
+          "w": 84,
+          "h": 95,
+          "x": 24,
+          "y": 26
+        },
+        {
+          "w": 86,
+          "h": 95,
+          "x": 21,
+          "y": 26
+        }
+      ],
+      "sha256": "4f64528bd49d283ff4dff983e8480e2a8417ebe6e106922e99302502b1984554",
+      "sourceSha256": "f8840be7d7d022b550203c516306f8e30a1629555546bbf8e18e430c27e7dd90",
+      "frameDurationsMs": [
+        50,
+        90,
+        110,
+        130
+      ],
+      "phaseNames": [
+        "ready",
+        "recoil",
+        "stagger",
+        "recover"
+      ],
+      "endBehavior": "return-to-engine-selected-state",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 128,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 256,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 384,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 128,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 256,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 384,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 128,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 256,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 384,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 128,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 256,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 384,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "bristleback",
+      "name": "Bristleback",
+      "registryId": "wilds.creature.bristleback",
+      "category": "boss",
+      "action": "death",
+      "file": "runtime/bristleback-death.png",
+      "sourceMaster": "source-art/bristleback-death.png",
+      "preview": "previews/bristleback-death-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/bristleback-walk.png",
+      "sourceReferenceBlob": "83270a10a8b6eec9ba18abae8c0c68e4814d4822",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        64,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1247,
+        1261
+      ],
+      "sourceCopySize": [
+        506,
+        512
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 62,
+          "y": 30,
+          "w": 212,
+          "h": 246
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 366,
+          "y": 46,
+          "w": 212,
+          "h": 233
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 661,
+          "y": 66,
+          "w": 237,
+          "h": 213
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 954,
+          "y": 99,
+          "w": 273,
+          "h": 176
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 29,
+          "y": 346,
+          "w": 256,
+          "h": 237
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 332,
+          "y": 357,
+          "w": 252,
+          "h": 225
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 620,
+          "y": 377,
+          "w": 270,
+          "h": 205
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 917,
+          "y": 414,
+          "w": 307,
+          "h": 168
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 39,
+          "y": 648,
+          "w": 249,
+          "h": 239
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 342,
+          "y": 660,
+          "w": 248,
+          "h": 216
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 638,
+          "y": 677,
+          "w": 267,
+          "h": 202
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 940,
+          "y": 712,
+          "w": 292,
+          "h": 165
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 63,
+          "y": 950,
+          "w": 206,
+          "h": 249
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 364,
+          "y": 967,
+          "w": 214,
+          "h": 228
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 651,
+          "y": 985,
+          "w": 246,
+          "h": 211
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 949,
+          "y": 1017,
+          "w": 267,
+          "h": 176
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 73,
+          "h": 85,
+          "x": 28,
+          "y": 36
+        },
+        {
+          "w": 73,
+          "h": 80,
+          "x": 29,
+          "y": 41
+        },
+        {
+          "w": 82,
+          "h": 73,
+          "x": 28,
+          "y": 48
+        },
+        {
+          "w": 94,
+          "h": 61,
+          "x": 24,
+          "y": 60
+        },
+        {
+          "w": 88,
+          "h": 82,
+          "x": 19,
+          "y": 39
+        },
+        {
+          "w": 87,
+          "h": 78,
+          "x": 24,
+          "y": 43
+        },
+        {
+          "w": 93,
+          "h": 71,
+          "x": 22,
+          "y": 50
+        },
+        {
+          "w": 106,
+          "h": 58,
+          "x": 12,
+          "y": 63
+        },
+        {
+          "w": 86,
+          "h": 82,
+          "x": 23,
+          "y": 39
+        },
+        {
+          "w": 85,
+          "h": 74,
+          "x": 18,
+          "y": 47
+        },
+        {
+          "w": 92,
+          "h": 70,
+          "x": 14,
+          "y": 51
+        },
+        {
+          "w": 101,
+          "h": 57,
+          "x": 11,
+          "y": 64
+        },
+        {
+          "w": 71,
+          "h": 86,
+          "x": 29,
+          "y": 35
+        },
+        {
+          "w": 74,
+          "h": 79,
+          "x": 28,
+          "y": 42
+        },
+        {
+          "w": 85,
+          "h": 73,
+          "x": 23,
+          "y": 48
+        },
+        {
+          "w": 92,
+          "h": 61,
+          "x": 19,
+          "y": 60
+        }
+      ],
+      "sha256": "adae80caee1dabfe6d1a9ad8bf4d6e044b963ee38774650b13a58203e729b396",
+      "sourceSha256": "33c7f6735d967bb83f41532ee6426f69e2f16193cc2c7aa145d550ca1c06fe6c",
+      "frameDurationsMs": [
+        90,
+        170,
+        200,
+        500
+      ],
+      "phaseNames": [
+        "ready",
+        "stagger",
+        "collapse",
+        "defeated"
+      ],
+      "endBehavior": "hold-last-frame-until-engine-despawn",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 128,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 256,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 384,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 128,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 256,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 384,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 128,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 256,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 384,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 128,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 256,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 384,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "broodmother",
+      "name": "The Broodmother",
+      "registryId": "wilds.creature.broodmother",
+      "category": "boss",
+      "action": "attack",
+      "file": "runtime/broodmother-attack.png",
+      "sourceMaster": "source-art/broodmother-attack.png",
+      "preview": "previews/broodmother-attack-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/broodmother-walk.png",
+      "sourceReferenceBlob": "ab220d9f281869248b137070336eccb451e390e1",
+      "frameWidth": 160,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        80,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1263,
+        1245
+      ],
+      "sourceCopySize": [
+        512,
+        505
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 43,
+          "y": 65,
+          "w": 244,
+          "h": 212
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 350,
+          "y": 59,
+          "w": 245,
+          "h": 219
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 658,
+          "y": 83,
+          "w": 255,
+          "h": 207
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 971,
+          "y": 65,
+          "w": 237,
+          "h": 215
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 46,
+          "y": 366,
+          "w": 249,
+          "h": 197
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 341,
+          "y": 364,
+          "w": 258,
+          "h": 194
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 634,
+          "y": 379,
+          "w": 288,
+          "h": 198
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 979,
+          "y": 364,
+          "w": 244,
+          "h": 202
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 36,
+          "y": 660,
+          "w": 251,
+          "h": 197
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 344,
+          "y": 650,
+          "w": 254,
+          "h": 196
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 645,
+          "y": 675,
+          "w": 283,
+          "h": 200
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 972,
+          "y": 655,
+          "w": 252,
+          "h": 205
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 40,
+          "y": 975,
+          "w": 240,
+          "h": 188
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 354,
+          "y": 956,
+          "w": 239,
+          "h": 209
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 658,
+          "y": 981,
+          "w": 248,
+          "h": 175
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 985,
+          "y": 973,
+          "w": 235,
+          "h": 192
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 97,
+          "h": 84,
+          "x": 36,
+          "y": 37
+        },
+        {
+          "w": 97,
+          "h": 87,
+          "x": 37,
+          "y": 34
+        },
+        {
+          "w": 101,
+          "h": 82,
+          "x": 37,
+          "y": 39
+        },
+        {
+          "w": 94,
+          "h": 85,
+          "x": 41,
+          "y": 36
+        },
+        {
+          "w": 99,
+          "h": 78,
+          "x": 41,
+          "y": 43
+        },
+        {
+          "w": 102,
+          "h": 77,
+          "x": 43,
+          "y": 44
+        },
+        {
+          "w": 114,
+          "h": 78,
+          "x": 39,
+          "y": 43
+        },
+        {
+          "w": 97,
+          "h": 80,
+          "x": 58,
+          "y": 41
+        },
+        {
+          "w": 99,
+          "h": 78,
+          "x": 21,
+          "y": 43
+        },
+        {
+          "w": 101,
+          "h": 78,
+          "x": 16,
+          "y": 43
+        },
+        {
+          "w": 112,
+          "h": 79,
+          "x": 24,
+          "y": 42
+        },
+        {
+          "w": 100,
+          "h": 81,
+          "x": 3,
+          "y": 40
+        },
+        {
+          "w": 95,
+          "h": 74,
+          "x": 31,
+          "y": 47
+        },
+        {
+          "w": 95,
+          "h": 83,
+          "x": 32,
+          "y": 38
+        },
+        {
+          "w": 98,
+          "h": 69,
+          "x": 30,
+          "y": 52
+        },
+        {
+          "w": 93,
+          "h": 76,
+          "x": 34,
+          "y": 45
+        }
+      ],
+      "sha256": "cecd52b40cf2a4ea72e075ec91e30b9297aefdf9e1b5a91e056e2a582b0cc8a7",
+      "sourceSha256": "92a98c1a9d812c2278500aacf0bf7d5607394a7aaad39fb20fa727626b5dced4",
+      "frameDurationsMs": [
+        120,
+        250,
+        110,
+        220
+      ],
+      "phaseNames": [
+        "ready",
+        "windup",
+        "strike",
+        "recover"
+      ],
+      "endBehavior": "return-to-engine-selected-state",
+      "visualContactFrame": 2,
+      "attackDescription": "Raised front legs and fang lunge.",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 160,
+              "y": 0,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 320,
+              "y": 0,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 480,
+              "y": 0,
+              "width": 160,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 160,
+              "y": 128,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 320,
+              "y": 128,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 480,
+              "y": 128,
+              "width": 160,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 160,
+              "y": 256,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 320,
+              "y": 256,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 480,
+              "y": 256,
+              "width": 160,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 160,
+              "y": 384,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 320,
+              "y": 384,
+              "width": 160,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 480,
+              "y": 384,
+              "width": 160,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "broodmother",
+      "name": "The Broodmother",
+      "registryId": "wilds.creature.broodmother",
+      "category": "boss",
+      "action": "hurt",
+      "file": "runtime/broodmother-hurt.png",
+      "sourceMaster": "source-art/broodmother-hurt.png",
+      "preview": "previews/broodmother-hurt-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/broodmother-walk.png",
+      "sourceReferenceBlob": "ab220d9f281869248b137070336eccb451e390e1",
+      "frameWidth": 152,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        76,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1247,
+        1261
+      ],
+      "sourceCopySize": [
+        506,
+        512
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 41,
+          "y": 67,
+          "w": 231,
+          "h": 210
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 349,
+          "y": 65,
+          "w": 228,
+          "h": 199
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 634,
+          "y": 68,
+          "w": 270,
+          "h": 209
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 969,
+          "y": 65,
+          "w": 234,
+          "h": 212
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 48,
+          "y": 372,
+          "w": 224,
+          "h": 208
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 348,
+          "y": 368,
+          "w": 226,
+          "h": 209
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 621,
+          "y": 370,
+          "w": 279,
+          "h": 209
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 969,
+          "y": 372,
+          "w": 236,
+          "h": 207
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 48,
+          "y": 682,
+          "w": 227,
+          "h": 207
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 348,
+          "y": 677,
+          "w": 236,
+          "h": 211
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 636,
+          "y": 683,
+          "w": 278,
+          "h": 212
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 969,
+          "y": 683,
+          "w": 241,
+          "h": 206
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 45,
+          "y": 1001,
+          "w": 226,
+          "h": 173
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 338,
+          "y": 981,
+          "w": 242,
+          "h": 183
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 630,
+          "y": 998,
+          "w": 279,
+          "h": 179
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 969,
+          "y": 998,
+          "w": 235,
+          "h": 176
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 87,
+          "h": 79,
+          "x": 34,
+          "y": 42
+        },
+        {
+          "w": 86,
+          "h": 75,
+          "x": 44,
+          "y": 46
+        },
+        {
+          "w": 101,
+          "h": 79,
+          "x": 39,
+          "y": 42
+        },
+        {
+          "w": 88,
+          "h": 80,
+          "x": 40,
+          "y": 41
+        },
+        {
+          "w": 84,
+          "h": 78,
+          "x": 45,
+          "y": 43
+        },
+        {
+          "w": 85,
+          "h": 79,
+          "x": 26,
+          "y": 42
+        },
+        {
+          "w": 105,
+          "h": 79,
+          "x": 44,
+          "y": 42
+        },
+        {
+          "w": 89,
+          "h": 78,
+          "x": 41,
+          "y": 43
+        },
+        {
+          "w": 85,
+          "h": 78,
+          "x": 24,
+          "y": 43
+        },
+        {
+          "w": 89,
+          "h": 79,
+          "x": 42,
+          "y": 42
+        },
+        {
+          "w": 105,
+          "h": 80,
+          "x": 13,
+          "y": 41
+        },
+        {
+          "w": 91,
+          "h": 77,
+          "x": 23,
+          "y": 44
+        },
+        {
+          "w": 85,
+          "h": 65,
+          "x": 34,
+          "y": 56
+        },
+        {
+          "w": 91,
+          "h": 69,
+          "x": 33,
+          "y": 52
+        },
+        {
+          "w": 105,
+          "h": 67,
+          "x": 28,
+          "y": 54
+        },
+        {
+          "w": 88,
+          "h": 66,
+          "x": 32,
+          "y": 55
+        }
+      ],
+      "sha256": "3403ed697b3c9bea438477635657d9d387d1ef160fce1c20de361723ff3bcfc8",
+      "sourceSha256": "e5ad0bb9bcb2957c31f25b2d8b7e4f6cf81c74a5067530dee5d09db1a6c5a8f8",
+      "frameDurationsMs": [
+        50,
+        90,
+        110,
+        130
+      ],
+      "phaseNames": [
+        "ready",
+        "recoil",
+        "stagger",
+        "recover"
+      ],
+      "endBehavior": "return-to-engine-selected-state",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 152,
+              "y": 0,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 304,
+              "y": 0,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 456,
+              "y": 0,
+              "width": 152,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 152,
+              "y": 128,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 304,
+              "y": 128,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 456,
+              "y": 128,
+              "width": 152,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 152,
+              "y": 256,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 304,
+              "y": 256,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 456,
+              "y": 256,
+              "width": 152,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 152,
+              "y": 384,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 304,
+              "y": 384,
+              "width": 152,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 456,
+              "y": 384,
+              "width": 152,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "broodmother",
+      "name": "The Broodmother",
+      "registryId": "wilds.creature.broodmother",
+      "category": "boss",
+      "action": "death",
+      "file": "runtime/broodmother-death.png",
+      "sourceMaster": "source-art/broodmother-death.png",
+      "preview": "previews/broodmother-death-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/broodmother-walk.png",
+      "sourceReferenceBlob": "ab220d9f281869248b137070336eccb451e390e1",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        64,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceCopySize": [
+        512,
+        512
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 32,
+          "y": 67,
+          "w": 252,
+          "h": 221
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 348,
+          "y": 85,
+          "w": 250,
+          "h": 202
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 662,
+          "y": 108,
+          "w": 248,
+          "h": 178
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 981,
+          "y": 132,
+          "w": 235,
+          "h": 154
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 31,
+          "y": 377,
+          "w": 245,
+          "h": 217
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 348,
+          "y": 398,
+          "w": 245,
+          "h": 196
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 661,
+          "y": 427,
+          "w": 244,
+          "h": 165
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 978,
+          "y": 453,
+          "w": 240,
+          "h": 140
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 29,
+          "y": 688,
+          "w": 247,
+          "h": 219
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 346,
+          "y": 713,
+          "w": 247,
+          "h": 194
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 661,
+          "y": 742,
+          "w": 249,
+          "h": 166
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 975,
+          "y": 767,
+          "w": 241,
+          "h": 141
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 32,
+          "y": 1013,
+          "w": 251,
+          "h": 204
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 352,
+          "y": 1029,
+          "w": 236,
+          "h": 180
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 667,
+          "y": 1053,
+          "w": 234,
+          "h": 158
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 982,
+          "y": 1081,
+          "w": 231,
+          "h": 130
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 90,
+          "h": 79,
+          "x": 21,
+          "y": 42
+        },
+        {
+          "w": 89,
+          "h": 72,
+          "x": 23,
+          "y": 49
+        },
+        {
+          "w": 89,
+          "h": 64,
+          "x": 24,
+          "y": 57
+        },
+        {
+          "w": 84,
+          "h": 55,
+          "x": 24,
+          "y": 66
+        },
+        {
+          "w": 88,
+          "h": 78,
+          "x": 11,
+          "y": 43
+        },
+        {
+          "w": 88,
+          "h": 70,
+          "x": 24,
+          "y": 51
+        },
+        {
+          "w": 87,
+          "h": 59,
+          "x": 20,
+          "y": 62
+        },
+        {
+          "w": 86,
+          "h": 50,
+          "x": 22,
+          "y": 71
+        },
+        {
+          "w": 88,
+          "h": 78,
+          "x": 32,
+          "y": 43
+        },
+        {
+          "w": 88,
+          "h": 69,
+          "x": 14,
+          "y": 52
+        },
+        {
+          "w": 89,
+          "h": 59,
+          "x": 21,
+          "y": 62
+        },
+        {
+          "w": 86,
+          "h": 50,
+          "x": 19,
+          "y": 71
+        },
+        {
+          "w": 90,
+          "h": 73,
+          "x": 21,
+          "y": 48
+        },
+        {
+          "w": 84,
+          "h": 64,
+          "x": 22,
+          "y": 57
+        },
+        {
+          "w": 84,
+          "h": 57,
+          "x": 25,
+          "y": 64
+        },
+        {
+          "w": 83,
+          "h": 47,
+          "x": 25,
+          "y": 74
+        }
+      ],
+      "sha256": "275329be856d71b2234207f67031884149afa249bb806474779c73ae5970370a",
+      "sourceSha256": "4be9b902853afcca0908bded4df9c1f4a19f1e8bf18af203c5806537fa316301",
+      "frameDurationsMs": [
+        90,
+        170,
+        200,
+        500
+      ],
+      "phaseNames": [
+        "ready",
+        "stagger",
+        "collapse",
+        "defeated"
+      ],
+      "endBehavior": "hold-last-frame-until-engine-despawn",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 128,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 256,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 384,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 128,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 256,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 384,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 128,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 256,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 384,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 128,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 256,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 384,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "copperback-guardian",
+      "name": "Copperback Guardian",
+      "registryId": "wilds.creature.copperback-guardian",
+      "category": "boss",
+      "action": "attack",
+      "file": "runtime/copperback-guardian-attack.png",
+      "sourceMaster": "source-art/copperback-guardian-attack.png",
+      "preview": "previews/copperback-guardian-attack-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/copperback-guardian-walk.png",
+      "sourceReferenceBlob": "59651ce1a52391c4b305cb4caf1ca5b75bd58ad0",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        64,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1261,
+        1247
+      ],
+      "sourceCopySize": [
+        512,
+        506
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 51,
+          "y": 46,
+          "w": 223,
+          "h": 219
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 357,
+          "y": 54,
+          "w": 234,
+          "h": 216
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 680,
+          "y": 93,
+          "w": 224,
+          "h": 191
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 985,
+          "y": 55,
+          "w": 235,
+          "h": 215
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 65,
+          "y": 351,
+          "w": 202,
+          "h": 231
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 372,
+          "y": 353,
+          "w": 182,
+          "h": 228
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 665,
+          "y": 399,
+          "w": 226,
+          "h": 185
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 1000,
+          "y": 351,
+          "w": 208,
+          "h": 230
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 59,
+          "y": 655,
+          "w": 200,
+          "h": 229
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 376,
+          "y": 655,
+          "w": 194,
+          "h": 226
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 680,
+          "y": 704,
+          "w": 212,
+          "h": 183
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 1003,
+          "y": 655,
+          "w": 213,
+          "h": 226
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 51,
+          "y": 959,
+          "w": 227,
+          "h": 230
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 360,
+          "y": 959,
+          "w": 222,
+          "h": 224
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 671,
+          "y": 1012,
+          "w": 217,
+          "h": 186
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 985,
+          "y": 959,
+          "w": 220,
+          "h": 229
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 80,
+          "h": 79,
+          "x": 23,
+          "y": 42
+        },
+        {
+          "w": 84,
+          "h": 78,
+          "x": 23,
+          "y": 43
+        },
+        {
+          "w": 81,
+          "h": 69,
+          "x": 30,
+          "y": 52
+        },
+        {
+          "w": 85,
+          "h": 78,
+          "x": 20,
+          "y": 43
+        },
+        {
+          "w": 73,
+          "h": 83,
+          "x": 29,
+          "y": 38
+        },
+        {
+          "w": 66,
+          "h": 82,
+          "x": 26,
+          "y": 39
+        },
+        {
+          "w": 82,
+          "h": 67,
+          "x": 24,
+          "y": 54
+        },
+        {
+          "w": 75,
+          "h": 83,
+          "x": 24,
+          "y": 38
+        },
+        {
+          "w": 72,
+          "h": 83,
+          "x": 26,
+          "y": 38
+        },
+        {
+          "w": 70,
+          "h": 82,
+          "x": 35,
+          "y": 39
+        },
+        {
+          "w": 77,
+          "h": 66,
+          "x": 25,
+          "y": 55
+        },
+        {
+          "w": 77,
+          "h": 82,
+          "x": 29,
+          "y": 39
+        },
+        {
+          "w": 82,
+          "h": 83,
+          "x": 23,
+          "y": 38
+        },
+        {
+          "w": 80,
+          "h": 81,
+          "x": 23,
+          "y": 40
+        },
+        {
+          "w": 78,
+          "h": 67,
+          "x": 23,
+          "y": 54
+        },
+        {
+          "w": 79,
+          "h": 83,
+          "x": 21,
+          "y": 38
+        }
+      ],
+      "sha256": "67db94df2309516d27c62c97251443b1d08963832eb49370f550d924fbfe18fc",
+      "sourceSha256": "0519b086990827010507222486761ddadd2d0053f73d9a93cd993583fad4b2d0",
+      "frameDurationsMs": [
+        120,
+        250,
+        110,
+        220
+      ],
+      "phaseNames": [
+        "ready",
+        "windup",
+        "strike",
+        "recover"
+      ],
+      "endBehavior": "return-to-engine-selected-state",
+      "visualContactFrame": 2,
+      "attackDescription": "Heavy stone-fist windup and crushing impact.",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 128,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 256,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 384,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 128,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 256,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 384,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 128,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 256,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 384,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 128,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 256,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 384,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "copperback-guardian",
+      "name": "Copperback Guardian",
+      "registryId": "wilds.creature.copperback-guardian",
+      "category": "boss",
+      "action": "hurt",
+      "file": "runtime/copperback-guardian-hurt.png",
+      "sourceMaster": "source-art/copperback-guardian-hurt.png",
+      "preview": "previews/copperback-guardian-hurt-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/copperback-guardian-walk.png",
+      "sourceReferenceBlob": "59651ce1a52391c4b305cb4caf1ca5b75bd58ad0",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        64,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1263,
+        1245
+      ],
+      "sourceCopySize": [
+        512,
+        505
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 42,
+          "y": 28,
+          "w": 246,
+          "h": 236
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 345,
+          "y": 31,
+          "w": 252,
+          "h": 227
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 662,
+          "y": 28,
+          "w": 253,
+          "h": 236
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 977,
+          "y": 26,
+          "w": 245,
+          "h": 238
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 65,
+          "y": 333,
+          "w": 197,
+          "h": 237
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 364,
+          "y": 337,
+          "w": 214,
+          "h": 222
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 672,
+          "y": 330,
+          "w": 227,
+          "h": 237
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 997,
+          "y": 334,
+          "w": 197,
+          "h": 236
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 68,
+          "y": 633,
+          "w": 205,
+          "h": 242
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 373,
+          "y": 639,
+          "w": 205,
+          "h": 225
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 683,
+          "y": 635,
+          "w": 212,
+          "h": 240
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 1015,
+          "y": 636,
+          "w": 195,
+          "h": 239
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 45,
+          "y": 935,
+          "w": 238,
+          "h": 234
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 352,
+          "y": 943,
+          "w": 250,
+          "h": 223
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 665,
+          "y": 940,
+          "w": 252,
+          "h": 231
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 983,
+          "y": 936,
+          "w": 241,
+          "h": 233
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 85,
+          "h": 82,
+          "x": 21,
+          "y": 39
+        },
+        {
+          "w": 87,
+          "h": 79,
+          "x": 21,
+          "y": 42
+        },
+        {
+          "w": 88,
+          "h": 82,
+          "x": 27,
+          "y": 39
+        },
+        {
+          "w": 85,
+          "h": 82,
+          "x": 21,
+          "y": 39
+        },
+        {
+          "w": 68,
+          "h": 82,
+          "x": 30,
+          "y": 39
+        },
+        {
+          "w": 74,
+          "h": 77,
+          "x": 29,
+          "y": 44
+        },
+        {
+          "w": 79,
+          "h": 82,
+          "x": 34,
+          "y": 39
+        },
+        {
+          "w": 68,
+          "h": 82,
+          "x": 28,
+          "y": 39
+        },
+        {
+          "w": 71,
+          "h": 84,
+          "x": 30,
+          "y": 37
+        },
+        {
+          "w": 71,
+          "h": 78,
+          "x": 27,
+          "y": 43
+        },
+        {
+          "w": 73,
+          "h": 83,
+          "x": 21,
+          "y": 38
+        },
+        {
+          "w": 68,
+          "h": 83,
+          "x": 34,
+          "y": 38
+        },
+        {
+          "w": 82,
+          "h": 81,
+          "x": 22,
+          "y": 40
+        },
+        {
+          "w": 87,
+          "h": 77,
+          "x": 24,
+          "y": 44
+        },
+        {
+          "w": 87,
+          "h": 80,
+          "x": 23,
+          "y": 41
+        },
+        {
+          "w": 84,
+          "h": 81,
+          "x": 22,
+          "y": 40
+        }
+      ],
+      "sha256": "96932e8f4b6a47cf04784019dac5558f373716690af85f19db28a5862d7e3350",
+      "sourceSha256": "51b92fe129eb8656af787a4792d2f6552cca4538130f4eb51c8c3e61e866582d",
+      "frameDurationsMs": [
+        50,
+        90,
+        110,
+        130
+      ],
+      "phaseNames": [
+        "ready",
+        "recoil",
+        "stagger",
+        "recover"
+      ],
+      "endBehavior": "return-to-engine-selected-state",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 128,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 256,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 384,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 128,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 256,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 384,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 128,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 256,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 384,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 128,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 256,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 384,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "copperback-guardian",
+      "name": "Copperback Guardian",
+      "registryId": "wilds.creature.copperback-guardian",
+      "category": "boss",
+      "action": "death",
+      "file": "runtime/copperback-guardian-death.png",
+      "sourceMaster": "source-art/copperback-guardian-death.png",
+      "preview": "previews/copperback-guardian-death-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/copperback-guardian-walk.png",
+      "sourceReferenceBlob": "59651ce1a52391c4b305cb4caf1ca5b75bd58ad0",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        64,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1240,
+        1269
+      ],
+      "sourceCopySize": [
+        500,
+        512
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 48,
+          "y": 34,
+          "w": 249,
+          "h": 242
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 345,
+          "y": 62,
+          "w": 246,
+          "h": 211
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 638,
+          "y": 108,
+          "w": 249,
+          "h": 165
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 938,
+          "y": 153,
+          "w": 268,
+          "h": 120
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 61,
+          "y": 339,
+          "w": 201,
+          "h": 249
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 347,
+          "y": 366,
+          "w": 205,
+          "h": 209
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 624,
+          "y": 421,
+          "w": 248,
+          "h": 159
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 929,
+          "y": 466,
+          "w": 275,
+          "h": 120
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 62,
+          "y": 636,
+          "w": 211,
+          "h": 246
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 364,
+          "y": 662,
+          "w": 209,
+          "h": 211
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 639,
+          "y": 720,
+          "w": 244,
+          "h": 159
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 937,
+          "y": 763,
+          "w": 276,
+          "h": 117
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 40,
+          "y": 935,
+          "w": 241,
+          "h": 250
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 338,
+          "y": 959,
+          "w": 240,
+          "h": 220
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 629,
+          "y": 1000,
+          "w": 255,
+          "h": 183
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 934,
+          "y": 1056,
+          "w": 273,
+          "h": 128
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 84,
+          "h": 81,
+          "x": 21,
+          "y": 40
+        },
+        {
+          "w": 82,
+          "h": 71,
+          "x": 23,
+          "y": 50
+        },
+        {
+          "w": 84,
+          "h": 55,
+          "x": 23,
+          "y": 66
+        },
+        {
+          "w": 90,
+          "h": 40,
+          "x": 22,
+          "y": 81
+        },
+        {
+          "w": 67,
+          "h": 84,
+          "x": 30,
+          "y": 37
+        },
+        {
+          "w": 69,
+          "h": 70,
+          "x": 23,
+          "y": 51
+        },
+        {
+          "w": 83,
+          "h": 53,
+          "x": 24,
+          "y": 68
+        },
+        {
+          "w": 92,
+          "h": 40,
+          "x": 20,
+          "y": 81
+        },
+        {
+          "w": 71,
+          "h": 82,
+          "x": 29,
+          "y": 39
+        },
+        {
+          "w": 70,
+          "h": 71,
+          "x": 36,
+          "y": 50
+        },
+        {
+          "w": 82,
+          "h": 53,
+          "x": 21,
+          "y": 68
+        },
+        {
+          "w": 93,
+          "h": 39,
+          "x": 18,
+          "y": 82
+        },
+        {
+          "w": 81,
+          "h": 84,
+          "x": 23,
+          "y": 37
+        },
+        {
+          "w": 80,
+          "h": 74,
+          "x": 23,
+          "y": 47
+        },
+        {
+          "w": 86,
+          "h": 61,
+          "x": 22,
+          "y": 60
+        },
+        {
+          "w": 92,
+          "h": 43,
+          "x": 18,
+          "y": 78
+        }
+      ],
+      "sha256": "d92026c66c1ece811c96a02a39f6b59511e1312a87ca3d111c30ed2a0a0f9351",
+      "sourceSha256": "cbb17ffba5c1431f3cd3785c4e311e36bd2a07ebe504b2edd0f308b312daa6b6",
+      "frameDurationsMs": [
+        90,
+        170,
+        200,
+        500
+      ],
+      "phaseNames": [
+        "ready",
+        "stagger",
+        "collapse",
+        "defeated"
+      ],
+      "endBehavior": "hold-last-frame-until-engine-despawn",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 128,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 256,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 384,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 128,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 256,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 384,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 128,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 256,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 384,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 128,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 256,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 384,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "forgotten-sentinel",
+      "name": "Forgotten Sentinel",
+      "registryId": "wilds.creature.forgotten-sentinel",
+      "category": "boss",
+      "action": "attack",
+      "file": "runtime/forgotten-sentinel-attack.png",
+      "sourceMaster": "source-art/forgotten-sentinel-attack.png",
+      "preview": "previews/forgotten-sentinel-attack-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/forgotten-sentinel-walk.png",
+      "sourceReferenceBlob": "5563259c3414ff6851f3dbc72615d18477bd2b5a",
+      "frameWidth": 144,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        72,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1246,
+        1263
+      ],
+      "sourceCopySize": [
+        505,
+        512
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 48,
+          "y": 32,
+          "w": 205,
+          "h": 238
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 365,
+          "y": 11,
+          "w": 192,
+          "h": 261
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 678,
+          "y": 50,
+          "w": 209,
+          "h": 242
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 987,
+          "y": 33,
+          "w": 203,
+          "h": 239
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 49,
+          "y": 338,
+          "w": 196,
+          "h": 237
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 362,
+          "y": 313,
+          "w": 191,
+          "h": 264
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 611,
+          "y": 356,
+          "w": 290,
+          "h": 225
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 988,
+          "y": 339,
+          "w": 210,
+          "h": 237
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 52,
+          "y": 649,
+          "w": 193,
+          "h": 238
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 357,
+          "y": 624,
+          "w": 181,
+          "h": 260
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 632,
+          "y": 663,
+          "w": 291,
+          "h": 223
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 987,
+          "y": 647,
+          "w": 206,
+          "h": 239
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 53,
+          "y": 967,
+          "w": 196,
+          "h": 246
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 351,
+          "y": 933,
+          "w": 183,
+          "h": 275
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 624,
+          "y": 981,
+          "w": 294,
+          "h": 232
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 993,
+          "y": 966,
+          "w": 200,
+          "h": 247
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 77,
+          "h": 89,
+          "x": 36,
+          "y": 32
+        },
+        {
+          "w": 72,
+          "h": 98,
+          "x": 35,
+          "y": 23
+        },
+        {
+          "w": 78,
+          "h": 91,
+          "x": 37,
+          "y": 30
+        },
+        {
+          "w": 76,
+          "h": 90,
+          "x": 39,
+          "y": 31
+        },
+        {
+          "w": 73,
+          "h": 89,
+          "x": 35,
+          "y": 32
+        },
+        {
+          "w": 72,
+          "h": 99,
+          "x": 35,
+          "y": 22
+        },
+        {
+          "w": 109,
+          "h": 84,
+          "x": 9,
+          "y": 37
+        },
+        {
+          "w": 79,
+          "h": 89,
+          "x": 33,
+          "y": 32
+        },
+        {
+          "w": 72,
+          "h": 89,
+          "x": 35,
+          "y": 32
+        },
+        {
+          "w": 68,
+          "h": 97,
+          "x": 38,
+          "y": 24
+        },
+        {
+          "w": 109,
+          "h": 84,
+          "x": 28,
+          "y": 37
+        },
+        {
+          "w": 77,
+          "h": 90,
+          "x": 31,
+          "y": 31
+        },
+        {
+          "w": 73,
+          "h": 92,
+          "x": 37,
+          "y": 29
+        },
+        {
+          "w": 69,
+          "h": 103,
+          "x": 38,
+          "y": 18
+        },
+        {
+          "w": 110,
+          "h": 87,
+          "x": 30,
+          "y": 34
+        },
+        {
+          "w": 75,
+          "h": 93,
+          "x": 38,
+          "y": 28
+        }
+      ],
+      "sha256": "24bcfa9c69018827f21a4c0ebcae80e9b43d5c57d97e8caaf3b47eb6166c00e6",
+      "sourceSha256": "87932a69390006854ebc7f54f8bc927028bbab50634b997ffe021a6f68ec2774",
+      "frameDurationsMs": [
+        120,
+        250,
+        110,
+        220
+      ],
+      "phaseNames": [
+        "ready",
+        "windup",
+        "strike",
+        "recover"
+      ],
+      "endBehavior": "return-to-engine-selected-state",
+      "visualContactFrame": 2,
+      "attackDescription": "Ancient sword windup and sweeping strike.",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 144,
+              "y": 0,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 288,
+              "y": 0,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 432,
+              "y": 0,
+              "width": 144,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 144,
+              "y": 128,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 288,
+              "y": 128,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 432,
+              "y": 128,
+              "width": 144,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 144,
+              "y": 256,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 288,
+              "y": 256,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 432,
+              "y": 256,
+              "width": 144,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 144,
+              "y": 384,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 288,
+              "y": 384,
+              "width": 144,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 432,
+              "y": 384,
+              "width": 144,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "forgotten-sentinel",
+      "name": "Forgotten Sentinel",
+      "registryId": "wilds.creature.forgotten-sentinel",
+      "category": "boss",
+      "action": "hurt",
+      "file": "runtime/forgotten-sentinel-hurt.png",
+      "sourceMaster": "source-art/forgotten-sentinel-hurt.png",
+      "preview": "previews/forgotten-sentinel-hurt-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/forgotten-sentinel-walk.png",
+      "sourceReferenceBlob": "5563259c3414ff6851f3dbc72615d18477bd2b5a",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        64,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1246,
+        1263
+      ],
+      "sourceCopySize": [
+        505,
+        512
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 47,
+          "y": 25,
+          "w": 213,
+          "h": 238
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 344,
+          "y": 23,
+          "w": 237,
+          "h": 240
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 645,
+          "y": 25,
+          "w": 262,
+          "h": 238
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 987,
+          "y": 25,
+          "w": 215,
+          "h": 238
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 43,
+          "y": 337,
+          "w": 221,
+          "h": 241
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 341,
+          "y": 336,
+          "w": 235,
+          "h": 240
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 645,
+          "y": 347,
+          "w": 263,
+          "h": 229
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 981,
+          "y": 337,
+          "w": 218,
+          "h": 244
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 48,
+          "y": 648,
+          "w": 221,
+          "h": 245
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 364,
+          "y": 648,
+          "w": 217,
+          "h": 245
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 647,
+          "y": 666,
+          "w": 258,
+          "h": 222
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 981,
+          "y": 649,
+          "w": 225,
+          "h": 244
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 52,
+          "y": 968,
+          "w": 212,
+          "h": 241
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 354,
+          "y": 962,
+          "w": 228,
+          "h": 250
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 640,
+          "y": 981,
+          "w": 262,
+          "h": 222
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 985,
+          "y": 967,
+          "w": 219,
+          "h": 245
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 78,
+          "h": 87,
+          "x": 25,
+          "y": 34
+        },
+        {
+          "w": 87,
+          "h": 88,
+          "x": 20,
+          "y": 33
+        },
+        {
+          "w": 96,
+          "h": 87,
+          "x": 13,
+          "y": 34
+        },
+        {
+          "w": 79,
+          "h": 87,
+          "x": 25,
+          "y": 34
+        },
+        {
+          "w": 81,
+          "h": 88,
+          "x": 22,
+          "y": 33
+        },
+        {
+          "w": 86,
+          "h": 88,
+          "x": 19,
+          "y": 33
+        },
+        {
+          "w": 96,
+          "h": 84,
+          "x": 13,
+          "y": 37
+        },
+        {
+          "w": 80,
+          "h": 89,
+          "x": 18,
+          "y": 32
+        },
+        {
+          "w": 81,
+          "h": 90,
+          "x": 23,
+          "y": 31
+        },
+        {
+          "w": 79,
+          "h": 90,
+          "x": 17,
+          "y": 31
+        },
+        {
+          "w": 94,
+          "h": 81,
+          "x": 26,
+          "y": 40
+        },
+        {
+          "w": 82,
+          "h": 89,
+          "x": 23,
+          "y": 32
+        },
+        {
+          "w": 78,
+          "h": 88,
+          "x": 32,
+          "y": 33
+        },
+        {
+          "w": 84,
+          "h": 92,
+          "x": 28,
+          "y": 29
+        },
+        {
+          "w": 96,
+          "h": 81,
+          "x": 23,
+          "y": 40
+        },
+        {
+          "w": 80,
+          "h": 90,
+          "x": 30,
+          "y": 31
+        }
+      ],
+      "sha256": "45a1547b8ace88f00d2b263f6d63d667e5c30c408680dfb81dc188cd9b34387b",
+      "sourceSha256": "f02b1cbe1623ccfa3e5e16ecf55066e62306d62168a9d4f2a7b4d774704c49fc",
+      "frameDurationsMs": [
+        50,
+        90,
+        110,
+        130
+      ],
+      "phaseNames": [
+        "ready",
+        "recoil",
+        "stagger",
+        "recover"
+      ],
+      "endBehavior": "return-to-engine-selected-state",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 128,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 256,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 384,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 128,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 256,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 384,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 128,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 256,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 384,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 128,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 256,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 384,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    },
+    {
+      "actor": "forgotten-sentinel",
+      "name": "Forgotten Sentinel",
+      "registryId": "wilds.creature.forgotten-sentinel",
+      "category": "boss",
+      "action": "death",
+      "file": "runtime/forgotten-sentinel-death.png",
+      "sourceMaster": "source-art/forgotten-sentinel-death.png",
+      "preview": "previews/forgotten-sentinel-death-contact.png",
+      "sourceReference": "BR-ART-006-bosses/runtime/forgotten-sentinel-walk.png",
+      "sourceReferenceBlob": "5563259c3414ff6851f3dbc72615d18477bd2b5a",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "columns": 4,
+      "rows": 4,
+      "directions": [
+        "south",
+        "west",
+        "east",
+        "north"
+      ],
+      "mirrored": [],
+      "pivot": [
+        64,
+        120
+      ],
+      "textureFilter": "nearest",
+      "loop": false,
+      "frameCount": 16,
+      "uniqueNativeFrames": 16,
+      "sourceFrames": 16,
+      "sourceSize": [
+        1247,
+        1261
+      ],
+      "sourceCopySize": [
+        506,
+        512
+      ],
+      "sourceCrops": [
+        {
+          "row": 0,
+          "col": 0,
+          "x": 52,
+          "y": 30,
+          "w": 213,
+          "h": 247
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "x": 371,
+          "y": 72,
+          "w": 200,
+          "h": 206
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "x": 653,
+          "y": 104,
+          "w": 250,
+          "h": 173
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "x": 945,
+          "y": 151,
+          "w": 270,
+          "h": 133
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "x": 53,
+          "y": 347,
+          "w": 206,
+          "h": 234
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "x": 357,
+          "y": 370,
+          "w": 215,
+          "h": 208
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "x": 638,
+          "y": 406,
+          "w": 259,
+          "h": 177
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "x": 934,
+          "y": 456,
+          "w": 276,
+          "h": 131
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "x": 51,
+          "y": 644,
+          "w": 216,
+          "h": 245
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "x": 360,
+          "y": 675,
+          "w": 207,
+          "h": 210
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "x": 633,
+          "y": 722,
+          "w": 234,
+          "h": 176
+        },
+        {
+          "row": 2,
+          "col": 3,
+          "x": 939,
+          "y": 766,
+          "w": 280,
+          "h": 127
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "x": 59,
+          "y": 955,
+          "w": 200,
+          "h": 249
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "x": 355,
+          "y": 992,
+          "w": 195,
+          "h": 206
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "x": 622,
+          "y": 1030,
+          "w": 259,
+          "h": 170
+        },
+        {
+          "row": 3,
+          "col": 3,
+          "x": 933,
+          "y": 1073,
+          "w": 290,
+          "h": 133
+        }
+      ],
+      "nativeBounds": [
+        {
+          "w": 79,
+          "h": 92,
+          "x": 25,
+          "y": 29
+        },
+        {
+          "w": 74,
+          "h": 77,
+          "x": 29,
+          "y": 44
+        },
+        {
+          "w": 93,
+          "h": 64,
+          "x": 18,
+          "y": 57
+        },
+        {
+          "w": 100,
+          "h": 49,
+          "x": 26,
+          "y": 72
+        },
+        {
+          "w": 77,
+          "h": 87,
+          "x": 24,
+          "y": 34
+        },
+        {
+          "w": 80,
+          "h": 77,
+          "x": 25,
+          "y": 44
+        },
+        {
+          "w": 96,
+          "h": 66,
+          "x": 15,
+          "y": 55
+        },
+        {
+          "w": 103,
+          "h": 49,
+          "x": 14,
+          "y": 72
+        },
+        {
+          "w": 80,
+          "h": 91,
+          "x": 24,
+          "y": 30
+        },
+        {
+          "w": 77,
+          "h": 78,
+          "x": 25,
+          "y": 43
+        },
+        {
+          "w": 87,
+          "h": 65,
+          "x": 19,
+          "y": 56
+        },
+        {
+          "w": 104,
+          "h": 47,
+          "x": 10,
+          "y": 74
+        },
+        {
+          "w": 74,
+          "h": 93,
+          "x": 32,
+          "y": 28
+        },
+        {
+          "w": 72,
+          "h": 77,
+          "x": 34,
+          "y": 44
+        },
+        {
+          "w": 96,
+          "h": 63,
+          "x": 21,
+          "y": 58
+        },
+        {
+          "w": 108,
+          "h": 49,
+          "x": 19,
+          "y": 72
+        }
+      ],
+      "sha256": "d4834d9439c77d8418c478d78756cf62586f17acbd44d46fb50f4ef5de971615",
+      "sourceSha256": "1ca9904cadd429ec92855d91495ace63f1cc2fb6eade028bfda22c2f8f24b3d7",
+      "frameDurationsMs": [
+        90,
+        170,
+        200,
+        500
+      ],
+      "phaseNames": [
+        "ready",
+        "stagger",
+        "collapse",
+        "defeated"
+      ],
+      "endBehavior": "hold-last-frame-until-engine-despawn",
+      "orientationRows": [
+        {
+          "direction": "south",
+          "row": 0,
+          "derived": false,
+          "frames": [
+            {
+              "index": 0,
+              "x": 0,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 1,
+              "x": 128,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 2,
+              "x": 256,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 3,
+              "x": 384,
+              "y": 0,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "west",
+          "row": 1,
+          "derived": false,
+          "frames": [
+            {
+              "index": 4,
+              "x": 0,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 5,
+              "x": 128,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 6,
+              "x": 256,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 7,
+              "x": 384,
+              "y": 128,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "east",
+          "row": 2,
+          "derived": false,
+          "frames": [
+            {
+              "index": 8,
+              "x": 0,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 9,
+              "x": 128,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 10,
+              "x": 256,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 11,
+              "x": 384,
+              "y": 256,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        },
+        {
+          "direction": "north",
+          "row": 3,
+          "derived": false,
+          "frames": [
+            {
+              "index": 12,
+              "x": 0,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 13,
+              "x": 128,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 14,
+              "x": 256,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            },
+            {
+              "index": 15,
+              "x": 384,
+              "y": 384,
+              "width": 128,
+              "height": 128
+            }
+          ]
+        }
+      ],
+      "status": "generated; owner and runtime QA pending",
+      "gameVerified": false,
+      "reviewNotes": []
+    }
+  ],
+  "remaining": [
+    "Goblin King",
+    "Rabbit King",
+    "Fenrir the White Fang",
+    "Frontier boss full-direction idle and locomotion"
+  ]
+}

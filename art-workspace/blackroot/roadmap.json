@@ -384,6 +384,20 @@
       "artDeliverables": 11,
       "notes": "Phase II working label BR-ART-011 conflicted with the original environment assignment; BR-ART-025 preserves both. 11 directional 4x4 atlases (176 authored frames), contact previews, source copies, manifest and validation. Geometry checks pass, engine/owner QA pending.",
       "packPath": "BR-ART-025-gruk-actions"
+    },
+    {
+      "id": "BR-ART-026",
+      "title": "Frontier boss combat — directional attack, hurt and defeat",
+      "priority": "P0",
+      "phase": "A",
+      "status": "generated",
+      "dependencies": [
+        "BR-ART-006"
+      ],
+      "branchGate": "Separate owner-approved Living Tribe integration; portrait and walk assets retained, combat authority unchanged",
+      "artDeliverables": 12,
+      "notes": "Four original frontier bosses (Bristleback, Broodmother, Copperback Guardian, Forgotten Sentinel); 12 independent 4x4 directional action atlases, 192 authored source poses, high-resolution source review copies, 12 contact sheets, 4 animated previews. Geometry verified; owner/runtime QA pending. Three legacy bosses plus full-direction idle and walk are later waves.",
+      "packPath": "BR-ART-026-frontier-boss-combat"
     }
   ]
 }
