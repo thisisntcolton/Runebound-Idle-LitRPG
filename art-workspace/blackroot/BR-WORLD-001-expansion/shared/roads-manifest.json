@@ -1,0 +1,675 @@
+{
+  "key": "roads",
+  "source": [
+    1278,
+    1230
+  ],
+  "alpha": 0.3313447078132753,
+  "sourceEdges": [],
+  "sourceFile": "shared/roads-source.webp",
+  "sourceSha256": "5a1a105608ce8be9a4d546a26890a1b6ca559bcfb4f1eca1935c490328806aee",
+  "outputs": [
+    {
+      "id": "dirt-ns",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        37,
+        8,
+        55,
+        112
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-ew",
+      "index": 1,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        33,
+        112,
+        62
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-ne",
+      "index": 2,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        10,
+        112,
+        109
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-es",
+      "index": 3,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        17,
+        112,
+        95
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-sw",
+      "index": 4,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        14,
+        112,
+        100
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-wn",
+      "index": 5,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        9,
+        112,
+        111
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-t-nes",
+      "index": 6,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        20,
+        8,
+        89,
+        112
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-t-esw",
+      "index": 7,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        22,
+        112,
+        85
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-t-swn",
+      "index": 8,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        21,
+        8,
+        86,
+        112
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-t-wne",
+      "index": 9,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        22,
+        112,
+        84
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-cross",
+      "index": 10,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "dirt-end-n",
+      "index": 11,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        21,
+        8,
+        87,
+        112
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "stone-ns",
+      "index": 12,
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "contentRect": [
+        37,
+        8,
+        55,
+        112
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "stone-ew",
+      "index": 13,
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        35,
+        112,
+        58
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "bridge-ew",
+      "index": 14,
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        33,
+        112,
+        62
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "bridge-ns",
+      "index": 15,
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "contentRect": [
+        33,
+        8,
+        62,
+        112
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "sourceEdge": false
+    }
+  ],
+  "atlas": "shared/roads-atlas.png",
+  "sha256": "b5790fb76a3d1b26fdb95db9bf7e91ce679d235960e89d13ee0a07412bc8e310",
+  "cell": [
+    128,
+    128
+  ],
+  "grid": [
+    4,
+    4
+  ],
+  "autojoin": {
+    "file": "shared/road-autojoin.png",
+    "cell": [
+      64,
+      64
+    ],
+    "grid": [
+      4,
+      4
+    ],
+    "tiles": [
+      {
+        "id": "ns",
+        "ports": [
+          "N",
+          "S"
+        ],
+        "rect": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "ew",
+        "ports": [
+          "E",
+          "W"
+        ],
+        "rect": [
+          64,
+          0,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "ne",
+        "ports": [
+          "N",
+          "E"
+        ],
+        "rect": [
+          128,
+          0,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "es",
+        "ports": [
+          "E",
+          "S"
+        ],
+        "rect": [
+          192,
+          0,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "sw",
+        "ports": [
+          "S",
+          "W"
+        ],
+        "rect": [
+          0,
+          64,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "wn",
+        "ports": [
+          "W",
+          "N"
+        ],
+        "rect": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "t-nes",
+        "ports": [
+          "N",
+          "E",
+          "S"
+        ],
+        "rect": [
+          128,
+          64,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "t-esw",
+        "ports": [
+          "E",
+          "S",
+          "W"
+        ],
+        "rect": [
+          192,
+          64,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "t-swn",
+        "ports": [
+          "S",
+          "W",
+          "N"
+        ],
+        "rect": [
+          0,
+          128,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "t-wne",
+        "ports": [
+          "W",
+          "N",
+          "E"
+        ],
+        "rect": [
+          64,
+          128,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "cross",
+        "ports": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ],
+        "rect": [
+          128,
+          128,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "end-n",
+        "ports": [
+          "N"
+        ],
+        "rect": [
+          192,
+          128,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "stone-ns",
+        "ports": [
+          "N",
+          "S"
+        ],
+        "rect": [
+          0,
+          192,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      },
+      {
+        "id": "stone-ew",
+        "ports": [
+          "E",
+          "W"
+        ],
+        "rect": [
+          64,
+          192,
+          64,
+          64
+        ],
+        "openEdge": [
+          15,
+          48
+        ],
+        "center": [
+          32,
+          32
+        ]
+      }
+    ],
+    "sha256": "ce1057585da16b30af0cb41efd32d50eb770b275f839078068e73c98b49b906f",
+    "portsValidated": true,
+    "notes": "Sampled from original dirt/stone art; 14 generated connector masks. Slots 14/15 intentionally unused. Use authored bridge props from road atlas, with collision authored separately. Pixel edges align; routes still need actual navigation tests."
+  },
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

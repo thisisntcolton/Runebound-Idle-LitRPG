@@ -1,0 +1,495 @@
+{
+  "key": "creatures",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.2979241683391186,
+  "sourceEdges": [
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "sourceFile": "regions/drowned-ghor-basin/creatures-source.webp",
+  "sourceSha256": "363332fcea44195aed11739808bdee55f836793437ae292b39d85d8f321b7258",
+  "outputs": [
+    {
+      "id": "reedstalker",
+      "file": "regions/drowned-ghor-basin/reedstalker.png",
+      "sha256": "9ef13743c554d25e7773b515def622cc5ded88f99e2f8f272a54eb8744a6cfe8",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            34,
+            35,
+            44,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            33,
+            36,
+            46,
+            45
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            31,
+            38,
+            50,
+            43
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            32,
+            36,
+            48,
+            45
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            34,
+            33,
+            45,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            29,
+            40,
+            55,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            33,
+            32,
+            47,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            29,
+            54,
+            54,
+            27
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2569832402234637,
+      "actualIdleHeight": 46,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "miremaw",
+      "file": "regions/drowned-ghor-basin/miremaw.png",
+      "sha256": "7798f7dcc6c3830d658ca797c5461871ea45c650ce90a5586beb8fb7e4940346",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            25,
+            41,
+            62,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            25,
+            44,
+            62,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            26,
+            43,
+            61,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            26,
+            43,
+            61,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            26,
+            39,
+            61,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            24,
+            42,
+            64,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            27,
+            42,
+            59,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            22,
+            51,
+            68,
+            30
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.3125,
+      "actualIdleHeight": 40,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "lantern-toad",
+      "file": "regions/drowned-ghor-basin/lantern-toad.png",
+      "sha256": "77ab423e51f8978fa71d40acd463dd46026156b0944e58bbcee4409f0a99d123",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            35,
+            45,
+            42,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            33,
+            46,
+            46,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            35,
+            45,
+            42,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            33,
+            47,
+            47,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            34,
+            45,
+            45,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            28,
+            45,
+            57,
+            36
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            34,
+            47,
+            44,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            32,
+            53,
+            48,
+            28
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2465753424657534,
+      "actualIdleHeight": 36,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "peat-wight",
+      "file": "regions/drowned-ghor-basin/peat-wight.png",
+      "sha256": "3063b9494b20b35070eec35b48484d13c11a4e82986d060ca448efb232f62855",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            36,
+            29,
+            40,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            35,
+            30,
+            43,
+            51
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            32,
+            31,
+            48,
+            50
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            34,
+            32,
+            44,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            35,
+            28,
+            43,
+            53
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            22,
+            33,
+            69,
+            48
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            34,
+            31,
+            44,
+            50
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            25,
+            53,
+            63,
+            28
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.27807486631016043,
+      "actualIdleHeight": 52,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

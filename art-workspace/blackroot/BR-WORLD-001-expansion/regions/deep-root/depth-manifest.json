@@ -1,0 +1,482 @@
+{
+  "key": "depth",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.3464244269919125,
+  "sourceEdges": [],
+  "sourceFile": "regions/deep-root/depth-source.webp",
+  "sourceSha256": "9edbbd2411b95550ea3ed46914608e2d3be5d0e751a7fda0a7bfc4ddb0b7f2b2",
+  "outputs": [
+    {
+      "id": "rootborer",
+      "file": "regions/deep-root/rootborer-depth.png",
+      "sha256": "ad314feaa30a89f7a3b4a5973278ca71eec076374d199304acb571eb25f6b975",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            39,
+            49,
+            34,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            40,
+            48,
+            33,
+            33
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            40,
+            48,
+            33,
+            33
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            40,
+            49,
+            33,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            39,
+            45,
+            34,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            40,
+            47,
+            32,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            40,
+            46,
+            32,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            40,
+            42,
+            33,
+            39
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2206896551724138,
+      "actualIdleHeight": 32,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "glowcap-crawler",
+      "file": "regions/deep-root/glowcap-crawler-depth.png",
+      "sha256": "650e862dfe4a2544ca48d4508e874a9e8a18aa3be4562814cb2fdd0a69df08df",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            32,
+            41,
+            48,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            33,
+            40,
+            46,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            33,
+            40,
+            46,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            33,
+            41,
+            47,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            33,
+            42,
+            46,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            34,
+            40,
+            45,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            34,
+            39,
+            45,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            33,
+            47,
+            46,
+            34
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2597402597402597,
+      "actualIdleHeight": 40,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "blind-stonebat",
+      "file": "regions/deep-root/blind-stonebat-depth.png",
+      "sha256": "7f630dd8f85db716095b461a1f72ff4f271015ef5afd899731588b1a77a761f4",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            34,
+            45,
+            45,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            34,
+            47,
+            44,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            34,
+            43,
+            45,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            30,
+            43,
+            52,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            34,
+            42,
+            45,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            33,
+            40,
+            46,
+            41
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            33,
+            45,
+            47,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            30,
+            40,
+            53,
+            41
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2535211267605634,
+      "actualIdleHeight": 36,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "veinworm",
+      "file": "regions/deep-root/veinworm-depth.png",
+      "sha256": "e97256e8fb6d7a6e69868ff84521016ab3eaa897b1239efc18a89408162efae9",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            34,
+            39,
+            45,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            35,
+            42,
+            43,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            33,
+            39,
+            47,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            33,
+            36,
+            46,
+            45
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            34,
+            32,
+            45,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            35,
+            33,
+            43,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            36,
+            32,
+            41,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            35,
+            27,
+            42,
+            54
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2916666666666667,
+      "actualIdleHeight": 42,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

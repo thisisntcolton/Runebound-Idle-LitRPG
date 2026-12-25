@@ -1,0 +1,308 @@
+{
+  "key": "environment",
+  "source": [
+    1448,
+    1086
+  ],
+  "alpha": 0.36670126064527947,
+  "sourceEdges": [],
+  "sourceFile": "regions/deep-root/environment-source.webp",
+  "sourceSha256": "05095e8c50c58ffae15101bbd8282215b331158b48850c28169b445723bd7830",
+  "outputs": [
+    {
+      "id": "cave-gravel",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        9,
+        112,
+        111
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "root-floor",
+      "index": 1,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        9,
+        112,
+        111
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "damp-rock",
+      "index": 2,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        9,
+        112,
+        111
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "root-arch",
+      "index": 3,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        29,
+        112,
+        91
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "jade-fungi",
+      "index": 4,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        10,
+        8,
+        109,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "deep-iron",
+      "index": 5,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        31,
+        112,
+        89
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "stalagmites",
+      "index": 6,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        16,
+        8,
+        96,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "root-shrine",
+      "index": 7,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        17,
+        112,
+        103
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "glow-crystal",
+      "index": 8,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        12,
+        112,
+        108
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "cave-pool",
+      "index": 9,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        33,
+        112,
+        87
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "mine-support",
+      "index": 10,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        25,
+        112,
+        95
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "fallen-root",
+      "index": 11,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        33,
+        112,
+        87
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    }
+  ],
+  "atlas": "regions/deep-root/environment-atlas.png",
+  "sha256": "8d2f8b8ec292aa306d43bf9829f0e9851f2415f30840831afeaa729200125ce1",
+  "cell": [
+    128,
+    128
+  ],
+  "grid": [
+    4,
+    3
+  ],
+  "groundTiles": [
+    {
+      "id": "cave-gravel",
+      "file": "regions/deep-root/ground-cave-gravel.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "4c12654b8e3ed364e0bf00db963a82eb79c0897da5a750fecaa23284916665de",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "root-floor",
+      "file": "regions/deep-root/ground-root-floor.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "d02381ce3a38b983ffe155592dfc57c4cac1742729c0f69f622267c927a4f56f",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "damp-rock",
+      "file": "regions/deep-root/ground-damp-rock.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "e68fcc8ab7a9b86bab0b7843ba12fe1c205481a942de68274831535e85660be0",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

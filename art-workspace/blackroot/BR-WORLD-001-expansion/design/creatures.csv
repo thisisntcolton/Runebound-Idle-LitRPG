@@ -1,0 +1,41 @@
+region_id,creature_id,display_name,height_px,attack,art_key
+drowned-ghor-basin,wilds.creature.reedstalker,Reedstalker,46,peck,regions/drowned-ghor-basin/reedstalker.png
+drowned-ghor-basin,wilds.creature.miremaw,Miremaw,40,bite,regions/drowned-ghor-basin/miremaw.png
+drowned-ghor-basin,wilds.creature.lantern-toad,Lantern Toad,36,tongue lash,regions/drowned-ghor-basin/lantern-toad.png
+drowned-ghor-basin,wilds.creature.peat-wight,Peat Wight,52,claw swipe,regions/drowned-ghor-basin/peat-wight.png
+amber-coast,wilds.creature.shellback-crab,Shellback Crab,32,pinch,regions/amber-coast/shellback-crab.png
+amber-coast,wilds.creature.dune-jackal,Dune Jackal,38,bite,regions/amber-coast/dune-jackal.png
+amber-coast,wilds.creature.reef-stalker,Reef Stalker,49,slash,regions/amber-coast/reef-stalker.png
+amber-coast,wilds.creature.wreck-gull,Wreck Gull,36,dive,regions/amber-coast/wreck-gull.png
+deep-root,wilds.creature.rootborer,Rootborer,32,snap,regions/deep-root/rootborer.png
+deep-root,wilds.creature.glowcap-crawler,Glowcap Crawler,40,spore puff,regions/deep-root/glowcap-crawler.png
+deep-root,wilds.creature.blind-stonebat,Blind Stonebat,36,swoop,regions/deep-root/blind-stonebat.png
+deep-root,wilds.creature.veinworm,Veinworm,42,coil strike,regions/deep-root/veinworm.png
+salt-flats,wilds.creature.saltstinger,Saltstinger,34,sting,regions/salt-flats/saltstinger.png
+salt-flats,wilds.creature.brine-skimmer,Brine Skimmer,34,thrust,regions/salt-flats/brine-skimmer.png
+salt-flats,wilds.creature.bleached-loper,Bleached Loper,52,charge,regions/salt-flats/bleached-loper.png
+salt-flats,wilds.creature.crustback,Crustback,40,slam,regions/salt-flats/crustback.png
+ashen-hold,wilds.creature.cinder-squire,Cinder Squire,48,sword sweep,regions/ashen-hold/cinder-squire.png
+ashen-hold,wilds.creature.ash-moth,Ash Moth,35,wing buffet,regions/ashen-hold/ash-moth.png
+ashen-hold,wilds.creature.basalt-hound,Basalt Hound,39,bite,regions/ashen-hold/basalt-hound.png
+ashen-hold,wilds.creature.relic-mimic,Relic Mimic,35,chomp,regions/ashen-hold/relic-mimic.png
+blood-fang,wilds.creature.fang-pit-hyena,Fang Pit Hyena,38,bite,regions/blood-fang/fang-pit-hyena.png
+blood-fang,wilds.creature.scarhide-bruiser,Scarhide Bruiser,53,maul,regions/blood-fang/scarhide-bruiser.png
+blood-fang,wilds.creature.ridge-ram,Ridge Ram,43,headbutt,regions/blood-fang/ridge-ram.png
+blood-fang,wilds.creature.clan-razorhawk,Clan Razorhawk,39,talon rake,regions/blood-fang/clan-razorhawk.png
+frost-fang,wilds.creature.snowshoe-hare,Snowshoe Hare,30,kick,regions/frost-fang/snowshoe-hare.png
+frost-fang,wilds.creature.frost-mane-lynx,Frost-Mane Lynx,40,pounce,regions/frost-fang/frost-mane-lynx.png
+frost-fang,wilds.creature.icehorn-yak,Icehorn Yak,52,horn thrust,regions/frost-fang/icehorn-yak.png
+frost-fang,wilds.creature.rime-wisp,Rime Wisp,36,frost burst,regions/frost-fang/rime-wisp.png
+spire-isles,wilds.creature.stormglass-gull,Stormglass Gull,38,wing slash,regions/spire-isles/stormglass-gull.png
+spire-isles,wilds.creature.spire-lizard,Spire Lizard,38,tail whip,regions/spire-isles/spire-lizard.png
+spire-isles,wilds.creature.tide-urchin,Tide Urchin,33,bristle,regions/spire-isles/tide-urchin.png
+spire-isles,wilds.creature.squall-sprite,Squall Sprite,42,gust,regions/spire-isles/squall-sprite.png
+obsidian-maw,wilds.creature.magma-skink,Magma Skink,36,bite,regions/obsidian-maw/magma-skink.png
+obsidian-maw,wilds.creature.sulfur-tick,Sulfur Tick,30,jab,regions/obsidian-maw/sulfur-tick.png
+obsidian-maw,wilds.creature.glassback-ram,Glassback Ram,48,charge,regions/obsidian-maw/glassback-ram.png
+obsidian-maw,wilds.creature.slag-forgekin,Slag Forgekin,54,slam,regions/obsidian-maw/slag-forgekin.png
+star-fall,wilds.creature.moon-antler,Moon Antler,52,antler jab,regions/star-fall/moon-antler.png
+star-fall,wilds.creature.starling-fox,Starling Fox,38,bite,regions/star-fall/starling-fox.png
+star-fall,wilds.creature.astral-mantis,Astral Mantis,52,scythe strike,regions/star-fall/astral-mantis.png
+star-fall,wilds.creature.meteor-tortoise,Meteor Tortoise,42,shell slam,regions/star-fall/meteor-tortoise.png

@@ -1,0 +1,425 @@
+{
+  "pack": "BR-WORLD-001",
+  "name": "The Connected Frontier",
+  "status": "art/design only, not integrated",
+  "baseline": "758721c1ef4dfd756c65817fe58a41a8139e2e98",
+  "regions": [
+    {
+      "id": "drowned-ghor-basin",
+      "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/drowned-ghor-basin/creatures-manifest.json",
+          "source": "regions/drowned-ghor-basin/creatures-source.webp",
+          "sourceEdges": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "depth",
+          "manifest": "regions/drowned-ghor-basin/depth-manifest.json",
+          "source": "regions/drowned-ghor-basin/depth-source.webp",
+          "sourceEdges": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "environment",
+          "manifest": "regions/drowned-ghor-basin/environment-manifest.json",
+          "source": "regions/drowned-ghor-basin/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/drowned-ghor-basin/environment-atlas.png",
+          "groundTiles": 3
+        }
+      ],
+      "design": {
+        "numericId": 11,
+        "name": "Drowned Ghor Basin",
+        "size": [
+          1200,
+          960
+        ]
+      },
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/drowned-ghor-basin/motion-preview.gif"
+    },
+    {
+      "id": "amber-coast",
+      "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/amber-coast/creatures-manifest.json",
+          "source": "regions/amber-coast/creatures-source.webp",
+          "sourceEdges": [
+            [
+              2,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "depth",
+          "manifest": "regions/amber-coast/depth-manifest.json",
+          "source": "regions/amber-coast/depth-source.webp",
+          "sourceEdges": [],
+          "outputs": 4
+        },
+        {
+          "key": "environment",
+          "manifest": "regions/amber-coast/environment-manifest.json",
+          "source": "regions/amber-coast/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/amber-coast/environment-atlas.png",
+          "groundTiles": 3
+        }
+      ],
+      "design": {
+        "numericId": 12,
+        "name": "Amber Coast",
+        "size": [
+          1440,
+          960
+        ]
+      },
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/amber-coast/motion-preview.gif"
+    },
+    {
+      "id": "deep-root",
+      "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/deep-root/creatures-manifest.json",
+          "source": "regions/deep-root/creatures-source.webp",
+          "sourceEdges": [
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "outputs": 4
+        },
+        {
+          "key": "depth",
+          "manifest": "regions/deep-root/depth-manifest.json",
+          "source": "regions/deep-root/depth-source.webp",
+          "sourceEdges": [],
+          "outputs": 4
+        },
+        {
+          "key": "environment",
+          "manifest": "regions/deep-root/environment-manifest.json",
+          "source": "regions/deep-root/environment-source.webp",
+          "sourceEdges": [],
+          "outputs": 12,
+          "atlas": "regions/deep-root/environment-atlas.png",
+          "groundTiles": 3
+        }
+      ],
+      "design": {
+        "numericId": 13,
+        "name": "Deep-Root Caverns",
+        "size": [
+          1200,
+          960
+        ]
+      },
+      "status": "side sprites + modular kit available",
+      "motionPreview": "regions/deep-root/motion-preview.gif"
+    },
+    {
+      "id": "salt-flats",
+      "art": [
+        {
+          "key": "creatures",
+          "manifest": "regions/salt-flats/creatures-manifest.json",
+          "source": "regions/salt-flats/creatures-source.webp",
+          "sourceEdges": [
+            [
+              1,
+              5
+            ]
+          ],
+          "outputs": 4
+        }
+      ],
+      "design": {
+        "numericId": 14,
+        "name": "Sunken Salt-Flats",
+        "size": [
+          1440,
+          1024
+        ]
+      },
+      "status": "partial art",
+      "motionPreview": "regions/salt-flats/motion-preview.gif"
+    },
+    {
+      "id": "ashen-hold",
+      "status": "art pending"
+    },
+    {
+      "id": "blood-fang",
+      "status": "art pending"
+    },
+    {
+      "id": "frost-fang",
+      "status": "art pending"
+    },
+    {
+      "id": "spire-isles",
+      "status": "art pending"
+    },
+    {
+      "id": "obsidian-maw",
+      "status": "art pending"
+    },
+    {
+      "id": "star-fall",
+      "status": "art pending"
+    }
+  ],
+  "shared": [
+    {
+      "key": "environment",
+      "manifest": "shared/environment-manifest.json",
+      "source": "shared/environment-source.webp",
+      "sourceEdges": [
+        [
+          2,
+          1
+        ]
+      ],
+      "outputs": 12,
+      "atlas": "shared/environment-atlas.png",
+      "groundTiles": 0
+    },
+    {
+      "key": "roads",
+      "manifest": "shared/roads-manifest.json",
+      "source": "shared/roads-source.webp",
+      "sourceEdges": [],
+      "outputs": 16,
+      "atlas": "shared/roads-atlas.png",
+      "autojoin": "shared/road-autojoin.png"
+    }
+  ],
+  "counts": {
+    "regionsPlanned": 10,
+    "creaturesPlanned": 40,
+    "speciesWithSide": 16,
+    "speciesWithDepth": 12,
+    "environmentKits": 3,
+    "regionalAssets": 36,
+    "groundTiles": 9,
+    "roadAutojoinTiles": 14,
+    "cityProps": 12,
+    "sidePoseCells": 256,
+    "depthPoseCells": 96
+  },
+  "issues": [
+    {
+      "region": "drowned-ghor-basin",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "drowned-ghor-basin",
+      "key": "depth",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "region": "amber-coast",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "deep-root",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "salt-flats",
+      "key": "creatures",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    {
+      "region": "shared",
+      "key": "environment",
+      "notes": "Source alpha met a segmentation boundary; verify anatomy/edge in movement before shipping",
+      "cells": [
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ],
+  "clips": {
+    "side": {
+      "idle": {
+        "indices": [
+          0
+        ],
+        "durationMs": [
+          650
+        ],
+        "loop": true
+      },
+      "walk": {
+        "indices": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "durationMs": [
+          120,
+          110,
+          120,
+          110
+        ],
+        "loop": true,
+        "distanceSync": true
+      },
+      "attack": {
+        "indices": [
+          4,
+          5,
+          0
+        ],
+        "durationMs": [
+          170,
+          100,
+          220
+        ],
+        "loop": false,
+        "contactFrame": 1
+      },
+      "hurt": {
+        "indices": [
+          6,
+          0
+        ],
+        "durationMs": [
+          120,
+          120
+        ],
+        "loop": false
+      },
+      "defeat": {
+        "indices": [
+          7
+        ],
+        "durationMs": [
+          400
+        ],
+        "loop": false,
+        "hold": true
+      }
+    },
+    "depth": {
+      "south": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          1,
+          2,
+          1
+        ],
+        "attack": [
+          0,
+          3,
+          0
+        ]
+      },
+      "north": {
+        "idle": [
+          4
+        ],
+        "walk": [
+          5,
+          6,
+          5
+        ],
+        "attack": [
+          4,
+          7,
+          4
+        ]
+      },
+      "limitations": "north/south have 2 walk contact poses and 1 authored attack contact; use last side hit/defeat or engine visual fallback — no independent front/back hurt and defeat."
+    }
+  },
+  "completion": {
+    "allTenRegionalKits": false,
+    "allFortyEastWest": false,
+    "allFortyDepth": false
+  }
+}

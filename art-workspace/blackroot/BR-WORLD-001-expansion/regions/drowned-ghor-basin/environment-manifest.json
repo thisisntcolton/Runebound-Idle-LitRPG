@@ -1,0 +1,308 @@
+{
+  "key": "environment",
+  "source": [
+    1448,
+    1086
+  ],
+  "alpha": 0.3575033322141164,
+  "sourceEdges": [],
+  "sourceFile": "regions/drowned-ghor-basin/environment-source.webp",
+  "sourceSha256": "b1535b22b5d437cc8c4b3c4ca5af26df4db024590e0a2824abbc6d5e27e7584d",
+  "outputs": [
+    {
+      "id": "peat-moss",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "shallow-water",
+      "index": 1,
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "muddy-path",
+      "index": 2,
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        10,
+        112,
+        110
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "reeds",
+      "index": 3,
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "contentRect": [
+        11,
+        8,
+        107,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "cypress",
+      "index": 4,
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        12,
+        8,
+        105,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "drowned-idol",
+      "index": 5,
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        27,
+        112,
+        93
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "plank-footbridge",
+      "index": 6,
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        32,
+        112,
+        88
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "fungi",
+      "index": 7,
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        8,
+        112,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "bog-iron",
+      "index": 8,
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        29,
+        112,
+        91
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "submerged-log",
+      "index": 9,
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        31,
+        112,
+        89
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "lily-pads",
+      "index": 10,
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        8,
+        41,
+        112,
+        79
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    },
+    {
+      "id": "swamp-lantern",
+      "index": 11,
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "contentRect": [
+        23,
+        8,
+        82,
+        112
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "sourceEdge": false
+    }
+  ],
+  "atlas": "regions/drowned-ghor-basin/environment-atlas.png",
+  "sha256": "03dcf041afd15008de539ec9cb5f9496f88e94bdcecfcff327c1c7910ede8af9",
+  "cell": [
+    128,
+    128
+  ],
+  "grid": [
+    4,
+    3
+  ],
+  "groundTiles": [
+    {
+      "id": "peat-moss",
+      "file": "regions/drowned-ghor-basin/ground-peat-moss.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "e7b8fb3df10865fb25e2b3bc129ace257ebc8b4cadefc5d95f654949e1e3489e",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "shallow-water",
+      "file": "regions/drowned-ghor-basin/ground-shallow-water.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "3501e38783f76203b90d9f398d39b352e22a261a9f80447714c2af436e1b3707",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    },
+    {
+      "id": "muddy-path",
+      "file": "regions/drowned-ghor-basin/ground-muddy-path.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c41960b923bfd3825d44424a2f4158a3ee2e31d34b1ea33c5ae1c8d43fc74220",
+      "seams": "opposite edge pixels equal by mirrored sample; repeating motifs may be noticeable"
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

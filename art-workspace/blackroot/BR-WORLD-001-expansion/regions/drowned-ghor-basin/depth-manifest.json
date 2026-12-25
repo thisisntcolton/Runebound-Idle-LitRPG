@@ -1,0 +1,491 @@
+{
+  "key": "depth",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.36232045238182997,
+  "sourceEdges": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "sourceFile": "regions/drowned-ghor-basin/depth-source.webp",
+  "sourceSha256": "5920550c190c45c80d431eedc62d6c9171f00879bdef26b610bafe4c7c342a34",
+  "outputs": [
+    {
+      "id": "reedstalker",
+      "file": "regions/drowned-ghor-basin/reedstalker-depth.png",
+      "sha256": "d899729de82ea8e716b2e53f2ebe6afbee5f867cb3adf02cd34f58dd83d9debd",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            40,
+            35,
+            33,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            40,
+            36,
+            32,
+            45
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            39,
+            35,
+            35,
+            46
+          ],
+          "edge": true
+        },
+        {
+          "index": 3,
+          "bounds": [
+            39,
+            32,
+            35,
+            49
+          ],
+          "edge": true
+        },
+        {
+          "index": 4,
+          "bounds": [
+            39,
+            36,
+            35,
+            45
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            38,
+            34,
+            37,
+            47
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            39,
+            33,
+            35,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            37,
+            31,
+            38,
+            50
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.24083769633507854,
+      "actualIdleHeight": 46,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "miremaw",
+      "file": "regions/drowned-ghor-basin/miremaw-depth.png",
+      "sha256": "2d160c75e2d467de731d8d33b1a205a993b7fdf7b4a067889befa4602a05ae55",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            32,
+            41,
+            49,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            34,
+            37,
+            45,
+            44
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            33,
+            36,
+            47,
+            45
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            32,
+            39,
+            48,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            32,
+            42,
+            48,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            35,
+            37,
+            43,
+            44
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            34,
+            39,
+            44,
+            42
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            32,
+            43,
+            49,
+            38
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2684563758389262,
+      "actualIdleHeight": 40,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "lantern-toad",
+      "file": "regions/drowned-ghor-basin/lantern-toad-depth.png",
+      "sha256": "5f96c8499c30db1bb36c665c72e473dd7b3608cef7bbb209e05cbc5deb655956",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            37,
+            45,
+            39,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            38,
+            45,
+            36,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            38,
+            44,
+            36,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            38,
+            45,
+            37,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            37,
+            47,
+            39,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            38,
+            45,
+            36,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            38,
+            46,
+            36,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            36,
+            50,
+            40,
+            31
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2155688622754491,
+      "actualIdleHeight": 36,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    },
+    {
+      "id": "peat-wight",
+      "file": "regions/drowned-ghor-basin/peat-wight-depth.png",
+      "sha256": "e273db531a8b8ce6cabbadbdd594b8bdd978d4d34754829744a4018da7a30fae",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "mixed north/south"
+      ],
+      "cols": [
+        "south-idle",
+        "south-walk-a",
+        "south-walk-b",
+        "south-attack",
+        "north-idle",
+        "north-walk-a",
+        "north-walk-b",
+        "north-attack"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            38,
+            29,
+            36,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            38,
+            30,
+            36,
+            51
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            37,
+            29,
+            39,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            34,
+            31,
+            44,
+            50
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            38,
+            29,
+            36,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            39,
+            29,
+            35,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            38,
+            29,
+            37,
+            52
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            33,
+            28,
+            46,
+            53
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2653061224489796,
+      "actualIdleHeight": 52,
+      "validation": {
+        "nonemptyCells": 8,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 8
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

@@ -1,0 +1,491 @@
+{
+  "key": "creatures",
+  "source": [
+    1774,
+    887
+  ],
+  "alpha": 0.29627374744048124,
+  "sourceEdges": [
+    [
+      2,
+      5
+    ]
+  ],
+  "sourceFile": "regions/amber-coast/creatures-source.webp",
+  "sourceSha256": "caefd18b41bc5b5f6b27d220b444e35fc4d876d60762223fc4161f41f2caad87",
+  "outputs": [
+    {
+      "id": "shellback-crab",
+      "file": "regions/amber-coast/shellback-crab.png",
+      "sha256": "1a89f7b4b2245504e29273951796d127b4513413610e5c5800f79000c0ef83b1",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            36,
+            49,
+            41,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            36,
+            51,
+            41,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            35,
+            51,
+            42,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            36,
+            51,
+            40,
+            30
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            36,
+            49,
+            40,
+            32
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            34,
+            53,
+            45,
+            28
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            35,
+            53,
+            42,
+            28
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            35,
+            57,
+            43,
+            24
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.21621621621621623,
+      "actualIdleHeight": 32,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "dune-jackal",
+      "file": "regions/amber-coast/dune-jackal.png",
+      "sha256": "8d79bedef183b6db5b68bc9b54ae3573ff89f699793669129ec05185ae6e95c6",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            34,
+            43,
+            44,
+            38
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            33,
+            44,
+            47,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            33,
+            45,
+            47,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            34,
+            47,
+            44,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            35,
+            47,
+            43,
+            34
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            31,
+            50,
+            50,
+            31
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            35,
+            44,
+            42,
+            37
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            33,
+            61,
+            46,
+            20
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.23170731707317074,
+      "actualIdleHeight": 38,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "reef-stalker",
+      "file": "regions/amber-coast/reef-stalker.png",
+      "sha256": "9fb2ed063618809762ceee0e68cc870cf8fb067e2d3b5a3d1a31a40e4650345a",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            35,
+            32,
+            42,
+            49
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            36,
+            33,
+            41,
+            48
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            35,
+            31,
+            42,
+            50
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            36,
+            35,
+            40,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            35,
+            31,
+            42,
+            50
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            28,
+            35,
+            57,
+            46
+          ],
+          "edge": true
+        },
+        {
+          "index": 6,
+          "bounds": [
+            37,
+            35,
+            39,
+            46
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            29,
+            53,
+            54,
+            28
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.2552083333333333,
+      "actualIdleHeight": 49,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    },
+    {
+      "id": "wreck-gull",
+      "file": "regions/amber-coast/wreck-gull.png",
+      "sha256": "be4bc571b4f207227adc52bc20e17d35c3f74faa48e746c12e658b5fb2a142dd",
+      "cell": [
+        112,
+        88
+      ],
+      "pivot": [
+        56,
+        80
+      ],
+      "rows": [
+        "east",
+        "west (mirrored)"
+      ],
+      "cols": [
+        "idle",
+        "walk-contact-a",
+        "walk-pass",
+        "walk-contact-b",
+        "attack-windup",
+        "attack-contact",
+        "hurt",
+        "defeat"
+      ],
+      "poses": [
+        {
+          "index": 0,
+          "bounds": [
+            35,
+            45,
+            43,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 1,
+          "bounds": [
+            35,
+            46,
+            43,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 2,
+          "bounds": [
+            35,
+            46,
+            42,
+            35
+          ],
+          "edge": false
+        },
+        {
+          "index": 3,
+          "bounds": [
+            34,
+            48,
+            44,
+            33
+          ],
+          "edge": false
+        },
+        {
+          "index": 4,
+          "bounds": [
+            35,
+            42,
+            42,
+            39
+          ],
+          "edge": false
+        },
+        {
+          "index": 5,
+          "bounds": [
+            33,
+            41,
+            47,
+            40
+          ],
+          "edge": false
+        },
+        {
+          "index": 6,
+          "bounds": [
+            33,
+            45,
+            46,
+            36
+          ],
+          "edge": false
+        },
+        {
+          "index": 7,
+          "bounds": [
+            32,
+            60,
+            49,
+            21
+          ],
+          "edge": false
+        }
+      ],
+      "distinctFrames": 8,
+      "scale": 0.22784810126582278,
+      "actualIdleHeight": 36,
+      "validation": {
+        "nonemptyCells": 16,
+        "minTransparentMargin": 7,
+        "binaryAlpha": true,
+        "distinctRawCells": 16
+      }
+    }
+  ],
+  "sourceNote": "Compressed preview of the generated art source; runtime PNG is the binary-alpha sheet. Full-resolution original retained at generation location."
+}

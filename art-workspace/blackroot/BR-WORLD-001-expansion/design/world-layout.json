@@ -1,0 +1,2683 @@
+{
+  "status": "art/design proposal; not game registry",
+  "baselineMain": "758721c1ef4dfd756c65817fe58a41a8139e2e98",
+  "units": "world pixels",
+  "chunkSize": 256,
+  "roadWidths": {
+    "arterial": 64,
+    "trail": 30,
+    "footpath": 18
+  },
+  "legacy": [
+    {
+      "id": "ashen-peaks",
+      "numericId": 0,
+      "grid": [
+        0,
+        0
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "deep-ironwood",
+      "numericId": 1,
+      "grid": [
+        1,
+        0
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "goblin-territory",
+      "numericId": 2,
+      "grid": [
+        2,
+        0
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "hunters-glade",
+      "numericId": 3,
+      "grid": [
+        0,
+        1
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "blackroot",
+      "numericId": 4,
+      "grid": [
+        1,
+        1
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "riverbend",
+      "numericId": 5,
+      "grid": [
+        2,
+        1
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "abandoned-mine",
+      "numericId": 6,
+      "grid": [
+        0,
+        2
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "outer-woods",
+      "numericId": 7,
+      "grid": [
+        1,
+        2
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "bandit-camp",
+      "numericId": 8,
+      "grid": [
+        2,
+        2
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "riverhaven",
+      "numericId": 9,
+      "grid": [
+        3,
+        1
+      ],
+      "status": "existing; preserve identifiers"
+    },
+    {
+      "id": "whispering-bog",
+      "numericId": 10,
+      "grid": [
+        3,
+        2
+      ],
+      "status": "existing; preserve identifiers"
+    }
+  ],
+  "newRegions": [
+    {
+      "id": "drowned-ghor-basin",
+      "name": "Drowned Ghor Basin",
+      "source": "whispering-bog",
+      "width": 1200,
+      "height": 960,
+      "numericId": 11,
+      "palette": "moss, peat, teal shallows, amber reeds",
+      "landmark": "Sunken Idol of Ghor",
+      "resources": [
+        "bog iron",
+        "medicinal reeds",
+        "tide fungi"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.reedstalker",
+          "assetId": "reedstalker",
+          "name": "Reedstalker",
+          "height": 46,
+          "attack": "peck"
+        },
+        {
+          "id": "wilds.creature.miremaw",
+          "assetId": "miremaw",
+          "name": "Miremaw",
+          "height": 40,
+          "attack": "bite"
+        },
+        {
+          "id": "wilds.creature.lantern-toad",
+          "assetId": "lantern-toad",
+          "name": "Lantern Toad",
+          "height": 36,
+          "attack": "tongue lash"
+        },
+        {
+          "id": "wilds.creature.peat-wight",
+          "assetId": "peat-wight",
+          "name": "Peat Wight",
+          "height": 52,
+          "attack": "claw swipe"
+        }
+      ],
+      "assets": [
+        "peat-moss",
+        "shallow-water",
+        "muddy-path",
+        "reeds",
+        "cypress",
+        "drowned-idol",
+        "plank-footbridge",
+        "fungi",
+        "bog-iron",
+        "submerged-log",
+        "lily-pads",
+        "swamp-lantern"
+      ],
+      "worldSpace": "surface",
+      "grid": [
+        3,
+        3
+      ],
+      "entrances": [
+        {
+          "side": "north",
+          "x": 620,
+          "y": 60,
+          "width": 64
+        },
+        {
+          "side": "east",
+          "x": 1140,
+          "y": 720,
+          "width": 64
+        }
+      ],
+      "purpose": "Raised causeway, wetland fishing, medicinal foraging. The idol rises from a central basin; reeds conceal optional shoreline loops.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1200,
+          "height": 960
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              620,
+              60
+            ],
+            [
+              540,
+              245
+            ],
+            [
+              675,
+              420
+            ],
+            [
+              900,
+              540
+            ],
+            [
+              1140,
+              720
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Sunken Idol of Ghor",
+          "position": [
+            675,
+            420
+          ],
+          "asset": "drowned-idol",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            564,
+            787
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.reedstalker",
+            "x": 240,
+            "y": 295,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.miremaw",
+            "x": 850,
+            "y": 280,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.lantern-toad",
+            "x": 350,
+            "y": 760,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.peat-wight",
+            "x": 900,
+            "y": 820,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 80,
+            "y": 110,
+            "width": 300,
+            "height": 125,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 720,
+            "y": 220,
+            "width": 300,
+            "height": 105,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 120,
+            "y": 500,
+            "width": 450,
+            "height": 150,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                540,
+                245
+              ],
+              [
+                240,
+                295
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                675,
+                420
+              ],
+              [
+                850,
+                280
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                900,
+                540
+              ],
+              [
+                350,
+                760
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                1140,
+                720
+              ],
+              [
+                900,
+                820
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "amber-coast",
+      "name": "Amber Coast",
+      "source": "amber-coast",
+      "width": 1440,
+      "height": 960,
+      "numericId": 12,
+      "palette": "ochre sand, sea-green surf, rusted wrecks, golden grass",
+      "landmark": "Shipwreck Cove",
+      "resources": [
+        "amber",
+        "sea herbs",
+        "saltwater fish"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.shellback-crab",
+          "assetId": "shellback-crab",
+          "name": "Shellback Crab",
+          "height": 32,
+          "attack": "pinch"
+        },
+        {
+          "id": "wilds.creature.dune-jackal",
+          "assetId": "dune-jackal",
+          "name": "Dune Jackal",
+          "height": 38,
+          "attack": "bite"
+        },
+        {
+          "id": "wilds.creature.reef-stalker",
+          "assetId": "reef-stalker",
+          "name": "Reef Stalker",
+          "height": 49,
+          "attack": "slash"
+        },
+        {
+          "id": "wilds.creature.wreck-gull",
+          "assetId": "wreck-gull",
+          "name": "Wreck Gull",
+          "height": 36,
+          "attack": "dive"
+        }
+      ],
+      "assets": [
+        "dune-sand",
+        "wet-sand",
+        "coastal-grass",
+        "coastal-pine",
+        "amber-deposit",
+        "shipwreck-bow",
+        "driftwood",
+        "tidepool-rocks",
+        "sea-grass",
+        "shells",
+        "pier-end",
+        "waymarker"
+      ],
+      "worldSpace": "surface",
+      "grid": [
+        4,
+        1
+      ],
+      "entrances": [
+        {
+          "side": "west",
+          "x": 60,
+          "y": 520,
+          "width": 64
+        },
+        {
+          "side": "south",
+          "x": 780,
+          "y": 900,
+          "width": 64
+        },
+        {
+          "side": "east",
+          "x": 1380,
+          "y": 540,
+          "width": 64
+        }
+      ],
+      "purpose": "Dune trail from Riverhaven, shipwreck at southeast, fishing and amber extraction; a beach path reaches ferry docks.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1440,
+          "height": 960
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              60,
+              520
+            ],
+            [
+              410,
+              460
+            ],
+            [
+              645,
+              560
+            ],
+            [
+              780,
+              900
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Shipwreck Cove",
+          "position": [
+            645,
+            560
+          ],
+          "asset": "shipwreck-bow",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            677,
+            787
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.shellback-crab",
+            "x": 260,
+            "y": 260,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.dune-jackal",
+            "x": 550,
+            "y": 710,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.reef-stalker",
+            "x": 1110,
+            "y": 710,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.wreck-gull",
+            "x": 1180,
+            "y": 250,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 1220,
+            "y": 90,
+            "width": 190,
+            "height": 340,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 1020,
+            "y": 720,
+            "width": 360,
+            "height": 160,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                410,
+                460
+              ],
+              [
+                260,
+                260
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                645,
+                560
+              ],
+              [
+                550,
+                710
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                780,
+                900
+              ],
+              [
+                1110,
+                710
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                780,
+                900
+              ],
+              [
+                1180,
+                250
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "deep-root",
+      "name": "Deep-Root Caverns",
+      "source": "deep-root",
+      "width": 1200,
+      "height": 960,
+      "numericId": 13,
+      "palette": "umber caves, tangled roots, jade fungi",
+      "landmark": "Root-Warden Chamber",
+      "resources": [
+        "deep iron",
+        "cave fish",
+        "medicinal fungi"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.rootborer",
+          "assetId": "rootborer",
+          "name": "Rootborer",
+          "height": 32,
+          "attack": "snap"
+        },
+        {
+          "id": "wilds.creature.glowcap-crawler",
+          "assetId": "glowcap-crawler",
+          "name": "Glowcap Crawler",
+          "height": 40,
+          "attack": "spore puff"
+        },
+        {
+          "id": "wilds.creature.blind-stonebat",
+          "assetId": "blind-stonebat",
+          "name": "Blind Stonebat",
+          "height": 36,
+          "attack": "swoop"
+        },
+        {
+          "id": "wilds.creature.veinworm",
+          "assetId": "veinworm",
+          "name": "Veinworm",
+          "height": 42,
+          "attack": "coil strike"
+        }
+      ],
+      "assets": [
+        "cave-gravel",
+        "root-floor",
+        "damp-rock",
+        "root-arch",
+        "jade-fungi",
+        "deep-iron",
+        "stalagmites",
+        "root-shrine",
+        "glow-crystal",
+        "cave-pool",
+        "mine-support",
+        "fallen-root"
+      ],
+      "worldSpace": "underworld",
+      "grid": [
+        0,
+        0
+      ],
+      "entrances": [
+        {
+          "side": "west",
+          "x": 60,
+          "y": 520,
+          "width": 64
+        },
+        {
+          "side": "north",
+          "x": 650,
+          "y": 60,
+          "width": 64
+        }
+      ],
+      "purpose": "Subsurface exploration. Root arches form readable chambers, mine shortcut and a refuge by underground pool.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1200,
+          "height": 960
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              60,
+              520
+            ],
+            [
+              260,
+              620
+            ],
+            [
+              540,
+              610
+            ],
+            [
+              690,
+              450
+            ],
+            [
+              650,
+              60
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Root-Warden Chamber",
+          "position": [
+            540,
+            610
+          ],
+          "asset": "deep-iron",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            564,
+            787
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.rootborer",
+            "x": 260,
+            "y": 210,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.glowcap-crawler",
+            "x": 410,
+            "y": 780,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.blind-stonebat",
+            "x": 910,
+            "y": 260,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.veinworm",
+            "x": 940,
+            "y": 720,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 140,
+            "y": 140,
+            "width": 160,
+            "height": 120,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 420,
+            "y": 280,
+            "width": 190,
+            "height": 190,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 840,
+            "y": 550,
+            "width": 190,
+            "height": 130,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                260,
+                620
+              ],
+              [
+                260,
+                210
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                540,
+                610
+              ],
+              [
+                410,
+                780
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                690,
+                450
+              ],
+              [
+                910,
+                260
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                650,
+                60
+              ],
+              [
+                940,
+                720
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "salt-flats",
+      "name": "Sunken Salt-Flats",
+      "source": "salt-flats",
+      "width": 1440,
+      "height": 1024,
+      "numericId": 14,
+      "palette": "ivory cracked salt, dusty ochre, rose brine",
+      "landmark": "Leviathan Bones",
+      "resources": [
+        "salt",
+        "sulfur",
+        "mineral fragments"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.saltstinger",
+          "assetId": "saltstinger",
+          "name": "Saltstinger",
+          "height": 34,
+          "attack": "sting"
+        },
+        {
+          "id": "wilds.creature.brine-skimmer",
+          "assetId": "brine-skimmer",
+          "name": "Brine Skimmer",
+          "height": 34,
+          "attack": "thrust"
+        },
+        {
+          "id": "wilds.creature.bleached-loper",
+          "assetId": "bleached-loper",
+          "name": "Bleached Loper",
+          "height": 52,
+          "attack": "charge"
+        },
+        {
+          "id": "wilds.creature.crustback",
+          "assetId": "crustback",
+          "name": "Crustback",
+          "height": 40,
+          "attack": "slam"
+        }
+      ],
+      "assets": [
+        "salt-crust",
+        "dusty-sand",
+        "mineral-crust",
+        "bleached-ribs",
+        "salt-crystal",
+        "stone-cairn",
+        "sulfur-vent",
+        "dry-bush",
+        "abandoned-cart",
+        "salt-rock",
+        "mud-fissure",
+        "shade-canopy"
+      ],
+      "worldSpace": "surface",
+      "grid": [
+        4,
+        3
+      ],
+      "entrances": [
+        {
+          "side": "west",
+          "x": 60,
+          "y": 720,
+          "width": 64
+        },
+        {
+          "side": "north",
+          "x": 780,
+          "y": 60,
+          "width": 64
+        }
+      ],
+      "purpose": "Open salt trail, brine basins and colossal bleached ribs. Wide visibility and intentional emptiness.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1440,
+          "height": 1024
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              60,
+              720
+            ],
+            [
+              410,
+              595
+            ],
+            [
+              690,
+              480
+            ],
+            [
+              810,
+              300
+            ],
+            [
+              780,
+              60
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Leviathan Bones",
+          "position": [
+            690,
+            480
+          ],
+          "asset": "stone-cairn",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            677,
+            840
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.saltstinger",
+            "x": 280,
+            "y": 240,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.brine-skimmer",
+            "x": 1010,
+            "y": 310,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.bleached-loper",
+            "x": 330,
+            "y": 850,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.crustback",
+            "x": 1120,
+            "y": 820,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 180,
+            "y": 355,
+            "width": 265,
+            "height": 150,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 860,
+            "y": 495,
+            "width": 330,
+            "height": 220,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                410,
+                595
+              ],
+              [
+                280,
+                240
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                690,
+                480
+              ],
+              [
+                1010,
+                310
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                810,
+                300
+              ],
+              [
+                330,
+                850
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                780,
+                60
+              ],
+              [
+                1120,
+                820
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ashen-hold",
+      "name": "Ashen-Hold Ruins",
+      "source": "ashen-hold",
+      "width": 1280,
+      "height": 960,
+      "numericId": 15,
+      "palette": "black basalt, charcoal paving, ochre ruins, embers",
+      "landmark": "Basalt Citadel",
+      "resources": [
+        "relics",
+        "runestones",
+        "ashwood"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.cinder-squire",
+          "assetId": "cinder-squire",
+          "name": "Cinder Squire",
+          "height": 48,
+          "attack": "sword sweep"
+        },
+        {
+          "id": "wilds.creature.ash-moth",
+          "assetId": "ash-moth",
+          "name": "Ash Moth",
+          "height": 35,
+          "attack": "wing buffet"
+        },
+        {
+          "id": "wilds.creature.basalt-hound",
+          "assetId": "basalt-hound",
+          "name": "Basalt Hound",
+          "height": 39,
+          "attack": "bite"
+        },
+        {
+          "id": "wilds.creature.relic-mimic",
+          "assetId": "relic-mimic",
+          "name": "Relic Mimic",
+          "height": 35,
+          "attack": "chomp"
+        }
+      ],
+      "assets": [
+        "basalt-paving",
+        "ash-floor",
+        "dark-gravel",
+        "broken-pillar",
+        "ruined-arch",
+        "fallen-wall",
+        "rune-slab",
+        "ember-brazier",
+        "rubble",
+        "ancestral-statue",
+        "dead-thorn",
+        "stone-stair"
+      ],
+      "worldSpace": "surface",
+      "grid": [
+        -1,
+        0
+      ],
+      "entrances": [
+        {
+          "side": "east",
+          "x": 1220,
+          "y": 520,
+          "width": 64
+        },
+        {
+          "side": "west",
+          "x": 60,
+          "y": 520,
+          "width": 64
+        },
+        {
+          "side": "north",
+          "x": 620,
+          "y": 60,
+          "width": 64
+        }
+      ],
+      "purpose": "Ruined fortress road, broken courts and relic hunt. Basalt citadel landmark with open central plaza.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1280,
+          "height": 960
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              1220,
+              520
+            ],
+            [
+              930,
+              540
+            ],
+            [
+              670,
+              500
+            ],
+            [
+              340,
+              520
+            ],
+            [
+              60,
+              520
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Basalt Citadel",
+          "position": [
+            670,
+            500
+          ],
+          "asset": "fallen-wall",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            602,
+            787
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.cinder-squire",
+            "x": 280,
+            "y": 250,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.ash-moth",
+            "x": 880,
+            "y": 230,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.basalt-hound",
+            "x": 350,
+            "y": 765,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.relic-mimic",
+            "x": 1020,
+            "y": 755,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 400,
+            "y": 165,
+            "width": 200,
+            "height": 190,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 800,
+            "y": 610,
+            "width": 200,
+            "height": 120,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                930,
+                540
+              ],
+              [
+                280,
+                250
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                670,
+                500
+              ],
+              [
+                880,
+                230
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                340,
+                520
+              ],
+              [
+                350,
+                765
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                60,
+                520
+              ],
+              [
+                1020,
+                755
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blood-fang",
+      "name": "Blood-Fang Bastion",
+      "source": "blood-fang",
+      "width": 1280,
+      "height": 960,
+      "numericId": 16,
+      "palette": "russet scrub, timber palisade, red clan cloth",
+      "landmark": "Clan Arena",
+      "resources": [
+        "war-steel",
+        "clan contracts",
+        "hides"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.fang-pit-hyena",
+          "assetId": "fang-pit-hyena",
+          "name": "Fang Pit Hyena",
+          "height": 38,
+          "attack": "bite"
+        },
+        {
+          "id": "wilds.creature.scarhide-bruiser",
+          "assetId": "scarhide-bruiser",
+          "name": "Scarhide Bruiser",
+          "height": 53,
+          "attack": "maul"
+        },
+        {
+          "id": "wilds.creature.ridge-ram",
+          "assetId": "ridge-ram",
+          "name": "Ridge Ram",
+          "height": 43,
+          "attack": "headbutt"
+        },
+        {
+          "id": "wilds.creature.clan-razorhawk",
+          "assetId": "clan-razorhawk",
+          "name": "Clan Razorhawk",
+          "height": 39,
+          "attack": "talon rake"
+        }
+      ],
+      "assets": [
+        "trampled-earth",
+        "red-rock",
+        "dry-grass",
+        "palisade",
+        "clan-banner",
+        "watch-platform",
+        "training-marker",
+        "weapon-rack",
+        "war-drum",
+        "prickle-shrub",
+        "supply-crate",
+        "iron-gate"
+      ],
+      "worldSpace": "surface",
+      "grid": [
+        -2,
+        0
+      ],
+      "entrances": [
+        {
+          "side": "east",
+          "x": 1220,
+          "y": 520,
+          "width": 64
+        },
+        {
+          "side": "north",
+          "x": 600,
+          "y": 60,
+          "width": 64
+        }
+      ],
+      "purpose": "Diplomatic highland outpost. Neutral trade and training inside; creature encounters only in outskirts and marked arena.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1280,
+          "height": 960
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              1220,
+              520
+            ],
+            [
+              945,
+              510
+            ],
+            [
+              680,
+              470
+            ],
+            [
+              600,
+              180
+            ],
+            [
+              600,
+              60
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Clan Arena",
+          "position": [
+            680,
+            470
+          ],
+          "asset": "watch-platform",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            602,
+            787
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.fang-pit-hyena",
+            "x": 340,
+            "y": 230,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.scarhide-bruiser",
+            "x": 865,
+            "y": 295,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.ridge-ram",
+            "x": 365,
+            "y": 740,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.clan-razorhawk",
+            "x": 985,
+            "y": 755,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 120,
+            "y": 95,
+            "width": 170,
+            "height": 230,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 700,
+            "y": 680,
+            "width": 200,
+            "height": 185,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                945,
+                510
+              ],
+              [
+                340,
+                230
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                680,
+                470
+              ],
+              [
+                865,
+                295
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                600,
+                180
+              ],
+              [
+                365,
+                740
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                600,
+                60
+              ],
+              [
+                985,
+                755
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "frost-fang",
+      "name": "Frost-Fang Tundra",
+      "source": "frost-fang",
+      "width": 1440,
+      "height": 1024,
+      "numericId": 17,
+      "palette": "icy blue white, evergreen, lilac shadows",
+      "landmark": "Aurora Pass",
+      "resources": [
+        "frost herbs",
+        "hides",
+        "ice crystals"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.snowshoe-hare",
+          "assetId": "snowshoe-hare",
+          "name": "Snowshoe Hare",
+          "height": 30,
+          "attack": "kick"
+        },
+        {
+          "id": "wilds.creature.frost-mane-lynx",
+          "assetId": "frost-mane-lynx",
+          "name": "Frost-Mane Lynx",
+          "height": 40,
+          "attack": "pounce"
+        },
+        {
+          "id": "wilds.creature.icehorn-yak",
+          "assetId": "icehorn-yak",
+          "name": "Icehorn Yak",
+          "height": 52,
+          "attack": "horn thrust"
+        },
+        {
+          "id": "wilds.creature.rime-wisp",
+          "assetId": "rime-wisp",
+          "name": "Rime Wisp",
+          "height": 36,
+          "attack": "frost burst"
+        }
+      ],
+      "assets": [
+        "patchy-snow",
+        "blue-ice",
+        "snow-stone",
+        "snowy-fir",
+        "frost-crystals",
+        "ice-cairn",
+        "wind-shrub",
+        "frozen-waterfall",
+        "snow-shelter",
+        "exposed-rock",
+        "frost-herbs",
+        "ice-arch"
+      ],
+      "worldSpace": "surface",
+      "grid": [
+        0,
+        -1
+      ],
+      "entrances": [
+        {
+          "side": "south",
+          "x": 700,
+          "y": 964,
+          "width": 64
+        },
+        {
+          "side": "west",
+          "x": 60,
+          "y": 475,
+          "width": 64
+        }
+      ],
+      "purpose": "Snowy switchback, exposed pass and sheltered warm camp; ice and snow distinct in traversal.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1440,
+          "height": 1024
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              700,
+              964
+            ],
+            [
+              680,
+              745
+            ],
+            [
+              580,
+              530
+            ],
+            [
+              350,
+              475
+            ],
+            [
+              60,
+              475
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Aurora Pass",
+          "position": [
+            580,
+            530
+          ],
+          "asset": "ice-cairn",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            677,
+            840
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.snowshoe-hare",
+            "x": 240,
+            "y": 200,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.frost-mane-lynx",
+            "x": 980,
+            "y": 230,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.icehorn-yak",
+            "x": 1040,
+            "y": 740,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.rime-wisp",
+            "x": 290,
+            "y": 820,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 180,
+            "y": 90,
+            "width": 230,
+            "height": 90,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 925,
+            "y": 410,
+            "width": 300,
+            "height": 140,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                680,
+                745
+              ],
+              [
+                240,
+                200
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                580,
+                530
+              ],
+              [
+                980,
+                230
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                350,
+                475
+              ],
+              [
+                1040,
+                740
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                60,
+                475
+              ],
+              [
+                290,
+                820
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spire-isles",
+      "name": "Shattered Spire Isles",
+      "source": "spire-isles",
+      "width": 1280,
+      "height": 960,
+      "numericId": 18,
+      "palette": "teal sea-worn rock, violet storm, sea foam",
+      "landmark": "Storm Lighthouse",
+      "resources": [
+        "stormglass",
+        "sea fish",
+        "driftwood"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.stormglass-gull",
+          "assetId": "stormglass-gull",
+          "name": "Stormglass Gull",
+          "height": 38,
+          "attack": "wing slash"
+        },
+        {
+          "id": "wilds.creature.spire-lizard",
+          "assetId": "spire-lizard",
+          "name": "Spire Lizard",
+          "height": 38,
+          "attack": "tail whip"
+        },
+        {
+          "id": "wilds.creature.tide-urchin",
+          "assetId": "tide-urchin",
+          "name": "Tide Urchin",
+          "height": 33,
+          "attack": "bristle"
+        },
+        {
+          "id": "wilds.creature.squall-sprite",
+          "assetId": "squall-sprite",
+          "name": "Squall Sprite",
+          "height": 42,
+          "attack": "gust"
+        }
+      ],
+      "assets": [
+        "sea-rock",
+        "wet-slate",
+        "coastal-turf",
+        "rock-spire",
+        "stormglass",
+        "lighthouse",
+        "sea-shrub",
+        "weathered-pier",
+        "anchor",
+        "rope-bridge",
+        "foam-rock",
+        "ruined-wall"
+      ],
+      "worldSpace": "isles",
+      "grid": [
+        5,
+        1
+      ],
+      "entrances": [
+        {
+          "side": "west",
+          "x": 60,
+          "y": 515,
+          "width": 64
+        }
+      ],
+      "purpose": "Island path strung between rocky spires via bridges; lighthouse as navigational landmark. Boat is an intentional world-space transfer.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1280,
+          "height": 960
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              60,
+              515
+            ],
+            [
+              360,
+              545
+            ],
+            [
+              550,
+              420
+            ],
+            [
+              835,
+              430
+            ],
+            [
+              1140,
+              250
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Storm Lighthouse",
+          "position": [
+            550,
+            420
+          ],
+          "asset": "lighthouse",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            602,
+            787
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.stormglass-gull",
+            "x": 260,
+            "y": 240,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.spire-lizard",
+            "x": 900,
+            "y": 200,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.tide-urchin",
+            "x": 340,
+            "y": 735,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.squall-sprite",
+            "x": 1020,
+            "y": 740,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 70,
+            "y": 110,
+            "width": 170,
+            "height": 350,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 930,
+            "y": 80,
+            "width": 250,
+            "height": 120,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 730,
+            "y": 620,
+            "width": 280,
+            "height": 160,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                360,
+                545
+              ],
+              [
+                260,
+                240
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                550,
+                420
+              ],
+              [
+                900,
+                200
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                835,
+                430
+              ],
+              [
+                340,
+                735
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                1140,
+                250
+              ],
+              [
+                1020,
+                740
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "obsidian-maw",
+      "name": "Obsidian Maw",
+      "source": "obsidian-maw",
+      "width": 1280,
+      "height": 960,
+      "numericId": 19,
+      "palette": "black glass, charcoal, ember orange lava",
+      "landmark": "Obsidian Bridge",
+      "resources": [
+        "star iron",
+        "obsidian",
+        "sulfur"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.magma-skink",
+          "assetId": "magma-skink",
+          "name": "Magma Skink",
+          "height": 36,
+          "attack": "bite"
+        },
+        {
+          "id": "wilds.creature.sulfur-tick",
+          "assetId": "sulfur-tick",
+          "name": "Sulfur Tick",
+          "height": 30,
+          "attack": "jab"
+        },
+        {
+          "id": "wilds.creature.glassback-ram",
+          "assetId": "glassback-ram",
+          "name": "Glassback Ram",
+          "height": 48,
+          "attack": "charge"
+        },
+        {
+          "id": "wilds.creature.slag-forgekin",
+          "assetId": "slag-forgekin",
+          "name": "Slag Forgekin",
+          "height": 54,
+          "attack": "slam"
+        }
+      ],
+      "assets": [
+        "obsidian-gravel",
+        "charred-ground",
+        "lava-edge",
+        "obsidian-shards",
+        "molten-fissure",
+        "basalt-column",
+        "red-ore",
+        "bridge-support",
+        "charred-tree",
+        "smoldering-vent",
+        "cinder-mound",
+        "lava-pool"
+      ],
+      "worldSpace": "surface",
+      "grid": [
+        -2,
+        -1
+      ],
+      "entrances": [
+        {
+          "side": "south",
+          "x": 620,
+          "y": 900,
+          "width": 64
+        },
+        {
+          "side": "east",
+          "x": 1220,
+          "y": 520,
+          "width": 64
+        }
+      ],
+      "purpose": "Wide scorched causeway between lava basins; obsidian bridge is a telegraphed safe crossing.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1280,
+          "height": 960
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              620,
+              900
+            ],
+            [
+              540,
+              705
+            ],
+            [
+              655,
+              520
+            ],
+            [
+              970,
+              510
+            ],
+            [
+              1220,
+              520
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Obsidian Bridge",
+          "position": [
+            655,
+            520
+          ],
+          "asset": "basalt-column",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            602,
+            787
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.magma-skink",
+            "x": 240,
+            "y": 230,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.sulfur-tick",
+            "x": 940,
+            "y": 230,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.glassback-ram",
+            "x": 300,
+            "y": 752,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.slag-forgekin",
+            "x": 1030,
+            "y": 785,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 355,
+            "y": 280,
+            "width": 130,
+            "height": 215,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 760,
+            "y": 580,
+            "width": 200,
+            "height": 175,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                540,
+                705
+              ],
+              [
+                240,
+                230
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                655,
+                520
+              ],
+              [
+                940,
+                230
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                970,
+                510
+              ],
+              [
+                300,
+                752
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                1220,
+                520
+              ],
+              [
+                1030,
+                785
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "star-fall",
+      "name": "Star-Fall Sanctuary",
+      "source": "star-fall",
+      "width": 1440,
+      "height": 960,
+      "numericId": 20,
+      "palette": "indigo meadow, lavender stone, silver leaves, gold",
+      "landmark": "Celestial Monolith",
+      "resources": [
+        "star timber",
+        "celestial fragments",
+        "moon herbs"
+      ],
+      "creatures": [
+        {
+          "id": "wilds.creature.moon-antler",
+          "assetId": "moon-antler",
+          "name": "Moon Antler",
+          "height": 52,
+          "attack": "antler jab"
+        },
+        {
+          "id": "wilds.creature.starling-fox",
+          "assetId": "starling-fox",
+          "name": "Starling Fox",
+          "height": 38,
+          "attack": "bite"
+        },
+        {
+          "id": "wilds.creature.astral-mantis",
+          "assetId": "astral-mantis",
+          "name": "Astral Mantis",
+          "height": 52,
+          "attack": "scythe strike"
+        },
+        {
+          "id": "wilds.creature.meteor-tortoise",
+          "assetId": "meteor-tortoise",
+          "name": "Meteor Tortoise",
+          "height": 42,
+          "attack": "shell slam"
+        }
+      ],
+      "assets": [
+        "indigo-ground",
+        "violet-paving",
+        "silver-meadow",
+        "silver-tree",
+        "celestial-monolith",
+        "star-fragment",
+        "circular-column",
+        "luminescent-flowers",
+        "iridescent-crystal",
+        "meteor",
+        "moon-pool",
+        "sanctuary-gate"
+      ],
+      "worldSpace": "surface",
+      "grid": [
+        -1,
+        -1
+      ],
+      "entrances": [
+        {
+          "side": "east",
+          "x": 1380,
+          "y": 475,
+          "width": 64
+        },
+        {
+          "side": "west",
+          "x": 60,
+          "y": 520,
+          "width": 64
+        }
+      ],
+      "purpose": "Quiet luminous sanctuary with open celestial monolith court and branching meteor walks.",
+      "layout": {
+        "units": "runtime world pixels",
+        "bounds": {
+          "width": 1440,
+          "height": 960
+        },
+        "mainRoad": {
+          "width": 64,
+          "points": [
+            [
+              1380,
+              475
+            ],
+            [
+              1100,
+              470
+            ],
+            [
+              840,
+              560
+            ],
+            [
+              715,
+              455
+            ],
+            [
+              450,
+              520
+            ],
+            [
+              60,
+              520
+            ]
+          ]
+        },
+        "landmark": {
+          "name": "Celestial Monolith",
+          "position": [
+            715,
+            455
+          ],
+          "asset": "star-fragment",
+          "keepClearRadius": 75
+        },
+        "safeRest": {
+          "position": [
+            677,
+            787
+          ],
+          "radius": 48
+        },
+        "habitats": [
+          {
+            "creature": "wilds.creature.moon-antler",
+            "x": 280,
+            "y": 210,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.starling-fox",
+            "x": 1070,
+            "y": 230,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.astral-mantis",
+            "x": 400,
+            "y": 760,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          },
+          {
+            "creature": "wilds.creature.meteor-tortoise",
+            "x": 1100,
+            "y": 770,
+            "radius": 80,
+            "allowedSpawns": 2,
+            "behavior": "proposal: encounter AI registry, not fixed stats"
+          }
+        ],
+        "terrainExclusionCandidates": [
+          {
+            "x": 550,
+            "y": 120,
+            "width": 210,
+            "height": 130,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          },
+          {
+            "x": 900,
+            "y": 670,
+            "width": 240,
+            "height": 100,
+            "kind": "terrain or scenery; final nav mesh authoring required"
+          }
+        ],
+        "sideTrails": [
+          {
+            "width": 30,
+            "points": [
+              [
+                1100,
+                470
+              ],
+              [
+                280,
+                210
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                840,
+                560
+              ],
+              [
+                1070,
+                230
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                715,
+                455
+              ],
+              [
+                400,
+                760
+              ]
+            ]
+          },
+          {
+            "width": 30,
+            "points": [
+              [
+                450,
+                520
+              ],
+              [
+                1100,
+                770
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "a": "ashen-peaks",
+      "b": "deep-ironwood",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "ashen-peaks",
+      "b": "hunters-glade",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "deep-ironwood",
+      "b": "goblin-territory",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "deep-ironwood",
+      "b": "blackroot",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "goblin-territory",
+      "b": "riverbend",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "hunters-glade",
+      "b": "blackroot",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "hunters-glade",
+      "b": "abandoned-mine",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "blackroot",
+      "b": "riverbend",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "blackroot",
+      "b": "outer-woods",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "riverbend",
+      "b": "bandit-camp",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "abandoned-mine",
+      "b": "outer-woods",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "outer-woods",
+      "b": "bandit-camp",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "riverbend",
+      "b": "riverhaven",
+      "kind": "existing",
+      "gate": "preserve current behavior; migrate edge to authored entrance"
+    },
+    {
+      "a": "riverbend",
+      "b": "whispering-bog",
+      "kind": "existing",
+      "gate": "preserve Enter Bog interaction and reverse route"
+    },
+    {
+      "a": "whispering-bog",
+      "b": "drowned-ghor-basin",
+      "kind": "causeway",
+      "gate": "south wetland survey",
+      "arrivalSide": "north",
+      "length": 420,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "drowned-ghor-basin",
+      "b": "salt-flats",
+      "kind": "raised causeway",
+      "gate": "discover raised causeway",
+      "arrivalSide": "west",
+      "length": 640,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "riverhaven",
+      "b": "amber-coast",
+      "kind": "trade road",
+      "gate": "open trade road",
+      "arrivalSide": "west",
+      "length": 560,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "amber-coast",
+      "b": "salt-flats",
+      "kind": "coastal caravan road",
+      "gate": "discover salt road",
+      "arrivalSide": "north",
+      "length": 580,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "blackroot",
+      "b": "deep-root",
+      "kind": "cave entrance",
+      "gate": "restore cellar access",
+      "arrivalSide": "north",
+      "length": 0,
+      "bidirectional": true,
+      "transfer": "explicit transfer"
+    },
+    {
+      "a": "abandoned-mine",
+      "b": "deep-root",
+      "kind": "underground shortcut",
+      "gate": "survey old gallery",
+      "arrivalSide": "west",
+      "length": 320,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "ashen-peaks",
+      "b": "ashen-hold",
+      "kind": "mountain road",
+      "gate": "clear pass",
+      "arrivalSide": "east",
+      "length": 520,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "ashen-hold",
+      "b": "blood-fang",
+      "kind": "clan road",
+      "gate": "diplomatic access",
+      "arrivalSide": "east",
+      "length": 480,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "ashen-peaks",
+      "b": "frost-fang",
+      "kind": "ridge trail",
+      "gate": "prepare cold expedition",
+      "arrivalSide": "south",
+      "length": 600,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "amber-coast",
+      "b": "spire-isles",
+      "kind": "ferry",
+      "gate": "dock and boat",
+      "arrivalSide": "west",
+      "length": 0,
+      "bidirectional": true,
+      "transfer": "explicit transfer"
+    },
+    {
+      "a": "ashen-hold",
+      "b": "obsidian-maw",
+      "kind": "heat-safe pass",
+      "gate": "open heat-safe route",
+      "arrivalSide": "south",
+      "length": 640,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "blood-fang",
+      "b": "obsidian-maw",
+      "kind": "mountain shortcut",
+      "gate": "optional clan passage",
+      "arrivalSide": "south",
+      "length": 500,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "frost-fang",
+      "b": "star-fall",
+      "kind": "celestial trail",
+      "gate": "discover sanctuary",
+      "arrivalSide": "east",
+      "length": 560,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    },
+    {
+      "a": "obsidian-maw",
+      "b": "star-fall",
+      "kind": "mastery shortcut",
+      "gate": "optional late mastery",
+      "arrivalSide": "west",
+      "length": 480,
+      "bidirectional": true,
+      "transfer": "continuous walk"
+    }
+  ],
+  "notes": [
+    "Global grid is schematic, not a literal tile coordinate assignment. Route corridor geometry must be authored to meet both endpoints without overlap.",
+    "Region 10 Whispering Bog is already playable; Drowned Ghor Basin adds a separate wetland instead.",
+    "Region ids 11–20 are proposed. Reverify current branch and migrations before implementing.",
+    "Outdoor roads should be continuous, while cave thresholds and ferry transfers may transition."
+  ]
+}

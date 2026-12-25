@@ -1,0 +1,374 @@
+{
+  "id": "riverhaven",
+  "legacyId": 9,
+  "bounds": {
+    "width": 1120,
+    "height": 880
+  },
+  "worldSpace": "surface",
+  "river": {
+    "x": 955,
+    "width": 165
+  },
+  "paths": [
+    {
+      "id": "main-road",
+      "width": 84,
+      "points": [
+        [
+          0,
+          440
+        ],
+        [
+          220,
+          420
+        ],
+        [
+          455,
+          455
+        ],
+        [
+          695,
+          435
+        ],
+        [
+          955,
+          420
+        ],
+        [
+          1120,
+          420
+        ]
+      ]
+    },
+    {
+      "id": "north-market",
+      "width": 48,
+      "points": [
+        [
+          455,
+          455
+        ],
+        [
+          450,
+          265
+        ],
+        [
+          455,
+          185
+        ],
+        [
+          640,
+          170
+        ],
+        [
+          760,
+          190
+        ]
+      ]
+    },
+    {
+      "id": "south-commons",
+      "width": 40,
+      "points": [
+        [
+          220,
+          420
+        ],
+        [
+          205,
+          600
+        ],
+        [
+          380,
+          710
+        ],
+        [
+          695,
+          710
+        ],
+        [
+          835,
+          670
+        ],
+        [
+          955,
+          690
+        ]
+      ]
+    },
+    {
+      "id": "residential",
+      "width": 32,
+      "points": [
+        [
+          220,
+          420
+        ],
+        [
+          175,
+          220
+        ],
+        [
+          360,
+          165
+        ],
+        [
+          455,
+          185
+        ]
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "residential",
+      "bounds": [
+        64,
+        40,
+        340,
+        270
+      ]
+    },
+    {
+      "id": "market",
+      "bounds": [
+        360,
+        200,
+        335,
+        210
+      ]
+    },
+    {
+      "id": "forge-district",
+      "bounds": [
+        735,
+        45,
+        165,
+        230
+      ]
+    },
+    {
+      "id": "tavern-green",
+      "bounds": [
+        70,
+        510,
+        620,
+        310
+      ]
+    },
+    {
+      "id": "river-docks",
+      "bounds": [
+        735,
+        545,
+        220,
+        260
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "name": "Cottages",
+      "x": 90,
+      "y": 100,
+      "w": 120,
+      "h": 100,
+      "art": "cottage"
+    },
+    {
+      "name": "Cottages-2",
+      "x": 260,
+      "y": 65,
+      "w": 120,
+      "h": 100,
+      "art": "cottage"
+    },
+    {
+      "name": "Forge",
+      "x": 742,
+      "y": 92,
+      "w": 155,
+      "h": 115,
+      "art": "forge"
+    },
+    {
+      "name": "Bakery",
+      "x": 395,
+      "y": 175,
+      "w": 115,
+      "h": 90,
+      "art": "bakery"
+    },
+    {
+      "name": "Market",
+      "x": 575,
+      "y": 230,
+      "w": 100,
+      "h": 80,
+      "art": "market"
+    },
+    {
+      "name": "Tavern",
+      "x": 85,
+      "y": 560,
+      "w": 160,
+      "h": 125,
+      "art": "tavern"
+    },
+    {
+      "name": "Fishmonger",
+      "x": 795,
+      "y": 585,
+      "w": 135,
+      "h": 105,
+      "art": "fishmonger"
+    }
+  ],
+  "venues": [
+    {
+      "name": "Cottages",
+      "x": 150,
+      "y": 210
+    },
+    {
+      "name": "Forge",
+      "x": 819,
+      "y": 225
+    },
+    {
+      "name": "Bakery",
+      "x": 452,
+      "y": 285
+    },
+    {
+      "name": "Market",
+      "x": 625,
+      "y": 330
+    },
+    {
+      "name": "Tavern",
+      "x": 165,
+      "y": 710
+    },
+    {
+      "name": "Fishmonger",
+      "x": 862,
+      "y": 710
+    },
+    {
+      "name": "Docks",
+      "x": 945,
+      "y": 750
+    },
+    {
+      "name": "Notice Board",
+      "x": 510,
+      "y": 510
+    },
+    {
+      "name": "Village Gate",
+      "x": 72,
+      "y": 440
+    }
+  ],
+  "residents": [
+    {
+      "id": 1,
+      "home": [
+        150,
+        210
+      ],
+      "work": [
+        625,
+        330
+      ],
+      "walkRoute": [
+        "residential",
+        "north-market"
+      ]
+    },
+    {
+      "id": 3,
+      "home": [
+        320,
+        175
+      ],
+      "work": [
+        819,
+        225
+      ],
+      "walkRoute": [
+        "residential",
+        "north-market"
+      ]
+    },
+    {
+      "id": 18,
+      "home": [
+        862,
+        710
+      ],
+      "work": [
+        945,
+        750
+      ],
+      "walkRoute": [
+        "south-commons"
+      ]
+    },
+    {
+      "id": 68,
+      "home": [
+        452,
+        285
+      ],
+      "work": [
+        510,
+        510
+      ],
+      "walkRoute": [
+        "north-market",
+        "main-road"
+      ]
+    },
+    {
+      "id": 8,
+      "home": [
+        165,
+        710
+      ],
+      "work": [
+        510,
+        510
+      ],
+      "walkRoute": [
+        "south-commons",
+        "main-road"
+      ]
+    },
+    {
+      "id": 70,
+      "home": [
+        862,
+        710
+      ],
+      "work": [
+        945,
+        750
+      ],
+      "walkRoute": [
+        "south-commons"
+      ]
+    }
+  ],
+  "rules": [
+    "Main thoroughfare 84 px, no merchant stall or NPC blocking it.",
+    "Place NPCs adjacent to destinations, not on door or interaction trigger.",
+    "Keep 32 px clear collision lane to each service.",
+    "The river has collision except bridge/docks; water visuals may spill into walkable edge but collision is separate.",
+    "Remove persistent world text plates; show within interaction range, on focus or on map.",
+    "Keep venue names, IDs, receipts, relationships, fishing and trade ledger compatible.",
+    "Retain west gate action as accessibility alternative; prefer continuous road."
+  ]
+}
