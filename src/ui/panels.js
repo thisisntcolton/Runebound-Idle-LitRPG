@@ -19,6 +19,7 @@ import { abilityStatus } from '../systems/abilities.js';
 import { currentMonster } from '../systems/combat.js';
 import { activeRun as unstableRun, UNSTABLE } from '../systems/unstable.js';
 import { heroBust } from './heroart.js';
+import { stageOn, stageLingering, viewToggle } from './battle-stage.js';
 import { currentClass } from '../systems/classes.js';
 import { persistenceBlock } from './classes.js';
 import { activeCamp } from '../systems/repo.js';
@@ -306,7 +307,8 @@ export function combatPanel(ui) {
       ${bossBanner}
       ${deepBanner}
       ${riftBanner}
-      <div class="combat-arena">
+      ${stageOn() ? '<div id="battle-slot"></div>' : ''}
+      <div class="combat-arena ${stageOn() ? 'with-stage' : ''}">
         <div class="combatant player-side" id="player-box">
           <div class="combatant-name">${state.look?.name || 'You'}</div>
           <div class="combatant-level">Combat Lv. ${cl}${currentClass() ? ` · ${currentClass().icon} ${currentClass().name}` : ''}</div>
@@ -329,6 +331,8 @@ export function combatPanel(ui) {
           <div class="attack-timer-outer"><div class="attack-timer-inner" id="monster-atk-timer"></div></div>
         </div>
       </div>` : '';
+  } else if (stageOn() && stageLingering()) {
+    arena = '<div id="battle-slot"></div>';   // the fall is still being shown
   }
 
   const foods = Object.entries(state.inventory)
@@ -424,6 +428,7 @@ export function combatPanel(ui) {
     <div class="combat-controls">
       ${styles}
       <div class="food-slot">🍖 Auto-eat: <select id="food-select">${foodOptions}</select></div>
+      ${viewToggle()}
       ${inCombat ? '<button class="btn btn-danger btn-sm" data-act="stop-combat">🏳️ Retreat</button>' : ''}
     </div>
     <div class="section-title">🗺 Hunting Grounds</div>

@@ -45,7 +45,6 @@ export const ADVENTURE = {
   DECIDE_MS: 90 * 1000,
   /** Passive finds while walking, per encounter's worth of travel. */
   TRAVEL_GOLD: 0.55,
-  TRAVEL_XP: 0.5,
 };
 
 // ============================================================
@@ -76,6 +75,12 @@ import { ZONES } from './monsters.js';
 export const UNIT_AS_COMBAT_MINUTES = 0.47;
 /** An XP unit, likewise. Higher because chains grant XP far more sparingly. */
 export const XP_UNIT_AS_COMBAT_MINUTES = 2.82;
+/**
+ * What one point of written XP is worth: `xp: { mining: 5 }` is a quarter
+ * of a unit. test/road.sim.mjs always measured it this way. The game paid
+ * the whole unit per point, about twenty times what the sim approved.
+ */
+export const XP_SHARE = 1 / 20;
 
 /**
  * No single answer may pay more than this many minutes of fighting.
