@@ -1,0 +1,50 @@
+{
+  "actorFrames": 117,
+  "effectFrames": 54,
+  "unusedSlots": 35,
+  "layerFrames": 252,
+  "heroCompositeNontransparentPixelsMatched": 169951,
+  "registryResult": "4 entries passed exact current checkBattleArt",
+  "actors": {
+    "slime": {
+      "distinct": 25,
+      "boxRange": [
+        52,
+        62,
+        18,
+        42
+      ]
+    },
+    "boar": {
+      "distinct": 25,
+      "boxRange": [
+        76,
+        92,
+        46,
+        74
+      ]
+    },
+    "wolf": {
+      "distinct": 25,
+      "boxRange": [
+        73,
+        87,
+        34,
+        70
+      ]
+    },
+    "hero": {
+      "distinct": 42,
+      "boxRange": [
+        57,
+        112,
+        31,
+        105
+      ]
+    }
+  },
+  "stages": 2,
+  "sourceFiles": 9,
+  "previewFiles": 10,
+  "runtimeBytes": 3500573
+}

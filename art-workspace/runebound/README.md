@@ -56,7 +56,7 @@ These totals are registry counts, not a count of every generated Descent enemy, 
 | ID | Deliverable | Owner / priority | Gate |
 |---|---|---|---|
 | RB-EXP-000 | Confirm current baseline, resolve RB-AUD-003 progression blockers and existing Era II bugs | Codex, P0 | reproduce against current code, approve migration and pacing |
-| RB-ART-002 | Auto-battle vertical slice: existing neutral hero, matching appearance pilot, Slime/Boar/Wolf, Meadow/Forest arenas, VFX | ChatGPT, P0 | visual approval and manifest |
+| RB-ART-002 | [The First Fights](RB-ART-002-first-fights/README.md): hero appearance pilot, Slime/Boar/Wolf, Meadow/Forest arena and VFX | ChatGPT, P0 | art exported and validated; integration and owner review pending |
 | RB-COM-001 | Event-driven combat renderer and all existing controls retained; legacy fast/text mode | Codex, P0 | exact mechanical parity, no new gameplay |
 | RB-ART-003 | Base enemy animation/arena coverage: 18 registered creatures incl. Aurelion and Syndicate; existing Rift/Descent/Vigil scope catalog | ChatGPT, P1 | match source roster, avoid duplicate pilot assets |
 | RB-PROG-001 | Progression/migration contract and 3-skill pilot; cloud validator first where needed | Codex, P0/P1 | same legacy XP, no ranking inflation, review 99/199/299 decision |
@@ -82,3 +82,7 @@ Execution is incremental: art and presentation pilot can start concurrently with
 ## First Codex assignment after art pilot is approved
 
 Create an isolated feature branch from the latest agreed Runebound main; read AGENTS.md, the saved audit and this runbook. Reproduce blockers and document baseline/test results. Implement the combat scene as a read-only presentation of the existing simulation, using the approved RB-ART-002 texture manifest once available. Preserve all mechanics, existing screens, save schema, RNG, offline policy, retreat, HP, auto-food and ability controls. Do not implement new items/classes/zones, modify other games, reset saves, deploy or substitute generated artwork. Provide deterministic before/after outcome checks, desktop/mobile screenshots, missing-art IDs, tests and a review recommendation. Pause before altering progression or authoring migrations: the owner must approve those choices first.
+
+## Delivered art packs
+
+- **2026-12-28 — [RB-ART-002: The First Fights](RB-ART-002-first-fights/README.md)**: 42 hero poses + 75 creature poses, two wide battle arenas, nine six-frame effects, four visible-pixel hero layers, two tint masks, exact grip anchors, and original source masters. The pack is art-only. The flat hero is review-only; preserve saved appearances with gated layered rendering. Gameplay integration and device QA remain outstanding.

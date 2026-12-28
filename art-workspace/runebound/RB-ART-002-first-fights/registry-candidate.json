@@ -1,0 +1,308 @@
+{
+  "battleActors": {
+    "slime": {
+      "sheet": "battle/slime.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
+    "boar": {
+      "sheet": "battle/boar.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
+    "wolf": {
+      "sheet": "battle/wolf.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    }
+  },
+  "battleHeroPreviewOnly": {
+    "default": {
+      "sheet": "battle/hero/default.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        896
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "right",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        },
+        "guard": {
+          "row": 4,
+          "durations": [
+            70,
+            90,
+            120,
+            120
+          ]
+        },
+        "victory": {
+          "row": 5,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ]
+        },
+        "cast": {
+          "row": 6,
+          "durations": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ],
+          "contact": 3
+        }
+      }
+    }
+  },
+  "battleStages": {
+    "meadow": "battle/meadow",
+    "forest": "battle/forest"
+  },
+  "note": "Enemy/stage entries match current checkBattleArt; do not register flat hero as battleHeroes.default without look/gear gating and layer renderer."
+}

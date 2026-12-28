@@ -55,11 +55,28 @@
       "owner": "ChatGPT",
       "priority": "P0",
       "dependencies": [],
-      "status": "proposed",
+      "status": "art-exported-validated-integration-pending",
       "acceptance": [
         "Hero base/appearance pilot, slime, boar, wolf",
         "Two stages, basic combat FX, exact manifest, previews and visual review"
-      ]
+      ],
+      "deliverable": "RB-ART-002-first-fights/README.md",
+      "manifest": "RB-ART-002-first-fights/manifest.json",
+      "delivered": {
+        "date": "2026-12-28",
+        "actorPoses": 117,
+        "enemyPoses": 75,
+        "heroPoses": 42,
+        "arenas": 2,
+        "effects": 9,
+        "effectPoses": 54,
+        "heroLayers": 4,
+        "tintMasks": 2,
+        "weaponOverlayItems": 2,
+        "sourceMasters": 9,
+        "status": "review-ready; art only",
+        "limitations": "Hero appearance pilot uses co-registered visible-pixel layers and draft tint masks; full saved appearance and weapon coverage pending. No gameplay integration or deployment."
+      }
     },
     {
       "id": "RB-COM-001",
