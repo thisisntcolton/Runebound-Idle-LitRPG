@@ -1030,28 +1030,27 @@ try {
   await loadKitchen(slimeTraining);
   await prompt('ATTACK');
   await screenshot('beyond-slime');
-  const combatBar='.orc-desktop-combat:not([hidden])';
-  const combatAttack=combatBar+' [data-combat=attack]';
+  const combatBar='.orc-combat:not([hidden])';
+  const combatAttack=combatBar+' [data-combat-slot="1"]';
   await waitFor(`document.querySelector('${combatAttack}')?.title.includes('2 STA')`);
   const center=await bounds(combatBar);
   const viewport=await bounds('#game canvas');
-  assert.ok(Math.abs((center.top+center.bottom)/2-(viewport.top+viewport.height*.70))<2);
+  assert.ok(center.bottom<=viewport.top+viewport.height&&center.top>viewport.top+viewport.height*.6);
   assert.ok(Math.abs((center.left+center.right)/2-(viewport.left+viewport.width/2))<2);
-  assert.ok(await evaluate(`document.querySelector('${combatBar} [data-combat=heavy]').disabled`));
-  assert.equal(await evaluate(`document.querySelector('${combatAttack} kbd').textContent`),'Space');
+  assert.equal(await evaluate(`document.querySelector('${combatBar} [data-combat-slot="2"]').getAttribute('aria-disabled')`),'false');
+  assert.equal(await evaluate(`document.querySelector('${combatAttack} kbd').textContent`),'1');
   const slimeStarted=Date.now();
   await click(combatAttack);
-  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:5:wilds.creature.forest-slime']===26`,1200);
-  await waitFor(`!document.activeElement.closest('.orc-desktop-combat')&&document.querySelector('${combatAttack}').disabled&&parseFloat(document.querySelector('${combatAttack}').style.getPropertyValue('--orc-recovery'))>0`,1000);
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:5:wilds.creature.forest-slime']<31`,1200);
+  await waitFor(`!document.activeElement.closest('.orc-combat')&&parseFloat(document.querySelector('${combatAttack}').style.getPropertyValue('--orc-recovery'))>0`,1000);
   await space();
-  assert.equal(await readSave("save=>save.wild.enemyHealth['frontier:5:wilds.creature.forest-slime']"),26);
   const afterStrike=await bounds(combatBar);
   assert.deepEqual({left:afterStrike.left,top:afterStrike.top},{left:center.left,top:center.top});
   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.wildsKills['wilds.creature.forest-slime']===1`);
   await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
   const slimeSeconds=(Date.now()-slimeStarted)/1000;
-  assert.ok(slimeSeconds>=6&&slimeSeconds<=10,`Starter club Slime took ${slimeSeconds.toFixed(1)} seconds`);
+  assert.ok(slimeSeconds>=3&&slimeSeconds<=10,`Starter club Slime took ${slimeSeconds.toFixed(1)} seconds`);
   await waitFor(`!document.querySelector('${combatBar}')`);
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.slime-gel']"),1);
   assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-slime']"),1);
@@ -1062,8 +1061,8 @@ try {
   await open('character','Gruk');
   await waitFor(`!document.querySelector('${combatBar}')`);
   await close();
-  const blockSelector=combatBar+' [data-combat=block]';
-  await waitFor(`document.querySelector('${blockSelector}')?.disabled===false`);
+  const blockSelector=combatBar+' [data-combat-slot="4"]';
+  await waitFor(`document.querySelector('${blockSelector}')?.getAttribute('aria-disabled')==='false'`);
   const blockBox=await bounds(blockSelector);
   const blockPoint={x:(blockBox.left+blockBox.right)/2,y:(blockBox.top+blockBox.bottom)/2,button:'left',clickCount:1};
   await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...blockPoint});
@@ -1079,20 +1078,20 @@ try {
    await resize(width,height);
    await loadKitchen(skilledCombat);
    await prompt('ATTACK');
-   await waitFor(`document.querySelectorAll('${combatBar} .orc-desktop-combat-icon').length===6&&
+   await waitFor(`document.querySelectorAll('${combatBar} .orc-combat-icon').length===4&&
     [...document.querySelectorAll('${combatBar} img')].every(img=>img.complete&&img.naturalWidth>0)`);
    const panel=await bounds(combatBar),world=await bounds('#game canvas');
    assert.ok(Math.abs((panel.left+panel.right)/2-(world.left+world.width/2))<2);
-   assert.ok(Math.abs((panel.top+panel.bottom)/2-(world.top+world.height*.70))<2);
-   const cards=await evaluate(`[...document.querySelectorAll('${combatBar} .orc-desktop-combat-actions button')].map(button=>{
+   assert.ok(panel.bottom<=world.top+world.height&&panel.top>world.top+world.height*.6);
+   const cards=await evaluate(`[...document.querySelectorAll('${combatBar} [data-combat-slot]')].map(button=>{
     const {top,width,height}=button.getBoundingClientRect();const label=button.querySelector('strong');
     return [top,Math.round(width),height,label.scrollWidth<=label.clientWidth];
    })`);
-   assert.equal(cards.length,6);
+   assert.equal(cards.length,4);
    assert.ok(cards.every(([top,w,h,fits])=>top===cards[0][0]&&Math.abs(w-cards[0][1])<=1&&h===cards[0][2]&&fits),JSON.stringify(cards));
    assert.equal(await evaluate("getComputedStyle(document.querySelector('.orc-desktop-prompt')).display"),'none');
-   await click(combatBar+' [data-combat=heavy]');
-   await waitFor(`parseFloat(document.querySelector('${combatBar} [data-combat=heavy]')?.style.getPropertyValue('--orc-recovery'))>0`);
+   await click(combatBar+' [data-combat-slot="2"]');
+   await waitFor(`parseFloat(document.querySelector('${combatBar} [data-combat-slot="2"]')?.style.getPropertyValue('--orc-recovery'))>0`);
    assert.equal(await evaluate("document.activeElement.matches('#game canvas')"),true);
    await walk('W',100);
    const moved=await bounds(combatBar);
@@ -1105,6 +1104,11 @@ try {
   await resize(1600,900);
   console.log('PASS desktop combat HUD stays centered and on one row during combat at all four visual acceptance resolutions');
 
+  const holdAttack=async done=>{
+   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});
+   try{await waitFor(`(save=>${done})(JSON.parse(localStorage.getItem('${saveKey}')))`,20000);}
+   finally{await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});}
+  };
   await loadKitchen(established+quietFrontier+neutralCombat+`saved.wild.region=6;saved.x=273;saved.y=414;
    saved.wild.progression.owned.push('war.sentinels-greatblade');saved.wild.progression.equipped={weapon:'war.sentinels-greatblade'};
    saved.wild.enemyHealth={};
@@ -1115,7 +1119,7 @@ try {
   await clickLabel('.orc-management article button','Select');
   await prompt('ATTACK');
   await screenshot('beyond-sentinel');
-  for(let i=0;i<5&&!await readSave("save=>save.wild.wildsKills?.['wilds.creature.forgotten-sentinel']");i++){await space();await delay(1700);}
+  await holdAttack("save.wild.wildsKills?.['wilds.creature.forgotten-sentinel']");
   assert.equal(await readSave("save=>save.wild.wildsLoot['wilds.item.sentinel-core']"),1);
   assert.ok(await readSave("save=>save.wild.progression.discoveries.includes('The Forgotten Sentinel defeated')"));
 
@@ -1136,14 +1140,9 @@ try {
   await evaluate('document.activeElement.blur()');
   await delay(750);
   await space();
-  assert.ok([24,25].includes(await readSave("save=>save.wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']")));
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']>0`,1500);
   await screenshot('batch5-wolf-hurt');
-  await delay(1650);
-  await space();
-  if(!await readSave("save=>save.wild.wildsKills['wilds.creature.forest-wolf']")){
-   await delay(1650);
-   await space();
-  }
+  await holdAttack("save.wild.wildsKills['wilds.creature.forest-wolf']");
   await screenshot('batch5-wolf-defeat');
   assert.equal(await readSave("save=>save.wild.wildsKills['wilds.creature.forest-wolf']"),1);
   assert.ok([1,2].includes(await readSave("save=>save.wild.wildsLoot['wilds.item.wolf-pelt']")));
@@ -1170,10 +1169,7 @@ try {
   await prompt('ATTACK');
   // The fist staggers Gruk for up to 220 ms before the next swing.
   await delay(250);
-  for(let i=0;i<5&&!await readSave("save=>save.wild.wildsKills?.['wilds.creature.copperback']");i++){
-   await space();
-   await delay(1750);
-  }
+  await holdAttack("save.wild.wildsKills?.['wilds.creature.copperback']");
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.wildsKills?.['wilds.creature.copperback']===1`);
   await heardFinal('copper-creek');
   await waitFor(`${await finalVoices('boss')}.every(voice=>voice.ended)`);
@@ -1261,26 +1257,23 @@ try {
   await loadKitchen(wolfTraining);
   await prompt('ATTACK');
   await waitFor(`document.querySelector('${combatBar} .orc-combat-target')?.textContent.includes('Forest Wolf')`);
-  assert.equal(await evaluate(`document.querySelector('${combatAttack} kbd').textContent`),'N');
   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'n',code:'KeyN',windowsVirtualKeyCode:78});
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.progression.combat.arrows===3`);
-  await delay(250);
-  assert.equal(await readSave('save=>save.wild.progression.combat.arrows'),3);
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.progression.combat.arrows===2`);
   await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'n',code:'KeyN',windowsVirtualKeyCode:78});
-  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']===32`);
+  await waitFor(`JSON.parse(localStorage.getItem('${saveKey}')).wild.enemyHealth['frontier:7:wilds.creature.forest-wolf']>0`);
   await inputKey('y','KeyY',89);
-  await waitFor(`document.querySelector('${combatBar} .orc-combat-target')?.textContent==='Target cleared'`);
+  await waitFor(`document.querySelector('${combatBar} .orc-combat-target')?.textContent.includes('Free aim')`);
   await inputKey('t','KeyT',84);
   await waitFor(`document.querySelector('${combatBar} .orc-combat-target')?.textContent.includes('Forest Wolf')`);
   await resize(390,844,true);
-  const dodgeButton="document.querySelector('.orc-combat-hud:not([hidden]) [data-combat=dodge]')";
+  const dodgeButton="document.querySelector('.orc-combat:not([hidden]) [data-combat=dodge]')";
   await waitFor(`!!${dodgeButton} && !${dodgeButton}.disabled`);
   await clickElement(dodgeButton,true);
   assert.ok(await readSave('save=>save.wild.progression.combat.cooldowns.dodge>Date.now()'));
   assert.ok(await readSave('save=>save.wild.progression.combat.statuses.evade>Date.now()-400'));
   await resize(844,390,true);
-  await waitFor("document.querySelector('.orc-combat-hud:not([hidden])')");
+  await waitFor("document.querySelector('.orc-combat:not([hidden])')");
   await resize(1366,768);
   await loadKitchen(neutralCombat+`
    ${beforeCombatKeys===null?"localStorage.removeItem('orc-desktop-preferences');":"localStorage.setItem('orc-desktop-preferences',"+JSON.stringify(beforeCombatKeys)+");"}

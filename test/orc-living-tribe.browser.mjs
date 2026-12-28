@@ -250,8 +250,10 @@ const scenes={
   save.wild.progression.owned=['war.quarry-maul'];save.wild.progression.equipped={weapon:'war.quarry-maul'};save.wild.progression.xp.Combat=200000;
   await page.load(save);
   await page.until("(()=>{const [a,b]=['gruk','goblin-scout'].map(id=>orcMotion().actors.find(actor=>actor.id===id));return b&&Math.hypot(a.x-b.x,a.y-b.y)<34;})()");
+  // The goblin lands a blow first: a hammer would otherwise end the fight before it does.
   const watching=page.watch('gruk',6000);
-  await page.press(' ');await delay(1500);await page.release(' ');
+  await page.until(gruk("state==='hurt'"),5000);await delay(500);
+  await page.press(' ');await delay(1200);await page.release(' ');
   const seen=await watching;
   assert.ok(states(seen).has('club')&&states(seen).has('hurt'),[...states(seen)].join());
   assert.ok(seen.every(actor=>actor.x===seen[0].x&&actor.y===seen[0].y&&actor.scaleX===.85),'neither moves him');
