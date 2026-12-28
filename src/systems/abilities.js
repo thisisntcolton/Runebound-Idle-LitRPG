@@ -204,6 +204,7 @@ export function equipAbility(slotId, abilityId) {
   if (!slotUnlocked(slotId)) return false;
   const ability = abilityId ? getAbility(abilityId) : null;
   if (ability && ability.slot !== slotId) return false;
+  if (slotId === 'strike' && state.abilities.equipped.strike !== abilityId) state.abilities.primed = false;
   state.abilities.equipped[slotId] = abilityId || null;
   emit('state-changed');
   return true;
@@ -247,13 +248,21 @@ export function tickAbilities(dt) {
 
 // ---------------- Combat hooks ----------------
 
+/** Would the equipped Strike fire on a swing that landed right now? */
+export function strikeWillFire() {
+  const ability = equippedAbility('strike');
+  if (!ability || !isReady(ability.id)) return false;
+  const e = ability.effect;
+  return e.type !== 'execute' || state.combat.monsterHp / (state.combat.monsterMaxHp || 1) <= e.threshold;
+}
+
 /**
  * Called right before the player's damage is applied.
  * Returns { damage, hits, label } — hits > 1 means multi-strike.
  */
 export function applyStrike(baseDamage) {
+  if (!strikeWillFire()) return { damage: baseDamage, hits: 1, label: null };
   const ability = equippedAbility('strike');
-  if (!ability || !isReady(ability.id)) return { damage: baseDamage, hits: 1, label: null };
   const e = ability.effect;
 
   if (e.type === 'damageMult') {
@@ -265,12 +274,8 @@ export function applyStrike(baseDamage) {
     return { damage: Math.floor(baseDamage * e.value), hits: e.hits, label: ability.name };
   }
   if (e.type === 'execute') {
-    const monsterMaxHp = state.combat.monsterMaxHp || 1;
-    const frac = state.combat.monsterHp / monsterMaxHp;
-    if (frac <= e.threshold) {
-      startCooldown(ability);
-      return { damage: Math.floor(baseDamage * e.value), hits: 1, label: ability.name };
-    }
+    startCooldown(ability);
+    return { damage: Math.floor(baseDamage * e.value), hits: 1, label: ability.name };
   }
   if (e.type === 'sunder') {
     startCooldown(ability);
@@ -308,8 +313,11 @@ export function clearShred() { state.combat.shred = 0; }
 export function manualTrigger() {
   const ability = equippedAbility('strike');
   if (!ability || !isReady(ability.id)) return false;
+  if (state.abilities.primed) return true;
   state.abilities.primed = true;
-  emit('notify', { type: 'combat', text: `${ability.icon} ${ability.name} primed — next swing.` });
+  emit('notify', { type: 'combat', text: ability.effect.type === 'execute'
+    ? `${ability.icon} ${ability.name} primed — it will not miss, once the target is weak enough.`
+    : `${ability.icon} ${ability.name} primed — the next swing will not miss.` });
   emit('state-changed');
   return true;
 }
@@ -495,6 +503,7 @@ export function abilityStatus() {
       ability,
       cooldown: ability ? cooldownRemaining(ability.id) : 0,
       ready: ability ? isReady(ability.id) : false,
+      primed: s.id === 'strike' && !!ability && !!state.abilities.primed,
     };
   });
 }

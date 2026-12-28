@@ -157,7 +157,7 @@ export const COLOSSUS = {
 
 /**
  * The permanent reward, per Vigil felled. Small, compounding, and — like
- * the Descent's depth and the classes' Masteries — never taken back.
+ * the classes' Masteries — never taken back.
  */
 export const TROPHY = {
   damage: 0.04,

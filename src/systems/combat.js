@@ -26,7 +26,7 @@ import { petFighting } from './pets.js';
 import { addXp, stopActivity } from './skills.js';
 import { levelForXp, xpForLevel } from '../core/xp.js';
 import { onUnstableKill, waveMonsterFor, failRun } from './unstable.js';
-import { applyStrike, applyGuard, applySurvival, tickUtility, autoElixirWants,
+import { applyStrike, strikeWillFire, applyGuard, applySurvival, tickUtility, autoElixirWants,
          shredFactor, clearShred, rollTome } from './abilities.js';
 import { drinkPotion } from './potions.js';
 
@@ -69,6 +69,7 @@ export function startCombat(zoneId, monsterId) {
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
+  c.unstable = false;
   c.deep = false;
   c.worldBoss = false;
   c.guard = null;
@@ -231,6 +232,7 @@ export function startDungeon(dungeonId) {
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = dungeonId;
+  c.unstable = false;
   c.deep = false;
   c.worldBoss = false;
   c.guard = null;
@@ -355,6 +357,19 @@ function tryEat() {
     c.foodItem = null;
     ensureFood();                     // fall back to the next best thing
   }
+}
+
+/**
+ * The one door every death goes through, whatever struck the blow: a
+ * swing, a burn, a bomb, a companion or a thorn. Rift spawns carry no
+ * purse, so sending one to onKill() throws and leaves it standing there
+ * dead with the fight stuck.
+ */
+function resolveKill(monster) {
+  const c = state.combat;
+  if (c.unstable) onUnstableKill();
+  else if (c.dungeonId) onDungeonKill(monster);
+  else onKill(monster);
 }
 
 function onDungeonKill(monster) {
@@ -607,7 +622,7 @@ function runCombatTick(dt) {
     c.monsterHp -= dmg;
     emit('combat-hit', { source: 'burn', damage: dmg });
     if (c.monsterHp <= 0) {
-      if (c.dungeonId) onDungeonKill(monster); else onKill(monster);
+      resolveKill(monster);
       return;
     }
   }
@@ -622,7 +637,7 @@ function runCombatTick(dt) {
   const wantPotion = autoElixirWants();
   if (wantPotion) drinkPotion(wantPotion);
   if (c.monsterHp <= 0) {
-    if (c.dungeonId) onDungeonKill(monster); else onKill(monster);
+    resolveKill(monster);
     return;
   }
 
@@ -636,7 +651,9 @@ function runCombatTick(dt) {
     const effDef = monster.defense * shredFactor();
     const hitChance = acc / (acc + effDef + BALANCE.ACCURACY_DEFENSE_CONSTANT);
     // Ranger's Quarry: the opening swing on a fresh target is a certainty.
-    const guaranteed = consumeGuaranteedHit();
+    // So is a Strike you primed by hand, provided it will fire on this swing.
+    const opening = consumeGuaranteedHit();
+    const guaranteed = opening || (state.abilities.primed && strikeWillFire());
     if (guaranteed || Math.random() < hitChance) {
       // Roll between your floor and ceiling, not between 1 and your ceiling.
       const lo = playerMinHit();
@@ -654,7 +671,7 @@ function runCombatTick(dt) {
 
       // Strike ability may amplify or multi-hit this swing
       const strike = applyStrike(base);
-      state.abilities.primed = false;
+      if (strike.label) state.abilities.primed = false;
       let total = 0;
       for (let h = 0; h < strike.hits; h++) {
         const dmg = strike.damage;
@@ -677,7 +694,7 @@ function runCombatTick(dt) {
         c.monsterHp -= bite;
         emit('combat-hit', { source: 'player', damage: bite, ability: 'your companion' });
         if (c.monsterHp <= 0) {
-          if (c.dungeonId) onDungeonKill(monster); else onKill(monster);
+          resolveKill(monster);
           return;
         }
       }
@@ -704,9 +721,7 @@ function runCombatTick(dt) {
       addXp(state.combat.style, total * 4 * combatXpFactor(), { useMult: false });
       addXp('hitpoints', total * 1.33 * combatXpFactor(), { useMult: false });
       if (c.monsterHp <= 0) {
-        if (c.unstable) onUnstableKill();
-        else if (c.dungeonId) onDungeonKill(monster);
-        else onKill(monster);
+        resolveKill(monster);
         return;
       }
     } else {
@@ -746,7 +761,7 @@ function runCombatTick(dt) {
         c.monsterHp -= back;
         emit('combat-hit', { source: 'player', damage: back, ability: 'Thornmail' });
         if (c.monsterHp <= 0) {
-          if (c.dungeonId) onDungeonKill(monster); else onKill(monster);
+          resolveKill(monster);
           return;
         }
       }

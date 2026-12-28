@@ -228,16 +228,28 @@ export const ZONES = [
     desc: 'A ring of crates and a folding table, somewhere out in the grey. Your property is in one of the crates. The reference number is on the lid.',
     monsters: [
       { id: 'repo_clerk', name: 'Syndicate Clerk', icon: '📋', level: 62,
-        hp: 900, defense: 150, attack: 62, attackSpeed: 2500, gold: [400, 900],
-        loot: [{ item: 'scrap_code', qty: [2, 6], chance: 0.6 }, { item: 'orphaned_shard', qty: [1, 2], chance: 0.3 }] },
+        hp: 900, defense: 150, attack: 62, maxHit: 40, attackSpeed: 2500, gold: [400, 900],
+        lootProfile: 'trash',
+        loot: {
+          common:   [{ item: 'scrap_code', qty: [2, 6] }],
+          uncommon: [{ item: 'orphaned_shard', qty: [1, 2] }],
+        } },
       { id: 'repo_bailiff', name: 'Syndicate Bailiff', icon: '🛡️', level: 72,
-        hp: 1500, defense: 230, attack: 88, attackSpeed: 2700, gold: [900, 1800],
-        loot: [{ item: 'glitched_ore', qty: [2, 6], chance: 0.5 }, { item: 'deprecated_asset', qty: [1, 1], chance: 0.12 }] },
+        hp: 1500, defense: 230, attack: 88, maxHit: 52, attackSpeed: 2700, gold: [900, 1800],
+        lootProfile: 'elite',
+        loot: {
+          common:   [{ item: 'glitched_ore', qty: [2, 6] }],
+          rare:     [{ item: 'deprecated_asset', qty: 1 }],
+        } },
       { id: 'repo_auditor', name: 'Armoured Auditor', icon: '📄', level: 84, boss: true,
-        hp: 3400, defense: 330, attack: 118, attackSpeed: 2900, gold: [3000, 6500],
+        hp: 3400, defense: 330, attack: 118, maxHit: 68, attackSpeed: 2900, gold: [3000, 6500],
+        lootProfile: 'boss',
         // The Ledger of Debts belongs to the people who invented the debt.
-        loot: [{ item: 'corrupt_sigil', qty: [1, 3], chance: 0.5 }, { item: 'deprecated_asset', qty: [1, 3], chance: 0.4 },
-               { item: 'tome_ledger_of_debts', qty: 1, chance: 0.06 }] },
+        loot: {
+          common:    [{ item: 'corrupt_sigil', qty: [1, 3] }],
+          rare:      [{ item: 'deprecated_asset', qty: [1, 3] }],
+          legendary: [{ item: 'tome_ledger_of_debts', qty: 1 }],
+        } },
     ],
   },
 ];

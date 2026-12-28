@@ -256,9 +256,9 @@ until you are out.
 **The Descent** — the Wastes are discarded places stacked on discarded places, so there is a
 *down*. Hold a floor by putting down eight of what lives on it (every fifth floor is held by a
 single Warden instead) and the next one opens. It is a ladder with exactly one next rung, it needs
-no skill and no permission, and **how deep you have ever been is permanent** — a standing bonus to
-damage, gold and drop rate that Ascension cannot touch. How deep you may *go* is capped by your
-cycle count, which is what gives Ascension a reason once it stops burning your town.
+no skill and no permission, and **how deep you have been this cycle** pays a standing bonus to
+damage, gold and drop rate. Ascension takes the depth and the bonus back. How deep you may *go* is
+capped by your cycle count, which is what gives Ascension a reason once it stops burning your town.
 
 **The Vigil (world boss, beta)** — something enormous stands up out of the strata every few hours
 of play and stays up for a day and a half. Its health pool is measured in sessions and **persists
@@ -351,7 +351,7 @@ src/
 │   ├── classes.js     # class choice, bonus hook, crit/quarry/burn/mend
 │   ├── codex.js       # discovery engine, ambient tidbits, cycle memory
 │   ├── salvage.js     # excavation loop, site rotation, instability
-│   ├── deep.js        # the floor ladder, the cycle cap, the permanent depth
+│   ├── deep.js        # the floor ladder, the cycle cap, the depth bonus
 │   ├── worldboss.js   # surfacing, preparation, contact, the long kill
 │   ├── adventure.js   # the road loop, chain state, flags that outlive cycles
 │   ├── repo.js        # Syndicate notices, seizure, fallbacks, camps, recovery

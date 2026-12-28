@@ -418,12 +418,12 @@ let _repoPenalty = () => 0;
 export function registerRepoPenalty(fn) { _repoPenalty = fn; }
 export function repoPenalty(key) { try { return _repoPenalty(key) || 0; } catch { return 0; } }
 
-// And how far down the Descent you have ever reached. Permanent.
+// And how far down the Descent you have reached this cycle.
 let _deepBonus = () => 0;
 export function registerDeepBonus(fn) { _deepBonus = fn; }
 export function deepBonus(key) { try { return _deepBonus(key) || 0; } catch { return 0; } }
 
-// And every Vigil you have ever switched off. Also permanent.
+// And every Vigil you have ever switched off. Permanent.
 let _bossBonus = () => 0;
 export function registerBossBonus(fn) { _bossBonus = fn; }
 export function bossBonus(key) { try { return _bossBonus(key) || 0; } catch { return 0; } }

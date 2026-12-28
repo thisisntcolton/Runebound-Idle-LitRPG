@@ -20,8 +20,8 @@
 //     Ascension, which removed most of the reason to do it; this puts a
 //     reason back, and puts it in the fighter's hands specifically.
 //
-//  3. DEPTH IS PERMANENT. Your deepest reach survives Ascension and pays
-//     a standing bonus forever. It is the fighter's version of the
+//  3. DEPTH PAYS FOR THE CYCLE. Your deepest reach pays a standing bonus
+//     until you Ascend, which resets it and raises the ceiling. It is the fighter's version of the
 //     Artisan's town and the digger's keyring: a number that only ever
 //     goes up, earned the way they like to play.
 // ============================================================
@@ -46,7 +46,7 @@ export const DEEP = {
   BASE_CAP: 8,
   CAP_PER_CYCLE: 3,
 
-  /** Permanent, per depth ever reached. Small numbers; they add up. */
+  /** Per floor reached this cycle. Small numbers; they add up. */
   BONUS_PER_DEPTH: { damage: 0.01, gold: 0.015, drop_rate: 0.008 },
 
   /** Nothing below this is worth the walk. */

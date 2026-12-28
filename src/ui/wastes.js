@@ -257,8 +257,8 @@ function deepBlock() {
       The Wastes are other places stacked on each other, so there is a down. Hold a floor by
       putting down ${DEEP.CLEARS_PER_DEPTH} of what lives on it — every ${DEEP.WARDEN_EVERY}th floor
       is held by one thing instead — and the next one opens. <b>Nothing here needs a skill and
-      nothing here needs to be robbed first.</b> It is the fighter's road, and how deep you have
-      ever been is permanent.
+      nothing here needs to be robbed first.</b> It is the fighter's road. How deep you have been
+      pays you until you Ascend. Then it is a long way down again.
     </div>
 
     <div class="deep-card ${inIt ? 'active' : ''}">

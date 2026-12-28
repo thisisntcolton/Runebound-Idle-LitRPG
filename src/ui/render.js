@@ -422,7 +422,7 @@ function updateAbilityBar() {
   const chips = document.querySelectorAll('.ability-chip');
   if (!chips.length) return;
   const st = abilityStatus().filter(s => s.unlocked && s.ability);
-  const key = st.map(s => s.ready ? 'r' : Math.ceil(s.cooldown / 500)).join(',');
+  const key = st.map(s => s.primed ? 'p' : s.ready ? 'r' : Math.ceil(s.cooldown / 500)).join(',');
   if (key === lastAbilKey) return;
   lastAbilKey = key;
   st.forEach((s, i) => {
@@ -431,6 +431,12 @@ function updateAbilityBar() {
     const fill = chip.querySelector('.ability-cd-fill');
     if (fill) fill.style.width = (s.ability.cooldown ? (1 - s.cooldown / s.ability.cooldown) * 100 : 100) + '%';
     chip.classList.toggle('ready', s.ready);
+    chip.classList.toggle('primed', s.primed);
+    if (s.slot.id === 'strike') {
+      const label = chip.querySelector('.ability-state');
+      if (label) label.textContent = s.primed ? 'primed' : s.ready ? 'click' : '';
+      if (chip.hasAttribute('aria-pressed')) chip.setAttribute('aria-pressed', s.primed);
+    }
   });
 }
 

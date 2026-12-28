@@ -342,12 +342,12 @@ export function combatPanel(ui) {
   const abilBar = abilityStatus().filter(s => s.unlocked && s.ability).map(s => {
     const pct = s.ability.cooldown ? (1 - s.cooldown / s.ability.cooldown) * 100 : 100;
     return `
-      <div class="ability-chip ${s.ready ? 'ready' : ''}" ${s.slot.id === 'strike' && s.ready ? 'data-act="fire-ability"' : ''}
+      <div class="ability-chip ${s.ready ? 'ready' : ''} ${s.primed ? 'primed' : ''}" ${s.slot.id === 'strike' ? `data-act="fire-ability" aria-pressed="${s.primed}"` : ''}
            title="${s.ability.name} — ${s.ability.desc}">
         <span>${abilityIcon(s.ability)}</span>
         <span>${s.ability.name}</span>
         <span class="ability-cd"><span class="ability-cd-fill" style="width:${pct}%"></span></span>
-        ${s.slot.id === 'strike' && s.ready ? '<span class="muted" style="font-size:10px">click</span>' : ''}
+        ${s.slot.id === 'strike' ? `<span class="ability-state">${s.primed ? 'primed' : s.ready ? 'click' : ''}</span>` : ''}
       </div>`;
   }).join('');
 

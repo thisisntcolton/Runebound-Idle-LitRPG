@@ -11,6 +11,8 @@ import { BUILDINGS } from '../src/data/town.js';
 import { ENCOUNTERS } from '../src/data/encounters.js';
 import { CHAINS } from '../src/data/adventure.js';
 import { KEPT, LOST } from '../src/data/persistence.js';
+import { DUNGEONS } from '../src/data/dungeons.js';
+import { RARITY_TIERS, RARITY_PROFILES } from '../src/data/loot.js';
 import { readFileSync } from 'node:fs';
 import { TIDBITS } from '../src/data/codex.js';
 import { TRAINABLE_SKILLS } from '../src/data/skills.js';
@@ -244,6 +246,45 @@ console.log('\nBuild stamp:');
   const html = readFileSync(new URL('../runebound.html', import.meta.url), 'utf8');
   if (!/id="build-stamp"/.test(html)) { console.log('  ✗ runebound.html has nowhere to print the build'); bad++; }
   else console.log('  ✓ the page has somewhere to print it');
+}
+
+// ---------------- Everything you can fight can fight ----------------
+//
+// The Syndicate camp shipped with no maxHit and a loot list in a shape the
+// roller ignores: three enemies that dealt NaN and dropped nothing.
+{
+  console.log('\n[enemies]');
+  const before = bad;
+  const number = (m, key, min = 1) => {
+    if (!(Number.isFinite(m[key]) && m[key] >= min)) { console.log(`  ✗ ${m.id || m.name}: ${key} is ${m[key]}`); bad++; }
+  };
+  const fighter = m => {
+    for (const key of ['hp', 'attack', 'maxHit', 'attackSpeed']) number(m, key);
+    number(m, 'defense', 0);
+    if (!Array.isArray(m.gold) || m.gold.length !== 2 || !(m.gold[0] >= 0) || !(m.gold[1] >= m.gold[0])) {
+      console.log(`  ✗ ${m.id || m.name}: gold should be [low, high]`); bad++;
+    }
+  };
+  let fighters = 0;
+  for (const z of ZONES) for (const m of z.monsters) {
+    fighter(m); fighters++;
+    const fail = why => { console.log(`  ✗ ${m.id}: ${why}`); bad++; };
+    if (!RARITY_PROFILES[m.lootProfile]) fail(`loot profile is ${m.lootProfile}`);
+    if (!m.loot || Array.isArray(m.loot) || !Object.keys(m.loot).length) { fail('loot is not a table of tiers'); continue; }
+    for (const [tier, pool] of Object.entries(m.loot)) {
+      if (!RARITY_TIERS.includes(tier)) fail(`unknown loot tier ${tier}`);
+      if (!Array.isArray(pool) || !pool.length) { fail(`${tier} is empty`); continue; }
+      for (const drop of pool) {
+        if (!ITEMS[drop.item]) fail(`drops unknown item ${drop.item}`);
+        const [low, high] = Array.isArray(drop.qty) ? drop.qty : [drop.qty ?? 1, drop.qty ?? 1];
+        if (!(low >= 1 && high >= low)) fail(`drops ${drop.item} in a quantity of ${drop.qty}`);
+      }
+    }
+    // A roll with nothing at its tier falls down the ladder; the bottom must hold.
+    if (!m.loot.common?.length) fail('has nothing at common to fall back on');
+  }
+  for (const d of DUNGEONS) for (const m of [...d.waves, d.boss]) { fighter(m); fighters++; }
+  if (bad === before) console.log(`  ✓ ${fighters} enemies have real numbers and loot that resolves`);
 }
 
 console.log(`\n${bad} problems`);
