@@ -53,6 +53,7 @@ body.orc-mobile .orc-combat header {
   position: absolute; left: 50%; top: var(--orc-combat-top, 6px); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px;
   box-sizing: border-box; width: max-content; max-width: var(--orc-combat-width, calc(100% - 16px)); padding: 3px 8px; border: 1px solid #a57d45; border-radius: 6px; background: #251c15e0; font-size: 11px;
 }
+body.orc-mobile .orc-combat[data-ground-warning] header { opacity: .35; }
 body.orc-mobile .orc-combat-utilities button { min-width: 44px; min-height: 32px; padding: 4px 9px; border: 1px solid #997344; border-radius: 5px; background: #4b3525; touch-action: manipulation; }
 body.orc-mobile .orc-combat-utilities button:disabled { opacity: .5; }
 body.orc-mobile .orc-combat-slots { position: absolute; left: var(--orc-cluster-x); top: var(--orc-cluster-y); width: var(--orc-cluster, 152px); height: var(--orc-cluster, 152px); transform: translate(-50%, -50%); }

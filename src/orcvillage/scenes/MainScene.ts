@@ -748,6 +748,8 @@ export class MainScene extends Phaser.Scene {
   // The check stands here so that a production build drops everything below it, bench data included.
   if(!import.meta.env.DEV&&import.meta.env.MODE!=='fixture')return;
   const {benchEncounter,benchScenarios}=await import('../data-encounter-bench');
+  const spent:number[]=[],tick=this.field.tick.bind(this.field);
+  this.field.tick=ms=>{const from=performance.now();tick(ms);if(spent.push(performance.now()-from)>4000)spent.shift();};
   const start=(id:string,options:{difficulty?:DifficultyId;immortal?:boolean}={})=>{
    const definition=benchEncounter(id,this.wild.region,this.player,options.difficulty);
    if(!definition||this.wild.region===4||this.wild.region===RIVERHAVEN)return false;
@@ -758,7 +760,9 @@ export class MainScene extends Phaser.Scene {
    this.encounters.start(definition);
    return true;
   };
-  Object.defineProperty(window,'orcBench',{configurable:true,value:{scenarios:benchScenarios,start}});
+  Object.defineProperty(window,'orcBench',{configurable:true,value:{scenarios:benchScenarios,start,shots:()=>this.field.shots.length,
+   /** Milliseconds per frame spent on enemies since the last call. */
+   cost:()=>{const mean=spent.reduce((sum,ms)=>sum+ms,0)/Math.max(1,spent.length),worst=Math.max(0,...spent);spent.length=0;return {mean:+mean.toFixed(3),worst:+worst.toFixed(2)};}}});
   if(!new URLSearchParams(location.search).has('orc-encounter'))return;
   const panel=document.createElement('label'),choice=document.createElement('select');
   Object.assign(panel.style,{position:'fixed',left:'8px',bottom:'8px',zIndex:'99999',background:'#241c12',color:'#f5dfb6',padding:'6px',font:'12px sans-serif'});
@@ -985,7 +989,8 @@ export class MainScene extends Phaser.Scene {
  }
  /** Warnings, guards and health bars for everyone in the fight. */
  private drawFoes(){
-  const {field,combatEffects:effects,player}=this,now=field.clock;
+  const {field,combatEffects:effects,player}=this,now=field.clock,crowded=field.engaged.length>1;
+  const target=this.targetCleared||!this.canFight?undefined:this.selectedCombatTarget();
   let near=0;
   for(const foe of field.foes){
    const {actor,bar}=foe.body,{strike,chant}=foe,warned=strike&&!strike.until,away=Math.hypot(foe.x-player.x,foe.y-player.y);
@@ -1001,12 +1006,11 @@ export class MainScene extends Phaser.Scene {
    effects.guard(actor,now<foe.guardUntil?foe.guardFacing:undefined,0xe0b070,foe.role?150:120);
    if(foe===this.roamer||foe.mood==='engaged'||foe.hurt||actor===this.chosenTarget){
     bar.update(actor,foe.health,foe.maxHealth,foe.body.legacy==='goblin-king'?0xe6bb50:0xd94b3d,
-     now<foe.openUntil&&now<foe.staggeredUntil?0x7fd4ff:now<foe.ralliedUntil?0xff9a3c:foe.elite||foe.boss?0xf2c14e:undefined);
+     now<foe.openUntil&&now<foe.staggeredUntil?0x7fd4ff:now<foe.ralliedUntil?0xff9a3c:foe.elite||foe.boss?0xf2c14e:undefined,crowded&&actor!==target?.62:1);
    }else bar.hide();
   }
   // In a crowd a ring of light keeps Gruk easy to find.
   effects.footing(near>1?player:undefined);
-  const target=this.targetCleared||!this.canFight?undefined:this.selectedCombatTarget();
   effects.aim(target&&(target===this.chosenTarget||this.combatTargets().length>1&&this.inCombat())&&Math.hypot(target.x-player.x,target.y-player.y)<=175?target:undefined,target===this.chosenTarget);
  }
  private updateCombatHud(now:number){
@@ -1015,8 +1019,7 @@ export class MainScene extends Phaser.Scene {
   const kit=this.combatSheet(),raid=this.raidEntry(enemy),foe=this.foesByActor.get(enemy);
   const status=(['guard','rage','warCry','slow','venom','evade'] as const).filter(id=>hasStatus(state,id,now)).map(id=>({guard:'Stance',rage:'Rage',warCry:'Battle Cry',slow:'Slowed',venom:'Poisoned',evade:'Dodging'})[id]).join(' / ');
   const title=this.targetCleared?'Free aim':raid?`Goblin raider · ${Math.ceil(raid.raider.hp)} HP`:foe?`${foe.elite?'★ ':''}${foe.name} Lv ${foe.rank} · ${foe.health}/${foe.maxHealth} HP`:'';
-  const against=this.field.engaged.length;
-  const notes=[status,!this.targetCleared&&foe?.role?.name,this.targetCleared?'':foe?this.enemyDifficulty(kit,foe):'Raid',against>1&&against+' enemies',
+  const notes=[status,!this.targetCleared&&foe?.role?.name,this.targetCleared?'':foe?this.enemyDifficulty(kit,foe):'Raid',
    kit.style.ranged&&'Arrows '+state.arrows,state.slots.includes('throw')&&'Stones '+this.player.inventory.stone];
   const utilities:UtilityView[]=[];
   if(!state.slots.includes('dodge')){
@@ -1028,7 +1031,8 @@ export class MainScene extends Phaser.Scene {
   if(!this.targetCleared)utilities.push({id:'clearTarget',label:mobile?'Free aim':'Clear',shortcut:'clearTarget'});
   const context=mobile?this.contextAction():'—';
   if(!['—','ATTACK','HUNT'].includes(context))utilities.push({id:'context',label:context.charAt(0)+context.slice(1).toLowerCase()});
-  this.combatHud.update({title,status:notes.filter(Boolean).join(' · '),slots:this.director.view(),utilities,danger:this.combatTelegraphScreenBounds()});
+  this.combatHud.update({title,status:notes.filter(Boolean).join(' · '),slots:this.director.view(),utilities,danger:this.combatTelegraphScreenBounds(),
+   fighter:this.onScreen({x:this.player.x,y:this.player.y-14},14)});
  }
  /** Where on the screen the next blow is going to land. */
  private combatTelegraphScreenBounds(){
@@ -1038,6 +1042,9 @@ export class MainScene extends Phaser.Scene {
   // An arc only endangers the ground in front of the attacker.
   const reach=ahead?pattern.range*.55:0,radius=ahead?pattern.range*.55:pattern.range;
   const point={x:next.point.x+facing.x/length*reach,y:next.point.y+facing.y/length*reach};
+  return this.onScreen(point,radius);
+ }
+ private onScreen(point:{x:number;y:number},radius:number){
   const camera=this.cameras.main,canvas=this.game.canvas.getBoundingClientRect();
   const origin=camera.getWorldPoint(0,0);
   const scaleX=canvas.width/this.scale.width,scaleY=canvas.height/this.scale.height;
@@ -1054,10 +1061,16 @@ export class MainScene extends Phaser.Scene {
  }
  private enemyDifficulty(kit:ReturnType<MainScene['combatSheet']>,foe:SceneFoe){
   if(foe.body.legacy==='rabbit')return 'Low risk';
-  const defense=this.foeStats(foe),{damage,attackMs}=foe.creature,plain=foe.body.helper||foe.body.legacy;
-  const timeToDefeat=Math.max(0,Math.max(1,foe.health)/Math.max(.1,averageStrike(kit.stats,defense,kit.damage*damageShare(ability('basic')),kit.type))-1)*this.lightAttackTime(kit);
-  // Friends in the fight count for part of a threat each: they take turns.
-  const pressure=(timeToDefeat/Math.max(600,attackMs)+1)*averageStrike(defense,kit.stats,damage,plain?undefined:foe.profile.attack)/Math.max(1,this.wild.health)*(1+Math.max(0,this.field.engaged.length-1)*.45);
+  // A member of a group brings the others along. They fall one after another and take turns, so each counts in part.
+  const group=foe.group?this.field.foes.filter(entry=>entry.group===foe.group):[foe],turns=group.length>1?.6:1;
+  let time=0,threat=0,first=0;
+  for(const entry of group){
+   const defense=this.foeStats(entry),plain=entry.body.helper||entry.body.legacy;
+   time+=Math.max(0,entry.health/Math.max(.1,averageStrike(kit.stats,defense,kit.damage*damageShare(ability('basic')),kit.type))-1)*this.lightAttackTime(kit);
+   const strike=averageStrike(defense,kit.stats,entry.creature.damage,plain?undefined:entry.profile.attack);
+   threat+=strike/Math.max(600,entry.role?.interval??entry.creature.attackMs);first+=strike;
+  }
+  const pressure=(time*threat*turns+first*turns)/Math.max(1,this.wild.health);
   return pressure>=.85?'High risk':pressure>=.35?'Moderate risk':'Low risk';
  }
  private combatAttackDetails(kit:ReturnType<MainScene['combatSheet']>){

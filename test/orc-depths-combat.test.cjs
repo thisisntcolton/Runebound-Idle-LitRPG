@@ -281,3 +281,43 @@ test('old saves gain the four abilities and keep everything else; new saves stay
  assert.deepEqual(damaged.slots,['cleave','basic','heavy','throw']);assert.deepEqual(damaged.wear,{shield:1});assert.equal(damaged.breath,0);
  for(const family of Object.keys(weaponFamilies))assert.ok(weaponStyles[family],family);
 });
+
+test('several blows on one guard each cost stamina and wear once',()=>{
+ const w=world({weapon:'sword',offhand:'shield'}),front=[{x:30,y:0},{x:26,y:14},{x:26,y:-14}];
+ w.director.press(3);w.run(900);
+ const spent=[],worn=[];
+ for(const from of front){const stamina=w.stamina,wear=JSON.stringify(w.progress.combat);assert.equal(w.hit({from}).outcome,'block');spent.push(stamina-w.stamina);worn.push(wear!==JSON.stringify(w.progress.combat));}
+ assert.ok(spent.every(cost=>cost>0));assert.ok(Math.max(...spent)-Math.min(...spent)<1e-9,'the third blow costs what the first did');assert.deepEqual(worn,[true,true,true]);
+ const stamina=w.stamina,behind=w.hit({from:{x:-30,y:0}});
+ assert.equal(behind.outcome,'hit','one behind Gruk gets past');assert.equal(w.stamina,stamina);assert.ok(w.director.fighter.blocking,'and the guard towards the others stays up');
+});
+
+test('a perfect block answers each blow that lands in its window, and only those',()=>{
+ const w=world({weapon:'sword',offhand:'shield'});
+ w.director.press(3);w.run(60);
+ assert.equal(w.hit({from:{x:30,y:0}}).outcome,'perfect');assert.equal(w.hit({from:{x:28,y:10}}).outcome,'perfect');
+ w.run(900);assert.equal(w.hit({from:{x:30,y:0}}).outcome,'block');
+});
+
+test('pressed by several, a tired guard breaks once and the next blow lands',()=>{
+ const w=world({weapon:'sword',offhand:'shield'});
+ w.director.press(3);w.run(900);w.stamina=1;
+ assert.equal(w.hit().outcome,'broken');assert.equal(w.hit({from:{x:28,y:10}}).outcome,'hit');
+ assert.equal(w.cues.filter(cue=>cue.type==='guarded'&&cue.outcome==='broken').length,1);
+});
+
+test('a wide blow lands in full on the target and partly on the others, once each',()=>{
+ const targets=[{x:26,y:0},{x:24,y:12},{x:24,y:-12},{x:-26,y:0}],w=world({weapon:'sword',xp:5e6,targets,slots:['cleave','heavy','throw','block']});
+ w.tap(0);w.run(1500);
+ const by=target=>w.blows.filter(entry=>entry.target===target).map(entry=>entry.blow.coefficient);
+ const [full]=by(targets[0]);assert.equal(by(targets[0]).length,1);assert.equal(by(targets[3]).length,0,'nobody behind him');
+ const share=ability('cleave').hit?.share??combatTuning.secondaryShare;
+ for(const other of [targets[1],targets[2]]){assert.equal(by(other).length,1);assert.ok(Math.abs(by(other)[0]-full*share)<1e-9);}
+});
+
+test('peaceful bystanders are neither chosen nor caught by a wide blow, unless picked',()=>{
+ const foe={x:28,y:0},friend={x:22,y:6,peaceful:true};
+ const make=()=>{const w=world({weapon:'sword',xp:5e6,targets:[friend,foe],slots:['cleave','heavy','throw','block']});w.director.host.hostile=target=>!target.peaceful;return w;};
+ const w=make();w.tap(0);w.run(1500);assert.deepEqual(w.blows.map(entry=>entry.target),[foe]);
+ const picked=make();picked.preferred=friend;picked.tap(0);picked.run(1500);assert.ok(picked.blows.some(entry=>entry.target===friend));
+});

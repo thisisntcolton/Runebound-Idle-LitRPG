@@ -5,10 +5,13 @@ import type { SlotView } from '../systems/CombatDirector';
 
 export type CombatUtility='dodge'|'target'|'clearTarget'|'context';
 export interface UtilityView {id:CombatUtility;label:string;shortcut?:Shortcut;issue?:string;remaining?:number}
+export interface ScreenCircle {x:number;y:number;radius:number}
 export interface CombatHudState {
  title:string;status:string;slots:readonly SlotView[];utilities:readonly UtilityView[];
  /** Warned ground in page pixels. The bar fades where it would cover it. */
- danger?:{x:number;y:number;radius:number};
+ danger?:ScreenCircle;
+ /** Gruk's body on the screen. */
+ fighter:ScreenCircle;
 }
 export interface CombatHudActions {press(slot:number):void;release(slot:number):void;run(utility:CombatUtility):void}
 
@@ -84,6 +87,7 @@ class SlotButton {
 /** The four ability slots. One set of controls serves keyboard, mouse and touch; only the layout differs. */
 export class CombatHud {
  private readonly root=document.createElement('section');
+ private readonly header=document.createElement('header');
  private readonly title=document.createElement('p');
  private readonly utilities=document.createElement('div');
  private readonly grid=document.createElement('div');
@@ -98,8 +102,7 @@ export class CombatHud {
   this.title.className='orc-combat-target';this.utilities.className='orc-combat-utilities';this.grid.className='orc-combat-slots';
   this.slots=[0,1,2,3].map(slot=>new SlotButton(slot,actions,focusWorld));
   this.grid.append(...this.slots.map(slot=>slot.root));
-  const header=document.createElement('header');
-  header.append(this.title,this.utilities);this.root.append(header,this.grid);
+  this.header.append(this.title,this.utilities);this.root.append(this.header,this.grid);
   canvas.parentElement!.append(this.root);
   window.addEventListener('orc-layout-change',this.layout);
  }
@@ -131,10 +134,12 @@ export class CombatHud {
   }
   if(!this.visible){this.visible=true;this.root.hidden=false;document.body.classList.add('orc-fighting');this.layout();}
   else if(isMobileLayout()&&performance.now()-this.positionedAt>=400)this.layout();
-  this.root.toggleAttribute('data-ground-warning',!isMobileLayout()&&!!state.danger&&this.covers(state.danger));
+  // Controls may cover the fight on a small screen or near the edge of a map. Let it show through.
+  const mobile=isMobileLayout(),panel=mobile?this.header:this.root;
+  this.root.toggleAttribute('data-ground-warning',!!state.danger&&this.covers(panel,state.danger)||mobile&&this.covers(panel,state.fighter));
  }
- private covers(danger:{x:number;y:number;radius:number}){
-  const {left,right,top,bottom}=this.root.getBoundingClientRect();
+ private covers(panel:HTMLElement,danger:ScreenCircle){
+  const {left,right,top,bottom}=panel.getBoundingClientRect();
   return Math.hypot(Math.max(left,Math.min(right,danger.x))-danger.x,Math.max(top,Math.min(bottom,danger.y))-danger.y)<danger.radius;
  }
  hide(){

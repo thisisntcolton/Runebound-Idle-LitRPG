@@ -243,9 +243,10 @@ export class Battlefield<B=unknown> {
   }
   // Those without room to strike keep moving around the fight instead of queueing.
   if(!pressing||backing)bearing+=(foe.serial%2?26:-26)*degrees;
-  const ring=pressing&&!backing?reach*.74:reach+26+(foe.serial%3)*6;
+  // Bodies are taller than they are wide, so those above and below stand a little further off.
+  const tall=1.15,ring=pressing&&!backing?reach*.74:reach+26+(foe.serial%3)*6;
   for(const turn of [0,30,-30,60,-60]){
-   const angle=bearing+turn*degrees,spot={x:player.x+Math.cos(angle)*ring,y:player.y+Math.sin(angle)*ring};
+   const angle=bearing+turn*degrees,spot={x:player.x+Math.cos(angle)*ring,y:player.y+Math.sin(angle)*ring*tall};
    if(route.open(spot)){foe.destination=spot;return;}
   }
   foe.destination=distance>reach*.8||!foe.clear?{...player}:undefined;
