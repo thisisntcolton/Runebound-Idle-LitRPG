@@ -1,0 +1,4130 @@
+{
+  "packId": "PR-ART-001",
+  "version": "1.0.0",
+  "status": "exported_for_review",
+  "sourceRef": {
+    "mainCommit": "1f90d4f506ea03225651b70f37718130db5dfa81",
+    "file": "public/assets/runebound/runtime/locations/hearthwick-town-map.png",
+    "blobSha": "16c4a6589cdd23bc938d2f8ec7b1e9b3f0ccb65e"
+  },
+  "sourceMasters": [
+    {
+      "file": "source/arcane-district.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 3371927,
+      "sha256": "01929260c65e617df189cf7d14a6714c78d037a67d4c60c20f11cb5da9e2db1c"
+    },
+    {
+      "file": "source/bridge-resource-icons.png",
+      "dimensions": [
+        1983,
+        793
+      ],
+      "bytes": 1592575,
+      "sha256": "592f090b510618483c4085bd766dcc6de9ebc7c5f8a4820fa1103a8ade2bf072"
+    },
+    {
+      "file": "source/building-variations.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2743929,
+      "sha256": "683bcfe04f3917f660874ecb4d3e6f719d238959ab42a2a575b12707cc62f0c6"
+    },
+    {
+      "file": "source/buildings-expansion-a.png",
+      "dimensions": [
+        1263,
+        1246
+      ],
+      "bytes": 2355037,
+      "sha256": "033112ce13bb88ed758073c173df2b95999e48c05667a6d8c7de163683525b87"
+    },
+    {
+      "file": "source/buildings-expansion-b.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2737477,
+      "sha256": "02f51f1fc1f8eb83b6e2f6e37d3e2cd8ad918bc1caf36dd085e5b0ccf24e9d4a"
+    },
+    {
+      "file": "source/buildings-legacy.png",
+      "dimensions": [
+        1312,
+        1199
+      ],
+      "bytes": 2509286,
+      "sha256": "8d2400a2e5fcb0f2fadad081aa8566d16a9f9e8e9ec86a28b5906015dce2b514"
+    },
+    {
+      "file": "source/craftsmens-ward.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 3162688,
+      "sha256": "1442b6e63232c404b66b784c8d8ab2f60343a39b668dff5389e290c08d4c1b7e"
+    },
+    {
+      "file": "source/merchant-quarter.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 3376752,
+      "sha256": "944bc6bc2c83dad88250d646f91241ab545e15eeb4d5607065ecf7a212645ec9"
+    },
+    {
+      "file": "source/modular-props.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 1484788,
+      "sha256": "f234921f95be39bdc5146c801d882dd85fa8dd0b0447761af1e8e657681a56db"
+    },
+    {
+      "file": "source/old-hearthwick.png",
+      "dimensions": [
+        1560,
+        1008
+      ],
+      "bytes": 3472379,
+      "sha256": "fe8427b83bbc221e2246085f4bc2685e6716eec76e1692e939d8cd27e2a30af3"
+    },
+    {
+      "file": "source/portal-home-states.png",
+      "dimensions": [
+        1263,
+        1246
+      ],
+      "bytes": 1887617,
+      "sha256": "3f91b34d76fd12d8fd4ea47e4effda6d10de344c0a562ed34ccc07f81c38152e"
+    },
+    {
+      "file": "source/portal-realm-variants.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2986028,
+      "sha256": "6e9303136329fd993548e43d61420915e0a31e4b2d67fe3767b61cbc0a29d22b"
+    },
+    {
+      "file": "source/portal-vfx.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "bytes": 2722686,
+      "sha256": "d6464720f87e3beab2a4722936ab084773ac42dc305261feb98054568a759d72"
+    },
+    {
+      "file": "source/ui-emblems.png",
+      "dimensions": [
+        1244,
+        1264
+      ],
+      "bytes": 2450677,
+      "sha256": "dc5f179fd3d32e5121a29e04add10ac190b8ebb9d54384c24acb13679994be5d"
+    },
+    {
+      "file": "source/world-atlas.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 2989392,
+      "sha256": "670e427ad91ed28454007ba31ff146ea8158324c5deb3b9fd1ffb245f7ea6b70"
+    }
+  ],
+  "locations": [
+    {
+      "id": "old-hearthwick",
+      "file": "runtime/locations/old-hearthwick.webp",
+      "dimensions": [
+        1280,
+        827
+      ],
+      "bytes": 466040,
+      "sha256": "507ba0e9a6338ba1c48db484e95376decc620d72ab6a836b5a5a22e2da978999",
+      "source": "source/old-hearthwick.png",
+      "nativeSize": [
+        1560,
+        1008
+      ],
+      "plotCount": 9,
+      "plotIdPolicy": "existing slots 0–8 preserved; expansion appended only after migration approval",
+      "plots": [
+        {
+          "proposedIndex": 0,
+          "groundAnchorPx": [
+            345,
+            322
+          ],
+          "groundAnchorUV": [
+            0.221154,
+            0.319444
+          ],
+          "buildPadPx": [
+            165,
+            165,
+            364,
+            181
+          ],
+          "buildPadUV": [
+            0.105769,
+            0.16369,
+            0.233333,
+            0.179563
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 1,
+          "groundAnchorPx": [
+            779,
+            322
+          ],
+          "groundAnchorUV": [
+            0.499359,
+            0.319444
+          ],
+          "buildPadPx": [
+            591,
+            166,
+            369,
+            179
+          ],
+          "buildPadUV": [
+            0.378846,
+            0.164683,
+            0.236538,
+            0.177579
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 2,
+          "groundAnchorPx": [
+            1223,
+            322
+          ],
+          "groundAnchorUV": [
+            0.783974,
+            0.319444
+          ],
+          "buildPadPx": [
+            1028,
+            165,
+            402,
+            181
+          ],
+          "buildPadUV": [
+            0.658974,
+            0.16369,
+            0.257692,
+            0.179563
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 3,
+          "groundAnchorPx": [
+            337,
+            552
+          ],
+          "groundAnchorUV": [
+            0.216026,
+            0.547619
+          ],
+          "buildPadPx": [
+            145,
+            390,
+            382,
+            182
+          ],
+          "buildPadUV": [
+            0.092949,
+            0.386905,
+            0.244872,
+            0.180556
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 4,
+          "groundAnchorPx": [
+            782,
+            552
+          ],
+          "groundAnchorUV": [
+            0.501282,
+            0.547619
+          ],
+          "buildPadPx": [
+            584,
+            390,
+            389,
+            182
+          ],
+          "buildPadUV": [
+            0.374359,
+            0.386905,
+            0.249359,
+            0.180556
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 5,
+          "groundAnchorPx": [
+            1221,
+            552
+          ],
+          "groundAnchorUV": [
+            0.782692,
+            0.547619
+          ],
+          "buildPadPx": [
+            1030,
+            390,
+            394,
+            182
+          ],
+          "buildPadUV": [
+            0.660256,
+            0.386905,
+            0.252564,
+            0.180556
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 6,
+          "groundAnchorPx": [
+            322,
+            793
+          ],
+          "groundAnchorUV": [
+            0.20641,
+            0.786706
+          ],
+          "buildPadPx": [
+            127,
+            619,
+            397,
+            198
+          ],
+          "buildPadUV": [
+            0.08141,
+            0.614087,
+            0.254487,
+            0.196429
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 7,
+          "groundAnchorPx": [
+            781,
+            793
+          ],
+          "groundAnchorUV": [
+            0.500641,
+            0.786706
+          ],
+          "buildPadPx": [
+            587,
+            620,
+            393,
+            193
+          ],
+          "buildPadUV": [
+            0.376282,
+            0.615079,
+            0.251923,
+            0.191468
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 8,
+          "groundAnchorPx": [
+            1231,
+            793
+          ],
+          "groundAnchorUV": [
+            0.789103,
+            0.786706
+          ],
+          "buildPadPx": [
+            1035,
+            619,
+            397,
+            196
+          ],
+          "buildPadUV": [
+            0.663462,
+            0.614087,
+            0.254487,
+            0.194444
+          ],
+          "displayCellNativePx": 213
+        }
+      ]
+    },
+    {
+      "id": "merchant-quarter",
+      "file": "runtime/locations/merchant-quarter.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes": 403194,
+      "sha256": "fc7ea293f6a640a50e8b3c162781d8ad05b776bf83ba342a02877c6e8fc02a27",
+      "source": "source/merchant-quarter.png",
+      "nativeSize": [
+        1672,
+        941
+      ],
+      "plotCount": 3,
+      "plotIdPolicy": "existing slots 0–8 preserved; expansion appended only after migration approval",
+      "plots": [
+        {
+          "proposedIndex": 9,
+          "groundAnchorPx": [
+            321,
+            590
+          ],
+          "groundAnchorUV": [
+            0.191986,
+            0.626993
+          ],
+          "buildPadPx": [
+            113,
+            395,
+            426,
+            215
+          ],
+          "buildPadUV": [
+            0.067584,
+            0.419766,
+            0.254785,
+            0.22848
+          ],
+          "displayCellNativePx": 288
+        },
+        {
+          "proposedIndex": 10,
+          "groundAnchorPx": [
+            832,
+            590
+          ],
+          "groundAnchorUV": [
+            0.497608,
+            0.626993
+          ],
+          "buildPadPx": [
+            622,
+            395,
+            431,
+            215
+          ],
+          "buildPadUV": [
+            0.37201,
+            0.419766,
+            0.257775,
+            0.22848
+          ],
+          "displayCellNativePx": 288
+        },
+        {
+          "proposedIndex": 11,
+          "groundAnchorPx": [
+            1350,
+            590
+          ],
+          "groundAnchorUV": [
+            0.807416,
+            0.626993
+          ],
+          "buildPadPx": [
+            1126,
+            395,
+            442,
+            215
+          ],
+          "buildPadUV": [
+            0.673445,
+            0.419766,
+            0.264354,
+            0.22848
+          ],
+          "displayCellNativePx": 288
+        }
+      ]
+    },
+    {
+      "id": "craftsmens-ward",
+      "file": "runtime/locations/craftsmens-ward.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes": 361678,
+      "sha256": "20108c1d0432e69bf3cda5a04951f4a3b65b064670c61fa3ad524135bbcf1dc4",
+      "source": "source/craftsmens-ward.png",
+      "nativeSize": [
+        1672,
+        941
+      ],
+      "plotCount": 3,
+      "plotIdPolicy": "existing slots 0–8 preserved; expansion appended only after migration approval",
+      "plots": [
+        {
+          "proposedIndex": 12,
+          "groundAnchorPx": [
+            335,
+            550
+          ],
+          "groundAnchorUV": [
+            0.200359,
+            0.584485
+          ],
+          "buildPadPx": [
+            153,
+            335,
+            371,
+            236
+          ],
+          "buildPadUV": [
+            0.091507,
+            0.356004,
+            0.22189,
+            0.250797
+          ],
+          "displayCellNativePx": 282
+        },
+        {
+          "proposedIndex": 13,
+          "groundAnchorPx": [
+            836,
+            550
+          ],
+          "groundAnchorUV": [
+            0.5,
+            0.584485
+          ],
+          "buildPadPx": [
+            635,
+            327,
+            391,
+            246
+          ],
+          "buildPadUV": [
+            0.379785,
+            0.347503,
+            0.233852,
+            0.261424
+          ],
+          "displayCellNativePx": 282
+        },
+        {
+          "proposedIndex": 14,
+          "groundAnchorPx": [
+            1325,
+            550
+          ],
+          "groundAnchorUV": [
+            0.792464,
+            0.584485
+          ],
+          "buildPadPx": [
+            1121,
+            329,
+            404,
+            243
+          ],
+          "buildPadUV": [
+            0.670455,
+            0.349628,
+            0.241627,
+            0.258236
+          ],
+          "displayCellNativePx": 282
+        }
+      ]
+    },
+    {
+      "id": "arcane-district",
+      "file": "runtime/locations/arcane-district.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes": 392390,
+      "sha256": "6664c997847acc411579d1dda0c007707982c2d6071a82a9f4535748579b71fe",
+      "source": "source/arcane-district.png",
+      "nativeSize": [
+        1672,
+        941
+      ],
+      "plotCount": 3,
+      "plotIdPolicy": "existing slots 0–8 preserved; expansion appended only after migration approval",
+      "plots": [
+        {
+          "proposedIndex": 15,
+          "groundAnchorPx": [
+            330,
+            630
+          ],
+          "groundAnchorUV": [
+            0.197368,
+            0.669501
+          ],
+          "buildPadPx": [
+            130,
+            416,
+            405,
+            224
+          ],
+          "buildPadUV": [
+            0.077751,
+            0.442083,
+            0.242225,
+            0.238045
+          ],
+          "displayCellNativePx": 288
+        },
+        {
+          "proposedIndex": 16,
+          "groundAnchorPx": [
+            835,
+            630
+          ],
+          "groundAnchorUV": [
+            0.499402,
+            0.669501
+          ],
+          "buildPadPx": [
+            628,
+            416,
+            413,
+            224
+          ],
+          "buildPadUV": [
+            0.375598,
+            0.442083,
+            0.24701,
+            0.238045
+          ],
+          "displayCellNativePx": 288
+        },
+        {
+          "proposedIndex": 17,
+          "groundAnchorPx": [
+            1344,
+            630
+          ],
+          "groundAnchorUV": [
+            0.803828,
+            0.669501
+          ],
+          "buildPadPx": [
+            1135,
+            416,
+            402,
+            224
+          ],
+          "buildPadUV": [
+            0.678828,
+            0.442083,
+            0.240431,
+            0.238045
+          ],
+          "displayCellNativePx": 288
+        }
+      ]
+    }
+  ],
+  "atlas": [
+    {
+      "id": "buildings-legacy",
+      "kind": "building",
+      "file": "runtime/atlases/buildings-legacy.png",
+      "dimensions": [
+        768,
+        768
+      ],
+      "bytes": 816371,
+      "sha256": "af76d9d64154cfaeef94c10ce20432fbe1d799fb813c4cfe09650a5a4b34f92a",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        256,
+        256
+      ],
+      "source": "source/buildings-legacy.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          437,
+          875,
+          1312
+        ],
+        "y": [
+          0,
+          400,
+          799,
+          1199
+        ]
+      },
+      "spriteIds": [
+        "lumber_yard",
+        "market_stall",
+        "cafe",
+        "apothecary",
+        "smithy",
+        "inn",
+        "hatchery",
+        "herb_garden",
+        "quarry"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    },
+    {
+      "id": "buildings-expansion-a",
+      "kind": "building",
+      "file": "runtime/atlases/buildings-expansion-a.png",
+      "dimensions": [
+        768,
+        768
+      ],
+      "bytes": 811897,
+      "sha256": "f0f5fb88ee4c8901cb08f4fd4fd89f56f2b71f67685e635ddf42397fb8dae646",
+      "grid": [
+        3,
+        3
+      ],
+      "cell": [
+        256,
+        256
+      ],
+      "source": "source/buildings-expansion-a.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          419,
+          842,
+          1263
+        ],
+        "y": [
+          0,
+          415,
+          805,
+          1246
+        ]
+      },
+      "spriteIds": [
+        "pr_town_hall",
+        "pr_warehouse",
+        "pr_trade_guild",
+        "pr_caravan_depot",
+        "pr_hunters_lodge",
+        "pr_tannery",
+        "pr_artificers_workshop",
+        "pr_arcane_academy",
+        "pr_training_grounds"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    },
+    {
+      "id": "buildings-expansion-b",
+      "kind": "building",
+      "file": "runtime/atlases/buildings-expansion-b.png",
+      "dimensions": [
+        768,
+        512
+      ],
+      "bytes": 511822,
+      "sha256": "f9e77266834a0f0317a1fababfc71bb51fa5d4b12721cc4b2eb3b533d7444220",
+      "grid": [
+        3,
+        2
+      ],
+      "cell": [
+        256,
+        256
+      ],
+      "source": "source/buildings-expansion-b.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          512,
+          1024,
+          1536
+        ],
+        "y": [
+          0,
+          512,
+          1024
+        ]
+      },
+      "spriteIds": [
+        "pr_expedition_hall",
+        "pr_grand_library",
+        "pr_museum",
+        "pr_master_kitchen",
+        "pr_treasury",
+        "pr_construction_site"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    },
+    {
+      "id": "building-variations",
+      "kind": "building_variant",
+      "file": "runtime/atlases/building-variations.png",
+      "dimensions": [
+        768,
+        512
+      ],
+      "bytes": 516328,
+      "sha256": "a65bb01117515af3e74061f3ae1a865b686e6f484fc917c3db3ae18196ad8d61",
+      "grid": [
+        3,
+        2
+      ],
+      "cell": [
+        256,
+        256
+      ],
+      "source": "source/building-variations.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          512,
+          1024,
+          1536
+        ],
+        "y": [
+          0,
+          512,
+          1024
+        ]
+      },
+      "spriteIds": [
+        "pr_town_hall_advanced",
+        "pr_warehouse_advanced",
+        "pr_timber_mill",
+        "pr_ancient_grove",
+        "pr_weapons_foundry",
+        "pr_armorers_hall"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    },
+    {
+      "id": "portal-home-states",
+      "kind": "portal",
+      "file": "runtime/atlases/portal-home-states.png",
+      "dimensions": [
+        640,
+        640
+      ],
+      "bytes": 467779,
+      "sha256": "ee97f99b63801facc71c6bfc7b92753f43c712a3a86cb77c65c51b91c3f86305",
+      "grid": [
+        2,
+        2
+      ],
+      "cell": [
+        320,
+        320
+      ],
+      "source": "source/portal-home-states.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          632,
+          1263
+        ],
+        "y": [
+          0,
+          623,
+          1246
+        ]
+      },
+      "spriteIds": [
+        "pr_portal_home_dormant",
+        "pr_portal_home_charged",
+        "pr_portal_home_stabilized",
+        "pr_portal_home_expanded"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    },
+    {
+      "id": "portal-realm-variants",
+      "kind": "portal",
+      "file": "runtime/atlases/portal-realm-variants.png",
+      "dimensions": [
+        960,
+        640
+      ],
+      "bytes": 931182,
+      "sha256": "de48b3393d2a98422a068974ad8f832bce1b586e8f346089b42f32fb574f1c67",
+      "grid": [
+        3,
+        2
+      ],
+      "cell": [
+        320,
+        320
+      ],
+      "source": "source/portal-realm-variants.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          512,
+          1024,
+          1536
+        ],
+        "y": [
+          0,
+          509,
+          1024
+        ]
+      },
+      "spriteIds": [
+        "pr_portal_emberforge",
+        "pr_portal_verdantia",
+        "pr_portal_mirrorfen",
+        "pr_portal_frostward",
+        "pr_portal_astralis",
+        "pr_portal_locked"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    },
+    {
+      "id": "modular-props",
+      "kind": "prop",
+      "file": "runtime/atlases/modular-props.png",
+      "dimensions": [
+        512,
+        384
+      ],
+      "bytes": 233442,
+      "sha256": "ff01eccb8f6759536aba708a13110c42dc29a45d12c15ac6a641a1e1db08cda9",
+      "grid": [
+        4,
+        3
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "source": "source/modular-props.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          362,
+          724,
+          1086,
+          1448
+        ],
+        "y": [
+          0,
+          362,
+          724,
+          1086
+        ]
+      },
+      "spriteIds": [
+        "pr_prop_crate_stack",
+        "pr_prop_sacks",
+        "pr_prop_barrels",
+        "pr_prop_handcart",
+        "pr_prop_signpost",
+        "pr_prop_planter",
+        "pr_prop_stone_wall",
+        "pr_prop_wood_fence",
+        "pr_prop_lantern",
+        "pr_prop_scaffold",
+        "pr_prop_cobble_patch",
+        "pr_prop_building_materials"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    },
+    {
+      "id": "ui-emblems",
+      "kind": "ui_icon",
+      "file": "runtime/atlases/ui-emblems.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 387201,
+      "sha256": "52703c7d1241514238036182fb6b6ecc960a5621d7480b43ca7d55e4ae8b8c7c",
+      "grid": [
+        4,
+        4
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "source": "source/ui-emblems.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          317,
+          622,
+          933,
+          1244
+        ],
+        "y": [
+          0,
+          327,
+          632,
+          933,
+          1264
+        ]
+      },
+      "spriteIds": [
+        "pr_emblem_hearthwick",
+        "pr_emblem_emberforge",
+        "pr_emblem_verdantia",
+        "pr_emblem_mirrorfen",
+        "pr_emblem_frostward",
+        "pr_emblem_astralis",
+        "pr_ui_cargo",
+        "pr_ui_trade_wagon",
+        "pr_ui_warehouse",
+        "pr_ui_charter",
+        "pr_ui_route",
+        "pr_ui_arrived",
+        "pr_ui_paused",
+        "pr_ui_stockout",
+        "pr_ui_staff",
+        "pr_ui_project_complete"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    },
+    {
+      "id": "bridge-resource-icons",
+      "kind": "item_icon",
+      "file": "runtime/atlases/bridge-resource-icons.png",
+      "dimensions": [
+        640,
+        256
+      ],
+      "bytes": 210670,
+      "sha256": "8df213672ba1e231062c0a3a016a13ee2d6cf635e727e9bdbed9bbc037e19481",
+      "grid": [
+        5,
+        2
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "source": "source/bridge-resource-icons.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          397,
+          793,
+          1190,
+          1586,
+          1983
+        ],
+        "y": [
+          0,
+          397,
+          793
+        ]
+      },
+      "spriteIds": [
+        "pr_bridge_portal_essence",
+        "pr_bridge_hedge_pelt",
+        "pr_bridge_trail_leather",
+        "pr_bridge_stitching_cord",
+        "pr_bridge_bronze_fitting",
+        "pr_bridge_charter_seal",
+        "pr_bridge_survey_stakes",
+        "pr_bridge_caravan_frame",
+        "pr_bridge_packing_crate",
+        "pr_bridge_attuned_keystone"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    },
+    {
+      "id": "portal-vfx",
+      "kind": "vfx",
+      "file": "runtime/atlases/portal-vfx.png",
+      "dimensions": [
+        768,
+        384
+      ],
+      "bytes": 430293,
+      "sha256": "c9135dcbe217542ad55944555697873dca300f112ca5823c3dea572b5985d3de",
+      "grid": [
+        4,
+        2
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "source": "source/portal-vfx.png",
+      "sourceCuts": {
+        "x": [
+          0,
+          444,
+          887,
+          1331,
+          1774
+        ],
+        "y": [
+          0,
+          444,
+          887
+        ]
+      },
+      "spriteIds": [
+        "pr_vfx_idle_0",
+        "pr_vfx_idle_1",
+        "pr_vfx_idle_2",
+        "pr_vfx_idle_3",
+        "pr_vfx_arrival_0",
+        "pr_vfx_arrival_1",
+        "pr_vfx_arrival_2",
+        "pr_vfx_arrival_3"
+      ],
+      "coreAtCut": 0,
+      "qa": "core-separated, alpha border clear"
+    }
+  ],
+  "sprites": {
+    "lumber_yard": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-legacy.png",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        16,
+        10,
+        406,
+        354
+      ],
+      "sourceCoreBounds": [
+        21,
+        15,
+        396,
+        344
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 30602,
+      "displaySizeHint": 256,
+      "proposed": false
+    },
+    "market_stall": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-legacy.png",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        483,
+        55,
+        336,
+        295
+      ],
+      "sourceCoreBounds": [
+        488,
+        60,
+        326,
+        285
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 34501,
+      "displaySizeHint": 256,
+      "proposed": false
+    },
+    "cafe": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-legacy.png",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        894,
+        14,
+        398,
+        346
+      ],
+      "sourceCoreBounds": [
+        899,
+        19,
+        388,
+        336
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 32260,
+      "displaySizeHint": 256,
+      "proposed": false
+    },
+    "apothecary": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-legacy.png",
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        22,
+        410,
+        381,
+        350
+      ],
+      "sourceCoreBounds": [
+        27,
+        415,
+        371,
+        340
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 35377,
+      "displaySizeHint": 256,
+      "proposed": false
+    },
+    "smithy": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-legacy.png",
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        437,
+        411,
+        420,
+        349
+      ],
+      "sourceCoreBounds": [
+        441,
+        416,
+        411,
+        339
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 30954,
+      "displaySizeHint": 256,
+      "proposed": false
+    },
+    "inn": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-legacy.png",
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        880,
+        407,
+        425,
+        352
+      ],
+      "sourceCoreBounds": [
+        885,
+        412,
+        415,
+        342
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 32786,
+      "displaySizeHint": 256,
+      "proposed": false
+    },
+    "hatchery": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-legacy.png",
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "sourceRect": [
+        12,
+        815,
+        407,
+        335
+      ],
+      "sourceCoreBounds": [
+        17,
+        820,
+        397,
+        325
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 31810,
+      "displaySizeHint": 256,
+      "proposed": false
+    },
+    "herb_garden": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-legacy.png",
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "sourceRect": [
+        439,
+        812,
+        412,
+        339
+      ],
+      "sourceCoreBounds": [
+        444,
+        817,
+        402,
+        329
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 31730,
+      "displaySizeHint": 256,
+      "proposed": false
+    },
+    "quarry": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-legacy.png",
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "sourceRect": [
+        875,
+        813,
+        432,
+        339
+      ],
+      "sourceCoreBounds": [
+        880,
+        818,
+        422,
+        329
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 30541,
+      "displaySizeHint": 256,
+      "proposed": false
+    },
+    "pr_town_hall": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-a.png",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        20,
+        10,
+        371,
+        405
+      ],
+      "sourceCoreBounds": [
+        25,
+        15,
+        361,
+        396
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 32483,
+      "displaySizeHint": 256,
+      "proposed": true,
+      "individual": {
+        "file": "runtime/individual/pr_town_hall.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 94964,
+        "sha256": "57f2fcd47ebef7a5a81bd848b2d84cdf2968ab7ce6aedd1c738cdeddbfd08771"
+      }
+    },
+    "pr_warehouse": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-a.png",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        424,
+        104,
+        412,
+        307
+      ],
+      "sourceCoreBounds": [
+        429,
+        109,
+        402,
+        297
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 27869,
+      "displaySizeHint": 256,
+      "proposed": true,
+      "individual": {
+        "file": "runtime/individual/pr_warehouse.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 78882,
+        "sha256": "a997d3eef52f57add7cae4137739b41308a846dc9c5c73704ee936a854600f74"
+      }
+    },
+    "pr_trade_guild": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-a.png",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        866,
+        51,
+        386,
+        356
+      ],
+      "sourceCoreBounds": [
+        871,
+        56,
+        376,
+        346
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 34638,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_caravan_depot": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-a.png",
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        14,
+        452,
+        383,
+        320
+      ],
+      "sourceCoreBounds": [
+        19,
+        457,
+        373,
+        310
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 28737,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_hunters_lodge": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-a.png",
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        425,
+        466,
+        402,
+        301
+      ],
+      "sourceCoreBounds": [
+        430,
+        471,
+        392,
+        291
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 27829,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_tannery": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-a.png",
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        854,
+        479,
+        395,
+        293
+      ],
+      "sourceCoreBounds": [
+        859,
+        484,
+        385,
+        283
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 27043,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_artificers_workshop": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-a.png",
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "sourceRect": [
+        17,
+        824,
+        369,
+        360
+      ],
+      "sourceCoreBounds": [
+        22,
+        829,
+        359,
+        350
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 34232,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_arcane_academy": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-a.png",
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "sourceRect": [
+        419,
+        805,
+        401,
+        394
+      ],
+      "sourceCoreBounds": [
+        422,
+        808,
+        393,
+        386
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 36949,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_training_grounds": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-a.png",
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "sourceRect": [
+        850,
+        866,
+        397,
+        317
+      ],
+      "sourceCoreBounds": [
+        855,
+        871,
+        387,
+        307
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 25230,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_expedition_hall": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-b.png",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        13,
+        43,
+        488,
+        432
+      ],
+      "sourceCoreBounds": [
+        18,
+        48,
+        478,
+        422
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 32645,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_grand_library": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-b.png",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        522,
+        31,
+        492,
+        449
+      ],
+      "sourceCoreBounds": [
+        527,
+        36,
+        482,
+        439
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 33402,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_museum": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-b.png",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        1039,
+        36,
+        484,
+        444
+      ],
+      "sourceCoreBounds": [
+        1044,
+        41,
+        474,
+        434
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 32582,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_master_kitchen": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-b.png",
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        8,
+        569,
+        491,
+        400
+      ],
+      "sourceCoreBounds": [
+        13,
+        574,
+        481,
+        390
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 29935,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_treasury": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-b.png",
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        521,
+        559,
+        493,
+        414
+      ],
+      "sourceCoreBounds": [
+        526,
+        564,
+        483,
+        404
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 33560,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_construction_site": {
+      "kind": "building",
+      "atlas": "runtime/atlases/buildings-expansion-b.png",
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        1043,
+        620,
+        485,
+        353
+      ],
+      "sourceCoreBounds": [
+        1048,
+        625,
+        475,
+        343
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 24799,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_town_hall_advanced": {
+      "kind": "building_variant",
+      "atlas": "runtime/atlases/building-variations.png",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        12,
+        12,
+        484,
+        477
+      ],
+      "sourceCoreBounds": [
+        17,
+        17,
+        474,
+        467
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 34962,
+      "displaySizeHint": 256,
+      "proposed": true,
+      "individual": {
+        "file": "runtime/individual/pr_town_hall_advanced.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 96892,
+        "sha256": "3cc4d66c02364135d9c274960d586ab8e417c58963e39d0e1e61b1aad38502ff"
+      }
+    },
+    "pr_warehouse_advanced": {
+      "kind": "building_variant",
+      "atlas": "runtime/atlases/building-variations.png",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        517,
+        92,
+        505,
+        364
+      ],
+      "sourceCoreBounds": [
+        522,
+        97,
+        495,
+        354
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 27390,
+      "displaySizeHint": 256,
+      "proposed": true,
+      "individual": {
+        "file": "runtime/individual/pr_warehouse_advanced.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 73864,
+        "sha256": "1d08edcba7ccaad5ca7cc654d9dc6fa2fdc536f65583d2dbfdee4c50288e7105"
+      }
+    },
+    "pr_timber_mill": {
+      "kind": "building_variant",
+      "atlas": "runtime/atlases/building-variations.png",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "sourceRect": [
+        1047,
+        102,
+        477,
+        359
+      ],
+      "sourceCoreBounds": [
+        1052,
+        107,
+        467,
+        349
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 26080,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_ancient_grove": {
+      "kind": "building_variant",
+      "atlas": "runtime/atlases/building-variations.png",
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        15,
+        544,
+        474,
+        453
+      ],
+      "sourceCoreBounds": [
+        20,
+        549,
+        464,
+        443
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 34367,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_weapons_foundry": {
+      "kind": "building_variant",
+      "atlas": "runtime/atlases/building-variations.png",
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        514,
+        545,
+        498,
+        423
+      ],
+      "sourceCoreBounds": [
+        519,
+        550,
+        488,
+        413
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 28205,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_armorers_hall": {
+      "kind": "building_variant",
+      "atlas": "runtime/atlases/building-variations.png",
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "sourceRect": [
+        1042,
+        563,
+        481,
+        400
+      ],
+      "sourceCoreBounds": [
+        1047,
+        568,
+        471,
+        390
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "alphaCorePixels": 32367,
+      "displaySizeHint": 256,
+      "proposed": true
+    },
+    "pr_portal_home_dormant": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-home-states.png",
+      "rect": [
+        0,
+        0,
+        320,
+        320
+      ],
+      "sourceRect": [
+        48,
+        53,
+        529,
+        482
+      ],
+      "sourceCoreBounds": [
+        53,
+        58,
+        519,
+        472
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 43095,
+      "displaySizeHint": 320,
+      "proposed": true,
+      "individual": {
+        "file": "runtime/individual/pr_portal_home_dormant.png",
+        "dimensions": [
+          320,
+          320
+        ],
+        "bytes": 105495,
+        "sha256": "88352c6b0f7af19f9c9989e0709e3927cf1200629cd4fba71ec7510e62e66538"
+      }
+    },
+    "pr_portal_home_charged": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-home-states.png",
+      "rect": [
+        320,
+        0,
+        320,
+        320
+      ],
+      "sourceRect": [
+        659,
+        53,
+        530,
+        481
+      ],
+      "sourceCoreBounds": [
+        664,
+        58,
+        520,
+        471
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 43126,
+      "displaySizeHint": 320,
+      "proposed": true,
+      "individual": {
+        "file": "runtime/individual/pr_portal_home_charged.png",
+        "dimensions": [
+          320,
+          320
+        ],
+        "bytes": 109400,
+        "sha256": "46ebd40aebf4baf9175a23c14648c0127f1c1d8f1f456387d86728557cacf74f"
+      }
+    },
+    "pr_portal_home_stabilized": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-home-states.png",
+      "rect": [
+        0,
+        320,
+        320,
+        320
+      ],
+      "sourceRect": [
+        51,
+        659,
+        526,
+        493
+      ],
+      "sourceCoreBounds": [
+        56,
+        664,
+        516,
+        483
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 44547,
+      "displaySizeHint": 320,
+      "proposed": true,
+      "individual": {
+        "file": "runtime/individual/pr_portal_home_stabilized.png",
+        "dimensions": [
+          320,
+          320
+        ],
+        "bytes": 121362,
+        "sha256": "4569f2dc1694f247df74432cb6de9eee06a920ff4bbe41788cf84762d005d31e"
+      }
+    },
+    "pr_portal_home_expanded": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-home-states.png",
+      "rect": [
+        320,
+        320,
+        320,
+        320
+      ],
+      "sourceRect": [
+        633,
+        659,
+        587,
+        493
+      ],
+      "sourceCoreBounds": [
+        638,
+        664,
+        577,
+        483
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 49855,
+      "displaySizeHint": 320,
+      "proposed": true,
+      "individual": {
+        "file": "runtime/individual/pr_portal_home_expanded.png",
+        "dimensions": [
+          320,
+          320
+        ],
+        "bytes": 136530,
+        "sha256": "1e2f0893360e963df474e82e3952b560b8aa5739f039b08293609cd2c11ae5eb"
+      }
+    },
+    "pr_portal_emberforge": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-realm-variants.png",
+      "rect": [
+        0,
+        0,
+        320,
+        320
+      ],
+      "sourceRect": [
+        6,
+        19,
+        501,
+        434
+      ],
+      "sourceCoreBounds": [
+        11,
+        24,
+        491,
+        424
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 51876,
+      "displaySizeHint": 320,
+      "proposed": true
+    },
+    "pr_portal_verdantia": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-realm-variants.png",
+      "rect": [
+        320,
+        0,
+        320,
+        320
+      ],
+      "sourceRect": [
+        521,
+        8,
+        494,
+        442
+      ],
+      "sourceCoreBounds": [
+        526,
+        13,
+        484,
+        432
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 56586,
+      "displaySizeHint": 320,
+      "proposed": true
+    },
+    "pr_portal_mirrorfen": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-realm-variants.png",
+      "rect": [
+        640,
+        0,
+        320,
+        320
+      ],
+      "sourceRect": [
+        1036,
+        19,
+        484,
+        444
+      ],
+      "sourceCoreBounds": [
+        1041,
+        24,
+        474,
+        434
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 52428,
+      "displaySizeHint": 320,
+      "proposed": true
+    },
+    "pr_portal_frostward": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-realm-variants.png",
+      "rect": [
+        0,
+        320,
+        320,
+        320
+      ],
+      "sourceRect": [
+        7,
+        525,
+        493,
+        449
+      ],
+      "sourceCoreBounds": [
+        12,
+        530,
+        483,
+        439
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 55461,
+      "displaySizeHint": 320,
+      "proposed": true
+    },
+    "pr_portal_astralis": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-realm-variants.png",
+      "rect": [
+        320,
+        320,
+        320,
+        320
+      ],
+      "sourceRect": [
+        528,
+        509,
+        476,
+        460
+      ],
+      "sourceCoreBounds": [
+        533,
+        512,
+        466,
+        452
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 54995,
+      "displaySizeHint": 320,
+      "proposed": true
+    },
+    "pr_portal_locked": {
+      "kind": "portal",
+      "atlas": "runtime/atlases/portal-realm-variants.png",
+      "rect": [
+        640,
+        320,
+        320,
+        320
+      ],
+      "sourceRect": [
+        1028,
+        526,
+        502,
+        445
+      ],
+      "sourceCoreBounds": [
+        1033,
+        531,
+        492,
+        435
+      ],
+      "pivot": [
+        160,
+        308
+      ],
+      "alphaCorePixels": 55359,
+      "displaySizeHint": 320,
+      "proposed": true
+    },
+    "pr_prop_crate_stack": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        60,
+        69,
+        259,
+        254
+      ],
+      "sourceCoreBounds": [
+        65,
+        74,
+        249,
+        244
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 8513,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_sacks": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        412,
+        69,
+        264,
+        259
+      ],
+      "sourceCoreBounds": [
+        417,
+        74,
+        254,
+        249
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 7321,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_barrels": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        768,
+        92,
+        267,
+        236
+      ],
+      "sourceCoreBounds": [
+        773,
+        97,
+        257,
+        226
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 7861,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_handcart": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        1101,
+        87,
+        296,
+        238
+      ],
+      "sourceCoreBounds": [
+        1106,
+        92,
+        286,
+        228
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 5835,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_signpost": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        98,
+        399,
+        206,
+        281
+      ],
+      "sourceCoreBounds": [
+        103,
+        404,
+        196,
+        271
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 3898,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_planter": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        410,
+        448,
+        265,
+        197
+      ],
+      "sourceCoreBounds": [
+        415,
+        453,
+        255,
+        187
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 6654,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_stone_wall": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        750,
+        469,
+        306,
+        162
+      ],
+      "sourceCoreBounds": [
+        755,
+        474,
+        296,
+        152
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 4831,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_wood_fence": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        1114,
+        476,
+        295,
+        162
+      ],
+      "sourceCoreBounds": [
+        1119,
+        481,
+        285,
+        152
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 4216,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_lantern": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "sourceRect": [
+        87,
+        744,
+        195,
+        304
+      ],
+      "sourceCoreBounds": [
+        92,
+        749,
+        185,
+        294
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 3833,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_scaffold": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "sourceRect": [
+        401,
+        756,
+        275,
+        281
+      ],
+      "sourceCoreBounds": [
+        406,
+        761,
+        265,
+        271
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 7606,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_cobble_patch": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "sourceRect": [
+        768,
+        764,
+        271,
+        265
+      ],
+      "sourceCoreBounds": [
+        773,
+        769,
+        261,
+        255
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 10999,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_prop_building_materials": {
+      "kind": "prop",
+      "atlas": "runtime/atlases/modular-props.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "sourceRect": [
+        1109,
+        801,
+        307,
+        202
+      ],
+      "sourceCoreBounds": [
+        1114,
+        806,
+        297,
+        192
+      ],
+      "pivot": [
+        64,
+        119
+      ],
+      "alphaCorePixels": 4844,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_emblem_hearthwick": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        20,
+        15,
+        295,
+        312
+      ],
+      "sourceCoreBounds": [
+        25,
+        20,
+        285,
+        305
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 5885,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_emblem_emberforge": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        328,
+        43,
+        277,
+        268
+      ],
+      "sourceCoreBounds": [
+        333,
+        48,
+        267,
+        258
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 8159,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_emblem_verdantia": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        633,
+        27,
+        289,
+        297
+      ],
+      "sourceCoreBounds": [
+        638,
+        32,
+        279,
+        287
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 8354,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_emblem_mirrorfen": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        943,
+        34,
+        291,
+        293
+      ],
+      "sourceCoreBounds": [
+        948,
+        39,
+        281,
+        286
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 8422,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_emblem_frostward": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        18,
+        342,
+        287,
+        288
+      ],
+      "sourceCoreBounds": [
+        23,
+        347,
+        277,
+        278
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 7511,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_emblem_astralis": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        326,
+        332,
+        280,
+        300
+      ],
+      "sourceCoreBounds": [
+        331,
+        337,
+        270,
+        290
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 6476,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_cargo": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        641,
+        367,
+        257,
+        251
+      ],
+      "sourceCoreBounds": [
+        646,
+        372,
+        247,
+        241
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 8775,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_trade_wagon": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        934,
+        354,
+        295,
+        268
+      ],
+      "sourceCoreBounds": [
+        939,
+        359,
+        285,
+        258
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 7997,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_warehouse": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "sourceRect": [
+        17,
+        642,
+        300,
+        262
+      ],
+      "sourceCoreBounds": [
+        22,
+        647,
+        294,
+        252
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 7758,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_charter": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "sourceRect": [
+        341,
+        649,
+        254,
+        264
+      ],
+      "sourceCoreBounds": [
+        346,
+        654,
+        244,
+        254
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 8403,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_route": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "sourceRect": [
+        646,
+        665,
+        236,
+        223
+      ],
+      "sourceCoreBounds": [
+        651,
+        670,
+        226,
+        213
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 5743,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_arrived": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "sourceRect": [
+        948,
+        660,
+        262,
+        243
+      ],
+      "sourceCoreBounds": [
+        953,
+        665,
+        252,
+        233
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 8598,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_paused": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "sourceRect": [
+        60,
+        933,
+        201,
+        288
+      ],
+      "sourceCoreBounds": [
+        65,
+        937,
+        191,
+        279
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 6664,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_stockout": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "sourceRect": [
+        317,
+        957,
+        285,
+        253
+      ],
+      "sourceCoreBounds": [
+        320,
+        962,
+        277,
+        243
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 7404,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_staff": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "sourceRect": [
+        625,
+        934,
+        283,
+        278
+      ],
+      "sourceCoreBounds": [
+        630,
+        939,
+        273,
+        268
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 7923,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_ui_project_complete": {
+      "kind": "ui_icon",
+      "atlas": "runtime/atlases/ui-emblems.png",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "sourceRect": [
+        944,
+        933,
+        272,
+        311
+      ],
+      "sourceCoreBounds": [
+        949,
+        936,
+        262,
+        303
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 7450,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_portal_essence": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        83,
+        41,
+        251,
+        322
+      ],
+      "sourceCoreBounds": [
+        88,
+        46,
+        241,
+        312
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 5696,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_hedge_pelt": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        440,
+        48,
+        321,
+        325
+      ],
+      "sourceCoreBounds": [
+        445,
+        53,
+        311,
+        315
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 8038,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_trail_leather": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        814,
+        56,
+        353,
+        296
+      ],
+      "sourceCoreBounds": [
+        819,
+        61,
+        343,
+        286
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 6389,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_stitching_cord": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        1215,
+        41,
+        330,
+        322
+      ],
+      "sourceCoreBounds": [
+        1220,
+        46,
+        320,
+        312
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 6183,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_bronze_fitting": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "sourceRect": [
+        1631,
+        64,
+        238,
+        273
+      ],
+      "sourceCoreBounds": [
+        1636,
+        69,
+        228,
+        263
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 5969,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_charter_seal": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        56,
+        435,
+        301,
+        302
+      ],
+      "sourceCoreBounds": [
+        61,
+        440,
+        291,
+        292
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 8557,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_survey_stakes": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        441,
+        433,
+        291,
+        317
+      ],
+      "sourceCoreBounds": [
+        446,
+        438,
+        281,
+        307
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 5509,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_caravan_frame": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        819,
+        438,
+        338,
+        311
+      ],
+      "sourceCoreBounds": [
+        824,
+        443,
+        328,
+        301
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 6367,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_packing_crate": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        1237,
+        436,
+        295,
+        305
+      ],
+      "sourceCoreBounds": [
+        1242,
+        441,
+        285,
+        295
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 8721,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_bridge_attuned_keystone": {
+      "kind": "item_icon",
+      "atlas": "runtime/atlases/bridge-resource-icons.png",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "sourceRect": [
+        1625,
+        426,
+        298,
+        321
+      ],
+      "sourceCoreBounds": [
+        1630,
+        431,
+        288,
+        311
+      ],
+      "pivot": [
+        64,
+        64
+      ],
+      "alphaCorePixels": 7826,
+      "displaySizeHint": 128,
+      "proposed": true
+    },
+    "pr_vfx_idle_0": {
+      "kind": "vfx",
+      "atlas": "runtime/atlases/portal-vfx.png",
+      "rect": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "sourceRect": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "sourceCoreBounds": [
+        48,
+        63,
+        342,
+        322
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "alphaCorePixels": 12074,
+      "displaySizeHint": 192,
+      "proposed": true
+    },
+    "pr_vfx_idle_1": {
+      "kind": "vfx",
+      "atlas": "runtime/atlases/portal-vfx.png",
+      "rect": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "sourceRect": [
+        444,
+        0,
+        443,
+        444
+      ],
+      "sourceCoreBounds": [
+        491,
+        61,
+        342,
+        320
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "alphaCorePixels": 11966,
+      "displaySizeHint": 192,
+      "proposed": true
+    },
+    "pr_vfx_idle_2": {
+      "kind": "vfx",
+      "atlas": "runtime/atlases/portal-vfx.png",
+      "rect": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "sourceRect": [
+        887,
+        0,
+        444,
+        444
+      ],
+      "sourceCoreBounds": [
+        944,
+        60,
+        332,
+        326
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "alphaCorePixels": 12165,
+      "displaySizeHint": 192,
+      "proposed": true
+    },
+    "pr_vfx_idle_3": {
+      "kind": "vfx",
+      "atlas": "runtime/atlases/portal-vfx.png",
+      "rect": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "sourceRect": [
+        1331,
+        0,
+        443,
+        444
+      ],
+      "sourceCoreBounds": [
+        1385,
+        62,
+        326,
+        317
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "alphaCorePixels": 11915,
+      "displaySizeHint": 192,
+      "proposed": true
+    },
+    "pr_vfx_arrival_0": {
+      "kind": "vfx",
+      "atlas": "runtime/atlases/portal-vfx.png",
+      "rect": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "sourceRect": [
+        0,
+        444,
+        444,
+        443
+      ],
+      "sourceCoreBounds": [
+        124,
+        551,
+        205,
+        215
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "alphaCorePixels": 4741,
+      "displaySizeHint": 192,
+      "proposed": true
+    },
+    "pr_vfx_arrival_1": {
+      "kind": "vfx",
+      "atlas": "runtime/atlases/portal-vfx.png",
+      "rect": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "sourceRect": [
+        444,
+        444,
+        443,
+        443
+      ],
+      "sourceCoreBounds": [
+        498,
+        486,
+        343,
+        335
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "alphaCorePixels": 12258,
+      "displaySizeHint": 192,
+      "proposed": true
+    },
+    "pr_vfx_arrival_2": {
+      "kind": "vfx",
+      "atlas": "runtime/atlases/portal-vfx.png",
+      "rect": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "sourceRect": [
+        887,
+        444,
+        444,
+        443
+      ],
+      "sourceCoreBounds": [
+        917,
+        478,
+        383,
+        361
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "alphaCorePixels": 13005,
+      "displaySizeHint": 192,
+      "proposed": true
+    },
+    "pr_vfx_arrival_3": {
+      "kind": "vfx",
+      "atlas": "runtime/atlases/portal-vfx.png",
+      "rect": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "sourceRect": [
+        1331,
+        444,
+        443,
+        443
+      ],
+      "sourceCoreBounds": [
+        1372,
+        483,
+        369,
+        349
+      ],
+      "pivot": [
+        96,
+        96
+      ],
+      "alphaCorePixels": 9018,
+      "displaySizeHint": 192,
+      "proposed": true
+    }
+  },
+  "portalClips": {
+    "homeStateSequence": {
+      "type": "discrete_stages",
+      "spriteIds": [
+        "pr_portal_home_dormant",
+        "pr_portal_home_charged",
+        "pr_portal_home_stabilized",
+        "pr_portal_home_expanded"
+      ],
+      "loop": false,
+      "notes": "Not a timed gameplay transition; choose state from real progression."
+    },
+    "idle": {
+      "spriteIds": [
+        "pr_vfx_idle_0",
+        "pr_vfx_idle_1",
+        "pr_vfx_idle_2",
+        "pr_vfx_idle_3"
+      ],
+      "frameDurationMs": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "loop": true,
+      "pivot": [
+        96,
+        96
+      ],
+      "notes": "Cosmetic subtle overlay; idle frames, optionally rotate separately, no game timer"
+    },
+    "arrival": {
+      "spriteIds": [
+        "pr_vfx_arrival_0",
+        "pr_vfx_arrival_1",
+        "pr_vfx_arrival_2",
+        "pr_vfx_arrival_3"
+      ],
+      "frameDurationMs": [
+        110,
+        150,
+        160,
+        180
+      ],
+      "loop": false,
+      "pivot": [
+        96,
+        96
+      ],
+      "notes": "Cosmetic; ignore when reduced motion enabled; gameplay never waits for clip"
+    }
+  },
+  "thumbnails": [
+    {
+      "id": "hearthwick",
+      "file": "runtime/thumbnails/hearthwick.webp",
+      "dimensions": [
+        331,
+        260
+      ],
+      "bytes": 36964,
+      "sha256": "a311e9c6ca7438d98741129e9a81810b2678d26fa7d8f0273ea498889aabd4d1",
+      "sourceRect": [
+        470,
+        309,
+        729,
+        573
+      ]
+    },
+    {
+      "id": "emberforge",
+      "file": "runtime/thumbnails/emberforge.webp",
+      "dimensions": [
+        345,
+        260
+      ],
+      "bytes": 29966,
+      "sha256": "fba011a49094e0d1cd9368aa9152f9a7f6bbda312139d5513b1018a4729b8e29",
+      "sourceRect": [
+        34,
+        46,
+        500,
+        377
+      ]
+    },
+    {
+      "id": "verdantia",
+      "file": "runtime/thumbnails/verdantia.webp",
+      "dimensions": [
+        288,
+        260
+      ],
+      "bytes": 30636,
+      "sha256": "0d023cc68db79bf7fa48cefb4b7345aa6bce6930b3591a6621ba93d7d28878a0",
+      "sourceRect": [
+        4,
+        445,
+        497,
+        449
+      ]
+    },
+    {
+      "id": "mirrorfen",
+      "file": "runtime/thumbnails/mirrorfen.webp",
+      "dimensions": [
+        360,
+        235
+      ],
+      "bytes": 29326,
+      "sha256": "392f847ee908704aad8788fceea05f5c54d24d5ad8d0640419144867d5902658",
+      "sourceRect": [
+        1098,
+        55,
+        558,
+        365
+      ]
+    },
+    {
+      "id": "frostward",
+      "file": "runtime/thumbnails/frostward.webp",
+      "dimensions": [
+        299,
+        260
+      ],
+      "bytes": 31558,
+      "sha256": "df40247ffe82ed9eeb190525bf6f49d2a6dfdb3a7cd236ae03e0e90bf94504de",
+      "sourceRect": [
+        1150,
+        446,
+        518,
+        451
+      ]
+    },
+    {
+      "id": "astralis",
+      "file": "runtime/thumbnails/astralis.webp",
+      "dimensions": [
+        360,
+        219
+      ],
+      "bytes": 25584,
+      "sha256": "b0c299e5dac6a78856df3ff38b23676905a39ffb41f8cd4e66f86c18f72a5cd5",
+      "sourceRect": [
+        585,
+        8,
+        503,
+        306
+      ]
+    }
+  ],
+  "previews": [
+    {
+      "id": "old-hearthwick",
+      "file": "preview/old-hearthwick-populated.webp",
+      "dimensions": [
+        1280,
+        827
+      ],
+      "bytes": 468054,
+      "sha256": "f32e721212ce1b6a6e190583ac2b5b8eb9c948c7dff9e4909cfaae1a923db92e",
+      "notes": "illustrative composition, not an integrated runtime screenshot"
+    },
+    {
+      "id": "merchant-quarter",
+      "file": "preview/merchant-quarter-populated.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes": 398622,
+      "sha256": "6212e2b10a4d0a550adf05123d72730570332de164bf356bb13f4f51ee550073",
+      "notes": "illustrative composition, not an integrated runtime screenshot"
+    },
+    {
+      "id": "craftsmens-ward",
+      "file": "preview/craftsmens-ward-populated.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes": 362838,
+      "sha256": "d75d9c1f8ed80733d8e3afa37b5dac5218b8fdefe6ad4f9c4337cd769278e049",
+      "notes": "illustrative composition, not an integrated runtime screenshot"
+    },
+    {
+      "id": "arcane-district",
+      "file": "preview/arcane-district-populated.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes": 384722,
+      "sha256": "bd8404b58bc3d0b4a16c6bcecccdb2606569716e8270363635eb418d806f3bb4",
+      "notes": "illustrative composition, not an integrated runtime screenshot"
+    },
+    {
+      "id": "sprite-contact-sheet",
+      "file": "preview/sprite-contact-sheet.webp",
+      "dimensions": [
+        992,
+        1880
+      ],
+      "bytes": 279446,
+      "sha256": "a9833d734ad7093e7b0a93f715c783c2798799d86c72ed8efe15cb35bbc76159",
+      "notes": "alpha sprites composed on a neutral green backing for inspection"
+    },
+    {
+      "id": "portal-vfx-preview",
+      "file": "preview/portal-vfx-preview.gif",
+      "bytes": 54906,
+      "sha256": "540f77f4a4df6bd669010aa045074be8208f3dd4d4ed2607329f643d9c5a61e0",
+      "dimensions": [
+        192,
+        192
+      ],
+      "notes": "illustrative idle-only four-frame loop; not a real-time playtest"
+    }
+  ],
+  "notes": [
+    "New pr_ IDs are proposed asset keys, not existing runtime registrations; Codex must reconcile before shipping.",
+    "Ground pivots expressed in cell-local pixels, rects in atlas pixels, row-major. Alpha > 23/255 was used for core bounds; original masters unchanged.",
+    "Display as static images or use renderer clip only; artwork does not determine travel, payouts or save data.",
+    "All district geometry is a proposed layout for new map backgrounds; never renumber existing plot IDs."
+  ],
+  "worldAtlas": {
+    "file": "runtime/locations/world-atlas.webp",
+    "dimensions": [
+      1280,
+      720
+    ],
+    "bytes": 299044,
+    "sha256": "3a48b9934555b4cb19f136d87db187a86294625ff0ad83c01d4c84705a0e818d",
+    "source": "source/world-atlas.png",
+    "nativeSize": [
+      1672,
+      941
+    ],
+    "hotspotNotes": "Illustrated feature bounds may overlap; use non-overlapping hitRectUV or centered accessible button centerUV. Labels/routes provided by UI. Use aspect-fit, not cover/crop/stretch.",
+    "nodes": [
+      {
+        "id": "hearthwick",
+        "hotspotPx": [
+          470,
+          309,
+          729,
+          573
+        ],
+        "hotspotUV": [
+          0.2811,
+          0.328374,
+          0.436005,
+          0.608927
+        ],
+        "centerUV": [
+          0.501196,
+          0.658874
+        ],
+        "hitRectPx": [
+          540,
+          320,
+          545,
+          525
+        ],
+        "hitRectUV": [
+          0.322967,
+          0.340064,
+          0.325957,
+          0.557917
+        ]
+      },
+      {
+        "id": "emberforge",
+        "hotspotPx": [
+          34,
+          46,
+          500,
+          377
+        ],
+        "hotspotUV": [
+          0.020335,
+          0.048884,
+          0.299043,
+          0.400638
+        ],
+        "centerUV": [
+          0.16866,
+          0.247609
+        ],
+        "hitRectPx": [
+          45,
+          45,
+          490,
+          365
+        ],
+        "hitRectUV": [
+          0.026914,
+          0.047821,
+          0.293062,
+          0.387885
+        ]
+      },
+      {
+        "id": "verdantia",
+        "hotspotPx": [
+          4,
+          445,
+          497,
+          449
+        ],
+        "hotspotUV": [
+          0.002392,
+          0.472901,
+          0.297249,
+          0.477152
+        ],
+        "centerUV": [
+          0.148325,
+          0.714134
+        ],
+        "hitRectPx": [
+          10,
+          450,
+          485,
+          442
+        ],
+        "hitRectUV": [
+          0.005981,
+          0.478215,
+          0.290072,
+          0.469713
+        ]
+      },
+      {
+        "id": "mirrorfen",
+        "hotspotPx": [
+          1098,
+          55,
+          558,
+          365
+        ],
+        "hotspotUV": [
+          0.656699,
+          0.058448,
+          0.333732,
+          0.387885
+        ],
+        "centerUV": [
+          0.837919,
+          0.244421
+        ],
+        "hitRectPx": [
+          1100,
+          55,
+          550,
+          365
+        ],
+        "hitRectUV": [
+          0.657895,
+          0.058448,
+          0.328947,
+          0.387885
+        ]
+      },
+      {
+        "id": "frostward",
+        "hotspotPx": [
+          1150,
+          446,
+          518,
+          451
+        ],
+        "hotspotUV": [
+          0.687799,
+          0.473964,
+          0.309809,
+          0.479277
+        ],
+        "centerUV": [
+          0.843301,
+          0.723698
+        ],
+        "hitRectPx": [
+          1150,
+          445,
+          515,
+          447
+        ],
+        "hitRectUV": [
+          0.687799,
+          0.472901,
+          0.308014,
+          0.475027
+        ]
+      },
+      {
+        "id": "astralis",
+        "hotspotPx": [
+          585,
+          8,
+          503,
+          306
+        ],
+        "hotspotUV": [
+          0.34988,
+          0.008502,
+          0.300837,
+          0.325186
+        ],
+        "centerUV": [
+          0.498206,
+          0.164718
+        ],
+        "hitRectPx": [
+          590,
+          10,
+          495,
+          301
+        ],
+        "hitRectUV": [
+          0.352871,
+          0.010627,
+          0.296053,
+          0.319872
+        ]
+      }
+    ]
+  },
+  "commandCenterHeader": {
+    "reuse": "runtime/locations/world-atlas.webp",
+    "notes": "Reuse the atlas rather than duplicate decorative artwork."
+  },
+  "modularBuildingCounts": {
+    "existing": 9,
+    "planned": 14,
+    "construction": 1,
+    "advancedAndSpecializations": 6
+  }
+}
