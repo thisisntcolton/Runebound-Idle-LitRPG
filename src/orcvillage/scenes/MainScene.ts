@@ -30,11 +30,24 @@ import {addLivingCreature,creaturePose,type CreaturePose} from '../systems/Livin
 import {advancedCreatureArt,createAdvancedCombatAnimations,frontierContactCues,preloadAdvancedCombatArt,spawnAdvancedCombatEffect,type AdvancedCombatEffect} from '../assets/AdvancedCombatArt';
 import {rollFrontierLoot,wildLootName} from '../systems/WildLoot';
 import {wildCreatures,wildPool,type WildCreature} from '../data-wilds';
-import {ability,abilityIds,damageShare,earlyLegacyCombat,shieldStyle,warGear,warGearById,weaponFamilies,type AbilityId,type GearSource,type WeaponFamily} from '../data-combat';
+import {ability,abilityIds,earlyLegacyCombat,combatTuning,shieldStyle,warGear,warGearById,weaponFamilies,type AbilityId,type GearSource,type WeaponFamily} from '../data-combat';
 import {bossPhase,chooseBossPattern,creaturePattern,enemyProfile,rabbitKingCombat,rollVariant,variantCreature,} from '../data-combat-enemies';
 import {bestiaryMilestones,equipAbility,lockReason,claimHuntingMilestone,encounterRecord,hasStatus,masteryCredit,masteryLevel,recordCombatKill,setCombatStatus,type Variant} from '../systems/CombatProgress';
 import {abilityUse,combatLoadout,combatProgress,rollWarGear} from '../systems/CombatLoadout';
 import {CombatDirector,type Blow,type CombatCue} from '../systems/CombatDirector';
+import {countFeat,learnTechniques,ownFacts,searchManuals,switchLoadout,type UnlockFacts} from '../systems/CombatProgress';
+import {usableShield} from '../systems/Guard';
+import {bodyBonus} from '../systems/CombatStats';
+import {combatStatuses,enemyEffects,playerEffects} from '../data-effects';
+import {statRules,statText} from '../data-stats';
+import {manuals,relicRecipes,training,uniqueEffects} from '../data-armory';
+import {EffectBoard} from '../systems/EffectBoard';
+import {aimBlow,feedsBloodroot,markWounds,type Victim} from '../systems/StrikeRules';
+import {affixOf,baseRarity,duplicateScrap,forgeRelic,gearRarity,relicState,reworkOffer,rework,rollScrap,temper,temperOffer,traitsOf,type SmithOffer} from '../systems/GearTraits';
+import {averageDamage,compareGear,gearFacts,gearSummary,lightTime} from '../systems/GearInspection';
+import {abilityBook} from '../ui/AbilityBook';
+import {gearCard} from '../ui/GearCard';
+import {statSheet} from '../ui/StatSheet';
 import {AXE,broken,condition,repairItem,repairOffer} from '../systems/Durability';
 import {enemyRules,enemyTemper,staggerEnemy} from '../systems/EnemyTactics';
 import {Battlefield,type FieldCue,type Foe,type FoeBlow} from '../systems/Battlefield';
@@ -92,7 +105,7 @@ import {residentMotion,townsfolkMotion,workState,workerRoleMotion} from '../data
 import type {RoutineSpec} from '../systems/AmbientRoutine';
 import {productionInterval,villageProduction} from '../systems/VillageProduction';
 import {StorySystem,freshStory,hallCosts,campfireCost,campfireObjective,hutCost,urgaCost,hutUpgrades} from '../systems/Story';
-import {resources,nodes,toolCost,toolName,costText,damage,cooldown,hitsRequired,buildings,Building,spend,Resource,Stock,agricultureCosts,firstPickaxeCost,lumberUpgradeCost,yardCatalogueUpgradeCosts} from '../systems/Economy';
+import {resources,nodes,toolCost,toolName,costText,damage,cooldown,hitsRequired,buildings,Building,affordable,spend,Resource,Stock,agricultureCosts,firstPickaxeCost,lumberUpgradeCost,yardCatalogueUpgradeCosts} from '../systems/Economy';
 import Phaser from 'phaser';import {createArt,preloadArt} from '../assets/Art';import {Player} from '../entities/Player';import {Tree} from '../entities/Tree';import {Camp} from '../entities/Camp';import {Joystick} from '../ui/Joystick';import {UpgradeSystem} from '../systems/UpgradeSystem';import {SaveSystem} from '../systems/SaveSystem';
 // Presentation only: how far people stroll around the spot the game places them on.
 const visitorStroll:RoutineSpec={range:[22,10],pause:[4000,10000],speed:30};
@@ -701,19 +714,33 @@ export class MainScene extends Phaser.Scene {
   const earned=rollWarGear(source,tier,variant)??(source==='rare'?rollWarGear('wild',tier,variant):undefined);
   if(earned){
    if(!this.prog.owned.includes(earned.id))this.prog.owned.push(earned.id);
-   else this.wild.gold=(this.wild.gold??0)+5;
+   else{this.wild.gold=(this.wild.gold??0)+5;state.scrap+=duplicateScrap(earned.id);}
    drops.push(earned.id);
    this.responsive.notify({title:'Spoils recovered',detail:earned.name,rarity:earned.rarity,itemArt:equipmentArt(earned.id)});
   }
   if(variant!=='normal')this.wild.gold=(this.wild.gold??0)+(variant==='legendary'?14:variant==='named'?8:3);
   recordCombatKill(state,id,variant,drops,boss);
+  state.scrap+=rollScrap(id,boss,variant);
+  for(const manual of searchManuals(state,id))this.responsive.notify({title:'Technique manual found',detail:`${manual.name} teaches ${ability(manual.ability).name}.`,icon:'icon-story.png'});
+  this.learnTechniques();
   if(foe.group)return;
   delete state.variants[this.wild.region];
   // Helpers do not outlive the boss that called them.
   for(const helper of this.field.foes.filter(entry=>entry.body.helper))this.dismissFoe(helper);
  }
 
- private combatSheet(progression=this.prog){return combatLoadout(progression,this.player.axeLevel,Date.now(),this.mastery('Combat').speed+this.mealPower('damage'),this.mealPower('resistance'));}
+ private combatSheet(progression=this.prog){return combatLoadout(progression,this.player.axeLevel,Date.now(),
+  [{stat:'power',value:this.mastery('Combat').speed,source:'Combat skill'},{stat:'power',value:this.mealPower('damage'),source:'Meal'}],this.mealPower('resistance'));}
+ /** What the village and the Bestiary know, for techniques that ask for more than fighting. */
+ private unlockFacts():UnlockFacts{
+  const state=combatProgress(this.prog),rank=level(this.prog.xp.Combat??0);
+  return {...ownFacts(state,rank),skill:skill=>level(this.prog.xp[skill]??0),built:building=>building==='hall'?this.story.data.hall>0||this.camp.built.includes('hall'):this.camp.built.includes(building),
+   victories:creature=>state.bestiary[creature]?.won??0,owns:family=>this.prog.owned.some(id=>warGearById.get(id)?.family===family)};
+ }
+ private learnTechniques(){
+  for(const id of learnTechniques(combatProgress(this.prog),this.unlockFacts()))
+   this.responsive.notify({title:'Technique learned',detail:`${ability(id).name}. Equip it from the ability book.`,icon:'icon-attack.png'});
+ }
  private createCombat(){
   this.combatEffects=new CombatEffects(this);
   this.createBattlefield();
@@ -724,6 +751,7 @@ export class MainScene extends Phaser.Scene {
    effort:id=>(id==='basic'?this.lightAttackEffort():1)*((this.wild.tirelessUntil??0)>Date.now()?.8:1),
    tire:amount=>{this.wild.hunger=Math.max(0,this.wild.hunger-amount*.08);this.wild.thirst=Math.max(0,this.wild.thirst-amount*.12);},
    stones:()=>this.player.inventory.stone,takeStone:()=>{this.player.inventory.stone--;},
+   wood:()=>this.player.inventory.wood,takeWood:()=>{this.player.inventory.wood--;},
    targets:()=>this.combatTargets(),preferred:()=>this.chosenTarget?.active?this.chosenTarget:undefined,hostile:target=>this.wouldFight(target),
    pointer:()=>this.aimPointer(),freeAim:()=>this.targetCleared,
    reachable:(target,ranged)=>this.creatureContact(target,ranged),blocked:(x,y)=>this.missileBlocked(x,y),
@@ -785,6 +813,7 @@ export class MainScene extends Phaser.Scene {
    idle:(foe,watch)=>{const pose=this.creaturePose(foe.body.actor);pose.idle();if(watch)pose.watch?.(watch);},
    relocate:(foe,point)=>{foe.body.actor.setPosition(point.x,point.y).setDepth(point.y);this.creaturePose(foe.body.actor).relocate();},
    cue:cue=>this.presentFoe(cue),
+   bleed:(foe,damage)=>{this.combatEffects.text(foe.x+8,foe.y,'−'+damage,'bad');this.hurtFoe(foe,damage,true);},
   });
   this.encounters=new Encounters<FoeBody>(this.field,()=>this.wild.encounters??={},{now:()=>Date.now(),
    spawn:(definition,member,group,id)=>this.spawnMember(definition,member,group,id),changed:(change,definition)=>this.encounterChanged(change,definition)});
@@ -822,7 +851,7 @@ export class MainScene extends Phaser.Scene {
  private takeFoeBlow(foe:SceneFoe,{pattern,damage,heavy,from,missile}:FoeBlow){
   const {legacy,actor}=foe.body,{player}=this;
   this.markCombat();
-  const result=this.incomingCombat(actor,damage,foe.rank,legacy||foe.body.helper?undefined:foe.profile,pattern.type??'physical',heavy?220:0,missile,from);
+  const result=this.incomingCombat(actor,damage,foe.rank,legacy||foe.body.helper?undefined:foe.profile,pattern.type??'physical',heavy?220:0,missile,from,missile);
   if(result.outcome==='hit'&&pattern.status)setCombatStatus(combatProgress(this.prog),pattern.status,Date.now(),4500);
   const cue=legacy?undefined:frontierContactCues[foe.creature.id];
   if(cue?.hit)this.showCombatEffect(cue.hit,player.x,player.y,player.x<foe.x);
@@ -904,7 +933,7 @@ export class MainScene extends Phaser.Scene {
   if(id!=='execute')return;
   const foe=target&&this.foesByActor.get(target),raid=target&&this.raidEntry(target);
   const share=foe?foe.health/foe.maxHealth:raid?raid.raider.hp/raidHitPoints(this.wild.villageRaid!.tier):1;
-  if(share>.25)return 'Execute needs a target at or below 25% health.';
+  if(share>.25)return 'Execution needs a target at or below 25% health.';
  }
  private performAbility(id:AbilityId){
   const state=combatProgress(this.prog),now=Date.now(),entry=ability(id);
@@ -919,7 +948,7 @@ export class MainScene extends Phaser.Scene {
    }
   }else if(id==='wind'){
    const cap=this.foodCaps().stamina;this.wild.stamina=Math.min(cap,(this.wild.stamina??cap)+cap*.25);
-  }else if(id==='stance'||id==='cry'||id==='rage')setCombatStatus(state,id==='stance'?'guard':id==='cry'?'warCry':'rage',now,entry.duration??0);
+  }else if(id==='stance'||id==='cry'||id==='rage'||id==='unbreakable')setCombatStatus(state,id==='stance'?'guard':id==='cry'?'warCry':id,now,entry.duration??0);
   playBeyondEffect(this,id==='dodge'?'sword-swing':'buff');
   this.combatEffects.text(this.player.x,this.player.y,entry.name,'good');this.save();
  }
@@ -928,23 +957,29 @@ export class MainScene extends Phaser.Scene {
   const {player,combatEffects:effects}=this,now=this.time.now;
   switch(cue.type){
    case 'start':{
-    const kit=this.combatSheet(),ranged=cue.id==='throw'||(!!kit.style.ranged&&cue.id!=='bash');
-    player.strike(cue.facing,ranged?undefined:['mace','warhammer'].includes(kit.implement.styleId??'')?'club':'attack',cue.windup,cue.total,cue.id==='heavy'||cue.id==='fury');
+    const kit=this.combatSheet(),entry=ability(cue.id),ranged=entry.kind==='throw'||(!!kit.style.ranged&&!entry.shield);
+    player.strike(cue.facing,ranged?undefined:['mace','warhammer'].includes(kit.implement.styleId??'')?'club':'attack',cue.windup,cue.total,entry.tactic==='heavy'&&cue.id!=='execute'||cue.id==='fury');
     if(this.enemyInRange(true))this.markCombat();
     this.field.anticipate(cue.facing,kit.range);
     break;
    }
-   case 'release':
+   case 'release':{
+    const hit=ability(cue.id).hit;
+    if(cue.source==='melee'&&hit&&(hit.shape==='circle'||hit.shape==='line'))effects.sweep(player,this.director.facing,hit.shape,hit.range??this.combatSheet().range+(hit.extra??0),hit.width);
+    if(cue.id==='slam'||cue.id==='earthshatter')effects.shake(.004,120);
     player.releaseStrike(cue.source!=='melee');playBeyondEffect(this,'sword-swing');
     if(cue.source!=='melee')this.save();
     else if(!cue.landed&&this.combatTargets().some(actor=>Math.hypot(actor.x-player.x,actor.y-player.y)<120))
      effects.text(player.x+this.director.facing.x*26,player.y+this.director.facing.y*26,'Miss');
     break;
+   }
+   case 'blast':effects.ring(cue.x,cue.y,0xffa040,cue.radius*.6);effects.shake(.004,110);playBeyondEffect(this,'forge-strike');break;
+   case 'returned':effects.text(player.x,player.y-12,'Returned','good');break;
    case 'issue':
     if(cue.text===this.combatIssue.text&&now<this.combatIssue.until)break;
     this.combatIssue={text:cue.text,until:now+1200};
     this.say(cue.text);playBeyondEffect(this,'ui-error');
-    effects.text(player.x,player.y,/stamina/.test(cue.text)?'Too tired':/stone/.test(cue.text)?'No stones':/arrow/.test(cue.text)?'No arrows':'Not yet','bad');
+    effects.text(player.x,player.y,/stamina/.test(cue.text)?'Too tired':/stone/.test(cue.text)?'No stones':/carried wood/.test(cue.text)?'No wood':/^No arrows|arrows or bolts/.test(cue.text)?'No arrows':/^Needs/.test(cue.text)?'Wrong weapon':/^Block/.test(cue.text)?'Block first':'Not yet','bad');
     break;
    case 'guard':if(!cue.raised)player.brace();break;
    case 'guarded':
@@ -985,7 +1020,8 @@ export class MainScene extends Phaser.Scene {
   effects.guard(player,blocking?director.facing:undefined,perfect?0xffe9a0:0xcfe3ee);
   if(this.chosenTarget&&(!this.chosenTarget.active||Math.hypot(this.chosenTarget.x-player.x,this.chosenTarget.y-player.y)>200))this.chosenTarget=undefined;
   this.drawFoes();
-  effects.sync([...director.shots,...field.shots],shot=>field.shots.includes(shot as typeof field.shots[number])?'enemy-arrow':(shot.payload as Blow).source==='rock'?'rock':'arrow');
+  effects.sync([...director.shots,...field.shots],shot=>field.shots.includes(shot as typeof field.shots[number])?'enemy-arrow':['rock','axe'].includes((shot.payload as Blow).source)?(shot.payload as Blow).source as 'rock'|'axe':'arrow');
+  this.tickRaiderWounds();
  }
  /** Warnings, guards and health bars for everyone in the fight. */
  private drawFoes(){
@@ -1017,10 +1053,11 @@ export class MainScene extends Phaser.Scene {
   const enemy=this.selectedCombatTarget(),state=combatProgress(this.prog),mobile=isMobileLayout();
   if(!enemy?.active||Math.hypot(this.player.x-enemy.x,this.player.y-enemy.y)>175||!this.canFight){this.combatHud.hide();return;}
   const kit=this.combatSheet(),raid=this.raidEntry(enemy),foe=this.foesByActor.get(enemy);
-  const status=(['guard','rage','warCry','slow','venom','evade'] as const).filter(id=>hasStatus(state,id,now)).map(id=>({guard:'Stance',rage:'Rage',warCry:'Battle Cry',slow:'Slowed',venom:'Poisoned',evade:'Dodging'})[id]).join(' / ');
+  const status=combatStatuses.filter(id=>hasStatus(state,id,now)).map(id=>playerEffects[id].name).join(' / ');
+  const wounds=(foe?foe.effects.list(this.field.clock):raid?this.raiderWounds(raid).list(this.director.fighter.clock):[]).map(({id,stacks})=>enemyEffects[id].name+(stacks>1?' ×'+stacks:'')).join(' / ');
   const title=this.targetCleared?'Free aim':raid?`Goblin raider · ${Math.ceil(raid.raider.hp)} HP`:foe?`${foe.elite?'★ ':''}${foe.name} Lv ${foe.rank} · ${foe.health}/${foe.maxHealth} HP`:'';
-  const notes=[status,!this.targetCleared&&foe?.role?.name,this.targetCleared?'':foe?this.enemyDifficulty(kit,foe):'Raid',
-   kit.style.ranged&&'Arrows '+state.arrows,state.slots.includes('throw')&&'Stones '+this.player.inventory.stone];
+  const notes=[status,!this.targetCleared&&wounds,!this.targetCleared&&foe?.role?.name,this.targetCleared?'':foe?this.enemyDifficulty(kit,foe):'Raid',
+   kit.style.ranged&&'Arrows '+state.arrows,state.slots.includes('throw')&&'Stones '+this.player.inventory.stone,state.slots.includes('throwingAxe')&&'Wood '+this.player.inventory.wood];
   const utilities:UtilityView[]=[];
   if(!state.slots.includes('dodge')){
    const dodge=this.director.describe('dodge');
@@ -1053,7 +1090,7 @@ export class MainScene extends Phaser.Scene {
  }
  private lightAttackEffort(){const skill=this.wild.region===3&&!this.wild.boss?'Hunting':'Combat';return 1-this.mastery(skill).gather-skillEffect(this.prog,skill,'combat-stamina');}
  /** Length of one light attack with these arms, in milliseconds. */
- private lightAttackTime(kit:ReturnType<MainScene['combatSheet']>){const {timing}=abilityUse(this.prog,kit,'basic');return timing.windup+timing.active+timing.recovery;}
+ private lightAttackTime(kit:ReturnType<MainScene['combatSheet']>){return lightTime(this.prog,kit);}
  private foeStats(foe:SceneFoe):CombatStats{
   if(foe.body.helper)return {level:foe.rank};
   const own=foe.body.legacy?undefined:foe.profile.stats;
@@ -1066,65 +1103,118 @@ export class MainScene extends Phaser.Scene {
   let time=0,threat=0,first=0;
   for(const entry of group){
    const defense=this.foeStats(entry),plain=entry.body.helper||entry.body.legacy;
-   time+=Math.max(0,entry.health/Math.max(.1,averageStrike(kit.stats,defense,kit.damage*damageShare(ability('basic')),kit.type))-1)*this.lightAttackTime(kit);
+   time+=Math.max(0,entry.health/Math.max(.1,averageStrike(kit.stats,defense,kit.damage*ability('basic').coefficient*combatTuning.swingShare,kit.type))-1)*this.lightAttackTime(kit);
    const strike=averageStrike(defense,kit.stats,entry.creature.damage,plain?undefined:entry.profile.attack);
    threat+=strike/Math.max(600,entry.role?.interval??entry.creature.attackMs);first+=strike;
   }
   const pressure=(time*threat*turns+first*turns)/Math.max(1,this.wild.health);
   return pressure>=.85?'High risk':pressure>=.35?'Moderate risk':'Low risk';
  }
- private combatAttackDetails(kit:ReturnType<MainScene['combatSheet']>){
-  const stats=kit.stats,pct=(value:number)=>Math.round(value*1000)/10+'%';
-  const damage=(kit.damage*(1+Math.min(1,stats.power??0))).toFixed(1);
-  return kit.damage+' base damage • '+damage+' effective before target defenses • '+(this.lightAttackTime(kit)/1000).toFixed(2)+' s per light attack'+
-   ' • '+pct(hitChance(stats,{level:stats.level}))+' accuracy against equal level • '+pct(criticalChance(stats))+' critical ×'+criticalMultiplier(stats).toFixed(2);
- }
  private renderCombatStats(ui:ReturnType<ResponsiveUIManager['openDialog']>){
-  const kit=this.combatSheet(),stats=kit.stats,state=combatProgress(this.prog),accuracy=hitChance(stats,{level:stats.level}),crit=criticalChance(stats);
-  const dps=kit.damage*damageShare(ability('basic'))*(1+Math.min(1,stats.power??0))*accuracy*(1+crit*(criticalMultiplier(stats)-1))/(this.lightAttackTime(kit)/1000);
-  const pct=(x:number)=>Math.round(x*100)+'%';
-  ui.note(kit.family+' mastery '+masteryLevel(state.mastery[kit.family])+' • '+kit.range+' range');
-  ui.note(this.combatAttackDetails(kit));
-  const skill=this.mastery('Combat').speed,meal=this.mealPower('damage');
-  const pctBonus=(value:number)=>Math.round(value*1000)/10+'%';
-  ui.note('Attack power • Combat '+pctBonus(skill)+' • Food '+pctBonus(meal)+' • Equipment and active abilities '+pctBonus(Math.max(0,(stats.power??0)-skill-meal)));
-  ui.note('Accuracy rating '+(stats.accuracy??0).toFixed(1)+' • Haste '+pctBonus(stats.haste??0)+' • Equipped armor '+Math.round(stats.armor??0));
-  if(kit.implement.item===AXE)ui.note('Gathering axe • improvised attack capped at 6 base damage. Equip a dedicated weapon for combat progression.');
-  ui.note(`Accuracy ${pct(accuracy)} • Critical ${pct(crit)} ×${criticalMultiplier(stats).toFixed(2)} • Armor ${Math.round(stats.armor??0)} (${pct(armorMitigation(stats.armor))} mitigation)`);
+  const kit=this.combatSheet(),{stats}=kit,state=combatProgress(this.prog),time=this.lightAttackTime(kit)/1000,pct=(value:number)=>Math.round(value*100)+'%';
+  const label=kit.implement.item===AXE?'Gathering axe':kit.implement.item?this.combatItemName(kit.implement.item):'Bare hands';
+  ui.note(`${label} • ${kit.style.identity} • ${kit.family} mastery ${masteryLevel(state.mastery[kit.family])} • reach ${kit.range}`);
+  ui.note(`Light Attack about ${averageDamage(kit,'basic').toFixed(1)} damage every ${time.toFixed(2)} s • ${(averageDamage(kit,'basic')/time).toFixed(1)} a second • Heavy Attack ${averageDamage(kit,'heavy').toFixed(1)}`);
+  ui.note(`Accuracy ${pct(hitChance(stats,{level:stats.level}))} against an equal • Critical ${pct(criticalChance(stats))} for ×${criticalMultiplier(stats).toFixed(2)} • Armor stops ${pct(armorMitigation(stats.armor))}`);
+  if(kit.implement.item===AXE)ui.note('The gathering axe is an improvised weapon, capped at 6 base damage. Equip a dedicated weapon for combat progression.');
   ui.note(`Resistance ${(['physical','fire','venom','arcane'] as const).map(type=>type+' '+pct(stats.resistance?.[type]??0)).join(' · ')}`);
-  ui.note(`Light attacks deal about ${dps.toFixed(1)} damage per second to an equal-level unarmored target. Accuracy and armor mitigation depend on the enemy.`);
+  for(const id of kit.uniques)ui.note(uniqueEffects[id].name+' • '+uniqueEffects[id].text);
+  ui.section('statistics',()=>ui.add(statSheet(kit)),'Statistics');
+ }
+ /** The four slots, saved loadouts and every technique. Looking is always possible; changing waits until the fight is over. */
+ private openAbilityBook(){
+  if(this.menu||this.deathOverlay)return;
+  this.learnTechniques();this.save();
+  const ui=this.responsive.openDialog('Abilities',()=>this.closeMenu(),'character');this.menu=ui.token;
+  const state=combatProgress(this.prog),facts=this.unlockFacts(),held=()=>this.inCombat()?'Not during a fight.':undefined;
+  ui.add(abilityBook({progress:this.prog,state,kit:this.combatSheet(),facts,shield:!!usableShield(this.prog),held,
+   assign:(slot,id)=>!held()&&equipAbility(state,slot,id,facts)&&this.save(),
+   swap:index=>!held()&&switchLoadout(state,index,facts.level)&&this.save()}));
+ }
+ private openTraining(){
+  if(this.menu||this.deathOverlay||this.wild.region!==4||!this.camp.built.includes('barracks'))return;
+  const ui=this.responsive.openDialog('Combat training',()=>this.closeMenu(),'character');this.menu=ui.token;
+  const state=combatProgress(this.prog),rank=level(this.prog.xp.Combat??0),guards=Math.min(3,this.prog.recruits.filter(resident=>resident.workplace==='barracks').length);
+  ui.note(`Lessons are paid for once and never forgotten. ${guards?`${guards} guard${guards>1?'s':''} to spar with: ${guards*10}% less gold.`:'Guards assigned here lower the price.'} Gold ${this.wild.gold??0}.`);
+  for(const lesson of training){
+   const entry=ability(lesson.ability),known=state.taught.includes(lesson.id),gold=Math.ceil(lesson.gold*(1-guards*.1));
+   const issue=()=>known?'Learned':rank<lesson.level?'Requires Combat '+lesson.level:(this.wild.gold??0)<gold||!affordable(this.camp.storage,lesson.stock)?'Not enough':undefined;
+   ui.row(entry.name,`${entry.description} • ${gold} gold, ${costText(lesson.stock)} stored${known?'':rank<lesson.level?' • Requires Combat '+lesson.level:''}`,known?'Learned':'Train',()=>{
+    if(issue()||!spend(this.camp.storage,lesson.stock))return;
+    this.wild.gold=(this.wild.gold??0)-gold;state.taught.push(lesson.id);
+    this.learnTechniques();this.save();playBeyondEffect(this,'buff');this.closeMenu();this.openTraining();
+   },!issue());
+  }
+  ui.section('chronicle',()=>{
+   ui.note(`Blows blocked ${state.feats.blocks??0} • Perfect blocks ${state.feats.perfectBlocks??0}`);
+   for(const manual of manuals)ui.note(state.taught.includes(manual.id)?`${manual.name} • read • ${ability(manual.ability).name}`:`An unread manual • ${manual.where} • ${state.searches[manual.id]??0} searched`);
+  },'What else teaches');
+ }
+ private smithPurse(){return {stock:{...this.camp.storage},gold:this.wild.gold??0};}
+ /** Runs a change on copies and keeps it only when the save went through, so nothing is paid twice or lost. */
+ private atSmithy(change:(state:ReturnType<typeof combatProgress>,owned:string[],purse:ReturnType<MainScene['smithPurse']>)=>number|undefined){
+  const state=combatProgress(this.prog),copy=structuredClone(state),owned=[...this.prog.owned],purse=this.smithPurse(),xp=change(copy,owned,purse);
+  if(xp===undefined)return false;
+  const snapshot=this.captureSave(),progression={...this.prog,owned,combat:copy};
+  if(!SaveSystem.save({...snapshot,storage:purse.stock,wild:{...snapshot.wild,gold:purse.gold,progression}})){this.say('Saving unavailable.');return false;}
+  this.camp.storage=purse.stock;this.wild.gold=purse.gold;this.wild.progression=progression;
+  if(xp)this.xp('Smithing',xp);
+  this.learnTechniques();this.save();playBeyondEffect(this,'craft');
+  return true;
+ }
+ private openTempering(){
+  if(this.menu||this.deathOverlay||this.wild.region!==4||!this.camp.built.includes('smith'))return;
+  const ui=this.responsive.openDialog('Temper and relics',()=>this.closeMenu(),'crafting');this.menu=ui.token;
+  const state=combatProgress(this.prog),smithing=level(this.prog.xp.Smithing??0),purse=this.smithPurse(),again=()=>{this.closeMenu();this.openTempering();};
+  const price=(offer:SmithOffer)=>`${offer.scrap} scrap, ${offer.gold} gold, ${costText(offer.stock)}`;
+  ui.note(`Scrap ${state.scrap} • Gold ${purse.gold} • Smithing ${smithing}. Tempering raises an item one step, up to Epic, and adds one modifier for good. Scrap comes from armed enemies, bosses and second copies.`);
+  const worn=new Set(Object.values(this.prog.equipped)),items=gear.filter(item=>this.prog.owned.includes(item.id)).sort((a,b)=>Number(worn.has(b.id))-Number(worn.has(a.id)));
+  ui.section('crafting',()=>{
+   for(const item of items){
+    const id=item.id,rarity=gearRarity(state,id),offer=temperOffer(state,id,smithing,purse),traits=traitsOf(state,id),name=this.combatItemName(id);
+    if(offer)ui.row(name+(worn.has(id)?' (worn)':''),`${rarity} → ${offer.rarity} • ${price(offer)}${offer.issue?' • '+offer.issue.replace(/\.$/,''):''}`,'Temper',()=>{
+     let words='';
+     if(this.atSmithy((copy,_owned,money)=>{const done=temper(copy,id,smithing,money);if(done)words=`${affixOf(done.trait).name}: ${statText(affixOf(done.trait).stat,done.trait.value)} ${statRules[affixOf(done.trait).stat].name.toLowerCase()}`;return done?.offer.xp;})){this.say(name+' tempered. '+words+'.');again();}
+    },!offer.issue,equipmentArt(id),rarity);
+    const redo=reworkOffer(state,id,smithing,purse);
+    if(redo)traits.forEach((trait,index)=>{
+     const affix=affixOf(trait);
+     ui.row(`${name}: ${affix.name}`,`${statText(affix.stat,trait.value)} ${statRules[affix.stat].name.toLowerCase()} • Swap for a different modifier: ${price(redo)}${redo.issue?' • '+redo.issue.replace(/\.$/,''):''}`,'Rework',()=>{
+      if(this.atSmithy((copy,_owned,money)=>rework(copy,id,index,smithing,money)?.offer.xp))again();
+     },!redo.issue,equipmentArt(id),rarity);
+    });
+   }
+  },'Tempering');
+  ui.section('crafting',()=>{
+   for(const recipe of relicRecipes){
+    const row=relicState(recipe,state,this.prog.owned,smithing,purse),{name,text}=uniqueEffects[recipe.item],item=warGearById.get(recipe.item)!;
+    const proof=row.proof.map(({name:who,done,needed,wins})=>`${wins?'Victories over ':''}${who} ${done}/${needed}`).join(', ');
+    ui.row(item.name,`${name}: ${text} • ${proof} • Smithing ${recipe.smithing} • ${recipe.scrap} scrap, ${recipe.gold} gold, ${costText(recipe.stock)}${row.issue&&!row.owned?' • '+row.issue.replace(/\.$/,''):''}`,row.owned?'Owned':'Forge',()=>{
+     if(this.atSmithy((copy,owned,money)=>forgeRelic(recipe.item,copy,owned,smithing,money)?300:undefined)){this.say(item.name+' forged.');again();}
+    },!row.issue,equipmentArt(recipe.item),item.rarity);
+   }
+  },'Relics');
  }
  private openCombatLoadout(){
   if(this.menu||this.deathOverlay)return;
   const ui=this.responsive.openDialog('Combat loadout',()=>this.closeMenu(),'character');this.menu=ui.token;
-  const state=combatProgress(this.prog),rank=level(this.prog.xp.Combat??0);
+  const state=combatProgress(this.prog);
   this.renderCombatStats(ui);
   const refresh=()=>{this.save();this.closeMenu();this.openCombatLoadout();};
   this.renderRepairs(ui,refresh);
-  ui.note(`Arrows ${state.arrows} carried • Stones ${this.player.inventory.stone} carried. Abilities can be changed outside combat.`);
+  ui.note(`Arrows and bolts ${state.arrows} carried • Stones ${this.player.inventory.stone} carried. `);
   ui.row('Fletch arrows','2 carried wood • 12 arrows','Fletch',()=>{
    if(this.player.inventory.wood<2||state.arrows>9987||this.inCombat())return;
    this.player.inventory.wood-=2;state.arrows+=12;refresh();
   },this.player.inventory.wood>=2&&state.arrows<=9987&&!this.inCombat());
-  const facts={level:rank,mastery:state.mastery};
-  for(const [index,id] of state.slots.entries()){
-   const label=document.createElement('label'),select=document.createElement('select');
-   label.className='orc-slot-choice';label.textContent=`Slot ${index+1} `;select.disabled=this.inCombat();
-   for(const key of abilityIds){
-    const lock=lockReason(key,facts),option=new Option(ability(key).name+(lock?' · '+lock.replace(/\.$/,''):''),key);
-    option.disabled=!!lock;select.add(option);
-   }
-   select.value=id;
-   select.onchange=()=>{if(!this.inCombat()&&equipAbility(state,index,select.value as AbilityId,facts))refresh();};
-   label.append(select);ui.add(label);
-  }
+  if(this.wild.region===4&&this.camp.built.includes('yard'))ui.row('Fletch a batch at the Lumber Yard','10 stored wood • 75 arrows or bolts','Fletch 75',()=>{
+   if(this.inCombat()||state.arrows>9924||!spend(this.camp.storage,{wood:10}))return;
+   state.arrows+=75;refresh();
+  },this.camp.storage.wood>=10&&state.arrows<=9924&&!this.inCombat());
+  ui.row('Ability book','Fill the four slots, change loadouts and see what there is to learn','Open abilities',()=>{this.closeMenu();this.openAbilityBook();});
   ui.section('chronicle',()=>{
-   for(const id of abilityIds){
-    const entry=ability(id);
-    ui.note(`${entry.name} • Lv ${entry.level} • ${entry.description}${entry.stamina?' • '+entry.stamina+' stamina':''}${entry.cooldown?' • '+entry.cooldown/1000+'s recovery':''}${entry.coefficient>0&&!entry.projectile?' • '+Math.round(damageShare(entry)*100)+'% weapon damage':''}${entry.duration?' • '+entry.duration/1000+'s effect':''}${entry.shield?' • Requires shield':''}`);
-   }
    for(const family of Object.keys(weaponFamilies) as (keyof typeof weaponFamilies)[])ui.note(`${family[0].toUpperCase()+family.slice(1)} mastery ${masteryLevel(state.mastery[family])} • Signature ${ability(weaponFamilies[family].mastery).name}`);
-  },'Mastery and abilities');
+  },'Weapon mastery');
  }
  /** Repairs use stored materials at home and carried ones elsewhere. Only a smithy restores ironwork completely. */
  private renderRepairs(ui:ReturnType<ResponsiveUIManager['openDialog']>,refresh:()=>void){
@@ -1150,10 +1240,11 @@ export class MainScene extends Phaser.Scene {
  private renderWarCrafting(ui:ReturnType<ResponsiveUIManager['openDialog']>,refresh:()=>void){
   ui.section('crafting',()=>{
    for(const item of warGear.filter(item=>item.source==='craft')){
-    const ready=()=>!this.prog.owned.includes(item.id)&&level(this.prog.xp[item.skill]??0)>=item.level&&
+    const yard=item.family==='crossbow';
+    const ready=()=>!this.prog.owned.includes(item.id)&&level(this.prog.xp[item.skill]??0)>=item.level&&(!yard||this.camp.built.includes('yard'))&&
      (!item.iron||this.camp.built.includes('smith'))&&(this.wild.materials?.leather??0)>=item.leather&&
      this.camp.storage.wood>=item.wood&&this.camp.storage.iron>=item.iron;
-    ui.row(item.name,`${item.use} • ${item.skill} ${item.level} • ${item.wood} wood, ${item.iron} iron, ${item.leather} leather${item.iron?' • Requires smith':''}`,
+    ui.row(item.name,`${item.use} • ${item.skill} ${item.level} • ${item.wood} wood, ${item.iron} iron, ${item.leather} leather${item.iron?' • Requires smith':''}${yard?' • Requires Lumber Yard':''}`,
      this.prog.owned.includes(item.id)?'Owned':'Craft',()=>{
      if(!ready())return;
      const snapshot=this.captureSave(),stock={...snapshot.storage},materials={...this.wild.materials},progress={...this.prog,owned:[...this.prog.owned,item.id]};
@@ -1196,8 +1287,8 @@ export class MainScene extends Phaser.Scene {
   const text=result.outcome==='miss'?'Miss':result.outcome==='dodge'?'Dodge':`${word?word+' ':result.critical?'Critical ':result.resisted>0?'Resist ':''}−${result.damage}`;
   this.combatEffects.text(x,y,text,word==='Perfect'?'good':result.critical?'critical':result.damage?'damage':'plain',result.critical||word==='Perfect'||word==='Guard broken');
  }
- private incomingCombat(actor:Phaser.GameObjects.Sprite,damage:number,rank:number,profile?:ReturnType<typeof enemyProfile>,type:DamageType=profile?.attack??'physical',stagger=0,applyHindrance=true,from:{x:number;y:number}=actor){
-  const {outcome,result,counter}=this.director.incoming({damage,attacker:{level:rank,accuracy:profile?.stats?.accuracy},type,stagger,from,heavy:stagger>0});
+ private incomingCombat(actor:Phaser.GameObjects.Sprite,damage:number,rank:number,profile?:ReturnType<typeof enemyProfile>,type:DamageType=profile?.attack??'physical',stagger=0,applyHindrance=true,from:{x:number;y:number}=actor,missile=false){
+  const {outcome,result,counter}=this.director.incoming({damage,attacker:{level:rank,accuracy:profile?.stats?.accuracy},type,stagger,from,heavy:stagger>0,missile});
   this.wild.health=Math.max(0,this.wild.health-result.damage);
   if(applyHindrance&&result.outcome==='hit'&&profile?.hindrance)setCombatStatus(combatProgress(this.prog),profile.hindrance,Date.now(),4200);
   if(outcome==='hit'&&result.damage&&this.wild.health>0){
@@ -1210,13 +1301,15 @@ export class MainScene extends Phaser.Scene {
  }
  private resolveCombatStrike(enemy:Phaser.GameObjects.Sprite,blow:Blow){
   if(!enemy.active)return;
-  const {id,kit}=blow,heavy=blow.breaksGuard,effects=this.combatEffects;
+  const {kit}=blow,heavy=blow.breaksGuard,effects=this.combatEffects;
   const foe=this.foesByActor.get(enemy),raid=foe?undefined:this.raidEntry(enemy);
   if(!foe&&!raid)return;
   const stats:CombatStats=foe?this.foeStats(foe):{level:this.wild.villageRaid?.tier===1?5:9};
   const open=foe&&heavy&&this.field.open(foe);
   if(open)stats.vulnerability=(stats.vulnerability??0)+enemyRules.openVulnerability;
-  const result=resolveStrike(kit.stats,stats,{damage:kit.damage,coefficient:blow.coefficient,stagger:blow.stagger,type:kit.type});
+  const victim:Victim=foe?{creature:foe.creature.id,stats,health:foe.health/foe.maxHealth,effects:foe.effects,now:this.field.clock}:
+   {creature:'wilds.creature.goblin-scout',stats,health:raid!.raider.hp/raidHitPoints(this.wild.villageRaid!.tier),effects:this.raiderWounds(raid!),now:this.director.fighter.clock};
+  const aimed=aimBlow(blow,victim),result=resolveStrike(aimed.attacker,aimed.defender,{damage:kit.damage,coefficient:aimed.coefficient,stagger:aimed.stagger,type:kit.type});
   let word=open&&result.damage?'Opening':'';
   const guard=foe&&result.damage?this.field.guardAgainst(foe,!!heavy,this.player):undefined;
   if(guard){
@@ -1227,6 +1320,8 @@ export class MainScene extends Phaser.Scene {
   this.markCombat();
   this.combatText(enemy.x,enemy.y,result,word);
   if(!result.damage){this.save();return;}
+  if(feedsBloodroot(blow,victim)&&this.director.feedBloodroot())effects.text(this.player.x,this.player.y,'Bloodroot','mend');
+  if(guard?.stagger!==0)for(const name of markWounds(blow,result,victim))effects.text(enemy.x,enemy.y-14,name,'bad');
   effects.hitStop(heavy||result.critical?75:25,this.player,enemy);
   if(heavy||result.critical)effects.shake(heavy?.0035:.002);
   if(result.healing)this.wild.health=Math.min(this.foodCaps().health,this.wild.health+result.healing);
@@ -1234,19 +1329,18 @@ export class MainScene extends Phaser.Scene {
   if(raid){this.damageRaider(raid,result.damage);return;}
   if(!foe)return;
   // Throwing stones teaches nothing about the weapon in the other hand.
-  if(blow.source!=='rock')foe.body.family=kit.family;
-  if(id==='hamstring')foe.slowUntil=this.field.clock+(ability(id).duration??0);
+  if(blow.source==='melee'||blow.source==='arrow')foe.body.family=kit.family;
   this.hurtFoe(foe,result.damage);
  }
  /** Every wound an enemy takes comes through here, and only the one that kills it is rewarded. */
- private hurtFoe(foe:SceneFoe,damage:number){
+ private hurtFoe(foe:SceneFoe,damage:number,quiet=false){
   const {actor,key,legacy,helper}=foe.body,fell=this.field.hurt(foe,damage);
-  if(!helper){
+  if(!helper&&!quiet){
    this.playBeyondHit();this.player.impact(foe.x,foe.y,0xe3a46b,0);
    if(!legacy&&isFrontierCreature(foe.creature))this.showCombatEffect('impact',foe.x,foe.y);
   }
   if(key)(this.wild.enemyHealth??={})[key]=foe.health;
-  if(!fell){this.creaturePose(actor).hit();this.save();return;}
+  if(!fell){if(!quiet)this.creaturePose(actor).hit();this.save();return;}
   if(key)delete this.wild.enemyHealth![key];
   this.forgetFoe(foe);this.retireCreature(actor);
   if(!helper&&(!foe.group||this.encounters.fallen(foe))&&!this.benching){
@@ -1345,7 +1439,7 @@ export class MainScene extends Phaser.Scene {
    this.xp('Construction',100);this.refreshBuildings();this.responsive.notify({title:'Construction complete',detail:this.buildingLabel(b),icon:'icon-build.png'});
   };
   const names:Record<Building,string>={chest:'Wooden Chest',hut:'Hut',stockpile:'Stockpile',yard:'Lumber Yard',mill:'Lumber Mill',quarry:'Quarry',farm:'Farm',tower:'Watchtower',barracks:'Barracks',smith:'Smithy',hall:'Great Hall',fortress:'Fortress'};
-  const otherPurposes:Partial<Record<Building,string>>={hut:'Houses returning villagers.',hall:'Expands housing and unlocks later buildings.',tower:'A watch post overlooking Blackroot.',barracks:'A gathering place for the village guard.'};
+  const otherPurposes:Partial<Record<Building,string>>={hut:'Houses returning villagers.',hall:'Expands housing and unlocks later buildings.',tower:'A watch post overlooking Blackroot.',barracks:'A gathering place for the village guard. Gruk can train new techniques here.'};
   for(const b of Object.keys(buildings) as Building[]){
    const art=b==='hut'?uiArt('icon-build.png'):undefined;
    const built=b==='hut'?d.huts>0:b==='hall'?d.hall>0:b==='chest'?this.hasChest():this.camp.built.includes(b);
@@ -1402,7 +1496,8 @@ export class MainScene extends Phaser.Scene {
   return this.wild.culinary?foodPower(this.wild.culinary,type):0;
  }
  private foodCaps() {
-  return this.wild.culinary?culinaryCaps(this.wild.culinary):{health:100,stamina:100};
+  const caps=this.wild.culinary?culinaryCaps(this.wild.culinary):{health:100,stamina:100},extra=bodyBonus(this.prog);
+  return {...caps,health:caps.health+extra.health,stamina:caps.stamina+extra.stamina};
  }
  private kitchenStock():KitchenPack {
   return {
@@ -1547,18 +1642,14 @@ export class MainScene extends Phaser.Scene {
   return description+(available.length?' · Stored '+available.join(', '):'');
  }
  private equipmentDetails(item:typeof gear[number]) {
-  const bonuses:Record<string,string>={battleaxe:'Two-handed',sword:'5% critical chance',gloves:'5% less gathering stamina'};
-  const wear=condition(this.prog.combat,item.id),kept=wear<=0?'Broken, repair before use • ':wear<1?Math.ceil(wear*100)+'% condition • ':'';
-  const description=kept+'Armor '+item.armor+(item.slot==='offhand'?' • Blocks '+shieldStyle.guard*100+'% of a guarded blow':'')+(bonuses[item.id]?' • '+bonuses[item.id]:'')+('use' in item?' • '+item.use:'');
-  if(item.slot!=='weapon'&&isMobileLayout())return description;
-  const equipped=this.prog.equipped[item.slot]===item.id;
-  if(item.slot==='weapon'){
-   const equippedCopy={...this.prog,equipped:{...this.prog.equipped}};equip(equippedCopy,item.id);if(equipped)equippedCopy.equipped.weapon=item.id;const preview=this.combatSheet(equippedCopy);
-   const current=this.combatSheet().damage;
-   return this.combatAttackDetails(preview)+' • '+description+' • '+(equipped?'Equipped':'Current base damage '+current);
-  }
-  const current=gear.find(g=>g.id===this.prog.equipped[item.slot]);
-  return description+' • '+(equipped?'Equipped':current?'Current slot armor '+current.armor:'Empty slot');
+  const facts=gearFacts(this.prog,item.id,progress=>this.combatSheet(progress));
+  return facts?facts.rarity+' • '+gearSummary(facts):'';
+ }
+ /** One owned item, with everything it does and what putting it on would change. */
+ private gearRow(ui:ReturnType<ResponsiveUIManager['openDialog']>,item:typeof gear[number],change:()=>void){
+  const on=this.prog.equipped[item.slot]===item.id,sheet=(progress:typeof this.prog)=>this.combatSheet(progress),facts=gearFacts(this.prog,item.id,sheet)!;
+  const card=ui.row(facts.name,on?'Equipped':'Owned',on?'Unequip':'Equip',()=>{equip(this.prog,item.id);change();},true,equipmentArt(item.id),facts.rarity);
+  card.classList.add('orc-has-gear-card');card.append(gearCard(facts,compareGear(this.prog,item.id,sheet)));
  }
  private renderEquipmentSlots(ui:ReturnType<ResponsiveUIManager['openDialog']>, slots:string[][], refresh:()=>void, inventory=false) {
   const desktop=!isMobileLayout();
@@ -1566,7 +1657,7 @@ export class MainScene extends Phaser.Scene {
    if(desktop||!inventory)ui.characterPortrait();
    ui.slots(slots.map(([id,label])=>{
     const item=gear.find(g=>g.id===this.prog.equipped[id]);
-    return {id,label,item:item?.name??'Empty',description:item?this.equipmentDetails(item):'No item equipped',rarity:item?.name.match(/\[(\w+)\]/)?.[1],
+    return {id,label,item:item?this.combatItemName(item.id):'Empty',description:item?this.equipmentDetails(item):'No item equipped',rarity:item?gearRarity(this.prog.combat,item.id):undefined,
      art:item?equipmentArt(item.id)??(desktop&&id==='weapon'?uiArt('icon-attack.png'):undefined):undefined};
    }),this.selectedSlot,id=>{this.selectedSlot=id;refresh();});
   });
@@ -1726,7 +1817,7 @@ export class MainScene extends Phaser.Scene {
   for(const item of gear){
    if(!this.prog.owned.includes(item.id))continue;
    const equipped=this.prog.equipped[item.slot]===item.id;
-   items.push({name:item.name,category:'Gear',rarity:item.name.match(/\[(\w+)\]/)?.[1],
+   items.push({name:this.combatItemName(item.id),category:'Gear',rarity:gearRarity(this.prog.combat,item.id),
     description:`${equipped?'Equipped':'Owned'} · ${this.equipmentDetails(item)}`,art:equipmentArt(item.id)??uiArt(item.slot==='weapon'?'icon-attack.png':'icon-bag.png'),
     view:()=>viewGear(item.slot)});
   }
@@ -1749,14 +1840,15 @@ export class MainScene extends Phaser.Scene {
    ui.note(`Axe level ${this.player.axeLevel} • Pickaxe ${this.player.pickaxeLevel?'level '+this.player.pickaxeLevel:'not owned'}`);
    });
    ui.row('Blackroot Cookbook','Browse recipes or eat a packed meal','Open cookbook',()=>{this.closeMenu();this.openCookbook('meals');});
-   ui.row('Combat loadout','Attributes, abilities, mastery and ammunition','Open loadout',()=>{this.closeMenu();this.openCombatLoadout();});
+   ui.row('Ability book','Learn about techniques, fill the four slots and change loadouts','Open abilities',()=>{this.closeMenu();this.openAbilityBook();});
+   ui.row('Combat loadout','Statistics, repairs, mastery and ammunition','Open loadout',()=>{this.closeMenu();this.openCombatLoadout();});
   }else if(tab===1){
    ui.note(`Armor ${armor(p)} • Weapon damage ${this.combatSheet().damage}`);
    const slots=[['head','Head'],['chest','Chest'],['hands','Hands'],['legs','Legs'],['feet','Feet'],['waist','Waist'],['weapon','Main hand'],['offhand','Off hand'],['ring','Ring'],['necklace','Necklace'],['trinket','Trinket']];
    this.renderEquipmentSlots(ui,slots,()=>refresh());
    const available=gear.filter(g=>g.slot===this.selectedSlot&&p.owned.includes(g.id));
    if(!available.length)ui.note('No compatible gear owned. Craft equipment in Village > Gear.');
-   for(const g of available){const on=p.equipped[g.slot]===g.id;ui.row(g.name,this.equipmentDetails(g),on?'Unequip':'Equip',()=>{equip(p,g.id);this.save();refresh();},true,equipmentArt(g.id),g.name.match(/\[(\w+)\]/)?.[1]);}
+   for(const g of available)this.gearRow(ui,g,()=>{this.save();refresh();});
    ui.note(`Tools: Axe level ${this.player.axeLevel} • Pickaxe ${this.player.pickaxeLevel?'level '+this.player.pickaxeLevel:'not owned'} • Fishing pole ${this.wild.fishingPole?'owned':'not owned'} • Net ${this.wild.fishingNet?'owned':'not owned'} • Bucket ${this.wild.bucket?'owned':'not owned'}`);
   }else{
    this.renderSkills(ui);
@@ -1766,7 +1858,7 @@ export class MainScene extends Phaser.Scene {
   if(this.hutRoom)return localStockpile&&this.hutRoom.building==='stockpile'&&roomAction(this.player.x,this.player.y,'stockpile')==='STORAGE';
   return this.nearCamp()||(localStockpile&&this.nearProduction()?.b==='stockpile');
  }
- private openInventory(storage=false,tab=0,localStockpile=false){if(this.menu||this.deathOverlay||this.resting||!this.hasChest())return;if(storage&&!this.storageAccess(localStockpile))return;this.held=false;this.joystick.vector.set(0,0);this.input.keyboard?.resetKeys();const ui=this.responsive.openDialog(storage?'Wooden Chest':!isMobileLayout()&&tab===1?'Inventory':'Gruk',()=>this.closeMenu(),'inventory');this.menu=ui.token;const p=this.prog;const refresh=(next=tab)=>{this.save();this.closeMenu();this.openInventory(storage,next,localStockpile);};ui.tabs(storage?['Character','Inventory','Storage']:['Character','Inventory'],tab,i=>refresh(i));if(tab===0){ui.note(`Armor ${armor(p)} • Weapon damage ${this.combatSheet().damage}`);const slots=[['head','Head'],['chest','Chest'],['hands','Hands'],['legs','Legs'],['feet','Feet'],['waist','Waist'],['weapon','Main hand'],['offhand','Off hand'],['ring','Ring'],['necklace','Necklace'],['trinket','Trinket']];this.renderEquipmentSlots(ui,slots,()=>refresh(),true);const available=gear.filter(g=>g.slot===this.selectedSlot&&p.owned.includes(g.id));if(!available.length)ui.note('No compatible gear owned. Craft equipment in Village → Gear.');for(const g of available){const on=p.equipped[g.slot]===g.id;ui.row(g.name,this.equipmentDetails(g),on?'Unequip':'Equip',()=>{equip(p,g.id);refresh();},true,equipmentArt(g.id),g.name.match(/\[(\w+)\]/)?.[1]);}}else if(tab===1){ui.row('Packed meals','Browse and consume crafted food','Open cookbook',()=>{this.closeMenu();this.openCookbook('meals');});if(!isMobileLayout()){this.renderDesktopInventory(ui,slot=>{this.selectedSlot=slot;refresh(0);});return;}ui.note('Carried resources');for(const [id,count] of Object.entries(this.wild.wildsLoot??{})){if(count>0)ui.itemNote(wildLootName(id)+': '+count,itemArt(id));}const carriedFish=fish.filter(f=>(this.wild.fishBag?.[f.id]??0)>0);ui.note(`Carried fish: ${carriedFish.reduce((n,f)=>n+(this.wild.fishBag?.[f.id]??0),0)}`);for(const f of carriedFish){ui.fishArt(f.frame);ui.note(`${f.name} ×${this.wild.fishBag![f.id]} • ${f.rarity}`);}ui.row('Angler’s Journal','Fish collection and processing','Open',()=>{this.closeMenu();this.fishJournal();});if(this.wild.grenade)ui.note('Holy Hand Grenade of Black Rock • 1 use • approach Rabbit King');if(this.wild.tireless)ui.note('Tireless Swing • unlocked');for(const r of resources)ui.itemNote(`${r}: ${this.player.inventory[r]}`,itemArt(r)??uiArt(`icon-${r}.png`));for(const [id,label,count] of [['water','Water',this.wild.water],['pelt','Rabbit pelts',this.wild.materials?.pelt??0],['leather','Leather',this.wild.materials?.leather??0]] as const)ui.itemNote(label+': '+count,itemArt(id));ui.itemNote(`Axe Lv ${this.player.axeLevel}`,itemArt('axe'));ui.itemNote(`Pickaxe ${this.player.pickaxeLevel||'not owned'} • Bucket ${this.wild.bucket?'owned':'not owned'}`,this.player.pickaxeLevel?itemArt('pickaxe'):undefined);ui.note(`Fishing pole: ${this.wild.fishingPole?'owned':'not owned'} • Net: ${this.wild.fishingNet?'owned':'not owned'}`);for(const g of gear.filter(g=>p.owned.includes(g.id)))ui.row(g.name,p.equipped[g.slot]===g.id?'Equipped':'Owned','View',()=>{this.selectedSlot=g.slot;refresh(0);},true,equipmentArt(g.id),g.name.match(/\[(\w+)\]/)?.[1]);}else if(storage){ui.note('Stored resources are safe in the village and used for construction.');ui.row('Deposit all','Move all carried basic resources into storage','Deposit',()=>{if(!this.storageAccess(localStockpile))return;this.wild.deposited=(this.wild.deposited??0)+this.player.inventory.wood;this.camp.deposit(this.player);refresh();});for(const r of resources){ui.row(r,`Carried ${this.player.inventory[r]} • Stored ${this.camp.storage[r]}`,'Deposit all',()=>{if(!this.storageAccess(localStockpile))return;const n=this.player.inventory[r];if(r==='wood')this.wild.deposited=(this.wild.deposited??0)+n;this.camp.storage[r]+=n;this.player.inventory[r]=0;refresh();},this.player.inventory[r]>0,itemArt(r));ui.row(`Withdraw ${r}`,'Take up to 10','Withdraw',()=>{if(!this.storageAccess(localStockpile))return;const n=Math.min(10,this.camp.storage[r]);this.camp.storage[r]-=n;this.player.inventory[r]+=n;refresh();},this.camp.storage[r]>0,itemArt(r));}}}
+ private openInventory(storage=false,tab=0,localStockpile=false){if(this.menu||this.deathOverlay||this.resting||!this.hasChest())return;if(storage&&!this.storageAccess(localStockpile))return;this.held=false;this.joystick.vector.set(0,0);this.input.keyboard?.resetKeys();const ui=this.responsive.openDialog(storage?'Wooden Chest':!isMobileLayout()&&tab===1?'Inventory':'Gruk',()=>this.closeMenu(),'inventory');this.menu=ui.token;const p=this.prog;const refresh=(next=tab)=>{this.save();this.closeMenu();this.openInventory(storage,next,localStockpile);};ui.tabs(storage?['Character','Inventory','Storage']:['Character','Inventory'],tab,i=>refresh(i));if(tab===0){ui.note(`Armor ${armor(p)} • Weapon damage ${this.combatSheet().damage}`);const slots=[['head','Head'],['chest','Chest'],['hands','Hands'],['legs','Legs'],['feet','Feet'],['waist','Waist'],['weapon','Main hand'],['offhand','Off hand'],['ring','Ring'],['necklace','Necklace'],['trinket','Trinket']];this.renderEquipmentSlots(ui,slots,()=>refresh(),true);const available=gear.filter(g=>g.slot===this.selectedSlot&&p.owned.includes(g.id));if(!available.length)ui.note('No compatible gear owned. Craft equipment in Village → Gear.');for(const g of available)this.gearRow(ui,g,()=>refresh());}else if(tab===1){ui.row('Packed meals','Browse and consume crafted food','Open cookbook',()=>{this.closeMenu();this.openCookbook('meals');});if(!isMobileLayout()){this.renderDesktopInventory(ui,slot=>{this.selectedSlot=slot;refresh(0);});return;}ui.note('Carried resources');for(const [id,count] of Object.entries(this.wild.wildsLoot??{})){if(count>0)ui.itemNote(wildLootName(id)+': '+count,itemArt(id));}const carriedFish=fish.filter(f=>(this.wild.fishBag?.[f.id]??0)>0);ui.note(`Carried fish: ${carriedFish.reduce((n,f)=>n+(this.wild.fishBag?.[f.id]??0),0)}`);for(const f of carriedFish){ui.fishArt(f.frame);ui.note(`${f.name} ×${this.wild.fishBag![f.id]} • ${f.rarity}`);}ui.row('Angler’s Journal','Fish collection and processing','Open',()=>{this.closeMenu();this.fishJournal();});if(this.wild.grenade)ui.note('Holy Hand Grenade of Black Rock • 1 use • approach Rabbit King');if(this.wild.tireless)ui.note('Tireless Swing • unlocked');for(const r of resources)ui.itemNote(`${r}: ${this.player.inventory[r]}`,itemArt(r)??uiArt(`icon-${r}.png`));for(const [id,label,count] of [['water','Water',this.wild.water],['pelt','Rabbit pelts',this.wild.materials?.pelt??0],['leather','Leather',this.wild.materials?.leather??0]] as const)ui.itemNote(label+': '+count,itemArt(id));ui.itemNote(`Axe Lv ${this.player.axeLevel}`,itemArt('axe'));ui.itemNote(`Pickaxe ${this.player.pickaxeLevel||'not owned'} • Bucket ${this.wild.bucket?'owned':'not owned'}`,this.player.pickaxeLevel?itemArt('pickaxe'):undefined);ui.note(`Fishing pole: ${this.wild.fishingPole?'owned':'not owned'} • Net: ${this.wild.fishingNet?'owned':'not owned'}`);for(const g of gear.filter(g=>p.owned.includes(g.id)))ui.row(g.name,p.equipped[g.slot]===g.id?'Equipped':'Owned','View',()=>{this.selectedSlot=g.slot;refresh(0);},true,equipmentArt(g.id),g.name.match(/\[(\w+)\]/)?.[1]);}else if(storage){ui.note('Stored resources are safe in the village and used for construction.');ui.row('Deposit all','Move all carried basic resources into storage','Deposit',()=>{if(!this.storageAccess(localStockpile))return;this.wild.deposited=(this.wild.deposited??0)+this.player.inventory.wood;this.camp.deposit(this.player);refresh();});for(const r of resources){ui.row(r,`Carried ${this.player.inventory[r]} • Stored ${this.camp.storage[r]}`,'Deposit all',()=>{if(!this.storageAccess(localStockpile))return;const n=this.player.inventory[r];if(r==='wood')this.wild.deposited=(this.wild.deposited??0)+n;this.camp.storage[r]+=n;this.player.inventory[r]=0;refresh();},this.player.inventory[r]>0,itemArt(r));ui.row(`Withdraw ${r}`,'Take up to 10','Withdraw',()=>{if(!this.storageAccess(localStockpile))return;const n=Math.min(10,this.camp.storage[r]);this.camp.storage[r]-=n;this.player.inventory[r]+=n;refresh();},this.camp.storage[r]>0,itemArt(r));}}}
  private progressionMenu(ui:ReturnType<ResponsiveUIManager['openDialog']>,refresh:()=>void){const p=this.prog,m=this.wild.materials??={};if(this.page===5){this.renderSkills(ui,true);ui.row('Blackroot Cookbook','Cooking milestones and their recipes','Open cookbook',()=>{this.closeMenu();this.openCookbook();});}if(this.page===6){if(Object.keys(combatProgress(p).wear).length)ui.section('crafting',()=>this.renderRepairs(ui,refresh),'Repairs');this.renderSpecialists(ui,refresh);this.frontierCrafting(ui,refresh);this.renderWarCrafting(ui,refresh);ui.note(`Armor ${armor(p)} • Weapon damage ${weapon(p).damage} • Leather ${m.leather??0}`);for(const g of gear.filter(g=>!('dropOnly' in g))){const owned=p.owned.includes(g.id),on=p.equipped[g.slot]===g.id;const cost={wood:g.wood,iron:g.iron};const allowed=g.iron===0||this.camp.built.includes('smith');ui.row(g.name,owned?(on?'Equipped':'Owned'):`${g.leather} leather • ${g.wood} wood • ${g.iron} iron${allowed?'':' • Requires smith'}`,owned?'View gear':'Craft',()=>{if(owned){this.closeMenu();this.openInventory(false);return;}else if(allowed&&(m.leather??0)>=g.leather&&spend(this.camp.storage,cost)){m.leather=(m.leather??0)-g.leather;if(g.skill==='Leatherworking'&&g.leather>1&&extraUnit(this.mastery(g.skill).craft))m.leather++;if(g.skill==='Smithing'&&g.iron>1&&extraUnit(this.mastery(g.skill).craft))this.camp.storage.iron++;else if(g.skill==='Smithing'&&g.iron===0&&g.wood>1&&extraUnit(this.mastery(g.skill).craft))this.camp.storage.wood++;p.owned.push(g.id);playBeyondEffect(this,'craft');this.xp(g.skill,100);this.emitReaction('milestone.skill-crafted');}refresh();},owned?this.hasChest():allowed&&(m.leather??0)>=g.leather&&this.camp.storage.wood>=g.wood&&this.camp.storage.iron>=g.iron,equipmentArt(g.id));}}if(this.page===7){this.renderMasteryChronicle(ui);this.renderFrontierContracts(ui,refresh);const known=cookingRecipes.filter(recipe=>learnedRecipe(recipe,this.kitchen,this.cookingFacts())).length;ui.row('Blackroot Cookbook',known+'/'+cookingRecipes.length+' recipes discovered','Browse recipes',()=>{this.closeMenu();this.openCookbook();});const oldLore=this.wild.narrativeLore??[];const lore=unlockedLore(oldLore,{quests:this.wild.sideQuests??{},hall:this.story.data.hall,fire:this.story.data.fire,urga:this.story.data.urga,scout:!!this.wild.scout,relic:!!this.wild.relic,population:this.villagePopulation(),skills:this.prog.xp,dialogues:this.wild.narrative?.completed??{},discoveries:this.wild.narrativeDiscoveries??[],buildings:this.camp.built,regions:this.wild.discovered,boss:!!this.wild.bossKills,goblinKing:!!this.wild.goblinKingDefeated,well:!!this.wild.well,farm:(this.wild.farmPlots?.length??0)>0,irrigation:!!this.wild.irrigation,granary:!!this.wild.granary,campaign:(this.wild.quest??0)>=10&&new Set(this.wild.campaignDone??[]).size>=11});if(lore.length!==oldLore.length){this.wild.narrativeLore=lore;if(!this.save())this.wild.narrativeLore=oldLore;}ui.section('chronicle',()=>{for(const entry of campaignNarratives){const text=campaignCompletion(entry,this.campaignNarrativeContext());if(text)ui.note(entry.title+': '+text);}},isMobileLayout()?undefined:'Campaign records');ui.section('chronicle',()=>{for(const [id,q] of Object.entries(this.wild.sideQuests??{}))ui.note((id==='quests.004'?'Bread Across the River':id==='quests.006'?'Iron and Introductions':id==='quests.009'?"The Maker's Mark":id==='quests.047'?'A Proper Orcish Feast':id==='quests.010'?'Forged in Friendship':id)+' ? '+q.status);},isMobileLayout()?undefined:'Side quests');this.renderWarBestiary(ui,refresh);ui.section('chronicle',()=>{ui.note('Narrative history: '+(this.wild.narrative?.history.join(', ')||'None yet'));ui.note('Decisions: '+(this.wild.narrativeDecisions?.join(', ')||'None yet'));},isMobileLayout()?undefined:'Conversations and decisions');ui.section('chronicle',()=>{ui.note('Discoveries: '+(this.prog.discoveries.join(', ')||'None yet'));for(const find of frontierFinds)if(this.prog.discoveries.includes(find.name))ui.itemNote(find.name+' • '+find.description,find.reward?itemArt(frontierItem(find.reward)):undefined);for(const survivor of frontierSurvivors)if(this.prog.discoveries.includes(survivor.name))ui.note(survivor.name+' • '+(this.prog.recruits.some(recruit=>recruit.id===survivor.id)?'Recruited':'Needs '+survivor.need+' '+wildLootName(frontierItem(survivor.request))));for(const item of narrativeDiscoveries)if(this.wild.narrativeDiscoveries?.includes(item.id))ui.note(item.title+' ? '+item.text);},isMobileLayout()?undefined:'Discoveries');ui.section('chronicle',()=>{for(const entry of chronicleLore)if(this.wild.narrativeLore?.includes(entry.id))ui.note(entry.title+' ? '+entry.text);},isMobileLayout()?undefined:'Lore');ui.row("Faces of the Realm","Discover 100 characters","Open",()=>{this.closeMenu();this.npcJournal();});if(this.wild.bossKills)this.discover('Rabbit King Trophy');if(this.wild.goblinKingDefeated)this.discover('Goblin King Trophy');if(this.wild.relic)this.discover('Blackroot Clan Relic');ui.note(`Era ${p.era}: ${['Age of Ashes','Age of Settlement','Age of Iron'][p.era-1]}`);const ready=p.era===1?!!this.wild.bossKills&&this.story.data.huts>0:p.era===2?!!this.wild.goblinKingDefeated&&this.story.data.hall>=2:false;ui.row('Advance civilization',p.era===1?'Rabbit King defeated + hut':p.era===2?'Goblin King defeated + Great Hall 2':'Future eras in development','Advance',()=>{if(ready)p.era++;refresh();},ready);for(const id of ['Ancient Oak Seed','Forgotten Miner Journal','Golden Rabbit Pelt','Rabbit King Trophy','Goblin King Trophy','Blackroot Clan Relic'])ui.note(p.discoveries.includes(id)?id:'Undiscovered • '+id);ui.note('Kingdom goals: fortress, united clans, monuments, trade routes and multiple settlements (future content).');}}
  private narrativeMilestones?:Record<string,boolean>;
  private observeNarrativeMilestones(){
@@ -1839,7 +1931,7 @@ export class MainScene extends Phaser.Scene {
  }
  private wildHealthKey(c:WildCreature){return isFrontierCreature(c)?'frontier:'+c.region+':'+c.id:c.id;}
  /** Experience, loot and standing for one of the listed creatures. Called once per kill. */
- private rewardCreature(foe:SceneFoe){const c=foe.creature;this.xp('Combat',20*c.tier+fieldTrainingXP(this.prog,'Combat','wilderness',c.tier));this.xp('Hunting',10*c.tier+fieldTrainingXP(this.prog,'Hunting','wilderness',c.tier));this.skillDiscovery({skill:'Hunting',activity:'hunt',region:this.wild.region,source:c.id});if(isFrontierCreature(c)){if(c.boss){this.discover(c.name+' defeated');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'frontier.defeat.'+c.id.split('.').pop());}if(c.behavior==='flee'||c.id.endsWith('wild-boar'))this.player.inventory.food+=1+skillBonusUnit(this.prog,'Hunting','yield');if(Math.random()<frontierPerk(this.prog.equipped,'Hunting'))this.gainFrontier(c.lootId.replace('wilds.item.',''),1);}const result=rollFrontierLoot(c);this.noteCombatKill(foe,c.id,c.tier,!!(isFrontierCreature(c)&&c.boss),result.drops.map(drop=>drop.id));const bag=this.wild.wildsLoot??={};for(const drop of result.drops){if(drop.equipment){if(!this.prog.owned.includes(drop.id))this.prog.owned.push(drop.id);else this.wild.gold=(this.wild.gold??0)+5;}else bag[drop.id]=(bag[drop.id]??0)+drop.quantity;}this.wild.gold=(this.wild.gold??0)+result.gold;const kills=this.wild.wildsKills??={};kills[c.id]=(kills[c.id]??0)+1;this.recordGoblinDefeat(c.id);if(foe.group&&this.wild.region===2&&c.id.includes('.goblin-'))this.countClearingGoblin();const boss=isFrontierCreature(c)&&c.boss;if(!foe.group){this.wild.respawns[boss?c.id:c.id==='wilds.creature.fenrir-the-white-fang'?'wilds:fenrir':'wilds:'+c.region]=Date.now()+c.respawnMs;if(!boss)delete this.wild.wildsActive?.[c.region];}const rarities=['Common','Uncommon','Rare','Epic','Legendary','Mythical'];const prized=result.drops.reduce((best,drop)=>rarities.indexOf(drop.rarity)>rarities.indexOf(best.rarity)?drop:best);this.say(c.name+' defeated: '+result.drops.map(d=>d.name+' ['+d.rarity+']').join(', '),{title:'Loot acquired',detail:result.drops.map(d=>`${d.quantity} × ${d.name} · ${d.rarity}`).join('\n'),rarity:prized.rarity,icon:'icon-bag.png',itemArt:equipmentArt(prized.id)});}
+ private rewardCreature(foe:SceneFoe){const c=foe.creature;this.xp('Combat',20*c.tier+fieldTrainingXP(this.prog,'Combat','wilderness',c.tier));this.xp('Hunting',10*c.tier+fieldTrainingXP(this.prog,'Hunting','wilderness',c.tier));this.skillDiscovery({skill:'Hunting',activity:'hunt',region:this.wild.region,source:c.id});if(isFrontierCreature(c)){if(c.boss){this.discover(c.name+' defeated');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'frontier.defeat.'+c.id.split('.').pop());}if(c.behavior==='flee'||c.id.endsWith('wild-boar'))this.player.inventory.food+=1+skillBonusUnit(this.prog,'Hunting','yield');if(Math.random()<frontierPerk(this.prog.equipped,'Hunting'))this.gainFrontier(c.lootId.replace('wilds.item.',''),1);}const result=rollFrontierLoot(c);this.noteCombatKill(foe,c.id,c.tier,!!(isFrontierCreature(c)&&c.boss),result.drops.map(drop=>drop.id));const bag=this.wild.wildsLoot??={};for(const drop of result.drops){if(drop.equipment){if(!this.prog.owned.includes(drop.id))this.prog.owned.push(drop.id);else{this.wild.gold=(this.wild.gold??0)+5;combatProgress(this.prog).scrap+=duplicateScrap(drop.id);}}else bag[drop.id]=(bag[drop.id]??0)+drop.quantity;}this.wild.gold=(this.wild.gold??0)+result.gold;const kills=this.wild.wildsKills??={};kills[c.id]=(kills[c.id]??0)+1;this.recordGoblinDefeat(c.id);if(foe.group&&this.wild.region===2&&c.id.includes('.goblin-'))this.countClearingGoblin();const boss=isFrontierCreature(c)&&c.boss;if(!foe.group){this.wild.respawns[boss?c.id:c.id==='wilds.creature.fenrir-the-white-fang'?'wilds:fenrir':'wilds:'+c.region]=Date.now()+c.respawnMs;if(!boss)delete this.wild.wildsActive?.[c.region];}const rarities=['Common','Uncommon','Rare','Epic','Legendary','Mythical'];const prized=result.drops.reduce((best,drop)=>rarities.indexOf(drop.rarity)>rarities.indexOf(best.rarity)?drop:best);this.say(c.name+' defeated: '+result.drops.map(d=>d.name+' ['+d.rarity+']').join(', '),{title:'Loot acquired',detail:result.drops.map(d=>`${d.quantity} × ${d.name} · ${d.rarity}`).join('\n'),rarity:prized.rarity,icon:'icon-bag.png',itemArt:equipmentArt(prized.id)});}
  private enemyInRange(ignoreClear=false){
   const target=this.selectedCombatTarget(),kit=this.combatSheet();
   return (ignoreClear||!this.targetCleared)&&!!target?.active&&
@@ -1898,7 +1990,7 @@ export class MainScene extends Phaser.Scene {
    if(this.menu===ui.token&&this.restoreCampfire())this.closeMenu();
   },this.camp.storage.wood>=campfireCost.wood);
  }
- private manageBuilding(b:Building){if(this.menu||this.inCombat()||this.deathOverlay||this.wild.region!==4)return;if(b==='mill'||b==='yard'){if(this.hutRoom)this.lumber(b);else this.panel(this.buildingLabel(b),'Enter the workshop or manage its production.',[['Enter building',()=>this.interior(1,b)],['Manage production',()=>this.lumber(b)]]);return;}if(b==='stockpile'){this.openInventory(true,2,true);return;}const go=(page:number)=>{this.page=page;this.openMenu();};const site=isWorkplace(b)?this.workplaceProduction().sites.get(b):undefined;const actions:[string,()=>void][]=[];if(!this.hutRoom)actions.push(['Enter building',()=>this.interior(1,b)]);if(site)actions.push(['Manage workers',()=>{this.inspectedWorkplace=isWorkplace(b)?b:undefined;go(2);}]);if(b==='smith')actions.push(['Repair equipment',()=>this.openRepairs()],['Craft equipment',()=>go(6)],['Craft supplies',()=>go(4)],['Upgrade tools',()=>go(0)]);if(b==='farm')actions.push(['Agriculture',()=>this.agriculture()]);if(b==='hall')actions.push(['Village and hall upgrades',()=>go(3)],['Campaign',()=>this.openCampaign()]);if(!actions.length)actions.push(['Village buildings',()=>go(1)]);this.panel(this.buildingLabel(b),site?`${site.crew.length} assigned • ${site.status} • ${Math.floor(site.rate)}/hour`:'Village structure • '+(b==='hall'?'Level '+this.story.data.hall:'Built'),actions);}
+ private manageBuilding(b:Building){if(this.menu||this.inCombat()||this.deathOverlay||this.wild.region!==4)return;if(b==='mill'||b==='yard'){if(this.hutRoom)this.lumber(b);else this.panel(this.buildingLabel(b),'Enter the workshop or manage its production.',[['Enter building',()=>this.interior(1,b)],['Manage production',()=>this.lumber(b)]]);return;}if(b==='stockpile'){this.openInventory(true,2,true);return;}const go=(page:number)=>{this.page=page;this.openMenu();};const site=isWorkplace(b)?this.workplaceProduction().sites.get(b):undefined;const actions:[string,()=>void][]=[];if(!this.hutRoom)actions.push(['Enter building',()=>this.interior(1,b)]);if(site)actions.push(['Manage workers',()=>{this.inspectedWorkplace=isWorkplace(b)?b:undefined;go(2);}]);if(b==='barracks')actions.push(['Combat training',()=>this.openTraining()],['Ability book',()=>this.openAbilityBook()]);if(b==='smith')actions.push(['Repair equipment',()=>this.openRepairs()],['Temper and relics',()=>this.openTempering()],['Craft equipment',()=>go(6)],['Craft supplies',()=>go(4)],['Upgrade tools',()=>go(0)]);if(b==='farm')actions.push(['Agriculture',()=>this.agriculture()]);if(b==='hall')actions.push(['Village and hall upgrades',()=>go(3)],['Campaign',()=>this.openCampaign()]);if(!actions.length)actions.push(['Village buildings',()=>go(1)]);this.panel(this.buildingLabel(b),site?`${site.crew.length} assigned • ${site.status} • ${Math.floor(site.rate)}/hour`:'Village structure • '+(b==='hall'?'Level '+this.story.data.hall:'Built'),actions);}
  private nearProduction(){if(this.wild.region!==4)return;const ids=this.camp.built.filter(b=>b!=='hut'&&b!=='chest');return this.structures.map((h,i)=>({h,b:ids[i]})).filter(v=>Phaser.Math.Distance.Between(this.player.x,this.player.y,v.h.x,v.h.y)<38).sort((a,b)=>Phaser.Math.Distance.Between(this.player.x,this.player.y,a.h.x,a.h.y)-Phaser.Math.Distance.Between(this.player.x,this.player.y,b.h.x,b.h.y))[0];}
  private nearFarm(){if(this.wild.region!==4)return;const sites=this.wild.farmSites??[];const i=sites.findIndex(r=>!!r&&Math.hypot(Math.max(r.x-this.player.x,0,this.player.x-r.x-r.width),Math.max(r.y-this.player.y,0,this.player.y-r.y-r.height))<24);return i<0?undefined:i;}
  private lumber(b:'mill'|'yard'){if(this.menu||this.inCombat()||this.wild.region!==4||!this.camp.built.includes(b))return;const w=this.wild,l=b==='mill'?w.millLevel??1:w.yardLevel??1;const ui=this.responsive.openDialog(b==='mill'?'Lumber Mill':'Lumber Yard',()=>this.closeMenu());this.menu=ui.token;const refresh=()=>{this.save();this.closeMenu();this.lumber(b);};const cap=this.woodCapacity();ui.note(`Level ${l}/10 • Shared lumber workforce ${this.camp.workers.wood}/${cap}`);ui.note(`Lifetime wood since tracking began: ${w.woodProduced??0} • Combined lumber production ${this.woodRate()}/hour`);ui.note(`Next hourly cycle in ${Math.ceil((3600000-this.production)/60000)} min • Requires stored food`);const cost=lumberUpgradeCost(l);ui.row('Upgrade',l<10?this.desktopCost(cost)+' • +10% efficiency, +1 capacity':'Maximum level','Upgrade',()=>{if(l<10&&spend(this.camp.storage,cost)){if(b==='mill')w.millLevel=l+1;else w.yardLevel=l+1;this.xp('Construction',100);this.responsive.notify({title:'Building upgraded',detail:this.buildingLabel(b)+' · Level '+(l+1),icon:'icon-build.png'});}refresh();},l<10&&this.camp.storage.wood>=cost.wood&&this.camp.storage.stone>=cost.stone);ui.row('Hire lumberjack',this.workerHireFood()+' food • housing required','Hire',()=>{if(this.hireResident(b))refresh();},this.canHireResident(b));const site=this.workplaceProduction().sites.get(b)!;ui.note(site.status+' • '+site.crew.map(resident=>resident.name).join(', '));ui.row('All workers','Manage village workforce','Open',()=>{this.inspectedWorkplace=b;this.closeMenu();this.page=2;this.openMenu();});}
@@ -2185,6 +2277,20 @@ export class MainScene extends Phaser.Scene {
   this.camp.storage=storage;this.story.data.entries=next.data.entries;
   this.clearRaidActors();this.say(summary);
  }
+ private readonly raiderEffects=new WeakMap<Raider,EffectBoard>();
+ /** Raiders live in the raid's own save record, so their wounds are kept beside it. They do not slow down. */
+ private raiderWounds(entry:{raider:Raider}){
+  let board=this.raiderEffects.get(entry.raider);
+  if(!board)this.raiderEffects.set(entry.raider,board=new EffectBoard());
+  return board;
+ }
+ private tickRaiderWounds(){
+  for(const entry of [...this.raidActors.values()]){
+   const wound=this.raiderEffects.get(entry.raider)?.due(this.director.fighter.clock);
+   if(!wound)continue;
+   this.combatEffects.text(entry.actor.x+8,entry.actor.y,'−'+wound,'bad');this.damageRaider(entry,wound);
+  }
+ }
  private damageRaider(entry:NonNullable<ReturnType<MainScene['raidEntry']>>,damage:number){
   const raid=this.wild.villageRaid,{actor,raider}=entry;
   if(raid?.phase!=='active'||raider.hp<=0)return;
@@ -2360,7 +2466,7 @@ export class MainScene extends Phaser.Scene {
  else{const movement=this.gameKeyboard.movement();v.x+=movement.x;v.y+=movement.y;}
  if(v.lengthSq()){this.heldGather=undefined;this.heldFish=undefined;}if(v.lengthSq())this.director.face(v);
  if(hasStatus(combatProgress(this.prog),'slow',now))v.scale(.58);
- this.cameras.main.setFollowOffset(0,Phaser.Math.Linear(this.cameras.main.followOffset.y,-Math.sign(v.y)*18,.12));if(this.cast&&v.lengthSq())this.cancelFishing("Fishing cancelled.");if(this.resting&&v.lengthSq())this.finishCampRest();if(this.resting){this.tickRest(delta,caps);}else{const oldX=this.player.x,oldY=this.player.y;this.player.loaded=this.haulingWood();this.player.move(v,delta,(x,y)=>this.hutRoom?hutBlocked(x,y,this.hutRoom.building):(this.wild.region===4&&this.villageCollision(x,y))||(this.wild.region===RIVERHAVEN&&villageBlocked(x,y))||(this.wild.region===10&&Math.abs(x-180)<20&&Math.abs(y-260)>22)||frontierBlocked(this.wild.region,x,y)||this.trees.some(t=>t.active&&t.kind!=='food'&&Phaser.Math.Distance.Between(x,y,t.x,t.y)<(t.kind==='wood'?8:11)),this.wild.region===4&&!this.hutRoom?{left:16,right:704,top:100,bottom:937}:undefined,(1+this.mealPower('movement'))*this.director.pace,this.director.fighter.blocking);this.playFrontierStep(Math.hypot(this.player.x-oldX,this.player.y-oldY));}if(this.hutRoom)this.player.setDepth(2001);}this.travel(delta);if(this.deathOverlay)return;this.updateCombat(delta);if(this.deathOverlay)return;if(!this.menu){if(!this.combatPaused)this.updateEnemy(delta);if(this.deathOverlay)return;if(this.wild.hunger>=25&&this.wild.thirst>=25&&!this.inCombat()&&!(this.resting&&this.hutRoom)){this.regen+=delta;if(this.regen>=(this.wild.region===4?5000:15000)){this.regen=0;this.wild.health=Math.min(caps.health,this.wild.health+1);}}else this.regen=0;if(this.held&&this.enemyInRange())this.act();this.tickHeldGathering();}const touch=this.responsive.touchControls();this.joystick.setVisible(touch&&!this.menu);this.action.setVisible(false);const camp=this.nearCamp(),tree=this.nearTree();this.tickVillageProduction(delta);this.quest.setText(this.wild.region!==4?`HP ${Math.ceil(this.wild.health)} • Food ${Math.ceil(this.wild.hunger)} • Thirst ${Math.ceil(this.wild.thirst)}`:!this.story.data.fire?`Build a hut • Campfire ${Math.min(10,this.camp.storage.wood)}/10 wood`:!this.story.data.huts?`Build a hut • ${Math.min(25,this.camp.storage.wood)}/25 wood`:this.story.objective(this.player.pickaxeLevel,this.camp.storage,this.camp.workers,this.camp.built));this.hud.setText('WOOD     STONE     IRON     FOOD\n'+resources.map(r=>`${this.player.inventory[r]}/${this.camp.storage[r]}`).join('       '));const ready=!!tree&&this.unlocked(tree);const context=this.contextAction();this.action.setText(context).setAlpha(context==='—'?.4:1);this.upgrade.setVisible(false);this.hint.setPosition(this.scale.width/2,90).setVisible(isMobileLayout()&&(this.time.now<this.noticeUntil||this.saveFailed)).setText(this.time.now<this.noticeUntil?this.notice:this.saveFailed?'Saving unavailable':'');if(!this.menu){this.advanceQuest();if(!this.menu&&this.wild.region===4)this.tutorial();}this.observeNarrativeMilestones();this.presentReaction();const qi=this.questInfo(),q=this.wild.quest??0, nextCampaign=this.campaignInfo().find((_,i)=>!(this.wild.campaignDone??[]).includes(i));const questName=q<10?qi.names[q]:nextCampaign?.name??'Campaign complete',questGoal=(q<10?qi.goals[q]:nextCampaign?.goal??'')+(this.wild.region===4&&this.story.data.fire&&!this.story.data.urga?' • '+(this.story.data.huts?'Find Urga west of the fire • '+urgaCost.wood+' stored wood to recruit':'Build a hut to welcome Urga near the fire'):'');this.quest.setText(questName+' • '+questGoal);this.playerBar?.update(this.player,this.wild.health,caps.health,0x78cf52);this.titleText.setVisible(false);this.hud.setVisible(false);this.quest.setVisible(false);this.responsive.updateHud(questName,questGoal,this.player.inventory.food,this.wild.water??0,!!this.menu,this.regionDisplayName(),resources.map(r=>`${r.toUpperCase()} ${this.player.inventory[r]}/${this.camp.storage[r]}`),` ${timeLabel}${meal?' · Meal '+mealSeconds+'s':''}${this.inCombat()?" · ⚔ Combat":""} · HP ${Math.ceil(this.wild.health)} · STA ${Math.ceil(this.wild.stamina??100)} · Food ${Math.ceil(this.wild.hunger)} · Water ${Math.ceil(this.wild.thirst)}`,this.action.text,this.wild.region===4,this.hasChest(),this.wild.gold??0,[caps.health,caps.stamina]);
+ this.cameras.main.setFollowOffset(0,Phaser.Math.Linear(this.cameras.main.followOffset.y,-Math.sign(v.y)*18,.12));if(this.cast&&v.lengthSq())this.cancelFishing("Fishing cancelled.");if(this.resting&&v.lengthSq())this.finishCampRest();if(this.resting){this.tickRest(delta,caps);}else{const oldX=this.player.x,oldY=this.player.y;this.player.loaded=this.haulingWood();this.player.move(v,delta,(x,y)=>this.hutRoom?hutBlocked(x,y,this.hutRoom.building):(this.wild.region===4&&this.villageCollision(x,y))||(this.wild.region===RIVERHAVEN&&villageBlocked(x,y))||(this.wild.region===10&&Math.abs(x-180)<20&&Math.abs(y-260)>22)||frontierBlocked(this.wild.region,x,y)||this.trees.some(t=>t.active&&t.kind!=='food'&&Phaser.Math.Distance.Between(x,y,t.x,t.y)<(t.kind==='wood'?8:11)),this.wild.region===4&&!this.hutRoom?{left:16,right:704,top:100,bottom:937}:undefined,(1+this.mealPower('movement')+(this.combatSheet().stats.movement??0))*this.director.pace,this.director.fighter.blocking);this.playFrontierStep(Math.hypot(this.player.x-oldX,this.player.y-oldY));}if(this.hutRoom)this.player.setDepth(2001);}this.travel(delta);if(this.deathOverlay)return;this.updateCombat(delta);if(this.deathOverlay)return;if(!this.menu){if(!this.combatPaused)this.updateEnemy(delta);if(this.deathOverlay)return;if(this.wild.hunger>=25&&this.wild.thirst>=25&&!this.inCombat()&&!(this.resting&&this.hutRoom)){this.regen+=delta;if(this.regen>=(this.wild.region===4?5000:15000)){this.regen=0;this.wild.health=Math.min(caps.health,this.wild.health+1);}}else this.regen=0;if(this.held&&this.enemyInRange())this.act();this.tickHeldGathering();}const touch=this.responsive.touchControls();this.joystick.setVisible(touch&&!this.menu);this.action.setVisible(false);const camp=this.nearCamp(),tree=this.nearTree();this.tickVillageProduction(delta);this.quest.setText(this.wild.region!==4?`HP ${Math.ceil(this.wild.health)} • Food ${Math.ceil(this.wild.hunger)} • Thirst ${Math.ceil(this.wild.thirst)}`:!this.story.data.fire?`Build a hut • Campfire ${Math.min(10,this.camp.storage.wood)}/10 wood`:!this.story.data.huts?`Build a hut • ${Math.min(25,this.camp.storage.wood)}/25 wood`:this.story.objective(this.player.pickaxeLevel,this.camp.storage,this.camp.workers,this.camp.built));this.hud.setText('WOOD     STONE     IRON     FOOD\n'+resources.map(r=>`${this.player.inventory[r]}/${this.camp.storage[r]}`).join('       '));const ready=!!tree&&this.unlocked(tree);const context=this.contextAction();this.action.setText(context).setAlpha(context==='—'?.4:1);this.upgrade.setVisible(false);this.hint.setPosition(this.scale.width/2,90).setVisible(isMobileLayout()&&(this.time.now<this.noticeUntil||this.saveFailed)).setText(this.time.now<this.noticeUntil?this.notice:this.saveFailed?'Saving unavailable':'');if(!this.menu){this.advanceQuest();if(!this.menu&&this.wild.region===4)this.tutorial();}this.observeNarrativeMilestones();this.presentReaction();const qi=this.questInfo(),q=this.wild.quest??0, nextCampaign=this.campaignInfo().find((_,i)=>!(this.wild.campaignDone??[]).includes(i));const questName=q<10?qi.names[q]:nextCampaign?.name??'Campaign complete',questGoal=(q<10?qi.goals[q]:nextCampaign?.goal??'')+(this.wild.region===4&&this.story.data.fire&&!this.story.data.urga?' • '+(this.story.data.huts?'Find Urga west of the fire • '+urgaCost.wood+' stored wood to recruit':'Build a hut to welcome Urga near the fire'):'');this.quest.setText(questName+' • '+questGoal);this.playerBar?.update(this.player,this.wild.health,caps.health,0x78cf52);this.titleText.setVisible(false);this.hud.setVisible(false);this.quest.setVisible(false);this.responsive.updateHud(questName,questGoal,this.player.inventory.food,this.wild.water??0,!!this.menu,this.regionDisplayName(),resources.map(r=>`${r.toUpperCase()} ${this.player.inventory[r]}/${this.camp.storage[r]}`),` ${timeLabel}${meal?' · Meal '+mealSeconds+'s':''}${this.inCombat()?" · ⚔ Combat":""} · HP ${Math.ceil(this.wild.health)} · STA ${Math.ceil(this.wild.stamina??100)} · Food ${Math.ceil(this.wild.hunger)} · Water ${Math.ceil(this.wild.thirst)}`,this.action.text,this.wild.region===4,this.hasChest(),this.wild.gold??0,[caps.health,caps.stamina]);
  if(!isMobileLayout())this.responsive.updateDesktop({
   quest:questName,goals:questGoal,food:this.player.inventory.food,water:this.wild.water??0,gold:this.wild.gold??0,
   carried:resources.map(r=>this.player.inventory[r]),stored:resources.map(r=>this.camp.storage[r]),

@@ -274,7 +274,7 @@ test('old saves gain the four abilities and keep everything else; new saves stay
  assert.deepEqual(progress.combat.slots,[...startingAbilities]);
  assert.deepEqual(progress.combat.loadout,old.loadout);assert.equal(progress.combat.arrows,31);assert.equal(progress.combat.mastery.sword,5000);
  assert.deepEqual(progress.combat.wear,{});assert.deepEqual(progress.owned,['sword','shield']);assert.deepEqual(progress.equipped,{weapon:'sword',offhand:'shield'});
- const state=progress.combat;state.slots=['cleave','block','basic','cry'];state.wear={sword:.4,[AXE]:1};state.breath=12.5;
+ const state=progress.combat;state.slots=['cleave','block','basic','cry'];state.sets=[[...state.slots]];state.wear={sword:.4,[AXE]:1};state.breath=12.5;
  const saved=JSON.parse(JSON.stringify(progress));
  assert.deepEqual(restoreProgression(saved).combat,state);assert.deepEqual(restoreProgression(JSON.parse(JSON.stringify(restoreProgression(saved)))),restoreProgression(saved));
  const damaged=restoreCombat({slots:['cleave','cleave','nonsense',7],wear:{sword:'x','BAD KEY':.5,shield:9},breath:NaN});

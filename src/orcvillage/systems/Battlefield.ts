@@ -6,6 +6,7 @@ import type {Variant} from './CombatProgress';
 import {targetsInArc,type Point} from './CombatResolver';
 import type {CreatureNavigation} from './CreatureNavigation';
 import {enemyRules,enemyTemper,staggerEnemy,strikeEnemyGuard,type Temper} from './EnemyTactics';
+import {EffectBoard} from './EffectBoard';
 import {fly,launch,type Projectile} from './Projectiles';
 import {inFront} from './Targeting';
 
@@ -56,7 +57,9 @@ export class Foe<B=unknown> {
  /** Has been attacked since it last settled, which overrides peace with its faction. */
  provoked=false;
  strike?:Commitment; chant?:Chant;
- attackAt=0; openUntil=0; recoverUntil=0; staggeredUntil=0; slowUntil=0; ralliedUntil=0;
+ attackAt=0; openUntil=0; recoverUntil=0; staggeredUntil=0; ralliedUntil=0;
+ /** Bleeding, broken armor and the like, on the battlefield's clock. */
+ readonly effects=new EffectBoard();
  guardUntil=0; guardReady=0; guardFacing:Point={x:0,y:1};
  turn=0; charges:number; chantAt=0; repositionUntil=0; lastAttackAt=0;
  thinkAt=0; clear=false; destination?:Point; wantSince=0; wantSeen=-1;
@@ -113,6 +116,8 @@ export interface FieldHost<B> {
  idle(foe:Foe<B>,watch?:Point):void;
  relocate(foe:Foe<B>,point:Point):void;
  cue(cue:FieldCue<B>):void;
+ /** A lasting wound took this much. The host answers through hurt(), as for any other damage. */
+ bleed?(foe:Foe<B>,damage:number):void;
  random?():number;
 }
 
@@ -163,6 +168,8 @@ export class Battlefield<B=unknown> {
    const step=Math.min(slice,left);
    this.clock+=step;this.work.slices++;this.plans=plansPerSlice;
    for(const foe of [...this.foes]){
+    const wound=foe.alive?foe.effects.due(this.clock):0;
+    if(wound)this.host.bleed?.(foe,wound);
     if(foe.alive)this.advance(foe,step);
     // Gruk fell or left: everything here is gone.
     if(epoch!==this.epoch)return;
@@ -266,7 +273,7 @@ export class Battlefield<B=unknown> {
 
  private walk(foe:Foe<B>,ms:number){
   const {host}=this,{route,spec,role}=foe,player=host.player(),now=this.clock,engaged=foe.mood==='engaged';
-  const distance=apart(foe,player),speed=ms/1000*foe.creature.speed*(role?.speed??1)*(foe.slowUntil>now?.64:1);
+  const distance=apart(foe,player),speed=ms/1000*foe.creature.speed*(role?.speed??1)*(1-foe.effects.magnitude('slow',now));
   const go=(point:Point|undefined,gait:'walk'|'run'|'flee')=>{
    if(!point||point.x===foe.x&&point.y===foe.y){host.idle(foe,engaged?player:undefined);return;}
    foe.facing=unit(point.x-foe.x,point.y-foe.y);

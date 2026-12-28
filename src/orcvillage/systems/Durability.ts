@@ -1,6 +1,5 @@
-import {warGearById} from '../data-combat';
-import {frontierGear,frontierItem} from '../data-frontier';
 import type {CombatProgress} from './CombatProgress';
+import {gearRarity} from './GearTraits';
 import {gear} from './Progression';
 import type {Stock} from './Economy';
 
@@ -11,8 +10,7 @@ export const durabilityWarning=.25;
 /** A makeshift repair away from a workshop only goes this far. */
 export const makeshiftRepair=.5;
 
-const rarityOf=(id:string)=>warGearById.get(id)?.rarity??frontierGear.find(item=>frontierItem(item.id)===id)?.rarity;
-export const maxDurability=(id:string)=>id===AXE?40:byRarity[rarityOf(id)??'Common']??60;
+export const maxDurability=(id:string,state?:CombatProgress)=>id===AXE?40:byRarity[gearRarity(state,id)]??60;
 /** Remaining share, from 1 for undamaged to 0 for broken. */
 export const condition=(state:CombatProgress|undefined,id:string)=>1-(state?.wear[id]??0);
 export const broken=(state:CombatProgress|undefined,id:string)=>condition(state,id)<=0;
@@ -21,7 +19,7 @@ export const broken=(state:CombatProgress|undefined,id:string)=>condition(state,
 export function wearItem(state:CombatProgress,id:string,points:number):'worn'|'broken'|undefined{
  const before=condition(state,id);
  if(before<=0||!(points>0))return;
- const left=Math.max(0,before-points/maxDurability(id));
+ const left=Math.max(0,before-points/maxDurability(id,state));
  // Rounding keeps the save short and stops a sliver from floating-point error surviving.
  state.wear[id]=Math.min(1,Math.round((1-left)*10000)/10000);
  if(state.wear[id]>=1)return 'broken';

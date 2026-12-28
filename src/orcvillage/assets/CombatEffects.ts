@@ -10,7 +10,7 @@ import {animatedActor} from './AnimatedActor';
  * How a fight looks: numbers, guards, missiles and warnings. Everything here is drawn from simple shapes and
  * is a stand-in until the art in COMBAT_ASSET_REQUIREMENTS.md arrives. None of it feeds back into the rules.
  */
-export type Missile='rock'|'arrow'|'enemy-arrow';
+export type Missile='rock'|'axe'|'arrow'|'enemy-arrow';
 const tones={plain:'#d8e1d0',damage:'#ffb18a',critical:'#ffe07b',good:'#a9e6ff',mend:'#8fe88f',bad:'#ff8b6b'} as const;
 
 export class CombatEffects {
@@ -37,6 +37,19 @@ export class CombatEffects {
   else this.scene.tweens.add({targets:ring,scale:1.7,alpha:0,duration:260,onComplete:()=>ring.destroy()});
  }
 
+ /** The ground a wide technique covers, for a moment. */
+ sweep(at:Point,facing:Point,shape:'circle'|'line',range:number,width=30,color=0xffd9a0){
+  const mark=this.scene.add.graphics().setDepth(at.y-1).fillStyle(color,.26).lineStyle(2,color,.85);
+  if(shape==='circle')mark.fillCircle(at.x,at.y,range).strokeCircle(at.x,at.y,range);
+  else{
+   const x=facing.x,y=facing.y,half=width/2,corner=(along:number,side:number)=>({x:at.x+x*along-y*side,y:at.y+y*along+x*side});
+   const points=[corner(8,-half*.5),corner(range,-half),corner(range,half),corner(8,half*.5)];
+   mark.fillPoints(points,true).strokePoints(points,true);
+  }
+  if(reducedMotion())this.scene.time.delayedCall(180,()=>mark.destroy());
+  else this.scene.tweens.add({targets:mark,alpha:0,duration:320,onComplete:()=>mark.destroy()});
+ }
+
  /** A bright arc on the side that is protected. */
  guard(actor:Phaser.GameObjects.Sprite,facing:Point|undefined,color=0xcfe3ee,arc:number=combatTuning.guard.arc){
   let mark=this.guards.get(actor);
@@ -56,10 +69,11 @@ export class CombatEffects {
    if(!shape){
     const art=kind(shot);
     shape=art==='rock'?scene.add.ellipse(0,0,8,7,0x9a9a8e).setStrokeStyle(1.5,0x4c4a42):
+     art==='axe'?scene.add.star(0,0,2,2.5,8,0xb9b4a4).setStrokeStyle(1.5,0x5b3a1e):
      scene.add.rectangle(0,0,13,2.5,art==='arrow'?0xf4d598:0xf0a36c).setStrokeStyle(.5,0x43301d);
     missiles.set(shot,shape);
    }
-   shape.setPosition(shot.x,shot.y-15).setDepth(854).setRotation(shape.type==='Ellipse'?shot.travelled/12:Math.atan2(shot.dy,shot.dx));
+   shape.setPosition(shot.x,shot.y-15).setDepth(854).setRotation(shape.type!=='Rectangle'?shot.travelled/12:Math.atan2(shot.dy,shot.dx));
   }
  }
 

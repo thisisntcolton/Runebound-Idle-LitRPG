@@ -471,7 +471,7 @@ body:not(.orc-mobile) .orc-management :is(.orc-gear-grid button, button.orc-item
   border-color: #d4a956;
 }
 body:not(.orc-mobile) .orc-gear-grid [data-empty=true] { color: #c6ab83; }
-[data-rarity=common] { --orc-rarity: #c6ab83; }
+[data-rarity=common] { --orc-rarity: #c4c2ba; }
 [data-rarity=uncommon] { --orc-rarity: #a9d581; }
 [data-rarity=rare] { --orc-rarity: #97c7ff; }
 [data-rarity=exotic], [data-rarity=epic] { --orc-rarity: #d7a7ff; }

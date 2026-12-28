@@ -146,7 +146,7 @@ export class Encounters<B> {
   run.phase='dormant';
   if(run.reserves==='coming')run.reserves='waiting';
   for(const foe of run.foes.values()){
-   foe.health=foe.maxHealth;foe.charges=foe.fullCharges;foe.provoked=foe.aware=false;foe.alertAt=0;foe.slowUntil=foe.ralliedUntil=0;foe.turn=0;foe.route.settle();
+   foe.health=foe.maxHealth;foe.charges=foe.fullCharges;foe.provoked=foe.aware=false;foe.alertAt=0;foe.effects.clear();foe.ralliedUntil=0;foe.turn=0;foe.route.settle();
   }
   this.host.changed('reset',run.definition);
  }
