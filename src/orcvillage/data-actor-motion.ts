@@ -7,12 +7,13 @@ import type {ActorMotion,Facing,Gait,MotionClip} from './systems/Motion';
  */
 export const livingTexture=(actor:string,state:string)=>`living-${actor}-${state}`;
 
-type ClipOptions=Partial<Pick<MotionClip,'columns'|'first'|'stride'|'fps'|'loop'|'weights'|'events'|'priority'|'interruptAt'>>;
+type ClipOptions=Partial<Pick<MotionClip,'columns'|'first'|'stride'|'fps'|'loop'|'weights'|'events'|'priority'|'interruptAt'|'sequence'|'ground'|'hold'|'anchors'|'reach'|'rest'>>;
 function living(actor:string,state:string,scale:number,options:ClipOptions={}):MotionClip{
  const sheet=livingSheets[actor]?.[state];
  if(!sheet)throw new Error('No imported motion for '+actor+' '+state);
  return {texture:livingTexture(actor,state),frameWidth:sheet.frameWidth,frameHeight:sheet.frameHeight,columns:sheet.columns,
-  rows:sheet.rows,pivot:sheet.pivot,fps:sheet.fps,loop:sheet.loop,rest:sheet.rest,scale,...options};
+  rows:sheet.rows,pivot:sheet.pivot,fps:sheet.fps,loop:sheet.loop,rest:sheet.rest,scale,
+  stride:sheet.columns,...options,...options.sequence&&{columns:options.sequence.length}};
 }
 
 /** Movement styles. Stride is measured in cell widths per cycle so cadence follows ground speed. */
@@ -42,17 +43,46 @@ const gruk=(state:string,options?:ClipOptions)=>living('gruk',state,.85,options)
 /** The gathering reward lands halfway through a swing, so the axe is drawn landing at .5. */
 export const gatherStrike=.5;
 const chopWeights=[.14,.36,.2,.3];
+/** Four-pose work: ready, reach or lift, contact, recover. Contact starts with the reward. */
+const work=(state:string,reach:number,options:ClipOptions={})=>
+ gruk(state,{weights:chopWeights,events:{2:'strike'},interruptAt:.2,reach,...options});
+/** Where the drawn float hangs on each rod pose, so the game's line can carry on from it. */
+const rodLine:MotionClip['anchors']=[
+ [[65,49],[64,19],[87,40],[72,50]],
+ [[23,47],[19,20],[6,39],[21,47]],
+ [[71,48],[72,20],[90,40],[74,49]],
+ [[67,44],[73,16],[88,30],[68,42]],
+];
+const rod=(sequence:readonly number[],options:ClipOptions={})=>gruk('fish',{sequence,anchors:rodLine,...options});
+/** Carried logs reuse the walking stride although their cell is wider. */
+const carryGround=gaits.hero.stride*48;
+/** Damage resolves on the button press, so guard and windup stay short and the blow carries the weight. */
+const clubWeights=[.05,.19,.34,.42];
+
+const waitingRod=tool('fish',{loop:true,fps:1.6,columns:3,first:3,stride:6,events:{}});
 
 export const grukMotion:ActorMotion={
  id:'gruk',gait:gaits.hero,height:47,
  clips:{
   idle:[gruk('idle'),original(4,1)],
   walk:[gruk('walk'),original(0,4)],
-  chop:[gruk('chop',{weights:chopWeights,events:{2:'strike'},interruptAt:.2}),tool('chop')],
+  carry:[gruk('carry',{ground:carryGround,rest:[0,0,0,0]})],
+  'carry-rest':[gruk('carry',{sequence:[0]})],
+  chop:[work('chop',18),tool('chop')],
   // Damage resolves on the button press, so the windup is kept short.
-  attack:[gruk('axe-attack',{weights:[.06,.16,.34,.44],events:{2:'strike'},priority:60,interruptAt:.5}),tool('chop',{priority:60,interruptAt:.5})],
-  pickaxe:[tool('pickaxe')],gather:[tool('gather')],harvest:[tool('harvest')],bucket:[tool('bucket')],
-  fish:[tool('fish')],'work-fishing':[tool('fish',{loop:true,fps:1.6,columns:3,first:3,stride:6,events:{}})],club:[tool('club',{priority:60,interruptAt:.5})],
+  attack:[gruk('axe-attack',{weights:[.06,.16,.34,.44],events:{2:'strike'},priority:60,interruptAt:.5,reach:22}),tool('chop',{priority:60,interruptAt:.5})],
+  club:[work('club',22,{weights:clubWeights,priority:60,interruptAt:.5}),tool('club',{priority:60,interruptAt:.5})],
+  pickaxe:[work('pickaxe',18),tool('pickaxe')],gather:[work('gather',15),tool('gather')],
+  harvest:[work('harvest',17),tool('harvest')],
+  bucket:[gruk('bucket',{weights:[.16,.3,.26,.28],events:{1:'strike'},interruptAt:.45}),tool('bucket')],
+  fish:[rod([0,1,2],{weights:[.16,.34,.5],events:{2:'cast'},interruptAt:.2}),tool('fish')],
+  reel:[rod([2,1,3],{weights:[.24,.46,.3],interruptAt:.2}),tool('fish')],
+  'work-fishing':[rod([3],{loop:true}),waitingRod],'work-hooked':[rod([2,3],{loop:true,fps:6}),waitingRod],
+  hurt:[gruk('hurt',{weights:[.08,.34,.34,.24],priority:55,interruptAt:.45})],
+  // These play once and hold. Player releases them, which plays the way back up.
+  rest:[gruk('rest',{hold:true,priority:58})],
+  sleep:[gruk('sleep',{hold:true,priority:58})],
+  death:[gruk('death',{hold:true,priority:100,weights:[.16,.24,.22,.38]})],
  },
 };
 
@@ -88,12 +118,13 @@ const personMotion=(actor:string)=>{
 const recruitTints=[0xcdbc89,0xc0b2a0,0xcc9275,0xb1bd79];
 const recruitScale=.64;
 const shrink=(clip:MotionClip,options:ClipOptions={}):MotionClip=>({...clip,scale:recruitScale,loop:true,...options});
+const recruitWork=(state:string,fps:number,options:ClipOptions={})=>
+ grukMotion.clips[state].map((clip,index)=>shrink(clip,index?{fps:5}:{fps,...options}));
 const recruitClips:ActorMotion['clips']={
  idle:grukMotion.clips.idle.map(clip=>shrink(clip)),walk:grukMotion.clips.walk.map(clip=>shrink(clip)),
  [workState('wood')]:grukMotion.clips.chop.map((clip,index)=>shrink(clip,{fps:index?5:3.4})),
- [workState('food')]:[shrink(tool('harvest'),{fps:5})],
- [workState('stone')]:[shrink(tool('pickaxe'),{fps:5})],
- [workState('iron')]:[shrink(tool('club'),{fps:5})],
+ [workState('food')]:recruitWork('harvest',2.6),[workState('stone')]:recruitWork('pickaxe',3.4),
+ [workState('iron')]:recruitWork('club',3.4,{weights:chopWeights}),
 };
 const recruits=recruitTints.map((tint,index):ActorMotion=>({id:'recruit-'+index,gait:gaits.hero,height:47,tint,clips:recruitClips}));
 
@@ -150,6 +181,26 @@ const extraClips:Readonly<Record<string,ActorMotion['clips']>>={
   death:[wolfCombat(2,2,56,{weights:[.3,.7],priority:100})],
  },
 };
+/** Plays some of a sheet's frames at their authored pace. */
+function authored(actor:string,state:string,scale:number,frames:readonly number[],options:ClipOptions={}):MotionClip{
+ const times=frames.map(frame=>livingSheets[actor][state].durations![frame]),total=times.reduce((sum,time)=>sum+time,0);
+ return living(actor,state,scale,{sequence:frames,weights:times.map(time=>time/total),fps:frames.length*1000/total,...options});
+}
+/**
+ * Combat clips for any creature whose sheets carry frame times. The attack is split at its contact frame:
+ * the windup fills whatever time the encounter allows and waits there, and the blow follows the encounter's own hit.
+ */
+function combatClips(actor:string,scale:number):ActorMotion['clips']{
+ const {attack,hurt,death}=livingSheets[actor],clips:Record<string,readonly MotionClip[]>={};
+ const frames=(from:number,to:number)=>Array.from({length:to-from},(_,index)=>from+index);
+ if(attack?.durations&&attack.contact){
+  clips.attack=[authored(actor,'attack',scale,frames(0,attack.contact),{hold:true,priority:60})];
+  clips.contact=[authored(actor,'attack',scale,frames(attack.contact,attack.columns),{priority:60,interruptAt:.45,events:{0:'strike'}})];
+ }
+ if(hurt?.durations)clips.hurt=[authored(actor,'hurt',scale,frames(0,hurt.columns),{priority:40,interruptAt:.5})];
+ if(death?.durations)clips.death=[authored(actor,'death',scale,frames(0,death.columns),{priority:100,hold:true})];
+ return clips;
+}
 const creatures=new Map<string,ActorMotion>();
 export const creatureActor=(id:string)=>{
  const name=id.split('.').pop()!;
@@ -161,7 +212,7 @@ export function creatureMotion(id:string):ActorMotion|undefined{
  let motion=creatures.get(actor);
  if(!motion){
   const [gait,size]=entry,sheet=livingSheets[actor].walk,scale=size??(sheet.frameWidth===32?1:sheet.frameWidth===64?.85:.76);
-  motion={id:actor,gait:gaits[gait],height:sheet.height,clips:{walk:[living(actor,'walk',scale)],...extraClips[actor]}};
+  motion={id:actor,gait:gaits[gait],height:sheet.height,clips:{walk:[living(actor,'walk',scale)],...combatClips(actor,scale),...extraClips[actor]}};
   creatures.set(actor,motion);
  }
  return motion;

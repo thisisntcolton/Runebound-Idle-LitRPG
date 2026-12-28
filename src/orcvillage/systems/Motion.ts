@@ -20,6 +20,16 @@ export interface MotionClip {
  fps:number;loop:boolean;scale:number;
  /** Columns in the sheet and the first one used, when a row holds more than this clip. */
  stride?:number;first?:number;
+ /** Sheet columns in playing order, when it differs from the drawn order. `columns` is then its length. */
+ sequence?:readonly number[];
+ /** Ground covered by one movement cycle in cell pixels, when the cell is wider than the gait assumes. */
+ ground?:number;
+ /** Plays once and keeps the last pose until released. */
+ hold?:boolean;
+ /** How far from the body the tool lands, in world pixels. Gruk leans in when the target is further. */
+ reach?:number;
+ /** A point on held equipment for each sheet row and column, in cell pixels. */
+ anchors?:readonly (readonly (readonly [number,number])[])[];
  /** Atlas frame name, for single-image actors. */
  frameName?:string;
  /** Standing column for each row. */
@@ -57,8 +67,9 @@ export interface ActorMotion {
 
 /** Used when a state has no art of its own. Every chain ends at the standing pose of the walk. */
 const fallbacks:Readonly<Record<string,readonly string[]>>={
- idle:['walk'],run:['walk'],flee:['walk'],walk:['idle'],
+ idle:['walk'],run:['walk'],flee:['walk'],walk:['idle'],carry:['walk'],
 };
+const travelling:ReadonlySet<string>=new Set(['walk','run','flee','carry']);
 export interface ResolvedClip {clip:MotionClip;state:string;standing:boolean}
 
 export class ActorClips {
@@ -78,7 +89,7 @@ export class ActorClips {
   if(own)return {clip:own,state,standing:false};
   for(const next of fallbacks[state]??['idle','walk']){
    const clip=this.clips[next];
-   if(clip)return {clip,state:next,standing:next==='walk'&&state!=='run'&&state!=='flee'};
+   if(clip)return {clip,state:next,standing:next==='walk'&&!travelling.has(state)};
   }
  }
 }
@@ -96,7 +107,7 @@ export function rowFor(clip:MotionClip,facing:Facing,side:Side){
 }
 export const restColumn=(clip:MotionClip,facing:Facing,side:Side)=>clip.rest?.[rowFor(clip,facing,side).row]??0;
 export function sheetFrame(clip:MotionClip,row:number,column:number){
- return row*(clip.stride??clip.columns)+(clip.first??0)+column;
+ return row*(clip.stride??clip.columns)+sheetColumn(clip,column);
 }
 /** Column shown at `progress` (0..1) of an action, honouring per-frame weights. */
 export function actionColumn(clip:MotionClip,progress:number){
@@ -114,11 +125,17 @@ const loopColumn=(clip:MotionClip,phase:number)=>
  clip.weights?actionColumn(clip,phase/clip.columns):Math.floor(phase)%clip.columns;
 /** Animation rate that matches the drawn stride to real ground speed. */
 export function strideRate(clip:MotionClip,gait:Gait,speed:number){
- const perSecond=speed/(gait.stride*clip.frameWidth*clip.scale)*clip.columns;
+ const perSecond=speed/((clip.ground??gait.stride*clip.frameWidth)*clip.scale)*clip.columns;
  return Math.min(2.1,Math.max(.5,perSecond/clip.fps));
 }
 
-type Action={state:string;clip:MotionClip;elapsed:number;duration:number;priority:number;column:number};
+type Action={state:string;clip:MotionClip;elapsed:number;duration:number;priority:number;column:number;
+ /** Set while a held pose is being left: the clip runs backwards from this progress. */
+ leaving?:number};
+/** Share of a held pose's exit that must be seen before movement may cut it. */
+const exitCut=.4;
+/** Sheet column behind a playing column. */
+export const sheetColumn=(clip:MotionClip,column:number)=>(clip.first??0)+(clip.sequence?.[column]??column);
 export interface MotionView {clip:MotionClip;state:string;column:number;row:number;flip:boolean;frame:number|string}
 
 /** Longest time an actor may spend bringing its feet together after it stops. */
@@ -132,14 +149,23 @@ export class MotionState {
  private phase=0;
  private column=-1;
  private settling=0;
+ /** The movement clip whose step is being finished, so carried goods do not vanish on the last stride. */
+ private stepping='walk';
  private action?:Action;
  private cues:string[]=[];
 
  constructor(readonly clips:ActorClips){}
 
  get acting(){return this.action?.state;}
- get actionProgress(){return this.action?Math.min(1,this.action.elapsed/this.action.duration):0;}
- get moving(){return this.locomotion!=='idle'&&!this.locomotion.startsWith('work');}
+ get actionProgress(){
+  const action=this.action;
+  if(!action)return 0;
+  const share=Math.min(1,action.elapsed/action.duration);
+  return action.leaving===undefined?share:action.leaving*(1-share);
+ }
+ /** True once a held pose has been reached and until it is released. */
+ get holding(){return !!this.action?.clip.hold&&this.action.leaving===undefined&&this.action.elapsed>=this.action.duration;}
+ get moving(){return travelling.has(this.locomotion);}
 
  face(x:number,y:number){
   if(Math.abs(x)+Math.abs(y)<.001)return;
@@ -154,6 +180,7 @@ export class MotionState {
   const wasMoving=this.moving;
   this.locomotion=state;
   if(this.moving){
+   this.stepping=state;
    if(!this.settling&&!wasMoving){
     // Leave the standing pose on the first frame so a step starts at once.
     const clip=this.clips.resolve(state)?.clip;
@@ -168,6 +195,7 @@ export class MotionState {
  step(){
   const clip=this.clips.resolve('walk')?.clip;
   if(!clip||this.action||this.moving)return;
+  this.stepping='walk';
   this.phase=(restColumn(clip,this.facing,this.side)+1)%clip.columns;
   this.settling=320;
  }
@@ -177,11 +205,24 @@ export class MotionState {
   const clip=this.clips.get(state);
   if(!clip)return false;
   const priority=clip.priority??50;
-  if(this.action&&this.action.priority>priority)return false;
+  if(this.action&&this.action.priority>priority&&!this.spent)return false;
   this.settling=0;
   this.action={state,clip,elapsed:0,duration:Math.max(1,duration??clip.columns*1000/clip.fps),priority,column:-1};
   this.enterActionFrame();
   return true;
+ }
+ /** Past its interruption point an action has made its point and yields to anything. A held pose never does. */
+ private get spent(){
+  const action=this.action!;
+  return action.leaving!==undefined||!action.clip.hold&&this.actionProgress>=(action.clip.interruptAt??1);
+ }
+ /** Leaves a held pose by playing its entry backwards, so standing up is seen. */
+ release(state:string,duration=300){
+  const action=this.action;
+  if(action?.state!==state||action.leaving!==undefined)return;
+  const reached=this.actionProgress;
+  if(reached<=0){this.cancel();return;}
+  Object.assign(action,{leaving:reached,elapsed:0,duration:Math.max(1,duration*reached),priority:0});
  }
  /** Ends an action early. Without a state, any action that is not terminal ends. */
  cancel(state?:string){
@@ -189,12 +230,14 @@ export class MotionState {
  }
  /** Movement wins once an action has reached its interruption point. */
  interrupt(){
-  if(this.action&&this.actionProgress>=(this.action.clip.interruptAt??1))this.cancel();
+  const action=this.action;
+  if(!action)return;
+  if(action.leaving===undefined?this.actionProgress>=(action.clip.interruptAt??1):action.elapsed>=action.duration*exitCut)this.cancel();
  }
 
  private enterActionFrame(){
   const action=this.action!,column=actionColumn(action.clip,this.actionProgress);
-  for(let next=action.column+1;next<=column;next++)this.cue(action.clip,next);
+  if(action.leaving===undefined)for(let next=action.column+1;next<=column;next++)this.cue(action.clip,next);
   action.column=column;
  }
  private cue(clip:MotionClip,column:number){
@@ -208,7 +251,7 @@ export class MotionState {
   if(this.action){
    this.action.elapsed+=delta;
    this.enterActionFrame();
-   if(this.action.elapsed>=this.action.duration){finished=this.action.state;this.action=undefined;this.phase=0;}
+   if(this.action.elapsed>=this.action.duration&&!this.holding){finished=this.action.state;this.action=undefined;this.phase=0;}
   }else this.advanceLoop(delta);
   const cues=this.cues;
   if(cues.length)this.cues=[];
@@ -217,7 +260,7 @@ export class MotionState {
 
  private advanceLoop(delta:number){
   if(this.settling){
-   const walk=this.clips.resolve('walk')?.clip,before=Math.floor(this.phase);
+   const walk=this.clips.resolve(this.stepping)?.clip,before=Math.floor(this.phase);
    this.settling=Math.max(0,this.settling-delta);
    if(walk){
     const rest=restColumn(walk,this.facing,this.side);
@@ -239,12 +282,12 @@ export class MotionState {
  view():MotionView|undefined{
   const action=this.action;
   const resolved=action?{clip:action.clip,state:action.state,standing:false}:
-   this.clips.resolve(this.settling?'walk':this.locomotion);
+   this.clips.resolve(this.settling?this.stepping:this.locomotion);
   if(!resolved)return;
   const {clip,standing}=resolved,{row,flip}=rowFor(clip,this.facing,this.side);
   const column=action?action.column:standing&&this.clips.motion.gait.idle==='rest'?clip.rest?.[row]??0:
    loopColumn(clip,this.phase);
-  return {clip,state:action?action.state:this.settling?'walk':this.locomotion,column,row,flip,
+  return {clip,state:action?action.state:this.settling?this.stepping:this.locomotion,column,row,flip,
    frame:clip.frameName??sheetFrame(clip,row,column)};
  }
 }
