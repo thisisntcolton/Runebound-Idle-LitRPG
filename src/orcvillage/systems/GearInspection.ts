@@ -4,7 +4,7 @@ import {frontierGear,frontierItem} from '../data-frontier';
 import {statIds,statRules,statText,type StatId} from '../data-stats';
 import {weaponIssue} from './CombatDirector';
 import {abilityUse,type CombatKit} from './CombatLoadout';
-import {criticalChance,criticalMultiplier,hitChance} from './CombatResolver';
+import {combatBalance,criticalChance,criticalMultiplier,hitChance} from './CombatResolver';
 import {plainName} from './CombatStats';
 import {condition,maxDurability} from './Durability';
 import {affixOf,baseRarity,gearRarity,traitsOf} from './GearTraits';
@@ -31,7 +31,7 @@ export function sheetLines(progress:Progression,kit:CombatKit):SheetLine[]{
   {label:'Reach',value:kit.range,text:String(kit.range)},
   {label:'Light attack stamina',value:abilityUse(progress,kit,'basic').stamina,text:one(abilityUse(progress,kit,'basic').stamina),low:true},
   {label:'Guard stops',value:guard.guard,text:Math.round(guard.guard*100)+'%'},
-  ...statIds.map((id):SheetLine=>({label:statRules[id].name,value:kit.stats[id]??0,text:statText(id,kit.stats[id]??0,false),low:statRules[id].bad})),
+  ...statIds.map((id):SheetLine=>{const value=(kit.stats[id]??0)+(id==='critical'?combatBalance.crit:0);return {label:statRules[id].name,value,text:statText(id,value,false),low:statRules[id].bad};}),
  ];
 }
 export interface Change {label:string;before:string;after:string;better:boolean}

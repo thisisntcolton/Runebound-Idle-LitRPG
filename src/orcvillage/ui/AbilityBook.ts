@@ -66,11 +66,18 @@ export function abilityBook(options:AbilityBookOptions){
   return list;
  };
  const detail=()=>{
-  const id=shown,entry=ability(id),panel=make('section','orc-ability-detail'),head=make('header'),words=make('div'),lock=lockReason(id,facts),issue=issueOf(id),held=options.held();
+  const id=shown,entry=ability(id),panel=make('section','orc-ability-detail'),head=make('div','orc-ability-head'),words=make('div'),lock=lockReason(id,facts),issue=issueOf(id),held=options.held();
   panel.setAttribute('aria-live','polite');panel.dataset.bookDetail=id;
   words.append(make('h3','',entry.name),make('small','',tacticNames[entry.tactic]));head.append(icon(id),words);
   const table=make('dl');for(const [name,value] of facets(id)){const cell=make('div');cell.append(make('dt','',name),make('dd','',value));table.append(cell);}
-  panel.append(head,make('p','',entry.description),table);
+  panel.append(head);
+  if(!lock){
+   const row=make('div','orc-ability-assign');
+   row.append(make('span','',held??'Put in slot'));
+   if(!held)state.slots.forEach((now,index)=>{const put=button(String(index+1),()=>{if(options.assign(index,id))draw();},now!==id);put.setAttribute('aria-label',`Put ${entry.name} in slot ${index+1}, now ${ability(now).name}`);put.dataset.assign=String(index+1);row.append(put);});
+   panel.append(row);
+  }else panel.append(make('p','orc-ability-locked','Not learned yet'));
+  panel.append(make('p','',entry.description),table);
   const needs=requirements(id,facts);
   if(needs.length){
    const list=make('ul','orc-ability-needs');
@@ -78,12 +85,6 @@ export function abilityBook(options:AbilityBookOptions){
    panel.append(list);
   }
   if(issue)panel.append(make('p','orc-gear-clash',issue+' It can be equipped, but not used with what you hold now.'));
-  if(!lock){
-   const row=make('div','orc-ability-assign');
-   row.append(make('span','',held??'Put in slot'));
-   if(!held)state.slots.forEach((now,index)=>{const put=button(String(index+1),()=>{if(options.assign(index,id))draw();},now!==id);put.setAttribute('aria-label',`Put ${entry.name} in slot ${index+1}, now ${ability(now).name}`);put.dataset.assign=String(index+1);row.append(put);});
-   panel.append(row);
-  }else panel.append(make('p','orc-ability-locked','Not learned yet'));
   return panel;
  };
  const catalogue=()=>{

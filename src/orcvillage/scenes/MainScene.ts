@@ -1648,7 +1648,12 @@ export class MainScene extends Phaser.Scene {
  /** One owned item, with everything it does and what putting it on would change. */
  private gearRow(ui:ReturnType<ResponsiveUIManager['openDialog']>,item:typeof gear[number],change:()=>void){
   const on=this.prog.equipped[item.slot]===item.id,sheet=(progress:typeof this.prog)=>this.combatSheet(progress),facts=gearFacts(this.prog,item.id,sheet)!;
-  const card=ui.row(facts.name,on?'Equipped':'Owned',on?'Unequip':'Equip',()=>{equip(this.prog,item.id);change();},true,equipmentArt(item.id),facts.rarity);
+  const card=ui.row(facts.name,on?'Equipped':'Owned',on?'Unequip':'Equip',()=>{
+   equip(this.prog,item.id);
+   // Health and stamina lent by an item leave with it.
+   const caps=this.foodCaps();this.wild.health=Math.min(caps.health,this.wild.health);this.wild.stamina=Math.min(caps.stamina,this.wild.stamina??100);
+   change();
+  },true,equipmentArt(item.id),facts.rarity);
   card.classList.add('orc-has-gear-card');card.append(gearCard(facts,compareGear(this.prog,item.id,sheet)));
  }
  private renderEquipmentSlots(ui:ReturnType<ResponsiveUIManager['openDialog']>, slots:string[][], refresh:()=>void, inventory=false) {

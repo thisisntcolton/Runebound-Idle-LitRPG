@@ -21,9 +21,9 @@
 .orc-ability-grid [data-state=locked] { color: #b8a88b; background: #261c12; border-style: dashed; }
 .orc-ability-grid [data-state=locked] .orc-ability-icon { filter: grayscale(1) brightness(.6); }
 .orc-ability-detail { display: grid; gap: 7px; padding: 11px; border: 1px solid #93713f; border-radius: 8px; background: #241a11; color: #f0dfbd; }
-.orc-ability-detail > header { all: unset; display: flex; align-items: center; gap: 9px; }
+.orc-ability-head { display: flex; align-items: center; gap: 9px; }
 .orc-ability-detail h3 { margin: 0; font-size: 17px; }
-.orc-ability-detail header small { color: #cdb488; }
+.orc-ability-head small { color: #cdb488; }
 .orc-ability-detail p { margin: 0; font-size: 13px; line-height: 1.35; }
 .orc-ability-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px; margin: 0; font-size: 12px; }
 .orc-ability-detail dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; border-bottom: 1px solid #ffffff14; }
@@ -47,10 +47,10 @@
 .orc-gear-card { flex: 1 0 100%; grid-column: 1 / -1; margin-top: 4px; font-size: 12px; line-height: 1.4; }
 .orc-gear-card p { margin: 0; }
 .orc-gear-card ul { margin: 2px 0 2px 16px; padding: 0; }
-.orc-gear-tags { color: var(--orc-rarity, #c9c5bb); font-weight: 700; }
-.orc-gear-worked { color: #a9e6ff; }
-.orc-gear-unique { color: #ffc477; }
-.orc-gear-clash { color: #ffb18a; }
+.orc-management .orc-gear-card .orc-gear-tags { color: var(--orc-rarity, #c9c5bb); font-weight: 700; }
+.orc-management .orc-gear-worked { color: #a9e6ff; }
+.orc-management .orc-gear-card .orc-gear-unique { color: #ffc477; }
+.orc-management p.orc-gear-clash { color: #ffb18a; }
 .orc-gear-card summary { padding: 6px 0; cursor: pointer; text-decoration: underline dotted; }
 .orc-gear-card table { width: 100%; border-collapse: collapse; }
 .orc-gear-card td { padding: 1px 6px 1px 0; }
@@ -64,7 +64,15 @@ body.orc-mobile .orc-ability-book { grid-template-columns: minmax(0, 1fr); }
 body.orc-mobile .orc-ability-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
 body.orc-mobile .orc-ability-detail { position: sticky; bottom: 0; z-index: 2; max-height: 46dvh; overflow-y: auto; box-shadow: 0 -6px 16px #000a; }
 body.orc-mobile .orc-ability-slots { gap: 5px; }
-body.orc-mobile .orc-ability-slots strong { font-size: 11px; }
+body.orc-mobile .orc-management .orc-ability-slots button, body.orc-mobile .orc-management .orc-ability-grid button { padding: 8px 6px 7px; }
+body.orc-mobile .orc-ability-slots strong { font-size: 12px; }
 body.orc-mobile .orc-loadout-bar button, body.orc-mobile .orc-ability-filter button { flex: 1 0 auto; min-height: 44px; }
-body.orc-mobile .orc-management .orc-ability-assign button { min-height: 44px; }
+body.orc-mobile .orc-management .orc-ability-assign button { min-height: 44px; padding: 0; }
 body.orc-mobile .orc-stat-sheet summary, body.orc-mobile .orc-gear-card summary { min-height: 34px; align-items: center; }
+@media (max-width: 360px) {
+  body.orc-mobile .orc-ability-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.orc-mobile .orc-ability-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.orc-mobile .orc-ability-grid button { font-size: 11px; }
+  body.orc-mobile .orc-ability-assign { justify-content: space-between; }
+  body.orc-mobile .orc-ability-assign:has(button) span { display: none; }
+}
