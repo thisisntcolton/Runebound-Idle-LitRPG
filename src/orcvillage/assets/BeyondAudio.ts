@@ -11,10 +11,12 @@ const effects = {
 } as const;
 const advancedEffects = {'wolf-lunge':.16,'boar-charge':.16,'spider-strike':.14,'guardian-slam':.19} as const;
 const finalEffects = {'door-open':.2,'door-close':.17,coin:.17,'quest-complete':.19,recruit:.19,drink:.15,buff:.15} as const;
+/** These have no AAC copy yet; browsers without Ogg support stay silent. */
+const combatEffects = {'forge-strike':.15,debuff:.14,'ui-error':.09} as const;
 const musicTracks = [...new Set(Object.values(regionalMusic)), 'exploration','combat','boss'] as const;
 const ambienceTracks: readonly AmbienceTrack[] = ['village-day','village-night','forest-night','forge-room'];
 export type AdvancedCombatSound = keyof typeof advancedEffects;
-const effectVolumes = {...effects,...advancedEffects,...finalEffects};
+const effectVolumes = {...effects,...advancedEffects,...finalEffects,...combatEffects};
 export type BeyondEffect = keyof typeof effectVolumes;
 const ambience:Readonly<Record<number,string>> = {3:'meadows',5:'creek',6:'ruins',7:'forest'};
 const keyFor = (name:string) => 'beyond-audio-'+name;
@@ -23,6 +25,7 @@ export function preloadBeyondAudio(scene:Phaser.Scene) {
  for (const file of [...Object.keys(effects),...Object.values(ambience).map(name=>'ambience-'+name)])
   scene.load.audio(keyFor(file),base+file+'.wav');
  for (const file of Object.keys(advancedEffects)) scene.load.audio(keyFor(file),advancedBase+file+'.wav');
+ for (const file of Object.keys(combatEffects)) scene.load.audio(keyFor(file),finalBase+file+'.ogg');
  for (const file of [...musicTracks,...ambienceTracks,...Object.keys(finalEffects)])
   scene.load.audio(keyFor(file),[finalBase+file+'.ogg',finalBase+'aac/'+file+'.m4a']);
 }

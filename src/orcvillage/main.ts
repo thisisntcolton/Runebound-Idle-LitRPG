@@ -5,7 +5,9 @@ import './mobile.css';
 import './desktop.css';
 import './desktop-polish.css';
 import './cookbook.css';
+import './combat.css';
 import { installDesktopPreferences } from './ui/DesktopPreferences';
+import { installCombatPreferences } from './ui/CombatPreferences';
 import { installDesktopTooltip } from './ui/DesktopTooltip';
 import { installMobilePreferences } from './ui/MobilePreferences';
 import { installSettingsPosition } from './ui/SettingsPosition';
@@ -48,6 +50,7 @@ commentary.addEventListener('change',()=>{try{localStorage.setItem('orc-ambient-
 const commentaryLabel=document.createElement('label');
 commentaryLabel.append(commentary,' Ambient Gruk commentary');
 document.querySelector('.orc-tools')?.append(commentaryLabel);
+installCombatPreferences();
 const game = new Phaser.Game({
   type: Phaser.AUTO, parent, width: 360, height: 640,
   pixelArt: true, backgroundColor: '#283322',

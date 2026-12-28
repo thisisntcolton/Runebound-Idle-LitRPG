@@ -82,5 +82,5 @@ export function targetsInArc<T extends Point>(origin:Point,facing:Point,targets:
   const dx=target.x-origin.x,dy=target.y-origin.y;
   return {target,distance:Math.hypot(dx,dy),dot:dx*facing.x+dy*facing.y};
  }).filter(({distance,dot})=>distance<=bounded(range,200)&&(!distance||!length||dot>=threshold*length*distance))
-  .sort((a,b)=>a.distance-b.distance).slice(0,Math.floor(bounded(limit,8))).map(({target})=>target);
+  .sort((a,b)=>a.distance-b.distance).slice(0,Math.floor(bounded(limit,32))).map(({target})=>target);
 }

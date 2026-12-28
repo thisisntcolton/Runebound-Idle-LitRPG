@@ -1,5 +1,5 @@
 import Phaser from 'phaser';import {empty} from '../systems/Economy';import {AnimatedActor,animate} from '../assets/AnimatedActor';import {grukMotion} from '../data-actor-motion';
-export type PlayerTool='axe'|'pickaxe'|'gather'|'harvest'|'bucket'|'fish'|'reel'|'bow'|'club'|'attack';
+export type PlayerTool='axe'|'pickaxe'|'gather'|'harvest'|'bucket'|'fish'|'reel';
 /** How long an action is shown when the game's own busy time is too short to read. The busy time is unchanged. */
 const shownFor:Partial<Record<PlayerTool,number>>={bucket:850};
 export class Player extends Phaser.GameObjects.Sprite {
@@ -31,9 +31,35 @@ export class Player extends Phaser.GameObjects.Sprite {
   this.faceTarget(x,y,tool==='fish'||tool==='reel');
   this.art.motion.cancel();
   this.busyUntil=this.scene.time.now+length;
-  // No bow has been drawn yet: Gruk faces his mark and rocks back as the arrow leaves.
-  if(!this.art.motion.act(state,Math.max(length,shownFor[tool]??0)))this.art.react('recoil',x-this.x,y-this.y);
+  this.art.motion.act(state,Math.max(length,shownFor[tool]??0));
   this.art.leanTo(x-this.x,y-this.y);
+ }
+ private fighting?:{state?:string;weighty:boolean;facing:{x:number;y:number}};
+ /** Shows an attack whose blow lands after `windup`. Throwing and shooting have no drawings yet, so the body leans instead. */
+ strike(facing:{x:number;y:number},drawn:'attack'|'club'|undefined,windup:number,total:number,heavy:boolean){
+  const {motion}=this.art,after=total-windup;
+  this.bearing=false;this.busyUntil=this.scene.time.now+total;
+  motion.face(facing.x,facing.y);motion.cancel();
+  this.fighting={state:drawn,weighty:heavy||!drawn,facing};
+  if(drawn)motion.act(drawn,total,[windup*.45,windup*.55,after*.45,after*.55].map(part=>part/total));
+  if(!drawn||heavy)this.art.react('windup',facing.x,facing.y,windup,true);
+ }
+ /** The moment a blow or missile leaves. */
+ releaseStrike(recoil=false){
+  const {facing,weighty}=this.fighting??{};
+  // A light blow is fully drawn and needs no help.
+  if(facing&&weighty)this.art.react(recoil?'recoil':'lunge',facing.x,facing.y);
+ }
+ cancelStrike(){
+  this.busyUntil=0;this.art.release();
+  if(this.fighting?.state)this.art.motion.cancel(this.fighting.state);
+  this.fighting=undefined;
+ }
+ /** Braces towards a direction. Blocking has no drawing yet. */
+ brace(facing?:{x:number;y:number}){
+  if(!facing){this.art.release('windup');return;}
+  this.bearing=false;this.art.motion.cancel();this.art.motion.face(facing.x,facing.y);
+  if(this.art.pose!=='windup')this.art.react('windup',facing.x,facing.y,110,true);
  }
  /** Shows work that a menu has already settled. It never makes him busy. */
  mime(x:number,y:number,tool:'harvest'|'bucket'){
@@ -74,7 +100,7 @@ export class Player extends Phaser.GameObjects.Sprite {
  impact(x:number,y:number,color:number,delay=180){this.scene.time.delayedCall(delay,()=>{if(!this.active)return;for(let i=0;i<5;i++){const p=this.scene.add.rectangle(x,y-12,3,3,color).setDepth(850);this.scene.tweens.add({targets:p,x:x+Phaser.Math.Between(-18,18),y:y-Phaser.Math.Between(15,35),alpha:0,duration:350,onComplete:()=>p.destroy()});}});}
  gatherSound(kind:string){try{const manager=this.scene.sound as Phaser.Sound.WebAudioSoundManager;const ctx=manager.context;if(document.hidden||!ctx||ctx.state!=="running"||manager.mute||manager.volume===0)return;const n=Math.floor(ctx.sampleRate*.09),b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();source.buffer=b;filter.type="bandpass";filter.frequency.value=kind==="wood"?450:kind==="iron"?2400:kind==="stone"?1300:650;gain.gain.value=.12*manager.volume;source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.start();}catch(error){console.warn("Gather sound unavailable",error);}}
  // Normalize diagonals so all eight directions move at the same speed.
- move(direction:Phaser.Math.Vector2,delta:number,blocked:(x:number,y:number)=>boolean,bounds={left:16,right:344,top:100,bottom:492},speedFactor=1){// Recover saved positions or newly respawned obstacles before moving.
+ move(direction:Phaser.Math.Vector2,delta:number,blocked:(x:number,y:number)=>boolean,bounds={left:16,right:344,top:100,bottom:492},speedFactor=1,strafe=false){// Recover saved positions or newly respawned obstacles before moving.
  if(direction.lengthSq()>0&&blocked(this.x,this.y)&&this.scene.time.now>=this.nextRecovery){this.nextRecovery=this.scene.time.now+500;
   let found=false;
   for(let r=2;r<=80&&!found;r+=8){for(let i=0;i<8;i++){const a=i*Math.PI/4;const nx=Phaser.Math.Clamp(this.x+Math.cos(a)*r,bounds.left+1,bounds.right-1),ny=Phaser.Math.Clamp(this.y+Math.sin(a)*r,bounds.top+1,bounds.bottom-1);if(!blocked(nx,ny)){this.setPosition(nx,ny);found=true;break;}}}
@@ -84,7 +110,7 @@ export class Player extends Phaser.GameObjects.Sprite {
    this.lastStep=this.scene.time.now;
    // Walking cuts a finished-looking swing short instead of sliding Gruk along mid-stroke.
    this.art.motion.interrupt();
-   if(!this.art.motion.acting)this.art.motion.face(v.x,v.y);
+   if(!this.art.motion.acting&&!strafe)this.art.motion.face(v.x,v.y);
    this.bearing=this.loaded;
    this.art.move(this.speed*speedFactor*Math.min(1,v.length()),this.loaded?'carry':'walk');
   }else this.rest();

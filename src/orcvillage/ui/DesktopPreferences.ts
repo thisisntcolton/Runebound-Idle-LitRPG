@@ -2,16 +2,16 @@ export const shortcutLabels = {
   interact: 'Interact', camp: 'Village menu', eat: 'Eat', inventory: 'Inventory',
   character: 'Character', skills: 'Skills', crafting: 'Crafting', construction: 'Construction',
   quests: 'Quests', chronicle: 'Chronicle',
-  ability1: 'Combat ability 1', ability2: 'Combat ability 2', ability3: 'Combat ability 3',
-  dodge: 'Dodge', block: 'Hold shield', target: 'Select target', clearTarget: 'Clear target',
+  slot1: 'Ability slot 1', slot2: 'Ability slot 2', slot3: 'Ability slot 3', slot4: 'Ability slot 4',
+  dodge: 'Dodge', target: 'Select target', clearTarget: 'Clear target',
 };
 export type Shortcut = keyof typeof shortcutLabels;
 const defaults: Record<Shortcut, string> = {
   interact: 'Space', camp: 'KeyE', eat: 'KeyF', inventory: 'KeyI', character: 'KeyC',
   skills: 'KeyK', crafting: 'KeyR', construction: 'KeyB', quests: 'KeyJ', chronicle: 'KeyL',
-  ability1: 'KeyQ', ability2: 'KeyZ', ability3: 'KeyX', dodge: 'KeyV', block: 'KeyG', target: 'KeyT', clearTarget: 'KeyY',
+  slot1: 'Digit1', slot2: 'Digit2', slot3: 'Digit3', slot4: 'Digit4', dodge: 'KeyV', target: 'KeyT', clearTarget: 'KeyY',
 };
-const choices = ['', 'Space', ...'BCEFGHIJKLMNOPQRTUVXYZ'.split('').map(key => 'Key' + key)];
+const choices = ['', 'Space', ...'1234567890'.split('').map(key => 'Digit' + key), ...'BCEFGHIJKLMNOPQRTUVXYZ'.split('').map(key => 'Key' + key)];
 const scales = [85, 100, 115, 130];
 const key = 'orc-desktop-preferences';
 
@@ -56,7 +56,7 @@ export function saveDesktopPreferences() {
   try { localStorage.setItem(key, JSON.stringify(desktopPreferences)); return true; } catch { return false; }
 }
 
-export const keyLabel = (code: string) => code.replace(/^Key/, '') || 'Unbound';
+export const keyLabel = (code: string) => code.replace(/^(Key|Digit)/, '') || 'Unbound';
 
 export function installDesktopPreferences() {
   const apply = () => {

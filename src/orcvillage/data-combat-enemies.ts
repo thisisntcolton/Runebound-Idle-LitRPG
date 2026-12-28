@@ -11,7 +11,7 @@ const profiles = {
  passive:{behavior:'passive',reach:0,leash:75,windup:600,recovery:400},
  flee:{behavior:'flee',reach:0,leash:125,windup:500,recovery:420,stats:{evasion:4}},
  melee:{behavior:'melee',reach:31,leash:130,windup:370,recovery:370},
- defensive:{behavior:'defensive',reach:34,leash:105,windup:460,recovery:490,stats:{block:.13}},
+ defensive:{behavior:'defensive',reach:34,leash:105,windup:460,recovery:490},
  territorial:{behavior:'territorial',reach:36,leash:96,windup:530,recovery:650},
  aggressive:{behavior:'aggressive',reach:32,leash:145,windup:355,recovery:450},
  ranged:{behavior:'ranged',reach:73,leash:115,windup:650,recovery:650,stats:{accuracy:4}},
@@ -35,20 +35,33 @@ export function enemyProfile(id:string):EnemyProfile{
  return profiles.melee;
 }
 
-export interface BossPattern {name:string; shape:'arc'|'circle'; range:number; angle:number; windup:number; recovery:number; power:number; type?:DamageType; status?:'slow'|'venom'}
+export interface BossPattern {name:string; shape:'arc'|'circle'|'line'; range:number; angle:number; windup:number; recovery:number; power:number; type?:DamageType; status?:'slow'|'venom';
+ /** Looses a missile along the warning instead of striking the whole of it at once. */
+ missile?:true}
 const pattern=(name:string,shape:BossPattern['shape'],range:number,angle:number,windup:number,recovery:number,power:number,type?:DamageType,status?:BossPattern['status']):BossPattern=>
  ({name,shape,range,angle,windup,recovery,power,type,status});
-const creaturePatterns:readonly [RegExp,BossPattern][]=[
- [/wolf|fenrir/,pattern('Lunge','arc',45,95,420,650,1)],
- [/boar/,pattern('Tusk Charge','arc',53,52,600,680,1)],
- [/spider/,pattern('Venom Fang','arc',39,90,520,630,1,'venom','venom')],
- [/slime/,pattern('Acid Splash','circle',24,360,620,780,1,'venom','slow')],
- [/skeleton/,pattern('Overhead Cut','arc',46,82,640,700,1)],
- [/treant/,pattern('Grasping Roots','circle',27,360,650,770,1,undefined,'slow')],
- [/golem/,pattern('Quake','circle',32,360,790,880,1)],
- [/goblin-archer/,pattern('Arrow Shot','arc',78,34,650,950,1)],
+/** Each creature works through its list in order, so a fight can be read. Damage averages out near 1 per attack. */
+const creaturePatterns:readonly [RegExp,readonly BossPattern[]][]=[
+ [/wolf|fenrir/,[pattern('Lunge','arc',45,95,420,650,.95),pattern('Lunge','arc',45,95,420,650,.95),pattern('Throat Snap','arc',50,60,640,850,1.2)]],
+ [/boar/,[pattern('Tusk Charge','arc',53,52,600,680,1)]],
+ [/spider/,[pattern('Venom Fang','arc',39,90,520,630,1,'venom','venom')]],
+ [/slime/,[pattern('Acid Splash','circle',24,360,620,780,1,'venom','slow')]],
+ [/skeleton/,[pattern('Overhead Cut','arc',46,82,640,700,1),pattern('Low Sweep','arc',42,130,560,700,.9)]],
+ [/treant/,[pattern('Grasping Roots','circle',27,360,650,770,1,undefined,'slow')]],
+ [/golem/,[pattern('Quake','circle',32,360,790,880,1)]],
+ [/goblin-archer/,[{...pattern('Arrow Shot','arc',78,34,650,950,1),missile:true}]],
+ [/goblin-king/,[pattern('Royal Cleave','arc',50,95,560,620,.9),pattern('Royal Cleave','arc',50,95,560,620,.9),pattern('Crown Crusher','circle',34,360,900,1000,1.35)]],
+ [/goblin/,[pattern('Quick Slash','arc',44,84,440,560,.85),pattern('Quick Slash','arc',44,84,440,560,.85),pattern('Overhead Smash','arc',48,58,820,950,1.35)]],
+ [/bandit/,[pattern('Dagger Cut','arc',42,90,430,540,.9),pattern('Dagger Cut','arc',42,90,430,540,.9),pattern('Cutthroat Lunge','arc',58,46,720,900,1.25)]],
+ [/bear/,[pattern('Mauling Swipe','arc',50,110,740,900,1)]],
+ [/rat|snake|fox|hornet/,[pattern('Quick Bite','arc',38,80,360,420,1)]],
 ];
-export function creaturePattern(id:string){return creaturePatterns.find(([match])=>match.test(id))?.[1];}
+/** Large specimens of note mix in a blow of their own. */
+const eliteSlam=pattern('Savage Slam','circle',38,360,900,1050,1.4);
+export function creaturePattern(id:string,turn=0,elite=false){
+ const list=creaturePatterns.find(([match])=>match.test(id))?.[1];
+ return elite&&list&&turn%3===2?eliteSlam:list?.[turn%list.length];
+}
 export const bossPatterns:Record<string,readonly BossPattern[]>= {
  bristleback:[pattern('Tusk Sweep','arc',44,95,650,630,.92),pattern('Bristle Charge','arc',66,52,850,740,1.19),pattern('Wild Trample','circle',48,360,780,780,1.18)],
  broodmother:[pattern('Fang Lunge','arc',47,72,690,620,.9,'venom','venom'),pattern('Web Trap','circle',35,360,900,700,.68,'venom','slow'),pattern('Brood Venom','circle',44,360,830,820,1.15,'venom','venom')],

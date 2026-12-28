@@ -1,0 +1,84 @@
+/* The four ability slots. Temporary frames: see docs/blackroot/COMBAT_ASSET_REQUIREMENTS.md. */
+.orc-combat { color: #ffe8b5; font: 600 calc(11px * var(--orc-user-scale, 1))/1.2 var(--orc-body, system-ui); pointer-events: none; user-select: none; -webkit-user-select: none; }
+.orc-combat[hidden], html[data-orc-editing=true] .orc-combat { display: none; }
+.orc-combat button { position: relative; color: inherit; font: inherit; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.orc-combat button:focus-visible { outline: 2px solid #f4cb8b; outline-offset: 2px; }
+.orc-combat-target { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.orc-combat-utilities { display: flex; flex: none; gap: 4px; }
+.orc-combat kbd { padding: 0 4px; border: 1px solid #97764d; border-radius: 2px; background: #241c15; color: #ffe1a7; font: inherit; }
+.orc-combat kbd[hidden] { display: none; }
+.orc-combat-icon { display: grid; place-items: center; }
+.orc-combat-icon img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.orc-combat-shield-icon::before {
+  width: 74%; height: 84%; content: '';
+  background: linear-gradient(90deg, #b58f60 0 17%, #766956 17% 45%, #cbb88d 45% 55%, #9a8a69 55% 83%, #b58f60 83%);
+  clip-path: polygon(50% 0, 100% 18%, 91% 64%, 73% 85%, 50% 100%, 27% 85%, 9% 64%, 0 18%);
+}
+.orc-combat [data-combat-slot][data-issue=stamina] small { color: #ff9d7c; }
+.orc-combat [data-combat-slot][data-issue=ammo] small { color: #f3cf7e; }
+
+body:not(.orc-mobile) .orc-combat {
+  position: absolute; z-index: 9; left: 50%; bottom: calc(var(--orc-edge, 16px) + 104px * var(--orc-user-scale, 1)); transform: translateX(-50%);
+  width: min(calc(660px * var(--orc-user-scale, 1)), calc(100% - 24px)); padding: 2px;
+  background: #211813 var(--orc-leather-art) center/cover;
+  border: 8px solid transparent; border-image: var(--orc-frame) 65 55 48 55 / 8px stretch; box-shadow: 0 4px 12px #100905a8;
+}
+body:not(.orc-mobile) .orc-combat[data-ground-warning] { opacity: .4; }
+body:has(.orc-combat:not([hidden])) .orc-desktop-prompt[data-combat-action] { display: none; }
+body:not(.orc-mobile) .orc-combat header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 5px; }
+body:not(.orc-mobile) .orc-combat-target { color: #f5d9a5; font: bold calc(14px * var(--orc-user-scale, 1))/1.2 var(--orc-serif, serif); }
+body:not(.orc-mobile) .orc-combat-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+body:not(.orc-mobile) .orc-combat button {
+  border: 1px solid #91704b; border-radius: 3px; background: linear-gradient(180deg, #59442e, #33291e 56%, #292018); box-shadow: inset 0 1px #f1c69042;
+}
+body:not(.orc-mobile) .orc-combat button:hover:not(:disabled), body:not(.orc-mobile) .orc-combat button[aria-pressed=true] {
+  color: #fff1cd; background: linear-gradient(#795a37, #483320); border-color: #cb9a62;
+}
+body:not(.orc-mobile) .orc-combat button:is(:disabled, [aria-disabled=true]) { color: #d6c3a8; background: linear-gradient(#3c3428, #2a241c); border-color: #705f48; }
+body:not(.orc-mobile) .orc-combat-utilities button { display: flex; align-items: center; gap: 5px; padding: 1px 3px 1px 5px; }
+body:not(.orc-mobile) .orc-combat [data-combat-slot] {
+  display: grid; grid-template: auto auto / calc(34px * var(--orc-user-scale, 1)) minmax(0, 1fr); align-items: center; gap: 1px 6px; min-width: 0; padding: 4px 6px 7px 5px; text-align: left; overflow: hidden;
+}
+body:not(.orc-mobile) .orc-combat-icon { grid-row: 1 / 3; width: calc(34px * var(--orc-user-scale, 1)); height: calc(34px * var(--orc-user-scale, 1)); border: 1px solid #b09c783d; background: #201b15; }
+body:not(.orc-mobile) .orc-combat strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: bold calc(12.5px * var(--orc-user-scale, 1))/1.15 var(--orc-serif, serif); }
+body:not(.orc-mobile) .orc-combat [data-combat-slot] kbd { position: absolute; left: 2px; top: 2px; padding: 0 3px; font-size: calc(10px * var(--orc-user-scale, 1)); }
+body:not(.orc-mobile) .orc-combat small { grid-column: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 1.2em; color: #e1c9a4; font: inherit; }
+body:not(.orc-mobile) .orc-combat-clock { position: absolute; left: 5px; top: 8px; display: grid; place-items: center; width: calc(34px * var(--orc-user-scale, 1)); height: calc(34px * var(--orc-user-scale, 1)); color: #fff; text-shadow: 0 1px 3px #000, 0 0 2px #000; font-variant-numeric: tabular-nums; }
+body:not(.orc-mobile) .orc-combat [data-combat-slot]::after { position: absolute; left: 0; bottom: 0; width: var(--orc-recovery, 0%); height: 3px; content: ''; background: #dfad63; }
+
+/* Touch: a large attack button under the thumb with the other three around it. */
+body.orc-mobile .orc-combat { position: absolute; inset: 0; z-index: 9; overflow: hidden; }
+body.orc-mobile.orc-fighting .orc-action { visibility: hidden; }
+body.orc-mobile .orc-combat header {
+  position: absolute; left: 50%; top: var(--orc-combat-top, 6px); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px;
+  box-sizing: border-box; width: max-content; max-width: var(--orc-combat-width, calc(100% - 16px)); padding: 3px 8px; border: 1px solid #a57d45; border-radius: 6px; background: #251c15e0; font-size: 11px;
+}
+body.orc-mobile .orc-combat[data-ground-warning] header { opacity: .35; }
+body.orc-mobile .orc-combat-utilities button { min-width: 44px; min-height: 32px; padding: 4px 9px; border: 1px solid #997344; border-radius: 5px; background: #4b3525; touch-action: manipulation; }
+body.orc-mobile .orc-combat-utilities button:disabled { opacity: .5; }
+body.orc-mobile .orc-combat-slots { position: absolute; left: var(--orc-cluster-x); top: var(--orc-cluster-y); width: var(--orc-cluster, 152px); height: var(--orc-cluster, 152px); transform: translate(-50%, -50%); }
+body.orc-mobile .orc-combat [data-combat-slot] {
+  position: absolute; display: grid; place-items: center; width: 34%; height: 34%; min-width: 46px; min-height: 46px; padding: 0; border: 2px solid #b98f54; border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #6d5236, #35281b 70%); box-shadow: 0 2px 6px #0009, inset 0 0 0 2px #1c140d99; opacity: var(--orc-control-opacity, .85); touch-action: none;
+}
+body.orc-mobile .orc-combat [data-combat-slot='1'] { right: 0; bottom: 0; width: 56%; height: 56%; border-color: #e0b06a; }
+body.orc-mobile .orc-combat [data-combat-slot='2'] { left: 0; bottom: 2%; }
+body.orc-mobile .orc-combat [data-combat-slot='3'] { left: 11%; top: 11%; }
+body.orc-mobile .orc-combat [data-combat-slot='4'] { right: 2%; top: 0; }
+body.orc-mobile .orc-combat[data-hand=left] [data-combat-slot='1'] { right: auto; left: 0; }
+body.orc-mobile .orc-combat[data-hand=left] [data-combat-slot='2'] { left: auto; right: 0; }
+body.orc-mobile .orc-combat[data-hand=left] [data-combat-slot='3'] { left: auto; right: 11%; }
+body.orc-mobile .orc-combat[data-hand=left] [data-combat-slot='4'] { right: auto; left: 2%; }
+body.orc-mobile .orc-combat-icon { width: 58%; height: 58%; }
+body.orc-mobile .orc-combat [data-combat-slot] :is(strong, kbd) { display: none; }
+/* What stops an ability is written on it; an available one shows only its icon. */
+body.orc-mobile .orc-combat [data-combat-slot] small { position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%); display: none; max-width: 150%; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 4px; background: #1c140de8; font-size: 10px; }
+body.orc-mobile .orc-combat [data-combat-slot]:is([data-issue=stamina], [data-issue=ammo], [data-issue=locked]) small { display: block; }
+body.orc-mobile .orc-combat [data-combat-slot][aria-disabled=true] { border-color: #7c6f5c; }
+body.orc-mobile .orc-combat [data-combat-slot][aria-disabled=true] .orc-combat-icon { filter: grayscale(1); opacity: .5; }
+body.orc-mobile .orc-combat [data-combat-slot][aria-pressed=true] { border-color: #fff0c4; background: radial-gradient(circle at 40% 30%, #9b7340, #54401f 70%); }
+body.orc-mobile .orc-combat [data-combat-slot]::after { position: absolute; inset: 0; content: ''; border-radius: 50%; background: conic-gradient(#0d0906b3 var(--orc-recovery, 0%), transparent 0); }
+body.orc-mobile .orc-combat-clock { position: absolute; z-index: 1; color: #fff; font-size: 13px; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+
+/* Slot choices in the combat loadout. */
+.orc-slot-choice { display: inline-flex; align-items: center; gap: 6px; margin: 0 10px 6px 0; white-space: nowrap; }
