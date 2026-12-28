@@ -1,4 +1,6 @@
 import type { CombatStats, DamageType } from './systems/CombatResolver';
+import { ability } from './data-abilities';
+export * from './data-abilities';
 
 export const gatheringAxeCombat={damage:4,interval:1450,stamina:2,maxDamage:6,levelsPerDamage:12} as const;
 export const crudeClubCombat={damage:5,interval:1150,stamina:2} as const;
@@ -19,25 +21,6 @@ export const weaponFamilies = {
 } as const;
 export type WeaponFamily=keyof typeof weaponFamilies;
 export const masteryMilestones=[10,20,30,50,75,99] as const;
-
-export type AbilityDefinition={name:string; level:number; stamina:number; cooldown:number; coefficient:number;
- duration?:number; stagger?:number; targets?:number; shield?:boolean};
-export const combatAbilities = {
- basic:{name:'Basic Attack',level:1,stamina:0,cooldown:0,coefficient:1},
- heavy:{name:'Heavy Strike',level:3,stamina:9,cooldown:4200,coefficient:1.75,stagger:320},
- dodge:{name:'Dodge Roll',level:5,stamina:8,cooldown:4200,coefficient:0,duration:310},
- stance:{name:'Defensive Stance',level:8,stamina:5,cooldown:9000,coefficient:0,duration:4000},
- bash:{name:'Shield Bash',level:12,stamina:9,cooldown:6500,coefficient:.65,stagger:480,shield:true},
- cleave:{name:'Cleave',level:15,stamina:11,cooldown:5500,coefficient:1.15,targets:3},
- cry:{name:'Orcish Battle Cry',level:20,stamina:7,cooldown:26000,coefficient:0,duration:15000},
- hamstring:{name:'Hamstring',level:25,stamina:7,cooldown:7400,coefficient:.85,duration:4500},
- execute:{name:'Execute',level:30,stamina:10,cooldown:8400,coefficient:1.85},
- rage:{name:'Berserker Rage',level:40,stamina:11,cooldown:26000,coefficient:0,duration:9500},
- wind:{name:'Second Wind',level:50,stamina:0,cooldown:35000,coefficient:0},
- fury:{name:"Warlord’s Fury",level:75,stamina:18,cooldown:21000,coefficient:2.15,stagger:400,targets:3},
-} as const satisfies Record<string,AbilityDefinition>;
-export type AbilityId=keyof typeof combatAbilities;
-export const ability=(id:AbilityId):AbilityDefinition=>combatAbilities[id];
 
 export type GearRarity='Common'|'Uncommon'|'Rare'|'Epic'|'Legendary'|'Mythical';
 export type GearSource='craft'|'wild'|'rare'|'bristleback'|'broodmother'|'copperback'|'forgotten-sentinel'|'rabbit-king';

@@ -24,7 +24,7 @@ assert.ok(criticalChance(dirk.stats)>criticalChance(club.stats));
 assert.ok(hitChance(veteran.stats,{level:9})>hitChance(club.stats,{level:9}));
 const incoming=(kit)=>resolveStrike({level:1},kit.stats,{damage:8},()=>.1).damage;
 assert.ok(incoming(veteran)<incoming(club));
-assert.ok(resolveStrike(club.stats,{level:1},{damage:5,coefficient:1.75},()=>.5).damage>club.damage);
+assert.ok(resolveStrike(club.stats,{level:1},{damage:5,coefficient:2.25},()=>.5).damage>club.damage);
 
 const readCreature=(entries,id)=>entries.find(creature=>creature.id==='wilds.creature.'+id);
 const frontier=id=>readCreature(frontierCreatures,id);
