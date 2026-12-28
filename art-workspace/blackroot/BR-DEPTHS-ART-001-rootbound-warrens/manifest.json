@@ -1,0 +1,3823 @@
+{
+  "packId": "BR-DEPTHS-ART-001",
+  "version": "1.0.0",
+  "status": "art_ready_for_engine_pilot",
+  "game": "Blackroot",
+  "chapter": "The Rootbound Warrens",
+  "layers": [
+    1,
+    10
+  ],
+  "baseline": "7cd81fecc799218c5e8d68c1d1541f6a2deda41c",
+  "reference": "docs/blackroot/BLACKROOT_DEPTHS_ROADMAP.md",
+  "sourceMasters": [
+    {
+      "file": "source-art/ambient-fx.png",
+      "dimensions": [
+        1261,
+        1247
+      ],
+      "bytes": 396816,
+      "sha256": "7c9a746457e325257f9a4b55f08b6bc71a80504375f9b7fa326490ba5d2e45ee"
+    },
+    {
+      "file": "source-art/architecture.png",
+      "dimensions": [
+        1263,
+        1246
+      ],
+      "bytes": 1468966,
+      "sha256": "ce960d6ac052c20d7b9c13d0983b835e3f466ac9f602785fb32e083e902d0afe"
+    },
+    {
+      "file": "source-art/environment-props.png",
+      "dimensions": [
+        1263,
+        1245
+      ],
+      "bytes": 2078576,
+      "sha256": "e546113bac3c66a5d3f6cabcdcda039f110a9633682682f666a2c7e2b1def272"
+    },
+    {
+      "file": "source-art/ground-textures.png",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bytes": 2321565,
+      "sha256": "92d29b44c3e9ce958357b8b37272e37571720196d501ee6ab1a6d349f255ce4b"
+    },
+    {
+      "file": "source-art/landmarks.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2416796,
+      "sha256": "09740e5bb2b2f6686d56ec0132e3d51ef15434879beec463c94811ddb56f1769"
+    },
+    {
+      "file": "source-art/rootbound-vision.png",
+      "dimensions": [
+        1674,
+        940
+      ],
+      "bytes": 2381549,
+      "sha256": "aa1cbd8dcd2056d63234e52e286c1c52d50eaaff624f596fa0066d765223fdf1"
+    }
+  ],
+  "tileSize": 32,
+  "atlas": [
+    {
+      "file": "runtime/terrain.png",
+      "dimensions": [
+        128,
+        384
+      ],
+      "bytes": 127640,
+      "sha256": "8d4662cfe60137397ce4e107c6ebcaa188ac07465d26e25c1757eeee67f9959b",
+      "kind": "terrain",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        4,
+        12
+      ]
+    },
+    {
+      "file": "runtime/wall-edges.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "bytes": 7908,
+      "sha256": "3944b067025c1965fa234d4204e94932e20920db46b3302220f7c178abef7ce9",
+      "kind": "wall_edges",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/shoreline-edges.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "bytes": 6531,
+      "sha256": "21540fb9e23b0d7987c950fdaf5e1e8c4fa1a6def666fbd1d06672c24919843b",
+      "kind": "shoreline_edges",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/architecture.png",
+      "dimensions": [
+        384,
+        384
+      ],
+      "bytes": 98267,
+      "sha256": "7dfcce3c5fa88fac03859e34f53e21b5dc8ab5217d38cb9928978e827a1f0b78",
+      "kind": "architecture",
+      "cell": [
+        96,
+        96
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/environment-props.png",
+      "dimensions": [
+        320,
+        320
+      ],
+      "bytes": 63842,
+      "sha256": "b8273ff86fdb1362141c25ed80e99826509db277de132e6b61089ebbf8bc800a",
+      "kind": "environment-props",
+      "cell": [
+        80,
+        80
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/landmarks.png",
+      "dimensions": [
+        384,
+        256
+      ],
+      "bytes": 126438,
+      "sha256": "1404a29bfb3d2010a9c5d3ad347e6e52b61fdf844ca0f2d4fe55131b6c86fc38",
+      "kind": "landmarks",
+      "cell": [
+        128,
+        128
+      ],
+      "grid": [
+        3,
+        2
+      ]
+    },
+    {
+      "file": "runtime/ambient-fx.png",
+      "dimensions": [
+        128,
+        128
+      ],
+      "bytes": 2895,
+      "sha256": "62589fffc5fd41f8ce16d3c5b7db419918c8778aaaff98f2433b1c676c262f5d",
+      "kind": "fx",
+      "cell": [
+        32,
+        32
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    }
+  ],
+  "tiles": [
+    {
+      "id": "br_depths_packed_earth_0",
+      "material": "packed_earth",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_packed_earth_1",
+      "material": "packed_earth",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        0,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_packed_earth_2",
+      "material": "packed_earth",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        0,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_packed_earth_3",
+      "material": "packed_earth",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        0,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_chipped_flagstone_0",
+      "material": "chipped_flagstone",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        32,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_chipped_flagstone_1",
+      "material": "chipped_flagstone",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_chipped_flagstone_2",
+      "material": "chipped_flagstone",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        32,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_chipped_flagstone_3",
+      "material": "chipped_flagstone",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        32,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_cave_stone_0",
+      "material": "cave_stone",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        64,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_cave_stone_1",
+      "material": "cave_stone",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        64,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_cave_stone_2",
+      "material": "cave_stone",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        64,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_cave_stone_3",
+      "material": "cave_stone",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        64,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_moss_paving_0",
+      "material": "moss_paving",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        96,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_moss_paving_1",
+      "material": "moss_paving",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        96,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_moss_paving_2",
+      "material": "moss_paving",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        96,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_moss_paving_3",
+      "material": "moss_paving",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        96,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        9,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_charcoal_brick_0",
+      "material": "charcoal_brick",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        128,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_charcoal_brick_1",
+      "material": "charcoal_brick",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        128,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_charcoal_brick_2",
+      "material": "charcoal_brick",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        128,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_charcoal_brick_3",
+      "material": "charcoal_brick",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        128,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_excavation_rubble_0",
+      "material": "excavation_rubble",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        160,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_excavation_rubble_1",
+      "material": "excavation_rubble",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        160,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_excavation_rubble_2",
+      "material": "excavation_rubble",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        160,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_excavation_rubble_3",
+      "material": "excavation_rubble",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        160,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_damp_slate_0",
+      "material": "damp_slate",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        192,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_damp_slate_1",
+      "material": "damp_slate",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        192,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_damp_slate_2",
+      "material": "damp_slate",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        192,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_damp_slate_3",
+      "material": "damp_slate",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        192,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_shallow_water_0",
+      "material": "shallow_water",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        224,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_shallow_water_1",
+      "material": "shallow_water",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        224,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_shallow_water_2",
+      "material": "shallow_water",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        224,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_shallow_water_3",
+      "material": "shallow_water",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        224,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        371,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_sandy_gravel_0",
+      "material": "sandy_gravel",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        256,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_sandy_gravel_1",
+      "material": "sandy_gravel",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        256,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_sandy_gravel_2",
+      "material": "sandy_gravel",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        256,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_sandy_gravel_3",
+      "material": "sandy_gravel",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        256,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        9,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_bone_soil_0",
+      "material": "bone_soil",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        288,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_bone_soil_1",
+      "material": "bone_soil",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        288,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_bone_soil_2",
+      "material": "bone_soil",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        288,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_bone_soil_3",
+      "material": "bone_soil",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        288,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        371,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_root_mat_0",
+      "material": "root_mat",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        320,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_root_mat_1",
+      "material": "root_mat",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        320,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_root_mat_2",
+      "material": "root_mat",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        320,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_root_mat_3",
+      "material": "root_mat",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        320,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        733,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_wall_masonry_0",
+      "material": "wall_masonry",
+      "variation": 0,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        0,
+        352,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_wall_masonry_1",
+      "material": "wall_masonry",
+      "variation": 1,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        32,
+        352,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_wall_masonry_2",
+      "material": "wall_masonry",
+      "variation": 2,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        64,
+        352,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_wall_masonry_3",
+      "material": "wall_masonry",
+      "variation": 3,
+      "atlas": "runtime/terrain.png",
+      "rect": [
+        96,
+        352,
+        32,
+        32
+      ],
+      "source": "source-art/ground-textures.png",
+      "sourceRect": [
+        1095,
+        733,
+        344,
+        344
+      ],
+      "walkability": "not assigned by art"
+    },
+    {
+      "id": "br_depths_wall_edge_0",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "edgeMask": 0,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_0",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "edgeMask": 0,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_1",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        32,
+        0,
+        32,
+        32
+      ],
+      "edgeMask": 1,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_1",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        32,
+        0,
+        32,
+        32
+      ],
+      "edgeMask": 1,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_2",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        64,
+        0,
+        32,
+        32
+      ],
+      "edgeMask": 2,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_2",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        64,
+        0,
+        32,
+        32
+      ],
+      "edgeMask": 2,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_3",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        96,
+        0,
+        32,
+        32
+      ],
+      "edgeMask": 3,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_3",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        96,
+        0,
+        32,
+        32
+      ],
+      "edgeMask": 3,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_4",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        0,
+        32,
+        32,
+        32
+      ],
+      "edgeMask": 4,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_4",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        0,
+        32,
+        32,
+        32
+      ],
+      "edgeMask": 4,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_5",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "edgeMask": 5,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_5",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "edgeMask": 5,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_6",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        64,
+        32,
+        32,
+        32
+      ],
+      "edgeMask": 6,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_6",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        64,
+        32,
+        32,
+        32
+      ],
+      "edgeMask": 6,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_7",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        96,
+        32,
+        32,
+        32
+      ],
+      "edgeMask": 7,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_7",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        96,
+        32,
+        32,
+        32
+      ],
+      "edgeMask": 7,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_8",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        0,
+        64,
+        32,
+        32
+      ],
+      "edgeMask": 8,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_8",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        0,
+        64,
+        32,
+        32
+      ],
+      "edgeMask": 8,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_9",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        32,
+        64,
+        32,
+        32
+      ],
+      "edgeMask": 9,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_9",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        32,
+        64,
+        32,
+        32
+      ],
+      "edgeMask": 9,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_10",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        64,
+        64,
+        32,
+        32
+      ],
+      "edgeMask": 10,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_10",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        64,
+        64,
+        32,
+        32
+      ],
+      "edgeMask": 10,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_11",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        96,
+        64,
+        32,
+        32
+      ],
+      "edgeMask": 11,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_11",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        96,
+        64,
+        32,
+        32
+      ],
+      "edgeMask": 11,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_12",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        0,
+        96,
+        32,
+        32
+      ],
+      "edgeMask": 12,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_12",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        0,
+        96,
+        32,
+        32
+      ],
+      "edgeMask": 12,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_13",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        32,
+        96,
+        32,
+        32
+      ],
+      "edgeMask": 13,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_13",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        32,
+        96,
+        32,
+        32
+      ],
+      "edgeMask": 13,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_14",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        64,
+        96,
+        32,
+        32
+      ],
+      "edgeMask": 14,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_14",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        64,
+        96,
+        32,
+        32
+      ],
+      "edgeMask": 14,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_wall_edge_15",
+      "atlas": "runtime/wall-edges.png",
+      "rect": [
+        96,
+        96,
+        32,
+        32
+      ],
+      "edgeMask": 15,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent walkable floor",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    },
+    {
+      "id": "br_depths_shoreline_edge_15",
+      "atlas": "runtime/shoreline-edges.png",
+      "rect": [
+        96,
+        96,
+        32,
+        32
+      ],
+      "edgeMask": 15,
+      "bitOrder": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "meaning": "adjacent dry bank",
+      "walkability": "not assigned by art",
+      "source": "derived from source-art/ground-textures.png"
+    }
+  ],
+  "sprites": [
+    {
+      "id": "br_depths_wall_straight_ew",
+      "name": "wall_straight_ew",
+      "kind": "wall",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        33,
+        105,
+        269,
+        128
+      ],
+      "sourceGrid": [
+        0,
+        0,
+        316,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        16,
+        62,
+        64,
+        30
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_wall_straight_ns",
+      "name": "wall_straight_ns",
+      "kind": "wall",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        96,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        415,
+        35,
+        111,
+        247
+      ],
+      "sourceGrid": [
+        316,
+        0,
+        316,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        34,
+        28,
+        29,
+        64
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_wall_corner_l",
+      "name": "wall_corner_l",
+      "kind": "wall",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        192,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        647,
+        54,
+        249,
+        228
+      ],
+      "sourceGrid": [
+        632,
+        0,
+        313,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        17,
+        35,
+        62,
+        57
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_wall_junction_t",
+      "name": "wall_junction_t",
+      "kind": "wall",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        288,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        947,
+        65,
+        284,
+        215
+      ],
+      "sourceGrid": [
+        945,
+        0,
+        318,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        12,
+        37,
+        72,
+        55
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_wall_ruin_gap",
+      "name": "wall_ruin_gap",
+      "kind": "wall",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        0,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        25,
+        431,
+        283,
+        153
+      ],
+      "sourceGrid": [
+        0,
+        312,
+        316,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        16,
+        57,
+        64,
+        35
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_stone_pillar",
+      "name": "stone_pillar",
+      "kind": "occluder",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        383,
+        340,
+        182,
+        260
+      ],
+      "sourceGrid": [
+        316,
+        312,
+        316,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        31,
+        43,
+        34,
+        49
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_arch_doorway",
+      "name": "arch_doorway",
+      "kind": "occluder",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        192,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        640,
+        351,
+        271,
+        252
+      ],
+      "sourceGrid": [
+        632,
+        312,
+        315,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        8,
+        18,
+        80,
+        74
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_mine_support_arch",
+      "name": "mine_support_arch",
+      "kind": "occluder",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        288,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        953,
+        360,
+        275,
+        238
+      ],
+      "sourceGrid": [
+        947,
+        312,
+        316,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        8,
+        23,
+        80,
+        69
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_iron_railing",
+      "name": "iron_railing",
+      "kind": "barrier",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        0,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        26,
+        719,
+        274,
+        151
+      ],
+      "sourceGrid": [
+        0,
+        623,
+        316,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        17,
+        58,
+        62,
+        34
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_timber_railing",
+      "name": "timber_railing",
+      "kind": "barrier",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        96,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        346,
+        710,
+        257,
+        162
+      ],
+      "sourceGrid": [
+        316,
+        623,
+        316,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        17,
+        52,
+        63,
+        40
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_cracked_column",
+      "name": "cracked_column",
+      "kind": "occluder",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        192,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        704,
+        645,
+        139,
+        260
+      ],
+      "sourceGrid": [
+        632,
+        623,
+        315,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        33,
+        34,
+        31,
+        58
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_stone_buttress",
+      "name": "stone_buttress",
+      "kind": "occluder",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        288,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        972,
+        654,
+        208,
+        242
+      ],
+      "sourceGrid": [
+        947,
+        623,
+        316,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        24,
+        36,
+        48,
+        56
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_fallen_root_beam",
+      "name": "fallen_root_beam",
+      "kind": "prop",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        0,
+        288,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        35,
+        998,
+        258,
+        171
+      ],
+      "sourceGrid": [
+        0,
+        935,
+        316,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        18,
+        52,
+        60,
+        40
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_stone_lintel",
+      "name": "stone_lintel",
+      "kind": "occluder",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        96,
+        288,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        335,
+        984,
+        263,
+        187
+      ],
+      "sourceGrid": [
+        316,
+        935,
+        314,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        12,
+        41,
+        72,
+        51
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_masonry_rubble",
+      "name": "masonry_rubble",
+      "kind": "prop",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        192,
+        288,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        632,
+        990,
+        282,
+        184
+      ],
+      "sourceGrid": [
+        630,
+        935,
+        315,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        21,
+        57,
+        54,
+        35
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_rocky_ledge",
+      "name": "rocky_ledge",
+      "kind": "occluder",
+      "atlas": "runtime/architecture.png",
+      "rect": [
+        288,
+        288,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        92
+      ],
+      "scaleHint": 1,
+      "source": "source-art/architecture.png",
+      "sourceRect": [
+        947,
+        984,
+        280,
+        197
+      ],
+      "sourceGrid": [
+        945,
+        935,
+        318,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        14,
+        44,
+        68,
+        48
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_root_cluster",
+      "name": "root_cluster",
+      "kind": "occluder",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        0,
+        0,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        19,
+        23,
+        285,
+        281
+      ],
+      "sourceGrid": [
+        0,
+        0,
+        316,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        10,
+        17,
+        60,
+        59
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_moss_fern",
+      "name": "moss_fern",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        80,
+        0,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        351,
+        75,
+        252,
+        220
+      ],
+      "sourceGrid": [
+        316,
+        0,
+        316,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        25,
+        50,
+        30,
+        26
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_hanging_roots",
+      "name": "hanging_roots",
+      "kind": "foreground",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        160,
+        0,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        663,
+        24,
+        271,
+        273
+      ],
+      "sourceGrid": [
+        632,
+        0,
+        315,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        13,
+        22,
+        54,
+        54
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_mushroom_cluster",
+      "name": "mushroom_cluster",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        240,
+        0,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        974,
+        70,
+        262,
+        208
+      ],
+      "sourceGrid": [
+        947,
+        0,
+        316,
+        311
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        25,
+        52,
+        30,
+        24
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_minecart",
+      "name": "minecart",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        0,
+        80,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        23,
+        370,
+        274,
+        222
+      ],
+      "sourceGrid": [
+        0,
+        311,
+        316,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        16,
+        37,
+        48,
+        39
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_crate_stack",
+      "name": "crate_stack",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        80,
+        80,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        340,
+        339,
+        266,
+        257
+      ],
+      "sourceGrid": [
+        316,
+        311,
+        316,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        19,
+        34,
+        43,
+        42
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_copper_node_visual",
+      "name": "copper_node_visual",
+      "kind": "resource_candidate",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        160,
+        80,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        649,
+        354,
+        277,
+        240
+      ],
+      "sourceGrid": [
+        632,
+        311,
+        315,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        18,
+        38,
+        44,
+        38
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_fallen_logs",
+      "name": "fallen_logs",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        240,
+        80,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        962,
+        376,
+        278,
+        214
+      ],
+      "sourceGrid": [
+        947,
+        311,
+        316,
+        312
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        17,
+        40,
+        47,
+        36
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_bone_pile",
+      "name": "bone_pile",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        0,
+        160,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        33,
+        673,
+        256,
+        200
+      ],
+      "sourceGrid": [
+        0,
+        623,
+        316,
+        307
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        24,
+        50,
+        33,
+        26
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_broken_urns",
+      "name": "broken_urns",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        80,
+        160,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        338,
+        647,
+        267,
+        249
+      ],
+      "sourceGrid": [
+        316,
+        623,
+        316,
+        307
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        24,
+        46,
+        32,
+        30
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_goblin_equipment_debris",
+      "name": "goblin_equipment_debris",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        160,
+        160,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        647,
+        635,
+        278,
+        261
+      ],
+      "sourceGrid": [
+        632,
+        623,
+        315,
+        307
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        20,
+        38,
+        40,
+        38
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_pickaxe_rope",
+      "name": "pickaxe_rope",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        240,
+        160,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        982,
+        664,
+        256,
+        237
+      ],
+      "sourceGrid": [
+        947,
+        623,
+        316,
+        307
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        24,
+        46,
+        32,
+        30
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_wet_stalagmites",
+      "name": "wet_stalagmites",
+      "kind": "occluder",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        0,
+        240,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        22,
+        950,
+        277,
+        271
+      ],
+      "sourceGrid": [
+        0,
+        930,
+        316,
+        315
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        12,
+        21,
+        56,
+        55
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_small_shrine",
+      "name": "small_shrine",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        80,
+        240,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        337,
+        932,
+        273,
+        288
+      ],
+      "sourceGrid": [
+        316,
+        930,
+        316,
+        315
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        16,
+        25,
+        48,
+        51
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_webbed_rocks",
+      "name": "webbed_rocks",
+      "kind": "occluder",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        160,
+        240,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        641,
+        944,
+        274,
+        272
+      ],
+      "sourceGrid": [
+        632,
+        930,
+        315,
+        315
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        14,
+        24,
+        52,
+        52
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_spider_eggs",
+      "name": "spider_eggs",
+      "kind": "prop",
+      "atlas": "runtime/environment-props.png",
+      "rect": [
+        240,
+        240,
+        80,
+        80
+      ],
+      "pivot": [
+        40,
+        76
+      ],
+      "scaleHint": 1,
+      "source": "source-art/environment-props.png",
+      "sourceRect": [
+        959,
+        986,
+        287,
+        233
+      ],
+      "sourceGrid": [
+        947,
+        930,
+        316,
+        315
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        20,
+        44,
+        40,
+        32
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_surface_entrance",
+      "name": "surface_entrance",
+      "kind": "landmark",
+      "atlas": "runtime/landmarks.png",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        124
+      ],
+      "scaleHint": 1,
+      "source": "source-art/landmarks.png",
+      "sourceRect": [
+        46,
+        28,
+        437,
+        421
+      ],
+      "sourceGrid": [
+        0,
+        0,
+        512,
+        509
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        8,
+        16,
+        112,
+        108
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_stairs_down",
+      "name": "stairs_down",
+      "kind": "landmark",
+      "atlas": "runtime/landmarks.png",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        124
+      ],
+      "scaleHint": 1,
+      "source": "source-art/landmarks.png",
+      "sourceRect": [
+        557,
+        95,
+        413,
+        350
+      ],
+      "sourceGrid": [
+        512,
+        0,
+        512,
+        509
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        16,
+        43,
+        96,
+        81
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_stairs_up",
+      "name": "stairs_up",
+      "kind": "landmark",
+      "atlas": "runtime/landmarks.png",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        124
+      ],
+      "scaleHint": 1,
+      "source": "source-art/landmarks.png",
+      "sourceRect": [
+        1060,
+        90,
+        406,
+        357
+      ],
+      "sourceGrid": [
+        1024,
+        0,
+        512,
+        509
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        16,
+        40,
+        96,
+        84
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_checkpoint_dais",
+      "name": "checkpoint_dais",
+      "kind": "landmark",
+      "atlas": "runtime/landmarks.png",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        124
+      ],
+      "scaleHint": 1,
+      "source": "source-art/landmarks.png",
+      "sourceRect": [
+        49,
+        511,
+        428,
+        465
+      ],
+      "sourceGrid": [
+        0,
+        509,
+        512,
+        515
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        13,
+        12,
+        103,
+        112
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_treasure_alcove",
+      "name": "treasure_alcove",
+      "kind": "landmark",
+      "atlas": "runtime/landmarks.png",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        124
+      ],
+      "scaleHint": 1,
+      "source": "source-art/landmarks.png",
+      "sourceRect": [
+        543,
+        540,
+        437,
+        409
+      ],
+      "sourceGrid": [
+        512,
+        509,
+        509,
+        515
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        14,
+        30,
+        100,
+        94
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    },
+    {
+      "id": "br_depths_timber_bridge",
+      "name": "timber_bridge",
+      "kind": "bridge",
+      "atlas": "runtime/landmarks.png",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        124
+      ],
+      "scaleHint": 1,
+      "source": "source-art/landmarks.png",
+      "sourceRect": [
+        1023,
+        612,
+        495,
+        317
+      ],
+      "sourceGrid": [
+        1021,
+        509,
+        515,
+        515
+      ],
+      "sourceCoreAtCut": 0,
+      "visualExtent": [
+        8,
+        52,
+        112,
+        72
+      ],
+      "placement": "ground-centered; foreground separate where needed",
+      "collision": "engine-owned; not inferred from alpha"
+    }
+  ],
+  "clips": [
+    {
+      "id": "br_depths_fx_torch_flame",
+      "atlas": "runtime/ambient-fx.png",
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            30
+          ],
+          "sourceRect": [
+            135,
+            202,
+            64,
+            79
+          ],
+          "durationMs": 150
+        },
+        {
+          "index": 1,
+          "rect": [
+            32,
+            0,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            30
+          ],
+          "sourceRect": [
+            430,
+            103,
+            81,
+            178
+          ],
+          "durationMs": 120
+        },
+        {
+          "index": 2,
+          "rect": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            30
+          ],
+          "sourceRect": [
+            739,
+            136,
+            114,
+            145
+          ],
+          "durationMs": 125
+        },
+        {
+          "index": 3,
+          "rect": [
+            96,
+            0,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            30
+          ],
+          "sourceRect": [
+            1055,
+            156,
+            79,
+            125
+          ],
+          "durationMs": 150
+        }
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "loop": true,
+      "opacity": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source": "source-art/ambient-fx.png",
+      "sourceScale": 0.115,
+      "authority": "cosmetic only"
+    },
+    {
+      "id": "br_depths_fx_dripping_water",
+      "atlas": "runtime/ambient-fx.png",
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            32,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            30
+          ],
+          "sourceRect": [
+            149,
+            374,
+            38,
+            54
+          ],
+          "durationMs": 180
+        },
+        {
+          "index": 1,
+          "rect": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            30
+          ],
+          "sourceRect": [
+            456,
+            467,
+            38,
+            60
+          ],
+          "durationMs": 150
+        },
+        {
+          "index": 2,
+          "rect": [
+            64,
+            32,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            30
+          ],
+          "sourceRect": [
+            763,
+            563,
+            38,
+            52
+          ],
+          "durationMs": 120
+        },
+        {
+          "index": 3,
+          "rect": [
+            96,
+            32,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            30
+          ],
+          "sourceRect": [
+            1042,
+            558,
+            104,
+            57
+          ],
+          "durationMs": 180
+        }
+      ],
+      "pivot": [
+        16,
+        30
+      ],
+      "loop": true,
+      "opacity": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source": "source-art/ambient-fx.png",
+      "sourceScale": 0.115,
+      "authority": "cosmetic only"
+    },
+    {
+      "id": "br_depths_fx_water_ripple",
+      "atlas": "runtime/ambient-fx.png",
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            64,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            16
+          ],
+          "sourceRect": [
+            138,
+            782,
+            63,
+            32
+          ],
+          "durationMs": 120
+        },
+        {
+          "index": 1,
+          "rect": [
+            32,
+            64,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            16
+          ],
+          "sourceRect": [
+            413,
+            768,
+            130,
+            59
+          ],
+          "durationMs": 130
+        },
+        {
+          "index": 2,
+          "rect": [
+            64,
+            64,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            16
+          ],
+          "sourceRect": [
+            684,
+            754,
+            202,
+            91
+          ],
+          "durationMs": 150
+        },
+        {
+          "index": 3,
+          "rect": [
+            96,
+            64,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            16
+          ],
+          "sourceRect": [
+            966,
+            746,
+            252,
+            111
+          ],
+          "durationMs": 210
+        }
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "loop": true,
+      "opacity": [
+        1,
+        0.85,
+        0.6,
+        0.32
+      ],
+      "source": "source-art/ambient-fx.png",
+      "sourceScale": 0.10181818181818182,
+      "authority": "cosmetic only"
+    },
+    {
+      "id": "br_depths_fx_dust_motes",
+      "atlas": "runtime/ambient-fx.png",
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            96,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            16
+          ],
+          "sourceRect": [
+            137,
+            1034,
+            88,
+            99
+          ],
+          "durationMs": 200
+        },
+        {
+          "index": 1,
+          "rect": [
+            32,
+            96,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            16
+          ],
+          "sourceRect": [
+            444,
+            1031,
+            67,
+            110
+          ],
+          "durationMs": 200
+        },
+        {
+          "index": 2,
+          "rect": [
+            64,
+            96,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            16
+          ],
+          "sourceRect": [
+            719,
+            1035,
+            113,
+            95
+          ],
+          "durationMs": 200
+        },
+        {
+          "index": 3,
+          "rect": [
+            96,
+            96,
+            32,
+            32
+          ],
+          "pivot": [
+            16,
+            16
+          ],
+          "sourceRect": [
+            1037,
+            1048,
+            101,
+            90
+          ],
+          "durationMs": 200
+        }
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "loop": true,
+      "opacity": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source": "source-art/ambient-fx.png",
+      "sourceScale": 0.115,
+      "authority": "cosmetic only"
+    }
+  ],
+  "previews": [
+    {
+      "file": "previews/rootbound-concept.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "bytes": 229628,
+      "sha256": "632fe88029b2efbff27e897574999589c44cb495d1b7372ada20be55b3e04711",
+      "kind": "art_direction_not_gameplay"
+    },
+    {
+      "file": "previews/layer-01-assembled.png",
+      "dimensions": [
+        1344,
+        896
+      ],
+      "bytes": 1007239,
+      "sha256": "a437f048de63139be6ab8f2141f9369caf9bf916c7894b98893dcff2d914689a",
+      "kind": "assembled modular art blockout, not a gameplay screenshot"
+    },
+    {
+      "file": "previews/chapter-visual-atlas.webp",
+      "dimensions": [
+        1000,
+        368
+      ],
+      "bytes": 159512,
+      "sha256": "2679756c2cdf9bb362e316b558a6c2fb01fb70f952ab7abdc9ecde7ef9d8cd60",
+      "kind": "ten proposed floor palettes assembled from runtime assets; not final maps"
+    },
+    {
+      "file": "previews/terrain-contact.webp",
+      "dimensions": [
+        384,
+        1152
+      ],
+      "bytes": 175120,
+      "sha256": "52870e251bc2a3ea90c4c9a9525d024e4445111f36c4a1cfdfcdfef0fb9b7748",
+      "kind": "native cell review enlarged with nearest neighbor"
+    },
+    {
+      "file": "previews/architecture-contact.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "bytes": 61036,
+      "sha256": "d878052c9334d8ffbda9e156153c214201c473beecbecaf46f1cd773312747b6",
+      "kind": "native cell review enlarged with nearest neighbor"
+    },
+    {
+      "file": "previews/props-contact.webp",
+      "dimensions": [
+        640,
+        640
+      ],
+      "bytes": 40784,
+      "sha256": "f7b5c8ad6bcae711857995c530cf56fbc4abf80e8fc52d6a0d1b2344f2f6ca62",
+      "kind": "native cell review enlarged with nearest neighbor"
+    },
+    {
+      "file": "previews/landmarks-contact.webp",
+      "dimensions": [
+        768,
+        512
+      ],
+      "bytes": 72548,
+      "sha256": "b7fc2181ef3cfd594d7f0feb51f4f42d184554b32d95fd685ed668e44564a2b0",
+      "kind": "native cell review enlarged with nearest neighbor"
+    },
+    {
+      "file": "previews/fx-contact.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 3902,
+      "sha256": "e8487b13e652c40024fdf5cc1b0e64fe5335f42785fe6d6397a12c23d16410fb",
+      "kind": "native cell review enlarged with nearest neighbor"
+    },
+    {
+      "file": "previews/edge-contact.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 25640,
+      "sha256": "ef4c06880199372e62156a87f09d3e0fe406d762f7b5a8cb58e2b150c181577e",
+      "kind": "native cell review enlarged with nearest neighbor"
+    },
+    {
+      "file": "previews/ambient-motion.gif",
+      "dimensions": [
+        512,
+        128
+      ],
+      "bytes": 9870,
+      "sha256": "7555ba90c8f5627a266898bf6ee4a77d53ec2fc2165e710d9a3a10ed4366ca27",
+      "kind": "illustrative motion review"
+    }
+  ],
+  "design": [
+    {
+      "file": "design/layer-01-layout.json",
+      "sha256": "6d71f20249b85847f7c19bc20b4eb552729b2c874e51d917ea522e8b975a4caf",
+      "bytes": 10399,
+      "validation": {
+        "walkableTiles": 563,
+        "reachableTiles": 563,
+        "exitReachable": true
+      }
+    },
+    {
+      "file": "design/layers-01-10.json",
+      "sha256": "c56dd9770dd3889f2d0cd4e648fd8d9040c559aeca6ed74b1be72c97f92ed349",
+      "bytes": 3658
+    }
+  ],
+  "notes": [
+    "All IDs are proposed art identifiers, not registered gameplay keys.",
+    "Original Blackroot-style overhead pixel art; no sprite controls collision or combat.",
+    "Nearest-neighbor, binary-alpha runtime PNGs. Geometry & placement proposed until engine pilot.",
+    "Source masters retained unchanged; raw concept is not a tile map."
+  ],
+  "validation": {
+    "tileCount": 80,
+    "terrainVariations": 48,
+    "wallEdgeMasks": 16,
+    "shorelineEdgeMasks": 16,
+    "modularStaticSprites": 38,
+    "animationFrames": 16,
+    "clips": 4,
+    "sourceMasters": 6,
+    "connectedLayout": true,
+    "integrated": false
+  }
+}

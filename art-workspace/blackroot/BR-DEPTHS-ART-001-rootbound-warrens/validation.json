@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "filesWithMatchingDigests": 25,
+  "atlasRectangles": 134,
+  "binaryAlphaPixels": 446464,
+  "opaqueCells": 64,
+  "nonemptyTransparentCells": 69,
+  "terrainSeamPairs": 384,
+  "animationClips": 4,
+  "gifFrames": 4,
+  "connectedLayoutTiles": 563,
+  "walkableLayoutTiles": 563,
+  "descendReachable": true,
+  "chapterPaletteCount": 10,
+  "checkpointCandidateLayers": [
+    5,
+    10
+  ],
+  "sourceGridCutsWithOpaquePixels": [],
+  "limitations": [
+    "Tile connectivity only; actor radius, colliders, occlusion, lighting, controls and gameplay not tested.",
+    "Binary alpha export and cell bounds verified; source crops may need minor artist refinements.",
+    "No in-game build or device test, no NPC or combat content included."
+  ]
+}

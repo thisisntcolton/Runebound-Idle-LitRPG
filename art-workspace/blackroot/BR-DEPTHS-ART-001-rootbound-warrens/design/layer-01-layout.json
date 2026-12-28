@@ -1,0 +1,537 @@
+{
+  "id": "br_depths_layer_001_preview",
+  "status": "illustrative modular art blockout, not engine collision or final level",
+  "tileSize": 32,
+  "sizeTiles": [
+    42,
+    28
+  ],
+  "worldPixels": [
+    1344,
+    896
+  ],
+  "floorLegend": {
+    ".": "void",
+    "a": "packed_earth",
+    "b": "chipped_flagstone",
+    "c": "cave_stone",
+    "d": "moss_paving",
+    "e": "charcoal_brick",
+    "f": "excavation_rubble",
+    "g": "damp_slate",
+    "h": "shallow_water",
+    "i": "sandy_gravel",
+    "j": "bone_soil",
+    "k": "root_mat",
+    "l": "wall_masonry",
+    "m": "bridge_deck_over_water"
+  },
+  "grid": [
+    "..........................................",
+    "..........................................",
+    "..........................................",
+    "...dddddddddd...aaaaaaaaaa....ggggggggg...",
+    "...dddddddddd...aaaaaaaaaa....gghhhgggg...",
+    "...dddddddddbbbbbaaaaaaaaa....gghhhgggg...",
+    "...dddddddddbbbbbaaaaaaaaa....gghhhgggg...",
+    "...dddddddddbbbbbaaaaaaaabbbbbbgmmmgggg...",
+    "...dddddddddd...aaaaaaaaabbbbbbgmmmgggg...",
+    "...dddddddddd...aaaaaaaaabbbbbbghhhgggg...",
+    "...ddddbbbddd...aaaabbbaaa....gghhhgggg...",
+    ".......bbb..........bbb.......gghhhgggg...",
+    ".......bbb..........bbb.......gggbbbggg...",
+    ".......bbb..........bbb..........bbb......",
+    ".......bbb......bbbbbbbbbb.......bbb......",
+    "...kkkkbbbkkk...bbbbbbbbbb.......bbb......",
+    "...kkkkkkkkkk...bbbbbbbbbb.......bbb......",
+    "...kkkkkkkkkk...bbbbbbbbbb.......bbb......",
+    "...kkkkkkkkkbbbbbbbbbbbbbb.......bbb......",
+    "...kkkkkkkkkbbbbbbbbbbbbbb....dddbbbddd...",
+    "...kkkkkkkkkbbbbbbbbbbbbbbbbbbbdddddddd...",
+    "...kkkkkkkkkk...bbbbbbbbbbbbbbbdddddddd...",
+    "...kkkkkkkkkk...bbbbbbbbbbbbbbbdddddddd...",
+    "...kkkkkkkkkk...bbbbbbbbbb....ddddddddd...",
+    "....................bbb.......ddddddddd...",
+    "....................bbb...................",
+    "..........................................",
+    ".........................................."
+  ],
+  "rooms": [
+    {
+      "id": "threshold",
+      "rect": [
+        3,
+        3,
+        10,
+        8
+      ],
+      "material": "moss_paving",
+      "role": "entrance"
+    },
+    {
+      "id": "excavation",
+      "rect": [
+        16,
+        3,
+        10,
+        8
+      ],
+      "material": "packed_earth",
+      "role": "resource_branch"
+    },
+    {
+      "id": "flooded_alcove",
+      "rect": [
+        30,
+        3,
+        9,
+        10
+      ],
+      "material": "damp_slate",
+      "role": "optional_branch"
+    },
+    {
+      "id": "root_hollow",
+      "rect": [
+        3,
+        15,
+        10,
+        9
+      ],
+      "material": "root_mat",
+      "role": "exploration"
+    },
+    {
+      "id": "central_chamber",
+      "rect": [
+        16,
+        14,
+        10,
+        10
+      ],
+      "material": "chipped_flagstone",
+      "role": "encounter"
+    },
+    {
+      "id": "rest_alcove",
+      "rect": [
+        30,
+        19,
+        9,
+        6
+      ],
+      "material": "moss_paving",
+      "role": "safe_visual_rest"
+    }
+  ],
+  "corridors": [
+    [
+      12,
+      5,
+      5,
+      3
+    ],
+    [
+      25,
+      7,
+      6,
+      3
+    ],
+    [
+      7,
+      10,
+      3,
+      6
+    ],
+    [
+      20,
+      10,
+      3,
+      5
+    ],
+    [
+      12,
+      18,
+      5,
+      3
+    ],
+    [
+      25,
+      20,
+      6,
+      3
+    ],
+    [
+      33,
+      12,
+      3,
+      8
+    ],
+    [
+      20,
+      23,
+      3,
+      3
+    ]
+  ],
+  "placements": [
+    {
+      "id": "br_depths_mine_support_arch",
+      "asset": "mine_support_arch",
+      "anchorTile": [
+        20,
+        3
+      ],
+      "anchorWorld": [
+        656,
+        120
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_iron_railing",
+      "asset": "iron_railing",
+      "anchorTile": [
+        36,
+        4
+      ],
+      "anchorWorld": [
+        1168,
+        152
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_pickaxe_rope",
+      "asset": "pickaxe_rope",
+      "anchorTile": [
+        17,
+        4
+      ],
+      "anchorWorld": [
+        560,
+        152
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_copper_node_visual",
+      "asset": "copper_node_visual",
+      "anchorTile": [
+        24,
+        5
+      ],
+      "anchorWorld": [
+        784,
+        184
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_stairs_up",
+      "asset": "stairs_up",
+      "anchorTile": [
+        8,
+        6
+      ],
+      "anchorWorld": [
+        272,
+        216
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_minecart",
+      "asset": "minecart",
+      "anchorTile": [
+        18,
+        7
+      ],
+      "anchorWorld": [
+        592,
+        248
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_crate_stack",
+      "asset": "crate_stack",
+      "anchorTile": [
+        25,
+        8
+      ],
+      "anchorWorld": [
+        816,
+        280
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_timber_bridge",
+      "asset": "timber_bridge",
+      "anchorTile": [
+        33,
+        8
+      ],
+      "anchorWorld": [
+        1072,
+        280
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_wet_stalagmites",
+      "asset": "wet_stalagmites",
+      "anchorTile": [
+        37,
+        9
+      ],
+      "anchorWorld": [
+        1200,
+        312
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_hanging_roots",
+      "asset": "hanging_roots",
+      "anchorTile": [
+        8,
+        15
+      ],
+      "anchorWorld": [
+        272,
+        504
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_moss_fern",
+      "asset": "moss_fern",
+      "anchorTile": [
+        11,
+        16
+      ],
+      "anchorWorld": [
+        368,
+        536
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_stone_pillar",
+      "asset": "stone_pillar",
+      "anchorTile": [
+        17,
+        16
+      ],
+      "anchorWorld": [
+        560,
+        536
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_stone_pillar",
+      "asset": "stone_pillar",
+      "anchorTile": [
+        25,
+        16
+      ],
+      "anchorWorld": [
+        816,
+        536
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_root_cluster",
+      "asset": "root_cluster",
+      "anchorTile": [
+        5,
+        17
+      ],
+      "anchorWorld": [
+        176,
+        568
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_webbed_rocks",
+      "asset": "webbed_rocks",
+      "anchorTile": [
+        5,
+        20
+      ],
+      "anchorWorld": [
+        176,
+        664
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_mushroom_cluster",
+      "asset": "mushroom_cluster",
+      "anchorTile": [
+        5,
+        22
+      ],
+      "anchorWorld": [
+        176,
+        728
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_masonry_rubble",
+      "asset": "masonry_rubble",
+      "anchorTile": [
+        18,
+        22
+      ],
+      "anchorWorld": [
+        592,
+        728
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_small_shrine",
+      "asset": "small_shrine",
+      "anchorTile": [
+        34,
+        22
+      ],
+      "anchorWorld": [
+        1104,
+        728
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_bone_pile",
+      "asset": "bone_pile",
+      "anchorTile": [
+        24,
+        22
+      ],
+      "anchorWorld": [
+        784,
+        728
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_fallen_root_beam",
+      "asset": "fallen_root_beam",
+      "anchorTile": [
+        11,
+        23
+      ],
+      "anchorWorld": [
+        368,
+        760
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_treasure_alcove",
+      "asset": "treasure_alcove",
+      "anchorTile": [
+        37,
+        24
+      ],
+      "anchorWorld": [
+        1200,
+        792
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_broken_urns",
+      "asset": "broken_urns",
+      "anchorTile": [
+        31,
+        24
+      ],
+      "anchorWorld": [
+        1008,
+        792
+      ],
+      "collision": "proposed only; validate in engine"
+    },
+    {
+      "id": "br_depths_stairs_down",
+      "asset": "stairs_down",
+      "anchorTile": [
+        21,
+        25
+      ],
+      "anchorWorld": [
+        688,
+        824
+      ],
+      "collision": "proposed only; validate in engine"
+    }
+  ],
+  "effects": [
+    {
+      "clip": "torch_flame",
+      "mount": "stone_pillar",
+      "anchorTile": [
+        17,
+        16
+      ],
+      "anchorWorld": [
+        560,
+        480
+      ]
+    },
+    {
+      "clip": "torch_flame",
+      "mount": "stone_pillar",
+      "anchorTile": [
+        25,
+        16
+      ],
+      "anchorWorld": [
+        816,
+        480
+      ]
+    },
+    {
+      "clip": "water_ripple",
+      "anchorTile": [
+        33,
+        5
+      ]
+    },
+    {
+      "clip": "water_ripple",
+      "anchorTile": [
+        33,
+        11
+      ]
+    },
+    {
+      "clip": "dust_motes",
+      "anchorTile": [
+        24,
+        4
+      ]
+    }
+  ],
+  "entranceTile": [
+    8,
+    8
+  ],
+  "descendTile": [
+    21,
+    24
+  ],
+  "doorways": "corridors join rooms, three tiles across; furniture footprint to review separately",
+  "bridgeNote": "m cells represent the proposed traversable deck over painted water; collision remains engine-owned",
+  "connected": "walkable tile flood fill validated",
+  "checkpointNote": "Layer 1 safe alcove is rest decoration, not permanent boss checkpoint. Checkpoint dais art reserved for layers 5 and 10."
+}

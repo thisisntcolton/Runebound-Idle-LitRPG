@@ -47,6 +47,7 @@ Created 2026-12-24 against verified repository main `4c42e59f3c2c97dffc8be2adc38
 | BR-ART-025A | Gruk — bow, clean foraging, seated/sleeping breathing | Generated; 4 atlases, 48 poses — [review](BR-ART-025A-gruk-bow-polish/README.md) |
 | BR-ART-026 | Frontier boss combat — attack, hurt and defeat in four directions | Generated; 12 atlases, 192 authored poses — [review](BR-ART-026-frontier-boss-combat/README.md) |
 | BR-WORLD-001 | The Connected Frontier — 10 regions, 40 creatures, roads and Riverhaven | Generated first-pass animation and environment kits; connected-world design; gameplay integration/QA pending — [review](BR-WORLD-001-expansion/README.md) |
+| BR-DEPTHS-ART-001 | The Rootbound Warrens — Depths chapter 1 environment | Generated and asset-validated; engine integration pending — [review](BR-DEPTHS-ART-001-rootbound-warrens/README.md) |
 
 A pack may be split into independently reviewable sub-batches; confirm its roster and technical requirements against the integration branch immediately before producing the art. Numbers are stable tracking IDs, not a promised chronological release schedule. Existing art that passes review is retained, not duplicated for the sake of counts.
 

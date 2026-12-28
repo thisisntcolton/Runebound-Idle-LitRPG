@@ -1,0 +1,116 @@
+{
+  "chapter": "The Rootbound Warrens",
+  "status": "Art direction; not actual floors or game progression",
+  "layers": [
+    {
+      "layer": 1,
+      "name": "The Threshold",
+      "material": "moss_paving",
+      "accent": "chipped_flagstone",
+      "landmark": "stairs_up",
+      "prop": "moss_fern",
+      "layoutMotif": "Broad entrance, connected chambers",
+      "checkpointCandidate": false,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    },
+    {
+      "layer": 2,
+      "name": "Tangled Passage",
+      "material": "root_mat",
+      "accent": "packed_earth",
+      "landmark": "root_cluster",
+      "prop": "hanging_roots",
+      "layoutMotif": "Root-lined branching corridors",
+      "checkpointCandidate": false,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    },
+    {
+      "layer": 3,
+      "name": "Webbed Hollow",
+      "material": "cave_stone",
+      "accent": "root_mat",
+      "landmark": "webbed_rocks",
+      "prop": "spider_eggs",
+      "layoutMotif": "Silk-lined side chambers",
+      "checkpointCandidate": false,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    },
+    {
+      "layer": 4,
+      "name": "Abandoned Excavation",
+      "material": "packed_earth",
+      "accent": "excavation_rubble",
+      "landmark": "mine_support_arch",
+      "prop": "minecart",
+      "layoutMotif": "Timber supports, resource pockets",
+      "checkpointCandidate": false,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    },
+    {
+      "layer": 5,
+      "name": "Brokentooth Den",
+      "material": "sandy_gravel",
+      "accent": "bone_soil",
+      "landmark": "checkpoint_dais",
+      "prop": "goblin_equipment_debris",
+      "layoutMotif": "Wider arena; proposed mini-boss checkpoint",
+      "checkpointCandidate": true,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    },
+    {
+      "layer": 6,
+      "name": "Flooded Passage",
+      "material": "damp_slate",
+      "accent": "shallow_water",
+      "landmark": "timber_bridge",
+      "prop": "wet_stalagmites",
+      "layoutMotif": "Water channel and connected dry banks",
+      "checkpointCandidate": false,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    },
+    {
+      "layer": 7,
+      "name": "Bone Chambers",
+      "material": "bone_soil",
+      "accent": "sandy_gravel",
+      "landmark": "bone_pile",
+      "prop": "broken_urns",
+      "layoutMotif": "Small ossuary alcoves",
+      "checkpointCandidate": false,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    },
+    {
+      "layer": 8,
+      "name": "Forgotten Watch",
+      "material": "charcoal_brick",
+      "accent": "chipped_flagstone",
+      "landmark": "arch_doorway",
+      "prop": "iron_railing",
+      "layoutMotif": "Ruined sentry posts",
+      "checkpointCandidate": false,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    },
+    {
+      "layer": 9,
+      "name": "Sealed Gate",
+      "material": "charcoal_brick",
+      "accent": "cave_stone",
+      "landmark": "stone_lintel",
+      "prop": "stone_buttress",
+      "layoutMotif": "Processional approach; future gate states",
+      "checkpointCandidate": false,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    },
+    {
+      "layer": 10,
+      "name": "Heart of the Warrens",
+      "material": "root_mat",
+      "accent": "moss_paving",
+      "landmark": "checkpoint_dais",
+      "prop": "root_cluster",
+      "layoutMotif": "Large arena; proposed major-boss checkpoint",
+      "checkpointCandidate": true,
+      "encounterStatus": "proposed, gameplay not defined by art"
+    }
+  ]
+}
