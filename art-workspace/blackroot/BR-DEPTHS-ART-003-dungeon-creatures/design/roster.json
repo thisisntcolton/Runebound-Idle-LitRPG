@@ -1,0 +1,16 @@
+{
+  "packId": "BR-DEPTHS-ART-003",
+  "chapter": "The Rootbound Warrens",
+  "status": "proposed original art roster; no registered game content, stats or encounters",
+  "creatures": [
+    {"id":"warren-rat","name":"Warren Rat","layers":[1,2,4],"role":"skirmisher","cell":32,"idleMaxWidth":25,"idleMaxHeight":24,"walkFps":10,"visualAttack":"scurry and fang lunge","material":"moss_paving"},
+    {"id":"thornroot-crawler","name":"Thornroot Crawler","layers":[2,3,9],"role":"grunt","cell":64,"idleMaxWidth":44,"idleMaxHeight":38,"walkFps":7,"visualAttack":"root-limb thrust","material":"root_mat"},
+    {"id":"warren-weaver","name":"Warren Weaver","layers":[3,4],"role":"skirmisher","cell":64,"idleMaxWidth":40,"idleMaxHeight":32,"walkFps":9,"visualAttack":"fang and front-leg strike","material":"cave_stone"},
+    {"id":"copper-shell-beetle","name":"Copper Shell Beetle","layers":[4,5,9],"role":"guardian","cell":64,"idleMaxWidth":44,"idleMaxHeight":40,"walkFps":7,"visualAttack":"mandible thrust","material":"excavation_rubble"},
+    {"id":"brokentooth-archer","name":"Brokentooth Archer","layers":[4,5,8],"role":"archer","cell":64,"idleMaxWidth":36,"idleMaxHeight":38,"walkFps":9,"visualAttack":"bow draw and release","material":"sandy_gravel"},
+    {"id":"floodscale-salamander","name":"Floodscale Salamander","layers":[6],"role":"grunt","cell":64,"idleMaxWidth":47,"idleMaxHeight":38,"walkFps":8,"visualAttack":"jaw lunge","material":"damp_slate"},
+    {"id":"bonebound-warrior","name":"Bonebound Warrior","layers":[7,8,9],"role":"grunt","cell":64,"idleMaxWidth":40,"idleMaxHeight":43,"walkFps":9,"visualAttack":"short sword and shield strike","material":"bone_soil"},
+    {"id":"watchbound-guardian","name":"Watchbound Guardian","layers":[8,9],"role":"brute","cell":64,"idleMaxWidth":52,"idleMaxHeight":50,"walkFps":6,"visualAttack":"heavy stone fist strike","material":"charcoal_brick"}
+  ],
+  "bossBoundary": "Layer 5 and 10 boss art is BR-DEPTHS-ART-004; ordinary creature or add placements on boss layers are only candidates. No spawn, support AI, attack patterns or stats are defined here."
+}

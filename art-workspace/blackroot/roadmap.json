@@ -457,6 +457,21 @@
       "artDeliverables": 8,
       "notes": "Eight runtime atlases + original source masters; 28 object families × 4 state frames, two four-frame FX clips, eight world pickups; 128 verified atlas cells, eight motion previews, art context gallery and integration contract. Front-facing gates and east dart cue only; runtime/interaction/save/animation QA pending.",
       "packPath": "BR-DEPTHS-ART-002-dungeon-interactables"
+    },
+    {
+      "id": "BR-DEPTHS-ART-003",
+      "title": "Rootbound Warrens — eight proposed dungeon creatures and directional combat animation",
+      "priority": "P0",
+      "phase": "depths-expansion",
+      "status": "generated",
+      "dependencies": [
+        "BR-DEPTHS-ART-001",
+        "BR-DEPTHS-ART-002"
+      ],
+      "branchGate": "Separate owner-approved Blackroot Depths implementation; no gameplay, balance or live changes",
+      "artDeliverables": 48,
+      "notes": "8 original ordinary creature candidates, S/W/E/N × idle/walk/attack/hurt/death. 18 source masters, 404 source pose cells, 386 selected distinct normalized poses, 576 full atlas slots, 40 pixel-identical split banks, 160 cardinal action groups, 8 motion previews. Asset QA passed; no gameplay registration or in-game QA. Layer 5/10 bosses separate.",
+      "packPath": "BR-DEPTHS-ART-003-dungeon-creatures"
     }
   ]
 }

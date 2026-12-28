@@ -1,0 +1,304 @@
+{
+  "status": "PASS",
+  "verifiedFiles": 84,
+  "creatures": 8,
+  "sourceMasters": 18,
+  "authoredSourcePoseCells": 404,
+  "selectedSourcePoses": 386,
+  "combinedAtlasCells": 576,
+  "splitActionCells": 576,
+  "splitPixelEquivalence": true,
+  "binaryAlphaPixels": 4276224,
+  "directionalClips": 160,
+  "mirroredDirections": 0,
+  "gifPreviews": 8,
+  "sourceGridCutsWithOpaqueCores": [],
+  "uniqueFrameReview": [
+    {
+      "id": "warren-rat",
+      "selectedSourcePoses": 48,
+      "distinctRuntimeHashes": 48,
+      "directions": {
+        "south": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "west": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "east": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "north": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        }
+      }
+    },
+    {
+      "id": "thornroot-crawler",
+      "selectedSourcePoses": 48,
+      "distinctRuntimeHashes": 48,
+      "directions": {
+        "south": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "west": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "east": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "north": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        }
+      }
+    },
+    {
+      "id": "warren-weaver",
+      "selectedSourcePoses": 48,
+      "distinctRuntimeHashes": 48,
+      "directions": {
+        "south": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "west": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "east": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "north": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        }
+      }
+    },
+    {
+      "id": "copper-shell-beetle",
+      "selectedSourcePoses": 48,
+      "distinctRuntimeHashes": 48,
+      "directions": {
+        "south": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "west": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "east": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "north": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        }
+      }
+    },
+    {
+      "id": "brokentooth-archer",
+      "selectedSourcePoses": 50,
+      "distinctRuntimeHashes": 50,
+      "directions": {
+        "south": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 4,
+          "hurt": 2,
+          "death": 3
+        },
+        "west": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "east": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "north": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 4,
+          "hurt": 2,
+          "death": 3
+        }
+      }
+    },
+    {
+      "id": "floodscale-salamander",
+      "selectedSourcePoses": 48,
+      "distinctRuntimeHashes": 48,
+      "directions": {
+        "south": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "west": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "east": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "north": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        }
+      }
+    },
+    {
+      "id": "bonebound-warrior",
+      "selectedSourcePoses": 48,
+      "distinctRuntimeHashes": 48,
+      "directions": {
+        "south": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "west": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "east": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "north": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        }
+      }
+    },
+    {
+      "id": "watchbound-guardian",
+      "selectedSourcePoses": 48,
+      "distinctRuntimeHashes": 48,
+      "directions": {
+        "south": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "west": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "east": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        },
+        "north": {
+          "idle": 2,
+          "walk": 4,
+          "attack": 3,
+          "hurt": 2,
+          "death": 3
+        }
+      }
+    }
+  ],
+  "engineIntegration": false,
+  "limitations": [
+    "First-pass authored keyframe animation with repeated/held slots; no motion interpolation or in-engine timing validation.",
+    "Four cardinal views; no diagonal transitions, separate support/guard/cast clips or projectile art.",
+    "No live creature stats, spawn registration, collision or save changes."
+  ]
+}

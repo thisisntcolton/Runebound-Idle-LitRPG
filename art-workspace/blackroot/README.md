@@ -49,6 +49,7 @@ Created 2026-12-24 against verified repository main `4c42e59f3c2c97dffc8be2adc38
 | BR-WORLD-001 | The Connected Frontier — 10 regions, 40 creatures, roads and Riverhaven | Generated first-pass animation and environment kits; connected-world design; gameplay integration/QA pending — [review](BR-WORLD-001-expansion/README.md) |
 | BR-DEPTHS-ART-001 | The Rootbound Warrens — Depths chapter 1 environment | Generated and asset-validated; engine integration pending — [review](BR-DEPTHS-ART-001-rootbound-warrens/README.md) |
 | BR-DEPTHS-ART-002 | Rootbound Warrens — animated interactables, traps, gates and treasure | Generated and asset-validated; engine integration pending — [review](BR-DEPTHS-ART-002-dungeon-interactables/README.md) |
+| BR-DEPTHS-ART-003 | Rootbound Warrens — eight proposed dungeon creatures and directional combat | Generated and asset-validated; engine integration pending — [review](BR-DEPTHS-ART-003-dungeon-creatures/README.md) |
 
 A pack may be split into independently reviewable sub-batches; confirm its roster and technical requirements against the integration branch immediately before producing the art. Numbers are stable tracking IDs, not a promised chronological release schedule. Existing art that passes review is retained, not duplicated for the sake of counts.
 
