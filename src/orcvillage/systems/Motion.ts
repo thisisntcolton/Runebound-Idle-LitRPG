@@ -201,9 +201,11 @@ export class MotionState {
  }
 
  /** Starts a one-shot. Returns false when no art exists or a more important action is playing. */
- act(state:string,duration?:number){
-  const clip=this.clips.get(state);
-  if(!clip)return false;
+ act(state:string,duration?:number,weights?:readonly number[]){
+  const drawn=this.clips.get(state);
+  if(!drawn)return false;
+  // Combat knows when its blow lands; the drawn frames follow that timing.
+  const clip=weights?.length===drawn.columns?{...drawn,weights}:drawn;
   const priority=clip.priority??50;
   if(this.action&&this.action.priority>priority&&!this.spent)return false;
   this.settling=0;

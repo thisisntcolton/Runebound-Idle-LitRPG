@@ -60,6 +60,9 @@ export class AnimatedActor {
   const clip=this.motion.clips.resolve(state)?.clip;
   this.motion.locomote(state,clip?strideRate(clip,this.definition.gait,speed):1);
  }
+ private frozen=0;
+ /** Holds the current picture for a moment, for the weight of a blow. */
+ freeze(ms:number){this.frozen=Math.max(this.frozen,ms);}
  /** Closes the last few pixels between a tool and its target. The drawing leans; the actor stays put. */
  leanTo(x:number,y:number){
   const reach=this.motion.view()?.clip.reach,distance=Math.hypot(x,y);
@@ -95,6 +98,7 @@ export class AnimatedActor {
  private tick(delta:number){
   if(this.shadow.visible!==this.sprite.visible)this.shadow.setVisible(this.sprite.visible);
   if(!this.sprite.visible)return;
+  if(this.frozen>0){this.frozen-=delta;this.draw();return;}
   const step=Math.min(delta,100);
   this.age+=step;
   const {cues,finished}=this.motion.update(step);
