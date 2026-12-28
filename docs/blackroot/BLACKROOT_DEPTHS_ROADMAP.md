@@ -15,7 +15,9 @@
 | Need | Status |
 | --- | --- |
 | Combat separate from any region | `CombatDirector` asks its host about targets, walls and rewards |
-| Several enemies at once | Supported for attacks, sweeps, projectiles and targeting |
+| Several enemies at once | One shared enemy record, six roles, groups that take turns; measured to 20 |
+| Room progress | An encounter reports activated, reinforced, reset and completed once each; `once` groups never return |
+| Difficulty | Six profiles from Trivial to Boss, changing cooperation only |
 | New enemies and patterns | Data only |
 | Elites and mini-bosses | Variants, poise and patterns exist |
 | Pressure on supplies | Stamina, condition and ammunition exist |
@@ -23,7 +25,7 @@
 
 ## What must be built
 
-1. **More than one main enemy.** The scene still has one main enemy plus helpers and raiders, each stored differently. Depths rooms need one shared enemy record. Do this first.
+1. ~~More than one main enemy.~~ Done in BR-COMBAT-002B. See [ENCOUNTER_SYSTEM_ARCHITECTURE.md](ENCOUNTER_SYSTEM_ARCHITECTURE.md).
 2. **Layer generation.** Seeded by layer number, so a layer is the same after a reload.
 3. **Travel.** Regions are fixed numbers 0 to 10, and the save checks that range. Depths need their own location type rather than region 11 onwards.
 4. **Save fields.** Deepest layer, checkpoints, current expedition. All optional so old saves load.
@@ -33,7 +35,7 @@
 ## Order
 
 1. **BR-COMBAT-003**, Combat Specialization and Equipment Progression: Double Slash, Rend and similar, mastery and trainer unlocks, armor condition, crossbow, balance from real play.
-2. **BR-DEPTHS-001**, layers 1 to 10: shared enemy records, generated layers, one mini-boss, one major boss, two checkpoints, expedition loop.
+2. **BR-DEPTHS-001**, layers 1 to 10: generated layers, one mini-boss, one major boss, two checkpoints, expedition loop.
 3. Layers 11 to 50, then deeper.
 
 ## Decisions needed from the owner
