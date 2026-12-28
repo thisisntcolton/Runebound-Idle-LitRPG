@@ -14,7 +14,7 @@ const cases = [
 const keys = ['VERCEL', 'VERCEL_ENV', 'VERCEL_GIT_COMMIT_REF'];
 
 for (const [name, env, enabled] of cases) {
-  test(`God's Pit release gate: ${name}`, async () => {
+  test(`Hub release gate: ${name}`, async () => {
     const previous = Object.fromEntries(keys.map(key => [key, process.env[key]]));
     try {
       for (const key of keys) {
@@ -23,9 +23,12 @@ for (const [name, env, enabled] of cases) {
       }
       const { default: config } = await import(`../vite.config.js?release=${encodeURIComponent(name)}`);
       assert.equal(config.define.__GODS_PIT_PREVIEW__, JSON.stringify(enabled));
+      assert.equal(config.define.__PREVIEW_GAMES__, JSON.stringify(enabled));
       const inputs = config.build.rollupOptions.input;
-      assert.equal(Object.hasOwn(inputs, 'godspit'), enabled);
-      for (const game of ['hub', 'orcvillage', 'ale', 'runebound', 'lifesim', 'adventurersguild']) {
+      for (const game of ['godspit', 'lifesim', 'adventurersguild']) {
+        assert.equal(Object.hasOwn(inputs, game), enabled, `Shelved game entry: ${game}`);
+      }
+      for (const game of ['hub', 'orcvillage', 'ale', 'runebound']) {
         assert.ok(inputs[game], `Existing entry retained: ${game}`);
       }
     } finally {
