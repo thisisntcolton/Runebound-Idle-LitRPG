@@ -16,6 +16,12 @@ export async function verifyVillage({cdp,evaluate,waitFor,walk,space,escape,clic
   let page=0;
   const reload=async (save, mobile=false)=>{
     const token=++page;
+    // The dev server adds a reward dialog to every new skill level. It would take the keys meant for the world.
+    const events=save?.wild?.narrativeEvents;
+    if(events){
+      events.pending=events.pending.filter(id=>id!=='dev.reward-fixture');
+      events.lastShown={...events.lastShown,'dev.reward-fixture':Date.now()+600000};
+    }
     const script=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:
       `${save?`localStorage.setItem(${JSON.stringify(saveKey)},${JSON.stringify(JSON.stringify(save))});`:''}window.villageFixturePage=${token};`});
     await cdp('Page.reload');

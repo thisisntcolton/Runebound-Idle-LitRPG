@@ -4,6 +4,8 @@ import {animate,animatedActor,motionReady,type AnimatedActor} from '../assets/An
 import {CreatureAnimation} from './CreatureAnimation';
 
 type Point={x:number;y:number};
+/** How long a drawn body lies before it fades. */
+const restTime=1500,fadeTime=450;
 /** What encounters tell an actor. Combat timing and positions stay with the scene. */
 export type CreaturePose=Pick<CreatureAnimation,'move'|'idle'|'relocate'|'attack'|'contact'|'cancelAttack'|'hit'|'die'|'tick'>;
 
@@ -53,7 +55,9 @@ export class LivingCreature implements CreaturePose {
   if(y*travel.y<0)travel.y=0;
   travel.x+=x;travel.y+=y;
   // Turn after a few pixels of steady travel so path corrections do not flick the sprite.
-  if(!this.striking&&Math.hypot(travel.x,travel.y)>=3){this.body.motion.face(travel.x,travel.y);travel.x=0;travel.y=0;}
+  // A blow or flinch keeps its direction, then gives way to the walk instead of sliding along.
+  this.body.motion.interrupt();
+  if(!this.striking&&!this.body.motion.acting&&Math.hypot(travel.x,travel.y)>=3){this.body.motion.face(travel.x,travel.y);travel.x=0;travel.y=0;}
   actor.setPosition(point.x,point.y).setDepth(point.y);
   this.lastMove=this.now;
   this.body.move(Math.hypot(x,y)*1000/Math.max(1,Math.min(delta,50)),pose);
@@ -70,13 +74,14 @@ export class LivingCreature implements CreaturePose {
   this.body.motion.face(this.aim.x,this.aim.y);
   this.body.move(0);
   this.striking=true;this.nextGlance=this.now+6000;
-  if(!this.body.motion.act('attack',windup>0?windup*1.35:undefined))this.body.react('windup',this.aim.x,this.aim.y,windup,true);
+  if(!this.body.motion.act('attack',windup>0?windup:undefined))this.body.react('windup',this.aim.x,this.aim.y,windup,true);
  }
  contact(){
   if(!this.striking)return;
   this.striking=false;
   if(!this.body.motion.act('contact'))this.body.motion.step();
-  this.body.react('lunge',this.aim.x,this.aim.y);
+  // Art with its own windup carries the lunge as well.
+  if(!this.drawn('attack'))this.body.react('lunge',this.aim.x,this.aim.y);
  }
  cancelAttack(){this.striking=false;this.body.release('windup');this.body.motion.cancel('attack');}
 
@@ -86,8 +91,8 @@ export class LivingCreature implements CreaturePose {
   if(now>=this.nextFlash){
    this.actor.setTint(0xf4b8a7);this.flashUntil=now+80;this.nextFlash=now+180;
    if(!this.striking){
-    this.body.react('recoil',this.body.motion.side==='west'?-1:1,0);
-    this.body.motion.act('hurt');
+    if(!this.drawn('hurt'))this.body.react('recoil',this.body.motion.side==='west'?-1:1,0);
+    if(this.body.motion.acting!=='hurt')this.body.motion.act('hurt');
    }
   }
  }
@@ -96,14 +101,20 @@ export class LivingCreature implements CreaturePose {
   this.dying=true;this.striking=false;
   this.clearFlash();
   this.actor.disableInteractive();
-  const drawn=this.body.motion.act('death',620);
-  if(drawn)this.body.onFinish=state=>{if(state==='death')this.actor.destroy();};
+  const fall=this.body.motion.clips.get('death');
+  if(fall?.hold&&this.body.motion.act('death')){
+   // The body stays down for a moment. It is already out of the encounter and leaves with the region.
+   this.actor.scene.time.delayedCall(fall.columns*1000/fall.fps+restTime,()=>{if(this.actor.active)this.actor.scene.tweens.add({
+    targets:this.actor,alpha:0,duration:fadeTime,onComplete:()=>this.actor.destroy()});});
+  }else if(this.body.motion.act('death',620))this.body.onFinish=state=>{if(state==='death')this.actor.destroy();};
   else{
    this.body.move(0);
    this.body.react('collapse',this.body.motion.side==='west'?-1:1,0,undefined,true);
    this.actor.scene.time.delayedCall(430,()=>{if(this.actor.active)this.actor.destroy();});
   }
  }
+ /** True when a state has a full sequence of its own and needs no stand-in body movement. */
+ private drawn(state:string){return (this.body.motion.clips.get(state)?.columns??0)>1;}
  private clearFlash(){
   if(!this.flashUntil)return;
   this.actor.setTint(...this.tint);this.flashUntil=0;

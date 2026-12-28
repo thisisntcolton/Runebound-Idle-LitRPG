@@ -10,11 +10,12 @@ import {inflateSync} from 'node:zlib';
 const [source,flag]=process.argv.slice(2);
 if(!source)throw new Error('Usage: node tools/blackroot-import-motion.mjs <art-workspace/blackroot> [--check]');
 const root='public/assets/blackroot/living',output='src/orcvillage/data-living-motion.ts';
-const artCommit='fe3e0e8f924c887f47d7b62d5db4d126eabbbc05';
+const artCommit='f52f1d01dd46768c31c62b1e1df69017e7cb45ed';
 const packs={
  'BR-ART-001-gruk':'gruk','BR-ART-002-gruk-work':'gruk','BR-ART-003-gruk-combat':'gruk',
+ 'BR-ART-025-gruk-actions':'gruk',
  'BR-ART-004-villagers':'residents','BR-ART-005-creatures':'creatures','BR-ART-006-bosses':'bosses',
- 'BR-ART-018-townsfolk':'townsfolk',
+ 'BR-ART-018-townsfolk':'townsfolk','BR-ART-026-frontier-boss-combat':'bosses',
 };
 // The packs name non-walking gaits "locomotion"; the game asks for one movement state.
 const stateName=action=>action==='locomotion'?'walk':action;
@@ -36,6 +37,20 @@ function alphaOf(image){
  }
  return (x,y)=>rows[y*span+x*4+3];
 }
+/** Later packs list a rectangle per frame; earlier ones list native bounds. */
+function boundsOf(clip,label){
+ for(const [row,{direction,frames}] of (clip.orientationRows??[]).entries())for(const [column,frame] of frames.entries())
+  if(direction!==clip.directions[row]||[frame.x,frame.y,frame.width,frame.height].join()!==[column*clip.frameWidth,row*clip.frameHeight,clip.frameWidth,clip.frameHeight].join())
+   throw new Error(label+': '+direction+' frame '+column+' is off the grid');
+ if(!clip.frames)return clip.nativeBounds;
+ return clip.frames.map((frame,index)=>{
+  const column=index%clip.columns,row=Math.floor(index/clip.columns);
+  const expected=[column*clip.frameWidth,row*clip.frameHeight,clip.frameWidth,clip.frameHeight];
+  if(frame.rectangle.join()!==expected.join()||frame.direction!==clip.directions[row])throw new Error(label+': frame '+index+' is off the grid');
+  const [x,y,width,height]=frame.nativePlacement;
+  return {x,y,width,height};
+ });
+}
 const actors={};
 let sheets=0;
 
@@ -47,7 +62,8 @@ for(const [pack,group] of Object.entries(packs)){
   if(createHash('sha256').update(image).digest('hex')!==clip.sha256)throw new Error(label+': checksum mismatch');
   const width=clip.frameWidth*clip.columns,height=clip.frameHeight*clip.rows;
   if(image.readUInt32BE(16)!==width||image.readUInt32BE(20)!==height)throw new Error(label+': expected '+width+'x'+height);
-  if(clip.directions.length!==clip.rows||clip.nativeBounds.length!==clip.columns*clip.rows)throw new Error(label+': incomplete manifest');
+  const native=boundsOf(clip,label);
+  if(clip.directions.length!==clip.rows||native?.length!==clip.columns*clip.rows)throw new Error(label+': incomplete manifest');
   const target=join(root,group,name);
   if(flag==='--check'){
    if(!existsSync(target)||!readFileSync(target).equals(image))throw new Error(target+' is missing or changed');
@@ -67,15 +83,18 @@ for(const [pack,group] of Object.entries(packs)){
    const contact=Array.from({length:clip.columns},(_,column)=>planted(row,column));
    return contact.indexOf(Math.max(...contact));
   });
+  const durations=clip.frameDurationsMs;
+  if(durations&&durations.length!==clip.columns)throw new Error(label+': expected a duration for each frame');
   const side=Math.max(0,clip.directions.indexOf('west'));
-  const bounds=clip.nativeBounds.slice(side*clip.columns,(side+1)*clip.columns);
+  const bounds=native.slice(side*clip.columns,(side+1)*clip.columns);
   const id=clip.actor,state=stateName(clip.action);
   actors[id]??={};
   if(actors[id][state])throw new Error(label+': duplicate '+id+' '+state);
   actors[id][state]={
    file:group+'/'+name,frameWidth:clip.frameWidth,frameHeight:clip.frameHeight,columns:clip.columns,
-   rows:clip.directions,mirrored:clip.mirrored,pivot:clip.pivot,fps:clip.fps,loop:clip.loop,rest,
+   rows:clip.directions,mirrored:clip.mirrored,pivot:clip.pivot,fps:clip.fps??clip.columns*1000/durations.reduce((sum,time)=>sum+time,0),loop:clip.loop,rest,
    height:clip.pivot[1]+1-Math.min(...bounds.map(box=>box.y)),
+   ...durations&&{durations},...durations&&Number.isInteger(clip.visualContactFrame)&&{contact:clip.visualContactFrame},
   };
   sheets++;
  }
@@ -93,6 +112,10 @@ export interface LivingSheet {
  rest:readonly number[];
  /** Tallest side pose above the ground in cell pixels. */
  height:number;
+ /** Authored time for each frame in milliseconds. */
+ durations?:readonly number[];
+ /** Frame that shows the blow landing. */
+ contact?:number;
 }
 export const livingSheets:Readonly<Record<string,Readonly<Record<string,LivingSheet>>>>={
 ${lines}};

@@ -235,7 +235,7 @@ try {
   assert.equal(await evaluate("performance.getEntriesByType('resource').some(entry=>/\\/(rabbit|goblin-scout)-motion\\.png$/.test(entry.name))"),false);
   // Drawn movement sheets replaced the still-image survivor proxies.
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/')&&entry.name.endsWith('-motion.png')).length"),0);
-  assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/blackroot/living/')&&entry.name.endsWith('.png')&&entry.responseStatus===200).length"),81);
+  assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/blackroot/living/')&&entry.name.endsWith('.png')&&entry.responseStatus===200).length"),104);
   assert.equal(await evaluate("performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/beyond/survivors/prop-')).length"),8);
   await waitFor(`JSON.parse(localStorage.getItem('${saveKey}'))?.version===2`);
   assert.equal(await readSave('save=>save.inventory.wood'), 27);
@@ -728,6 +728,8 @@ try {
   await click('#orc-header .orc-settings summary');
   await evaluate('document.activeElement.blur()');
   await heardFinal('village');
+  // Effects wait for the frame after the first click unlocks sound. Without this, Space can arrive in the same frame.
+  await delay(250);
   await space();
   await prompt('LEAVE BUILDING');
   await heardFinal('door-open');

@@ -76,15 +76,15 @@ async function open({mobile=false,width=mobile?390:1366,height=mobile?844:768,bl
   press:key=>event('keyDown',key),release:key=>event('keyUp',key),
   async tap(key,time=50){await event('keyDown',key);await delay(time);await event('keyUp',key);},
   select:label=>evaluate(`[...document.querySelectorAll('.orc-management article button')].find(button=>button.textContent.trim()===${JSON.stringify(label)})?.click()`),
-  /** Samples one actor on every rendered frame. */
-  watch:(id,time)=>evaluate(`new Promise(done=>{const seen=[],end=performance.now()+${time};(function next(){
+  /** Samples one actor on every rendered frame, optionally ending when it leaves the world. */
+  watch:(id,time,untilGone=false)=>evaluate(`new Promise(done=>{const seen=[],end=performance.now()+${time};(function next(){
    const world=orcMotion(),actor=world.actors.find(entry=>entry.id===${JSON.stringify(id)});
    if(actor)seen.push({...actor,at:world.now});
-   if(performance.now()<end)requestAnimationFrame(next);else done(seen);})();})`),
+   if(performance.now()<end&&(actor||!${untilGone}))requestAnimationFrame(next);else done(seen);})();})`),
   async picture(name){
    if(!pictures)return;
    const {data}=await cdp('Page.captureScreenshot',{format:'png'});
-   await writeFile(join(pictures,name+'.png'),Buffer.from(data,'base64'));
+   await writeFile(join(pictures,(name.startsWith('phone')||!mobile?'':'phone-')+name+'.png'),Buffer.from(data,'base64'));
   },
   close:()=>send('Target.disposeBrowserContext',{browserContextId}),
  };
@@ -131,6 +131,7 @@ function noJumps(seen,speed,name){
  }
 }
 
+const gruk=test=>`(actor=>actor&&actor.${test})(orcMotion().actors.find(entry=>entry.id==='gruk'))`;
 const scenes={
  async 'gruk walks in four directions and settles'(page){
   await page.load(village({x:360,y:560,recruits:[]}));
@@ -165,13 +166,15 @@ const scenes={
   await page.until(`JSON.parse(localStorage.getItem('${saveKey}')).inventory.wood===3`,9000);
  },
  async 'fishing holds the rod until the line comes in'(page){
-  await page.load(village({region:5,x:205,y:220,fishingPole:true,recruits:[]}));
+  await page.load(village({region:5,x:205,y:220,fishingPole:true,recruits:[],wildsActive:{},respawns:{'wilds:5':Date.now()+600000}}));
   await page.until("document.querySelector('.orc-desktop-prompt')?.textContent.includes('FISH')");
   await page.tap(' ');
   await page.until("[...document.querySelectorAll('.orc-management article button')].some(button=>button.textContent.trim()==='Cast')");
   await page.select('Cast');
   await page.until("orcMotion().actors.find(actor=>actor.id==='gruk').state==='work-fishing'");
   await page.picture('fishing');
+  const waiting=await page.watch('gruk',400);
+  assert.ok(waiting.every(actor=>actor.texture==='living-gruk-fish'&&actor.cell[0]===96&&actor.facing==='west'&&actor.scaleX===.85));
   await page.tap('A',300);
   await page.until("orcMotion().actors.find(actor=>actor.id==='gruk').state==='idle'");
  },
@@ -180,9 +183,133 @@ const scenes={
   await page.evaluate("[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Rest'&&button.offsetParent)?.click()");
   await delay(400);
   await page.evaluate("[...document.querySelectorAll('.orc-management article button')].find(button=>/rest/i.test(button.closest('article').textContent)&&!button.disabled)?.click()");
-  await page.until("orcMotion().actors.find(actor=>actor.id==='gruk').scaleY<.65");
-  await page.tap('S',200);
-  await page.until("orcMotion().actors.find(actor=>actor.id==='gruk').scaleY===.85");
+  await page.until(gruk("state==='rest'&&actor.holding"));
+  const settled=(await page.actors()).find(actor=>actor.id==='gruk');
+  assert.equal(settled.scaleY,.85);assert.equal(settled.texture,'living-gruk-rest');assert.equal(settled.frame%4,3);
+  await page.picture('rest');
+  const rising=page.watch('gruk',900);
+  await page.tap(' ');
+  assert.deepEqual([...new Set((await rising).map(actor=>actor.state))],['rest','idle'],'he gets up before standing');
+  await page.evaluate("[...document.querySelectorAll('button')].find(button=>button.textContent.trim()==='Rest'&&button.offsetParent)?.click()");
+  await delay(400);
+  await page.evaluate("[...document.querySelectorAll('.orc-management article button')].find(button=>/rest/i.test(button.closest('article').textContent)&&!button.disabled)?.click()");
+  await page.until(gruk("state==='rest'"));
+  await page.tap('S',400);
+  await page.until(gruk("state==='idle'"));
+ },
+ async 'pickaxe, herbs, sickle and bucket use the new art and keep the rules'(page){
+  const jobs=[
+   ['pickaxe',{x:229,y:404},'west','MINE'],['pickaxe',{x:201,y:404},'east','MINE'],['pickaxe',{x:215,y:384},'south','MINE'],
+   ['gather',{x:319,y:336},'west','GATHER|FORAGE'],['harvest',{x:345,y:610},'west','HARVEST'],
+   ['bucket',{region:5,x:205,y:220,bucket:true,water:0,wildsActive:{},respawns:{'wilds:5':Date.now()+600000}},'west','WATER'],
+  ];
+  for(const [state,place,facing,label] of jobs){
+   await page.load(village({recruits:[],...place}));
+   await page.until(`/${label}/.test(document.querySelector('.orc-desktop-prompt')?.textContent)`);
+   const watching=page.watch('gruk',1500);
+   await delay(80);await page.tap(' ');
+   const seen=await watching,acting=seen.filter(actor=>actor.state===state);
+   assert.equal(new Set(acting.map(actor=>actor.frame)).size,4,state+' shows every pose');
+   assert.ok(acting.every(actor=>actor.texture==='living-gruk-'+state&&actor.facing===facing&&!actor.flip),state+' '+facing);
+   assert.ok(seen.every(actor=>actor.x===seen[0].x&&actor.y===seen[0].y&&actor.scaleX===.85&&actor.scaleY===.85),state+' keeps his place and size');
+   assert.ok(Math.max(...seen.map(actor=>Math.abs(actor.feet-actor.y)))<=16,state+' keeps his feet near the ground line');
+   assert.equal(seen.at(-1).state,'idle');steady(seen,state);
+  }
+  await page.until(`JSON.parse(localStorage.getItem('${saveKey}')).wild.water>0`);
+ },
+ async 'held mining runs swing into swing'(page){
+  const save=village({x:229,y:404,recruits:[]});
+  save.wild.progression.xp.Mining=5000;save.pickaxeLevel=2;
+  await page.load(save);
+  await page.until("document.querySelector('.orc-desktop-prompt')?.textContent.includes('MINE')");
+  await page.press(' ');await delay(150);
+  const seen=await page.watch('gruk',2200);
+  await page.release(' ');
+  const idle=seen.filter(actor=>actor.state!=='pickaxe').length;
+  assert.ok(idle<=seen.length*.12,idle+' of '+seen.length+' frames out of the swing');
+ },
+ async 'a load of wood is carried, set down to work and gone once stored'(page){
+  const save=village({x:360,y:560,recruits:[]});save.inventory.wood=12;
+  await page.load(save);
+  assert.equal((await page.actors()).find(actor=>actor.id==='gruk').state,'idle');
+  for(const [key,facing] of [['D','east'],['S','south'],['A','west'],['W','north']]){
+   const watching=page.watch('gruk',900);
+   await page.tap(key,450);
+   const seen=await watching,after=seen.slice(seen.findIndex(actor=>actor.state==='carry'));
+   assert.ok(after.length>20&&after.every(actor=>actor.texture==='living-gruk-carry'),'the logs stay in his arms');
+   assert.equal(seen.at(-1).state,'carry-rest');assert.equal(seen.at(-1).facing,facing);
+   steady(seen,'Carry');noJumps(seen,112,'Carry');
+  }
+  await page.picture('carry');
+  await page.load(village({x:360,y:560,recruits:[],...{}}));
+  const light=page.watch('gruk',700);await page.tap('D',400);
+  assert.ok(!states(await light).has('carry'));
+ },
+ async 'the hammer swings, hits land on Gruk and he recovers'(page){
+  const save=encounter(7,'goblin-scout',{recruits:[]});
+  save.wild.progression.owned=['war.quarry-maul'];save.wild.progression.equipped={weapon:'war.quarry-maul'};save.wild.progression.xp.Combat=200000;
+  await page.load(save);
+  await page.until("(()=>{const [a,b]=['gruk','goblin-scout'].map(id=>orcMotion().actors.find(actor=>actor.id===id));return b&&Math.hypot(a.x-b.x,a.y-b.y)<34;})()");
+  const watching=page.watch('gruk',6000);
+  await page.press(' ');await delay(1500);await page.release(' ');
+  const seen=await watching;
+  assert.ok(states(seen).has('club')&&states(seen).has('hurt'),[...states(seen)].join());
+  assert.ok(seen.every(actor=>actor.x===seen[0].x&&actor.y===seen[0].y&&actor.scaleX===.85),'neither moves him');
+  assert.ok(new Set(seen.filter(actor=>actor.state==='hurt').map(actor=>actor.frame)).size>=4);
+  steady(seen,'Hammer');
+  await page.until(gruk("state==='idle'"));
+ },
+ async 'defeat falls once, holds through the choice and gets up again'(page){
+  const save=encounter(7,'goblin-scout',{recruits:[]});save.wild.health=3;
+  await page.load(save);
+  await page.until("document.querySelector('.orc-desktop-death canvas')",20000);
+  await page.until(gruk("state==='death'&&actor.holding"));
+  await page.picture('defeat');
+  const held=await page.watch('gruk',800);
+  assert.equal(new Set(held.map(actor=>actor.frame)).size,1);assert.equal(held[0].frame%4,3);
+  assert.ok(await page.evaluate("(()=>{const c=document.querySelector('.orc-desktop-death canvas');return c.width===64&&c.getContext('2d').getImageData(0,40,64,30).data.some(Boolean);})()"),'the fall is drawn on the card');
+  const deaths=(await page.saved()).wild.deaths;
+  await page.until("!document.querySelector('.orc-desktop-death button').disabled",12000);
+  const rising=page.watch('gruk',1300);
+  await page.evaluate("document.querySelector('.orc-desktop-death button').click()");
+  assert.deepEqual([...new Set((await rising).map(actor=>actor.state))],['death','idle']);
+  // Surviving a first death opens a story message, as it always has.
+  await page.until("document.querySelector('.orc-management article button')");
+  await page.select('Continue');
+  const walking=page.watch('gruk',600);await page.tap('S',350);
+  assert.ok(states(await walking).has('walk'),'controls work after the respawn');
+  assert.equal(deaths,1);assert.equal((await page.saved()).wild.deaths,1);
+ },
+ async 'reopening the page on the defeat screen shows him down'(page){
+  const save=village({recruits:[],pendingDeath:{cause:'thirst',body:'Dry.',lost:'0 wood'}});
+  await page.load(save);
+  await page.until(gruk("state==='death'&&actor.holding"));
+ },
+ async 'sleep lies down behind its panel and wakes to walk'(page){
+  await page.load(village({x:360,y:400,recruits:[],huts:Array(9).fill(5)}));
+  await page.until("/ENTER/.test(document.querySelector('.orc-desktop-prompt')?.textContent)");
+  await page.tap(' ');await delay(500);await page.tap('W',1300);await page.tap('A',700);await delay(200);await page.tap(' ');
+  await page.until("[...document.querySelectorAll('.orc-management article')].some(row=>/Sleep/.test(row.textContent))");
+  await page.evaluate("[...document.querySelectorAll('.orc-management article')].find(row=>/Sleep/.test(row.textContent)).querySelector('button').click()");
+  await page.until(gruk("state==='sleep'&&actor.holding"));
+  await page.picture('sleep');
+  await page.until(gruk("state==='idle'"),20000);
+  const walking=page.watch('gruk',600);await page.tap('S',350);
+  assert.ok(states(await walking).has('walk'),'nothing is left stuck');
+  assert.equal((await page.saved()).wild.day,2);
+ },
+ async 'a phone can work, sit and be hurt without losing its controls'(page){
+  await page.load(village({x:360,y:440,recruits:[]}));
+  await page.press('D');await delay(300);await page.release('D');
+  await page.until(gruk("state==='idle'"));
+  const save=encounter(7,'goblin-scout',{recruits:[]});save.wild.health=3;
+  await page.load(save);
+  await page.until("document.querySelector('.orc-desktop-death canvas')",20000);
+  await page.until(gruk("holding"));
+  for(const [name,w,h] of [['phone-defeat',390,844],['phone-defeat-landscape',844,390]]){
+   await page.resize(w,h);await delay(500);await page.picture(name);
+   assert.ok(await page.evaluate("(()=>{const b=document.querySelector('.orc-desktop-death button').getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight;})()"),name+' keeps Respawn on screen');
+  }
  },
  async 'residents work, haul and gather without leaving their schedule'(page){
   await page.load(village({clock:560,x:440,y:470}));
@@ -272,17 +399,6 @@ const scenes={
   assert.ok(gruk.visible&&Number.isFinite(view.x)&&Number.isFinite(view.y));
   await page.picture('corner');
  },
- async 'the four frontier bosses fight'(page){
-  for(const [id,region,x,y] of [['bristleback',7,72,240],['broodmother',5,300,172],['copperback-guardian',5,285,426],['forgotten-sentinel',6,273,401]]){
-   // Another animal in range would put the scene in combat before the challenge.
-   await page.load(village({region,x,y,wildsActive:{},respawns:{['wilds:'+region]:Date.now()+600000}}));
-   await page.until("document.querySelector('.orc-desktop-prompt')?.textContent.includes('CHALLENGE')");
-   await page.tap(' ');await page.until("document.querySelector('.orc-management article button')");
-   await page.select('Select');
-   await page.until(`orcMotion().actors.some(actor=>actor.id==='${id}'&&actor.pose==='windup')`);
-   await page.picture(id);
-  }
- },
  async 'fallback art keeps the game running when sheets are missing'(page){
   await page.load(village({clock:560,x:440,y:470}));
   const people=await page.actors(),gruk=people.find(actor=>actor.id==='gruk');
@@ -328,9 +444,72 @@ const scenes={
   console.log('   50 residents',JSON.stringify(frames));
  },
 };
+/** Bosses take a challenge, wind up, strike, recoil and fall in their own art. */
+const frontierBosses=[['bristleback',7,72,240],['broodmother',5,300,172],['copperback-guardian',5,285,426],['forgotten-sentinel',6,273,401]];
+async function challenge(page,[id,region,x,y],strong=false){
+ // Another animal in range would put the scene in combat before the challenge.
+ const save=village({region,x,y,recruits:[],wildsActive:{},respawns:{['wilds:'+region]:Date.now()+600000}});
+ const weapon='war.quarry-maul';
+ save.wild.progression.owned=[weapon];save.wild.progression.equipped={weapon};
+ if(strong){save.wild.progression.xp.Combat=200000;save.wild.enemyHealth={['wilds.creature.'+id]:90};}
+ await page.load(save);
+ // A phone draws its prompt inside the game, so press until the challenge opens.
+ for(const end=Date.now()+15000;Date.now()<end&&!await page.evaluate("!!document.querySelector('.orc-management article button')");await delay(250))await page.tap(' ');
+ await page.select('Select');
+ await page.until(`orcMotion().actors.some(actor=>actor.id==='${id}')`);
+}
+const bossShows=(id,state)=>`orcMotion().actors.some(actor=>actor.id==='${id}'&&actor.state==='${state}'${state==='death'?'&&actor.holding':''})`;
+for(const boss of frontierBosses){
+ const [id]=boss;
+ scenes['boss '+id+' winds up, strikes and recovers']=async page=>{
+  await challenge(page,boss);
+  const [seen,gruk]=await Promise.all([page.watch(id,6500),page.watch('gruk',6500),
+   (async()=>{await page.until(bossShows(id,'attack'));await delay(350);await page.picture(id+'-windup');await page.until(bossShows(id,'contact'));await page.picture(id+'-strike');})()]);
+  assert.ok(states(seen).has('attack')&&states(seen).has('contact'),[...states(seen)].join());
+  assert.equal(poses(seen).size,0,'no stand-in movement over drawn art');
+  steady(seen,id);noJumps(seen,110,id);
+  const column=actor=>actor.frame%4;
+  for(let index=1;index<seen.length;index++){
+   const [before,now]=[seen[index-1],seen[index]];
+   assert.ok(Math.abs(now.scaleX)===.76,'one size: '+now.scaleX);
+   if(now.state!=='idle')assert.equal(now.scaleY,.76);
+   assert.ok(Math.abs(now.feet-now.y-(now.cell[1]===128?8:2)*now.scaleY)<.2,'feet stay on the ground line');
+   if(now.state==='attack'){assert.ok(column(now)<2);if(before.state==='attack')assert.ok(before.x===now.x&&before.y===now.y&&before.facing===now.facing);}
+   if(now.state==='contact'&&before.state!=='contact'){assert.equal(before.state,'attack');assert.equal(column(now),2);}
+  }
+  // Gruk flinches only when damage lands, which must be the frame the blow is drawn.
+  const starts=(list,state)=>list.filter((actor,index)=>index&&actor.state===state&&list[index-1].state!==state).map(actor=>actor.at);
+  const blows=starts(seen,'contact'),hurts=starts(gruk,'hurt');
+  assert.ok(hurts.length>=1,'the boss lands a blow');
+  // The Broodmother calls spiders later in the fight. Their bites are not hers.
+  for(const at of id==='broodmother'?hurts.slice(0,1):hurts)assert.ok(blows.some(blow=>Math.abs(blow-at)<=34),`hurt at ${at}, blows at ${blows}`);
+ };
+ scenes['boss '+id+' is hurt and falls once']=async page=>{
+  await challenge(page,boss,true);
+  await page.press(' ');
+  const watching=page.watch(id,30000,true);
+  await Promise.all([page.until(bossShows(id,'hurt')).then(()=>page.picture(id+'-hurt')).catch(()=>{}),page.until(bossShows(id,'death'),30000).then(()=>page.picture(id+'-defeated'))]);
+  await page.release(' ');
+  const seen=await watching,fall=seen.filter(actor=>actor.state==='death');
+  assert.ok(states(seen).has('hurt'),[...states(seen)].join());
+  assert.deepEqual([...new Set(fall.map(actor=>actor.frame%4))],[0,1,2,3]);
+  assert.equal(new Set(fall.map(actor=>actor.x+','+actor.y+','+actor.facing)).size,1,'the body stays where it fell');
+  assert.equal(seen.at(-1).state,'death');
+  assert.ok(fall.at(-1).at-fall[0].at>2200&&fall.at(-1).at-fall[0].at<3500,'the body lies there, then fades');
+  assert.ok(!(await page.actors()).some(actor=>actor.id===id));
+  const after=await page.saved();
+  assert.equal(after.wild.kills,(fresh.wild.kills??0)+1,'one defeat is counted');
+ };
+}
+scenes['a phone shows a boss fight and its fall']=async page=>{
+ await scenes['boss bristleback winds up, strikes and recovers'](page);
+ await scenes['boss bristleback is hurt and falls once'](page);
+};
 const options={
+ 'a phone shows a boss fight and its fall':{mobile:true},
  'fallback art keeps the game running when sheets are missing':{block:['*/assets/blackroot/living/*']},
  'a phone in both orientations draws the same life':{mobile:true},
+ 'a phone can work, sit and be hurt without losing its controls':{mobile:true},
 };
 const names=Object.keys(scenes).filter(name=>!only||only.some(part=>name.includes(part))),queue=[...names];
 let failed=0;

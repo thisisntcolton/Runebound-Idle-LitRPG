@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import {livingSheets} from '../data-living-motion';
 import {livingTexture} from '../data-actor-motion';
-import {ActorClips,bodyPose,MotionState,reactionTime,strideRate,type ActorMotion,type Reaction} from '../systems/Motion';
+import {ActorClips,bodyPose,MotionState,reactionTime,sheetColumn,strideRate,type ActorMotion,type Reaction} from '../systems/Motion';
 
 const base=import.meta.env.BASE_URL+'assets/blackroot/living/';
 const sheets=()=>Object.entries(livingSheets).flatMap(([actor,states])=>
@@ -18,6 +18,8 @@ export function motionReady(scene:Phaser.Scene,motion:ActorMotion){
  return motion.clips.walk.some(clip=>scene.textures.exists(clip.texture));
 }
 
+/** Furthest a tool action may lean the drawing towards its target, in world pixels. */
+const leanLimit=8;
 const live=new Set<AnimatedActor>();
 
 /** Draws a MotionState on a sprite: texture, frame, pivot, scale and body pose, once per frame. */
@@ -30,7 +32,11 @@ export class AnimatedActor {
  seated=false;
  onCue?:(cue:string)=>void;
  onFinish?:(state:string)=>void;
+ /** Runs after each frame is placed, for effects attached to the equipment. */
+ onDraw?:()=>void;
  private reaction?:{kind:Reaction;elapsed:number;duration:number;hold:boolean;x:number;y:number};
+ private lean={x:0,y:0,towardsX:0,towardsY:0};
+ private copy?:{canvas:HTMLCanvasElement;shown:string};
  private age:number;
  private readonly shadow:Phaser.GameObjects.Ellipse;
 
@@ -54,6 +60,29 @@ export class AnimatedActor {
   const clip=this.motion.clips.resolve(state)?.clip;
   this.motion.locomote(state,clip?strideRate(clip,this.definition.gait,speed):1);
  }
+ /** Closes the last few pixels between a tool and its target. The drawing leans; the actor stays put. */
+ leanTo(x:number,y:number){
+  const reach=this.motion.view()?.clip.reach,distance=Math.hypot(x,y);
+  const gap=reach===undefined||distance<1?0:Math.min(leanLimit,Math.max(0,distance-reach));
+  this.lean.towardsX=gap?x/distance*gap:0;this.lean.towardsY=gap?y/distance*gap:0;
+ }
+ /** World position of the point marked on the equipment in the current frame. */
+ anchor(){
+  const view=this.motion.view(),point=view&&view.clip.anchors?.[view.row]?.[sheetColumn(view.clip,view.column)];
+  if(!view||!point)return;
+  const scale=view.clip.scale*this.size,{pivot}=view.clip;
+  return {x:this.sprite.x+this.lean.x+(point[0]-pivot[0])*scale*(view.flip?-1:1),y:this.sprite.y+this.lean.y+(point[1]-pivot[1])*scale};
+ }
+ /** Repeats every drawn frame on a page canvas, for screens that cover the world. */
+ copyTo(canvas?:HTMLCanvasElement){this.copy=canvas&&{canvas,shown:''};this.drawCopy();}
+ private drawCopy(){
+  const copy=this.copy,{frame,texture}=this.sprite,shown=texture.key+frame.name;
+  if(!copy||copy.shown===shown)return;
+  copy.shown=shown;
+  const {canvas}=copy,context=canvas.getContext('2d')!;
+  canvas.width=frame.cutWidth;canvas.height=frame.cutHeight;
+  context.drawImage(frame.source.image as CanvasImageSource,frame.cutX,frame.cutY,frame.cutWidth,frame.cutHeight,0,0,canvas.width,canvas.height);
+ }
  /** Plays a stand-in body movement towards a direction. `hold` keeps the final pose until replaced. */
  react(kind:Reaction,x:number,y:number,duration=reactionTime[kind],hold=false){
   const length=Math.hypot(x,y)||1;
@@ -69,12 +98,17 @@ export class AnimatedActor {
   const step=Math.min(delta,100);
   this.age+=step;
   const {cues,finished}=this.motion.update(step);
+  const {lean}=this,settle=1-Math.exp(-step/55);
+  if(!this.motion.acting||this.motion.moving)lean.towardsX=lean.towardsY=0;
+  lean.x+=(lean.towardsX-lean.x)*settle;lean.y+=(lean.towardsY-lean.y)*settle;
+  if(Math.abs(lean.x)+Math.abs(lean.y)<.05&&!lean.towardsX&&!lean.towardsY)lean.x=lean.y=0;
   const reaction=this.reaction;
   if(reaction){
    reaction.elapsed+=step;
    if(reaction.elapsed>=reaction.duration&&!reaction.hold)this.reaction=undefined;
   }
   this.draw();
+  this.onDraw?.();
   for(const cue of cues)this.onCue?.(cue);
   if(finished)this.onFinish?.(finished);
  }
@@ -91,11 +125,12 @@ export class AnimatedActor {
   const scale=clip.scale*this.size,scaleX=scale*pose.scaleX,scaleY=scale*pose.scaleY*breath*this.squash;
   const lift=gait.hover?gait.hover[0]+gait.hover[1]*Math.sin(this.age/230):0;
   // Offsets go through the origin so position, depth and collision stay with the simulation.
-  const shiftX=reaction?pose.forward*reaction.x:0,shiftY=(reaction?pose.forward*reaction.y*.55:0)-lift;
+  const shiftX=this.lean.x+(reaction?pose.forward*reaction.x:0),shiftY=this.lean.y+(reaction?pose.forward*reaction.y*.55:0)-lift;
   sprite.setScale(scaleX,scaleY).setOrigin(
    (clip.pivot[0]-shiftX/scaleX)/clip.frameWidth,(clip.pivot[1]-shiftY/scaleY)/clip.frameHeight);
   if(reaction?.kind==='collapse')sprite.setAlpha(pose.alpha);
-  this.shadow.setPosition(sprite.x,sprite.y).setDepth(sprite.depth-.25).setAlpha(sprite.alpha);
+  this.drawCopy();
+  this.shadow.setPosition(sprite.x+this.lean.x,sprite.y+this.lean.y).setDepth(sprite.depth-.25).setAlpha(sprite.alpha);
  }
  private get primary(){return this.definition.clips.walk?.[0]??this.definition.clips.idle[0];}
  /** Steady height above the feet, for bars and markers that must not follow every frame. */
@@ -118,7 +153,7 @@ export function installMotionInspector(scene:Phaser.Scene){
  if(!new URLSearchParams(location.search).has('orc-motion'))return;
  Object.defineProperty(window,'orcMotion',{configurable:true,value:()=>{const {worldView,zoom}=scene.cameras.main;return {now:scene.time.now,fps:scene.game.loop.actualFps,view:{x:worldView.x,y:worldView.y,zoom},actors:[...live].filter(actor=>actor.sprite.active).map(actor=>{
   const {sprite,motion}=actor,view=motion.view();
-  return {id:actor.definition.id,x:sprite.x,y:sprite.y,depth:sprite.depth,visible:sprite.visible,state:view?.state,pose:actor.pose,
+  return {id:actor.definition.id,x:sprite.x,y:sprite.y,depth:sprite.depth,visible:sprite.visible,state:view?.state,pose:actor.pose,holding:motion.holding,
    texture:sprite.texture.key,frame:sprite.frame.name,facing:motion.facing,side:motion.side,flip:sprite.flipX,
    scaleX:sprite.scaleX,scaleY:sprite.scaleY,feet:sprite.y+(1-sprite.originY)*sprite.displayHeight,cell:[sprite.frame.realWidth,sprite.frame.realHeight]};
  })};}});
