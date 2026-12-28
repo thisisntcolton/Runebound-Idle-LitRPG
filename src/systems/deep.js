@@ -15,7 +15,7 @@ export function setDeepUIHooks(h) { hooks = h; }
 export function deep() {
   if (!state.deep) {
     state.deep = {
-      best: 0,        // deepest floor ever OPENED — permanent, never reset
+      best: 0,        // deepest floor OPENED this cycle — Ascension resets it
       depth: 1,       // the floor you are currently working
       clears: 0,      // progress on the current floor
       kills: 0,       // lifetime, for the Codex
@@ -62,7 +62,7 @@ export function descendOne() { return setDepth(deep().depth + 1); }
 
 /**
  * Called from combat on every Descent kill. Opens the next floor when the
- * current one is cleared, and banks a new permanent best.
+ * current one is cleared, and banks a new best for this cycle.
  */
 export function creditDescent(monster) {
   const d = deep();
@@ -109,7 +109,7 @@ function announceFloor(depth) {
           : '<p>You put your back against the wall of a place that used to be somewhere and you get your breath. Something below you notices that you have stopped.</p>'}
         <p style="color:var(--gold)">Deepest reach: <b>${depth}</b> —
           +${(depth * b.damage * 100).toFixed(0)}% damage, +${(depth * b.gold * 100).toFixed(0)}% gold,
-          +${(depth * b.drop_rate * 100).toFixed(1)}% rare drops, permanently.</p>
+          +${(depth * b.drop_rate * 100).toFixed(1)}% rare drops, until you Ascend.</p>
         ${capped
           ? `<p style="color:var(--sys-blue)">[ SYSTEM ] Descent authorisation exhausted at floor ${cap()}.
              Further clearance is issued per completed cycle. You know what that means and you have
@@ -126,11 +126,11 @@ function announceFloor(depth) {
   emit('notify', { type: 'loot', text: `⬇️ Floor ${depth} held — ${s.name}. Deepest reach: ${fmtInt(depth)}.` });
 }
 
-// ---------------- The permanent bonus ----------------
+// ---------------- The standing bonus ----------------
 //
 // Read through the same lazy hook as the town, pets, class and Ledger.
-// Survives Ascension because state.deep is on the prestige keep-list, and
-// `best` is the only field any of this reads.
+// Lasts for the cycle: state.deep is not on the prestige keep-list, so
+// Ascension takes it back. `best` is the only field any of this reads.
 
 export function deepBonus(key) {
   // The house's Salvage-and-Seam set pays into the Descent directly.

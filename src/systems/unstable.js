@@ -140,6 +140,9 @@ export function enterRift() {
 
   const c = state.combat;
   c.dungeonId = null;
+  c.deep = false;             // you may have come straight from another fight
+  c.worldBoss = false;
+  c.guard = null;
   c.zoneId = null;
   c.monsterId = null;
   c.unstable = true;
