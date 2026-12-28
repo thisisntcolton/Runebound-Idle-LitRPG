@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "verifiedFiles": 34,
+  "atlasCount": 8,
+  "validatedCells": 128,
+  "binaryAlphaPixels": 1236992,
+  "objectFamilies": 28,
+  "objectStateFrames": 112,
+  "effectClips": 2,
+  "effectFrames": 8,
+  "pickups": 8,
+  "uniqueStateFramesPerFamily": 4,
+  "consistentPerFamilyScaleAndPivot": true,
+  "gifPreviews": 8,
+  "sourceGridCutsWithOpaqueCores": [],
+  "engineIntegration": false,
+  "limitations": [
+    "No runtime map, collision, actual timing, loot, persistence, input, accessibility or mobile test.",
+    "Visual four-state sequences, not high-frame-count continuous motion.",
+    "One front-facing gate view; east dart cue only; the full projectile and hazard area require engine art/implementation."
+  ]
+}

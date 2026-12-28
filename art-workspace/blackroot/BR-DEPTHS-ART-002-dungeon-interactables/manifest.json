@@ -1,0 +1,5807 @@
+{
+  "packId": "BR-DEPTHS-ART-002",
+  "version": "1.0.0",
+  "game": "Blackroot",
+  "chapter": "Rootbound Warrens",
+  "status": "art_ready_for_engine_pilot",
+  "mainBaseline": "7cd81fecc799218c5e8d68c1d1541f6a2deda41c",
+  "environmentPack": "BR-DEPTHS-ART-001",
+  "tileSizeHint": 32,
+  "sourceMasters": [
+    {
+      "file": "source-art/breakables.png",
+      "dimensions": [
+        1263,
+        1246
+      ],
+      "bytes": 1780098,
+      "sha256": "b6f24cbfb2add0f598df635c5ab3988780c167f86b44a90df0bd197739cff5cc"
+    },
+    {
+      "file": "source-art/elemental-traps.png",
+      "dimensions": [
+        1263,
+        1246
+      ],
+      "bytes": 1954208,
+      "sha256": "0c3363476781157aa2115b89a05561332a528674a8d78f8f91df38765ac7c4ef"
+    },
+    {
+      "file": "source-art/gates.png",
+      "dimensions": [
+        1263,
+        1246
+      ],
+      "bytes": 2526571,
+      "sha256": "e499043012b06373554953b52eba9c257f5457cd074abf800e87b2852ce91d42"
+    },
+    {
+      "file": "source-art/harvest-nodes.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 2502882,
+      "sha256": "2d5a788768a3246a0a962a28e02a4d44d2ff83403adaf752f5c9b57b0826c651"
+    },
+    {
+      "file": "source-art/mechanical-traps.png",
+      "dimensions": [
+        1263,
+        1246
+      ],
+      "bytes": 2110965,
+      "sha256": "69862767869209e26006225fd6cd599f11dce148fad403fcafac7185ec9e41b9"
+    },
+    {
+      "file": "source-art/pickups-fx.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "bytes": 1692138,
+      "sha256": "383822d030888ba50b832e5765feec6be1c29a83440abb8296adbe7e05fd53ae"
+    },
+    {
+      "file": "source-art/switches.png",
+      "dimensions": [
+        1263,
+        1246
+      ],
+      "bytes": 1788424,
+      "sha256": "a4fba154c3c91f700b9d331975ce46f2c4610f50c7d06e03dc5127f2f389fd5b"
+    },
+    {
+      "file": "source-art/treasure.png",
+      "dimensions": [
+        1310,
+        1200
+      ],
+      "bytes": 1796820,
+      "sha256": "9f733e6a1dadb724fd74d999ad2e575a98a2f9c164799575af4fc6a7325b2d2b"
+    }
+  ],
+  "atlases": [
+    {
+      "file": "runtime/gates.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 402131,
+      "sha256": "d85847e75438b9d2093365211b89cd4816d94e5329b1824efeb4655454526ea4",
+      "kind": "gate",
+      "cell": [
+        128,
+        128
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/switches.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 148108,
+      "sha256": "7115144147831f09ae656cb2b8f66ef46328cfe0628e65105cc6d5c529ca37ad",
+      "kind": "switch",
+      "cell": [
+        128,
+        128
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/mechanical-traps.png",
+      "dimensions": [
+        384,
+        384
+      ],
+      "bytes": 145379,
+      "sha256": "cf74449655dacd94641a0ffd743087afceca1810c5fd4f8715da5be4728842d1",
+      "kind": "trap",
+      "cell": [
+        96,
+        96
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/elemental-traps.png",
+      "dimensions": [
+        384,
+        384
+      ],
+      "bytes": 137023,
+      "sha256": "8d10437ab1ed7ef1681760a7b006ae0b73e0400c172d6f31a444f976fb48b686",
+      "kind": "trap",
+      "cell": [
+        96,
+        96
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/treasure.png",
+      "dimensions": [
+        384,
+        384
+      ],
+      "bytes": 118250,
+      "sha256": "f9afcad0cc0130c2ade7ab715ab3defa40bfe88080eee67dcd59c5f1565fe4b0",
+      "kind": "treasure",
+      "cell": [
+        96,
+        96
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/breakables.png",
+      "dimensions": [
+        320,
+        320
+      ],
+      "bytes": 62356,
+      "sha256": "f670e0d9fb84de89c101fe418538acbb8f395845919529c73f6c101a2ddd0402",
+      "kind": "breakable",
+      "cell": [
+        80,
+        80
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/harvest-nodes.png",
+      "dimensions": [
+        320,
+        320
+      ],
+      "bytes": 69353,
+      "sha256": "e2a23de43174786d4e6b4b5e50a53ae34bb1bf6b4f4e9f45aa05de6825f0a7af",
+      "kind": "resource",
+      "cell": [
+        80,
+        80
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "runtime/pickups-fx.png",
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 14715,
+      "sha256": "c98f32e9dcfb53896ed9428a722378f518853d02ee9a143dcede36fe2d64c04b",
+      "kind": "mixed",
+      "cell": [
+        64,
+        64
+      ],
+      "grid": [
+        4,
+        4
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "br_depths_iron_portcullis",
+      "name": "iron_portcullis",
+      "kind": "gate",
+      "atlas": "runtime/gates.png",
+      "source": "source-art/gates.png",
+      "pivot": [
+        64,
+        123
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            17,
+            20,
+            281,
+            268
+          ],
+          "sourceGrid": [
+            0,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            16,
+            112,
+            107
+          ],
+          "state": "closed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            333,
+            20,
+            280,
+            268
+          ],
+          "sourceGrid": [
+            316,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            16,
+            112,
+            107
+          ],
+          "state": "opening_1",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 2,
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            648,
+            20,
+            281,
+            268
+          ],
+          "sourceGrid": [
+            632,
+            0,
+            315,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            16,
+            112,
+            107
+          ],
+          "state": "opening_2",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 3,
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            964,
+            20,
+            281,
+            268
+          ],
+          "sourceGrid": [
+            947,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            16,
+            112,
+            107
+          ],
+          "state": "open",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2 → 3 on authorized open; reverse only on authorized close",
+      "loop": false
+    },
+    {
+      "id": "br_depths_wooden_double_gate",
+      "name": "wooden_double_gate",
+      "kind": "gate",
+      "atlas": "runtime/gates.png",
+      "source": "source-art/gates.png",
+      "pivot": [
+        64,
+        123
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            17,
+            333,
+            281,
+            266
+          ],
+          "sourceGrid": [
+            0,
+            312,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            17,
+            112,
+            106
+          ],
+          "state": "closed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            333,
+            332,
+            281,
+            267
+          ],
+          "sourceGrid": [
+            316,
+            312,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            17,
+            112,
+            106
+          ],
+          "state": "opening_1",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 2,
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            648,
+            333,
+            281,
+            266
+          ],
+          "sourceGrid": [
+            632,
+            312,
+            315,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            17,
+            112,
+            106
+          ],
+          "state": "opening_2",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 3,
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            964,
+            332,
+            281,
+            267
+          ],
+          "sourceGrid": [
+            947,
+            312,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            17,
+            112,
+            106
+          ],
+          "state": "open",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2 → 3 on authorized open; reverse only on authorized close",
+      "loop": false
+    },
+    {
+      "id": "br_depths_stone_seal",
+      "name": "stone_seal",
+      "kind": "gate",
+      "atlas": "runtime/gates.png",
+      "source": "source-art/gates.png",
+      "pivot": [
+        64,
+        123
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            17,
+            645,
+            281,
+            267
+          ],
+          "sourceGrid": [
+            0,
+            623,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            17,
+            112,
+            106
+          ],
+          "state": "closed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            333,
+            645,
+            281,
+            267
+          ],
+          "sourceGrid": [
+            316,
+            623,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            17,
+            112,
+            106
+          ],
+          "state": "opening_1",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 2,
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            649,
+            645,
+            280,
+            267
+          ],
+          "sourceGrid": [
+            632,
+            623,
+            315,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            17,
+            112,
+            106
+          ],
+          "state": "opening_2",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 3,
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            964,
+            645,
+            281,
+            267
+          ],
+          "sourceGrid": [
+            947,
+            623,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.398576512455516,
+          "visualExtent": [
+            8,
+            17,
+            112,
+            106
+          ],
+          "state": "open",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2 → 3 on authorized open; reverse only on authorized close",
+      "loop": false
+    },
+    {
+      "id": "br_depths_root_gate",
+      "name": "root_gate",
+      "kind": "gate",
+      "atlas": "runtime/gates.png",
+      "source": "source-art/gates.png",
+      "pivot": [
+        64,
+        123
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            17,
+            957,
+            283,
+            264
+          ],
+          "sourceGrid": [
+            0,
+            935,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.3957597173144876,
+          "visualExtent": [
+            8,
+            19,
+            112,
+            104
+          ],
+          "state": "closed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            333,
+            957,
+            282,
+            264
+          ],
+          "sourceGrid": [
+            316,
+            935,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.3957597173144876,
+          "visualExtent": [
+            8,
+            19,
+            112,
+            104
+          ],
+          "state": "opening_1",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 2,
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            648,
+            957,
+            283,
+            264
+          ],
+          "sourceGrid": [
+            632,
+            935,
+            315,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.3957597173144876,
+          "visualExtent": [
+            8,
+            19,
+            112,
+            104
+          ],
+          "state": "opening_2",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 3,
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            965,
+            958,
+            282,
+            263
+          ],
+          "sourceGrid": [
+            947,
+            935,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.3957597173144876,
+          "visualExtent": [
+            8,
+            19,
+            112,
+            104
+          ],
+          "state": "open",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2 → 3 on authorized open; reverse only on authorized close",
+      "loop": false
+    },
+    {
+      "id": "br_depths_lever",
+      "name": "lever",
+      "kind": "switch",
+      "atlas": "runtime/switches.png",
+      "source": "source-art/switches.png",
+      "pivot": [
+        64,
+        123
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            57,
+            42,
+            224,
+            227
+          ],
+          "sourceGrid": [
+            0,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.19383259911894274,
+          "visualExtent": [
+            42,
+            79,
+            43,
+            44
+          ],
+          "state": "inactive",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            128,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            363,
+            67,
+            224,
+            202
+          ],
+          "sourceGrid": [
+            316,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.19383259911894274,
+          "visualExtent": [
+            42,
+            84,
+            43,
+            39
+          ],
+          "state": "transition_1",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 2,
+          "rect": [
+            256,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            668,
+            98,
+            224,
+            171
+          ],
+          "sourceGrid": [
+            632,
+            0,
+            315,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.19383259911894274,
+          "visualExtent": [
+            42,
+            90,
+            43,
+            33
+          ],
+          "state": "transition_2",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 3,
+          "rect": [
+            384,
+            0,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            973,
+            129,
+            225,
+            140
+          ],
+          "sourceGrid": [
+            947,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.19383259911894274,
+          "visualExtent": [
+            42,
+            96,
+            44,
+            27
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2 → 3; restore actual saved state; reverse only where allowed",
+      "loop": false
+    },
+    {
+      "id": "br_depths_pressure_plate",
+      "name": "pressure_plate",
+      "kind": "switch",
+      "atlas": "runtime/switches.png",
+      "source": "source-art/switches.png",
+      "pivot": [
+        64,
+        123
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            53,
+            358,
+            233,
+            197
+          ],
+          "sourceGrid": [
+            0,
+            312,
+            316,
+            309
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.1794871794871795,
+          "visualExtent": [
+            43,
+            88,
+            42,
+            35
+          ],
+          "state": "inactive",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            359,
+            358,
+            234,
+            197
+          ],
+          "sourceGrid": [
+            316,
+            312,
+            316,
+            309
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.1794871794871795,
+          "visualExtent": [
+            43,
+            88,
+            42,
+            35
+          ],
+          "state": "transition_1",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 2,
+          "rect": [
+            256,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            666,
+            358,
+            234,
+            197
+          ],
+          "sourceGrid": [
+            632,
+            312,
+            315,
+            309
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.1794871794871795,
+          "visualExtent": [
+            43,
+            88,
+            42,
+            35
+          ],
+          "state": "transition_2",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 3,
+          "rect": [
+            384,
+            128,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            973,
+            358,
+            233,
+            197
+          ],
+          "sourceGrid": [
+            947,
+            312,
+            316,
+            309
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.1794871794871795,
+          "visualExtent": [
+            43,
+            88,
+            42,
+            35
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2 → 3; restore actual saved state; reverse only where allowed",
+      "loop": false
+    },
+    {
+      "id": "br_depths_rune_lock",
+      "name": "rune_lock",
+      "kind": "switch",
+      "atlas": "runtime/switches.png",
+      "source": "source-art/switches.png",
+      "pivot": [
+        64,
+        123
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            66,
+            623,
+            205,
+            243
+          ],
+          "sourceGrid": [
+            0,
+            621,
+            316,
+            298
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.22633744855967078,
+          "visualExtent": [
+            41,
+            68,
+            46,
+            55
+          ],
+          "state": "inactive",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            128,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            374,
+            623,
+            204,
+            243
+          ],
+          "sourceGrid": [
+            316,
+            621,
+            316,
+            298
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.22633744855967078,
+          "visualExtent": [
+            41,
+            68,
+            46,
+            55
+          ],
+          "state": "transition_1",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 2,
+          "rect": [
+            256,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            681,
+            623,
+            204,
+            243
+          ],
+          "sourceGrid": [
+            632,
+            621,
+            315,
+            298
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.22633744855967078,
+          "visualExtent": [
+            41,
+            68,
+            46,
+            55
+          ],
+          "state": "transition_2",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 3,
+          "rect": [
+            384,
+            256,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            988,
+            623,
+            204,
+            242
+          ],
+          "sourceGrid": [
+            947,
+            621,
+            316,
+            298
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.22633744855967078,
+          "visualExtent": [
+            41,
+            68,
+            46,
+            55
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2 → 3; restore actual saved state; reverse only where allowed",
+      "loop": false
+    },
+    {
+      "id": "br_depths_checkpoint_dais",
+      "name": "checkpoint_dais",
+      "kind": "switch",
+      "atlas": "runtime/switches.png",
+      "source": "source-art/switches.png",
+      "pivot": [
+        64,
+        123
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            43,
+            921,
+            256,
+            281
+          ],
+          "sourceGrid": [
+            0,
+            919,
+            316,
+            327
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.38434163701067614,
+          "visualExtent": [
+            15,
+            15,
+            98,
+            108
+          ],
+          "state": "inactive",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            128,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            350,
+            921,
+            256,
+            280
+          ],
+          "sourceGrid": [
+            316,
+            919,
+            316,
+            327
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.38434163701067614,
+          "visualExtent": [
+            15,
+            15,
+            98,
+            108
+          ],
+          "state": "transition_1",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 2,
+          "rect": [
+            256,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            657,
+            921,
+            256,
+            280
+          ],
+          "sourceGrid": [
+            632,
+            919,
+            315,
+            327
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.38434163701067614,
+          "visualExtent": [
+            15,
+            15,
+            98,
+            108
+          ],
+          "state": "transition_2",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 3,
+          "rect": [
+            384,
+            384,
+            128,
+            128
+          ],
+          "pivot": [
+            64,
+            123
+          ],
+          "sourceRect": [
+            963,
+            921,
+            256,
+            280
+          ],
+          "sourceGrid": [
+            947,
+            919,
+            316,
+            327
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.38434163701067614,
+          "visualExtent": [
+            15,
+            15,
+            98,
+            108
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2 → 3; restore actual saved state; reverse only where allowed",
+      "loop": false
+    },
+    {
+      "id": "br_depths_spike_plate",
+      "name": "spike_plate",
+      "kind": "trap",
+      "atlas": "runtime/mechanical-traps.png",
+      "source": "source-art/mechanical-traps.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            43,
+            75,
+            254,
+            244
+          ],
+          "sourceGrid": [
+            0,
+            0,
+            316,
+            320
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25196850393700787,
+          "visualExtent": [
+            17,
+            30,
+            64,
+            61
+          ],
+          "state": "dormant",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            351,
+            75,
+            254,
+            244
+          ],
+          "sourceGrid": [
+            316,
+            0,
+            316,
+            320
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25196850393700787,
+          "visualExtent": [
+            17,
+            30,
+            64,
+            61
+          ],
+          "state": "warning",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            660,
+            75,
+            254,
+            244
+          ],
+          "sourceGrid": [
+            632,
+            0,
+            315,
+            320
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25196850393700787,
+          "visualExtent": [
+            17,
+            30,
+            64,
+            61
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            969,
+            75,
+            254,
+            244
+          ],
+          "sourceGrid": [
+            947,
+            0,
+            316,
+            320
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25196850393700787,
+          "visualExtent": [
+            17,
+            30,
+            64,
+            61
+          ],
+          "state": "recovery",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "dormant → warning → active → recovery; host owns duration and reset; rubble may stay settled",
+      "loop": false
+    },
+    {
+      "id": "br_depths_dart_emitter_east",
+      "name": "dart_emitter_east",
+      "kind": "trap",
+      "atlas": "runtime/mechanical-traps.png",
+      "source": "source-art/mechanical-traps.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            36,
+            402,
+            264,
+            170
+          ],
+          "sourceGrid": [
+            0,
+            320,
+            316,
+            303
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2690909090909091,
+          "visualExtent": [
+            12,
+            45,
+            71,
+            46
+          ],
+          "state": "dormant",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            344,
+            403,
+            264,
+            169
+          ],
+          "sourceGrid": [
+            316,
+            320,
+            316,
+            303
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2690909090909091,
+          "visualExtent": [
+            12,
+            46,
+            71,
+            45
+          ],
+          "state": "warning",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            653,
+            403,
+            275,
+            169
+          ],
+          "sourceGrid": [
+            632,
+            320,
+            315,
+            303
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2690909090909091,
+          "visualExtent": [
+            12,
+            46,
+            74,
+            45
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            963,
+            403,
+            263,
+            169
+          ],
+          "sourceGrid": [
+            947,
+            320,
+            316,
+            303
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2690909090909091,
+          "visualExtent": [
+            13,
+            46,
+            71,
+            45
+          ],
+          "state": "recovery",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "dormant → warning → active → recovery; host owns duration and reset; rubble may stay settled",
+      "loop": false
+    },
+    {
+      "id": "br_depths_floor_blade",
+      "name": "floor_blade",
+      "kind": "trap",
+      "atlas": "runtime/mechanical-traps.png",
+      "source": "source-art/mechanical-traps.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            35,
+            675,
+            263,
+            202
+          ],
+          "sourceGrid": [
+            0,
+            623,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            42,
+            64,
+            49
+          ],
+          "state": "dormant",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            344,
+            675,
+            263,
+            202
+          ],
+          "sourceGrid": [
+            316,
+            623,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            42,
+            64,
+            49
+          ],
+          "state": "warning",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            654,
+            675,
+            263,
+            202
+          ],
+          "sourceGrid": [
+            632,
+            623,
+            315,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            42,
+            64,
+            49
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            963,
+            675,
+            263,
+            201
+          ],
+          "sourceGrid": [
+            947,
+            623,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            42,
+            64,
+            49
+          ],
+          "state": "recovery",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "dormant → warning → active → recovery; host owns duration and reset; rubble may stay settled",
+      "loop": false
+    },
+    {
+      "id": "br_depths_rubble_fall",
+      "name": "rubble_fall",
+      "kind": "trap",
+      "atlas": "runtime/mechanical-traps.png",
+      "source": "source-art/mechanical-traps.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            37,
+            960,
+            259,
+            237
+          ],
+          "sourceGrid": [
+            0,
+            935,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25384615384615383,
+          "visualExtent": [
+            15,
+            31,
+            66,
+            60
+          ],
+          "state": "dormant",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            346,
+            961,
+            259,
+            235
+          ],
+          "sourceGrid": [
+            316,
+            935,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25384615384615383,
+          "visualExtent": [
+            15,
+            31,
+            66,
+            60
+          ],
+          "state": "warning",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            655,
+            959,
+            259,
+            236
+          ],
+          "sourceGrid": [
+            632,
+            935,
+            315,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25384615384615383,
+          "visualExtent": [
+            15,
+            31,
+            66,
+            60
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            963,
+            961,
+            260,
+            234
+          ],
+          "sourceGrid": [
+            947,
+            935,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25384615384615383,
+          "visualExtent": [
+            15,
+            32,
+            66,
+            59
+          ],
+          "state": "recovery",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "dormant → warning → active → recovery; host owns duration and reset; rubble may stay settled",
+      "loop": false
+    },
+    {
+      "id": "br_depths_poison_vent",
+      "name": "poison_vent",
+      "kind": "trap",
+      "atlas": "runtime/elemental-traps.png",
+      "source": "source-art/elemental-traps.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            32,
+            63,
+            254,
+            230
+          ],
+          "sourceGrid": [
+            0,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.23622047244094488,
+          "visualExtent": [
+            18,
+            37,
+            60,
+            54
+          ],
+          "state": "dormant",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            348,
+            63,
+            253,
+            230
+          ],
+          "sourceGrid": [
+            316,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.23622047244094488,
+          "visualExtent": [
+            18,
+            37,
+            60,
+            54
+          ],
+          "state": "warning",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            664,
+            25,
+            253,
+            268
+          ],
+          "sourceGrid": [
+            632,
+            0,
+            315,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.23622047244094488,
+          "visualExtent": [
+            18,
+            28,
+            60,
+            63
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            980,
+            58,
+            252,
+            235
+          ],
+          "sourceGrid": [
+            947,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 2,
+          "sourceMaxAlpha": 255,
+          "scale": 0.23622047244094488,
+          "visualExtent": [
+            18,
+            35,
+            60,
+            56
+          ],
+          "state": "recovery",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "dormant → warning → active → recovery; host owns duration and reset; rubble may stay settled",
+      "loop": false
+    },
+    {
+      "id": "br_depths_root_snare",
+      "name": "root_snare",
+      "kind": "trap",
+      "atlas": "runtime/elemental-traps.png",
+      "source": "source-art/elemental-traps.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            28,
+            405,
+            263,
+            152
+          ],
+          "sourceGrid": [
+            0,
+            312,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            17,
+            54,
+            64,
+            37
+          ],
+          "state": "dormant",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            344,
+            375,
+            263,
+            183
+          ],
+          "sourceGrid": [
+            316,
+            312,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            46,
+            64,
+            45
+          ],
+          "state": "warning",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            660,
+            327,
+            263,
+            230
+          ],
+          "sourceGrid": [
+            632,
+            312,
+            315,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            35,
+            64,
+            56
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            976,
+            392,
+            263,
+            165
+          ],
+          "sourceGrid": [
+            947,
+            312,
+            316,
+            311
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            51,
+            64,
+            40
+          ],
+          "state": "recovery",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "dormant → warning → active → recovery; host owns duration and reset; rubble may stay settled",
+      "loop": false
+    },
+    {
+      "id": "br_depths_pendulum_blade",
+      "name": "pendulum_blade",
+      "kind": "trap",
+      "atlas": "runtime/elemental-traps.png",
+      "source": "source-art/elemental-traps.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            19,
+            632,
+            277,
+            245
+          ],
+          "sourceGrid": [
+            0,
+            623,
+            316,
+            298
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2888086642599278,
+          "visualExtent": [
+            8,
+            20,
+            80,
+            71
+          ],
+          "state": "dormant",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            335,
+            632,
+            277,
+            245
+          ],
+          "sourceGrid": [
+            316,
+            623,
+            316,
+            298
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 1,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2888086642599278,
+          "visualExtent": [
+            8,
+            20,
+            80,
+            71
+          ],
+          "state": "warning",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            651,
+            632,
+            277,
+            245
+          ],
+          "sourceGrid": [
+            632,
+            623,
+            315,
+            298
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2888086642599278,
+          "visualExtent": [
+            8,
+            20,
+            80,
+            71
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            967,
+            632,
+            277,
+            245
+          ],
+          "sourceGrid": [
+            947,
+            623,
+            316,
+            298
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2888086642599278,
+          "visualExtent": [
+            8,
+            20,
+            80,
+            71
+          ],
+          "state": "recovery",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "dormant → warning → active → recovery; host owns duration and reset; rubble may stay settled",
+      "loop": false
+    },
+    {
+      "id": "br_depths_fire_vent",
+      "name": "fire_vent",
+      "kind": "trap",
+      "atlas": "runtime/elemental-traps.png",
+      "source": "source-art/elemental-traps.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            26,
+            962,
+            263,
+            239
+          ],
+          "sourceGrid": [
+            0,
+            921,
+            316,
+            325
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            33,
+            64,
+            58
+          ],
+          "state": "dormant",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            342,
+            962,
+            263,
+            238
+          ],
+          "sourceGrid": [
+            316,
+            921,
+            316,
+            325
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            33,
+            64,
+            58
+          ],
+          "state": "warning",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            658,
+            923,
+            263,
+            277
+          ],
+          "sourceGrid": [
+            632,
+            921,
+            315,
+            325
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            24,
+            64,
+            67
+          ],
+          "state": "active",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            974,
+            945,
+            263,
+            255
+          ],
+          "sourceGrid": [
+            947,
+            921,
+            316,
+            325
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.24334600760456274,
+          "visualExtent": [
+            16,
+            29,
+            64,
+            62
+          ],
+          "state": "recovery",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "dormant → warning → active → recovery; host owns duration and reset; rubble may stay settled",
+      "loop": false
+    },
+    {
+      "id": "br_depths_wooden_chest",
+      "name": "wooden_chest",
+      "kind": "treasure",
+      "atlas": "runtime/treasure.png",
+      "source": "source-art/treasure.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            42,
+            90,
+            230,
+            176
+          ],
+          "sourceGrid": [
+            0,
+            0,
+            328,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.21428571428571427,
+          "visualExtent": [
+            23,
+            53,
+            49,
+            38
+          ],
+          "state": "closed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            371,
+            70,
+            231,
+            196
+          ],
+          "sourceGrid": [
+            328,
+            0,
+            327,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.21428571428571427,
+          "visualExtent": [
+            23,
+            49,
+            50,
+            42
+          ],
+          "state": "opening",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            700,
+            42,
+            231,
+            224
+          ],
+          "sourceGrid": [
+            655,
+            0,
+            328,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.21428571428571427,
+          "visualExtent": [
+            23,
+            43,
+            50,
+            48
+          ],
+          "state": "open_unclaimed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            0,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            1028,
+            42,
+            231,
+            223
+          ],
+          "sourceGrid": [
+            983,
+            0,
+            327,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.21428571428571427,
+          "visualExtent": [
+            23,
+            43,
+            50,
+            48
+          ],
+          "state": "claimed_empty",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2, hold until claimed, then 3; never replay unclaimed after claim",
+      "loop": false
+    },
+    {
+      "id": "br_depths_iron_chest",
+      "name": "iron_chest",
+      "kind": "treasure",
+      "atlas": "runtime/treasure.png",
+      "source": "source-art/treasure.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            44,
+            386,
+            240,
+            182
+          ],
+          "sourceGrid": [
+            0,
+            300,
+            328,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2183406113537118,
+          "visualExtent": [
+            22,
+            51,
+            52,
+            40
+          ],
+          "state": "closed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            372,
+            366,
+            240,
+            202
+          ],
+          "sourceGrid": [
+            328,
+            300,
+            327,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2183406113537118,
+          "visualExtent": [
+            22,
+            47,
+            52,
+            44
+          ],
+          "state": "opening",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            700,
+            339,
+            239,
+            229
+          ],
+          "sourceGrid": [
+            655,
+            300,
+            328,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2183406113537118,
+          "visualExtent": [
+            22,
+            41,
+            52,
+            50
+          ],
+          "state": "open_unclaimed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            96,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            1027,
+            339,
+            240,
+            229
+          ],
+          "sourceGrid": [
+            983,
+            300,
+            327,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.2183406113537118,
+          "visualExtent": [
+            22,
+            41,
+            52,
+            50
+          ],
+          "state": "claimed_empty",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2, hold until claimed, then 3; never replay unclaimed after claim",
+      "loop": false
+    },
+    {
+      "id": "br_depths_boss_coffer",
+      "name": "boss_coffer",
+      "kind": "treasure",
+      "atlas": "runtime/treasure.png",
+      "source": "source-art/treasure.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            39,
+            686,
+            250,
+            187
+          ],
+          "sourceGrid": [
+            0,
+            600,
+            328,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25316455696202533,
+          "visualExtent": [
+            16,
+            44,
+            63,
+            47
+          ],
+          "state": "closed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            367,
+            668,
+            250,
+            205
+          ],
+          "sourceGrid": [
+            328,
+            600,
+            327,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25316455696202533,
+          "visualExtent": [
+            16,
+            39,
+            63,
+            52
+          ],
+          "state": "opening",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            696,
+            636,
+            248,
+            237
+          ],
+          "sourceGrid": [
+            655,
+            600,
+            328,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25316455696202533,
+          "visualExtent": [
+            17,
+            31,
+            63,
+            60
+          ],
+          "state": "open_unclaimed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            192,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            1024,
+            636,
+            248,
+            237
+          ],
+          "sourceGrid": [
+            983,
+            600,
+            327,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.25316455696202533,
+          "visualExtent": [
+            17,
+            31,
+            63,
+            60
+          ],
+          "state": "claimed_empty",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2, hold until claimed, then 3; never replay unclaimed after claim",
+      "loop": false
+    },
+    {
+      "id": "br_depths_stone_reliquary",
+      "name": "stone_reliquary",
+      "kind": "treasure",
+      "atlas": "runtime/treasure.png",
+      "source": "source-art/treasure.png",
+      "pivot": [
+        48,
+        91
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            27,
+            971,
+            274,
+            190
+          ],
+          "sourceGrid": [
+            0,
+            900,
+            328,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.264026402640264,
+          "visualExtent": [
+            12,
+            41,
+            72,
+            50
+          ],
+          "state": "closed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            96,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            349,
+            969,
+            280,
+            192
+          ],
+          "sourceGrid": [
+            328,
+            900,
+            325,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.264026402640264,
+          "visualExtent": [
+            10,
+            40,
+            74,
+            51
+          ],
+          "state": "opening",
+          "suggestedVisualDurationMs": 120
+        },
+        {
+          "index": 2,
+          "rect": [
+            192,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            655,
+            968,
+            302,
+            193
+          ],
+          "sourceGrid": [
+            653,
+            900,
+            327,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.264026402640264,
+          "visualExtent": [
+            4,
+            40,
+            80,
+            51
+          ],
+          "state": "open_unclaimed",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            288,
+            288,
+            96,
+            96
+          ],
+          "pivot": [
+            48,
+            91
+          ],
+          "sourceRect": [
+            982,
+            970,
+            303,
+            191
+          ],
+          "sourceGrid": [
+            980,
+            900,
+            330,
+            300
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.264026402640264,
+          "visualExtent": [
+            4,
+            41,
+            80,
+            50
+          ],
+          "state": "claimed_empty",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "0 → 1 → 2, hold until claimed, then 3; never replay unclaimed after claim",
+      "loop": false
+    },
+    {
+      "id": "br_depths_barrel",
+      "name": "barrel",
+      "kind": "breakable",
+      "atlas": "runtime/breakables.png",
+      "source": "source-art/breakables.png",
+      "pivot": [
+        40,
+        75
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            43,
+            35,
+            254,
+            242
+          ],
+          "sourceGrid": [
+            0,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.13688212927756654,
+          "visualExtent": [
+            23,
+            42,
+            35,
+            33
+          ],
+          "state": "intact",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            354,
+            42,
+            246,
+            234
+          ],
+          "sourceGrid": [
+            316,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.13688212927756654,
+          "visualExtent": [
+            23,
+            43,
+            34,
+            32
+          ],
+          "state": "damaged",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            660,
+            53,
+            249,
+            223
+          ],
+          "sourceGrid": [
+            632,
+            0,
+            315,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.13688212927756654,
+          "visualExtent": [
+            23,
+            44,
+            34,
+            31
+          ],
+          "state": "breaking",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 3,
+          "rect": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            962,
+            130,
+            263,
+            147
+          ],
+          "sourceGrid": [
+            947,
+            0,
+            316,
+            312
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.13688212927756654,
+          "visualExtent": [
+            22,
+            55,
+            36,
+            20
+          ],
+          "state": "destroyed",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "select damage stages, hold debris until host removes or resets",
+      "loop": false
+    },
+    {
+      "id": "br_depths_crate",
+      "name": "crate",
+      "kind": "breakable",
+      "atlas": "runtime/breakables.png",
+      "source": "source-art/breakables.png",
+      "pivot": [
+        40,
+        75
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            80,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            48,
+            345,
+            244,
+            215
+          ],
+          "sourceGrid": [
+            0,
+            312,
+            316,
+            303
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.16091954022988506,
+          "visualExtent": [
+            20,
+            40,
+            39,
+            35
+          ],
+          "state": "intact",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            358,
+            348,
+            244,
+            212
+          ],
+          "sourceGrid": [
+            316,
+            312,
+            316,
+            303
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.16091954022988506,
+          "visualExtent": [
+            20,
+            41,
+            39,
+            34
+          ],
+          "state": "damaged",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            160,
+            80,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            656,
+            368,
+            259,
+            190
+          ],
+          "sourceGrid": [
+            632,
+            312,
+            315,
+            303
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.16091954022988506,
+          "visualExtent": [
+            19,
+            44,
+            42,
+            31
+          ],
+          "state": "breaking",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 3,
+          "rect": [
+            240,
+            80,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            962,
+            423,
+            261,
+            139
+          ],
+          "sourceGrid": [
+            947,
+            312,
+            316,
+            303
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.16091954022988506,
+          "visualExtent": [
+            18,
+            53,
+            42,
+            22
+          ],
+          "state": "destroyed",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "select damage stages, hold debris until host removes or resets",
+      "loop": false
+    },
+    {
+      "id": "br_depths_urn",
+      "name": "urn",
+      "kind": "breakable",
+      "atlas": "runtime/breakables.png",
+      "source": "source-art/breakables.png",
+      "pivot": [
+        40,
+        75
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            160,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            59,
+            617,
+            222,
+            238
+          ],
+          "sourceGrid": [
+            0,
+            615,
+            316,
+            314
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.14516129032258066,
+          "visualExtent": [
+            24,
+            40,
+            32,
+            35
+          ],
+          "state": "intact",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            80,
+            160,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            371,
+            620,
+            213,
+            237
+          ],
+          "sourceGrid": [
+            316,
+            615,
+            316,
+            314
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.14516129032258066,
+          "visualExtent": [
+            25,
+            41,
+            31,
+            34
+          ],
+          "state": "damaged",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            160,
+            160,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            674,
+            633,
+            232,
+            219
+          ],
+          "sourceGrid": [
+            632,
+            615,
+            315,
+            314
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.14516129032258066,
+          "visualExtent": [
+            23,
+            43,
+            34,
+            32
+          ],
+          "state": "breaking",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 3,
+          "rect": [
+            240,
+            160,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            967,
+            714,
+            248,
+            139
+          ],
+          "sourceGrid": [
+            947,
+            615,
+            316,
+            314
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.14516129032258066,
+          "visualExtent": [
+            22,
+            55,
+            36,
+            20
+          ],
+          "state": "destroyed",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "select damage stages, hold debris until host removes or resets",
+      "loop": false
+    },
+    {
+      "id": "br_depths_root_barricade",
+      "name": "root_barricade",
+      "kind": "breakable",
+      "atlas": "runtime/breakables.png",
+      "source": "source-art/breakables.png",
+      "pivot": [
+        40,
+        75
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            240,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            18,
+            932,
+            292,
+            241
+          ],
+          "sourceGrid": [
+            0,
+            929,
+            316,
+            317
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.22406639004149378,
+          "visualExtent": [
+            7,
+            21,
+            65,
+            54
+          ],
+          "state": "intact",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            80,
+            240,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            332,
+            931,
+            289,
+            237
+          ],
+          "sourceGrid": [
+            316,
+            929,
+            316,
+            317
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.22406639004149378,
+          "visualExtent": [
+            8,
+            22,
+            65,
+            53
+          ],
+          "state": "damaged",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            160,
+            240,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            642,
+            938,
+            291,
+            228
+          ],
+          "sourceGrid": [
+            632,
+            929,
+            315,
+            317
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.22406639004149378,
+          "visualExtent": [
+            7,
+            24,
+            65,
+            51
+          ],
+          "state": "breaking",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 3,
+          "rect": [
+            240,
+            240,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            954,
+            1013,
+            292,
+            153
+          ],
+          "sourceGrid": [
+            947,
+            929,
+            316,
+            317
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 255,
+          "scale": 0.22406639004149378,
+          "visualExtent": [
+            7,
+            41,
+            65,
+            34
+          ],
+          "state": "destroyed",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "select damage stages, hold debris until host removes or resets",
+      "loop": false
+    },
+    {
+      "id": "br_depths_copper_node",
+      "name": "copper_node",
+      "kind": "resource",
+      "atlas": "runtime/harvest-nodes.png",
+      "source": "source-art/harvest-nodes.png",
+      "pivot": [
+        40,
+        75
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            73,
+            16,
+            292,
+            230
+          ],
+          "sourceGrid": [
+            0,
+            0,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 254,
+          "scale": 0.15753424657534246,
+          "visualExtent": [
+            17,
+            39,
+            46,
+            36
+          ],
+          "state": "full",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            443,
+            16,
+            288,
+            228
+          ],
+          "sourceGrid": [
+            384,
+            0,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 253,
+          "scale": 0.15753424657534246,
+          "visualExtent": [
+            17,
+            39,
+            45,
+            36
+          ],
+          "state": "partly_depleted",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            809,
+            19,
+            288,
+            224
+          ],
+          "sourceGrid": [
+            768,
+            0,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 254,
+          "scale": 0.15753424657534246,
+          "visualExtent": [
+            17,
+            40,
+            45,
+            35
+          ],
+          "state": "nearly_depleted",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            1189,
+            25,
+            275,
+            217
+          ],
+          "sourceGrid": [
+            1152,
+            0,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 254,
+          "scale": 0.15753424657534246,
+          "visualExtent": [
+            18,
+            41,
+            43,
+            34
+          ],
+          "state": "depleted",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "select frame from actual resource stage; do not loop",
+      "loop": false
+    },
+    {
+      "id": "br_depths_crystal_node",
+      "name": "crystal_node",
+      "kind": "resource",
+      "atlas": "runtime/harvest-nodes.png",
+      "source": "source-art/harvest-nodes.png",
+      "pivot": [
+        40,
+        75
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            80,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            83,
+            270,
+            263,
+            215
+          ],
+          "sourceGrid": [
+            0,
+            256,
+            384,
+            249
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 253,
+          "scale": 0.17424242424242425,
+          "visualExtent": [
+            17,
+            38,
+            46,
+            37
+          ],
+          "state": "full",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            453,
+            288,
+            264,
+            198
+          ],
+          "sourceGrid": [
+            384,
+            256,
+            384,
+            249
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 253,
+          "scale": 0.17424242424242425,
+          "visualExtent": [
+            17,
+            41,
+            46,
+            35
+          ],
+          "state": "partly_depleted",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            160,
+            80,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            823,
+            317,
+            262,
+            167
+          ],
+          "sourceGrid": [
+            768,
+            256,
+            384,
+            249
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 253,
+          "scale": 0.17424242424242425,
+          "visualExtent": [
+            17,
+            46,
+            46,
+            29
+          ],
+          "state": "nearly_depleted",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            240,
+            80,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            1193,
+            337,
+            257,
+            148
+          ],
+          "sourceGrid": [
+            1152,
+            256,
+            384,
+            249
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 253,
+          "scale": 0.17424242424242425,
+          "visualExtent": [
+            18,
+            49,
+            45,
+            26
+          ],
+          "state": "depleted",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "select frame from actual resource stage; do not loop",
+      "loop": false
+    },
+    {
+      "id": "br_depths_cave_mushrooms",
+      "name": "cave_mushrooms",
+      "kind": "resource",
+      "atlas": "runtime/harvest-nodes.png",
+      "source": "source-art/harvest-nodes.png",
+      "pivot": [
+        40,
+        75
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            160,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            67,
+            507,
+            289,
+            234
+          ],
+          "sourceGrid": [
+            0,
+            505,
+            384,
+            260
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 254,
+          "scale": 0.1522491349480969,
+          "visualExtent": [
+            18,
+            39,
+            44,
+            36
+          ],
+          "state": "full",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            80,
+            160,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            441,
+            526,
+            283,
+            215
+          ],
+          "sourceGrid": [
+            384,
+            505,
+            384,
+            260
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 254,
+          "scale": 0.1522491349480969,
+          "visualExtent": [
+            18,
+            42,
+            43,
+            33
+          ],
+          "state": "partly_depleted",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            160,
+            160,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            812,
+            574,
+            280,
+            166
+          ],
+          "sourceGrid": [
+            768,
+            505,
+            384,
+            260
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 253,
+          "scale": 0.1522491349480969,
+          "visualExtent": [
+            19,
+            50,
+            43,
+            25
+          ],
+          "state": "nearly_depleted",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            240,
+            160,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            1182,
+            609,
+            276,
+            128
+          ],
+          "sourceGrid": [
+            1152,
+            505,
+            384,
+            260
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 254,
+          "scale": 0.1522491349480969,
+          "visualExtent": [
+            19,
+            56,
+            42,
+            19
+          ],
+          "state": "depleted",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "select frame from actual resource stage; do not loop",
+      "loop": false
+    },
+    {
+      "id": "br_depths_silk_cocoon",
+      "name": "silk_cocoon",
+      "kind": "resource",
+      "atlas": "runtime/harvest-nodes.png",
+      "source": "source-art/harvest-nodes.png",
+      "pivot": [
+        40,
+        75
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            240,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            64,
+            768,
+            297,
+            244
+          ],
+          "sourceGrid": [
+            0,
+            765,
+            384,
+            259
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 254,
+          "scale": 0.20875420875420875,
+          "visualExtent": [
+            9,
+            24,
+            62,
+            51
+          ],
+          "state": "full",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 1,
+          "rect": [
+            80,
+            240,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            433,
+            767,
+            296,
+            244
+          ],
+          "sourceGrid": [
+            384,
+            765,
+            384,
+            259
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 254,
+          "scale": 0.20875420875420875,
+          "visualExtent": [
+            9,
+            24,
+            62,
+            51
+          ],
+          "state": "partly_depleted",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 2,
+          "rect": [
+            160,
+            240,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            803,
+            771,
+            297,
+            237
+          ],
+          "sourceGrid": [
+            768,
+            765,
+            384,
+            259
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 254,
+          "scale": 0.20875420875420875,
+          "visualExtent": [
+            9,
+            26,
+            62,
+            49
+          ],
+          "state": "nearly_depleted",
+          "suggestedVisualDurationMs": null
+        },
+        {
+          "index": 3,
+          "rect": [
+            240,
+            240,
+            80,
+            80
+          ],
+          "pivot": [
+            40,
+            75
+          ],
+          "sourceRect": [
+            1177,
+            771,
+            290,
+            234
+          ],
+          "sourceGrid": [
+            1152,
+            765,
+            384,
+            259
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 142,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 253,
+          "scale": 0.20875420875420875,
+          "visualExtent": [
+            10,
+            26,
+            61,
+            49
+          ],
+          "state": "depleted",
+          "suggestedVisualDurationMs": null
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "select frame from actual resource stage; do not loop",
+      "loop": false
+    }
+  ],
+  "clips": [
+    {
+      "id": "br_depths_reward_sparkle",
+      "name": "reward_sparkle",
+      "kind": "effect",
+      "atlas": "runtime/pickups-fx.png",
+      "source": "source-art/pickups-fx.png",
+      "pivot": [
+        32,
+        32
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            128,
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            32
+          ],
+          "sourceRect": [
+            218,
+            616,
+            56,
+            58
+          ],
+          "sourceGrid": [
+            0,
+            512,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 65,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 250,
+          "scale": 0.21323529411764705,
+          "visualExtent": [
+            38,
+            27,
+            12,
+            12
+          ],
+          "state": "start",
+          "suggestedVisualDurationMs": 100
+        },
+        {
+          "index": 1,
+          "rect": [
+            64,
+            128,
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            32
+          ],
+          "sourceRect": [
+            523,
+            592,
+            120,
+            107
+          ],
+          "sourceGrid": [
+            384,
+            512,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 65,
+          "sourceNoisePixelsRemoved": 1,
+          "sourceMaxAlpha": 252,
+          "scale": 0.21323529411764705,
+          "visualExtent": [
+            21,
+            22,
+            26,
+            23
+          ],
+          "state": "rise",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 2,
+          "rect": [
+            128,
+            128,
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            32
+          ],
+          "sourceRect": [
+            824,
+            562,
+            213,
+            166
+          ],
+          "sourceGrid": [
+            768,
+            512,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 65,
+          "sourceNoisePixelsRemoved": 1,
+          "sourceMaxAlpha": 253,
+          "scale": 0.21323529411764705,
+          "visualExtent": [
+            3,
+            15,
+            45,
+            35
+          ],
+          "state": "peak",
+          "suggestedVisualDurationMs": 130
+        },
+        {
+          "index": 3,
+          "rect": [
+            192,
+            128,
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            32
+          ],
+          "sourceRect": [
+            1209,
+            585,
+            159,
+            129
+          ],
+          "sourceGrid": [
+            1152,
+            512,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 65,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 246,
+          "scale": 0.21323529411764705,
+          "visualExtent": [
+            3,
+            20,
+            34,
+            28
+          ],
+          "state": "fade",
+          "suggestedVisualDurationMs": 160
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "one-shot sparkle or pulse on engine request",
+      "loop": false
+    },
+    {
+      "id": "br_depths_hazard_warning",
+      "name": "hazard_warning",
+      "kind": "effect",
+      "atlas": "runtime/pickups-fx.png",
+      "source": "source-art/pickups-fx.png",
+      "pivot": [
+        32,
+        32
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "rect": [
+            0,
+            192,
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            32
+          ],
+          "sourceRect": [
+            168,
+            831,
+            146,
+            103
+          ],
+          "sourceGrid": [
+            0,
+            768,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 65,
+          "sourceNoisePixelsRemoved": 8,
+          "sourceMaxAlpha": 181,
+          "scale": 0.2248062015503876,
+          "visualExtent": [
+            27,
+            17,
+            33,
+            23
+          ],
+          "state": "start",
+          "suggestedVisualDurationMs": 100
+        },
+        {
+          "index": 1,
+          "rect": [
+            64,
+            192,
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            32
+          ],
+          "sourceRect": [
+            504,
+            821,
+            168,
+            118
+          ],
+          "sourceGrid": [
+            384,
+            768,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 65,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 250,
+          "scale": 0.2248062015503876,
+          "visualExtent": [
+            16,
+            15,
+            38,
+            27
+          ],
+          "state": "rise",
+          "suggestedVisualDurationMs": 110
+        },
+        {
+          "index": 2,
+          "rect": [
+            128,
+            192,
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            32
+          ],
+          "sourceRect": [
+            843,
+            812,
+            184,
+            142
+          ],
+          "sourceGrid": [
+            768,
+            768,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 65,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 252,
+          "scale": 0.2248062015503876,
+          "visualExtent": [
+            6,
+            13,
+            41,
+            32
+          ],
+          "state": "peak",
+          "suggestedVisualDurationMs": 130
+        },
+        {
+          "index": 3,
+          "rect": [
+            192,
+            192,
+            64,
+            64
+          ],
+          "pivot": [
+            32,
+            32
+          ],
+          "sourceRect": [
+            1215,
+            828,
+            148,
+            103
+          ],
+          "sourceGrid": [
+            1152,
+            768,
+            384,
+            256
+          ],
+          "sourceCoreAtCut": 0,
+          "sourceThreshold": 65,
+          "sourceNoisePixelsRemoved": 0,
+          "sourceMaxAlpha": 195,
+          "scale": 0.2248062015503876,
+          "visualExtent": [
+            3,
+            17,
+            33,
+            23
+          ],
+          "state": "fade",
+          "suggestedVisualDurationMs": 160
+        }
+      ],
+      "authority": "simulation chooses states; no collision, damage, reward or save authority",
+      "playback": "one-shot sparkle or pulse on engine request",
+      "loop": true
+    }
+  ],
+  "pickups": [
+    {
+      "id": "br_depths_pickup_gold_coins",
+      "name": "gold_coins",
+      "atlas": "runtime/pickups-fx.png",
+      "index": 0,
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        59
+      ],
+      "sourceRect": [
+        124,
+        88,
+        216,
+        142
+      ],
+      "sourceGrid": [
+        0,
+        0,
+        384,
+        256
+      ],
+      "sourceCoreAtCut": 0,
+      "sourceThreshold": 142,
+      "sourceNoisePixelsRemoved": 0,
+      "sourceMaxAlpha": 253,
+      "scale": 0.11555555555555555,
+      "visualExtent": [
+        20,
+        43,
+        25,
+        16
+      ],
+      "source": "source-art/pickups-fx.png",
+      "authority": "visual only; no loot ID or value"
+    },
+    {
+      "id": "br_depths_pickup_silver_coins",
+      "name": "silver_coins",
+      "atlas": "runtime/pickups-fx.png",
+      "index": 1,
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        59
+      ],
+      "sourceRect": [
+        478,
+        89,
+        225,
+        143
+      ],
+      "sourceGrid": [
+        384,
+        0,
+        384,
+        256
+      ],
+      "sourceCoreAtCut": 0,
+      "sourceThreshold": 142,
+      "sourceNoisePixelsRemoved": 0,
+      "sourceMaxAlpha": 253,
+      "scale": 0.11555555555555555,
+      "visualExtent": [
+        19,
+        42,
+        26,
+        17
+      ],
+      "source": "source-art/pickups-fx.png",
+      "authority": "visual only; no loot ID or value"
+    },
+    {
+      "id": "br_depths_pickup_copper_ore",
+      "name": "copper_ore",
+      "atlas": "runtime/pickups-fx.png",
+      "index": 2,
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        59
+      ],
+      "sourceRect": [
+        830,
+        86,
+        225,
+        149
+      ],
+      "sourceGrid": [
+        768,
+        0,
+        384,
+        256
+      ],
+      "sourceCoreAtCut": 0,
+      "sourceThreshold": 142,
+      "sourceNoisePixelsRemoved": 0,
+      "sourceMaxAlpha": 253,
+      "scale": 0.11555555555555555,
+      "visualExtent": [
+        19,
+        42,
+        26,
+        17
+      ],
+      "source": "source-art/pickups-fx.png",
+      "authority": "visual only; no loot ID or value"
+    },
+    {
+      "id": "br_depths_pickup_crystal_shard",
+      "name": "crystal_shard",
+      "atlas": "runtime/pickups-fx.png",
+      "index": 3,
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        59
+      ],
+      "sourceRect": [
+        1197,
+        73,
+        211,
+        160
+      ],
+      "sourceGrid": [
+        1152,
+        0,
+        384,
+        256
+      ],
+      "sourceCoreAtCut": 0,
+      "sourceThreshold": 142,
+      "sourceNoisePixelsRemoved": 0,
+      "sourceMaxAlpha": 253,
+      "scale": 0.11555555555555555,
+      "visualExtent": [
+        20,
+        41,
+        24,
+        18
+      ],
+      "source": "source-art/pickups-fx.png",
+      "authority": "visual only; no loot ID or value"
+    },
+    {
+      "id": "br_depths_pickup_iron_key",
+      "name": "iron_key",
+      "atlas": "runtime/pickups-fx.png",
+      "index": 0,
+      "rect": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        59
+      ],
+      "sourceRect": [
+        133,
+        323,
+        203,
+        170
+      ],
+      "sourceGrid": [
+        0,
+        256,
+        384,
+        256
+      ],
+      "sourceCoreAtCut": 0,
+      "sourceThreshold": 142,
+      "sourceNoisePixelsRemoved": 0,
+      "sourceMaxAlpha": 253,
+      "scale": 0.10743801652892562,
+      "visualExtent": [
+        21,
+        41,
+        22,
+        18
+      ],
+      "source": "source-art/pickups-fx.png",
+      "authority": "visual only; no loot ID or value"
+    },
+    {
+      "id": "br_depths_pickup_rune_token",
+      "name": "rune_token",
+      "atlas": "runtime/pickups-fx.png",
+      "index": 1,
+      "rect": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        59
+      ],
+      "sourceRect": [
+        475,
+        328,
+        215,
+        162
+      ],
+      "sourceGrid": [
+        384,
+        256,
+        384,
+        256
+      ],
+      "sourceCoreAtCut": 0,
+      "sourceThreshold": 142,
+      "sourceNoisePixelsRemoved": 0,
+      "sourceMaxAlpha": 253,
+      "scale": 0.10743801652892562,
+      "visualExtent": [
+        20,
+        42,
+        23,
+        17
+      ],
+      "source": "source-art/pickups-fx.png",
+      "authority": "visual only; no loot ID or value"
+    },
+    {
+      "id": "br_depths_pickup_rolled_parchment",
+      "name": "rolled_parchment",
+      "atlas": "runtime/pickups-fx.png",
+      "index": 2,
+      "rect": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        59
+      ],
+      "sourceRect": [
+        822,
+        325,
+        224,
+        165
+      ],
+      "sourceGrid": [
+        768,
+        256,
+        384,
+        256
+      ],
+      "sourceCoreAtCut": 0,
+      "sourceThreshold": 142,
+      "sourceNoisePixelsRemoved": 0,
+      "sourceMaxAlpha": 253,
+      "scale": 0.10743801652892562,
+      "visualExtent": [
+        20,
+        41,
+        24,
+        18
+      ],
+      "source": "source-art/pickups-fx.png",
+      "authority": "visual only; no loot ID or value"
+    },
+    {
+      "id": "br_depths_pickup_treasure_sack",
+      "name": "treasure_sack",
+      "atlas": "runtime/pickups-fx.png",
+      "index": 3,
+      "rect": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        59
+      ],
+      "sourceRect": [
+        1180,
+        308,
+        242,
+        192
+      ],
+      "sourceGrid": [
+        1152,
+        256,
+        384,
+        256
+      ],
+      "sourceCoreAtCut": 0,
+      "sourceThreshold": 142,
+      "sourceNoisePixelsRemoved": 0,
+      "sourceMaxAlpha": 253,
+      "scale": 0.10743801652892562,
+      "visualExtent": [
+        19,
+        38,
+        26,
+        21
+      ],
+      "source": "source-art/pickups-fx.png",
+      "authority": "visual only; no loot ID or value"
+    }
+  ],
+  "previews": [
+    {
+      "file": "previews/gates-contact.webp",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 220564,
+      "sha256": "b9be71ef26850ad354a1b0114003cca438ff749c916530e415c1be27140c0fcb",
+      "kind": "runtime contact sheet"
+    },
+    {
+      "file": "previews/gates-motion.gif",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "bytes": 420895,
+      "sha256": "93dc0980ae258781a4da5dfc5c3124ccf0e45c9275658bd47a769d78c80f8d6b",
+      "kind": "four-state demonstration; GIF repeats for review only"
+    },
+    {
+      "file": "previews/switches-contact.webp",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 86512,
+      "sha256": "5155fc320dcd96c44469fe020632cffea30d049b421bdceb714a4b811a358ca2",
+      "kind": "runtime contact sheet"
+    },
+    {
+      "file": "previews/switches-motion.gif",
+      "dimensions": [
+        1024,
+        256
+      ],
+      "bytes": 153160,
+      "sha256": "8dad2170a010f19313116373f58901b6dd5922ab9b6280d81a1f4bbe2fb01a78",
+      "kind": "four-state demonstration; GIF repeats for review only"
+    },
+    {
+      "file": "previews/mechanical-traps-contact.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "bytes": 87042,
+      "sha256": "8665260a766b249d7dc1c2768ea675be14485580e1405d78c936ecef91d388f9",
+      "kind": "runtime contact sheet"
+    },
+    {
+      "file": "previews/mechanical-traps-motion.gif",
+      "dimensions": [
+        768,
+        192
+      ],
+      "bytes": 154235,
+      "sha256": "576e8bb160d6096d8931448887ad2ee073c8092982a53a2ccd87ce5c8067e231",
+      "kind": "four-state demonstration; GIF repeats for review only"
+    },
+    {
+      "file": "previews/elemental-traps-contact.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "bytes": 83084,
+      "sha256": "e6c58f1c992263f19f38d8aaefa266b5087cc3019a860fc7c23341aa91461130",
+      "kind": "runtime contact sheet"
+    },
+    {
+      "file": "previews/elemental-traps-motion.gif",
+      "dimensions": [
+        768,
+        192
+      ],
+      "bytes": 141719,
+      "sha256": "8cc99f22c87f38ea80805f26a8817b93cf235b3f4af715198bd9075f8cb97845",
+      "kind": "four-state demonstration; GIF repeats for review only"
+    },
+    {
+      "file": "previews/treasure-contact.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "bytes": 71402,
+      "sha256": "dae8921efb9f22c4f13b88ec07bcef70bfff08189e681295f7ee51939ee10eda",
+      "kind": "runtime contact sheet"
+    },
+    {
+      "file": "previews/treasure-motion.gif",
+      "dimensions": [
+        768,
+        192
+      ],
+      "bytes": 118924,
+      "sha256": "3325904d771776a5f801a221c6298ee7384f60d1188d4c8e13d832f42cfa3643",
+      "kind": "four-state demonstration; GIF repeats for review only"
+    },
+    {
+      "file": "previews/breakables-contact.webp",
+      "dimensions": [
+        640,
+        640
+      ],
+      "bytes": 41728,
+      "sha256": "fb840f3716e1490e8cb61fca21acfbeed9c3ff35571db86ec7905443fa064a46",
+      "kind": "runtime contact sheet"
+    },
+    {
+      "file": "previews/breakables-motion.gif",
+      "dimensions": [
+        640,
+        160
+      ],
+      "bytes": 63425,
+      "sha256": "1e3b5e91eee3efd553457e4b092ea9567e72cea56246f92ada5eec87cf26648d",
+      "kind": "four-state demonstration; GIF repeats for review only"
+    },
+    {
+      "file": "previews/harvest-nodes-contact.webp",
+      "dimensions": [
+        640,
+        640
+      ],
+      "bytes": 45256,
+      "sha256": "663a24534846875c9a349cdcc50d3dbaa289d7a9a79efa845713b52f04d88599",
+      "kind": "runtime contact sheet"
+    },
+    {
+      "file": "previews/harvest-nodes-motion.gif",
+      "dimensions": [
+        640,
+        160
+      ],
+      "bytes": 68762,
+      "sha256": "a24205c50632e0c0aa84cf4bab70c263c278239d897a002640afa3855afd85cb",
+      "kind": "four-state demonstration; GIF repeats for review only"
+    },
+    {
+      "file": "previews/pickups-fx-contact.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "bytes": 14092,
+      "sha256": "ecfee1157109d96277a0dcdfe6bb3560ab16f9d175c6ad51c23aefb09fc0bfc3",
+      "kind": "runtime contact sheet"
+    },
+    {
+      "file": "previews/effects-motion.gif",
+      "dimensions": [
+        384,
+        192
+      ],
+      "bytes": 12214,
+      "sha256": "a43899dd01213ea87dc043840310fa9d94ac2909afc2e14f9c6154abf706660a",
+      "kind": "two effect sequences, demo timing"
+    },
+    {
+      "file": "previews/warrens-state-showcase.webp",
+      "dimensions": [
+        1024,
+        624
+      ],
+      "bytes": 290014,
+      "sha256": "52e3065d898cba16b1a37c48aae34f9cf1350b3511caf3bd9ed0c5d3b4bea608",
+      "kind": "sprites on the previous pack terrain; art mockup, not game screenshot"
+    }
+  ],
+  "design": [
+    {
+      "file": "design/interaction-contract.json",
+      "bytes": 4239,
+      "sha256": "07bbfcec6041ff6df39505552d8ddf7f9d3b090978ac6f7ee90b31898aa81970"
+    }
+  ],
+  "notes": [
+    "Four authored state images per object; no animation has gameplay authority.",
+    "All sprite IDs are proposed visual keys only.",
+    "Existing Blackroot Depths roadmap describes unimplemented design.",
+    "One front-facing view; dart local cue faces east, not a directional projectile atlas."
+  ],
+  "previewDependencies": [
+    {
+      "pack": "BR-DEPTHS-ART-001",
+      "file": "runtime/terrain.png",
+      "sha256": "8d4662cfe60137397ce4e107c6ebcaa188ac07465d26e25c1757eeee67f9959b"
+    }
+  ],
+  "validation": {
+    "stateFamilies": 28,
+    "objectFrames": 112,
+    "effectClips": 2,
+    "effectFrames": 8,
+    "pickups": 8,
+    "sourceMasters": 8,
+    "atlasCount": 8,
+    "cells": 128,
+    "integrated": false
+  }
+}

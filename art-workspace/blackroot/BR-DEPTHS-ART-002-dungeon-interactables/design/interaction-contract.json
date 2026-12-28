@@ -1,0 +1,23 @@
+{
+  "packId": "BR-DEPTHS-ART-002",
+  "status": "art handoff; proposed data contract, not gameplay",
+  "scope": "Rootbound Warrens layers 1–10",
+  "stateMapping": {
+    "gate": {"states": ["closed", "opening_1", "opening_2", "open"], "transitions": "engine-authorized opening or reversal; keep same frame/pivot", "collision": "closed until host says passage is traversable; safe closing must not trap Gruk", "persistence": "engine owns gate unlock and door position"},
+    "switch": {"states": ["inactive", "transition_1", "transition_2", "active"], "transitions": "on accepted lever pull, plate depression, rune lock unlock or earned checkpoint", "collision": "engine owns footprints and interaction reach", "persistence": "checkpoint only earned after the corresponding boss; candidate layers 5 and 10; never auto-unlock from animation"},
+    "trap": {"states": ["dormant", "warning", "active", "recovery"], "transitions": "host selects state; warning stays visible for the real telegraph window; active only during real hazard; do not schedule damage from GIF/frame timing", "collision": "host owns damaging area, ray, projectile, warnings, actor overlap and cooldown", "persistence": "host owns resets and single-use behavior; rubble can stay settled"},
+    "treasure": {"states": ["closed", "opening", "open_unclaimed", "claimed_empty"], "transitions": "open after accepted interaction; hold unclaimed until reward transaction commits; claimed empty must restore without replaying reward", "collision": "host owns footprint; open lid extends visually only", "persistence": "loot identity, eligibility, claim, save and duplicate protection are engine-owned"},
+    "breakable": {"states": ["intact", "damaged", "breaking", "destroyed"], "transitions": "accepted hit or damage threshold; breaking may play as a brief cosmetic pose; hold destroyed based on actual state", "collision": "engine owns collider removal and passability", "persistence": "host owns breakable state and drop eligibility"},
+    "resource": {"states": ["full", "partly_depleted", "nearly_depleted", "depleted"], "transitions": "choose sprite from actual remaining resource stage; no per-frame reward", "collision": "host owns gather reach and footprints", "persistence": "host owns yield, depletion and respawn"}
+  },
+  "specialCases": [
+    {"asset":"br_depths_dart_emitter_east","note":"Baked east-going local streak only; actual aimed projectile and damage belong to engine. Do not rotate entire masonry block; other orientations need separate art if required."},
+    {"asset":"br_depths_pendulum_blade","note":"Four poses are a tell/contact/recovery representation, not continuous swept collision. Keep rendered hazard direction consistent with engine."},
+    {"asset":"br_depths_rubble_fall","note":"Warning dust, contact debris and final debris separate by pose. Can hold final state for once-ever collapse."},
+    {"asset":"br_depths_checkpoint_dais","note":"Use new inactive/active sequence instead of the static first-pack landmark for checkpoint instances; decorative rest alcoves are not earned checkpoints."},
+    {"asset":"br_depths_hazard_warning","note":"Optional geometric overlay with no hitbox. Keep warning readable in non-color ways; don't substitute the overlay for actual warning."},
+    {"asset":"br_depths_reward_sparkle","note":"One-shot cosmetic effect only after the authoritative reward event; no rewards in the clip."}
+  ],
+  "recommendations": ["Use nearest-neighbor sampling; bottom-center pivots for world objects and centered pivots for effects.", "Prefer spatially readable threat outlines and shape changes; reduce motion by selecting stable state frames, with non-animated warning retained.", "Load atlases by dungeon family as needed.", "Respect the current Depths roadmap; IDs, traps, specific rewards and resource types are proposal-only and require registration in an isolated implementation branch.", "Test save/load, duplicate claims, warnings/collision, gate traversal, mobile and desktop, and character scale before integration."],
+  "notImplemented":["actual dungeon geometry","trap timing or damage","puzzles","loot or drop tables","resource economy","checkpoint unlock rules","save schema","enemy or boss combat"]
+}

@@ -443,6 +443,20 @@
       "artDeliverables": 7,
       "notes": "7 runtime atlases: 80 terrain/edge cells, 38 static sprites, 16 ambient frames (4 clips); six original source masters, ten floor palettes, one 42x28 layout blockout, manifest, preview and validation. 134 cell bounds and 384 seam pairs passed. Engine/character/collision and gameplay QA pending. No enemies, trap state sprites or final levels.",
       "packPath": "BR-DEPTHS-ART-001-rootbound-warrens"
+    },
+    {
+      "id": "BR-DEPTHS-ART-002",
+      "title": "Rootbound Warrens — animated dungeon interactables, traps, gates and treasure",
+      "priority": "P0",
+      "phase": "depths-expansion",
+      "status": "generated",
+      "dependencies": [
+        "BR-DEPTHS-ART-001"
+      ],
+      "branchGate": "Separate owner-approved Blackroot Depths implementation; no gameplay, balance or live changes",
+      "artDeliverables": 8,
+      "notes": "Eight runtime atlases + original source masters; 28 object families × 4 state frames, two four-frame FX clips, eight world pickups; 128 verified atlas cells, eight motion previews, art context gallery and integration contract. Front-facing gates and east dart cue only; runtime/interaction/save/animation QA pending.",
+      "packPath": "BR-DEPTHS-ART-002-dungeon-interactables"
     }
   ]
 }
