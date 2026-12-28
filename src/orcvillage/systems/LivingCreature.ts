@@ -7,7 +7,10 @@ type Point={x:number;y:number};
 /** How long a drawn body lies before it fades. */
 const restTime=1500,fadeTime=450;
 /** What encounters tell an actor. Combat timing and positions stay with the scene. */
-export type CreaturePose=Pick<CreatureAnimation,'move'|'idle'|'relocate'|'attack'|'contact'|'cancelAttack'|'hit'|'die'|'tick'>;
+export type CreaturePose=Pick<CreatureAnimation,'move'|'idle'|'relocate'|'attack'|'contact'|'cancelAttack'|'hit'|'die'|'tick'>&{
+ /** Turns towards something while standing. */
+ watch?(point:Point):void;
+};
 
 /** Adds a creature drawn with its own movement sheet, or returns undefined if that art did not load. */
 export function addLivingCreature(scene:Phaser.Scene,id:string,x:number,y:number){
@@ -66,6 +69,10 @@ export class LivingCreature implements CreaturePose {
   if(this.now-this.lastMove<100)return;
   this.travel={x:0,y:0};
   this.body.move(0);
+ }
+ watch(point:Point){
+  if(this.striking||this.dying||this.now-this.lastMove<100)return;
+  this.body.motion.face(point.x-this.actor.x,point.y-this.actor.y);this.nextGlance=this.now+1500;
  }
  relocate(){this.cancelAttack();this.lastMove=-Infinity;this.idle();}
 

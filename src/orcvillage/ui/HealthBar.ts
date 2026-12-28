@@ -1,2 +1,19 @@
 import Phaser from 'phaser';import {animatedActor} from '../assets/AnimatedActor';
-export class HealthBar {private g:Phaser.GameObjects.Graphics;constructor(scene:Phaser.Scene){this.g=scene.add.graphics().setDepth(880);}update(sprite:Phaser.GameObjects.Sprite,hp:number,max:number,color:number){const headroom=animatedActor(sprite)?.headroom;const x=Math.round(sprite.x-18),y=Math.round((headroom===undefined?sprite.getTopCenter().y:sprite.y-headroom)-8);this.g.clear().setVisible(true).fillStyle(0x20231a).fillRect(x,y,36,6).fillStyle(0x592d29).fillRect(x+1,y+1,34,4).fillStyle(color).fillRect(x+1,y+1,Math.floor(34*Math.max(0,Math.min(1,hp/max))),4);}hide(){this.g.clear();}destroy(){this.g.destroy();}}
+/** A small bar over a body. It is only redrawn when it changes; otherwise it just moves. */
+export class HealthBar {
+ private readonly g:Phaser.GameObjects.Graphics;
+ private drawn='';
+ constructor(scene:Phaser.Scene){this.g=scene.add.graphics().setDepth(880).setVisible(false);}
+ /** `trim` frames the bar, to mark an elite, a rallied or a staggered enemy. */
+ update(sprite:Phaser.GameObjects.Sprite,hp:number,max:number,color:number,trim?:number){
+  const headroom=animatedActor(sprite)?.headroom,fill=Math.floor(34*Math.max(0,Math.min(1,hp/max))),state=fill+'/'+color+'/'+trim;
+  if(this.drawn!==state){
+   this.drawn=state;this.g.clear();
+   if(trim!==undefined)this.g.fillStyle(trim).fillRect(-1,-1,38,8);
+   this.g.fillStyle(0x20231a).fillRect(0,0,36,6).fillStyle(0x592d29).fillRect(1,1,34,4).fillStyle(color).fillRect(1,1,fill,4);
+  }
+  this.g.setVisible(true).setPosition(Math.round(sprite.x-18),Math.round((headroom===undefined?sprite.getTopCenter().y:sprite.y-headroom)-8));
+ }
+ hide(){this.g.setVisible(false);}
+ destroy(){this.g.destroy();}
+}

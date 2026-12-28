@@ -1,4 +1,5 @@
 import type {WeaponFamily} from './data-combat';
+import type {HitShape} from './systems/HitShapes';
 
 /** How a fighting implement handles, whatever its item statistics are. New weapon families only need a row here. */
 export type StyleId=WeaponFamily|'mace'|'crossbow'|'tool'|'unarmed';
@@ -48,9 +49,14 @@ export interface AbilityDefinition {
  /** Repeats while its control is held. */
  repeat?:boolean;
  duration?:number;stagger?:number;targets?:number;arc?:number;shield?:boolean;
+ /** Ground a melee blow covers. Without one it is a cone as long and wide as the weapon allows.
+  * `share` is the part of the damage that reaches anyone but the enemy aimed at. */
+ hit?:{shape:HitShape;range?:number;width?:number;share?:number};
  /** Goes through an enemy guard and opens it. */
  breaksGuard?:boolean;
- projectile?:{speed:number;range:number;radius:number;pierce:number;damage:number;ammo:'stone'};
+ projectile?:{speed:number;range:number;radius:number;pierce:number;damage:number;ammo:'stone';
+  /** Damage kept by each further target it passes through. */
+  pierceShare?:number};
  animation:'attack'|'throw'|'guard'|'none';sound?:'sword-swing';
 }
 const swing=(windup:number,active:number,recovery:number):AbilityTiming=>({windup,active,recovery});
@@ -75,7 +81,7 @@ export const combatAbilities = {
  bash:{name:'Shield Bash',description:'A short shove that interrupts most enemies.',icon:icons.shield,kind:'strike',
   level:12,stamina:9,cooldown:6500,coefficient:.65,timing:swing(180,60,360),movement:.6,stagger:480,shield:true,breaksGuard:true,animation:'attack'},
  cleave:{name:'Cleave',description:'A wide swing through up to three enemies.',icon:'weapons-tools/greatsword',kind:'strike',
-  level:15,stamina:11,cooldown:5500,coefficient:1.15,timing:swing(300,80,470),paced:true,movement:.5,targets:3,arc:108,stagger:120,animation:'attack',sound:'sword-swing'},
+  level:15,stamina:11,cooldown:5500,coefficient:1.15,timing:swing(300,80,470),paced:true,movement:.5,targets:3,arc:108,hit:{shape:'sweep',share:1},stagger:120,animation:'attack',sound:'sword-swing'},
  cry:{name:'Orcish Battle Cry',description:'Raises attack power by 15%.',icon:'loot/boar-tusk',kind:'self',
   level:20,stamina:7,cooldown:26000,coefficient:0,timing:instant,movement:1,duration:15000,animation:'none'},
  hamstring:{name:'Hamstring',description:'Slows the target.',icon:'weapons-tools/dagger',kind:'strike',
@@ -87,7 +93,7 @@ export const combatAbilities = {
  wind:{name:'Second Wind',description:'Restores a quarter of maximum stamina.',icon:'resources/feather',kind:'self',
   level:50,stamina:0,cooldown:35000,coefficient:0,timing:instant,movement:1,animation:'none'},
  fury:{name:"Warlord’s Fury",description:'A crushing sweep through up to three enemies.',icon:'weapons-tools/warhammer',kind:'strike',
-  level:75,stamina:18,cooldown:21000,coefficient:2.15,timing:swing(450,90,620),paced:true,movement:.4,stagger:400,targets:3,breaksGuard:true,animation:'attack',sound:'sword-swing'},
+  level:75,stamina:18,cooldown:21000,coefficient:2.15,timing:swing(450,90,620),paced:true,movement:.4,stagger:400,targets:3,hit:{shape:'sweep',share:1},breaksGuard:true,animation:'attack',sound:'sword-swing'},
 } as const satisfies Record<string,AbilityDefinition>;
 export type AbilityId=keyof typeof combatAbilities;
 export const ability=(id:AbilityId):AbilityDefinition=>combatAbilities[id];
@@ -104,6 +110,8 @@ export const combatTuning={
  /** Weapon damage was balanced for one swing per interval. Attacks without a cooldown now come almost twice as
   * often, so each carries this share of it. Light to heavy stays 1 : 2.25 and existing gear keeps its worth. */
  swingShare:.65,
+ /** Part of an ordinary blow that carries through to a second or third enemy. */
+ secondaryShare:.7,
  buffer:260,
  /** Gruk keeps his current target while it is within this arc ahead of him. */
  focusArc:140,

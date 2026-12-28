@@ -11,10 +11,12 @@ import {animatedActor} from './AnimatedActor';
  * is a stand-in until the art in COMBAT_ASSET_REQUIREMENTS.md arrives. None of it feeds back into the rules.
  */
 export type Missile='rock'|'arrow'|'enemy-arrow';
-const tones={plain:'#d8e1d0',damage:'#ffb18a',critical:'#ffe07b',good:'#a9e6ff',bad:'#ff8b6b'} as const;
+const tones={plain:'#d8e1d0',damage:'#ffb18a',critical:'#ffe07b',good:'#a9e6ff',mend:'#8fe88f',bad:'#ff8b6b'} as const;
 
 export class CombatEffects {
  private readonly guards=new Map<Phaser.GameObjects.Sprite,Phaser.GameObjects.Graphics>();
+ private light?:Phaser.GameObjects.Ellipse;
+ private aimed?:Phaser.GameObjects.Ellipse;
  private readonly missiles=new Map<Projectile<unknown>,Phaser.GameObjects.Shape>();
  constructor(private readonly scene:Phaser.Scene){}
 
@@ -67,6 +69,12 @@ export class CombatEffects {
   const draw=(radius:number,alpha:number,edge:boolean)=>{
    mark.fillStyle(fill,alpha);
    if(pattern.shape==='circle')mark.fillCircle(point.x,point.y,radius);
+   else if(pattern.shape==='line'){
+    // The path an arrow is about to take.
+    const length=Math.hypot(facing.x,facing.y)||1,x=facing.x/length,y=facing.y/length;
+    mark.lineStyle(edge?1.5:4,line,edge?.55:.5).lineBetween(point.x+x*12,point.y+y*12-10,point.x+x*radius,point.y+y*radius-10);
+    if(edge)mark.fillStyle(line,.9).fillCircle(point.x+x*14,point.y+y*14-10,2.5);
+   }
    else{
     const angle=Math.atan2(facing.y,facing.x),arc=pattern.angle*Math.PI/360;
     mark.beginPath().moveTo(point.x,point.y).arc(point.x,point.y,radius,angle-arc,angle+arc).closePath().fillPath();
@@ -78,7 +86,26 @@ export class CombatEffects {
   draw(pattern.range,.16,true);
   draw(pattern.range*Math.min(1,Math.max(0,progress)),.26,false);
  }
+ /** A supporter's chant: a ring that fills. Green mends, amber rallies. Hit the chanter to stop it. */
+ chant(mark:Phaser.GameObjects.Graphics,point:Point,kind:'mend'|'rally',progress:number){
+  const color=kind==='mend'?0x86e08a:0xffc65c,from=-Math.PI/2;
+  mark.clear().lineStyle(1.5,color,.5).strokeCircle(point.x,point.y-2,19).fillStyle(color,.13).fillCircle(point.x,point.y-2,19)
+   .lineStyle(3.5,color,.95).beginPath().arc(point.x,point.y-2,19,from,from+Math.PI*2*Math.min(1,Math.max(.02,progress))).strokePath();
+ }
+ /** Light at Gruk's feet. */
+ footing(point:Point|undefined){
+  if(!point){this.light?.setVisible(false);return;}
+  this.light??=this.scene.add.ellipse(0,0,30,13,0xbfe8a0,.30).setStrokeStyle(1.5,0xe4ffd0,.85);
+  this.light.setVisible(true).setPosition(point.x,point.y).setDepth(point.y-.6);
+ }
+ /** Ring under the enemy Gruk is aiming at: solid for one the player picked. */
+ aim(point:Point|undefined,picked=false){
+  if(!point){this.aimed?.setVisible(false);return;}
+  this.aimed??=this.scene.add.ellipse(0,0,30,13);
+  this.aimed.setVisible(true).setPosition(point.x,point.y).setDepth(point.y-.6).setStrokeStyle(picked?2.5:1.5,0xffe08a,picked?1:.6);
+ }
  clear(){
+  this.light?.destroy();this.aimed?.destroy();this.light=this.aimed=undefined;
   for(const mark of this.guards.values())mark.destroy();
   for(const shape of this.missiles.values())shape.destroy();
   this.guards.clear();this.missiles.clear();

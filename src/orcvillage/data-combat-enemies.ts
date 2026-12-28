@@ -35,7 +35,7 @@ export function enemyProfile(id:string):EnemyProfile{
  return profiles.melee;
 }
 
-export interface BossPattern {name:string; shape:'arc'|'circle'; range:number; angle:number; windup:number; recovery:number; power:number; type?:DamageType; status?:'slow'|'venom';
+export interface BossPattern {name:string; shape:'arc'|'circle'|'line'; range:number; angle:number; windup:number; recovery:number; power:number; type?:DamageType; status?:'slow'|'venom';
  /** Looses a missile along the warning instead of striking the whole of it at once. */
  missile?:true}
 const pattern=(name:string,shape:BossPattern['shape'],range:number,angle:number,windup:number,recovery:number,power:number,type?:DamageType,status?:BossPattern['status']):BossPattern=>

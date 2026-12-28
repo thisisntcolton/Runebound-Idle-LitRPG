@@ -151,7 +151,18 @@ export class CreatureNavigation {
  private returningHome=false;
  private lastReturning=false;
 
- constructor(public home:Point,private blocked:Blocked){}
+ /** `mayPlan` lets a group share out route searches. A direct walk never needs one. */
+ constructor(public home:Point,private blocked:Blocked,private mayPlan:()=>boolean=()=>true){}
+
+ /** Whether a body can stand here. */
+ open(point:Point){return !this.blocked(point.x,point.y);}
+ /** Whether it can walk straight from one place to another. */
+ clear(from:Point,to:Point){return clear(from,to,this.blocked);}
+ /** Breaks off a chase. It will not give chase again until it has been home. */
+ giveUp(){if(!this.returningHome){this.returningHome=true;this.path=undefined;this.target=undefined;this.nextPlan=0;}}
+ get leaving(){return this.returningHome;}
+ /** Ready to give chase at once, for an enemy whose encounter starts over. */
+ settle(){this.returningHome=false;this.retreatUntil=0;this.path=undefined;this.target=undefined;}
 
  recover(position:Point){
   if(!this.blocked(position.x,position.y))return;
@@ -190,6 +201,7 @@ export class CreatureNavigation {
   if((!this.target||distance(destination,this.target)>12)&&now>=this.nextPlan)this.path=undefined;
   const waypoint=this.path?.[0];
   if((!waypoint||!clear(position,pointAlong(position,waypoint,step),this.blocked))&&now>=this.nextPlan){
+   if(!clear(position,destination,this.blocked)&&!this.mayPlan())return position;
    this.path=creaturePath(position,destination,this.blocked);
    this.target={...destination};this.nextPlan=now+420;
    if(!this.path||this.path.every(point=>distance(position,point)<.01)){

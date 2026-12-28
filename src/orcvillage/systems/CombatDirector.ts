@@ -1,16 +1,19 @@
 import {ability,combatTuning,damageShare,type AbilityId} from '../data-combat';
 import {abilityUse,weaponAbilityRecovery,type CombatKit} from './CombatLoadout';
 import {abilityIssue,freshCombat,hasStatus,type CombatProgress} from './CombatProgress';
-import {resolveStrike,targetsInArc,type CombatStats,type DamageType,type Point,type StrikeResult} from './CombatResolver';
+import {resolveStrike,type CombatStats,type DamageType,type Point,type StrikeResult} from './CombatResolver';
 import {wearItem} from './Durability';
 import {Fighter} from './Fighter';
 import {guardingImplement,resolveGuard,shieldEase,usableShield} from './Guard';
 import type {Progression} from './Progression';
+import {enemiesHit} from './HitShapes';
 import {fly,launch,type Projectile} from './Projectiles';
 import {chooseTarget,inFront,turnTowards} from './Targeting';
 
 /** One resolved swing, stone or arrow on its way to an enemy. */
-export interface Blow {id:AbilityId;kit:CombatKit;coefficient:number;stagger:number;breaksGuard:boolean;source:'melee'|'arrow'|'rock'}
+export interface Blow {id:AbilityId;kit:CombatKit;coefficient:number;stagger:number;breaksGuard:boolean;source:'melee'|'arrow'|'rock';
+ /** Damage a missile keeps for each further enemy it passes through. */
+ pierceShare?:number}
 export interface IncomingBlow {damage:number;attacker:CombatStats;type?:DamageType;stagger?:number;
  /** Where it came from. Without a place, as with poison, it cannot be blocked. */
  from?:Point;
@@ -45,6 +48,8 @@ export interface CombatHost<T extends Point> {
  /** The player has asked for no help choosing a target. */
  freeAim?():boolean;
  reachable(target:T,ranged:boolean):boolean;
+ /** False for someone who is not fighting. They are aimed at only when nobody else is near, and never caught by accident. */
+ hostile?(target:T):boolean;
  blocked(x:number,y:number):boolean;
  /** Further conditions of the world, such as Execute needing a wounded target. */
  objection(id:AbilityId,target:T|undefined):string|undefined;
@@ -121,7 +126,7 @@ export class CombatDirector<T extends Point> {
   this.spend(stamina*this.host.effort(id));
   if(entry.cooldown)this.state.cooldowns[id]=this.host.now()+weaponAbilityRecovery(this.host.progress(),kit.family,id);
   if(entry.kind==='self'){this.host.perform(id);return true;}
-  const target=this.aim(entry.projectile?.range??kit.range*assist);
+  const target=this.aim(entry.projectile?.range??kit.range*assist,!!entry.projectile||this.ranged(id,kit));
   const pointer=target?undefined:this.host.pointer();
   if(target)this.focus=target;
   if(target??pointer)this.faceTo((target??pointer)!);
@@ -130,13 +135,17 @@ export class CombatDirector<T extends Point> {
   this.host.cue({type:'start',id,facing:this.facing,windup:timing.windup,total:timing.windup+timing.active+timing.recovery});
   return true;
  }
- private aim(range:number){
+ private aim(range:number,ranged=false){
   if(this.host.freeAim?.())return;
   const from=this.host.player(),point=this.host.pointer();
   const towards=point&&Math.hypot(point.x-from.x,point.y-from.y)>8?{x:point.x-from.x,y:point.y-from.y}:this.facing;
-  const targets=this.host.targets(),{focus}=this;
-  const kept=focus&&targets.includes(focus)&&inFront(from,towards,focus,combatTuning.focusArc)?focus:undefined;
-  return chooseTarget(from,towards,targets,range,this.host.preferred()??kept);
+  const all=this.host.targets(),{focus}=this,preferred=this.host.preferred();
+  const kept=focus&&all.includes(focus)&&inFront(from,towards,focus,combatTuning.focusArc)?focus:undefined;
+  if(preferred&&all.includes(preferred))return chooseTarget(from,towards,all,range,preferred);
+  const clear=(targets:readonly T[])=>ranged?targets.filter(target=>this.host.reachable(target,true)):targets;
+  const foes=all.filter(target=>this.host.hostile?.(target)??true),usable=clear(foes);
+  // Nothing in the open: aim at whoever is there, and the shot shows what is in the way.
+  return chooseTarget(from,towards,usable.length?usable:foes,range,usable.includes(kept!)?kept:undefined)??chooseTarget(from,towards,all,range,kept);
  }
  private faceTo(point:Point){
   const from=this.host.player(),x=point.x-from.x,y=point.y-from.y,length=Math.hypot(x,y);
@@ -226,10 +235,10 @@ export class CombatDirector<T extends Point> {
   if(entry.projectile||ranged){
    if(this.ammoIssue(id,kit))return;
    if(entry.projectile){
-    const {speed,range,radius,pierce,damage}=entry.projectile;
+    const {speed,range,radius,pierce,damage,pierceShare}=entry.projectile;
     this.host.takeStone();
     const rock={...kit,damage:damage+Math.floor((kit.stats.level??1)/15),type:'physical' as const,stats:{...kit.stats,critical:0,lifeSteal:0}};
-    this.shots.push(launch(from,this.facing,{speed,range,radius,pierce,payload:{...blow,kit:rock,stagger:entry.stagger??0,source:'rock'}}));
+    this.shots.push(launch(from,this.facing,{speed,range,radius,pierce,payload:{...blow,kit:rock,stagger:entry.stagger??0,source:'rock',pierceShare}}));
    }else{
     this.state.arrows--;this.wear(kit.implement.item,kit.style.swingWear);
     this.shots.push(launch(from,this.facing,{speed:400,range:kit.range+10,radius:13,pierce:0,payload:{...blow,source:'arrow'}}));
@@ -239,18 +248,19 @@ export class CombatDirector<T extends Point> {
   }
   const count=entry.targets??(id==='basic'?kit.style.lightTargets:id==='heavy'?kit.style.heavyTargets:1);
   const reached=this.host.targets().filter(target=>this.host.reachable(target,false));
-  const within=targetsInArc(from,this.facing,reached,entry.shield?50:kit.range,Math.max(kit.arc,entry.arc??0),reached.length);
-  // The blow belongs to the target he is fighting; anyone else is only caught by a wider swing.
-  const struck=[...within.filter(target=>target===this.focus),...within.filter(target=>target!==this.focus)].slice(0,count);
+  const struck=enemiesHit(from,this.facing,reached.filter(target=>target===this.focus||(this.host.hostile?.(target)??true)),
+   {shape:entry.hit?.shape??'cone',range:entry.hit?.range??(entry.shield?50:kit.range),arc:Math.max(kit.arc,entry.arc??0),width:entry.hit?.width,targets:count},this.focus);
   this.host.cue({type:'release',id,source:'melee',landed:struck.length});
   if(struck.length)this.wear(entry.shield?usableShield(this.host.progress()):kit.implement.item,entry.shield?.3:kit.style.swingWear*(id==='heavy'?2:1));
-  for(const target of struck)this.host.strike(target,blow);
+  const share=entry.hit?.share??combatTuning.secondaryShare,glancing={...blow,coefficient:blow.coefficient*share,stagger:blow.stagger*share};
+  struck.forEach((target,index)=>this.host.strike(target,index?glancing:blow));
  }
  private advanceShots(ms:number){
   for(let index=this.shots.length-1;index>=0;index--){
    const shot=this.shots[index],{hits,done}=fly(shot,ms,this.host.targets(),(x,y)=>this.host.blocked(x,y));
    if(done)this.shots.splice(index,1);
-   for(const target of hits)this.host.strike(target,shot.payload);
+   const {payload}=shot,first=shot.struck.size-hits.length;
+   hits.forEach((target,index)=>this.host.strike(target,first+index?{...payload,coefficient:payload.coefficient*(payload.pierceShare??1)**(first+index)}:payload));
   }
  }
  private wear(item:string|undefined,points:number){
