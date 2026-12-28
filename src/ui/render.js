@@ -2,6 +2,8 @@
 // RENDERER — sidebar, view router, event delegation, tick updates
 // ============================================================
 import { cosmeticRandom } from './battle-model.js';
+import { MOBILE_SHELL_QUERY, describeActivity, syncActivityBar, syncNavigationHTML,
+         syncDestinationPicker, createRefreshGate, stopMobileActivity } from './mobile-shell.js';
 import { state, skillLevel, actionTime, charLevel, combatLevel, maxHp,
          attackInterval, levelCap } from '../core/state.js';
 import { art, itemIcon } from './realm-art.js';
@@ -126,8 +128,8 @@ function navItem(view, icon, label, { level = null, working = false } = {}) {
 
 // Presentation-only grouping: game view IDs and their handlers remain unchanged.
 const HUBS = [
-  { id: 'town', label: 'Town Map', icon: 'town-map', defaultView: 'town', views: ['town','home','square','table','gate','visit','pets','casino'] },
-  { id: 'hero', label: 'Hero Sheet', icon: 'hero-sheet', defaultView: 'character', views: ['character','equipment','inventory','look','achievements'] },
+  { id: 'town', label: 'Town Map', short: 'Town', icon: 'town-map', defaultView: 'town', views: ['town','home','square','table','gate','visit','pets','casino'] },
+  { id: 'hero', label: 'Hero Sheet', short: 'Hero', icon: 'hero-sheet', defaultView: 'character', views: ['character','equipment','inventory','look','achievements'] },
   { id: 'skills', label: 'Skills', icon: 'codex', defaultView: 'skills', views: ['skills','class','ascension'] },
   { id: 'combat', label: 'Combat', icon: 'combat', defaultView: 'combat', views: ['combat','rifts','road','abilities','wastes'] },
   { id: 'journal', label: 'Journal', icon: 'journal', defaultView: 'journal', views: ['journal','codex','leaderboard','settings'] },
@@ -137,7 +139,7 @@ function renderHubNav() {
   const el = document.getElementById('hub-nav');
   if (!el) return;
   const current = hubFor(ui.view);
-  el.innerHTML = HUBS.map(h => `<button class="hub-tab ${h === current ? 'active' : ''}" data-act="nav" data-view="${h.defaultView}" ${h === current ? 'aria-current="page"' : ''}><img src="/assets/runebound/runtime/navigation/${h.icon}.png" alt="" loading="lazy"><span>${h.label}</span></button>`).join('');
+  syncNavigationHTML(el, HUBS.map(h => `<button class="hub-tab ${h === current ? 'active' : ''}" data-act="nav" data-view="${h.defaultView}" aria-label="${h.label}" ${h === current ? 'aria-current="page"' : ''}><img src="/assets/runebound/runtime/navigation/${h.icon}.png" alt="" loading="lazy"><span class="rb-hub-label-full">${h.label}</span><span class="rb-hub-label-short" aria-hidden="true">${h.short || h.label}</span></button>`).join(''));
 }
 
 /**
@@ -230,7 +232,8 @@ export function renderSidebar() {
     const view = child.dataset.view;
     if (!view || !(hub.views.includes(view) || (hub.id === 'skills' && view.startsWith('skill:')))) child.remove();
   }
-  el.innerHTML = `<div class="context-title">${hub.label}</div>${context.innerHTML}`;
+  syncNavigationHTML(el, `<div class="context-title">${hub.label}</div>${context.innerHTML}`);
+  syncDestinationPicker(document.getElementById('mobile-destination'), el, ui.view);
   renderHubNav();
 }
 
@@ -344,28 +347,20 @@ function isInteracting() {
   if (!el) return false;
   const tag = el.tagName;
   if (tag !== 'SELECT' && tag !== 'INPUT' && tag !== 'TEXTAREA') return false;
-  return document.getElementById('main-panel')?.contains(el) ?? false;
+  return document.getElementById('main-panel')?.contains(el) || el.id === 'mobile-destination';
 }
-
-let deferredRender = false;
+let refreshGate;
 export function safeRenderView() {
-  if (isInteracting()) { deferredRender = true; return; }
-  renderView();
+  if (refreshGate) refreshGate.request();
+  else renderView();
 }
-
-// Flush any render we skipped once focus leaves the control
-document.addEventListener('focusout', () => {
-  if (deferredRender) {
-    deferredRender = false;
-    setTimeout(() => { if (!isInteracting()) renderView(); }, 60);
-  }
-});
 
 const validView = view => HUBS.some(h => h.views.includes(view)) ||
   (view.startsWith('skill:') && TRAINABLE_SKILLS.includes(view.slice(6)));
 export function setView(view, { historyEntry = true } = {}) {
   if (typeof view !== 'string' || !validView(view)) return;
   const changed = ui.view !== view;
+  refreshGate?.navigated();
   ui.view = view;
   if (historyEntry && location.hash !== '#' + view) history.pushState(null, '', '#' + view);
   if (view === 'codex') markRead();
@@ -405,6 +400,7 @@ function updateTopbar() {
     disp.textContent = '💤 Idle';
     disp.className = 'active-action';
   }
+  syncActivityBar();
 }
 
 let lastBuffKey = '';
@@ -628,6 +624,16 @@ function showAscendConfirm() {
 function handleAction(target) {
   const act = target.dataset.act;
   switch (act) {
+    case 'mobile-current':
+      setView(describeActivity().view);
+      break;
+    case 'mobile-stop': {
+      // Recheck the real activity against the displayed control's kind.
+      // A stale button must not abandon a newly started encounter.
+      stopMobileActivity(target.dataset.kind);
+      updateTopbar();
+      break;
+    }
     case 'nav':
       if (target.dataset.zone && ZONES.some(z => z.id === target.dataset.zone)) ui.selectedZone = target.dataset.zone;
       setView(target.dataset.view);
@@ -935,6 +941,18 @@ export function applyEra() {
 }
 
 export function initRenderer() {
+  const mobileMedia = window.matchMedia(MOBILE_SHELL_QUERY);
+  refreshGate = createRefreshGate({ mobile: () => mobileMedia.matches, focused: isInteracting, render: renderView });
+  const picker = document.getElementById('mobile-destination');
+  picker?.addEventListener('change', () => setView(picker.value));
+  picker?.addEventListener('blur', () => syncDestinationPicker(picker, document.getElementById('sidebar'), ui.view));
+  document.addEventListener('pointerdown', e => refreshGate.pointerDown(e.pointerId), { passive: true });
+  document.addEventListener('pointerup', e => refreshGate.pointerUp(e.pointerId), { passive: true });
+  document.addEventListener('pointercancel', e => refreshGate.pointerUp(e.pointerId), { passive: true });
+  document.getElementById('main-panel').addEventListener('scroll', () => refreshGate.scroll(), { passive: true });
+  document.addEventListener('focusout', () => refreshGate.focusOut());
+  mobileMedia.addEventListener('change', () => refreshGate.resize());
+  window.addEventListener('blur', () => refreshGate.resize());
   setQuestUIHooks({ queueModal, popup });
   setCloudUIHooks({ queueModal, popup, renderView });
   setCodexUIHooks({ queueModal, popup });
@@ -972,8 +990,8 @@ export function initRenderer() {
   on('tick', updateDynamic);
   initBattleStage({ onEnded: () => { if (ui.view === 'combat') safeRenderView(); } });
   on('state-changed', safeRenderView);
-  on('level-up', renderView);
-  on('char-level', renderView);
+  on('level-up', safeRenderView);
+  on('char-level', safeRenderView);
 
   // Light-touch refresh of material counts / inventory while crafting
   // Throttled: hirelings can complete an action every couple of seconds,
@@ -987,7 +1005,7 @@ export function initRenderer() {
     actionRefresh = now;
     safeRenderView();
   });
-  on('kill', () => { if (ui.view === 'combat') renderView(); });
+  on('kill', () => { if (ui.view === 'combat') safeRenderView(); });
   on('town-changed', () => { if (ui.view === 'town') safeRenderView(); });
   on('pets-changed', () => { if (ui.view === 'pets') safeRenderView(); });
   on('codex-discovered', () => { if (ui.view === 'codex') safeRenderView(); else renderSidebar(); });

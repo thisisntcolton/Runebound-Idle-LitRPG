@@ -5,6 +5,7 @@ import { on } from '../core/events.js';
 import { state } from '../core/state.js';
 import { SKILLS } from '../data/skills.js';
 import { getItem } from '../data/items.js';
+import { bindLogDisclosure, MOBILE_SHELL_QUERY } from './mobile-shell.js';
 
 const MAX_LOG = 60;
 
@@ -75,11 +76,5 @@ export function initNotifications() {
   });
 
 
-  const toggle = document.getElementById('log-toggle');
-  const logBox = document.getElementById('system-log');
-  if (state.settings.logCollapsed) logBox.classList.add('collapsed');
-  toggle.addEventListener('click', () => {
-    logBox.classList.toggle('collapsed');
-    state.settings.logCollapsed = logBox.classList.contains('collapsed');
-  });
+  bindLogDisclosure(document, window.matchMedia(MOBILE_SHELL_QUERY), () => state.settings);
 }

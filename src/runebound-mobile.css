@@ -1,0 +1,348 @@
+/* RB-MOBILE-001 — app shell only; loaded last and scoped to Runebound.
+   Existing artwork, game routes, save keys and desktop layout stay intact. */
+.rb-theme .rb-mobile-only,
+.rb-theme .rb-hub-label-short { display: none; }
+.rb-theme [hidden] { display: none !important; }
+
+/* Confirmed contrast defect: light text variables leaked into parchment. */
+.rb-theme .pet-explainer {
+  --text: #2e2418;
+  --text-dim: #5d482e;
+  --text-faint: #695334;
+  color: var(--text);
+}
+
+/* Mobile shell query is shared by the JS log/interaction controller. */
+@media (max-width: 767px), (max-width: 1023px) and (max-height: 560px) {
+  .rb-theme {
+    --rb-touch-target: 44px;
+    --rb-safe-top: env(safe-area-inset-top, 0px);
+    --rb-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --rb-safe-left: env(safe-area-inset-left, 0px);
+    --rb-safe-right: env(safe-area-inset-right, 0px);
+  }
+  .rb-theme #app {
+    width: 100%;
+    height: 100vh; /* fallback for browsers without dynamic viewport units */
+    height: 100dvh;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    padding: var(--rb-safe-top) var(--rb-safe-right) var(--rb-safe-bottom) var(--rb-safe-left);
+    background: #2e281e;
+  }
+
+  /* Only the content scrolls. Header, status and navigation remain within
+     the safe viewport; the system log occupies no space when closed. */
+  .rb-theme #topbar {
+    order: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: none;
+    min-width: 0;
+    padding: 4px 9px 6px;
+    gap: 4px;
+    border-bottom-width: 2px;
+  }
+  .rb-theme .topbar-left { grid-column: 1; min-width: 0; }
+  .rb-theme .rb-brand-row { width: 100%; justify-content: space-between; }
+  .rb-theme .game-title {
+    min-width: 0;
+    flex: 1;
+    text-align: center;
+    font-size: clamp(15px, 4.5vw, 22px);
+    letter-spacing: .07em;
+    white-space: nowrap;
+  }
+  .rb-theme .game-title::before { width: 23px; height: 23px; margin-right: 4px; }
+  .rb-theme #topbar .topbar-sub,
+  .rb-theme #topbar .build-stamp,
+  .rb-theme .topbar-active,
+  .rb-theme .rb-home-label { display: none; }
+  .rb-theme .rb-home-link,
+  .rb-theme #mobile-log-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--rb-touch-target);
+    min-height: var(--rb-touch-target);
+    padding: 5px 7px;
+    font-size: 13px;
+    touch-action: manipulation;
+  }
+  .rb-theme .rb-home-mark { display: inline; font-size: 22px; line-height: 1; }
+  .rb-theme .topbar-currencies {
+    display: grid;
+    grid-column: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+  }
+  .rb-theme .currency {
+    min-width: 0;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px;
+    font-size: 14px;
+  }
+  .rb-theme .currency-value { min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
+  .rb-theme #buff-bar {
+    grid-column: 1;
+    grid-row: auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: 4px;
+  }
+  .rb-theme #buff-bar:empty { display: none; }
+  .rb-theme #buff-bar:not(:empty) { grid-column: 1; grid-row: auto; }
+  .rb-theme .buff-chip { flex: none; font-size: 12px; }
+
+  .rb-theme #layout {
+    order: 1;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .rb-theme #sidebar { display: none; }
+  .rb-theme #mobile-destination-picker {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    padding: 4px 10px;
+    background: #493825;
+    border-bottom: 2px ridge #947046;
+  }
+  .rb-theme #mobile-destination-picker label {
+    flex: none;
+    color: #f5dfb0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .rb-theme #mobile-destination {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    min-height: var(--rb-touch-target);
+    padding: 5px 10px;
+    color: #f5ead4;
+    border: 2px ridge #ad8750;
+    border-radius: 3px;
+    background: #33291d;
+    font: 600 16px var(--font-ui);
+  }
+  .rb-theme #main-panel {
+    flex: 1 1 0;
+    min-height: 0;
+    min-width: 0;
+    padding: 12px 10px 20px;
+    overscroll-behavior-y: contain;
+    scroll-padding-block: 10px;
+  }
+  .rb-theme .panel-desc { font-size: 14px; line-height: 1.55; }
+  .rb-theme .panel-header { column-gap: 8px; row-gap: 5px; }
+  .rb-theme .panel-title { font-size: clamp(19px, 5.3vw, 24px); overflow-wrap: anywhere; }
+  .rb-theme .panel-subtitle { font-size: 13px; }
+
+  .rb-theme #system-log {
+    order: 2;
+    display: none;
+    max-height: min(26dvh, 170px);
+    min-width: 0;
+    flex: none;
+  }
+  .rb-theme #system-log.mobile-log-open { display: flex; flex-direction: column; }
+  .rb-theme #system-log.mobile-log-open #system-log-messages {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 115px;
+    font-size: 12px;
+    overflow-y: auto;
+  }
+  .rb-theme .system-log-header { flex: none; min-height: var(--rb-touch-target); padding-block: 0; }
+  .rb-theme #log-toggle { min-height: var(--rb-touch-target); min-width: var(--rb-touch-target); }
+
+  .rb-theme #mobile-activity {
+    order: 3;
+    display: flex;
+    flex: none;
+    align-items: stretch;
+    gap: 6px;
+    min-width: 0;
+    padding: 5px 8px;
+    background: #2d281f;
+    border-top: 2px ridge #a17a42;
+  }
+  .rb-theme #mobile-activity-open {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: var(--rb-touch-target);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 3px;
+    text-align: left;
+    padding: 5px 9px;
+    border: 1px solid #9b7c46;
+    border-radius: 3px;
+    background: #483929;
+    color: #f5ead4;
+    touch-action: manipulation;
+  }
+  .rb-theme #mobile-activity-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.15;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .rb-theme #mobile-activity-detail {
+    font-size: 12px;
+    line-height: 1.2;
+    color: #dfd0b2;
+    overflow-wrap: anywhere;
+  }
+  .rb-theme #mobile-activity-progress {
+    display: block;
+    width: 100%;
+    height: 6px;
+    border: none;
+    border-radius: 2px;
+    background: #211b14;
+    accent-color: #87b46e;
+    overflow: hidden;
+  }
+  .rb-theme #mobile-activity-progress::-webkit-progress-bar { background: #211b14; }
+  .rb-theme #mobile-activity-progress::-webkit-progress-value { background: #87b46e; }
+  .rb-theme #mobile-activity-progress::-moz-progress-bar { background: #87b46e; }
+  .rb-theme #mobile-activity[data-activity="combat"] #mobile-activity-progress {
+    accent-color: #e09a7a;
+  }
+  .rb-theme #mobile-activity[data-activity="combat"] #mobile-activity-progress::-webkit-progress-value { background: #e09a7a; }
+  .rb-theme #mobile-activity[data-activity="combat"] #mobile-activity-progress::-moz-progress-bar { background: #e09a7a; }
+  .rb-theme #mobile-activity-stop {
+    min-width: 64px;
+    flex: none;
+    min-height: var(--rb-touch-target);
+    font-size: 14px;
+    padding-inline: 10px;
+    touch-action: manipulation;
+  }
+
+  .rb-theme #hub-nav {
+    order: 4;
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px 4px 4px;
+    border-top: 2px ridge #ab7c3a;
+    border-bottom: 0;
+  }
+  .rb-theme .hub-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    justify-content: center;
+    min-width: 0;
+    min-height: 52px;
+    padding: 3px 1px;
+    font: 600 12px/1.15 var(--font-ui);
+    letter-spacing: 0;
+    text-transform: none;
+    touch-action: manipulation;
+  }
+  .rb-theme .hub-tab img { width: 25px; height: 25px; }
+  .rb-theme .rb-hub-label-full { display: none; }
+  .rb-theme .rb-hub-label-short { display: inline; }
+
+  /* Target sizes and dialogs: override more-specific old 32/38px rules.
+     No blanket overflow hiding; overflowing content must reflow. */
+  .rb-theme :is(#main-panel,#modal-window) :is(button,select,a.btn,[role="button"]) {
+    min-height: var(--rb-touch-target);
+    min-width: var(--rb-touch-target);
+    touch-action: manipulation;
+  }
+  .rb-theme :is(#main-panel,#modal-window) .btn {
+    font-size: 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .rb-theme :is(#main-panel,#modal-window) :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+    max-width: 100%;
+    font-size: 16px; /* prevent focus zoom in iOS Safari */
+  }
+  .rb-theme #modal-overlay {
+    align-items: flex-end;
+    padding: var(--rb-safe-top) var(--rb-safe-right) 0 var(--rb-safe-left);
+  }
+  .rb-theme #modal-window {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100vh - var(--rb-safe-top) - 8px);
+    max-height: calc(100dvh - var(--rb-safe-top) - 8px);
+    padding: 18px 14px calc(16px + var(--rb-safe-bottom));
+    border-width: 3px;
+    border-radius: 8px 8px 0 0;
+    overflow-wrap: anywhere;
+    overscroll-behavior-y: contain;
+  }
+  .rb-theme .modal-actions { flex-wrap: wrap; gap: 8px; }
+  .rb-theme .modal-actions > .btn { flex: 1 1 125px; min-width: 0; }
+  .rb-theme #popup-container {
+    top: calc(var(--rb-safe-top) + 8px);
+    width: min(500px, calc(100vw - var(--rb-safe-left) - var(--rb-safe-right) - 20px));
+  }
+  .rb-theme .sys-popup { padding: 8px 12px; }
+  .rb-theme .sys-popup-body { font-size: 14px; }
+
+  /* The older 360px one-column media rule was silently overwritten by
+     a later two-column rule. This last-loaded layer restores it. */
+  .rb-theme .rb-skill-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rb-theme .rb-ledger-entry { min-height: 124px; overflow-wrap: anywhere; }
+  .rb-theme .rb-ledger-entry small { font-size: 12px; }
+  .rb-theme .rb-ledger-entry > .rb-art { width: 42px; height: 42px; }
+  .rb-theme .rb-ledger-entry strong { font-size: 15px; }
+  .rb-theme .shop-row { flex-wrap: wrap; }
+}
+
+@media (max-width: 360px) {
+  .rb-theme .rb-skill-ledger { grid-template-columns: 1fr; }
+  .rb-theme .rb-ledger-entry { flex-direction: row; align-items: center; min-height: 88px; }
+  .rb-theme .game-title::before { display: none; }
+  .rb-theme .modal-actions > .btn { flex-basis: 100%; }
+}
+
+/* Phone landscape: preserve content height and all five routes. Tablets
+   above this short-height query retain their existing master/detail layout. */
+@media (max-width: 1023px) and (max-height: 560px) and (min-width: 480px) {
+  .rb-theme #topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    padding-block: 2px;
+  }
+  .rb-theme .topbar-left { flex: 0 1 auto; }
+  .rb-theme .game-title { font-size: 17px; }
+  .rb-theme .topbar-currencies { flex: 1 1 200px; width: auto; }
+  .rb-theme #buff-bar:not(:empty) { flex: 1 1 100%; }
+  .rb-theme #mobile-destination-picker { padding-block: 2px; }
+  .rb-theme #mobile-activity { padding-block: 3px; }
+  .rb-theme .hub-tab { flex-direction: row; min-height: 44px; gap: 4px; }
+  .rb-theme .hub-tab img { width: 23px; height: 23px; }
+  .rb-theme #system-log { max-height: 95px; }
+}

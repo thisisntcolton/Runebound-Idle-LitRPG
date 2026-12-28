@@ -2,18 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Runebound — an idle LitRPG</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚔️</text></svg>" />
   <link rel="stylesheet" href="/src/styles.css" />
   <link rel="stylesheet" href="/src/runebound-reimagined.css" />
+  <link rel="stylesheet" href="/src/runebound-mobile.css" />
 </head>
 <body class="rb-theme">
   <div id="app">
     <!-- Top bar: currencies + character summary -->
     <header id="topbar">
       <div class="topbar-left">
-        <div style="display:flex;align-items:center;gap:10px;"><a href="./index.html" class="btn btn-sm" title="Return to Idle Hub">Idle Realms</a><div class="game-title">RUNEBOUND</div></div>
+        <div class="rb-brand-row" style="display:flex;align-items:center;gap:10px;">
+          <a href="./index.html" class="btn btn-sm rb-home-link" title="Return to Idle Hub" aria-label="Idle Realms"><span class="rb-home-label">Idle Realms</span><span class="rb-mobile-only rb-home-mark" aria-hidden="true">↖</span></a>
+          <div class="game-title">RUNEBOUND</div>
+          <button type="button" id="mobile-log-toggle" class="btn btn-sm rb-mobile-only" aria-controls="system-log" aria-expanded="false">◈ Log</button>
+        </div>
         <div class="topbar-sub"><span id="player-name">Adventurer</span> · an idle LitRPG</div>
         <div id="build-stamp" class="build-stamp" title="The build this page was served from"></div>
       </div>
@@ -41,6 +46,10 @@
     <div id="layout">
       <!-- Sidebar navigation -->
       <nav id="sidebar" aria-label="Current hub destinations"></nav>
+      <div id="mobile-destination-picker" class="rb-mobile-only">
+        <label for="mobile-destination">Go to</label>
+        <select id="mobile-destination" aria-label="Current hub destination"></select>
+      </div>
 
       <!-- Main content panel -->
       <main id="main-panel" tabindex="-1"></main>
@@ -50,10 +59,20 @@
     <div id="system-log">
       <div class="system-log-header">
         <span>◈ SYSTEM LOG</span>
-        <button id="log-toggle" title="Collapse/expand" aria-label="Collapse or expand System Log">—</button>
+        <button id="log-toggle" title="Collapse/expand" aria-label="Collapse or expand System Log" aria-controls="system-log-messages" aria-expanded="true">—</button>
       </div>
       <div id="system-log-messages"></div>
     </div>
+
+    <!-- Mobile activity controls use the same activity and view handlers as desktop. -->
+    <section id="mobile-activity" class="rb-mobile-only" aria-label="Current activity">
+      <button type="button" id="mobile-activity-open" data-act="mobile-current" aria-label="Choose a skill">
+        <span id="mobile-activity-name">Idle</span>
+        <span id="mobile-activity-detail">Choose an activity</span>
+        <progress id="mobile-activity-progress" max="100" value="0" aria-label="Activity progress" hidden></progress>
+      </button>
+      <button type="button" id="mobile-activity-stop" class="btn btn-sm" data-act="mobile-stop" hidden>Stop</button>
+    </section>
 
     <!-- Level-up / system popups -->
     <div id="popup-container"></div>

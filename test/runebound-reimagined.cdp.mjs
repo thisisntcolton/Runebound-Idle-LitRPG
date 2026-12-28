@@ -110,11 +110,70 @@ try {
   await command('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...point,radiusX:2,radiusY:2,force:1}]});
   await command('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await delay(150);
   const touchView=await evaluate('(async()=>(await import("/test/runebound-reimagined.harness.mjs")).renderer.ui.view)()');
+  // RB-MOBILE-001: exercise the shell across narrow phones, large phones,
+  // landscape, tablets and desktop. This remains a fresh disposable save.
+  const shellChecks=[];
+  for(const [width,height] of [[320,740],[375,667],[390,844],[402,874],[430,932],[440,956],[768,1024],[844,390],[1024,768],[1440,1000]]) {
+    const mobile=width<768||(width<1024&&height<=560);
+    await command('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile,screenOrientation:{type:width>height?'landscapePrimary':'portraitPrimary',angle:width>height?90:0}});
+    await command('Emulation.setTouchEmulationEnabled',{enabled:mobile});
+    const errors=await evaluate(`(async()=>{
+      const h=await import('/test/runebound-reimagined.harness.mjs');h.fixture();h.dismiss();
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      const el=id=>document.getElementById(id),visible=e=>!!e.getClientRects().length;
+      const mobile=${mobile}, errors=[], assert=(ok,label)=>{if(!ok)errors.push(label)};
+      const sidebar=el('sidebar'), picker=el('mobile-destination'), activity=el('mobile-activity'), nav=el('hub-nav'), panel=el('main-panel');
+      assert(visible(sidebar)!==mobile,'desktop sidebar visibility');
+      assert(visible(picker)===mobile,'destination picker visibility');
+      assert(visible(activity)===mobile,'activity visibility');
+      assert(nav.querySelectorAll('.hub-tab').length===5,'five hub buttons');
+      if(mobile){
+        assert(nav.getBoundingClientRect().top>=panel.getBoundingClientRect().bottom-1,'nav must be below content');
+        assert(nav.getBoundingClientRect().bottom<=innerHeight+1,'nav must fit viewport');
+        assert(activity.getBoundingClientRect().bottom<=nav.getBoundingClientRect().top+1,'activity above nav');
+        assert([...nav.querySelectorAll('.hub-tab')].every(e=>e.offsetHeight>=44&&e.offsetWidth>=44),'hub touch targets');
+        assert(picker.offsetHeight>=44,'destination touch target');
+        assert(!visible(el('system-log')),'log starts closed');
+      }
+      assert(!h.layout().pageOverflow,'page overflow');
+      assert(!h.layout().panelOverflow,'panel overflow');
+      return errors;
+    })()`);
+    shellChecks.push({width,height,mobile,errors});
+  }
+  await command('Emulation.setDeviceMetricsOverride',{width:430,height:932,deviceScaleFactor:1,mobile:true});
+  await command('Emulation.setTouchEmulationEnabled',{enabled:true});
+  const shellFlow=await evaluate(`(async()=>{
+    const h=await import('/test/runebound-reimagined.harness.mjs');h.fixture();h.go('skills');h.dismiss();
+    const el=id=>document.getElementById(id), errors=[], assert=(ok,label)=>{if(!ok)errors.push(label)};
+    const picker=el('mobile-destination');
+    assert([...picker.options].some(o=>o.value==='skill:woodcutting'&&o.textContent.includes('/')),'skill options include level');
+    picker.value='skill:woodcutting';picker.dispatchEvent(new Event('change',{bubbles:true}));
+    assert(h.renderer.ui.view==='skill:woodcutting','picker routes');
+    document.querySelector('[data-act="start-action"]').click();h.dismiss();
+    assert(h.state.activity?.type==='skill','training started');
+    h.go('journal');
+    await new Promise(resolve=>setTimeout(resolve,180));
+    assert(el('mobile-activity').dataset.activity==='skill','activity persists across hubs');
+    assert(!el('mobile-activity-stop').hidden,'stop available');
+    el('mobile-activity-open').click();
+    assert(h.renderer.ui.view==='skill:woodcutting','activity opens correct skill');
+    el('mobile-activity-stop').click();h.dismiss();
+    assert(!h.state.activity,'stop uses game engine');
+    const saved=h.state.settings.logCollapsed;
+    el('mobile-log-toggle').click();
+    assert(el('system-log').classList.contains('mobile-log-open'),'log opens');
+    el('mobile-log-toggle').click();
+    assert(!el('system-log').classList.contains('mobile-log-open'),'log closes');
+    assert(h.state.settings.logCollapsed===saved,'mobile log does not alter desktop save setting');
+    return errors;
+  })()`);
+  const shellFailures=shellChecks.filter(c=>c.errors.length);
   const failures=checks.filter(r=>r.pageOverflow||r.panelOverflow||r.brokenImages.length||r.duplicateIds.length);
-  const report={browser:(await command('Browser.getVersion')).product,checks:checks.length,captures,touchView,failures,errors};
+  const report={browser:(await command('Browser.getVersion')).product,checks:checks.length,captures,touchView,shellChecks,shellFlow,failures,errors};
   await writeFile(resolve('docs/runebound-art/browser-validation.json'),JSON.stringify(report,null,2)+'\n');
-  console.log(JSON.stringify({checks:checks.length,screenshots:captures.length,touchView,failures,errors}));
-  if(failures.length||errors.length||touchView!=='skills')process.exitCode=1;
+  console.log(JSON.stringify({checks:checks.length,screenshots:captures.length,touchView,shellFailures,shellFlow,failures,errors}));
+  if(failures.length||errors.length||shellFailures.length||shellFlow.length||touchView!=='skills')process.exitCode=1;
   await command('Browser.close').catch(()=>{});
 } finally {
   socket?.close();for(const p of pending.values())clearTimeout(p.timeout);
