@@ -19,7 +19,7 @@ import {AmbientAudio} from '../systems/AmbientAudio';
 import {musicFor} from '../systems/AudioProfile';
 import {zoneDecorations} from '../assets/ZoneEnvironment';
 import {inEdgeOpening,pairedEdgeArrival} from '../systems/ZoneTransitions';
-import {frontierBlocked,frontierClues,frontierContracts,frontierFinds,frontierForage,frontierGear,frontierItem,frontierLineClear,frontierNames,frontierNodes,frontierPerk,frontierRegion,frontierSurvivors,type FrontierNode} from '../data-frontier';
+import {frontierBlocked,frontierClues,frontierContracts,frontierFinds,frontierForage,frontierGear,frontierItem,frontierNames,frontierNodes,frontierPerk,frontierRegion,frontierSurvivors,type FrontierNode} from '../data-frontier';
 import {CreatureNavigation,creatureFootprint,meleeTerrainClear,nearestCreatureTile} from '../systems/CreatureNavigation';
 import {frontierBosses,frontierBossSites,frontierCreatures,isFrontierCreature,type FrontierCreature} from '../data-frontier-creatures';
 import {paintFrontier,skinFrontierNode} from '../assets/FrontierTerrain';
@@ -31,15 +31,18 @@ import {advancedCreatureArt,createAdvancedCombatAnimations,frontierContactCues,p
 import {rollFrontierLoot,wildLootName} from '../systems/WildLoot';
 import {wildCreatures,wildPool,type WildCreature} from '../data-wilds';
 import {ability,abilityIds,damageShare,earlyLegacyCombat,shieldStyle,warGear,warGearById,weaponFamilies,type AbilityId,type GearSource,type WeaponFamily} from '../data-combat';
-import {bossPhase,chooseBossPattern,creaturePattern,enemyProfile,rabbitKingCombat,rollVariant,variantCreature,type BossPattern} from '../data-combat-enemies';
+import {bossPhase,chooseBossPattern,creaturePattern,enemyProfile,rabbitKingCombat,rollVariant,variantCreature,} from '../data-combat-enemies';
 import {bestiaryMilestones,equipAbility,lockReason,claimHuntingMilestone,encounterRecord,hasStatus,masteryCredit,masteryLevel,recordCombatKill,setCombatStatus,type Variant} from '../systems/CombatProgress';
 import {abilityUse,combatLoadout,combatProgress,rollWarGear} from '../systems/CombatLoadout';
 import {CombatDirector,type Blow,type CombatCue} from '../systems/CombatDirector';
 import {AXE,broken,condition,repairItem,repairOffer} from '../systems/Durability';
-import {enemyRules,enemyTemper,staggerEnemy,strikeEnemyGuard} from '../systems/EnemyTactics';
-import {fly,launch,type Projectile} from '../systems/Projectiles';
+import {enemyRules,enemyTemper,staggerEnemy} from '../systems/EnemyTactics';
+import {Battlefield,type FieldCue,type Foe,type FoeBlow} from '../systems/Battlefield';
+import {Encounters,restoreEncounters,settlingHostility,type EncounterChange} from '../systems/Encounters';
+import {enemyRoles} from '../data-enemy-roles';
+import {encounters,type DifficultyId,type EncounterDefinition,type EncounterMember} from '../data-encounters';
 import {CombatEffects} from '../assets/CombatEffects';
-import {armorMitigation,averageStrike,criticalChance,criticalMultiplier,hitChance,resolveStrike,targetsInArc,type CombatStats,type DamageType,type StrikeResult} from '../systems/CombatResolver';
+import {armorMitigation,averageStrike,criticalChance,criticalMultiplier,hitChance,resolveStrike,type CombatStats,type DamageType,type StrikeResult} from '../systems/CombatResolver';
 import {bindHoldTrade} from '../ui/HoldTrade';
 import {CombatHud,type CombatUtility,type UtilityView} from '../ui/CombatHud';
 import {campaignNarratives,campaignOpening,campaignCompletion} from '../data-campaign-narrative';
@@ -118,8 +121,22 @@ const desktopSideQuests:Record<string,[string,string]>={
  'quests.047':['A Proper Orcish Feast','Share five carried food with Urga.'],
 };
 
+/** What the scene keeps for each enemy, next to the battlefield's own record of it. */
+interface FoeBody {
+ actor:Phaser.GameObjects.Sprite;bar:HealthBar;mark?:Phaser.GameObjects.Graphics;
+ /** Where a lone enemy's wounds are saved. Members of a group and helpers have none. */
+ key?:string;
+ /** Set for the older encounters that predate the creature lists. */
+ legacy?:'rabbit'|'rabbit-king'|'goblin'|'goblin-king'|'bandit';
+ /** Called by a boss. It gives no reward of its own. */
+ helper?:true;
+ /** The weapon that last hurt it, which learns from the kill. */
+ family?:WeaponFamily;
+}
+type SceneFoe=Foe<FoeBody>;
+
 export class MainScene extends Phaser.Scene {
- private frontierStride=0; private frontierSources=new Map<Tree,FrontierNode>(); private villageRoofs:VillageRoof[]=[];private villageDoorTargets:Phaser.GameObjects.Zone[]=[];private villageTerrain!:Phaser.GameObjects.Image;private villageLife!:VillageLife;private gateArt?:Phaser.GameObjects.Graphics;private defences:Phaser.GameObjects.Graphics[]=[];private hutRoom?:{level:number;building?:Building;returnX:number;returnY:number;art:Phaser.GameObjects.Container;shield:Phaser.GameObjects.Zone};private villageDetails?:Phaser.GameObjects.Graphics;private ambience?:AmbientAudio;private transitioning=false;private transitionLock=false;private playerBar?:HealthBar; private enemyBar?:HealthBar;  private responsive!:ResponsiveUIManager; private regen=0;private lastCombat=-10000;private wild=freshWild();private held=false;private attackAt=0;private hitAt=0;private stealAt=0;private noticeUntil=0;private notice="";private extraHuts:Phaser.GameObjects.Sprite[]=[];private menuAnchor?:Phaser.GameObjects.Sprite;private wildObjects:Phaser.GameObjects.GameObject[]=[];private homeTrees:Tree[]=[];private enemy?:Phaser.GameObjects.Sprite;private wildCreature?:WildCreature;private enemyHP=0;private goblinStatus?:Phaser.GameObjects.Text;private titleText!:Phaser.GameObjects.Text;private survival=0;private deathOverlay?:HTMLElement;private deathTimer?:number;private story=new StorySystem(freshStory());private quest!:Phaser.GameObjects.Text;private fire!:Phaser.GameObjects.Sprite;private player!:Player;private camp!:Camp;private trees:Tree[]=[];private joystick!:Joystick;private keys!:Record<string,Phaser.Input.Keyboard.Key>;private hud!:Phaser.GameObjects.Text;private action!:Phaser.GameObjects.Text;private upgrade!:Phaser.GameObjects.Text;private hint!:Phaser.GameObjects.Text;private lastChop=-1000;private page=3;private selectedSlot="weapon";private farmAdded=false;private production=0;private structures:Phaser.GameObjects.Sprite[]=[];private menu?:Phaser.GameObjects.Container;private resting=false;private campRestTick=0;private restSeconds=0;private saveFailed=false;private resetting=false;
+ private frontierStride=0; private frontierSources=new Map<Tree,FrontierNode>(); private villageRoofs:VillageRoof[]=[];private villageDoorTargets:Phaser.GameObjects.Zone[]=[];private villageTerrain!:Phaser.GameObjects.Image;private villageLife!:VillageLife;private gateArt?:Phaser.GameObjects.Graphics;private defences:Phaser.GameObjects.Graphics[]=[];private hutRoom?:{level:number;building?:Building;returnX:number;returnY:number;art:Phaser.GameObjects.Container;shield:Phaser.GameObjects.Zone};private villageDetails?:Phaser.GameObjects.Graphics;private ambience?:AmbientAudio;private transitioning=false;private transitionLock=false;private playerBar?:HealthBar; private responsive!:ResponsiveUIManager; private regen=0;private lastCombat=-10000;private wild=freshWild();private held=false;private stealAt=0;private noticeUntil=0;private notice="";private extraHuts:Phaser.GameObjects.Sprite[]=[];private menuAnchor?:Phaser.GameObjects.Sprite;private wildObjects:Phaser.GameObjects.GameObject[]=[];private homeTrees:Tree[]=[];private goblinStatus?:Phaser.GameObjects.Text;private titleText!:Phaser.GameObjects.Text;private survival=0;private deathOverlay?:HTMLElement;private deathTimer?:number;private story=new StorySystem(freshStory());private quest!:Phaser.GameObjects.Text;private fire!:Phaser.GameObjects.Sprite;private player!:Player;private camp!:Camp;private trees:Tree[]=[];private joystick!:Joystick;private keys!:Record<string,Phaser.Input.Keyboard.Key>;private hud!:Phaser.GameObjects.Text;private action!:Phaser.GameObjects.Text;private upgrade!:Phaser.GameObjects.Text;private hint!:Phaser.GameObjects.Text;private lastChop=-1000;private page=3;private selectedSlot="weapon";private farmAdded=false;private production=0;private structures:Phaser.GameObjects.Sprite[]=[];private menu?:Phaser.GameObjects.Container;private resting=false;private campRestTick=0;private restSeconds=0;private saveFailed=false;private resetting=false;
  private gameKeyboard!:ReturnType<typeof installGameInput>;
  constructor(){super('Main');}
  preload(){preloadArt(this);preloadBeyondArt(this);preloadBeyondAudio(this);preloadVillagePackArt(this);preloadAdvancedCombatArt(this);preloadFrontierEnvironment(this);preloadSurvivorArt(this);preloadLivingMotion(this);preloadResidentCargo(this);this.load.atlas("npc",import.meta.env.BASE_URL+"assets/orcvillage/npc/npc-atlas.png",import.meta.env.BASE_URL+"assets/orcvillage/npc/npc-atlas.json");this.load.atlas('fish',import.meta.env.BASE_URL+'assets/orcvillage/fish/fish-atlas.png',import.meta.env.BASE_URL+'assets/orcvillage/fish/fish-atlas.json');}
@@ -133,7 +150,7 @@ export class MainScene extends Phaser.Scene {
   quests:()=>this.openDesktopShortcut('quests'),
   chronicle:()=>this.openDesktopVillage(7),
   eat:()=>this.eat(),drink:()=>this.drink(),rest:()=>this.campfireMenu()
- });const help=document.createElement('button');help.textContent='Help';help.onclick=()=>this.help();document.getElementById('orc-story')?.before(help);this.events.once('shutdown',()=>help.remove());this.time.addEvent({delay:2000,loop:true,callback:()=>this.save()});const persist=()=>this.save();window.addEventListener('pagehide',persist);this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>window.removeEventListener('pagehide',persist));this.homeTrees=this.trees.slice();this.wild=save?.wild??freshWild();this.wild.gateState=restoreVillageGates(this.wild.gateState);this.wild.factions=restoreFactions(this.wild.factions);this.wild.villageRaid=restoreRaid(this.wild.villageRaid);if(save){const migrated=migrateVillageGeometry(this.wild,this.player.x,this.player.y);this.wild=migrated.wild;this.player.setPosition(migrated.x,migrated.y);}else{this.wild.villageLayoutVersion=1;this.player.setPosition(360,450);/* Something to throw before the first pickaxe. */this.player.inventory.stone=5;}this.wild.narrative=restoreNarrative(this.wild.narrative);this.installDevelopmentReaction();this.wild.narrativeEvents=restoreReactionState(this.wild.narrativeEvents);this.wild.sideQuests=restoreSideQuests(this.wild.sideQuests);this.wild.narrativeDiscoveries=Array.isArray(this.wild.narrativeDiscoveries)?[...new Set(this.wild.narrativeDiscoveries.filter((id):id is string=>typeof id==='string'&&/^(?:discoveries\.\d{3}|(?:ironwood\.(?:discovery|secret)|bog\.discovery)\.\d{2})$/.test(id)))]:[];this.wild.narrativeLore=Array.isArray(this.wild.narrativeLore)?[...new Set(this.wild.narrativeLore.filter((id):id is string=>typeof id==='string'&&/^lore\.\d{3}$/.test(id)))]:[];this.wild.narrativeDecisions=Array.isArray(this.wild.narrativeDecisions)?this.wild.narrativeDecisions.filter((x):x is string=>typeof x==='string'&&x.length<=200).slice(-200):[];this.wild.progression=restoreProgression(this.wild.progression);this.restoreResidents();this.wild.stamina??=100;this.wild.clock??=420;this.events.once("shutdown",()=>{this.deathOverlay?.remove();window.clearInterval(this.deathTimer);});this.wild.huts??=Array(this.story.data.huts).fill(1);this.refreshBuildings();for(const [oldKey,newKey] of [['4:285:505','4:250:490'],['4:435:505','4:470:505']]){if(this.wild.respawns[oldKey]!==undefined){this.wild.respawns[newKey]=Math.max(this.wild.respawns[newKey]??0,this.wild.respawns[oldKey]);delete this.wild.respawns[oldKey];}}this.homeTrees.forEach(t=>t.restoreUntil(this.wild.respawns[`4:${t.x}:${t.y}`]??0));const start=this.wild.region;this.narrativeInitialRegion=start;this.wild.region=4;if(start!==4)this.enterRegion(start);else {this.responsive.setWorldBounds(VILLAGE.width,VILLAGE.height);this.placeNarrativeDiscoveries();const pos=safeVillagePosition(this.player.x,this.player.y,(x,y)=>this.villageCollision(x,y));this.player.setPosition(pos.x,pos.y);this.cameras.main.centerOn(pos.x,pos.y);}installIntro(paused=>{if(paused){this.held=false;this.joystick.setVisible(false);this.input.keyboard?.resetKeys();this.joystick.vector.set(0,0);this.scene.pause();}else{this.input.keyboard?.resetKeys();this.scene.resume();}},()=>{if(!SaveSystem.reset())return false;this.resetting=true;return true;},()=>{this.story.data.introSeen=true;this.save();},()=>{if(!this.menu&&!this.deathOverlay)this.openCampaign();});}
+ });const help=document.createElement('button');help.textContent='Help';help.onclick=()=>this.help();document.getElementById('orc-story')?.before(help);this.events.once('shutdown',()=>help.remove());this.time.addEvent({delay:2000,loop:true,callback:()=>this.save()});const persist=()=>this.save();window.addEventListener('pagehide',persist);this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>window.removeEventListener('pagehide',persist));this.homeTrees=this.trees.slice();this.wild=save?.wild??freshWild();this.wild.gateState=restoreVillageGates(this.wild.gateState);this.wild.factions=restoreFactions(this.wild.factions);this.wild.villageRaid=restoreRaid(this.wild.villageRaid);this.wild.encounters=restoreEncounters(this.wild.encounters);if(save){const migrated=migrateVillageGeometry(this.wild,this.player.x,this.player.y);this.wild=migrated.wild;this.player.setPosition(migrated.x,migrated.y);}else{this.wild.villageLayoutVersion=1;this.player.setPosition(360,450);/* Something to throw before the first pickaxe. */this.player.inventory.stone=5;}this.wild.narrative=restoreNarrative(this.wild.narrative);this.installDevelopmentReaction();this.wild.narrativeEvents=restoreReactionState(this.wild.narrativeEvents);this.wild.sideQuests=restoreSideQuests(this.wild.sideQuests);this.wild.narrativeDiscoveries=Array.isArray(this.wild.narrativeDiscoveries)?[...new Set(this.wild.narrativeDiscoveries.filter((id):id is string=>typeof id==='string'&&/^(?:discoveries\.\d{3}|(?:ironwood\.(?:discovery|secret)|bog\.discovery)\.\d{2})$/.test(id)))]:[];this.wild.narrativeLore=Array.isArray(this.wild.narrativeLore)?[...new Set(this.wild.narrativeLore.filter((id):id is string=>typeof id==='string'&&/^lore\.\d{3}$/.test(id)))]:[];this.wild.narrativeDecisions=Array.isArray(this.wild.narrativeDecisions)?this.wild.narrativeDecisions.filter((x):x is string=>typeof x==='string'&&x.length<=200).slice(-200):[];this.wild.progression=restoreProgression(this.wild.progression);this.restoreResidents();this.wild.stamina??=100;this.wild.clock??=420;this.events.once("shutdown",()=>{this.deathOverlay?.remove();window.clearInterval(this.deathTimer);});this.wild.huts??=Array(this.story.data.huts).fill(1);this.refreshBuildings();for(const [oldKey,newKey] of [['4:285:505','4:250:490'],['4:435:505','4:470:505']]){if(this.wild.respawns[oldKey]!==undefined){this.wild.respawns[newKey]=Math.max(this.wild.respawns[newKey]??0,this.wild.respawns[oldKey]);delete this.wild.respawns[oldKey];}}this.homeTrees.forEach(t=>t.restoreUntil(this.wild.respawns[`4:${t.x}:${t.y}`]??0));const start=this.wild.region;this.narrativeInitialRegion=start;this.wild.region=4;if(start!==4)this.enterRegion(start);else {this.responsive.setWorldBounds(VILLAGE.width,VILLAGE.height);this.placeNarrativeDiscoveries();const pos=safeVillagePosition(this.player.x,this.player.y,(x,y)=>this.villageCollision(x,y));this.player.setPosition(pos.x,pos.y);this.cameras.main.centerOn(pos.x,pos.y);}installIntro(paused=>{if(paused){this.held=false;this.joystick.setVisible(false);this.input.keyboard?.resetKeys();this.joystick.vector.set(0,0);this.scene.pause();}else{this.input.keyboard?.resetKeys();this.scene.resume();}},()=>{if(!SaveSystem.reset())return false;this.resetting=true;return true;},()=>{this.story.data.introSeen=true;this.save();},()=>{if(!this.menu&&!this.deathOverlay)this.openCampaign();});}
  private atVillageFeature(point:{x:number;y:number},range:number){return Math.hypot(this.player.x-point.x,this.player.y-point.y)<range;}
  private nearCamp(){return !this.nearTree()&&this.wild.region===4&&Phaser.Math.Distance.Between(this.player.x,this.player.y,this.camp.stockSprite.x,this.camp.stockSprite.y)<53;}
  private resourceDistance(t:Tree){const y=t.kind==='food'?t.y-t.sprite.displayHeight*.4:t.y;return Phaser.Math.Distance.Between(t.x,y,this.player.x,this.player.y);}
@@ -497,35 +514,72 @@ export class MainScene extends Phaser.Scene {
   const authored=frontierCreatures.filter(entry=>entry.region===region);
   return [...authored,...wildPool(region).filter(entry=>!authored.some(other=>other.id===entry.id))];
  }
- private spawnFrontierCreature(c:FrontierCreature){
-  this.bossTurn=0;this.enemySlowUntil=0;this.strikeFamily=undefined;this.targetCleared=false;if(c.boss)this.activeVariant='normal';
-  encounterRecord(combatProgress(this.prog),c.id,this.activeVariant);
-  const living=addLivingCreature(this,c.id,c.x,c.y);
-  const advanced=advancedCreatureArt(this,c.id);
-  const motion=beyondCreatureArt(this,c.id.split('.').pop()!);const animated=this.textures.exists(c.texture+'-anim');
-  const texture=animated?c.texture+'-anim':this.textures.exists(c.texture)?c.texture:'goblin-anim';
-  this.wildCreature=c;this.enemyHP=Math.min(c.hp,this.wild.enemyHealth?.[this.wildHealthKey(c)]??c.hp);
-  this.enemy=living??this.add.sprite(c.x,c.y,advanced?.texture??motion?.texture??texture,0).setOrigin(.5,1).setDepth(c.y);
-  if(living){/* Authored size and colour. */}
-  else if(advanced){
-   this.enemy.setOrigin(.5,advanced.originY).setScale(advanced.scale);
-  }else if(motion){
-   this.enemy.setOrigin(...motion.origin).setScale(motion.scale);
-  }else this.enemy.setTint(c.tint).setScale(c.boss?1.55:c.behavior==='flee'?.93:1);
-  this.applyVariantPose(this.enemy);
-  if(!this.placeCreature(this.enemy,c.id,c.boss)){this.enemy=undefined;this.wildCreature=undefined;return;}
-  this.enableTargetSelection(this.enemy);
-  this.wildObjects.push(this.enemy);this.enemyBar?.destroy();this.enemyBar=new HealthBar(this);
-  this.attackAt=0;this.hitAt=0;
+ private spawnFrontierCreature(c:FrontierCreature,variant:Variant='normal'){
+  const actor=this.drawCreature(c,c.x,c.y,variant),key=this.wildHealthKey(c);
+  encounterRecord(combatProgress(this.prog),c.id,variant);
+  this.roamer=this.enlist(actor,c,{variant,boss:!!c.boss,key});
+ }
+ /** The best art there is for a creature, at the size and colour of its kind. */
+ private drawCreature(c:WildCreature,x:number,y:number,variant:Variant='normal'){
+  const name=c.id.split('.').pop()!,living=addLivingCreature(this,c.id,x,y);
+  let actor=living;
+  if(!actor){
+   const directional='wilds-'+name,advanced=advancedCreatureArt(this,c.id),motion=this.textures.exists(directional)?undefined:beyondCreatureArt(this,name);
+   const own=isFrontierCreature(c)?[c.texture+'-anim',c.texture].find(key=>this.textures.exists(key)):this.textures.exists(directional)?directional:undefined;
+   actor=this.add.sprite(x,y,advanced?.texture??motion?.texture??own??'goblin-anim',0).setOrigin(.5,1).setDepth(y);
+   if(advanced)actor.setOrigin(.5,advanced.originY).setScale(advanced.scale);
+   else if(motion)actor.setOrigin(...motion.origin).setScale(motion.scale);
+   else if(isFrontierCreature(c))actor.setTint(c.tint).setScale(c.boss?1.55:c.behavior==='flee'?.93:1);
+   else if(!own)actor.setTint(c.tier===3?0x8ca07d:c.tier===2?0xc8a77c:0xb7d3a2);
+  }
+  this.applyVariantPose(actor,variant);
+  return actor;
+ }
+ /** Gives a drawn creature its own record on the battlefield. Returns nothing if there is no room to stand. */
+ private enlist(actor:Phaser.GameObjects.Sprite,creature:WildCreature,options:{variant?:Variant;boss?:boolean;key?:string;legacy?:FoeBody['legacy'];
+  helper?:true;elite?:boolean;name?:string;member?:EncounterMember;group?:NonNullable<SceneFoe['group']>;definition?:EncounterDefinition;id?:string;
+  spec?:Partial<Parameters<Battlefield<FoeBody>['add']>[0]>}={}):SceneFoe|undefined{
+  const {variant='normal',boss=false,legacy,member,group,definition}=options,profile=enemyProfile(creature.id),frontier=isFrontierCreature(creature)?creature:undefined;
+  const route=this.placeCreature(actor,options.helper?'':creature.id,boss,variant);
+  if(!route)return;
+  const reach=legacy?36:member?enemyRoles[member.role].reach:frontier?boss?frontier.reach:Math.max(frontier.reach,profile.reach):Math.max(28,profile.reach);
+  const foe=this.field.add({
+   id:options.id??'roamer',body:{actor,bar:new HealthBar(this),key:options.key,legacy,helper:options.helper},route,creature,name:options.name,variant,
+   x:actor.x,y:actor.y,health:options.key?this.wild.enemyHealth?.[options.key]:undefined,
+   rank:legacy==='rabbit-king'?rabbitKingCombat.level:legacy==='goblin-king'?16:legacy?1:Math.min(99,Math.max(1,creature.tier*8-7)),
+   reach,detect:definition?.detect??creature.detect,leash:definition?.leash??(legacy?Infinity:profile.leash),attackMs:creature.attackMs,
+   windup:legacy?300:frontier?Math.max(frontier.windup,profile.windup):profile.windup,
+   boss,elite:options.elite,size:boss?16:10,role:member?.role,group,
+   flees:!member&&(legacy?legacy==='rabbit':frontier?frontier.behavior==='flee':profile.behavior==='flee'),
+   ambushes:!member&&!legacy&&(frontier?frontier.behavior==='ambush':profile.behavior==='ambush'),
+   temper:member?undefined:enemyTemper(creature.id,variant,boss),...options.spec});
+  this.foesByActor.set(actor,foe);this.creatureAnimations.set(actor,creaturePose(actor,creature.id));
+  if(!options.helper)this.targetCleared=false;
+  this.enableTargetSelection(actor);this.trackCombatArt(actor);
+  return foe;
+ }
+ /** Takes an enemy off the map without a victory. */
+ private dismissFoe(foe:SceneFoe|undefined){
+  if(!foe)return;
+  this.field.remove(foe);this.forgetFoe(foe);foe.body.actor.destroy();
+ }
+ /** Clears everything that belonged to an enemy except its body, which may still have to fall. */
+ private forgetFoe(foe:SceneFoe){
+  const {actor,bar,mark}=foe.body;
+  bar.destroy();mark?.destroy();foe.body.mark=undefined;this.combatEffects.guard(actor,undefined);
+  this.foesByActor.delete(actor);
+  if(this.chosenTarget===actor)this.chosenTarget=undefined;
+  if(this.director.focus===actor)this.director.focus=undefined;
+  if(this.roamer===foe)this.roamer=undefined;
  }
  private challengeFrontier(){
   const site=frontierBossSites.find(item=>item.boss.region===this.wild.region&&Math.hypot(item.x-this.player.x,item.y-this.player.y)<26);
   if(!site||this.menu||this.inCombat()||this.cast)return;
   const boss=site.boss;
-  if(this.wildCreature?.id===boss.id)return;
+  if(this.roamer?.creature.id===boss.id)return;
   if((this.wild.respawns[boss.id]??0)>Date.now()){this.say('The lair is quiet. Return later.');return;}
   this.panel(boss.name,'Optional encounter. Watch the windup and step out of reach.',[['Challenge',()=>{
-   const e=this.enemy;if(e){this.wildObjects=this.wildObjects.filter(object=>object!==e);e.destroy();}
+   this.dismissFoe(this.roamer);
    this.spawnFrontierCreature(boss);this.say(boss.name+' approaches.');
   }]]);
  }
@@ -542,71 +596,70 @@ export class MainScene extends Phaser.Scene {
  }
  private director!:CombatDirector<Phaser.GameObjects.Sprite>;
  private combatEffects!:CombatEffects;
- /** When the main enemy's opening, raised guard and stagger end. */
- private enemyOpenUntil=0;
- private enemyGuardUntil=0;
- private enemyGuardReady=0;
- private enemyStaggeredUntil=0;
- private hostileShots:Projectile<{actor:Phaser.GameObjects.Sprite;pattern:BossPattern;damage:number;rank:number;name:string;profile?:ReturnType<typeof enemyProfile>}>[]=[];
- private combatClock=0;
+ /** Every enemy outside the village, each with its own health, timing and place. */
+ private field!:Battlefield<FoeBody>;
+ private encounters!:Encounters<FoeBody>;
+ private foesByActor=new Map<Phaser.GameObjects.Sprite,SceneFoe>();
+ /** The region's lone creature or boss, which respawns and is saved by itself. Groups belong to encounters. */
+ private roamer?:SceneFoe;
  private combatIssue={text:'',until:0};
  private targetCleared=false;
- private enemySlowUntil=0;
- private strikeFamily:WeaponFamily|undefined;
  private creatureAnimations=new WeakMap<Phaser.GameObjects.Sprite,CreaturePose>();
  private creaturePose(actor:Phaser.GameObjects.Sprite){return this.creatureAnimations.get(actor)!;}
- private creatureRoutes=new WeakMap<Phaser.GameObjects.Sprite,CreatureNavigation>();
- private placeCreature(actor:Phaser.GameObjects.Sprite,id:string,large=false){
-  const radius=(large?8:5)+(this.activeVariant==='normal'?0:1);
+ private placeCreature(actor:Phaser.GameObjects.Sprite,id:string,large:boolean,variant:Variant){
+  const radius=(large?8:5)+(variant==='normal'?0:1);
   const blocked=creatureFootprint(this.wild.region,radius,id.endsWith('.giant-hornet'),(x,y)=>
    this.trees.some(t=>t.active&&t.kind!=='food'&&Math.hypot(x-t.x,y-t.y)<(t.kind==='wood'?8:11)+radius));
   const home=nearestCreatureTile(actor,blocked)??nearestCreatureTile(actor,blocked,400);
-  if(!home){actor.destroy();return false;}
-  this.creatureRoutes.set(actor,new CreatureNavigation(home,blocked));
+  if(!home){actor.destroy();return;}
   actor.setPosition(home.x,home.y).setDepth(home.y);
-  this.creatureAnimations.set(actor,creaturePose(actor,id));
-  return true;
- }
- private recoverCreature(actor:Phaser.GameObjects.Sprite,route:CreatureNavigation){
-  const point=route.recover(actor);
-  if(!point)return false;
-  actor.setPosition(point.x,point.y).setDepth(point.y);
-  this.creaturePose(actor).relocate();
-  if(actor===this.enemy){this.hitAt=0;this.cancelBossStrike();}
-  return true;
+  return new CreatureNavigation(home,blocked,this.field.mayPlan);
  }
  private creatureContact(actor:Phaser.GameObjects.Sprite,ranged=false){
   if(this.raidEntry(actor))return residentStepClear(actor,this.player,(x,y)=>this.villageCollision(x,y));
-  return ranged?frontierLineClear(this.wild.region,actor.x,actor.y,this.player.x,this.player.y):
-   meleeTerrainClear(this.wild.region,actor,this.player);
+  return ranged?this.shotClear(actor,this.player):meleeTerrainClear(this.wild.region,actor,this.player);
+ }
+ /** Whether a missile could fly straight from one place to another. */
+ private shotClear(from:{x:number;y:number},to:{x:number;y:number}){
+  const x=to.x-from.x,y=to.y-from.y,steps=Math.ceil(Math.hypot(x,y)/6);
+  for(let step=1;step<steps;step++)if(this.missileBlocked(from.x+x*step/steps,from.y+y*step/steps))return false;
+  return true;
  }
  private nextPoison=0;
  private combatHud!:CombatHud;
- private bossTurn=0;
- private bossStrike?:{actor:Phaser.GameObjects.Sprite;pattern:BossPattern;point:{x:number;y:number};facing:{x:number;y:number};mark:Phaser.GameObjects.Graphics};
- private activeVariant:Variant='normal';
- private reinforcements:Array<{actor:Phaser.GameObjects.Sprite;health:number;maxHealth:number;name:string;contact:number;ready:number;mark?:Phaser.GameObjects.Graphics}>=[];
  private reinforced=false;
- private chosenSupport?:Phaser.GameObjects.Sprite;
+ /** Picked with the mouse, a finger or the Target control. Otherwise Gruk's own aim decides. */
+ private chosenTarget?:Phaser.GameObjects.Sprite;
 
- private applyVariantPose(sprite:Phaser.GameObjects.Sprite){
+ private applyVariantPose(sprite:Phaser.GameObjects.Sprite,variant:Variant){
   const styles={large:[1.13,0xdcd199],alpha:[1.17,0xe8ac80],named:[1.09,0xdfb6fb],legendary:[1.20,0xffd580]} as const;
-  if(this.activeVariant==='normal')return;
-  const [scale,tint]=styles[this.activeVariant];
+  if(variant==='normal')return;
+  const [scale,tint]=styles[variant];
   sprite.setScale(sprite.scaleX*scale,sprite.scaleY*scale).setTint(tint);
  }
  private enableTargetSelection(sprite:Phaser.GameObjects.Sprite){
-  sprite.setInteractive().on('pointerdown',()=>{if(!this.menu){this.targetCleared=false;this.chosenSupport=undefined;}});
+  sprite.setInteractive().on('pointerdown',()=>{if(!this.menu){this.targetCleared=false;this.chosenTarget=sprite;}});
  }
- private selectedCombatTarget(){if(this.chosenSupport?.active)return this.chosenSupport;
-  const focus=this.director.focus;
-  if(focus?.active&&this.combatTargets().includes(focus)&&Math.hypot(this.player.x-focus.x,this.player.y-focus.y)<=175)return focus;
-  let closest=this.enemy,distance=closest?Math.hypot(this.player.x-closest.x,this.player.y-closest.y):Infinity;
-  for(const entry of this.raidActors.values()){
-   const next=Math.hypot(this.player.x-entry.actor.x,this.player.y-entry.actor.y);
-   if(entry.actor.active&&next<distance){closest=entry.actor;distance=next;}
-  }
-  return closest;}
+ /** Whether an enemy is, or on sight would be, fighting Gruk. Peaceful faction members and undisturbed animals are not. */
+ private wouldFight(actor:Phaser.GameObjects.Sprite){
+  const foe=this.foesByActor.get(actor);
+  return !foe?.group||foe.hostile||this.foeHostility(foe)>0;
+ }
+ private foeHostility(foe:SceneFoe){
+  const definition=this.encounters.of(foe);
+  return definition?settlingHostility(definition,definition.faction&&factionStanding(this.wild.factions!,definition.faction).current.label):1;
+ }
+ private shownTarget?:Phaser.GameObjects.Sprite;
+ private selectedCombatTarget(){
+  const away=(actor:Phaser.GameObjects.Sprite)=>Math.hypot(this.player.x-actor.x,this.player.y-actor.y);
+  if(this.chosenTarget?.active)return this.chosenTarget;
+  const targets=this.combatTargets().filter(actor=>this.wouldFight(actor)),{focus}=this.director;
+  if(focus?.active&&targets.includes(focus)&&away(focus)<=175)return focus;
+  // Stay with the enemy already shown until another is clearly nearer.
+  let closest=targets.includes(this.shownTarget!)?this.shownTarget:undefined,distance=closest?away(closest)-18:Infinity;
+  for(const actor of targets)if(away(actor)<distance){closest=actor;distance=away(actor);}
+  return this.shownTarget=closest;
+ }
  private canChallengeRabbit(){
   return this.wild.region===3&&!!this.wild.bossKills&&!this.wild.boss&&!this.inCombat()&&
    Date.now()>=(this.wild.respawns['enemy:3']??0)&&Math.hypot(this.player.x-180,this.player.y-300)<26;
@@ -615,142 +668,63 @@ export class MainScene extends Phaser.Scene {
   if(!this.canChallengeRabbit()||this.menu||this.cast)return;
   this.panel('Rabbit King','The clearing is quiet. Challenge the Rabbit King again?', [['Challenge',()=>{
    if(!this.canChallengeRabbit())return;
-   this.enemy?.destroy();this.wildCreature=undefined;this.enemy=undefined;
+   this.dismissFoe(this.roamer);
    this.wild.boss=true;this.wild.respawns['enemy:3']=0;
    if(this.wild.enemyHealth)delete this.wild.enemyHealth.boss;
    this.spawnEnemy();this.save();
   }]]);
  }
- private clearReinforcements(){
-  for(const {actor,mark} of this.reinforcements){actor.destroy();mark?.destroy();}
-  this.reinforcements=[];this.reinforced=false;this.chosenSupport=undefined;
- }
- private bossReinforcements(boss:Phaser.GameObjects.Sprite,id:string){
-  if(this.reinforced||!['wilds.creature.broodmother','wilds.creature.forgotten-sentinel'].includes(id)||bossPhase(this.enemyHP,this.combatEnemyMax())===0)return;
+ /** Some bosses call two helpers once they are hurt. */
+ private bossReinforcements(){
+  const boss=this.roamer,id=boss?.creature.id??'';
+  if(!boss?.boss||this.reinforced||!['wilds.creature.broodmother','wilds.creature.forgotten-sentinel'].includes(id)||bossPhase(boss.health,boss.maxHealth)===0)return;
   this.reinforced=true;
-  const spiders=id.endsWith('broodmother'),name=spiders?'Broodling':'Watch remnant';
-  const assets=beyondCreatureArt(this,spiders?'cave-spider':'restless-skeleton');
+  const spiders=id.endsWith('broodmother'),name=spiders?'Broodling':'Watch remnant',kind='wilds.creature.'+(spiders?'cave-spider':'restless-skeleton');
+  const base=frontierCreatures.find(entry=>entry.id===kind)!,health=spiders?16:23;
   for(const offset of [-31,31]){
    const location=[{x:boss.x+offset,y:boss.y+27},{x:boss.x+offset/2,y:boss.y-23}].find(point=>!frontierBlocked(this.wild.region,point.x,point.y));
    if(!location)continue;
-   const living=addLivingCreature(this,spiders?'cave-spider':'restless-skeleton',location.x,location.y);
-   const actor=living?.setScale(living.scaleX*.74)??this.add.sprite(location.x,location.y,assets?.texture??'goblin-anim',0).setOrigin(.5,1).setDepth(location.y).setScale((assets?.scale??1)*.74);
-   if(living){/* Authored size and colour. */}
-   else if(assets)actor.setOrigin(...assets.origin);else actor.setTint(spiders?0x95728b:0xc4bc94);
-   if(!this.placeCreature(actor,''))continue;
-   actor.setInteractive().on('pointerdown',()=>{if(!this.menu){this.targetCleared=false;this.chosenSupport=actor;}});
-   const maxHealth=spiders?16:23;
-   this.reinforcements.push({actor,health:maxHealth,maxHealth,name,contact:0,ready:this.time.now+950});
-  }
- }
- private updateReinforcements(delta:number){
-  for(const support of this.reinforcements){
-   const actor=support.actor,p=this.player,now=this.time.now,dx=p.x-actor.x,dy=p.y-actor.y,distance=Math.hypot(dx,dy);
-   const route=this.creatureRoutes.get(actor)!;
-   if(this.recoverCreature(actor,route)){
-    support.contact=0;support.mark?.destroy();support.mark=undefined;continue;
-   }
-   const clear=this.creatureContact(actor);
-   if(support.contact){
-    if(now<support.contact)continue;
-    support.contact=0;support.mark?.destroy();support.mark=undefined;
-    this.creaturePose(actor).contact();
-    if(distance<=24&&clear){
-     this.markCombat();this.incomingCombat(actor,3,9);
-     if(this.wild.health<=0){this.die(support.name);return;}
-    }
-    continue;
-   }
-   const engaged=distance<95&&route.canPursue(actor,now);
-   if(engaged&&distance<21&&clear&&now>=support.ready){
-    support.contact=now+550;support.ready=now+1850;
-    support.mark=this.add.graphics().setDepth(actor.y-1).lineStyle(1.5,0xeba069,.8).strokeCircle(actor.x,actor.y,24);
-    this.creaturePose(actor).attack(p,support.contact-now);continue;
-   }
-   const returning=!engaged&&Math.hypot(actor.x-route.home.x,actor.y-route.home.y)>3;
-   if(engaged&&(distance>18||!clear)||returning){
-    const point=route.move(actor,returning?route.home:p,Math.min(delta,50)*(returning?.024:.044),now,returning);
-    if(point&&(point.x!==actor.x||point.y!==actor.y)){
-     this.creaturePose(actor).move(point,delta,'walk');
-    }else this.creaturePose(actor).idle();
-   }else this.creaturePose(actor).idle();
+   const actor=this.drawCreature(base,location.x,location.y);
+   actor.setScale(actor.scaleX*.74,actor.scaleY*.74);
+   const foe=this.enlist(actor,{...base,name,hp:health,damage:3,defense:0,speed:44,attackMs:1850,detect:95},{helper:true,id:'helper'+offset,
+    spec:{rank:9,reach:21,leash:Infinity,size:8,ambushes:false,patterns:[{name:'Bite',shape:'arc',range:26,angle:110,windup:550,recovery:900,power:1}]}});
+   if(foe)foe.attackAt=this.field.clock+950;
   }
  }
 
- private cancelBossStrike(){this.bossStrike?.mark.destroy();this.bossStrike=undefined;}
- private telegraphBoss(actor:Phaser.GameObjects.Sprite,id:string){
-  const pattern=chooseBossPattern(id,this.enemyHP,this.combatEnemyMax(),this.bossTurn++);
-  if(!pattern)return false;
-  this.telegraphStrike(actor,pattern);
-  this.say(pattern.name+' — step clear or guard.');
-  return true;
- }
- private telegraphStrike(actor:Phaser.GameObjects.Sprite,pattern:BossPattern){
-  this.cancelBossStrike();
-  const player=this.player,point=pattern.shape==='circle'?{x:player.x,y:player.y}:{x:actor.x,y:actor.y};
-  const facing={x:player.x-actor.x,y:player.y-actor.y};
-  const mark=this.add.graphics().setDepth(actor.y-1);
-  this.combatEffects.telegraph(mark,pattern,point,facing,0);
-  this.bossStrike={actor,pattern,point,facing,mark};
-  this.hitAt=this.time.now+pattern.windup;
-  this.attackAt=this.hitAt+pattern.recovery;
- }
- private bossContact(actor:Phaser.GameObjects.Sprite,damage:number,rank:number){
-  const strike=this.bossStrike;
-  if(!strike||strike.actor!==actor)return undefined;
-  this.cancelBossStrike();
-  const {pattern,point,facing}=strike;
-  const profile=this.wildCreature?enemyProfile(this.wildCreature.id):undefined;
-  this.enemyOpenUntil=Math.max(this.time.now+enemyRules.shortestOpening,Math.min(this.attackAt,this.time.now+1100));
-  if(pattern.missile){
-   const shot={actor,pattern,damage:damage*pattern.power,rank,name:this.wildCreature?.name??'An arrow',profile};
-   this.hostileShots.push(launch(actor,facing,{speed:230,range:pattern.range+25,radius:10,pierce:0,payload:shot}));
-   return false;
-  }
-  const landed=targetsInArc(point,facing,[this.player],pattern.range,pattern.angle,1).length>0&&
-   this.creatureContact(actor,profile?.behavior==='ranged');
-  if(landed){
-   this.markCombat();
-   const heavy=pattern.power>=1.15||pattern.power>=1&&this.enemyBearing().immovable;
-   const result=this.incomingCombat(actor,damage*pattern.power,rank,profile,pattern.type??'physical',heavy?220:0,false);
-   if(result.outcome==='hit'&&pattern.status)setCombatStatus(combatProgress(this.prog),pattern.status,Date.now(),4500);
-  }
-  if(pattern.shape==='circle')this.showCombatEffect('dust',point.x,point.y);
-  return landed;
- }
-
- private noteCombatKill(id:string,tier:number,boss:boolean,drops:string[]){
+ private noteCombatKill(foe:SceneFoe,id:string,tier:number,boss:boolean,drops:string[]){
+  const {variant}=foe,{family}=foe.body;
   const state=combatProgress(this.prog),kit=this.combatSheet();
-  if(this.strikeFamily)masteryCredit(state,this.strikeFamily,kit.stats.level??1,Math.max(1,tier*8-7),true);
-  this.strikeFamily=undefined;
+  if(family)masteryCredit(state,family,kit.stats.level??1,Math.max(1,tier*8-7),true);
   const special=id.split('.').pop() as GearSource;
-  const source=boss?special:this.activeVariant==='named'||this.activeVariant==='legendary'||this.activeVariant==='alpha'?'rare':'wild';
-  const earned=rollWarGear(source,tier,this.activeVariant)??(source==='rare'?rollWarGear('wild',tier,this.activeVariant):undefined);
+  const source=boss?special:['named','legendary','alpha'].includes(variant)?'rare':'wild';
+  const earned=rollWarGear(source,tier,variant)??(source==='rare'?rollWarGear('wild',tier,variant):undefined);
   if(earned){
    if(!this.prog.owned.includes(earned.id))this.prog.owned.push(earned.id);
    else this.wild.gold=(this.wild.gold??0)+5;
    drops.push(earned.id);
    this.responsive.notify({title:'Spoils recovered',detail:earned.name,rarity:earned.rarity,itemArt:equipmentArt(earned.id)});
   }
-  if(this.activeVariant!=='normal')this.wild.gold=(this.wild.gold??0)+(this.activeVariant==='legendary'?14:this.activeVariant==='named'?8:3);
-  recordCombatKill(state,id,this.activeVariant,drops,boss);
+  if(variant!=='normal')this.wild.gold=(this.wild.gold??0)+(variant==='legendary'?14:variant==='named'?8:3);
+  recordCombatKill(state,id,variant,drops,boss);
+  if(foe.group)return;
   delete state.variants[this.wild.region];
-  if(this.enemy)this.combatEffects.guard(this.enemy,undefined);
-  this.combatEffects.clear();
-  this.cancelBossStrike();
-  this.clearReinforcements();
+  // Helpers do not outlive the boss that called them.
+  for(const helper of this.field.foes.filter(entry=>entry.body.helper))this.dismissFoe(helper);
  }
 
  private combatSheet(progression=this.prog){return combatLoadout(progression,this.player.axeLevel,Date.now(),this.mastery('Combat').speed+this.mealPower('damage'),this.mealPower('resistance'));}
  private createCombat(){
   this.combatEffects=new CombatEffects(this);
+  this.createBattlefield();
+  void this.installBench();
   this.director=new CombatDirector<Phaser.GameObjects.Sprite>({
    progress:()=>this.prog,kit:()=>this.combatSheet(),now:()=>Date.now(),player:()=>this.player,
    stamina:()=>this.wild.stamina??100,setStamina:value=>{this.wild.stamina=value;},maxStamina:()=>this.foodCaps().stamina,
    effort:id=>(id==='basic'?this.lightAttackEffort():1)*((this.wild.tirelessUntil??0)>Date.now()?.8:1),
    tire:amount=>{this.wild.hunger=Math.max(0,this.wild.hunger-amount*.08);this.wild.thirst=Math.max(0,this.wild.thirst-amount*.12);},
    stones:()=>this.player.inventory.stone,takeStone:()=>{this.player.inventory.stone--;},
-   targets:()=>this.combatTargets(),preferred:()=>this.chosenSupport?.active?this.chosenSupport:undefined,
+   targets:()=>this.combatTargets(),preferred:()=>this.chosenTarget?.active?this.chosenTarget:undefined,hostile:target=>this.wouldFight(target),
    pointer:()=>this.aimPointer(),freeAim:()=>this.targetCleared,
    reachable:(target,ranged)=>this.creatureContact(target,ranged),blocked:(x,y)=>this.missileBlocked(x,y),
    objection:(id,target)=>this.abilityObjection(id,target),
@@ -760,13 +734,126 @@ export class MainScene extends Phaser.Scene {
   // Read-only view for the rendered checks, next to the motion inspector.
   if(new URLSearchParams(location.search).has('orc-motion'))Object.defineProperty(window,'orcCombat',{configurable:true,value:()=>({
    phase:this.director.fighter.phase,action:this.director.fighter.action,facing:this.director.facing,pace:this.director.pace,
-   shots:this.director.shots.length,hostile:this.hostileShots.length,stamina:this.wild.stamina,health:this.wild.health,stones:this.player.inventory.stone,
-   enemy:this.enemy&&{x:this.enemy.x,y:this.enemy.y,health:this.enemyHP,strikesIn:this.hitAt?this.hitAt-this.time.now:0,pattern:this.bossStrike?.pattern.name,
-    held:this.enemyHeld,open:this.enemyOpenUntil>this.time.now},paused:this.combatPaused,canFight:this.canFight})});
+   shots:this.director.shots.length,hostile:this.field.shots.length,stamina:this.wild.stamina,health:this.wild.health,stones:this.player.inventory.stone,
+   enemy:this.roamer&&{x:this.roamer.x,y:this.roamer.y,health:this.roamer.health,strikesIn:this.field.strikesIn(this.roamer),pattern:this.roamer.strike?.pattern.name,
+    held:this.field.held(this.roamer),open:this.field.open(this.roamer)},
+   foes:this.field.foes.map(foe=>({id:foe.id,name:foe.name,role:foe.roleId,x:foe.x,y:foe.y,health:foe.health,max:foe.maxHealth,phase:this.field.phase(foe),mood:foe.mood,strikesIn:this.field.strikesIn(foe),charges:foe.charges})),
+   encounters:this.encounters.all(),target:this.foesByActor.get(this.selectedCombatTarget()!)?.id,work:{...this.field.work},objects:this.children.length,
+   paused:this.combatPaused,canFight:this.canFight})});
+ }
+ /** True while a development bench fight has replaced the region. Nothing is saved or rewarded until a reload. */
+ private benching=false;
+ /** Development only: orcBench.start('mixed5'), or a menu with ?orc-encounter in the address. */
+ private async installBench(){
+  // The check stands here so that a production build drops everything below it, bench data included.
+  if(!import.meta.env.DEV&&import.meta.env.MODE!=='fixture')return;
+  const {benchEncounter,benchScenarios}=await import('../data-encounter-bench');
+  const start=(id:string,options:{difficulty?:DifficultyId;immortal?:boolean}={})=>{
+   const definition=benchEncounter(id,this.wild.region,this.player,options.difficulty);
+   if(!definition||this.wild.region===4||this.wild.region===RIVERHAVEN)return false;
+   this.benching=true;SaveSystem.save=()=>true;
+   for(const foe of [...this.field.foes])this.dismissFoe(foe);
+   this.encounters.clear();this.field.shots.length=0;this.wild.encounters={};
+   if(options.immortal)this.time.addEvent({delay:100,loop:true,callback:()=>{this.wild.health=Math.max(this.wild.health,90);this.wild.stamina=100;}});
+   this.encounters.start(definition);
+   return true;
+  };
+  Object.defineProperty(window,'orcBench',{configurable:true,value:{scenarios:benchScenarios,start}});
+  if(!new URLSearchParams(location.search).has('orc-encounter'))return;
+  const panel=document.createElement('label'),choice=document.createElement('select');
+  Object.assign(panel.style,{position:'fixed',left:'8px',bottom:'8px',zIndex:'99999',background:'#241c12',color:'#f5dfb6',padding:'6px',font:'12px sans-serif'});
+  panel.append('Encounter bench (not saved) ',choice);choice.append(new Option('Choose…',''));
+  for(const [id,{name}] of Object.entries(benchScenarios))choice.append(new Option(name,id));
+  choice.onchange=()=>{if(choice.value&&!start(choice.value))this.say('Leave the village first.');choice.blur();};
+  document.body.append(panel);this.events.once('shutdown',()=>panel.remove());
+ }
+ private createBattlefield(){
+  const player=()=>this.player;
+  this.field=new Battlefield<FoeBody>({
+   player,facing:()=>this.director.facing,sight:(from,ranged)=>ranged?this.shotClear(from,this.player):meleeTerrainClear(this.wild.region,from,this.player),
+   blocked:(x,y)=>this.missileBlocked(x,y),
+   safe:()=>this.wild.region===1&&([[180,457],[68,399]] as const).some(([x,y])=>Math.hypot(this.player.x-x,this.player.y-y)<28),
+   hostility:foe=>this.foeHostility(foe),
+   strength:foe=>{const clock=this.wild.clock??420,{legacy}=foe.body;return legacy&&legacy!=='rabbit-king'&&(clock<300||clock>=1380)?1.25:1;},
+   hit:(foe,blow)=>this.takeFoeBlow(foe,blow),
+   move:(foe,point,ms,gait)=>this.creaturePose(foe.body.actor).move(point,ms,gait),
+   shift:(foe,point)=>{foe.body.actor.setPosition(point.x,point.y).setDepth(point.y);},
+   idle:(foe,watch)=>{const pose=this.creaturePose(foe.body.actor);pose.idle();if(watch)pose.watch?.(watch);},
+   relocate:(foe,point)=>{foe.body.actor.setPosition(point.x,point.y).setDepth(point.y);this.creaturePose(foe.body.actor).relocate();},
+   cue:cue=>this.presentFoe(cue),
+  });
+  this.encounters=new Encounters<FoeBody>(this.field,()=>this.wild.encounters??={},{now:()=>Date.now(),
+   spawn:(definition,member,group,id)=>this.spawnMember(definition,member,group,id),changed:(change,definition)=>this.encounterChanged(change,definition)});
+ }
+ private spawnMember(definition:EncounterDefinition,member:EncounterMember,group:NonNullable<SceneFoe['group']>,id:string){
+  const kind='wilds.creature.'+member.creature;
+  const creature=frontierCreatures.find(entry=>entry.id===kind&&entry.region===definition.region)??frontierCreatures.find(entry=>entry.id===kind)??wildCreatures.find(entry=>entry.id===kind);
+  if(!creature)return;
+  encounterRecord(combatProgress(this.prog),kind,'normal');
+  const actor=this.drawCreature(creature,member.at[0],member.at[1]);
+  if(member.elite)actor.setScale(actor.scaleX*1.14,actor.scaleY*1.14);
+  return this.enlist(actor,creature,{member,group,definition,id,name:member.name,elite:member.elite});
+ }
+ private encounterChanged(change:EncounterChange,definition:EncounterDefinition){
+  if(change==='activated'&&this.encounters.status(definition.id)?.alive)this.say(definition.name+': they have seen you.');
+  else if(change==='reinforced')this.say(definition.reinforcements!.announce);
+  else if(change==='completed'){this.say(definition.name+' defeated.');this.save();}
+ }
+ /** Starts the region's groups, and later brings back those whose wait is over once Gruk is well away. */
+ private startEncounters(region:number){for(const definition of encounters)if(definition.region===region)this.encounters.start(definition);}
+ private nextRenewal=0;
+ private renewEncounters(){
+  if(this.time.now<this.nextRenewal)return;
+  this.nextRenewal=this.time.now+3000;
+  const now=Date.now();
+  for(const definition of encounters){
+   const record=this.wild.encounters?.[definition.id];
+   if(definition.region!==this.wild.region||!record||now<record.until||this.encounters.status(definition.id)?.phase==='active')continue;
+   if(definition.members.some(({at:[x,y]})=>Math.hypot(x-this.player.x,y-this.player.y)<150))continue;
+   for(const foe of this.field.foes.filter(foe=>foe.group?.id===definition.id))this.dismissFoe(foe);
+   this.encounters.forget(definition.id);this.encounters.start(definition);
+  }
+ }
+ /** An enemy's blow or arrow has reached Gruk. */
+ private takeFoeBlow(foe:SceneFoe,{pattern,damage,heavy,from,missile}:FoeBlow){
+  const {legacy,actor}=foe.body,{player}=this;
+  this.markCombat();
+  const result=this.incomingCombat(actor,damage,foe.rank,legacy||foe.body.helper?undefined:foe.profile,pattern.type??'physical',heavy?220:0,missile,from);
+  if(result.outcome==='hit'&&pattern.status)setCombatStatus(combatProgress(this.prog),pattern.status,Date.now(),4500);
+  const cue=legacy?undefined:frontierContactCues[foe.creature.id];
+  if(cue?.hit)this.showCombatEffect(cue.hit,player.x,player.y,player.x<foe.x);
+  if(legacy==='rabbit-king'){
+   this.say(this.wild.health>0?'The rabbit takes an arm. Gruk is reconsidering his career.':'Technically unarmed. Run away!');
+   if(this.wild.health<=0)this.achievement('Technically Unarmed');
+  }
+  if(this.wild.health<=0)this.die(legacy==='rabbit-king'?'rabbit boss':legacy==='goblin-king'?'Goblin King':legacy??foe.name);
+ }
+ /** Turns what an enemy does into movement, sound and words. */
+ private presentFoe(cue:FieldCue<FoeBody>){
+  const {foe}=cue,{actor}=foe.body,pose=this.creaturePose(actor),effects=this.combatEffects;
+  switch(cue.type){
+   case 'windup':
+    this.markCombat();pose.attack(this.player,cue.ms,true);
+    if(foe.boss&&chooseBossPattern(foe.creature.id,foe.health,foe.maxHealth,0))this.say(cue.pattern.name+' — step clear or guard.');
+    break;
+   case 'contact':{
+    pose.contact();
+    const effect=foe.body.legacy?undefined:frontierContactCues[foe.creature.id],point=foe.strike?.point;
+    if(effect?.sound)playBeyondEffect(this,effect.sound);
+    if(effect?.ground)this.showCombatEffect(effect.ground,foe.x,foe.y);
+    if(cue.pattern.shape==='circle'&&point)this.showCombatEffect('dust',point.x,point.y);
+    break;
+   }
+   case 'cancel':pose.cancelAttack();break;
+   case 'chant':pose.attack(this.player,cue.ms,true);effects.text(foe.x,foe.y,cue.kind==='mend'?'Mending…':'Rallying…','good');break;
+   case 'mended':pose.contact();effects.text(cue.target.x,cue.target.y,'+'+cue.amount,'mend');effects.ring(cue.target.x,cue.target.y,0x86e08a);break;
+   case 'rallied':pose.contact();for(const ally of cue.targets)effects.ring(ally.x,ally.y,0xffc65c);effects.text(foe.x,foe.y,'Rallied','bad');break;
+   case 'staggered':effects.text(actor.x,actor.y-14,'Staggered','good');break;
+   case 'alert':this.encounters.alert(foe);effects.text(foe.x,foe.y,'!','critical',true);break;
+  }
  }
  private combatTargets(){
-  return [this.enemy,...this.reinforcements.map(entry=>entry.actor),...Array.from(this.raidActors.values(),entry=>entry.actor)]
-   .filter((actor):actor is Phaser.GameObjects.Sprite=>!!actor?.active);
+  return [...this.field.foes.map(foe=>foe.body.actor),...Array.from(this.raidActors.values(),entry=>entry.actor)].filter(actor=>actor.active);
  }
  /** A mouse that is being used points the way; a resting one does not override the keyboard. */
  private aimPointer(){
@@ -797,22 +884,22 @@ export class MainScene extends Phaser.Scene {
   if(this.menu||this.deathOverlay||this.transitioning)return;
   if(utility==='target'){
    const near=this.combatTargets().filter(actor=>Math.hypot(actor.x-this.player.x,actor.y-this.player.y)<=175);
-   const chosen=this.chosenSupport?.active?this.chosenSupport:this.enemy;
+   const chosen=this.selectedCombatTarget();
    const next=near[(this.targetCleared?0:near.findIndex(actor=>actor===chosen)+1)%near.length];
    this.targetCleared=false;
    if(!next)return;
-   this.chosenSupport=next;
-   if(!this.raidEntry(next))this.say((this.reinforcements.find(entry=>entry.actor===next)?.name??this.enemyName())+' selected.');
+   this.chosenTarget=next;
+   this.say((this.foesByActor.get(next)?.name??'Goblin raider')+' selected.');
   }else if(utility==='clearTarget'){
-   this.targetCleared=true;this.chosenSupport=undefined;this.held=false;this.say('Free aim: attacks go where Gruk faces.');
+   this.targetCleared=true;this.chosenTarget=undefined;this.held=false;this.say('Free aim: attacks go where Gruk faces.');
   }else if(utility==='context')this.act();
   else if(this.canFight)this.director.use('dodge');
  }
  private abilityObjection(id:AbilityId,target?:Phaser.GameObjects.Sprite){
   if(ability(id).kind==='self'&&!this.inCombat()&&!this.combatTargets().some(actor=>Math.hypot(actor.x-this.player.x,actor.y-this.player.y)<=175))return 'Requires a nearby enemy.';
   if(id!=='execute')return;
-  const support=this.reinforcements.find(entry=>entry.actor===target),raid=target&&this.raidEntry(target);
-  const share=!target?1:support?support.health/support.maxHealth:raid?raid.raider.hp/raidHitPoints(this.wild.villageRaid!.tier):this.enemyHP/this.combatEnemyMax();
+  const foe=target&&this.foesByActor.get(target),raid=target&&this.raidEntry(target);
+  const share=foe?foe.health/foe.maxHealth:raid?raid.raider.hp/raidHitPoints(this.wild.villageRaid!.tier):1;
   if(share>.25)return 'Execute needs a target at or below 25% health.';
  }
  private performAbility(id:AbilityId){
@@ -840,7 +927,7 @@ export class MainScene extends Phaser.Scene {
     const kit=this.combatSheet(),ranged=cue.id==='throw'||(!!kit.style.ranged&&cue.id!=='bash');
     player.strike(cue.facing,ranged?undefined:['mace','warhammer'].includes(kit.implement.styleId??'')?'club':'attack',cue.windup,cue.total,cue.id==='heavy'||cue.id==='fury');
     if(this.enemyInRange(true))this.markCombat();
-    this.considerEnemyGuard();
+    this.field.anticipate(cue.facing,kit.range);
     break;
    }
    case 'release':
@@ -872,92 +959,64 @@ export class MainScene extends Phaser.Scene {
   }
  }
  private combatItemName(id:string){return id===AXE?'Gathering axe':(gear.find(item=>item.id===id)?.name??'Equipment').replace(/ \[\w+\]$/,'');}
- private enemyId(){
-  if(this.wildCreature)return this.wildCreature.id;
-  const {region}=this.wild;
-  return 'wilds.creature.'+(region===3?this.wild.boss?'rabbit-king':'rabbit':region===2?this.kingPending()?'goblin-king':'goblin-scout':'bandit-cutthroat');
- }
- private enemyName(){return this.wildCreature?.name??(this.wild.boss?'Rabbit King':this.kingPending()?'Goblin King':this.wild.region===3?'Rabbit':this.wild.region===2?'Goblin Scout':'Bandit Cutthroat');}
- private get eliteEnemy(){return ['alpha','named','legendary'].includes(this.activeVariant);}
- private enemyBearing(){
-  const id=this.enemyId();
-  return enemyTemper(id,this.activeVariant,!!(this.wildCreature&&isFrontierCreature(this.wildCreature)&&this.wildCreature.boss)||/rabbit-king|goblin-king|fenrir/.test(id));
- }
- /** Trained fighters sometimes cover up when Gruk winds up in front of them. A heavy blow opens them again. */
- private considerEnemyGuard(){
-  const enemy=this.enemy,now=this.time.now;
-  if(!enemy?.active||this.hitAt||now<Math.max(this.enemyOpenUntil,this.enemyStaggeredUntil,this.enemyGuardReady)||!this.enemyInRange(true))return;
-  if(Math.random()>=this.enemyBearing().guard)return;
-  this.enemyGuardUntil=now+enemyRules.guardTime;this.enemyGuardReady=now+4200;
- }
- /** True while an enemy can neither act nor move. */
- private get enemyHeld(){return this.time.now<Math.max(this.enemyStaggeredUntil,this.enemyGuardUntil);}
  private staggerCreature(actor:Phaser.GameObjects.Sprite,power:number){
-  if(!actor.active||!(power>0))return;
-  const now=this.time.now,support=this.reinforcements.find(entry=>entry.actor===actor),raid=this.raidEntry(actor);
-  if(!support&&!raid&&actor!==this.enemy)return;
-  const temper=support?enemyTemper('wilds.creature.'+(support.name==='Broodling'?'cave-spider':'restless-skeleton')):raid?enemyTemper('wilds.creature.goblin-scout'):this.enemyBearing();
-  const {time,interrupts}=staggerEnemy(temper,power),pose=this.creaturePose(actor);
-  if(!time)return;
-  if(support){
-   support.ready=Math.max(support.ready,now+time);
-   if(interrupts&&support.contact){support.contact=0;support.mark?.destroy();support.mark=undefined;pose.cancelAttack();}
-  }else if(raid){
-   if(raid.raider.winding&&interrupts){raid.raider.winding=false;raid.raider.strikeMs=1800;raid.mark?.destroy();raid.mark=undefined;pose.cancelAttack();}
-   else if(!raid.raider.winding)raid.raider.strikeMs=Math.max(raid.raider.strikeMs,time);
-  }else{
-   if(interrupts&&this.hitAt){this.hitAt=0;this.cancelBossStrike();pose.cancelAttack();}
-   if(!this.hitAt)this.attackAt=Math.max(this.attackAt,now+time);
-   if(interrupts){this.enemyStaggeredUntil=now+time;this.enemyOpenUntil=Math.max(this.enemyOpenUntil,now+time);this.enemyGuardUntil=0;}
-  }
+  const foe=this.foesByActor.get(actor);
+  if(foe){this.field.stagger(foe,power);return;}
+  const raid=this.raidEntry(actor);
+  if(!raid||!(power>0))return;
+  const {time,interrupts}=staggerEnemy(enemyTemper('wilds.creature.goblin-scout'),power);
+  if(raid.raider.winding&&interrupts){raid.raider.winding=false;raid.raider.strikeMs=1800;raid.mark?.destroy();raid.mark=undefined;this.creaturePose(actor).cancelAttack();}
+  else if(!raid.raider.winding)raid.raider.strikeMs=Math.max(raid.raider.strikeMs,time);
   if(interrupts)this.combatEffects.text(actor.x,actor.y-14,'Staggered','good');
  }
- /** Advances the fight, or holds every one of its clocks while a window is open. */
+ /** Advances Gruk's side of the fight and draws both. Enemies keep their own clock, which stops with the world. */
  private updateCombat(delta:number){
-  const now=this.time.now,step=now-this.combatClock,{director,combatEffects:effects,player}=this;
-  this.combatClock=now;
-  // A hidden tab also comes back as one long step.
-  const held=this.combatPaused?step:Math.max(0,step-250);
-  if(held){
-   if(this.hitAt)this.hitAt+=held;
-   this.attackAt+=held;this.enemyOpenUntil+=held;this.enemyGuardUntil+=held;this.enemyStaggeredUntil+=held;
-   for(const support of this.reinforcements){support.ready+=held;if(support.contact)support.contact+=held;}
-  }
+  const {director,combatEffects:effects,player,field}=this;
   if(this.combatPaused){director.reset();return;}
-  if(!this.canFight){
-   director.clear();this.hostileShots=[];
-  }else{
-   director.tick(delta);
-   if(this.deathOverlay)return;
-   for(let index=this.hostileShots.length-1;index>=0;index--){
-    const shot=this.hostileShots[index],{hits,done}=fly(shot,Math.min(delta,250),[player],(x,y)=>this.missileBlocked(x,y));
-    if(done)this.hostileShots.splice(index,1);
-    if(!hits.length)continue;
-    const {actor,pattern,damage,rank,name,profile}=shot.payload;
-    this.markCombat();this.incomingCombat(actor,damage,rank,profile,pattern.type??'physical',0,true,{x:player.x-shot.dx*30,y:player.y-shot.dy*30});
-    if(this.wild.health<=0){this.die(name);return;}
-   }
-  }
+  if(!this.canFight){director.clear();field.shots.length=0;}
+  else director.tick(delta);
+  if(this.deathOverlay)return;
   const {blocking,perfect}=director.fighter;
   if(blocking)player.brace(director.facing);
   effects.guard(player,blocking?director.facing:undefined,perfect?0xffe9a0:0xcfe3ee);
-  const enemy=this.enemy;
-  if(enemy)effects.guard(enemy,now<this.enemyGuardUntil?{x:player.x-enemy.x,y:player.y-enemy.y}:undefined,0xe0b070,120);
-  effects.sync([...director.shots,...this.hostileShots],shot=>this.hostileShots.includes(shot as typeof this.hostileShots[number])?'enemy-arrow':(shot.payload as Blow).source==='rock'?'rock':'arrow');
-  if(this.bossStrike&&this.hitAt){
-   const {mark,pattern,point,facing}=this.bossStrike;
-   effects.telegraph(mark,pattern,point,facing,1-(this.hitAt-now)/pattern.windup);
+  if(this.chosenTarget&&(!this.chosenTarget.active||Math.hypot(this.chosenTarget.x-player.x,this.chosenTarget.y-player.y)>200))this.chosenTarget=undefined;
+  this.drawFoes();
+  effects.sync([...director.shots,...field.shots],shot=>field.shots.includes(shot as typeof field.shots[number])?'enemy-arrow':(shot.payload as Blow).source==='rock'?'rock':'arrow');
+ }
+ /** Warnings, guards and health bars for everyone in the fight. */
+ private drawFoes(){
+  const {field,combatEffects:effects,player}=this,now=field.clock;
+  let near=0;
+  for(const foe of field.foes){
+   const {actor,bar}=foe.body,{strike,chant}=foe,warned=strike&&!strike.until,away=Math.hypot(foe.x-player.x,foe.y-player.y);
+   this.creaturePose(actor).tick();
+   if(foe.mood==='engaged'&&away<110)near++;
+   if(warned||chant){
+    const mark=foe.body.mark??=this.add.graphics();
+    // Under every body, so that the ground tells the story and nobody hides it.
+    mark.setVisible(true).setDepth(Math.min(foe.y,player.y)-40);
+    if(warned)effects.telegraph(mark,strike.pattern,strike.point,strike.facing,(now-strike.startedAt)/Math.max(1,strike.landsAt-strike.startedAt));
+    else effects.chant(mark,foe,chant!.kind,(now-chant!.startedAt)/Math.max(1,chant!.endsAt-chant!.startedAt));
+   }else foe.body.mark?.setVisible(false);
+   effects.guard(actor,now<foe.guardUntil?foe.guardFacing:undefined,0xe0b070,foe.role?150:120);
+   if(foe===this.roamer||foe.mood==='engaged'||foe.hurt||actor===this.chosenTarget){
+    bar.update(actor,foe.health,foe.maxHealth,foe.body.legacy==='goblin-king'?0xe6bb50:0xd94b3d,
+     now<foe.openUntil&&now<foe.staggeredUntil?0x7fd4ff:now<foe.ralliedUntil?0xff9a3c:foe.elite||foe.boss?0xf2c14e:undefined);
+   }else bar.hide();
   }
+  // In a crowd a ring of light keeps Gruk easy to find.
+  effects.footing(near>1?player:undefined);
+  const target=this.targetCleared||!this.canFight?undefined:this.selectedCombatTarget();
+  effects.aim(target&&(target===this.chosenTarget||this.combatTargets().length>1&&this.inCombat())&&Math.hypot(target.x-player.x,target.y-player.y)<=175?target:undefined,target===this.chosenTarget);
  }
  private updateCombatHud(now:number){
   const enemy=this.selectedCombatTarget(),state=combatProgress(this.prog),mobile=isMobileLayout();
   if(!enemy?.active||Math.hypot(this.player.x-enemy.x,this.player.y-enemy.y)>175||!this.canFight){this.combatHud.hide();return;}
-  const kit=this.combatSheet(),raid=this.raidEntry(enemy);
+  const kit=this.combatSheet(),raid=this.raidEntry(enemy),foe=this.foesByActor.get(enemy);
   const status=(['guard','rage','warCry','slow','venom','evade'] as const).filter(id=>hasStatus(state,id,now)).map(id=>({guard:'Stance',rage:'Rage',warCry:'Battle Cry',slow:'Slowed',venom:'Poisoned',evade:'Dodging'})[id]).join(' / ');
-  const extra=raid?{name:'Goblin raider',health:Math.ceil(raid.raider.hp),maxHealth:raidHitPoints(this.wild.villageRaid!.tier)}:
-   this.reinforcements.find(entry=>entry.actor===enemy);
-  const title=this.targetCleared?'Free aim':extra?`${extra.name} · ${extra.health} HP`:`${this.enemyName()} Lv ${this.enemyRank()} · ${this.enemyHP}/${this.combatEnemyMax()} HP`;
-  const notes=[status,this.targetCleared?'':this.enemyDifficulty(kit,extra),
+  const title=this.targetCleared?'Free aim':raid?`Goblin raider · ${Math.ceil(raid.raider.hp)} HP`:foe?`${foe.elite?'★ ':''}${foe.name} Lv ${foe.rank} · ${foe.health}/${foe.maxHealth} HP`:'';
+  const against=this.field.engaged.length;
+  const notes=[status,!this.targetCleared&&foe?.role?.name,this.targetCleared?'':foe?this.enemyDifficulty(kit,foe):'Raid',against>1&&against+' enemies',
    kit.style.ranged&&'Arrows '+state.arrows,state.slots.includes('throw')&&'Stones '+this.player.inventory.stone];
   const utilities:UtilityView[]=[];
   if(!state.slots.includes('dodge')){
@@ -971,12 +1030,14 @@ export class MainScene extends Phaser.Scene {
   if(!['—','ATTACK','HUNT'].includes(context))utilities.push({id:'context',label:context.charAt(0)+context.slice(1).toLowerCase()});
   this.combatHud.update({title,status:notes.filter(Boolean).join(' · '),slots:this.director.view(),utilities,danger:this.combatTelegraphScreenBounds()});
  }
+ /** Where on the screen the next blow is going to land. */
  private combatTelegraphScreenBounds(){
-  if(!this.bossStrike)return undefined;
-  const {pattern,facing}=this.bossStrike,arc=pattern.shape==='arc',length=Math.hypot(facing.x,facing.y)||1;
+  const next=this.field.foes.filter(foe=>foe.strike&&!foe.strike.until).sort((a,b)=>a.strike!.landsAt-b.strike!.landsAt)[0]?.strike;
+  if(!next)return undefined;
+  const {pattern,facing}=next,ahead=pattern.shape!=='circle',length=Math.hypot(facing.x,facing.y)||1;
   // An arc only endangers the ground in front of the attacker.
-  const reach=arc?pattern.range*.55:0,radius=arc?pattern.range*.55:pattern.range;
-  const point={x:this.bossStrike.point.x+facing.x/length*reach,y:this.bossStrike.point.y+facing.y/length*reach};
+  const reach=ahead?pattern.range*.55:0,radius=ahead?pattern.range*.55:pattern.range;
+  const point={x:next.point.x+facing.x/length*reach,y:next.point.y+facing.y/length*reach};
   const camera=this.cameras.main,canvas=this.game.canvas.getBoundingClientRect();
   const origin=camera.getWorldPoint(0,0);
   const scaleX=canvas.width/this.scale.width,scaleY=canvas.height/this.scale.height;
@@ -986,17 +1047,17 @@ export class MainScene extends Phaser.Scene {
  private lightAttackEffort(){const skill=this.wild.region===3&&!this.wild.boss?'Hunting':'Combat';return 1-this.mastery(skill).gather-skillEffect(this.prog,skill,'combat-stamina');}
  /** Length of one light attack with these arms, in milliseconds. */
  private lightAttackTime(kit:ReturnType<MainScene['combatSheet']>){const {timing}=abilityUse(this.prog,kit,'basic');return timing.windup+timing.active+timing.recovery;}
- private combatEnemyStats(profile=this.wildCreature?enemyProfile(this.wildCreature.id):undefined):CombatStats{
-  return {...profile?.stats,level:this.enemyRank(),armor:(profile?.stats?.armor??0)+(this.wildCreature?.defense??
-   (this.kingPending()||this.rabbitKingActive()?0:this.earlyLegacyEnemy().armor))};
+ private foeStats(foe:SceneFoe):CombatStats{
+  if(foe.body.helper)return {level:foe.rank};
+  const own=foe.body.legacy?undefined:foe.profile.stats;
+  return {...own,level:foe.rank,armor:(own?.armor??0)+foe.creature.defense};
  }
- private enemyDifficulty(kit:ReturnType<MainScene['combatSheet']>,support?:{health:number}){
-  if(this.wild.region===3&&!this.wildCreature&&!this.rabbitKingActive())return 'Low risk';
-  const defense=support?{level:9}:this.combatEnemyStats(),creature=this.wildCreature,profile=creature?enemyProfile(creature.id):undefined;
-  const health=Math.max(1,support?.health??this.enemyHP),damage=support?3:creature?.damage??(this.rabbitKingActive()?rabbitKingCombat.damage:this.kingPending()?18:this.earlyLegacyEnemy().damage);
-  const interval=support?1850:creature?.attackMs??(this.rabbitKingActive()?1500:this.kingPending()?1100:this.earlyLegacyEnemy().attackMs);
-  const timeToDefeat=Math.max(0,health/Math.max(.1,averageStrike(kit.stats,defense,kit.damage*damageShare(ability('basic')),kit.type))-1)*this.lightAttackTime(kit);
-  const pressure=(timeToDefeat/Math.max(600,interval)+1)*averageStrike(defense,kit.stats,damage,support?undefined:profile?.attack)/Math.max(1,this.wild.health);
+ private enemyDifficulty(kit:ReturnType<MainScene['combatSheet']>,foe:SceneFoe){
+  if(foe.body.legacy==='rabbit')return 'Low risk';
+  const defense=this.foeStats(foe),{damage,attackMs}=foe.creature,plain=foe.body.helper||foe.body.legacy;
+  const timeToDefeat=Math.max(0,Math.max(1,foe.health)/Math.max(.1,averageStrike(kit.stats,defense,kit.damage*damageShare(ability('basic')),kit.type))-1)*this.lightAttackTime(kit);
+  // Friends in the fight count for part of a threat each: they take turns.
+  const pressure=(timeToDefeat/Math.max(600,attackMs)+1)*averageStrike(defense,kit.stats,damage,plain?undefined:foe.profile.attack)/Math.max(1,this.wild.health)*(1+Math.max(0,this.field.engaged.length-1)*.45);
   return pressure>=.85?'High risk':pressure>=.35?'Moderate risk':'Low risk';
  }
  private combatAttackDetails(kit:ReturnType<MainScene['combatSheet']>){
@@ -1134,27 +1195,21 @@ export class MainScene extends Phaser.Scene {
   this.combatText(this.player.x,this.player.y,result,outcome==='perfect'?'Perfect':outcome==='broken'?'Guard broken':outcome==='block'?'Block':'');
   return result;
  }
- private enemyRank(){return this.wildCreature?Math.min(99,Math.max(1,this.wildCreature.tier*8-7)):this.rabbitKingActive()?rabbitKingCombat.level:this.kingPending()?16:1;}
- private earlyLegacyEnemy(){return this.wild.region===3?earlyLegacyCombat.rabbit:this.wild.region===2?earlyLegacyCombat.goblin:earlyLegacyCombat.bandit;}
- private rabbitKingActive(){return this.wild.region===3&&!!this.wild.boss;}
- private combatEnemyMax(){return this.wildCreature?.hp??(this.rabbitKingActive()?rabbitKingCombat.health:this.kingPending()?300:this.earlyLegacyEnemy().health);}
  private resolveCombatStrike(enemy:Phaser.GameObjects.Sprite,blow:Blow){
   if(!enemy.active)return;
   const {id,kit}=blow,heavy=blow.breaksGuard,effects=this.combatEffects;
-  const support=this.reinforcements.find(entry=>entry.actor===enemy),raid=support?undefined:this.raidEntry(enemy);
-  if(!support&&!raid&&this.enemy!==enemy)return;
-  const main=!support&&!raid,now=this.time.now;
-  const stats:CombatStats=support?{level:9}:raid?{level:this.wild.villageRaid?.tier===1?5:9}:this.combatEnemyStats();
-  const open=main&&heavy&&now<this.enemyOpenUntil;
+  const foe=this.foesByActor.get(enemy),raid=foe?undefined:this.raidEntry(enemy);
+  if(!foe&&!raid)return;
+  const stats:CombatStats=foe?this.foeStats(foe):{level:this.wild.villageRaid?.tier===1?5:9};
+  const open=foe&&heavy&&this.field.open(foe);
   if(open)stats.vulnerability=(stats.vulnerability??0)+enemyRules.openVulnerability;
   const result=resolveStrike(kit.stats,stats,{damage:kit.damage,coefficient:blow.coefficient,stagger:blow.stagger,type:kit.type});
   let word=open&&result.damage?'Opening':'';
-  if(main&&result.damage&&now<this.enemyGuardUntil){
-   const guard=strikeEnemyGuard(heavy);
+  const guard=foe&&result.damage?this.field.guardAgainst(foe,!!heavy,this.player):undefined;
+  if(guard){
    result.damage=Math.max(1,Math.round(result.damage*guard.taken));
    word=guard.stagger?'Guard broken':'Blocked';
-   if(guard.stagger){this.enemyGuardUntil=0;this.enemyStaggeredUntil=this.enemyOpenUntil=now+guard.stagger;this.attackAt=Math.max(this.attackAt,now+guard.stagger);}
-   else{result.stagger=0;result.healing=0;}
+   if(!guard.stagger)result.stagger=result.healing=0;
   }
   this.markCombat();
   this.combatText(enemy.x,enemy.y,result,word);
@@ -1164,68 +1219,32 @@ export class MainScene extends Phaser.Scene {
   if(result.healing)this.wild.health=Math.min(this.foodCaps().health,this.wild.health+result.healing);
   if(result.stagger)this.staggerCreature(enemy,result.stagger);
   if(raid){this.damageRaider(raid,result.damage);return;}
-  if(support){
-   support.health-=result.damage;
-   if(support.health>0)this.creaturePose(enemy).hit();
-   else{support.mark?.destroy();this.retireCreature(enemy);this.reinforcements=this.reinforcements.filter(entry=>entry!==support);if(this.chosenSupport===enemy)this.chosenSupport=undefined;}
-   this.save();return;
-  }
+  if(!foe)return;
   // Throwing stones teaches nothing about the weapon in the other hand.
-  if(blow.source!=='rock')this.strikeFamily=kit.family;
-  if(id==='hamstring')this.enemySlowUntil=now+(ability(id).duration??0);
-  if(this.wildCreature)this.strikeWildCreature(result);
-  else this.strikeLegacyCreature(result);
+  if(blow.source!=='rock')foe.body.family=kit.family;
+  if(id==='hamstring')foe.slowUntil=this.field.clock+(ability(id).duration??0);
+  this.hurtFoe(foe,result.damage);
+ }
+ /** Every wound an enemy takes comes through here, and only the one that kills it is rewarded. */
+ private hurtFoe(foe:SceneFoe,damage:number){
+  const {actor,key,legacy,helper}=foe.body,fell=this.field.hurt(foe,damage);
+  if(!helper){
+   this.playBeyondHit();this.player.impact(foe.x,foe.y,0xe3a46b,0);
+   if(!legacy&&isFrontierCreature(foe.creature))this.showCombatEffect('impact',foe.x,foe.y);
+  }
+  if(key)(this.wild.enemyHealth??={})[key]=foe.health;
+  if(!fell){this.creaturePose(actor).hit();this.save();return;}
+  if(key)delete this.wild.enemyHealth![key];
+  this.forgetFoe(foe);this.retireCreature(actor);
+  if(!helper&&(!foe.group||this.encounters.fallen(foe))&&!this.benching){
+   this.wild.kills++;this.emitReaction('combat-victory');
+   if(legacy)this.rewardLegacy(foe,legacy);else this.rewardCreature(foe);
+  }
+  this.save();
  }
  private showCombatEffect(effect:AdvancedCombatEffect,x:number,y:number,flip=false){
   const sprite=spawnAdvancedCombatEffect(this,effect,x,y,flip);
   if(sprite)this.trackCombatArt(sprite);
- }
- private moveFrontierCreature(e:Phaser.GameObjects.Sprite,c:FrontierCreature,delta:number){
-  const route=this.creatureRoutes.get(e)!;
-  if(this.recoverCreature(e,route))return;
-  const p=this.player,now=this.time.now,dx=p.x-e.x,dy=p.y-e.y,distance=Math.hypot(dx,dy);
-  const profile=enemyProfile(c.id),flee=c.behavior==='flee',home=Math.hypot(route.home.x-e.x,route.home.y-e.y);
-  const clear=this.creatureContact(e,profile.behavior==='ranged');
-  const reach=c.boss?c.reach:Math.max(c.reach,profile.reach);
-  const pose=this.creaturePose(e);
-  if(this.hitAt&&now>=this.hitAt){
-   this.hitAt=0;
-   const special=this.bossContact(e,c.damage,this.enemyRank());
-   const landed=special??(distance<=reach+5&&clear);
-   if(landed&&special===undefined){
-    this.markCombat();
-    this.incomingCombat(e,c.damage,this.enemyRank(),profile);
-   }
-   pose.contact();
-   const cue=frontierContactCues[c.id];
-   if(cue?.sound)playBeyondEffect(this,cue.sound);
-   if(cue?.ground)this.showCombatEffect(cue.ground,e.x,e.y);
-   if(landed&&cue?.hit)this.showCombatEffect(cue.hit,p.x,p.y,dx<0);
-   if(landed&&this.wild.health<=0){this.die(c.name);return;}
-  }
-  if(this.hitAt)return;
-  if(this.enemyHeld){pose.idle();return;}
-  if(c.boss)this.bossReinforcements(e,c.id);
-  const engaged=route.canPursue(e,now)&&distance<c.detect&&(c.behavior!=='ambush'||distance<c.detect*.66||this.enemyHP<c.hp)&&home<profile.leash;
-  if(!flee&&(profile.behavior!=='passive'||this.enemyHP<c.hp)&&engaged&&clear&&distance<=reach&&now>=this.attackAt){
-   if(!c.boss||!this.telegraphBoss(e,c.id)){
-    const pattern=creaturePattern(c.id,this.bossTurn++,this.eliteEnemy);
-    if(pattern)this.telegraphStrike(e,pattern);
-    else this.hitAt=now+Math.max(c.windup,profile.windup);
-    this.attackAt=Math.max(this.attackAt,now+c.attackMs,this.hitAt+profile.recovery);
-   }
-   this.markCombat();
-   pose.attack(p,this.hitAt-now,!!this.bossStrike);
-   return;
-  }
-  const retreat=profile.behavior==='ranged'&&engaged&&distance<reach*.40;
-  const toward=engaged&&(flee||retreat||distance>reach*.8||!clear)&&(profile.behavior!=='passive'||this.enemyHP<c.hp);
-  const returning=!engaged&&home>3;
-  if(!toward&&!returning){pose.idle();return;}
-  const speed=Math.min(delta,50)/1000*c.speed*(returning?.55:1)*(this.enemySlowUntil>now?.64:1);
-  const point=toward&&(flee||retreat)?route.evade(e,p,speed):route.move(e,returning?route.home:p,speed,now,returning);
-  if(!point||(point.x===e.x&&point.y===e.y)){pose.idle();return;}
-  pose.move(point,delta,returning?'walk':flee?'flee':'run');
  }
  private cancelWorldAction(){
   this.held=false;this.heldGather=undefined;this.heldFish=undefined;
@@ -1744,7 +1763,7 @@ export class MainScene extends Phaser.Scene {
  }
  private previousNight?:boolean;
  private narrativeInitialRegion:number|undefined;
- private enterRegion(r:number){this.director.clear();this.combatEffects.clear();this.hostileShots=[];this.enemyOpenUntil=this.enemyGuardUntil=this.enemyGuardReady=this.enemyStaggeredUntil=0;this.clearRaidActors();this.cancelBossStrike();this.clearReinforcements();this.activeVariant='normal';this.bossTurn=0;this.enemySlowUntil=0;this.strikeFamily=undefined;this.targetCleared=false;this.cancelFishing();this.npcSprite?.destroy();this.npcSprite=undefined;this.npcRegion=-1;this.npcId=0;this.villageNpcs=[];this.wildObjects.forEach(o=>o.destroy());this.wildObjects=[];this.enemyBar?.destroy();this.enemyBar=undefined;this.enemy=undefined;this.wildCreature=undefined;this.goblinStatus=undefined;if(this.wild.region!==4)this.trees.forEach(t=>t.dispose());this.frontierSources.clear();this.survivorActors.clear();this.frontierStride=0;this.wild.region=r;this.responsive.setWorldBounds(r===4?VILLAGE.width:360,r===4?VILLAGE.height:445);if(r!==this.narrativeInitialRegion){this.emitReaction('region-entered');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'region.'+r);} this.narrativeInitialRegion=undefined;if(r===4&&this.wild.scout)this.wild.returnedScout=true;if(!this.wild.discovered.includes(r))this.wild.discovered.push(r);this.placeNarrativeDiscoveries();this.titleText.setText(regions[r].toUpperCase());this.defences.forEach(o=>o.setVisible(r===4));this.villageRoofs.forEach(o=>o.image.setVisible(r===4));this.villageTerrain.setVisible(r===4);this.gateArt?.setVisible(r===4);this.villageDetails?.setVisible(r===4);this.homeTrees.forEach(t=>t.setShown(r===4));this.extraHuts.forEach(t=>t.setVisible(r===4));this.camp.hutSprite.setVisible(r===4);this.camp.stockSprite.setVisible(r===4);this.fire.setVisible(r===4);this.structures.forEach(t=>t.setVisible(r===4));if(r===4){this.trees=this.homeTrees;return;}if(r===RIVERHAVEN){this.trees=[];this.wildObjects.push(...riverhavenArt(this));for(const v of venues){const hit=this.add.zone(v.x,v.y-12,38,38).setDepth(650).setInteractive();hit.on("pointerdown",(_p:unknown,_x:unknown,_y:unknown,e:Phaser.Types.Input.EventData)=>{e.stopPropagation();this.openVenue(v.name);});this.wildObjects.push(hit);}for(const v of [...residents,...this.riverVisitors()]){const n=npcs.find(n=>n.id===v.id)!;const sprite=this.addPerson(n,v.x,v.y,townStroll),reach=36/sprite.scale;sprite.setInteractive(new Phaser.Geom.Rectangle(sprite.displayOriginX-reach/2,sprite.displayOriginY-reach*.9,reach,reach),Phaser.Geom.Rectangle.Contains).on("pointerdown",(_p:unknown,_x:unknown,_y:unknown,e:Phaser.Types.Input.EventData)=>{e.stopPropagation();this.talkNpc(v.id);});this.villageNpcs.push({id:v.id,sprite});this.wildObjects.push(sprite);}for(const [role,x,y] of townWorkers)this.wildObjects.push(this.regionPeople.add(workerRoleMotion[role],x*7+y,{x,y},townStroll));return;}this.wildObjects.push(...(frontierRegion(r)?paintFrontier(this,r):[paintTerrain(this,r),...zoneDecorations(this,r)]));if(r===5)this.wildObjects.push(this.add.text(320,400,'Bog trail',{fontSize:'9px',color:'#e6d9ab',backgroundColor:'#283b2e'}).setOrigin(.5).setDepth(400));if(r===10){const bridge=this.add.rectangle(180,260,55,30,0x8c7147).setDepth(4);this.wildObjects.push(bridge);for(let i=0;i<3;i++){const ripple=this.add.rectangle(180,155+i*120,30,2,0xa2d2cb,.55).setDepth(5);this.wildObjects.push(ripple);this.tweens.add({targets:ripple,alpha:.1,duration:900+i*210,yoyo:true,repeat:-1});}}if(r===1){const falls=this.add.rectangle(101,130,18,22,0x7bb4ba,.6).setDepth(3);this.wildObjects.push(falls);this.tweens.add({targets:falls,alpha:.25,duration:600,yoyo:true,repeat:-1});}this.trees=wildNodes(r).map(n=>{const t=new Tree(this,n.x,n.y,n.kind,false,r===1);t.restoreUntil(this.wild.respawns[`${r}:${n.x}:${n.y}`]??0);return t;});if(frontierRegion(r))this.populateFrontier(r);if(r===1){for(const [x,y,key] of [[68,232,'hut'],[180,243,'ruins'],[101,126,'well']] as [number,number,string][])this.wildObjects.push(this.add.image(x,y,key).setOrigin(.5,1).setScale(.35).setDepth(y));const flame=this.add.image(68,397,'fire').setOrigin(.5,1).setScale(.3).setDepth(397);this.wildObjects.push(flame);for(let i=0;i<2;i++){const smoke=this.add.circle(68+i*3,383-i*8,3,0xd6d7c9,.28).setDepth(398);this.wildObjects.push(smoke);this.tweens.add({targets:smoke,y:smoke.y-15,alpha:.02,duration:1600+i*300,repeat:-1});}this.tweens.add({targets:flame,scaleX:.34,alpha:.8,duration:420,yoyo:true,repeat:-1});for(let i=0;i<3;i++){const mote=this.add.circle(80+i*82,220+i*67,1.5,0xe7dc82,.6).setDepth(550);this.wildObjects.push(mote);this.tweens.add({targets:mote,y:mote.y-12,alpha:.1,duration:1100+i*270,yoyo:true,repeat:-1});}}if(r===2){this.goblinStatus=this.add.text(180,115,this.goblinObjective(),{fontSize:"11px",color:"#ffe5a0",backgroundColor:"#283322",align:"center",wordWrap:{width:320}}).setOrigin(.5).setDepth(801);this.wildObjects.push(this.goblinStatus);}this.spawnEnemy();if(frontierBlocked(r,this.player.x,this.player.y))this.relocateFrontier(r);if(r===1&&!this.wild.scout)this.wildObjects.push(this.add.sprite(180,300,'chest').setDepth(300).setInteractive().on('pointerdown',()=>this.openChest()));if(r===2&&!this.wild.relic)this.wildObjects.push(this.add.sprite(180,400,'chest').setDepth(400).setInteractive().on('pointerdown',()=>this.openChest()));if(!frontierRegion(r))this.wildObjects.push(this.add.text(180,94,'Walk to edges to travel',{fontSize:'10px',color:'#fff0c9'}).setOrigin(.5).setDepth(800));}
+ private enterRegion(r:number){this.director.clear();this.clearRaidActors();for(const foe of [...this.field.foes])this.dismissFoe(foe);this.foesByActor.clear();this.field.clear();this.encounters.clear();this.combatEffects.clear();this.roamer=undefined;this.shownTarget=this.chosenTarget=undefined;this.reinforced=false;this.targetCleared=false;this.cancelFishing();this.npcSprite?.destroy();this.npcSprite=undefined;this.npcRegion=-1;this.npcId=0;this.villageNpcs=[];this.wildObjects.forEach(o=>o.destroy());this.wildObjects=[];this.goblinStatus=undefined;if(this.wild.region!==4)this.trees.forEach(t=>t.dispose());this.frontierSources.clear();this.survivorActors.clear();this.frontierStride=0;this.wild.region=r;this.responsive.setWorldBounds(r===4?VILLAGE.width:360,r===4?VILLAGE.height:445);if(r!==this.narrativeInitialRegion){this.emitReaction('region-entered');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'region.'+r);} this.narrativeInitialRegion=undefined;if(r===4&&this.wild.scout)this.wild.returnedScout=true;if(!this.wild.discovered.includes(r))this.wild.discovered.push(r);this.placeNarrativeDiscoveries();this.titleText.setText(regions[r].toUpperCase());this.defences.forEach(o=>o.setVisible(r===4));this.villageRoofs.forEach(o=>o.image.setVisible(r===4));this.villageTerrain.setVisible(r===4);this.gateArt?.setVisible(r===4);this.villageDetails?.setVisible(r===4);this.homeTrees.forEach(t=>t.setShown(r===4));this.extraHuts.forEach(t=>t.setVisible(r===4));this.camp.hutSprite.setVisible(r===4);this.camp.stockSprite.setVisible(r===4);this.fire.setVisible(r===4);this.structures.forEach(t=>t.setVisible(r===4));if(r===4){this.trees=this.homeTrees;return;}if(r===RIVERHAVEN){this.trees=[];this.wildObjects.push(...riverhavenArt(this));for(const v of venues){const hit=this.add.zone(v.x,v.y-12,38,38).setDepth(650).setInteractive();hit.on("pointerdown",(_p:unknown,_x:unknown,_y:unknown,e:Phaser.Types.Input.EventData)=>{e.stopPropagation();this.openVenue(v.name);});this.wildObjects.push(hit);}for(const v of [...residents,...this.riverVisitors()]){const n=npcs.find(n=>n.id===v.id)!;const sprite=this.addPerson(n,v.x,v.y,townStroll),reach=36/sprite.scale;sprite.setInteractive(new Phaser.Geom.Rectangle(sprite.displayOriginX-reach/2,sprite.displayOriginY-reach*.9,reach,reach),Phaser.Geom.Rectangle.Contains).on("pointerdown",(_p:unknown,_x:unknown,_y:unknown,e:Phaser.Types.Input.EventData)=>{e.stopPropagation();this.talkNpc(v.id);});this.villageNpcs.push({id:v.id,sprite});this.wildObjects.push(sprite);}for(const [role,x,y] of townWorkers)this.wildObjects.push(this.regionPeople.add(workerRoleMotion[role],x*7+y,{x,y},townStroll));return;}this.wildObjects.push(...(frontierRegion(r)?paintFrontier(this,r):[paintTerrain(this,r),...zoneDecorations(this,r)]));if(r===5)this.wildObjects.push(this.add.text(320,400,'Bog trail',{fontSize:'9px',color:'#e6d9ab',backgroundColor:'#283b2e'}).setOrigin(.5).setDepth(400));if(r===10){const bridge=this.add.rectangle(180,260,55,30,0x8c7147).setDepth(4);this.wildObjects.push(bridge);for(let i=0;i<3;i++){const ripple=this.add.rectangle(180,155+i*120,30,2,0xa2d2cb,.55).setDepth(5);this.wildObjects.push(ripple);this.tweens.add({targets:ripple,alpha:.1,duration:900+i*210,yoyo:true,repeat:-1});}}if(r===1){const falls=this.add.rectangle(101,130,18,22,0x7bb4ba,.6).setDepth(3);this.wildObjects.push(falls);this.tweens.add({targets:falls,alpha:.25,duration:600,yoyo:true,repeat:-1});}this.trees=wildNodes(r).map(n=>{const t=new Tree(this,n.x,n.y,n.kind,false,r===1);t.restoreUntil(this.wild.respawns[`${r}:${n.x}:${n.y}`]??0);return t;});if(frontierRegion(r))this.populateFrontier(r);if(r===1){for(const [x,y,key] of [[68,232,'hut'],[180,243,'ruins'],[101,126,'well']] as [number,number,string][])this.wildObjects.push(this.add.image(x,y,key).setOrigin(.5,1).setScale(.35).setDepth(y));const flame=this.add.image(68,397,'fire').setOrigin(.5,1).setScale(.3).setDepth(397);this.wildObjects.push(flame);for(let i=0;i<2;i++){const smoke=this.add.circle(68+i*3,383-i*8,3,0xd6d7c9,.28).setDepth(398);this.wildObjects.push(smoke);this.tweens.add({targets:smoke,y:smoke.y-15,alpha:.02,duration:1600+i*300,repeat:-1});}this.tweens.add({targets:flame,scaleX:.34,alpha:.8,duration:420,yoyo:true,repeat:-1});for(let i=0;i<3;i++){const mote=this.add.circle(80+i*82,220+i*67,1.5,0xe7dc82,.6).setDepth(550);this.wildObjects.push(mote);this.tweens.add({targets:mote,y:mote.y-12,alpha:.1,duration:1100+i*270,yoyo:true,repeat:-1});}}if(r===2){this.goblinStatus=this.add.text(180,115,this.goblinObjective(),{fontSize:"11px",color:"#ffe5a0",backgroundColor:"#283322",align:"center",wordWrap:{width:320}}).setOrigin(.5).setDepth(801);this.wildObjects.push(this.goblinStatus);}this.spawnEnemy();this.startEncounters(r);if(frontierBlocked(r,this.player.x,this.player.y))this.relocateFrontier(r);if(r===1&&!this.wild.scout)this.wildObjects.push(this.add.sprite(180,300,'chest').setDepth(300).setInteractive().on('pointerdown',()=>this.openChest()));if(r===2&&!this.wild.relic)this.wildObjects.push(this.add.sprite(180,400,'chest').setDepth(400).setInteractive().on('pointerdown',()=>this.openChest()));if(!frontierRegion(r))this.wildObjects.push(this.add.text(180,94,'Walk to edges to travel',{fontSize:'10px',color:'#fff0c9'}).setOrigin(.5).setDepth(800));}
  private die(cause:string){if(this.wild.villageRaid?.phase==='active'&&this.wild.region===4){resolveRaid(this.wild.villageRaid,'defeat');this.settleVillageRaid();}if(cause==='rabbit boss')this.wild.rabbitDeaths=(this.wild.rabbitDeaths??0)+1;if(this.resting)this.finishCampRest();const lines:Record<string,string>={goblin:'A goblin has defeated you. Somewhere, a very small creature is telling a very large story.', 'Goblin King':'Congratulations on your audience with royalty. It was brief, and mostly involved the floor.',bandit:'The bandit wanted your valuables. Apparently your dignity was included.', 'rabbit boss':'You lost a fight with a rabbit. The forest will be discussing this for generations.',thirst:'Surrounded by nature, defeated by a missing beverage. Outstanding.',starvation:'Gruk forgot lunch. Lunch did not forget Gruk.'};const lost=cause==='rabbit boss'?['Nothing but your dignity']:resources.map(r=>{const before=this.player.inventory[r];this.player.inventory[r]=Math.floor(before*.8);return `${before-this.player.inventory[r]} ${r}`;});this.enterRegion(4);this.player.setPosition(360,450);this.wild.combatUntil=0;this.wild.drinkReadyAt=0;combatProgress(this.prog).statuses={};combatProgress(this.prog).breath=0;if(this.wild.culinary)delete this.wild.culinary.active;this.wild.health=this.foodCaps().health;this.wild.hunger=this.wild.thirst=100;this.wild.deaths=(this.wild.deaths??0)+1;this.save();this.wild.stamina=this.foodCaps().stamina;this.wild.pendingDeath={cause,body:lines[cause]??'An impressive failure of basic survival.',lost:lost.join(' • ')};this.save();this.showDeath();}
  private exert(cost:number){if((this.wild.tirelessUntil??0)>Date.now())cost*=.8;if((this.wild.stamina??100)<cost){this.say('Exhausted. Eat, drink or rest.');return false;}this.wild.stamina=(this.wild.stamina??100)-cost;this.wild.hunger=Math.max(0,this.wild.hunger-cost*.08);this.wild.thirst=Math.max(0,this.wild.thirst-cost*.12);return true;}
  private showDeath(){const death=this.wild.pendingDeath;if(!death||this.deathOverlay)return;this.closeMenu();this.director.fall();const overlay=document.createElement('section');this.deathOverlay=overlay;Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'2147483647',background:'#171510ee',display:'grid',placeItems:'center',padding:'20px',color:'#f5dfb6'});overlay.className='orc-desktop-death';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Death and respawn');overlay.setAttribute('aria-modal','true');const box=document.createElement('div');Object.assign(box.style,{maxWidth:'480px',maxHeight:'90vh',overflow:'auto',textAlign:'center'});box.className='orc-desktop-death-card';const heading=document.createElement('h2');heading.textContent='Well, that was embarrassing.';const fallen=document.createElement('canvas');fallen.className='orc-fallen';fallen.setAttribute('aria-hidden','true');Object.assign(fallen.style,{display:'block',margin:'0 auto',height:'min(144px,24vh)',imageRendering:'pixelated'});this.player.fall();this.player.art.copyTo(fallen);const body=document.createElement('p');body.textContent=`Slain by: ${death.cause}. ${death.body} Lost: ${death.lost}.`;const timer=document.createElement('p');const respawn=document.createElement('button'),giveup=document.createElement('button');respawn.textContent='Respawn';giveup.textContent='Give up forever';respawn.disabled=giveup.disabled=true;box.append(heading,fallen,body,timer,respawn,giveup);overlay.append(box);document.body.append(overlay);let remaining=10;timer.textContent='Choose your fate in 10 seconds.';this.deathTimer=window.setInterval(()=>{remaining--;timer.textContent=remaining>0?`Choose your fate in ${remaining} seconds.`:'Choose your fate.';if(remaining<=0){window.clearInterval(this.deathTimer);respawn.disabled=giveup.disabled=false;if(!isMobileLayout())respawn.focus({preventScroll:true});}},1000);respawn.onclick=()=>{delete this.wild.pendingDeath;overlay.remove();this.deathOverlay=undefined;this.director.rise();this.player.recover();this.input.keyboard?.resetKeys();this.save();};giveup.onclick=()=>{const erase=()=>{if(!SaveSystem.reset()){timer.textContent='Could not erase save. Try again.';return;}this.resetting=true;location.reload();};const message='This permanently erases this Blackroot save.';if(!isMobileLayout())desktopConfirm(overlay,'Give up forever?',message,'Erase save',erase);else if(window.confirm('Permanently erase this Blackroot save? This cannot be undone.'))erase();};}
@@ -1795,65 +1814,26 @@ export class MainScene extends Phaser.Scene {
  private kingPending(){return this.wild.region===2&&(this.wild.goblins??0)>=6&&!this.wild.goblinKingDefeated&&!this.wild.relic;}
  private chestNearby(){const r=this.wild.region;return ((r===1&&!this.wild.scout)||(r===2&&!this.wild.relic))&&Phaser.Math.Distance.Between(this.player.x,this.player.y,180,r===1?300:400)<=70;}
  private openChest(){if(this.menu)return;if(!this.chestNearby()){this.say('Move closer to the chest.');return;}const r=this.wild.region;this.held=false;this.joystick.vector.set(0,0);if(r===2&&(this.wild.goblins??0)<6){this.panel('Sealed clan relic',`Defeat six goblins to unlock this chest. Progress: ${this.wild.goblins??0}/6.`,[]);return;}if(r===2&&!this.wild.goblinKingDefeated){this.panel('Sealed clan relic','6/6 goblins defeated. The Goblin King has raised a camp nearby. Defeat him to unlock the treasure.',[]);return;}this.panel('Treasure chest',r===1?'Scout pack and 25 wood.':'Clan relic and 25 wood.',[['Take all',()=>{if(this.wild.region!==r||(r===1?this.wild.scout:this.wild.relic))return;if(r===1){this.wild.scout=true;this.emitReaction('scout-found');}else{this.wild.relic=true;this.emitReaction('relic-found');}this.player.inventory.wood+=3;this.save();this.enterRegion(r);this.say('Treasure collected!');}]]);}
- private challengeFenrir(){if(this.wild.region!==1||this.menu||this.cast||this.inCombat()||this.enemy||Date.now()<(this.wild.respawns['wilds:fenrir']??0)){this.say('The hunting grounds are not ready.');return;}const c:WildCreature={id:'wilds.creature.fenrir-the-white-fang',name:'Fenrir the White Fang',region:1,tier:4,hp:450,damage:24,defense:8,speed:100,attackMs:1100,detect:160,respawnMs:1800000,lootId:'wilds.item.white-fang',lootName:'White Fang',rare:true};this.wildCreature=c;this.enemyHP=Math.min(c.hp,this.wild.enemyHealth?.[this.wildHealthKey(c)]??c.hp);encounterRecord(combatProgress(this.prog),c.id,'normal');const art=beyondCreatureArt(this,'forest-wolf');this.enemy=addLivingCreature(this,c.id,284,135)??this.add.sprite(284,135,art?.texture??'wolf',art?0:undefined).setOrigin(...(art?.origin??[.5,1] as const)).setDepth(135).setTint(0xe4e9e6).setScale(1.4);if(!this.placeCreature(this.enemy,c.id,true)){this.enemy=undefined;this.wildCreature=undefined;return;}this.enableTargetSelection(this.enemy);this.wildObjects.push(this.enemy);this.enemyBar?.destroy();this.enemyBar=new HealthBar(this);this.attackAt=0;this.hitAt=0;this.say('Fenrir enters the hunting grounds.');}
- private spawnWildCreature(){const region=this.wild.region,pool=this.regionalCreatures(region);if(this.enemy||!pool.length||Date.now()<(this.wild.respawns['wilds:'+region]??0))return;const saved=this.wild.wildsActive?.[region];let creature=pool.find(x=>x.id===saved);if(!creature){const common=pool.filter(x=>!x.rare),rare=pool.filter(x=>x.rare),choices=rare.length&&Math.random()<.1?rare:(common.length?common:pool);creature=choices[Math.floor(Math.random()*choices.length)];(this.wild.wildsActive??={})[region]=creature.id;}const state=combatProgress(this.prog),previous=state.variants[region];
+ private challengeFenrir(){if(this.wild.region!==1||this.menu||this.cast||this.inCombat()||this.roamer||Date.now()<(this.wild.respawns['wilds:fenrir']??0)){this.say('The hunting grounds are not ready.');return;}const c:WildCreature={id:'wilds.creature.fenrir-the-white-fang',name:'Fenrir the White Fang',region:1,tier:4,hp:450,damage:24,defense:8,speed:100,attackMs:1100,detect:160,respawnMs:1800000,lootId:'wilds.item.white-fang',lootName:'White Fang',rare:true};encounterRecord(combatProgress(this.prog),c.id,'normal');const art=beyondCreatureArt(this,'forest-wolf');const actor=addLivingCreature(this,c.id,284,135)??this.add.sprite(284,135,art?.texture??'wolf',art?0:undefined).setOrigin(...(art?.origin??[.5,1] as const)).setDepth(135).setTint(0xe4e9e6).setScale(1.4);this.roamer=this.enlist(actor,c,{boss:true,key:this.wildHealthKey(c)});if(!this.roamer)return;this.say('Fenrir enters the hunting grounds.');}
+ private spawnWildCreature(){const region=this.wild.region,pool=this.regionalCreatures(region);if(this.roamer||!pool.length||Date.now()<(this.wild.respawns['wilds:'+region]??0))return;const saved=this.wild.wildsActive?.[region];let creature=pool.find(x=>x.id===saved);if(!creature){const common=pool.filter(x=>!x.rare),rare=pool.filter(x=>x.rare),choices=rare.length&&Math.random()<.1?rare:(common.length?common:pool);creature=choices[Math.floor(Math.random()*choices.length)];(this.wild.wildsActive??={})[region]=creature.id;}const state=combatProgress(this.prog),previous=state.variants[region];
  if(!previous||previous.id!==creature.id){state.variants[region]={id:creature.id,variant:saved===creature.id?'normal':rollVariant(creature.id)};this.save();}
- this.activeVariant=state.variants[region].variant;this.bossTurn=0;this.enemySlowUntil=0;this.strikeFamily=undefined;this.targetCleared=false;
- const baseName=creature.name;creature=variantCreature(creature,this.activeVariant);
- encounterRecord(state,creature.id,this.activeVariant);
- this.wildCreature=creature;this.enemyHP=Math.min(creature.hp,this.wild.enemyHealth?.[creature.id]??creature.hp);const locations:Record<string,[number,number]>={'Wild Boar':[65,354],'Giant Forest Spider':[292,326],'Forest Wolf':[290,226],'Giant Rat':[68,232],'Venomfang Snake':[270,421],'Corrupted Treant':[180,140]};const [spawnX,spawnY]=isFrontierCreature(creature)?[creature.x,creature.y]:region===1?(locations[baseName]??[180,250]):[180,300];if(isFrontierCreature(creature)){this.spawnFrontierCreature(creature);return;}const texture='wilds-'+creature.id.split('.').pop();const directional=this.textures.exists(texture),advanced=advancedCreatureArt(this,creature.id),motion=directional?undefined:beyondCreatureArt(this,creature.id.split('.').pop()!);const fallback=baseName==='Black Bear'?'bear':'goblin-anim';const living=addLivingCreature(this,creature.id,spawnX,spawnY);this.enemy=living??this.add.sprite(spawnX,spawnY,advanced?.texture??(directional?texture:motion?.texture??fallback),fallback==='bear'&&!directional&&!motion&&!advanced?undefined:0).setOrigin(.5,1).setDepth(spawnY);if(living){/* Authored size and colour. */}else if(advanced){this.enemy.setOrigin(.5,advanced.originY).setScale(advanced.scale);}else if(motion){this.enemy.setOrigin(...motion.origin).setScale(motion.scale);}else if(!directional)this.enemy.setTint(creature.tier===3?0x8ca07d:creature.tier===2?0xc8a77c:0xb7d3a2);this.applyVariantPose(this.enemy);if(!this.placeCreature(this.enemy,creature.id)){this.enemy=undefined;this.wildCreature=undefined;return;}this.enableTargetSelection(this.enemy);this.wildObjects.push(this.enemy);this.enemyBar?.destroy();this.enemyBar=new HealthBar(this);this.attackAt=0;this.hitAt=0;}
- private updateWildCreature(delta:number){
-  const e=this.enemy,c=this.wildCreature;
-  if(!e||!c)return;
-  if(isFrontierCreature(c)){this.moveFrontierCreature(e,c,delta);return;}
-  const route=this.creatureRoutes.get(e)!;
-  if(this.recoverCreature(e,route))return;
-  const p=this.player,now=this.time.now,vx=p.x-e.x,vy=p.y-e.y,distance=Math.hypot(vx,vy);
-  const profile=enemyProfile(c.id),home=route.home,clear=this.creatureContact(e,profile.behavior==='ranged');
-  const away=Math.hypot(e.x-home.x,e.y-home.y),hurt=this.enemyHP<c.hp;
-  const engaged=route.canPursue(e,now)&&distance<c.detect&&away<profile.leash&&(profile.behavior!=='ambush'||distance<c.detect*.65||hurt);
-  const pose=this.creaturePose(e);
-  const safe=c.region===1&&([[180,457],[68,399]] as const).some(([x,y])=>Math.hypot(p.x-x,p.y-y)<28);
-  if(safe){this.hitAt=0;this.cancelBossStrike();pose.cancelAttack();pose.idle();return;}
-  const reach=Math.max(28,profile.reach);
-  if(this.hitAt){
-   if(now<this.hitAt)return;
-   this.hitAt=0;
-   const landed=this.bossContact(e,c.damage,this.enemyRank());
-   pose.contact();
-   if(landed===undefined&&distance<reach+7&&clear){
-    this.markCombat();this.incomingCombat(e,c.damage,this.enemyRank(),profile);
-   }
-   if(this.wild.health<=0){this.die(c.name);return;}
-  }
-  if(this.enemyHeld){pose.idle();return;}
-  const fleeing=profile.behavior==='flee',passive=profile.behavior==='passive'&&!hurt;
-  if(engaged&&!fleeing&&!passive&&distance<=reach&&now>=this.attackAt&&clear){
-   const pattern=creaturePattern(c.id,this.bossTurn++,this.eliteEnemy);
-   if(pattern)this.telegraphStrike(e,pattern);
-   else this.hitAt=now+profile.windup;
-   this.attackAt=Math.max(this.attackAt,now+c.attackMs,this.hitAt+profile.recovery);
-   this.markCombat();pose.attack(p,this.hitAt-now,!!this.bossStrike);return;
-  }
-  const retreat=profile.behavior==='ranged'&&distance<reach*.4;
-  const pursuing=engaged&&!passive&&(fleeing||retreat||distance>reach*.8||!clear);
-  const returning=!engaged&&away>4;
-  if(!pursuing&&!returning){pose.idle();return;}
-  const step=Math.min(delta,50)/1000*c.speed*(returning?.55:1)*(this.enemySlowUntil>now?.64:1);
-  const point=pursuing&&(fleeing||retreat)?route.evade(e,p,step):route.move(e,returning?home:p,step,now,returning);
-  if(!point||(point.x===e.x&&point.y===e.y)){pose.idle();return;}
-  pose.move(point,delta,returning?'walk':fleeing?'flee':'run');
+ const {variant}=state.variants[region],baseName=creature.name;creature=variantCreature(creature,variant);
+ if(isFrontierCreature(creature)){this.spawnFrontierCreature(creature,variant);return;}
+ encounterRecord(state,creature.id,variant);
+ const locations:Record<string,[number,number]>={'Wild Boar':[65,354],'Giant Forest Spider':[292,326],'Forest Wolf':[290,226],'Giant Rat':[68,232],'Venomfang Snake':[270,421],'Corrupted Treant':[180,140]};
+ const [x,y]=region===1?locations[baseName]??[180,250]:[180,300];
+ this.roamer=this.enlist(this.drawCreature(creature,x,y,variant),creature,{variant,key:this.wildHealthKey(creature)});
  }
  private wildHealthKey(c:WildCreature){return isFrontierCreature(c)?'frontier:'+c.region+':'+c.id:c.id;}
- private strikeWildCreature(outcome:StrikeResult){const e=this.enemy,c=this.wildCreature;if(!e||!c)return;this.enemyHP-=outcome.damage;this.playBeyondHit();this.player.impact(e.x,e.y,0xe3a46b,0);if(isFrontierCreature(c))this.showCombatEffect('impact',e.x,e.y);if(this.enemyHP>0)this.creaturePose(e).hit();
- (this.wild.enemyHealth??={})[this.wildHealthKey(c)]=this.enemyHP;if(this.enemyHP<=0){this.retireCreature(e);this.enemy=undefined;delete this.wild.enemyHealth[this.wildHealthKey(c)];this.wild.kills++;this.emitReaction('combat-victory');this.xp('Combat',20*c.tier+fieldTrainingXP(this.prog,'Combat','wilderness',c.tier));this.xp('Hunting',10*c.tier+fieldTrainingXP(this.prog,'Hunting','wilderness',c.tier));this.skillDiscovery({skill:'Hunting',activity:'hunt',region:this.wild.region,source:c.id});if(isFrontierCreature(c)){if(c.boss){this.discover(c.name+' defeated');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'frontier.defeat.'+c.id.split('.').pop());}if(c.behavior==='flee'||c.id.endsWith('wild-boar'))this.player.inventory.food+=1+skillBonusUnit(this.prog,'Hunting','yield');if(Math.random()<frontierPerk(this.prog.equipped,'Hunting'))this.gainFrontier(c.lootId.replace('wilds.item.',''),1);}const result=rollFrontierLoot(c);this.noteCombatKill(c.id,c.tier,!!(isFrontierCreature(c)&&c.boss),result.drops.map(drop=>drop.id));const bag=this.wild.wildsLoot??={};for(const drop of result.drops){if(drop.equipment){if(!this.prog.owned.includes(drop.id))this.prog.owned.push(drop.id);else this.wild.gold=(this.wild.gold??0)+5;}else bag[drop.id]=(bag[drop.id]??0)+drop.quantity;}this.wild.gold=(this.wild.gold??0)+result.gold;const kills=this.wild.wildsKills??={};kills[c.id]=(kills[c.id]??0)+1;this.recordGoblinDefeat(c.id);const boss=isFrontierCreature(c)&&c.boss;this.wild.respawns[boss?c.id:c.id==='wilds.creature.fenrir-the-white-fang'?'wilds:fenrir':'wilds:'+c.region]=Date.now()+c.respawnMs;if(!boss)delete this.wild.wildsActive?.[c.region];this.wildCreature=undefined;const rarities=['Common','Uncommon','Rare','Epic','Legendary','Mythical'];const prized=result.drops.reduce((best,drop)=>rarities.indexOf(drop.rarity)>rarities.indexOf(best.rarity)?drop:best);this.say(c.name+' defeated: '+result.drops.map(d=>d.name+' ['+d.rarity+']').join(', '),{title:'Loot acquired',detail:result.drops.map(d=>`${d.quantity} × ${d.name} · ${d.rarity}`).join('\n'),rarity:prized.rarity,icon:'icon-bag.png',itemArt:equipmentArt(prized.id)}); }this.save();}
+ /** Experience, loot and standing for one of the listed creatures. Called once per kill. */
+ private rewardCreature(foe:SceneFoe){const c=foe.creature;this.xp('Combat',20*c.tier+fieldTrainingXP(this.prog,'Combat','wilderness',c.tier));this.xp('Hunting',10*c.tier+fieldTrainingXP(this.prog,'Hunting','wilderness',c.tier));this.skillDiscovery({skill:'Hunting',activity:'hunt',region:this.wild.region,source:c.id});if(isFrontierCreature(c)){if(c.boss){this.discover(c.name+' defeated');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'frontier.defeat.'+c.id.split('.').pop());}if(c.behavior==='flee'||c.id.endsWith('wild-boar'))this.player.inventory.food+=1+skillBonusUnit(this.prog,'Hunting','yield');if(Math.random()<frontierPerk(this.prog.equipped,'Hunting'))this.gainFrontier(c.lootId.replace('wilds.item.',''),1);}const result=rollFrontierLoot(c);this.noteCombatKill(foe,c.id,c.tier,!!(isFrontierCreature(c)&&c.boss),result.drops.map(drop=>drop.id));const bag=this.wild.wildsLoot??={};for(const drop of result.drops){if(drop.equipment){if(!this.prog.owned.includes(drop.id))this.prog.owned.push(drop.id);else this.wild.gold=(this.wild.gold??0)+5;}else bag[drop.id]=(bag[drop.id]??0)+drop.quantity;}this.wild.gold=(this.wild.gold??0)+result.gold;const kills=this.wild.wildsKills??={};kills[c.id]=(kills[c.id]??0)+1;this.recordGoblinDefeat(c.id);if(foe.group&&this.wild.region===2&&c.id.includes('.goblin-'))this.countClearingGoblin();const boss=isFrontierCreature(c)&&c.boss;if(!foe.group){this.wild.respawns[boss?c.id:c.id==='wilds.creature.fenrir-the-white-fang'?'wilds:fenrir':'wilds:'+c.region]=Date.now()+c.respawnMs;if(!boss)delete this.wild.wildsActive?.[c.region];}const rarities=['Common','Uncommon','Rare','Epic','Legendary','Mythical'];const prized=result.drops.reduce((best,drop)=>rarities.indexOf(drop.rarity)>rarities.indexOf(best.rarity)?drop:best);this.say(c.name+' defeated: '+result.drops.map(d=>d.name+' ['+d.rarity+']').join(', '),{title:'Loot acquired',detail:result.drops.map(d=>`${d.quantity} × ${d.name} · ${d.rarity}`).join('\n'),rarity:prized.rarity,icon:'icon-bag.png',itemArt:equipmentArt(prized.id)});}
  private enemyInRange(ignoreClear=false){
   const target=this.selectedCombatTarget(),kit=this.combatSheet();
   return (ignoreClear||!this.targetCleared)&&!!target?.active&&
    Phaser.Math.Distance.Between(this.player.x,this.player.y,target.x,target.y)<=kit.range&&this.creatureContact(target,!!kit.style.ranged);
  }
  private smarthur(){this.panel('King Smarthur','Five defeats by a rabbit? Here. Take the Holy Hand Grenade of Black Rock before you embarrass the entire clan.',[['Accept sacred grenade',()=>{if(!this.wild.grenadeUsed){this.wild.grenade=true;this.discover('The Sacred Explosive');this.save();}}]]);}
- private throwHoly(){if(!this.wild.grenade||!this.wild.boss||this.wild.region!==3||!this.enemyInRange()||!this.enemy)return;const e=this.enemy;this.wild.grenade=false;this.wild.grenadeUsed=true;this.wild.boss=false;this.wild.bossKills=(this.wild.bossKills??0)+1;this.strikeFamily=undefined;this.noteCombatKill('wilds.creature.rabbit-king',4,true,[]);delete this.wild.enemyHealth?.boss;this.wild.respawns['enemy:3']=Date.now()+120000;this.enemy=undefined;this.hitAt=0;this.wildObjects=this.wildObjects.filter(o=>o!==e);const orb=this.add.circle(this.player.x,this.player.y-20,6,0xffd36a).setDepth(850);this.tweens.add({targets:orb,x:e.x,y:e.y-15,duration:350,onComplete:()=>{orb.destroy();this.player.impact(e.x,e.y,0xffd36a,0);e.destroy();this.cameras.main.shake(250,.008);}});this.discover('Rabbit King Trophy');this.discover('Overkill');this.xp('Combat',25);this.say('The beast has fallen. Ordinary rabbits will return.');this.save();}
+ private throwHoly(){if(!this.wild.grenade||!this.wild.boss||this.wild.region!==3||!this.enemyInRange()||!this.roamer)return;const foe=this.roamer,e=foe.body.actor;this.wild.grenade=false;this.wild.grenadeUsed=true;this.wild.boss=false;this.wild.bossKills=(this.wild.bossKills??0)+1;foe.body.family=undefined;this.noteCombatKill(foe,'wilds.creature.rabbit-king',4,true,[]);this.field.remove(foe);this.forgetFoe(foe);delete this.wild.enemyHealth?.boss;this.wild.respawns['enemy:3']=Date.now()+120000;this.wildObjects=this.wildObjects.filter(o=>o!==e);const orb=this.add.circle(this.player.x,this.player.y-20,6,0xffd36a).setDepth(850);this.tweens.add({targets:orb,x:e.x,y:e.y-15,duration:350,onComplete:()=>{orb.destroy();this.player.impact(e.x,e.y,0xffd36a,0);e.destroy();this.cameras.main.shake(250,.008);}});this.discover('Rabbit King Trophy');this.discover('Overkill');this.xp('Combat',25);this.say('The beast has fallen. Ordinary rabbits will return.');this.save();}
  private farmLayoutDirty=true;
  private farmSprites:Phaser.GameObjects.Image[]=[];
  private farmSites(){const sites=this.wild.farmSites??=[];const count=Math.ceil((this.wild.farmPlots?.length??0)/4);for(let i=0;i<count;i++)sites[i]=farmPlot(i);return {sites,blocked:[] as FarmRect[]};}
@@ -2035,66 +2015,57 @@ export class MainScene extends Phaser.Scene {
  private fish(net:boolean){if(!(this.nearMeadowPond()||this.wild.region===5&&Math.abs(this.player.x-180)<40||this.wild.region===RIVERHAVEN&&Math.hypot(this.player.x-273,this.player.y-420)<42||this.wild.region===1&&Math.hypot(this.player.x-101,this.player.y-126)<36||this.wild.region===10&&Math.abs(this.player.x-180)<40)||this.fishingAt)return;if(net){if(!this.wild.fishingNet)return;if(!this.wild.netReadyAt){this.wild.netReadyAt=Date.now()+300000;this.say('Net set for five minutes.');}else if(Date.now()>=this.wild.netReadyAt){this.wild.netReadyAt=0;this.player.inventory.food+=8;this.xp('Fishing',60);this.say('+8 fish (food)');}this.save();return;}if(!this.wild.fishingPole||this.inCombat()||!this.exert(2))return;const now=Date.now(),baseTiming=fishingTiming(level(this.prog.xp.Fishing??0)),bonus=this.mealPower('fishing');const timing={wait:baseTiming.wait/(1+bonus),window:baseTiming.window*(1+bonus)};const x=this.player.x,y=this.player.y,by=Math.max(115,Math.min(475,y+(y>300?-32:32)));const bx=this.wild.region===RIVERHAVEN?310:this.wild.region===1?101:this.wild.region===3?243:180;const sprite=this.add.image(bx,by,'bobber-waiting-0').setDepth(850).setInteractive(new Phaser.Geom.Rectangle(-8,-8,48,48),Phaser.Geom.Rectangle.Contains);const line=this.add.graphics().setDepth(849);const label=this.add.text(bx,by-25,'Waiting…',{fontSize:'10px',color:'#ffe6a0',backgroundColor:'#25352d'}).setOrigin(.5).setDepth(851);this.cast={x,y,bite:now+timing.wait,end:now+timing.wait+timing.window,sprite,line,label};this.fishingAt=now;this.player.art.onDraw=()=>{if(this.cast)this.drawFishingLine(this.cast,this.player.stance==='work-hooked');};if(!this.heldFish)this.held=false;this.player.swing(bx,by,'fish',500);this.player.stance='work-fishing';sprite.on('pointerdown',(_p:Phaser.Input.Pointer,_x:number,_y:number,event:Phaser.Types.Input.EventData)=>{event.stopPropagation();this.reelFish();});this.say('Tap the bobber when it flashes!');}
  private wildLabel(){if(this.enemyInRange())return this.wild.region===3&&!this.wild.boss?'HUNT':'ATTACK';if(this.chestNearby())return 'OPEN CHEST';if(this.wild.region===1&&Math.hypot(this.player.x-284,this.player.y-115)<34)return 'CHALLENGE FENRIR';if(this.wild.region===5&&Math.hypot(this.player.x-320,this.player.y-420)<30)return 'ENTER BOG';if(this.nearMeadowPond()&&this.wild.fishingPole)return 'FISH';if(this.wild.region===1&&Math.hypot(this.player.x-101,this.player.y-126)<36&&this.wild.fishingPole)return 'FISH';if((this.wild.region===5||this.wild.region===10)&&Math.abs(this.player.x-180)<40){if(this.wild.fishingNet)return this.wild.netReadyAt?Date.now()>=this.wild.netReadyAt?'NET COLLECT':`NET ${Math.ceil((this.wild.netReadyAt-Date.now())/1000)}s`:'NET SET';if(this.wild.fishingPole)return 'FISH';return this.capacity()>0?'WATER':'SIP';}return '';}
  private wildAction(label=this.wildLabel()){if(!label)return false;if(label==='WATER'&&(this.inCombat()||this.wild.region!==5||Math.abs(this.player.x-180)>=40||this.wild.water>=this.capacity())){this.say('Cannot collect water here, in combat, or with a full container.');return true;}if((label==='ATTACK'||label==='HUNT')&&!this.enemyInRange())return true;if(label==='OPEN CHEST'){this.openChest();return true;}if(label==='ATTACK'||label==='HUNT'){if(this.canFight)this.director.use('basic');return true;}if(this.time.now-this.lastChop<1000)return true;if(!this.exert(label==='WATER'?.5:0))return true;this.lastChop=this.time.now;if(label==='SIP'){this.drink(true);}else if(label==='WATER'){this.player.swing(180,this.player.y,'bucket');this.player.impact(180,this.player.y,0x74bde4);const amount=collectWater(this.wild.water,this.capacity());this.wild.water+=amount;this.say(amount?`+${amount} water collected (${this.wild.water}/${this.capacity()}).`:'Water container full.');}else if(label==='LEARN'){if(this.story.data.urga&&this.player.inventory.wood>=50){this.player.inventory.wood-=50;this.wild.hunter=true;}}this.save();return true;}
- private strikeLegacyCreature(outcome:StrikeResult){if(!this.enemy)return;this.enemyHP-=outcome.damage;this.playBeyondHit();this.player.impact(this.enemy.x,this.enemy.y,0xe3a46b,0);(this.wild.enemyHealth??={})[this.enemyKey()]=this.enemyHP;if(this.enemyHP>0)this.creaturePose(this.enemy).hit();if(this.enemyHP<=0){this.retireCreature(this.enemy);this.enemy=undefined;delete this.wild.enemyHealth[this.enemyKey()];this.wild.kills++;this.emitReaction('combat-victory');const r=this.wild.region;const boss=r===3&&!!this.wild.boss;this.noteCombatKill('wilds.creature.'+(r===3?(boss?'rabbit-king':'rabbit'):r===2?(this.kingPending()?'goblin-king':'goblin-scout'):'bandit-cutthroat'),boss?4:r===3?1:2,boss,[]);this.xp(r===3&&!this.wild.boss?'Hunting':'Combat',r===3?(this.wild.boss?250:15):this.kingPending()?250:40);if(r===3&&!this.wild.boss&&Math.random()<.001)this.discover('Golden Rabbit Pelt');this.wild.respawns[`enemy:${r}`]=Date.now()+(r===3?120000:600000);if(r===3&&this.wild.boss){this.discover('Rabbit King Trophy');this.wild.boss=false;this.wild.bossKills=(this.wild.bossKills??0)+1;this.wild.pelts=(this.wild.pelts??0)+1;this.player.inventory.food+=25;this.player.inventory.wood+=15;this.player.inventory.stone+=10;if(Math.random()<.05)this.wild.carrots=(this.wild.carrots??0)+1;if(Math.random()<.01)this.wild.crowns=(this.wild.crowns??0)+1;this.achievement('Fear the Fluff');}else if(r===3){this.player.inventory.food+=3;this.harvestIngredient('rabbit');(this.wild.materials??={}).pelt=((this.wild.materials??={}).pelt??0)+1+extraUnit(this.mastery('Hunting').speed);this.player.inventory.wood+=this.wild.stolen??0;this.wild.stolen=0;this.wild.rabbits=(this.wild.rabbits??0)+1;if(this.wild.rabbits%5===0&&!this.wild.bossKills){this.wild.boss=true;this.wild.respawns['enemy:3']=0;this.say('A harmless white rabbit appears. RUN AWAY!');this.achievement('What is the worst that could happen?');}}else{if(r===2){this.recordGoblinDefeat(this.kingPending()?'wilds.creature.goblin-king':'wilds.creature.goblin-scout');if(this.kingPending()){this.discover('Goblin King Trophy');this.wild.goblinKingDefeated=true;this.player.inventory.wood+=15;this.player.inventory.stone+=10;this.achievement('King of the Clearing');this.say('Goblin King defeated! Treasure unlocked.');}else{this.wild.goblins=(this.wild.goblins??0)+1;if(this.wild.goblins===6){this.wild.respawns['enemy:2']=0;this.say('6/6 goblins defeated! A Goblin Camp has appeared.');}}this.goblinStatus?.setText(this.goblinObjective());}if(r===8)this.emitReaction('milestone.bandit-victory');this.wild.raids++;this.wild.loot++;this.player.inventory.wood+=3;}}this.save();}
+ /** Rewards for the older encounters in the glade, the goblin clearing and the bandit camp. */
+ private rewardLegacy(foe:SceneFoe,legacy:NonNullable<FoeBody['legacy']>){const r=this.wild.region,boss=legacy==='rabbit-king',king=legacy==='goblin-king';this.noteCombatKill(foe,foe.creature.id,boss?4:r===3?1:2,boss,[]);this.xp(r===3&&!boss?'Hunting':'Combat',r===3?boss?250:15:king?250:40);if(r===3&&!boss&&Math.random()<.001)this.discover('Golden Rabbit Pelt');this.wild.respawns[`enemy:${r}`]=Date.now()+(r===3?120000:600000);if(boss){this.discover('Rabbit King Trophy');this.wild.boss=false;this.wild.bossKills=(this.wild.bossKills??0)+1;this.wild.pelts=(this.wild.pelts??0)+1;this.player.inventory.food+=25;this.player.inventory.wood+=15;this.player.inventory.stone+=10;if(Math.random()<.05)this.wild.carrots=(this.wild.carrots??0)+1;if(Math.random()<.01)this.wild.crowns=(this.wild.crowns??0)+1;this.achievement('Fear the Fluff');}else if(r===3){this.player.inventory.food+=3;this.harvestIngredient('rabbit');(this.wild.materials??={}).pelt=((this.wild.materials??={}).pelt??0)+1+extraUnit(this.mastery('Hunting').speed);this.player.inventory.wood+=this.wild.stolen??0;this.wild.stolen=0;this.wild.rabbits=(this.wild.rabbits??0)+1;if(this.wild.rabbits%5===0&&!this.wild.bossKills){this.wild.boss=true;this.wild.respawns['enemy:3']=0;this.say('A harmless white rabbit appears. RUN AWAY!');this.achievement('What is the worst that could happen?');}}else{if(r===2){this.recordGoblinDefeat(foe.creature.id);if(king){this.discover('Goblin King Trophy');this.wild.goblinKingDefeated=true;this.player.inventory.wood+=15;this.player.inventory.stone+=10;this.achievement('King of the Clearing');this.say('Goblin King defeated! Treasure unlocked.');}else this.countClearingGoblin();this.goblinStatus?.setText(this.goblinObjective());}if(r===8)this.emitReaction('milestone.bandit-victory');this.wild.raids++;this.wild.loot++;this.player.inventory.wood+=3;}}
+ /** Any goblin beaten in the clearing counts towards the sealed relic. */
+ private countClearingGoblin(){
+  this.wild.goblins=(this.wild.goblins??0)+1;
+  if(this.wild.goblins===6){this.wild.respawns['enemy:2']=0;this.say('6/6 goblins defeated! A Goblin Camp has appeared.');}
+  this.goblinStatus?.setText(this.goblinObjective());
+ }
  private say(s:string, notice?:DesktopNotice){this.notice=s;this.noticeUntil=this.time.now+4500;this.desktopNotice=!!notice;if(notice)this.responsive.notify(notice);}
  private desktopNotice=false;
  private achievement(s:string){const list=this.wild.achievements??=[];if(!list.includes(s))list.push(s);}
  private enemyKey(){return this.kingPending()?'goblin-king':this.wild.region===3&&this.wild.boss?'boss':`enemy:${this.wild.region}`;}
- private spawnEnemy(){const r=this.wild.region;if(this.regionalCreatures(r).length && !(r===3&&(this.wild.boss||(!this.wild.wildsActive?.[3]&&this.wild.kills%2===0)))){this.spawnWildCreature();return;}if(this.enemy||![2,3,8].includes(r)||(!this.kingPending()&&Date.now()<(this.wild.respawns[`enemy:${r}`]??0)))return;const kind=r===3?'rabbit':r===2?'goblin':'bandit';this.bossTurn=0;this.activeVariant='normal';this.targetCleared=false;this.strikeFamily=undefined;encounterRecord(combatProgress(this.prog),'wilds.creature.'+(r===3?(this.wild.boss?'rabbit-king':'rabbit'):r===2?(this.kingPending()?'goblin-king':'goblin-scout'):'bandit-cutthroat'),'normal');this.enemyHP=Math.min(this.wild.enemyHealth?.[this.enemyKey()]??Infinity,this.combatEnemyMax());const living=addLivingCreature(this,r===3?(this.wild.boss?'rabbit-king':'rabbit'):r===2?(this.kingPending()?'goblin-king':'goblin-scout'):'bandit-cutthroat',180,300);this.enemy=living??this.add.sprite(180,300,kind+'-anim',0).setOrigin(.5,1).setDepth(300);if(!living&&this.kingPending())this.enemy.setScale(1.65).setTint(0xffcc77);if(!this.placeCreature(this.enemy,kind,this.kingPending()||r===3&&!!this.wild.boss)){this.enemy=undefined;return;}this.enableTargetSelection(this.enemy);this.wildObjects.push(this.enemy);this.enemyBar?.destroy();this.enemyBar=new HealthBar(this);if(this.kingPending()){const camp=this.add.rectangle(180,275,100,72,0x493522,.85).setStrokeStyle(2,0xb69a65).setDepth(3);const sign=this.add.text(180,235,'GOBLIN CAMP — KING',{fontSize:'11px',color:'#ffdb88',backgroundColor:'#382719'}).setOrigin(.5).setDepth(290);this.wildObjects.push(camp,sign);}this.attackAt=0;this.hitAt=0;}
+ private spawnEnemy(){const r=this.wild.region;if(this.regionalCreatures(r).length && !(r===3&&(this.wild.boss||(!this.wild.wildsActive?.[3]&&this.wild.kills%2===0)))){this.spawnWildCreature();return;}
+  if(this.roamer||![2,3,8].includes(r)||(!this.kingPending()&&Date.now()<(this.wild.respawns[`enemy:${r}`]??0)))return;
+  // The king does not walk in on a fight with his own guard.
+  const king=this.kingPending();
+  if(king&&this.encounters.engaged)return;
+  const legacy=r===3?this.wild.boss?'rabbit-king':'rabbit':r===2?king?'goblin-king':'goblin':'bandit',boss=legacy==='rabbit-king'||king;
+  const kind=legacy==='goblin'?'goblin-scout':legacy==='bandit'?'bandit-cutthroat':legacy,plain=earlyLegacyCombat[r===3?'rabbit':r===2?'goblin':'bandit'];
+  const id='wilds.creature.'+kind,name={'rabbit-king':'Rabbit King',rabbit:'Rabbit','goblin-king':'Goblin King',goblin:'Goblin Scout',bandit:'Bandit Cutthroat'}[legacy];
+  const creature:WildCreature={id,name,region:r,tier:1,rare:false,lootId:'',lootName:'',respawnMs:0,detect:150,speed:legacy==='rabbit-king'?280:legacy==='rabbit'?145:75,
+   hp:legacy==='rabbit-king'?rabbitKingCombat.health:king?300:plain.health,damage:legacy==='rabbit-king'?rabbitKingCombat.damage:king?18:plain.damage,
+   defense:boss?0:plain.armor,attackMs:legacy==='rabbit-king'?1500:king?1100:plain.attackMs};
+  encounterRecord(combatProgress(this.prog),id,'normal');
+  const art=r===3?'rabbit':r===2?'goblin':'bandit',living=addLivingCreature(this,kind,180,300);
+  const actor=living??this.add.sprite(180,300,art+'-anim',0).setOrigin(.5,1).setDepth(300);
+  if(!living&&king)actor.setScale(1.65).setTint(0xffcc77);
+  this.roamer=this.enlist(actor,creature,{boss,legacy,key:this.enemyKey()});
+  if(this.roamer&&king){
+   const camp=this.add.rectangle(180,275,100,72,0x493522,.85).setStrokeStyle(2,0xb69a65).setDepth(3);
+   const sign=this.add.text(180,235,'GOBLIN CAMP — KING',{fontSize:'11px',color:'#ffdb88',backgroundColor:'#382719'}).setOrigin(.5).setDepth(290);
+   this.wildObjects.push(camp,sign);
+  }
+ }
  private updateEnemy(delta:number){
-  this.spawnEnemy();
-  if(this.wildCreature){this.updateWildCreature(delta);return;}
-  const e=this.enemy;
-  if(!e)return;
-  const route=this.creatureRoutes.get(e)!;
-  if(this.recoverCreature(e,route))return;
-  const p=this.player,r=this.wild.region,boss=r===3&&!!this.wild.boss,bunny=r===3&&!boss;
-  const d=Math.hypot(p.x-e.x,p.y-e.y),now=this.time.now,kind=r===3?'rabbit':r===2?'goblin':'bandit';
-  const clear=this.creatureContact(e),engaged=d<150&&route.canPursue(e,now),pose=this.creaturePose(e);
-  if(this.hitAt&&now>=this.hitAt){
-   this.hitAt=0;
-   const damage=(boss?rabbitKingCombat.damage:this.kingPending()?18:this.earlyLegacyEnemy().damage)*(!boss&&((this.wild.clock??420)<300||(this.wild.clock??420)>=1380)?1.25:1);
-   const special=this.bossContact(e,damage,this.enemyRank());
-   pose.contact();
-   if(special??(d<42&&clear)){
-    if(special===undefined){
-     this.markCombat();
-     this.incomingCombat(e,damage,this.enemyRank());
-    }
-    if(boss){
-     this.say(this.wild.health>0?'The rabbit takes an arm. Gruk is reconsidering his career.':'Technically unarmed. Run away!');
-     if(this.wild.health<=0)this.achievement('Technically Unarmed');
-    }
-    if(this.wild.health<=0){this.die(boss?'rabbit boss':this.kingPending()?'Goblin King':kind);return;}
-   }
-  }
-  if(bunny&&d<30&&clear&&now>this.stealAt){
-   this.stealAt=now+5000;
-   if(Math.random()<.2&&p.inventory.wood>0){
-    const n=Math.min(p.inventory.wood,1+Math.floor(Math.random()*5));
-    p.inventory.wood-=n;this.wild.stolen=(this.wild.stolen??0)+n;
-    this.say('A bunny stole '+n+' wood!');this.achievement('Petty Theft');this.save();
-   }
-  }
-  if(this.hitAt)return;
-  if(this.enemyHeld){pose.idle();return;}
-  if(!bunny&&engaged&&clear&&d<36&&now>=this.attackAt){
-   if(!boss||!this.telegraphBoss(e,'rabbit-king')){
-    const pattern=creaturePattern(this.enemyId(),this.bossTurn++);
-    if(pattern)this.telegraphStrike(e,pattern);else this.hitAt=now+300;
-    this.attackAt=Math.max(this.attackAt,now+(this.kingPending()?1100:boss?1500:this.earlyLegacyEnemy().attackMs));
-   }
-   this.markCombat();pose.attack(p,this.hitAt-now,!!this.bossStrike);return;
-  }
-  const returning=!engaged&&Math.hypot(e.x-route.home.x,e.y-route.home.y)>4;
-  if(engaged&&(bunny||d>28||!clear)||returning){
-   const step=Math.min(delta,50)/1000*(boss?280:bunny?145:75)*(returning?.55:1);
-   const point=bunny&&engaged?route.evade(e,p,step):route.move(e,returning?route.home:p,step,now,returning);
-   if(point&&(point.x!==e.x||point.y!==e.y)){
-    pose.move(point,delta,returning?'walk':bunny?'flee':'run');return;
-   }
-  }
-  pose.idle();
+  if(!this.benching)this.spawnEnemy();
+  this.stealWood();
+  this.bossReinforcements();
+  this.field.tick(delta);
+  if(this.deathOverlay)return;
+  this.encounters.tick();this.renewEncounters();
+ }
+ /** Rabbits in the glade help themselves when they get close. */
+ private stealWood(){
+  const bunny=this.roamer,{player,time:{now}}=this;
+  if(bunny?.body.legacy!=='rabbit'||now<=this.stealAt||Math.hypot(player.x-bunny.x,player.y-bunny.y)>=30||!this.creatureContact(bunny.body.actor))return;
+  this.stealAt=now+5000;
+  if(Math.random()>=.2||player.inventory.wood<=0)return;
+  const n=Math.min(player.inventory.wood,1+Math.floor(Math.random()*5));
+  player.inventory.wood-=n;this.wild.stolen=(this.wild.stolen??0)+n;
+  this.say('A bunny stole '+n+' wood!');this.achievement('Petty Theft');this.save();
  }
  private hutTexture(i:number){const l=this.wild.huts?.[i]??1;return l===1?'hut':`hut${l}`;}
  private openHut(i:number,h:Phaser.GameObjects.Sprite){if(this.menu||this.wild.region!==4||Phaser.Math.Distance.Between(this.player.x,this.player.y,h.x,h.y)>85)return;this.held=false;const level=this.wild.huts?.[i]??0,cap=[0,4,6,8,12,20][level],costs=[hutCost(this.story.data.huts),...hutUpgrades];this.panel(`Hut ${i+1} • Level ${level}`,`Housing capacity: ${cap}\nPopulation: ${this.villagePopulation()}\nResidents assigned automatically`,[[level===0?'Build hut':level===5?'Maximum level':`Upgrade: ${costText(costs[level])}`,()=>{if(level===0){if(this.story.hut(this.camp.storage)){this.emitReaction('building-built');this.xp('Construction',100);if(!this.camp.built.includes('hut'))this.camp.built.push('hut');}}else if(level<5&&spend(this.camp.storage,costs[level])){this.wild.huts![i]++;this.responsive.notify({title:'Hut upgraded',detail:'Level '+(level+1)+' · Housing for '+[0,4,6,8,12,20][level+1],icon:'icon-build.png'});}else if(level<5&&!isMobileLayout())this.say('This upgrade requires '+costText(costs[level])+'.');this.refreshBuildings();this.save();}],['Enter hut',()=>{if(level)this.interior(level);else this.say('Build the hut first.');}]]);}
@@ -2103,8 +2074,7 @@ export class MainScene extends Phaser.Scene {
  /** Wood brought into the village is carried in the arms until it is stored. Presentation only. */
  private haulingWood(){return this.wild.region===4&&!this.hutRoom&&this.player.inventory.wood>=5&&!this.inCombat();}
  private inCombat(){return Date.now()<(this.wild.combatUntil??0);}
- private combatOpponent?:Phaser.GameObjects.Sprite;
- private markCombat(){this.finishCampRest();this.lastCombat=this.time.now;this.wild.combatUntil=Date.now()+COMBAT_MS;this.combatOpponent=this.selectedCombatTarget();}
+ private markCombat(){this.finishCampRest();this.lastCombat=this.time.now;this.wild.combatUntil=Date.now()+COMBAT_MS;}
  private capacity(){return waterCapacity(this.wild.bucket,this.wild.waterTier??0);}
  private drink(river=false){if(this.menu||this.deathOverlay)return;if(this.inCombat()){this.say('Cannot drink during combat.');return;}if(river&&(this.wild.region!==5||Math.abs(this.player.x-180)>=40))return;if(!river&&!this.wild.water){this.say('No carried water.');return;}const now=Date.now();if(!canDrink(this.wild.thirst,now,this.wild.drinkReadyAt??0,this.wild.combatUntil??0)){this.say(this.wild.thirst>=100?'Already hydrated.':'Wait before drinking again.');return;}if(!river)this.wild.water--;this.wild.thirst=Math.min(100,this.wild.thirst+20);this.wild.drinkReadyAt=now+DRINK_MS;this.save();playBeyondEffect(this,"drink");}
  private swingRest=false;
@@ -2157,7 +2127,7 @@ export class MainScene extends Phaser.Scene {
  }
  private clearRaidActors(){
   for(const entry of this.raidActors.values()){
-   if(this.chosenSupport===entry.actor)this.chosenSupport=undefined;
+   if(this.chosenTarget===entry.actor)this.chosenTarget=undefined;
    entry.mark?.destroy();entry.actor.destroy();
   }
   this.raidActors.clear();
@@ -2209,7 +2179,7 @@ export class MainScene extends Phaser.Scene {
   if(raider.hp>0)this.creaturePose(actor).hit();
   else{
    entry.mark?.destroy();this.retireCreature(actor);this.raidActors.delete(raider.id);
-   if(this.chosenSupport===actor)this.chosenSupport=undefined;
+   if(this.chosenTarget===actor)this.chosenTarget=undefined;
    if(raid.attackers.every(a=>!a.hp)){resolveRaid(raid,'victory');this.settleVillageRaid();}
   }
   this.save();
@@ -2217,7 +2187,7 @@ export class MainScene extends Phaser.Scene {
  private raidSaveRetry=0;
  private updateVillageRaid(delta:number){
   const raid=this.wild.villageRaid;
-  if(!raid||this.resetting)return;
+  if(!raid||this.resetting||this.benching)return;
   if(raid.phase==='resolved'&&this.time.now>=this.raidSaveRetry){
    this.raidSaveRetry=this.time.now+2000;this.settleVillageRaid();
    return;
@@ -2247,7 +2217,7 @@ export class MainScene extends Phaser.Scene {
    if(!entry){
     const actor=addLivingCreature(this,'goblin-scout',raider.x,raider.y)??this.add.sprite(raider.x,raider.y,'goblin-anim',0).setOrigin(.5,1).setDepth(raider.y);
     this.creatureAnimations.set(actor,creaturePose(actor,'goblin'));this.trackCombatArt(actor);
-    actor.setInteractive().on('pointerdown',()=>{if(!this.menu){this.targetCleared=false;this.chosenSupport=actor;}});
+    actor.setInteractive().on('pointerdown',()=>{if(!this.menu){this.targetCleared=false;this.chosenTarget=actor;}});
     entry={raider,actor,path:[],retry:0};this.raidActors.set(raider.id,entry);
    }
    const {actor}=entry,pose=this.creaturePose(actor);
@@ -2340,12 +2310,9 @@ export class MainScene extends Phaser.Scene {
   if(detail)this.responsive.notify({title:match[2]==='accept'?'Quest accepted':'Quest completed',detail,icon:'icon-story.png'});
  }
  private updateMusic(){
-  const engaged=!!this.enemy?.active&&!this.wild.pendingDeath;
-  const creature=this.wildCreature;
-  const boss=creature?(isFrontierCreature(creature)&&!!creature.boss)||creature.id==='wilds.creature.fenrir-the-white-fang':
-   this.wild.region===3&&!!this.wild.boss||this.kingPending();
-  const combat=engaged&&this.combatOpponent===this.enemy&&this.inCombat();
-  this.ambience?.updateMusic(musicFor(this.wild.region,combat,engaged&&boss&&(combat||this.enemyInRange())));
+  const fighting=this.field.engaged.length>0&&!this.wild.pendingDeath,combat=fighting&&this.inCombat(),lone=this.roamer;
+  const boss=!!lone?.boss&&!this.wild.pendingDeath&&(combat&&lone.mood==='engaged'||this.enemyInRange()&&this.selectedCombatTarget()===lone.body.actor);
+  this.ambience?.updateMusic(musicFor(this.wild.region,combat,boss));
  }
  private save():boolean{
   if(this.resetting)return false;
@@ -2358,8 +2325,6 @@ export class MainScene extends Phaser.Scene {
   return true;
  }
  update(_time:number,delta:number){
-  if(this.enemy)this.creaturePose(this.enemy).tick();
-  for(const {actor} of this.reinforcements)this.creaturePose(actor).tick();
   this.updateVillageRaid(delta);
   const now=Date.now();const state=this.wild.culinary;this.updateMusic();this.updateCombatHud(now);
  if(state?.active&&state.active.endsAt<=now)delete state.active;
@@ -2382,7 +2347,7 @@ export class MainScene extends Phaser.Scene {
  else{const movement=this.gameKeyboard.movement();v.x+=movement.x;v.y+=movement.y;}
  if(v.lengthSq()){this.heldGather=undefined;this.heldFish=undefined;}if(v.lengthSq())this.director.face(v);
  if(hasStatus(combatProgress(this.prog),'slow',now))v.scale(.58);
- this.cameras.main.setFollowOffset(0,Phaser.Math.Linear(this.cameras.main.followOffset.y,-Math.sign(v.y)*18,.12));if(this.cast&&v.lengthSq())this.cancelFishing("Fishing cancelled.");if(this.resting&&v.lengthSq())this.finishCampRest();if(this.resting){this.tickRest(delta,caps);}else{const oldX=this.player.x,oldY=this.player.y;this.player.loaded=this.haulingWood();this.player.move(v,delta,(x,y)=>this.hutRoom?hutBlocked(x,y,this.hutRoom.building):(this.wild.region===4&&this.villageCollision(x,y))||(this.wild.region===RIVERHAVEN&&villageBlocked(x,y))||(this.wild.region===10&&Math.abs(x-180)<20&&Math.abs(y-260)>22)||frontierBlocked(this.wild.region,x,y)||this.trees.some(t=>t.active&&t.kind!=='food'&&Phaser.Math.Distance.Between(x,y,t.x,t.y)<(t.kind==='wood'?8:11)),this.wild.region===4&&!this.hutRoom?{left:16,right:704,top:100,bottom:937}:undefined,(1+this.mealPower('movement'))*this.director.pace,this.director.fighter.blocking);this.playFrontierStep(Math.hypot(this.player.x-oldX,this.player.y-oldY));}if(this.hutRoom)this.player.setDepth(2001);}this.travel(delta);if(this.deathOverlay)return;this.updateCombat(delta);if(this.deathOverlay)return;if(!this.menu){if(!this.combatPaused)this.updateEnemy(delta);if(!this.deathOverlay&&!this.combatPaused)this.updateReinforcements(delta);if(this.deathOverlay)return;if(this.wild.hunger>=25&&this.wild.thirst>=25&&!this.inCombat()&&!(this.resting&&this.hutRoom)){this.regen+=delta;if(this.regen>=(this.wild.region===4?5000:15000)){this.regen=0;this.wild.health=Math.min(caps.health,this.wild.health+1);}}else this.regen=0;if(this.held&&this.enemyInRange())this.act();this.tickHeldGathering();}const touch=this.responsive.touchControls();this.joystick.setVisible(touch&&!this.menu);this.action.setVisible(false);const camp=this.nearCamp(),tree=this.nearTree();this.tickVillageProduction(delta);this.quest.setText(this.wild.region!==4?`HP ${Math.ceil(this.wild.health)} • Food ${Math.ceil(this.wild.hunger)} • Thirst ${Math.ceil(this.wild.thirst)}`:!this.story.data.fire?`Build a hut • Campfire ${Math.min(10,this.camp.storage.wood)}/10 wood`:!this.story.data.huts?`Build a hut • ${Math.min(25,this.camp.storage.wood)}/25 wood`:this.story.objective(this.player.pickaxeLevel,this.camp.storage,this.camp.workers,this.camp.built));this.hud.setText('WOOD     STONE     IRON     FOOD\n'+resources.map(r=>`${this.player.inventory[r]}/${this.camp.storage[r]}`).join('       '));const ready=!!tree&&this.unlocked(tree);const context=this.contextAction();this.action.setText(context).setAlpha(context==='—'?.4:1);this.upgrade.setVisible(false);this.hint.setPosition(this.scale.width/2,90).setVisible(isMobileLayout()&&(this.time.now<this.noticeUntil||this.saveFailed)).setText(this.time.now<this.noticeUntil?this.notice:this.saveFailed?'Saving unavailable':'');if(!this.menu){this.advanceQuest();if(!this.menu&&this.wild.region===4)this.tutorial();}this.observeNarrativeMilestones();this.presentReaction();const qi=this.questInfo(),q=this.wild.quest??0, nextCampaign=this.campaignInfo().find((_,i)=>!(this.wild.campaignDone??[]).includes(i));const questName=q<10?qi.names[q]:nextCampaign?.name??'Campaign complete',questGoal=(q<10?qi.goals[q]:nextCampaign?.goal??'')+(this.wild.region===4&&this.story.data.fire&&!this.story.data.urga?' • '+(this.story.data.huts?'Find Urga west of the fire • '+urgaCost.wood+' stored wood to recruit':'Build a hut to welcome Urga near the fire'):'');this.quest.setText(questName+' • '+questGoal);this.playerBar?.update(this.player,this.wild.health,caps.health,0x78cf52);if(this.enemy){const max=this.combatEnemyMax();this.enemyBar?.update(this.enemy,this.enemyHP,max,this.kingPending()?0xe6bb50:0xd94b3d);}else this.enemyBar?.hide();this.titleText.setVisible(false);this.hud.setVisible(false);this.quest.setVisible(false);this.responsive.updateHud(questName,questGoal,this.player.inventory.food,this.wild.water??0,!!this.menu,this.regionDisplayName(),resources.map(r=>`${r.toUpperCase()} ${this.player.inventory[r]}/${this.camp.storage[r]}`),` ${timeLabel}${meal?' · Meal '+mealSeconds+'s':''}${this.inCombat()?" · ⚔ Combat":""} · HP ${Math.ceil(this.wild.health)} · STA ${Math.ceil(this.wild.stamina??100)} · Food ${Math.ceil(this.wild.hunger)} · Water ${Math.ceil(this.wild.thirst)}`,this.action.text,this.wild.region===4,this.hasChest(),this.wild.gold??0,[caps.health,caps.stamina]);
+ this.cameras.main.setFollowOffset(0,Phaser.Math.Linear(this.cameras.main.followOffset.y,-Math.sign(v.y)*18,.12));if(this.cast&&v.lengthSq())this.cancelFishing("Fishing cancelled.");if(this.resting&&v.lengthSq())this.finishCampRest();if(this.resting){this.tickRest(delta,caps);}else{const oldX=this.player.x,oldY=this.player.y;this.player.loaded=this.haulingWood();this.player.move(v,delta,(x,y)=>this.hutRoom?hutBlocked(x,y,this.hutRoom.building):(this.wild.region===4&&this.villageCollision(x,y))||(this.wild.region===RIVERHAVEN&&villageBlocked(x,y))||(this.wild.region===10&&Math.abs(x-180)<20&&Math.abs(y-260)>22)||frontierBlocked(this.wild.region,x,y)||this.trees.some(t=>t.active&&t.kind!=='food'&&Phaser.Math.Distance.Between(x,y,t.x,t.y)<(t.kind==='wood'?8:11)),this.wild.region===4&&!this.hutRoom?{left:16,right:704,top:100,bottom:937}:undefined,(1+this.mealPower('movement'))*this.director.pace,this.director.fighter.blocking);this.playFrontierStep(Math.hypot(this.player.x-oldX,this.player.y-oldY));}if(this.hutRoom)this.player.setDepth(2001);}this.travel(delta);if(this.deathOverlay)return;this.updateCombat(delta);if(this.deathOverlay)return;if(!this.menu){if(!this.combatPaused)this.updateEnemy(delta);if(this.deathOverlay)return;if(this.wild.hunger>=25&&this.wild.thirst>=25&&!this.inCombat()&&!(this.resting&&this.hutRoom)){this.regen+=delta;if(this.regen>=(this.wild.region===4?5000:15000)){this.regen=0;this.wild.health=Math.min(caps.health,this.wild.health+1);}}else this.regen=0;if(this.held&&this.enemyInRange())this.act();this.tickHeldGathering();}const touch=this.responsive.touchControls();this.joystick.setVisible(touch&&!this.menu);this.action.setVisible(false);const camp=this.nearCamp(),tree=this.nearTree();this.tickVillageProduction(delta);this.quest.setText(this.wild.region!==4?`HP ${Math.ceil(this.wild.health)} • Food ${Math.ceil(this.wild.hunger)} • Thirst ${Math.ceil(this.wild.thirst)}`:!this.story.data.fire?`Build a hut • Campfire ${Math.min(10,this.camp.storage.wood)}/10 wood`:!this.story.data.huts?`Build a hut • ${Math.min(25,this.camp.storage.wood)}/25 wood`:this.story.objective(this.player.pickaxeLevel,this.camp.storage,this.camp.workers,this.camp.built));this.hud.setText('WOOD     STONE     IRON     FOOD\n'+resources.map(r=>`${this.player.inventory[r]}/${this.camp.storage[r]}`).join('       '));const ready=!!tree&&this.unlocked(tree);const context=this.contextAction();this.action.setText(context).setAlpha(context==='—'?.4:1);this.upgrade.setVisible(false);this.hint.setPosition(this.scale.width/2,90).setVisible(isMobileLayout()&&(this.time.now<this.noticeUntil||this.saveFailed)).setText(this.time.now<this.noticeUntil?this.notice:this.saveFailed?'Saving unavailable':'');if(!this.menu){this.advanceQuest();if(!this.menu&&this.wild.region===4)this.tutorial();}this.observeNarrativeMilestones();this.presentReaction();const qi=this.questInfo(),q=this.wild.quest??0, nextCampaign=this.campaignInfo().find((_,i)=>!(this.wild.campaignDone??[]).includes(i));const questName=q<10?qi.names[q]:nextCampaign?.name??'Campaign complete',questGoal=(q<10?qi.goals[q]:nextCampaign?.goal??'')+(this.wild.region===4&&this.story.data.fire&&!this.story.data.urga?' • '+(this.story.data.huts?'Find Urga west of the fire • '+urgaCost.wood+' stored wood to recruit':'Build a hut to welcome Urga near the fire'):'');this.quest.setText(questName+' • '+questGoal);this.playerBar?.update(this.player,this.wild.health,caps.health,0x78cf52);this.titleText.setVisible(false);this.hud.setVisible(false);this.quest.setVisible(false);this.responsive.updateHud(questName,questGoal,this.player.inventory.food,this.wild.water??0,!!this.menu,this.regionDisplayName(),resources.map(r=>`${r.toUpperCase()} ${this.player.inventory[r]}/${this.camp.storage[r]}`),` ${timeLabel}${meal?' · Meal '+mealSeconds+'s':''}${this.inCombat()?" · ⚔ Combat":""} · HP ${Math.ceil(this.wild.health)} · STA ${Math.ceil(this.wild.stamina??100)} · Food ${Math.ceil(this.wild.hunger)} · Water ${Math.ceil(this.wild.thirst)}`,this.action.text,this.wild.region===4,this.hasChest(),this.wild.gold??0,[caps.health,caps.stamina]);
  if(!isMobileLayout())this.responsive.updateDesktop({
   quest:questName,goals:questGoal,food:this.player.inventory.food,water:this.wild.water??0,gold:this.wild.gold??0,
   carried:resources.map(r=>this.player.inventory[r]),stored:resources.map(r=>this.camp.storage[r]),
