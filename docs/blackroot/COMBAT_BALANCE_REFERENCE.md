@@ -62,3 +62,7 @@ Share of stagger ignored: fleeing and small animals 0, ambushers 5%, archers 10%
 | Forgotten Sentinel, sword and shield | 98%, 12 s, 34 | 11 s, 43 | 11 s, 70 |
 
 Fights last about as long as before and good play costs less health. Late weapons still end ordinary early enemies in about three seconds, as before. Without dodging, the Rabbit King wins every simulated fight both before and after. Real players should tune this next.
+
+## Later additions
+
+Techniques, weapon types and modifiers: [COMBAT_PROGRESSION_BALANCE.md](COMBAT_PROGRESSION_BALANCE.md).

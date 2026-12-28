@@ -21,7 +21,8 @@
 | New enemies and patterns | Data only |
 | Elites and mini-bosses | Variants, poise and patterns exist |
 | Pressure on supplies | Stamina, condition and ammunition exist |
-| Boss-taught abilities | The unlock type exists; no source grants one |
+| Boss-taught abilities | Works: the Copperback Guardian teaches Earthshatter. A dungeon boss needs one row in `data-armory.ts` |
+| Room for rewards | Rarity, modifiers, relics and unique effects are data. Dungeon equipment needs its own source name |
 
 ## What must be built
 
@@ -34,7 +35,7 @@
 
 ## Order
 
-1. **BR-COMBAT-003**, Combat Specialization and Equipment Progression: Double Slash, Rend and similar, mastery and trainer unlocks, armor condition, crossbow, balance from real play.
+1. ~~**BR-COMBAT-003**, The Art of War.~~ Built on `feature/blackroot-art-of-war`, not yet merged. See [ART_OF_WAR_DESIGN.md](ART_OF_WAR_DESIGN.md). Still open from the original idea: armor condition, and balance from real play.
 2. **BR-DEPTHS-001**, layers 1 to 10: generated layers, one mini-boss, one major boss, two checkpoints, expedition loop.
 3. Layers 11 to 50, then deeper.
 
