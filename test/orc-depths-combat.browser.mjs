@@ -124,11 +124,11 @@ const scenes={
  async 'loadout: old saves gain the slots, and a slot can hold another ability'(page){
   const save=fight({xp:65000});save.wild.progression.combat={mastery:{sword:900},loadout:['cleave','stance','wind'],arrows:7,cooldowns:{},statuses:{},variants:{},bestiary:{}};
   save.wild.combatUntil=0;save.wild.region=4;save.x=360;save.y=560;save.wild.wildsActive={};
-  await page.load(save);await page.tap('C');await page.until("[...document.querySelectorAll('.orc-management button')].some(b=>b.textContent.trim()==='Open loadout')");
-  await page.evaluate("[...document.querySelectorAll('.orc-management button')].find(b=>b.textContent.trim()==='Open loadout').click()");
-  await page.until("document.querySelectorAll('.orc-management label select').length===4");
+  await page.load(save);await page.tap('C');await page.until("[...document.querySelectorAll('.orc-management button')].some(b=>b.textContent.trim()==='Open abilities')");
+  await page.evaluate("[...document.querySelectorAll('.orc-management button')].find(b=>b.textContent.trim()==='Open abilities').click()");
+  await page.until("document.querySelectorAll('[data-book-slot]').length===4");
   await page.picture('desktop-loadout');
-  await page.evaluate("(()=>{const s=document.querySelectorAll('.orc-management label select')[2];s.value='cleave';s.dispatchEvent(new Event('change',{bubbles:true}));})()");
+  await page.evaluate("document.querySelector('[data-ability=cleave]').click();document.querySelector('[data-assign=\"3\"]').click()");
   await page.until(`JSON.parse(localStorage.getItem('${saveKey}')).wild.progression.combat.slots[2]==='cleave'`);
   const {combat,owned}=(await page.saved()).wild.progression;
   assert.deepEqual(combat.slots,['basic','heavy','cleave','block']);assert.deepEqual(combat.loadout,['cleave','stance','wind']);

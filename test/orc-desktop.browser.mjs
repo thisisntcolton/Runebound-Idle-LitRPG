@@ -1213,7 +1213,7 @@ try {
   await close();
   await open('character','Gruk');
   await clickLabel(management + ' nav button','Equipment');
-  await clickElement(frontierRow('Flint Hand Axe [Common]'));
+  await clickElement(frontierRow('Flint Hand Axe'));
   assert.equal(await readSave("save=>save.wild.progression.equipped.weapon"),'wilds.item.stone-handaxe');
   await loadedIcon('.orc-gear-grid [data-slot=weapon] img','weapons-tools/hatchet');
   await loadKitchen(established+quietFrontier.replace('saved.wild.progression.equipped={};','')+`saved.x=360;saved.y=442;`);

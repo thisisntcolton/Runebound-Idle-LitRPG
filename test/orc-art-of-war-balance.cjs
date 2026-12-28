@@ -1,5 +1,5 @@
 // Compares weapon families and techniques at five stages of the game with the real combat rules, without a browser.
-//   node test/orc-art-of-war-balance.cjs [stage | techniques]
+//   node test/orc-art-of-war-balance.cjs [stage | techniques | defence | modifiers]
 // Standing fights against one target: no movement, food, or enemy guards. Range and safety are therefore not priced in.
 const load=require('./load-orc-typescript.cjs');
 const {ability,abilityIds,warGear,weaponFamilies}=load('src/orcvillage/data-combat.ts');
@@ -83,7 +83,21 @@ function techniques(stageName='max'){
   return {id,family,light:base.dps,with:one.dps,gain:one.dps/base.dps-1,burst:one.burst/base.burst-1,threeEnemies:crowd.dps/plain.dps-1};
  });
 }
-module.exports={stages,families,techniques,trial,hero,average,rotation};
+/** What a held guard costs and lets through: one ordinary blow of 20 damage from an equal, no perfect timing. */
+function defence(){
+ const {guardingImplement,resolveGuard}=load('src/orcvillage/systems/Guard.ts'),stage=stages.intermediate;
+ return [...Object.keys(weaponFamilies).map(family=>[family]),['sword','shield'],['sword','war.ironwall-bulwark']].flatMap(([family,offhand])=>['block','ironGuard'].map(id=>{
+  const {progress}=hero(family,stage);if(offhand)progress.equipped.offhand=offhand;
+  const {stats}=combatLoadout(progress,2,0),technique=ability(id).guard,guard=guardingImplement(progress);
+  const held=resolveGuard(guard,20,100,false,(1-(stats.stability??0))*(technique?.stamina??1),1,{strength:stats.guardStrength,technique:technique?.share});
+  return {guard:offhand?'shield: '+offhand:family,technique:ability(id).name,taken:held.damage,stamina:held.stamina,wear:held.wear};
+ }));
+}
+/** Worth of three of the best damage modifiers on a weapon at maximum level. */
+function modifiers(){
+ return Object.keys(weaponFamilies).map(family=>{const plan=rotation(family,stages.max),plain=average(()=>trial(family,stages.max,plan,{traits:false})),full=average(()=>trial(family,stages.max,plan,{traits:true}));return {family,plain:plain.dps,tempered:full.dps,gain:full.dps/plain.dps-1};});
+}
+module.exports={stages,families,techniques,trial,hero,average,rotation,defence,modifiers};
 if(require.main===module){
  const round=row=>Object.fromEntries(Object.entries(row).map(([key,value])=>[key,typeof value==='number'?Math.round(value*100)/100:value]));
  const only=process.argv[2];
@@ -92,5 +106,7 @@ if(require.main===module){
   console.log(`\n${name}: Combat ${stages[name].level}, mastery ${stages[name].mastery}, target armor ${stages[name].armor}, health ${stages[name].hp}`);
   console.table(rows.map(row=>({...round(row),relative:(row.sustained/mean).toFixed(2)})));
  }
+ if(!only||only==='defence')console.log('\nOne blow of 20 against a held guard, Combat 25'),console.table(defence().map(round));
+ if(!only||only==='modifiers')console.log('\nThree of the best damage modifiers at maximum level'),console.table(modifiers().map(round));
  if(!only||only==='techniques')console.log('\nEach technique added to Light Attack at maximum level'),console.table(techniques().map(round));
 }
