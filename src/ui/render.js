@@ -1,6 +1,7 @@
 // ============================================================
 // RENDERER — sidebar, view router, event delegation, tick updates
 // ============================================================
+import { cosmeticRandom } from './battle-model.js';
 import { state, skillLevel, actionTime, charLevel, combatLevel, maxHp,
          attackInterval, levelCap } from '../core/state.js';
 import { art, itemIcon } from './realm-art.js';
@@ -50,6 +51,7 @@ import { achievementsPanel } from './achievements.js';
 import { learnTome, equipAbility, manualTrigger, abilityStatus } from '../systems/abilities.js';
 import { leaderboardPanel, loadLeaderboard, lbState } from './leaderboard.js';
 import { startDungeon, currentMonster } from '../systems/combat.js';
+import { initBattleStage, mountStage, stageShowing, toggleBattleView } from './battle-stage.js';
 import { enchantItem } from '../systems/enchant.js';
 import { drinkPotion, eat } from '../systems/potions.js';
 import { setTitle } from '../systems/achievements.js';
@@ -285,6 +287,7 @@ export function renderView() {
   else if (v === 'character') el.innerHTML = `<div class="rb-hero-workbench"><section class="rb-hero-stats" aria-label="Character statistics">${characterPanel()}</section><section class="rb-hero-loadout" aria-label="Equipment and enchanting">${equipmentPanel()}</section><section class="rb-hero-bag" aria-label="Inventory">${inventoryPanel()}</section></div>`;
   else el.innerHTML = characterPanel();
   el.dataset.realmView = v.split(':')[0];
+  mountStage(document.getElementById('battle-slot'));
   // Preserve existing delegated actions while making legacy card controls
   // operable by keyboard as well as pointer/touch.
   for (const control of el.querySelectorAll('[data-act]:not(button):not(a):not(input):not(select)')) {
@@ -492,15 +495,18 @@ function setBar(id, pct) { const el = document.getElementById(id); if (el) el.st
 function setText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
 
 // ---------------- Hit splats ----------------
+// Placement only, and never from Math.random: showing a number must not move the game's dice.
+const scatter = cosmeticRandom();
 function spawnSplat(targetId, text, color) {
+  if (stageShowing()) return;   // the battle stage shows its own
   const box = document.getElementById(targetId);
   if (!box) return;
   const splat = document.createElement('div');
   splat.className = 'hit-splat';
   splat.textContent = text;
   splat.style.color = color;
-  splat.style.left = 30 + Math.random() * 40 + '%';
-  splat.style.top = 35 + Math.random() * 20 + '%';
+  splat.style.left = 30 + scatter() * 40 + '%';
+  splat.style.top = 35 + scatter() * 20 + '%';
   box.style.position = 'relative';
   box.appendChild(splat);
   setTimeout(() => splat.remove(), 850);
@@ -634,6 +640,7 @@ function handleAction(target) {
     case 'select-zone': ui.selectedZone = target.dataset.zone; renderView(); break;
     case 'fight': startCombat(target.dataset.zone, target.dataset.monster); break;
     case 'stop-combat': stopCombat(); break;
+    case 'battle-view': toggleBattleView(); renderView(); document.querySelector('[data-act="battle-view"]')?.focus(); break;
     case 'set-style': setCombatStyle(target.dataset.style); break;
     case 'buy-upgrade': buyUpgrade(target.dataset.id); break;
     case 'buy-hireling': buyHireling(target.dataset.id); break;
@@ -957,6 +964,7 @@ export function initRenderer() {
   });
 
   on('tick', updateDynamic);
+  initBattleStage({ onEnded: () => { if (ui.view === 'combat') safeRenderView(); } });
   on('state-changed', safeRenderView);
   on('level-up', renderView);
   on('char-level', renderView);
@@ -1061,13 +1069,13 @@ export function initRenderer() {
     recentDrops.unshift({ item, qty, tier: tier || item.rarity, t: Date.now() });
     if (recentDrops.length > 12) recentDrops.length = 12;
 
-    if (source === 'combat' && ui.view === 'combat') {
+    if (source === 'combat' && ui.view === 'combat' && !stageShowing()) {
       const box = document.getElementById('monster-box');
       if (box) {
         const el = document.createElement('div');
         el.className = 'loot-splat';
         el.style.color = `var(--r-${item.rarity})`;
-        el.style.top = (40 + Math.random() * 30) + '%';
+        el.style.top = (40 + scatter() * 30) + '%';
         el.textContent = `${item.icon} ${item.name}${qty > 1 ? ' ×' + qty : ''}`;
         box.style.position = 'relative';
         box.appendChild(el);

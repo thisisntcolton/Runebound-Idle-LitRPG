@@ -183,15 +183,25 @@ function awardMastery(id) {
   emit('mastery-earned', { classId: id, mastery: m });
 }
 
+/** Has THIS cycle's tree been capped? Stacks in state.masteries belong to every cycle, so they cannot say. */
+function cappedThisCycle(id) {
+  const spent = state.classProgress?.[id]?.spent || {};
+  return treeFor(id).some(node => node.tier === 5 && spent[node.id] > 0);
+}
+
 /**
- * Retro-grant for saves made before Masteries existed, and a safety net
- * for any path that writes classProgress without going through buyTalent.
- * Silent: nobody wants five popups on load.
+ * Keeps the "already awarded this cycle" mark honest on load. Never awards.
+ *
+ * This used to mark every class with a stack from ANY cycle, so after an
+ * Ascension and a reload the same class could never earn its next one.
+ * Marks left behind by that are cleared here; the counts are not touched.
  */
 export function syncMasteries() {
-  for (const id of masteredClasses()) {
-    const p = classProgress(id);
-    if (!p.masteredAt) p.masteredAt = 1;
+  for (const id of Object.keys(MASTERIES)) {
+    const p = state.classProgress?.[id];
+    if (!p) continue;
+    if (!cappedThisCycle(id)) delete p.masteredAt;
+    else if (!p.masteredAt && hasMastery(id)) p.masteredAt = 1;
   }
 }
 

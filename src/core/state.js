@@ -215,7 +215,7 @@ export function defaultState() {
     endingOfferedCycle: -1,
 
     // Era II systems. All inert until era >= 2.
-    salvage: { sites: [], active: null, nextSiteAt: 0, digs: 0, hauls: {} },
+    salvage: { sites: [], active: null, nextSiteAt: 0, digs: 0, hauls: {}, questCredited: false },
     repo: { nextAt: 0, notice: null, camps: [], seized: 0, recovered: 0, repelled: 0 },
     ledger: { assessed: 0, balance: 0, paid: 0, settled: false, openedAt: 0, graceMs: 0 },
     deep: { best: 0, depth: 1, clears: 0, kills: 0, wardens: 0 },

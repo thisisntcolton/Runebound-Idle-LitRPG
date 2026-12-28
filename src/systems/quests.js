@@ -388,6 +388,18 @@ function startWhispers() {
   }, 6 * 60 * 1000);
 }
 
+/**
+ * Salvage did not use to count towards loot quests. Credits what an older
+ * save has already dug up, once, to whichever of those quests is open.
+ */
+export function reconcileSalvage() {
+  const s = state.salvage;
+  if (!s || s.questCredited) return;
+  s.questCredited = true;
+  bumpCounters(g => (g.kind === 'loot' && Number.isFinite(s.hauls?.[g.item]) ? s.hauls[g.item] : 0));
+  checkAll();
+}
+
 // ---------------- Init ----------------
 export function initQuests() {
   // Systems that finish a `flag` goal announce it; quests listens. Keeps
@@ -401,6 +413,15 @@ export function initQuests() {
       if (g.kind === 'craft' && g.item === itemId && source === 'skill') return qty;
       return 0;
     });
+    checkAll();
+  });
+
+  // Salvage goes straight into the bags without a 'loot' event, which would
+  // also have announced it twice.
+  reconcileSalvage();
+  on('salvage-collected', ({ item, qty }) => {
+    if (!item) return;
+    bumpCounters(g => (g.kind === 'loot' && g.item === item.id ? qty : 0));
     checkAll();
   });
 

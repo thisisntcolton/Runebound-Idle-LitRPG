@@ -21,7 +21,7 @@
 //  flags: the payoff for helping somebody is meeting them again.
 // ============================================================
 import { state, charLevel, combatLevel, classBonus } from '../core/state.js';
-import { ADVENTURE, CHAINS, rewardUnit, xpUnit, maxPayout } from '../data/adventure.js';
+import { ADVENTURE, CHAINS, rewardUnit, xpUnit, maxPayout, XP_SHARE } from '../data/adventure.js';
 import { addGold, addItem } from './inventory.js';
 import { addXp, stopActivity } from './skills.js';
 import { getItem } from '../data/items.js';
@@ -164,7 +164,7 @@ function applyEffects(fx = {}) {
   }
   for (const [skillId, n] of Object.entries(fx.xp || {})) {
     if (!state.skills[skillId]) continue;
-    addXp(skillId, n * xu * mult);
+    addXp(skillId, n * XP_SHARE * xu * mult);
     parts.push(`✨ ${skillId} XP`);
   }
   if (fx.hp) {

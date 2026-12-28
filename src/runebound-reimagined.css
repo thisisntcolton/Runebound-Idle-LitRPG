@@ -419,3 +419,50 @@ body.rb-theme.era-wastes #system-log {border-top-color:#a17a42}
 .rb-theme [data-realm-view="combat"] .rb-location-scene>.rb-art {height:130px}
 .rb-theme [data-realm-view="combat"] .rb-location-scene h2 {font-size:27px}
 .rb-theme [data-realm-view="combat"] .panel-desc {margin-bottom:12px}
+/* Battle stage — the running fight, drawn from what the engine reports. */
+.rb-stage {position:relative;height:290px;margin:0 0 12px;border:5px ridge #aa8749;overflow:hidden;contain:layout paint;isolation:isolate;background:#2c3324}
+.rb-stage-scene {position:absolute;inset:0;background:linear-gradient(#59636b 0 52%,#574b38 52%,#332b20);background-size:cover;background-position:center 78%;image-rendering:auto;z-index:-1}
+.rb-stage-scene::after {content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,#17130c8c)}
+.rb-stage[data-scene=caves] .rb-stage-scene {background-image:linear-gradient(#1d2226 0 52%,#3b3a37 52%,#211f1d)}
+.rb-stage[data-scene=peaks] .rb-stage-scene {background-image:linear-gradient(#6a3f33 0 52%,#4a3530 52%,#241a18)}
+.rb-stage[data-scene=dragonspire] .rb-stage-scene {background-image:linear-gradient(#4c5670 0 52%,#5a4a44 52%,#2a211f)}
+.rb-stage[data-scene=deep] .rb-stage-scene,.rb-stage[data-scene=vigil] .rb-stage-scene {background-image:linear-gradient(#191a24 0 52%,#2f2b35 52%,#16141a)}
+.rb-stage[data-scene=repo_camp] .rb-stage-scene {background-image:linear-gradient(#7c7f80 0 52%,#5d5c56 52%,#33322e)}
+.rb-stage-label {position:absolute;left:0;top:0;max-width:100%;padding:6px 14px;background:#1f1b16d9;color:#f6dfaa;font:700 14px Georgia,serif}
+.rb-fighter {position:absolute;bottom:34px;width:0;height:0}
+.rb-hero {left:29%}.rb-foe {left:71%}
+.rb-fighter .rb-shade {position:absolute;left:-58px;top:-11px;width:116px;height:22px;border-radius:50%;background:#0d0b088c}
+.rb-fighter .rb-body {position:absolute;will-change:transform}
+.rb-fighter:not(.drawn) .rb-body {left:-75px;bottom:0;width:150px;min-height:116px;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 100%;font-size:88px;line-height:1}
+.rb-foe:not(.drawn) .rb-body {bottom:-14px}
+.rb-fighter:not(.drawn) .rb-body .rb-art {width:150px;height:150px;filter:drop-shadow(0 4px 2px #0006)}
+.rb-foe.boss:not(.drawn) .rb-body {font-size:118px}
+.rb-hero:not(.drawn) .hero-svg {display:block;border-bottom:7px solid #6d4c26;border-radius:0 0 8px 8px}
+.rb-weapon {position:absolute;left:34px;bottom:14px;width:56px;height:56px;font-size:40px;line-height:56px;text-align:center;transform-origin:20% 90%;pointer-events:none}
+.rb-weapon .rb-art {width:56px!important;height:56px!important}
+.rb-companion {position:absolute;left:calc(29% - 128px);bottom:24px;width:66px;height:66px}
+.rb-stage-effects {position:absolute;inset:0;pointer-events:none}
+.rb-fx {position:absolute;bottom:96px;left:71%;margin-left:var(--x);animation:rbFxFade var(--life) linear forwards}
+.rb-fx.on-hero {left:29%}
+.rb-fx-text {bottom:calc(150px + var(--y));transform:translateX(-50%);white-space:nowrap;font:900 22px var(--font-ui);color:#ffd166;text-shadow:0 2px 3px #000,0 0 2px #000;animation-name:rbFxRise}
+.rb-fx-text.harm {color:#ff8387}.rb-fx-text.heal {color:#7dee9f}.rb-fx-text.miss {color:#cfd8ec;font-size:16px}.rb-fx-text.burn {color:#ffb071}.rb-fx-text.ward {color:#a9d3ff;font-size:17px}.rb-fx-text.crit {color:#ff9da0;font-size:28px;bottom:calc(182px + var(--y))}
+.rb-fx-slash {width:96px;height:96px;margin-left:calc(var(--x)*.3 - 48px);bottom:52px;border-radius:50%;border:5px solid transparent;border-top-color:#fff6dc;border-right-color:#fff6dc99;animation-name:rbFxSlash}
+.rb-fx-slash.ability {border-top-color:#ffc14d;border-right-color:#ff8a3dcc;border-width:9px}
+.rb-fx-slash.on-hero {border-top-color:#ff9a8c;border-right-color:#ff9a8c80}
+.rb-fx-burst,.rb-fx-burn,.rb-fx-heal,.rb-fx-ward {width:130px;height:130px;margin-left:-65px;bottom:36px;border-radius:50%;animation-name:rbFxBurst}
+.rb-fx-burst {background:radial-gradient(#fff3c0,#ffb84d80 35%,transparent 68%)}.rb-fx-burst.fire,.rb-fx-burn {background:radial-gradient(#ffd98a,#f0662a99 38%,transparent 68%)}
+.rb-fx-heal {background:radial-gradient(#c9ffd8cc,#4ade8055 45%,transparent 70%)}.rb-fx-ward {border:5px solid #a9d3ffcc;background:#6fb1ff2e}
+.rb-fx-projectile {left:33%;width:40px;height:40px;font-size:32px;animation:rbFxThrow var(--life) linear forwards}.rb-fx-projectile .rb-art {width:40px!important;height:40px!important}
+.rb-fx-loot {bottom:26px;display:flex;align-items:center;gap:6px;transform:translateX(-50%);white-space:nowrap;padding:3px 9px;background:#1f1b16e0;border:1px solid #aa8749;font:700 14px var(--font-ui)}
+.rb-fx-loot .rb-art {width:26px!important;height:26px!important}
+@keyframes rbFxFade {0%,75% {opacity:1}100% {opacity:0}}
+@keyframes rbFxRise {0% {opacity:0;translate:0 8px;scale:.7}18% {opacity:1;translate:0 0;scale:1.12}100% {opacity:0;translate:0 -44px;scale:1}}
+@keyframes rbFxSlash {0% {opacity:0;rotate:-110deg;scale:.7}35% {opacity:1}100% {opacity:0;rotate:45deg;scale:1.1}}
+@keyframes rbFxBurst {0% {opacity:.9;scale:.35}100% {opacity:0;scale:1.15}}
+@keyframes rbFxThrow {0% {left:33%;translate:0 0;rotate:0deg}50% {translate:0 -46px}100% {left:69%;translate:0 0;rotate:320deg}}
+.rb-theme .combat-arena.with-stage .combatant-icon {display:none}
+.rb-theme .combat-arena.with-stage .combatant {padding:12px 14px}
+@media(max-width:600px){.rb-stage {height:230px;border-width:3px}.rb-hero {left:27%}.rb-foe {left:74%}.rb-fighter {bottom:26px}
+.rb-fighter:not(.drawn) .rb-body {left:-55px;width:110px;font-size:66px;min-height:90px}.rb-fighter:not(.drawn) .rb-body .rb-art {width:112px;height:112px}.rb-hero:not(.drawn) .hero-svg {width:86px;height:86px}
+.rb-fighter .rb-shade {left:-44px;width:88px;height:17px}.rb-weapon {left:22px;width:40px;height:40px;font-size:28px;line-height:40px}.rb-weapon .rb-art {width:40px!important;height:40px!important}
+.rb-companion {left:4px;bottom:14px;width:46px;height:46px}.rb-companion .pet-svg {width:46px;height:46px}.rb-fx {left:74%}.rb-fx.on-hero {left:27%}.rb-fx-text {bottom:calc(118px + var(--y));font-size:19px}.rb-fx-text.crit {bottom:calc(142px + var(--y));font-size:23px}.rb-fx-loot {font-size:12px}}

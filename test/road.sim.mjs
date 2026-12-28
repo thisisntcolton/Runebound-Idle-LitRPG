@@ -25,7 +25,7 @@
 
 import { ZONES } from '../src/data/monsters.js';
 import { CHAINS, ADVENTURE } from '../src/data/adventure.js';
-import { rewardUnit, xpUnit, combatIncome, MAX_PAYOUT_COMBAT_MINUTES } from '../src/data/adventure.js';
+import { rewardUnit, xpUnit, combatIncome, MAX_PAYOUT_COMBAT_MINUTES, XP_SHARE } from '../src/data/adventure.js';
 
 const fmt = n => Math.round(n).toLocaleString();
 
@@ -68,13 +68,12 @@ function crossCheck(combatLevel) {
 // Risky options are counted at their real odds. This is the load the road
 // actually delivers, not a guess at it.
 function roadLoad() {
-  let goldMult = 0, xpMult = 0, n = 0;
+  let goldMult = 0, n = 0;
   const bigOutcomes = [];
 
   const scoreEffects = (fx, weight, label) => {
     if (!fx) return;
     if (fx.gold) { goldMult += fx.gold * weight; if (fx.gold >= 12) bigOutcomes.push([label, fx.gold]); }
-    if (fx.xp) for (const v of Object.values(fx.xp)) xpMult += (v / 20) * weight;
   };
 
   for (const chain of CHAINS) {
@@ -85,17 +84,34 @@ function roadLoad() {
       const w = 1 / opts.length;
       for (const o of opts) {
         const label = `${chain.id}/${beatId}/${o.id || '?'}`;
-        if (o.risky && (o.good || o.bad)) {
-          const p = o.chance ?? 0.5;
-          scoreEffects(o.good?.effects, w * p, label + ' (good)');
-          scoreEffects(o.bad?.effects, w * (1 - p), label + ' (bad)');
+        if (o.risky) {
+          const p = o.risky.chance;
+          scoreEffects(o.risky.good?.effects, w * p, label + ' (good)');
+          scoreEffects(o.risky.bad?.effects, w * (1 - p), label + ' (bad)');
         } else {
           scoreEffects(o.effects, w, label);
         }
       }
     }
   }
-  return { goldPerEncounter: goldMult / n, xpPerEncounter: xpMult / n, beats: n, bigOutcomes };
+  return { goldPerEncounter: goldMult / n, beats: n, bigOutcomes };
+}
+
+// Beats of one chain follow each other with no walking between them, so an
+// hour holds a number of CHAINS. Walk each from its first beat, by how the
+// player answers: at random, always the first option (what the timeout
+// picks for an idle player), or always whichever pays the most.
+function walkXp(answer) {
+  const worth = fx => Object.values(fx?.xp || {}).reduce((s, v) => s + v * XP_SHARE, 0);
+  const paid = o => o.risky
+    ? o.risky.chance * worth(o.risky.good?.effects) + (1 - o.risky.chance) * worth(o.risky.bad?.effects)
+    : worth(o.effects);
+  const walk = (chain, id) => {
+    const all = chain.beats[id].options.map(o => paid(o) + (o.next ? walk(chain, o.next) : 0));
+    return answer === 'idle' ? all[0] : answer === 'greedy' ? Math.max(...all) : all.reduce((s, v) => s + v, 0) / all.length;
+  };
+  const weight = CHAINS.reduce((s, c) => s + (c.weight || 10), 0);
+  return CHAINS.reduce((s, c) => s + walk(c, 'start') * (c.weight || 10), 0) / weight;
 }
 
 const load = roadLoad();
@@ -105,11 +121,11 @@ const encountersPerHour = 3600 / secsPerEncounter;
 console.log('\n=== THE ROAD, AS WRITTEN ===');
 console.log(`  ${CHAINS.length} chains, ${load.beats} decision points`);
 console.log(`  one encounter every ${secsPerEncounter.toFixed(0)}s → ${encountersPerHour.toFixed(0)} per hour`);
-console.log(`  average payout: ${load.goldPerEncounter.toFixed(2)} gold-units, ${load.xpPerEncounter.toFixed(2)} xp-units`);
-console.log(`  plus travel: ${ADVENTURE.TRAVEL_GOLD} gold-units, ${ADVENTURE.TRAVEL_XP} xp-units per encounter's walk`);
+console.log(`  average payout: ${load.goldPerEncounter.toFixed(2)} gold-units a beat, ${walkXp('random').toFixed(2)} xp-units a chain`);
+console.log(`  plus travel: ${ADVENTURE.TRAVEL_GOLD} gold-units per encounter's walk`);
 
 const goldUnitsPerHour = (load.goldPerEncounter + ADVENTURE.TRAVEL_GOLD) * encountersPerHour;
-const xpUnitsPerHour = (load.xpPerEncounter + ADVENTURE.TRAVEL_XP) * encountersPerHour;
+const xpUnitsPerHour = walkXp('random') * encountersPerHour;
 console.log(`  → ${goldUnitsPerHour.toFixed(0)} gold-units and ${xpUnitsPerHour.toFixed(0)} xp-units per hour`);
 
 // ---------------- The comparison ----------------
@@ -172,6 +188,12 @@ for (const p of PLAYERS) {
   const okX = xr >= 1 / TOLERANCE && xr <= TOLERANCE;
   if (!okG || !okX) bad++;
   console.log(`  ${okG && okX ? '✓' : '✗'} ${p.name.padEnd(14)} gold ${gr.toFixed(2)}x   xp ${xr.toFixed(2)}x`);
+}
+
+for (const answer of ['idle', 'random', 'greedy']) {
+  const ratio = walkXp(answer) * encountersPerHour * xpUnit(60, 1) / combatAt(60).xpPerHour;
+  if (ratio < 1 / TOLERANCE || ratio > TOLERANCE) bad++;
+  console.log(`  xp when answers are ${answer.padEnd(7)} ${ratio.toFixed(2)}x`);
 }
 
 // The backstop should sit well above anything actually written, or it is
