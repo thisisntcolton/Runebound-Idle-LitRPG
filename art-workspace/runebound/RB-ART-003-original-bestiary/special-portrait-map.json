@@ -1,0 +1,149 @@
+{
+  "status": "art-only",
+  "sourceAnchors": {
+    "dungeon": "src/data/dungeons.js: dungeon ID plus boss.name",
+    "descent": "src/data/deep.js: DENIZENS and WARDENS flavour arrays, generated deep_ IDs depend on depth/index",
+    "unstable": "src/systems/unstable.js: MONSTERS[wave % MONSTERS.length]"
+  },
+  "selectors": [
+    {
+      "context": "dungeon-boss",
+      "name": "The Rat King",
+      "sourceFlavorKey": "warrens",
+      "path": "bestiary/special/dungeon-boss-the-rat-king.png"
+    },
+    {
+      "context": "dungeon-boss",
+      "name": "The Grave Warden",
+      "sourceFlavorKey": "crypt",
+      "path": "bestiary/special/dungeon-boss-the-grave-warden.png"
+    },
+    {
+      "context": "dungeon-boss",
+      "name": "Forgemaster Vulkan",
+      "sourceFlavorKey": "molten_hold",
+      "path": "bestiary/special/dungeon-boss-forgemaster-vulkan.png"
+    },
+    {
+      "context": "dungeon-boss",
+      "name": "The Unwritten",
+      "sourceFlavorKey": "seam",
+      "path": "bestiary/special/dungeon-boss-the-unwritten.png"
+    },
+    {
+      "context": "descent-warden",
+      "name": "The Foreman",
+      "sourceFlavorKey": 0,
+      "path": "bestiary/special/descent-warden-the-foreman.png"
+    },
+    {
+      "context": "descent-warden",
+      "name": "Archivist of Silt",
+      "sourceFlavorKey": 1,
+      "path": "bestiary/special/descent-warden-archivist-of-silt.png"
+    },
+    {
+      "context": "descent-warden",
+      "name": "The Long Auditor",
+      "sourceFlavorKey": 2,
+      "path": "bestiary/special/descent-warden-the-long-auditor.png"
+    },
+    {
+      "context": "descent-warden",
+      "name": "Compression Wyrm",
+      "sourceFlavorKey": 3,
+      "path": "bestiary/special/descent-warden-compression-wyrm.png"
+    },
+    {
+      "context": "descent-warden",
+      "name": "The Understudy",
+      "sourceFlavorKey": 4,
+      "path": "bestiary/special/descent-warden-the-understudy.png"
+    },
+    {
+      "context": "descent-denizen",
+      "name": "Orphaned Process",
+      "sourceFlavorKey": 0,
+      "path": "bestiary/special/descent-denizen-orphaned-process.png"
+    },
+    {
+      "context": "descent-denizen",
+      "name": "Sump Crawler",
+      "sourceFlavorKey": 1,
+      "path": "bestiary/special/descent-denizen-sump-crawler.png"
+    },
+    {
+      "context": "descent-denizen",
+      "name": "Half-Deleted Man",
+      "sourceFlavorKey": 2,
+      "path": "bestiary/special/descent-denizen-half-deleted-man.png"
+    },
+    {
+      "context": "descent-denizen",
+      "name": "Stack of Wolves",
+      "sourceFlavorKey": 3,
+      "path": "bestiary/special/descent-denizen-stack-of-wolves.png"
+    },
+    {
+      "context": "descent-denizen",
+      "name": "Cache Revenant",
+      "sourceFlavorKey": 4,
+      "path": "bestiary/special/descent-denizen-cache-revenant.png"
+    },
+    {
+      "context": "descent-denizen",
+      "name": "Sediment Golem",
+      "sourceFlavorKey": 5,
+      "path": "bestiary/special/descent-denizen-sediment-golem.png"
+    },
+    {
+      "context": "descent-denizen",
+      "name": "Null Weaver",
+      "sourceFlavorKey": 6,
+      "path": "bestiary/special/descent-denizen-null-weaver.png"
+    },
+    {
+      "context": "descent-denizen",
+      "name": "Recursion",
+      "sourceFlavorKey": 7,
+      "path": "bestiary/special/descent-denizen-recursion.png"
+    },
+    {
+      "context": "unstable-rift",
+      "name": "Spilled Thing",
+      "sourceFlavorKey": 0,
+      "path": "bestiary/special/unstable-rift-spilled-thing.png"
+    },
+    {
+      "context": "unstable-rift",
+      "name": "Edge Crawler",
+      "sourceFlavorKey": 1,
+      "path": "bestiary/special/unstable-rift-edge-crawler.png"
+    },
+    {
+      "context": "unstable-rift",
+      "name": "Half-Written Hound",
+      "sourceFlavorKey": 2,
+      "path": "bestiary/special/unstable-rift-half-written-hound.png"
+    },
+    {
+      "context": "unstable-rift",
+      "name": "Unindexed Horror",
+      "sourceFlavorKey": 3,
+      "path": "bestiary/special/unstable-rift-unindexed-horror.png"
+    },
+    {
+      "context": "unstable-rift",
+      "name": "Bleed-Through",
+      "sourceFlavorKey": 4,
+      "path": "bestiary/special/unstable-rift-bleed-through.png"
+    },
+    {
+      "context": "unstable-rift",
+      "name": "Torn Sentinel",
+      "sourceFlavorKey": 5,
+      "path": "bestiary/special/unstable-rift-torn-sentinel.png"
+    }
+  ],
+  "notes": "Use only exact encounter context plus exact flavor/name (or source list selector); static portraits only. Do not register these as canonical zone IDs. For Understudy, preserve class/build truth and fall back if needed."
+}

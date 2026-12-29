@@ -1,0 +1,26 @@
+{
+  "ent": {
+    "acceptedEdgeCells": [
+      2
+    ],
+    "review": "Source frame 2 touches outer image edge at a few leaf tips, not an adjacent pose. Original silhouette reads continuously at runtime scale; no cross-cell contamination. Preserve the source and flag for owner review."
+  },
+  "orc": {
+    "bentX": {
+      "1": {
+        "cut": 4,
+        "points": [
+          [
+            257,
+            1000
+          ],
+          [
+            380,
+            925
+          ]
+        ]
+      }
+    },
+    "review": "Custom non-rectangular separation follows transparent gap between the raised axe (source 8) and extended axe (source 9). Each full weapon is preserved."
+  }
+}

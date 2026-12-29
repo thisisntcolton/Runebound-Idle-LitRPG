@@ -58,7 +58,7 @@ These totals are registry counts, not a count of every generated Descent enemy, 
 | RB-EXP-000 | Confirm current baseline, resolve RB-AUD-003 progression blockers and existing Era II bugs | Codex, P0 | reproduce against current code, approve migration and pacing |
 | RB-ART-002 | [The First Fights](RB-ART-002-first-fights/README.md): hero appearance pilot, Slime/Boar/Wolf, Meadow/Forest arena and VFX | ChatGPT, P0 | art exported and validated; integration and owner review pending |
 | RB-COM-001 | Event-driven combat renderer and all existing controls retained; legacy fast/text mode | Codex, P0 | exact mechanical parity, no new gameplay |
-| RB-ART-003 | Base enemy animation/arena coverage: 18 registered creatures incl. Aurelion and Syndicate; existing Rift/Descent/Vigil scope catalog | ChatGPT, P1 | match source roster, avoid duplicate pilot assets |
+| RB-ART-003 | [The Original Bestiary](RB-ART-003-original-bestiary/README.md): remaining enemy animation/arena coverage | ChatGPT, P1 | first batch exported; 7/15 remaining zone enemies, 23 special stills; remaining actors and stages pending |
 | RB-PROG-001 | Progression/migration contract and 3-skill pilot; cloud validator first where needed | Codex, P0/P1 | same legacy XP, no ranking inflation, review 99/199/299 decision |
 | RB-ART-004 | 8 existing + 5 new class archetypes, appearance overlays and class FX | ChatGPT, P1 | equipment/appearance pilot verified |
 | RB-CLASS-001 | 5 paths in stages (Paladin, Necromancer first; then Shaman, Artificer, Druid) | Codex, P1 | signatures, talent trees and Mastery parity, 13-class sim |
@@ -86,3 +86,5 @@ Create an isolated feature branch from the latest agreed Runebound main; read AG
 ## Delivered art packs
 
 - **2026-12-28 — [RB-ART-002: The First Fights](RB-ART-002-first-fights/README.md)**: 42 hero poses + 75 creature poses, two wide battle arenas, nine six-frame effects, four visible-pixel hero layers, two tint masks, exact grip anchors, and original source masters. The pack is art-only. The flat hero is review-only; preserve saved appearances with gated layered rendering. Gameplay integration and device QA remain outstanding.
+
+- **2026-12-28 — [RB-ART-003: The Original Bestiary](RB-ART-003-original-bestiary/README.md)**: first art batch, 7 enemy sheets, 175 poses, 6 matching static portraits and 23 dungeon/Descent/rift static portraits. Remaining actors and arenas pending; no gameplay integration.

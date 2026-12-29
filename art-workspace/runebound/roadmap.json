@@ -100,11 +100,47 @@
       "dependencies": [
         "RB-ART-002"
       ],
-      "status": "proposed",
+      "status": "art-in-production-partial-export",
       "acceptance": [
         "15 other registered zone enemies plus stage coverage",
         "Rift/Descent/Vigil/guards gap list"
-      ]
+      ],
+      "deliverable": "RB-ART-003-original-bestiary/README.md",
+      "manifest": "RB-ART-003-original-bestiary/manifest.json",
+      "delivered": {
+        "date": "2026-12-28",
+        "zoneActors": 7,
+        "worldBosses": 0,
+        "actorPoses": 175,
+        "newIdPortraits": 6,
+        "specialPortraits": 23,
+        "arenas": 0,
+        "sourceMasters": 11,
+        "previews": 9,
+        "pending": {
+          "actors": [
+            "goblin",
+            "skeleton",
+            "spider",
+            "wyvern",
+            "drake",
+            "knight",
+            "repo_clerk",
+            "repo_bailiff",
+            "the_vigil"
+          ],
+          "stages": [
+            "caves",
+            "peaks",
+            "dragonspire",
+            "repo_camp",
+            "deep",
+            "vigil",
+            "street"
+          ]
+        },
+        "status": "partial art-only export; owner review and integration pending"
+      }
     },
     {
       "id": "RB-PROG-001",

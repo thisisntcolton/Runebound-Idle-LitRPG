@@ -1,0 +1,35 @@
+{
+  "actors": [
+    {"id":"rat","name":"Whisker Bandit","zone":"meadow","cell":128,"height":36,"portrait":"new","attack":"fang snap"},
+    {"id":"goblin","name":"Goblin Skirmisher","zone":"forest","cell":128,"height":80,"portrait":"existing","existingPortrait":"goblin-scout.png","referenceBlob":"17eb8eb8f97fb6b4d5bcb439b314825081ed850a","attack":"knife sweep"},
+    {"id":"ent","name":"Rotbark Ent","zone":"forest","cell":192,"height":145,"portrait":"existing","existingPortrait":"treant.png","referenceBlob":"3b42eafddf1fea438929f60bc20d83f5d3a7b5d0","attack":"root-arm sweep"},
+    {"id":"bat","name":"Shriekwing","zone":"caves","cell":128,"height":52,"portrait":"new","attack":"diving bite","hover":16},
+    {"id":"skeleton","name":"Restless Skeleton","zone":"caves","cell":128,"height":92,"portrait":"existing","existingPortrait":"skeleton-warrior.png","referenceBlob":"43226f0f9f692ab1c524da06ef211bd676fc05ac","attack":"sword strike"},
+    {"id":"spider","name":"Broodmother","zone":"caves","cell":192,"height":78,"portrait":"existing","existingPortrait":"spider.png","referenceBlob":"29aa12ad087d7a4d4ce9a5a739ff97b54faf5e20","attack":"fang lunge"},
+    {"id":"orc","name":"Cinder Orc","zone":"peaks","cell":192,"height":116,"portrait":"new","attack":"axe swing"},
+    {"id":"golem","name":"Basalt Golem","zone":"peaks","cell":192,"height":152,"portrait":"new","attack":"stone fist"},
+    {"id":"wyvern","name":"Storm Wyvern","zone":"peaks","cell":192,"height":118,"portrait":"new","attack":"wing-assisted bite","leap":8},
+    {"id":"drake","name":"Spire Drake","zone":"dragonspire","cell":192,"height":106,"portrait":"new","attack":"jaws and foreclaws"},
+    {"id":"knight","name":"Fallen Dragonknight","zone":"dragonspire","cell":192,"height":120,"portrait":"new","attack":"greatsword sweep"},
+    {"id":"aurelion","name":"Aurelion, the Last Flame","zone":"dragonspire","cell":256,"height":170,"portrait":"new","attack":"dragon jaw/claw strike","boss":true},
+    {"id":"repo_clerk","name":"Syndicate Clerk","zone":"repo_camp","cell":128,"height":94,"portrait":"new","attack":"ledger strike"},
+    {"id":"repo_bailiff","name":"Syndicate Bailiff","zone":"repo_camp","cell":128,"height":102,"portrait":"new","attack":"baton blow"},
+    {"id":"repo_auditor","name":"Armoured Auditor","zone":"repo_camp","cell":256,"height":152,"portrait":"new","attack":"mace strike","boss":true},
+    {"id":"the_vigil","name":"The Vigil","zone":"vigil","cell":384,"height":248,"portrait":"new","attack":"gantry-arm push; visual only","boss":true,"worldBoss":true,"displayScale":0.82}
+  ],
+  "stages": [
+    {"id":"caves","name":"Hollowdeep Caves"},
+    {"id":"peaks","name":"Cindershard Peaks"},
+    {"id":"dragonspire","name":"The Dragonspire"},
+    {"id":"repo_camp","name":"Syndicate Camp"},
+    {"id":"deep","name":"The Descent"},
+    {"id":"vigil","name":"The Vigil"},
+    {"id":"street","name":"Caught in the act"}
+  ],
+  "special": [
+    {"source":"portraits-dungeon","cols":2,"rows":2,"context":"dungeon-boss","names":[["The Rat King","warrens"],["The Grave Warden","crypt"],["Forgemaster Vulkan","molten_hold"],["The Unwritten","seam"]]},
+    {"source":"portraits-wardens","cols":3,"rows":2,"context":"descent-warden","names":[["The Foreman",0],["Archivist of Silt",1],["The Long Auditor",2],["Compression Wyrm",3],["The Understudy",4]]},
+    {"source":"portraits-denizens","cols":4,"rows":2,"context":"descent-denizen","names":[["Orphaned Process",0],["Sump Crawler",1],["Half-Deleted Man",2],["Stack of Wolves",3],["Cache Revenant",4],["Sediment Golem",5],["Null Weaver",6],["Recursion",7]]},
+    {"source":"portraits-rift","cols":3,"rows":2,"context":"unstable-rift","names":[["Spilled Thing",0],["Edge Crawler",1],["Half-Written Hound",2],["Unindexed Horror",3],["Bleed-Through",4],["Torn Sentinel",5]]}
+  ]
+}

@@ -57,3 +57,7 @@ Respect A Realm Reimagined's detailed fantasy illustrations, parchment cards, sl
 ## Acceptance for visual-only pilot
 
 Same seeded outcomes, player/monster HP and XP, loot/food/inventory and kill/death counters with renderer on/off, no decorative RNG shifting the sequence. Rifts/Descent/Vigil/guard/unstable states tested or preserved via fallback; save/reload and retreat correct; no extra reward after finishing animation. Screen captures (320,390,768,1440 and landscape), keyboard and reduced-motion, long-running 30-minute no listener/DOM leak, no clipped HUD or duplicate events. No claim of gameplay visual quality until owner plays it. Codex must not produce substitute art; ask ChatGPT for precise missing IDs.
+
+## RB-ART-003 production status
+
+[The Original Bestiary](RB-ART-003-original-bestiary/README.md) first batch exported and geometry-validated: 7/15 remaining registered zone actors, 175 unique poses, 23 static special portraits. No new encounter IDs, animations for special generated encounter variants, or gameplay integration are implied. See manifest pending lists for remaining actors and arenas.
