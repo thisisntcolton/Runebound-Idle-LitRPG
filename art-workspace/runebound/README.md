@@ -60,7 +60,7 @@ These totals are registry counts, not a count of every generated Descent enemy, 
 | RB-COM-001 | Event-driven combat renderer and all existing controls retained; legacy fast/text mode | Codex, P0 | exact mechanical parity, no new gameplay |
 | RB-ART-003 | [The Original Bestiary](RB-ART-003-original-bestiary/README.md): remaining enemy animation/arena coverage | ChatGPT, P1 | art exported and validated; 15 remaining zone enemies + Vigil, seven arenas, 23 special stills; integration and owner review pending |
 | RB-PROG-001 | Progression/migration contract and 3-skill pilot; cloud validator first where needed | Codex, P0/P1 | same legacy XP, no ranking inflation, review 99/199/299 decision |
-| RB-ART-004 | 8 existing + 5 new class archetypes, appearance overlays and class FX | ChatGPT, P1 | equipment/appearance pilot verified |
+| RB-ART-004 | [The Living Hero](RB-ART-004-living-hero/README.md): modular art, shared combat motion and appearance overlays | ChatGPT, P1 | standalone validation passed; live stage integration pending |
 | RB-CLASS-001 | 5 paths in stages (Paladin, Necromancer first; then Shaman, Artificer, Druid) | Codex, P1 | signatures, talent trees and Mastery parity, 13-class sim |
 | RB-LOOP-001 | Hunting, Leatherworking and Artificing; combat preparation presets, contracts and codex collection loop | Codex, P1 | 50 bridge items, 10 bridge quests, migration and economy tests |
 | RB-ART-005 | Existing inventory icon backlog, 200 new item icons, ability/trophy art, skill scenes | ChatGPT, P1/P2 | exactly registered identity and legibility |
@@ -90,3 +90,5 @@ Create an isolated feature branch from the latest agreed Runebound main; read AG
 - **2026-12-28 — [RB-ART-003: The Original Bestiary](RB-ART-003-original-bestiary/README.md)**: 15 remaining zone enemies plus the Vigil, 400 drawn poses, 12 new matching ID portraits, 23 special stills, seven arenas and 27 original masters. RB-ART-002 + RB-ART-003 cover the full original 18 zone roster. Owner review and gameplay integration pending; no deployment.
 
 - **2026-12-29 — [PR-ART-007A: Paladin & Necromancer](portal-realms/PR-ART-007A-paladin-necromancer/README.md)**: two class portraits and mastery crests, 50 fixed archetype reference poses, four event-driven FX strips (20 frames), manifest and validation. Not a personalized hero renderer; no game classes or mechanics added.
+
+- **2026-12-29 — [RB-ART-004: The Living Hero](RB-ART-004-living-hero/README.md)**: 16 body pieces, 16 wardrobes including all 13 class designs, 12 candidate weapon designs, 10 shared motion clips, 91 saved appearance option values and 15 additional class effects. Raster validation passed; no class or gameplay additions.

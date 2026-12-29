@@ -1,0 +1,183 @@
+{
+  "pack": "RB-ART-004",
+  "source": {
+    "file": "source/advanced-class-effects.webp",
+    "sha256": "789dbc6a7f874478e8ce1ade189fca8ebc98a9ce8f42e06673a9002cd5461e6d",
+    "size": [
+      1774,
+      887
+    ]
+  },
+  "cell": [
+    160,
+    160
+  ],
+  "pivot": [
+    80,
+    80
+  ],
+  "effects": [
+    {
+      "id": "shaman-totem",
+      "file": "runtime/fx/shaman-totem.png",
+      "sha256": "a9e1a1f63ecf3bb706f4eb80d1134fee7bd38dcf9f5faf2acee33b64eed8439e",
+      "size": [
+        800,
+        160
+      ],
+      "frames": 5,
+      "cell": [
+        160,
+        160
+      ],
+      "pivot": [
+        80,
+        80
+      ],
+      "durationMs": 700,
+      "contactFrame": 2,
+      "loop": false,
+      "sourceRects": [
+        {
+          "left": 0,
+          "top": 0,
+          "width": 355,
+          "height": 296
+        },
+        {
+          "left": 355,
+          "top": 0,
+          "width": 355,
+          "height": 296
+        },
+        {
+          "left": 710,
+          "top": 0,
+          "width": 354,
+          "height": 296
+        },
+        {
+          "left": 1064,
+          "top": 0,
+          "width": 355,
+          "height": 296
+        },
+        {
+          "left": 1419,
+          "top": 0,
+          "width": 355,
+          "height": 296
+        }
+      ],
+      "usage": "Presentation only; use authoritative event timing, skip nonessential animation with reduced motion"
+    },
+    {
+      "id": "druid-verdant",
+      "file": "runtime/fx/druid-verdant.png",
+      "sha256": "bd34e89f2b711c02712d217c166b19e646826ee17676f0b115441a90d16514c3",
+      "size": [
+        800,
+        160
+      ],
+      "frames": 5,
+      "cell": [
+        160,
+        160
+      ],
+      "pivot": [
+        80,
+        80
+      ],
+      "durationMs": 700,
+      "contactFrame": 3,
+      "loop": false,
+      "sourceRects": [
+        {
+          "left": 0,
+          "top": 296,
+          "width": 355,
+          "height": 295
+        },
+        {
+          "left": 355,
+          "top": 296,
+          "width": 355,
+          "height": 295
+        },
+        {
+          "left": 710,
+          "top": 296,
+          "width": 354,
+          "height": 295
+        },
+        {
+          "left": 1064,
+          "top": 296,
+          "width": 355,
+          "height": 295
+        },
+        {
+          "left": 1419,
+          "top": 296,
+          "width": 355,
+          "height": 295
+        }
+      ],
+      "usage": "Presentation only; use authoritative event timing, skip nonessential animation with reduced motion"
+    },
+    {
+      "id": "artificer-charge",
+      "file": "runtime/fx/artificer-charge.png",
+      "sha256": "3592bb3a92c7c94bbfa951446d15962c7587d36e2ff82b174d7038bb32fd75f8",
+      "size": [
+        800,
+        160
+      ],
+      "frames": 5,
+      "cell": [
+        160,
+        160
+      ],
+      "pivot": [
+        80,
+        80
+      ],
+      "durationMs": 700,
+      "contactFrame": 2,
+      "loop": false,
+      "sourceRects": [
+        {
+          "left": 0,
+          "top": 591,
+          "width": 355,
+          "height": 296
+        },
+        {
+          "left": 355,
+          "top": 591,
+          "width": 355,
+          "height": 296
+        },
+        {
+          "left": 710,
+          "top": 591,
+          "width": 354,
+          "height": 296
+        },
+        {
+          "left": 1064,
+          "top": 591,
+          "width": 355,
+          "height": 296
+        },
+        {
+          "left": 1419,
+          "top": 591,
+          "width": 355,
+          "height": 296
+        }
+      ],
+      "usage": "Presentation only; use authoritative event timing, skip nonessential animation with reduced motion"
+    }
+  ]
+}

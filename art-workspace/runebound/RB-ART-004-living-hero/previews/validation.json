@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "checks": {
+    "hashAndDimensions": 13,
+    "atlasCells": 44,
+    "effectFrames": 15,
+    "appearanceFields": 12,
+    "appearanceValuesRasterized": 91,
+    "classWardrobes": 13,
+    "sampledAnimationKeyframes": 50,
+    "clippedSampledFrames": 0,
+    "equipmentAndFallbackChecks": 10
+  },
+  "appearanceVariants": {
+    "face": {
+      "values": 5,
+      "distinctRaster": 5
+    },
+    "skin": {
+      "values": 12,
+      "distinctRaster": 12
+    },
+    "hair": {
+      "values": 10,
+      "distinctRaster": 10
+    },
+    "hairCol": {
+      "values": 12,
+      "distinctRaster": 12
+    },
+    "eyes": {
+      "values": 6,
+      "distinctRaster": 6
+    },
+    "eyeCol": {
+      "values": 10,
+      "distinctRaster": 10
+    },
+    "brows": {
+      "values": 5,
+      "distinctRaster": 5
+    },
+    "mouth": {
+      "values": 5,
+      "distinctRaster": 5
+    },
+    "beard": {
+      "values": 5,
+      "distinctRaster": 5
+    },
+    "mark": {
+      "values": 6,
+      "distinctRaster": 6
+    },
+    "build": {
+      "values": 3,
+      "distinctRaster": 3
+    },
+    "cloth": {
+      "values": 12,
+      "distinctRaster": 12
+    }
+  },
+  "renderer": "sharp/librsvg, not a real browser",
+  "notes": [
+    "Standalone artwork/rig only; no live stage integration or gameplay/production testing.",
+    "Candidate weapon grip angles require game-specific visual review."
+  ]
+}
