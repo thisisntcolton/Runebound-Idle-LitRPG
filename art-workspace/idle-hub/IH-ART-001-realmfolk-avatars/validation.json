@@ -1,0 +1,1201 @@
+{
+  "pack": "IH-ART-001",
+  "atlasChecks": [
+    {
+      "file": "runtime/traveler-movement.png",
+      "geometry": "720 640 srgba 4.0",
+      "frames": 20,
+      "distinct": 20,
+      "sha256": "981624256da92aa904668b6c7ea27bdbe098cfedd3285480a8bb03c09cb0ee60"
+    },
+    {
+      "file": "runtime/traveler-social.png",
+      "geometry": "720 640 srgba 4.0",
+      "frames": 20,
+      "distinct": 20,
+      "sha256": "a555ed994ddc3a638e9d3ae8ad8e72709b26e390988c0a9d3228e418a1567d87"
+    },
+    {
+      "file": "runtime/explorer-movement.png",
+      "geometry": "720 640 srgba 4.0",
+      "frames": 20,
+      "distinct": 20,
+      "sha256": "a4e8ab655266a61e3b390b888e3dcddeaeb828c53c3c65262d71f1735f242c91"
+    },
+    {
+      "file": "runtime/explorer-social.png",
+      "geometry": "720 640 srgba 4.0",
+      "frames": 20,
+      "distinct": 20,
+      "sha256": "a860d2fe3971b7627d13b239aab3a490c0f29f52e41684f7459cf58ed0eae7f3"
+    }
+  ],
+  "sourceChecks": [
+    {
+      "file": "source/traveler-movement.webp",
+      "width": 1402,
+      "height": 1122,
+      "components": 20,
+      "sha256": "ca3176e6175ca69ff085ab4417fd4ffcb83dd1e489acfb0396a2447c05162d7f"
+    },
+    {
+      "file": "source/traveler-social.webp",
+      "width": 1402,
+      "height": 1122,
+      "components": 20,
+      "sha256": "346ae248e242acc78f6a27dbf23ee4d02df46a1be618a88fbc4850551247d027"
+    },
+    {
+      "file": "source/explorer-movement.webp",
+      "width": 1402,
+      "height": 1122,
+      "components": 20,
+      "sha256": "fcaa0d066300b614d973e20e72d9fa0027a42be29c08acdffcfbb6228990adf6"
+    },
+    {
+      "file": "source/explorer-social.webp",
+      "width": 1402,
+      "height": 1122,
+      "components": 20,
+      "sha256": "fc5c35ee6d037671a04de6feecfa93d2e6a20a3ac2a4184f0f17aab49ad389b5"
+    }
+  ],
+  "frames": [
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 0,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 60,
+        "height": 131,
+        "x": 42,
+        "y": 17
+      },
+      "ground": 148,
+      "sha256": "01e31adf07d093b4fee8c48ccde3841ce453cdfdc3886f7c45bee9dc486d5cf5"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 0,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 60,
+        "height": 131,
+        "x": 39,
+        "y": 17
+      },
+      "ground": 148,
+      "sha256": "945adacc4fab6d09000dd49fd3c28030f4125d305ff4c0bf61ba910a2d948a31"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 0,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 57,
+        "height": 131,
+        "x": 43,
+        "y": 17
+      },
+      "ground": 148,
+      "sha256": "eb98a2aa5f39bd134d6a5288904a0b7fa51c38364e9b627754f51d98bc607fe4"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 0,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 61,
+        "height": 131,
+        "x": 39,
+        "y": 17
+      },
+      "ground": 148,
+      "sha256": "f4ae39636e64db9e1310d41b1952dcadb36f5c0c2dadb6b6ffdd4e602f78e78a"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 0,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 60,
+        "height": 130,
+        "x": 44,
+        "y": 18
+      },
+      "ground": 148,
+      "sha256": "3de9911c56938208517ee7e1a8cf411ed1a282aed3775e9eedfe731e28f1df16"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 1,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 36,
+        "height": 130,
+        "x": 54,
+        "y": 18
+      },
+      "ground": 148,
+      "sha256": "1a7b6f8dc6d1a6a31565a5732b9224488d34d045949b6f37453a0c9ac53cb351"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 1,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 73,
+        "height": 128,
+        "x": 36,
+        "y": 21
+      },
+      "ground": 149,
+      "sha256": "72fd2c56fbb49ce196d7fc37f61e2f2437286fdd7e60be8f6cd0b7b93980244f"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 1,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 41,
+        "height": 128,
+        "x": 46,
+        "y": 21
+      },
+      "ground": 149,
+      "sha256": "8d697e6ed3fe44f6f78f1e7b32419e4cee177a2e7585b4f1873626a4dc5271af"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 1,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 71,
+        "height": 128,
+        "x": 42,
+        "y": 21
+      },
+      "ground": 149,
+      "sha256": "cf635ed87355f634554e895778afa57eba550468f134e63480cd09a0f697edcf"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 1,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 39,
+        "height": 130,
+        "x": 48,
+        "y": 19
+      },
+      "ground": 149,
+      "sha256": "2fea89e59ddac606e607208d5af0bed1314673fe994a677ce9e9bc2ed8ee2b84"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 2,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 37,
+        "height": 131,
+        "x": 54,
+        "y": 18
+      },
+      "ground": 149,
+      "sha256": "4482506b1b154b158b3ec614229905285914f343129cc2c26368efe8e4cc90b1"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 2,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 75,
+        "height": 130,
+        "x": 36,
+        "y": 18
+      },
+      "ground": 148,
+      "sha256": "af6eff1edb7add7ec40598578267d243b947411ad4539b45526071149d74b98d"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 2,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 41,
+        "height": 129,
+        "x": 57,
+        "y": 19
+      },
+      "ground": 148,
+      "sha256": "cc27f8913ea480effb2d5b08e5338d3ad10c685d1ba2fd7ddae1e28edc574763"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 2,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 77,
+        "height": 127,
+        "x": 32,
+        "y": 21
+      },
+      "ground": 148,
+      "sha256": "67ac2d19a55089711f4ee229fc82c55188ff7043e689f9900becae8f0c65466a"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 2,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 41,
+        "height": 129,
+        "x": 57,
+        "y": 20
+      },
+      "ground": 149,
+      "sha256": "456d12da011fbddf292b7085a1beffa3c2a9713aaee72bd2e9df61b8abb45ee0"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 3,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 58,
+        "height": 129,
+        "x": 43,
+        "y": 19
+      },
+      "ground": 148,
+      "sha256": "5070f3e274ffbd7d0ce9149714a1c77ff7194b8552ce0d30b9a6f117ff757ee0"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 3,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 58,
+        "height": 129,
+        "x": 38,
+        "y": 19
+      },
+      "ground": 148,
+      "sha256": "10a999ff98bde867b81ba69d0b3f4b90d3f584b7709050eac6e43980e6c4f4cd"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 3,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 56,
+        "height": 129,
+        "x": 41,
+        "y": 19
+      },
+      "ground": 148,
+      "sha256": "99de466aaa0783223f32782f63628eec5aaf0a91f3173dd3a49a595b2367a928"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 3,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 58,
+        "height": 129,
+        "x": 43,
+        "y": 20
+      },
+      "ground": 149,
+      "sha256": "43dde6bc1ce0d7ff0faf8b720b0edf67fb27782722212fcd297f6f4a66d88eeb"
+    },
+    {
+      "actor": "traveler",
+      "group": "movement",
+      "row": 3,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 55,
+        "height": 129,
+        "x": 47,
+        "y": 19
+      },
+      "ground": 148,
+      "sha256": "9df9b9479f72bf12a50104ac310d6ec7285ca57b64d1517155adf8c7013520a3"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 0,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 66,
+        "height": 130,
+        "x": 37,
+        "y": 19
+      },
+      "ground": 149,
+      "sha256": "6b600aaabe1eb6f0611ae84d05c8a58aa0afb233fce9c4dedec1a9b4435a25ce"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 0,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 79,
+        "height": 130,
+        "x": 24,
+        "y": 19
+      },
+      "ground": 149,
+      "sha256": "8732dbf90f61e9d3938e83eb8d1a6adb42bf9dd34d2fa3c0e071e65a6feb9604"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 0,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 58,
+        "height": 112,
+        "x": 41,
+        "y": 37
+      },
+      "ground": 149,
+      "sha256": "b888e73680d90f5d4e1b0418ed873b4ee1f753849a8ace50aa61df0cbc6c5d68"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 0,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 72,
+        "height": 131,
+        "x": 34,
+        "y": 18
+      },
+      "ground": 149,
+      "sha256": "6763cf255210f797f249608057bfabcb0bd9bc95f2b51634fbce73b2e0d67530"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 0,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 78,
+        "height": 126,
+        "x": 37,
+        "y": 23
+      },
+      "ground": 149,
+      "sha256": "815f1d1f3fe64ad763cb19a522b5ee6ec9357ba458964ae365d3fc9dba1f96a6"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 1,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 56,
+        "height": 131,
+        "x": 37,
+        "y": 18
+      },
+      "ground": 149,
+      "sha256": "67d2ec256b05b50ad46156ecf5735ac368cedec5d22107d24c2f2a4fcaf64273"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 1,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 76,
+        "height": 131,
+        "x": 17,
+        "y": 18
+      },
+      "ground": 149,
+      "sha256": "db024f53e2e681069e92b899d1c3d0b2dd7385f75969f33cc1190bb6e2fa0332"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 1,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 63,
+        "height": 113,
+        "x": 47,
+        "y": 35
+      },
+      "ground": 148,
+      "sha256": "afe65b42c63a1b172d3bc505446e3b77483271aefd88688662f97fe1d31e6cef"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 1,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 61,
+        "height": 132,
+        "x": 36,
+        "y": 17
+      },
+      "ground": 149,
+      "sha256": "4206dca7f19ccfa965704c1e9a367b5f18bb4cb64696b28e02c68127802b56ef"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 1,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 93,
+        "height": 122,
+        "x": 20,
+        "y": 26
+      },
+      "ground": 148,
+      "sha256": "d511b7f4d1509dcadd940bf9ed7d2f2b9f108a0d9a24b04d3ae4858c55c0c6b3"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 2,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 54,
+        "height": 132,
+        "x": 51,
+        "y": 16
+      },
+      "ground": 148,
+      "sha256": "7b9fed0639967397b7d9f64dce90db29068e1768b63598a5ab4edaedcafcb389"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 2,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 72,
+        "height": 132,
+        "x": 50,
+        "y": 17
+      },
+      "ground": 149,
+      "sha256": "5f461a0e3d743e241a4890d02c1ff3c4f79702b5e7655b0520d60852933a945d"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 2,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 60,
+        "height": 113,
+        "x": 38,
+        "y": 35
+      },
+      "ground": 148,
+      "sha256": "9ea09600ba1774a2a9aff7f0fbda1e96859446d2d3ab3820733164d20cb54d0e"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 2,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 65,
+        "height": 134,
+        "x": 39,
+        "y": 14
+      },
+      "ground": 148,
+      "sha256": "de4a92877eb6f87ae33df7a18c7beea14454d3b86dae7429266c61f0d8c33a12"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 2,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 85,
+        "height": 131,
+        "x": 47,
+        "y": 18
+      },
+      "ground": 149,
+      "sha256": "73ef415e4188cf0633f86fe4e84c62a7f62850b677fe97ba2fb6bf2b1b10666c"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 3,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 61,
+        "height": 127,
+        "x": 41,
+        "y": 22
+      },
+      "ground": 149,
+      "sha256": "ca5c7d01a449935f5af630527e2d1ecd456cba6ffcd9e960bf70db88001fd46c"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 3,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 84,
+        "height": 128,
+        "x": 39,
+        "y": 21
+      },
+      "ground": 149,
+      "sha256": "7a16414c9c153e06cfb13fa53e5b42773d008d00ab3017cb24a71de6a4b7b791"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 3,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 58,
+        "height": 106,
+        "x": 44,
+        "y": 42
+      },
+      "ground": 148,
+      "sha256": "9e8119c2200f75a9cb52c74ccb8baa4111a2239e589386ed4224e96207d69daf"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 3,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 74,
+        "height": 130,
+        "x": 35,
+        "y": 18
+      },
+      "ground": 148,
+      "sha256": "579b1c1c02241f2267ab2b41106d489f24981ac3581dfc950bebbfa19b815988"
+    },
+    {
+      "actor": "traveler",
+      "group": "social",
+      "row": 3,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 91,
+        "height": 125,
+        "x": 34,
+        "y": 24
+      },
+      "ground": 149,
+      "sha256": "d571158c8600cf8def2718decb8d8fe531b03b17403466bfc7052fbbdb6dd34f"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 0,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 58,
+        "height": 126,
+        "x": 43,
+        "y": 23
+      },
+      "ground": 149,
+      "sha256": "c5b72f536d4367867071061f93a4a3bff2a19ac1ed91943b30e99d9706c8534a"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 0,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 59,
+        "height": 128,
+        "x": 40,
+        "y": 20
+      },
+      "ground": 148,
+      "sha256": "dd17855df2cc2f6a8147cc8dbc9db460d7a08b408911393f23cf438353f2187d"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 0,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 54,
+        "height": 127,
+        "x": 43,
+        "y": 22
+      },
+      "ground": 149,
+      "sha256": "f0f6d64c6c4874f17b73cc8a9507418ee723e63ee6134b1b17df77c597a33cb2"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 0,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 55,
+        "height": 126,
+        "x": 42,
+        "y": 22
+      },
+      "ground": 148,
+      "sha256": "96c22d52dc1fc244582f1122cab6dae954998cbf08f7a239f0915fd1b6f218f5"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 0,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 53,
+        "height": 126,
+        "x": 44,
+        "y": 22
+      },
+      "ground": 148,
+      "sha256": "74c74e5b1f082cbf35fb89f8ef32f0e10c0ca2c37fd966dfa0d6aafb2954d057"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 1,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 50,
+        "height": 119,
+        "x": 53,
+        "y": 29
+      },
+      "ground": 148,
+      "sha256": "da7f13fc3f419e5770c4e9defcd52de7b729dcd017cec0b63c943ac8ca2ecfdb"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 1,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 68,
+        "height": 118,
+        "x": 45,
+        "y": 31
+      },
+      "ground": 149,
+      "sha256": "3855b9969031cd05a6c847b7f1eb4580977c1d5f9ef25faf1804ef83f0d96fe2"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 1,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 52,
+        "height": 120,
+        "x": 53,
+        "y": 29
+      },
+      "ground": 149,
+      "sha256": "f1d63cb159cf27e5baa645b8b595faf987be7c02bc8fe4959f9fb7e7c0a359a0"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 1,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 65,
+        "height": 118,
+        "x": 44,
+        "y": 30
+      },
+      "ground": 148,
+      "sha256": "43db3815149954c2bae81aff5f19327c5b2a0f7901e76b2061b2a8a67d803ac8"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 1,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 49,
+        "height": 118,
+        "x": 50,
+        "y": 30
+      },
+      "ground": 148,
+      "sha256": "0aab1326e571950f2e2996f1f12a03c8e859f50fa23c6947dfd8ec99a0b58323"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 2,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 48,
+        "height": 121,
+        "x": 41,
+        "y": 27
+      },
+      "ground": 148,
+      "sha256": "d39f5c96933b015ed6a835bc02bb0e849ef5346db45f90206714209cc971db04"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 2,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 75,
+        "height": 119,
+        "x": 42,
+        "y": 30
+      },
+      "ground": 149,
+      "sha256": "b8b6699fe11139b587033ce66ad35a08f0c4206268441b5a22f5fd6f5c4150d2"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 2,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 51,
+        "height": 120,
+        "x": 44,
+        "y": 29
+      },
+      "ground": 149,
+      "sha256": "10c23a24e7c9afa414f7e0be067b5941e290d9d590648c828c4e24a3e6d29257"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 2,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 74,
+        "height": 119,
+        "x": 40,
+        "y": 29
+      },
+      "ground": 148,
+      "sha256": "d6bf95f1dd40a1a650740cf0237ad02de1f1b179a16faba34710f93dfea9ffdf"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 2,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 51,
+        "height": 119,
+        "x": 41,
+        "y": 29
+      },
+      "ground": 148,
+      "sha256": "da412725f4002eebc9f1f204bc85e20395db98ff664a6098aa5dcad099432598"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 3,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 57,
+        "height": 126,
+        "x": 44,
+        "y": 22
+      },
+      "ground": 148,
+      "sha256": "5f06ea07adef9b617c5b48f2897326cd211152a405020e496ad1fb4f97a80bbc"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 3,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 57,
+        "height": 129,
+        "x": 36,
+        "y": 20
+      },
+      "ground": 149,
+      "sha256": "0b24906513a435783a89491aa600a2bbdd2533f49707cadb23fa1955d4adf89e"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 3,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 55,
+        "height": 128,
+        "x": 41,
+        "y": 20
+      },
+      "ground": 148,
+      "sha256": "381e732e48dc76a4424679337dd413652cb992cecbc165d354c814631409893a"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 3,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 55,
+        "height": 129,
+        "x": 36,
+        "y": 20
+      },
+      "ground": 149,
+      "sha256": "d5c03af6cc7727a2615e7c264d8eb482c76f9a67e0e7650713fc46da82adc2b2"
+    },
+    {
+      "actor": "explorer",
+      "group": "movement",
+      "row": 3,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 55,
+        "height": 126,
+        "x": 42,
+        "y": 22
+      },
+      "ground": 148,
+      "sha256": "1b10b0675334279e7e94a4456aea894e81807b147ac622c74ccaaabf1539f54e"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 0,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 68,
+        "height": 134,
+        "x": 42,
+        "y": 15
+      },
+      "ground": 149,
+      "sha256": "0227cb8cca1a66a779b7bbbe06497951f8dc042c9ce7382ca57854cb411365a8"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 0,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 87,
+        "height": 132,
+        "x": 28,
+        "y": 17
+      },
+      "ground": 149,
+      "sha256": "980685f7f8ac7bf7b416003fa4483a37655f167e3f5a1c457e83935431af47d3"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 0,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 54,
+        "height": 116,
+        "x": 47,
+        "y": 33
+      },
+      "ground": 149,
+      "sha256": "94b01f172a376a5f5d46aa668d805f93cf9037272db936132694933bfa547497"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 0,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 83,
+        "height": 133,
+        "x": 29,
+        "y": 16
+      },
+      "ground": 149,
+      "sha256": "03befbd035b0a06bdd28e6d66d59bbceff12bc0dc444199fd6f5b25d106ed90a"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 0,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 72,
+        "height": 130,
+        "x": 38,
+        "y": 18
+      },
+      "ground": 148,
+      "sha256": "494d49e5e0fda936f44eab213b25b2c9ea5f94e010d6787f0f1b654532f6b086"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 1,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 62,
+        "height": 132,
+        "x": 40,
+        "y": 16
+      },
+      "ground": 148,
+      "sha256": "54efc434ced674272c1dd59a78ba70e4b44ad07095e6870a7f2d851a95a3f534"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 1,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 78,
+        "height": 131,
+        "x": 31,
+        "y": 17
+      },
+      "ground": 148,
+      "sha256": "edb01578d6c2eeeb595c43ade46fa6661cec541870c8607955fde094fe5ce41b"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 1,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 75,
+        "height": 114,
+        "x": 52,
+        "y": 34
+      },
+      "ground": 148,
+      "sha256": "c4d2dbb2062024e5a36cc27e72a33c536967fc7b66433c7948f15f7cbce4f0c8"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 1,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 68,
+        "height": 132,
+        "x": 37,
+        "y": 16
+      },
+      "ground": 148,
+      "sha256": "817cd1c021629028941bb55a4d12ef322f6e1f4ae277d5f4505bbc401c7c0b00"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 1,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 104,
+        "height": 125,
+        "x": 6,
+        "y": 24
+      },
+      "ground": 149,
+      "sha256": "953e58d79e431af53062e5266eb3969752f2b59da9cee3e08cbe8a16d5126e7b"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 2,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 68,
+        "height": 131,
+        "x": 39,
+        "y": 18
+      },
+      "ground": 149,
+      "sha256": "2e9d7307496b31a4cd4014587ed026a6ff0cc81feb7e33b072626b80e847d668"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 2,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 82,
+        "height": 132,
+        "x": 37,
+        "y": 17
+      },
+      "ground": 149,
+      "sha256": "7fdd0b69cb033c6bf2d2d6202c59da38a71289c1c982d55aa451f1d57669401c"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 2,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 77,
+        "height": 115,
+        "x": 15,
+        "y": 33
+      },
+      "ground": 148,
+      "sha256": "c260a193eb487ec5671c9a76cadfdd42462dab26948e11de981515962ca2bf91"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 2,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 69,
+        "height": 132,
+        "x": 34,
+        "y": 16
+      },
+      "ground": 148,
+      "sha256": "840aaf6d45f41bc95b48a313b6a5cf0a5fcb06e77b1c8e734fb36eb49246425e"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 2,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 102,
+        "height": 125,
+        "x": 39,
+        "y": 24
+      },
+      "ground": 149,
+      "sha256": "6e374661395b9d2b28cd8d4f846b4a2b0e49572a8e778e78beabc46e5cad737e"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 3,
+      "column": 0,
+      "opaqueBounds": {
+        "width": 67,
+        "height": 132,
+        "x": 37,
+        "y": 16
+      },
+      "ground": 148,
+      "sha256": "6156e3cb722be9724369e40c5f3855a7fed549909392b4a11b36194cc3940776"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 3,
+      "column": 1,
+      "opaqueBounds": {
+        "width": 87,
+        "height": 131,
+        "x": 28,
+        "y": 17
+      },
+      "ground": 148,
+      "sha256": "e9c39e411c43191a392cf55d35f67c7360e319b50aa166279a4d5def9978303e"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 3,
+      "column": 2,
+      "opaqueBounds": {
+        "width": 56,
+        "height": 114,
+        "x": 45,
+        "y": 35
+      },
+      "ground": 149,
+      "sha256": "797151d51e7b13906a62ed8b10703b9ffff90928033146fef80239190519b798"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 3,
+      "column": 3,
+      "opaqueBounds": {
+        "width": 77,
+        "height": 134,
+        "x": 34,
+        "y": 14
+      },
+      "ground": 148,
+      "sha256": "03e8c23870edffb185019c3ddd62721729f031b7aca1e0a4d7ca8f2c6b68fdca"
+    },
+    {
+      "actor": "explorer",
+      "group": "social",
+      "row": 3,
+      "column": 4,
+      "opaqueBounds": {
+        "width": 99,
+        "height": 126,
+        "x": 35,
+        "y": 23
+      },
+      "ground": 149,
+      "sha256": "f21a398c8e8b42a5e8de1e78369114bf5502b34eac1ac3b9d38a4eb160661577"
+    }
+  ],
+  "warnings": [
+    "Two baked-costume starters; no independently interchangeable skin, clothes, hair or rig layers in this pilot.",
+    "Idle, sit, celebration and interact are single-pose holds; wave has two authored poses; walking four authored poses. Run, breath and enter/exit transitions not drawn.",
+    "Side walk poses can be similar on alternating strides, front/rear gait may repeat leg lead. Motion review in the actual renderer required.",
+    "Source images are visually inspected, alpha-preserving high-quality WebP review masters; original PNG generations are retained separately outside the repository.",
+    "Foot and head anchors are geometric visual hints; do not infer collision or interaction from them."
+  ],
+  "summary": {
+    "actors": 2,
+    "sourceSheets": 4,
+    "runtimeAtlases": 4,
+    "frames": 80,
+    "allGeometriesValid": true,
+    "allFootPivotsWithinTwoPixels": true,
+    "uniqueFrameHashes": 80
+  }
+}
