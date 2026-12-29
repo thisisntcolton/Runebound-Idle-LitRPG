@@ -469,6 +469,16 @@ body.rb-theme.era-wastes #system-log {border-top-color:#a17a42}
 .rb-fighter:not(.drawn) .rb-body {left:-55px;width:110px;font-size:66px;min-height:90px}.rb-fighter:not(.drawn) .rb-body .rb-art {width:112px;height:112px}.rb-hero:not(.drawn) .hero-svg {width:86px;height:86px}
 .rb-fighter .rb-shade {left:-44px;width:88px;height:17px}.rb-weapon {left:22px;width:40px;height:40px;font-size:28px;line-height:40px}.rb-weapon .rb-art {width:40px!important;height:40px!important}
 .rb-companion {left:4px;bottom:14px;width:46px;height:46px}.rb-companion .pet-svg {width:46px;height:46px}.rb-fx {left:74%}.rb-fx.on-hero {left:27%}.rb-fx-text {bottom:calc(118px + var(--y));font-size:19px}.rb-fx-text.crit {bottom:calc(142px + var(--y));font-size:23px}.rb-fx-loot {font-size:12px}}
+.rb-fx-pulse {width:230px;height:230px;margin-left:-115px;bottom:-10px;background:url(/assets/runebound/runtime/realms/regional-fx.webp) 0 100%/400% 400%;animation:rbFxFrames var(--life) steps(4) forwards}
+.rb-fx-spit {width:34px;height:34px;bottom:104px;border-radius:50%;background:radial-gradient(#fff3c0,#ff8a35 45%,transparent 72%);animation:rbFxSpit var(--life) linear forwards}
+.rb-fx-burst.on-hero.fire {width:170px;height:170px;margin-left:-85px}
+@keyframes rbFxFrames {to {background-position-x:133.333%}}
+@keyframes rbFxSpit {0% {left:68%}100% {left:30%}}
+/* The Understudy: your own look, seen through. */
+.rb-understudy {display:inline-block;position:relative;filter:saturate(.25) brightness(1.15) sepia(.35) hue-rotate(170deg) drop-shadow(0 0 9px #7fd6ff);opacity:.82;transform:scaleX(-1);animation:rbSpectral 2.6s ease-in-out infinite}
+.rb-monster-illustration .rb-understudy svg,.combatant-icon .rb-understudy svg {width:100px;height:100px}
+@keyframes rbSpectral {50% {opacity:.6;filter:saturate(.1) brightness(1.4) sepia(.35) hue-rotate(170deg) drop-shadow(0 0 16px #7fd6ff)}}
+@media(prefers-reduced-motion:reduce){.rb-understudy {animation:none}}
 /* RB-PR-010 — districts, civic projects, Town Hall and Warehouse. */
 .rb-theme .rb-district-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .rb-theme .rb-district-tabs .btn {display:grid;gap:3px;white-space:normal;text-align:left;padding:9px 11px}

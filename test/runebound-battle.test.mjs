@@ -15,6 +15,7 @@ const { DUNGEONS } = await import('../src/data/dungeons.js');
 const { ZONES } = await import('../src/data/monsters.js');
 const { BattleModel, LINGER_MS, MAX_EFFECTS, cosmeticRandom, sheetFrame, standIn } = await import('../src/ui/battle-model.js');
 const { battleActors, battleHeroes, checkBattleArt } = await import('../src/data/battle-art.js');
+const { COLOSSUS } = await import('../src/data/worldboss.js');
 
 core.registerClassBonus(classes.classBonus);
 core.registerPetBonus(pets.petBonus);
@@ -190,7 +191,10 @@ test('the manifest refuses art that could not be drawn, and what is registered c
   assert.ok(broken({ pivot: [64, 200] })); assert.ok(broken({ size: [256, 640] })); assert.ok(broken({ faces: 'north' }));
   assert.ok(broken({ clips: { ...sample.clips, hurt: undefined } }));
   assert.ok(broken({ clips: { ...sample.clips, attack: { row: 1, durations: [90, 90] } } }));
-  const enemies = new Set(ZONES.flatMap(z => z.monsters.map(m => m.id)));
+  const enemies = new Set([...ZONES.flatMap(z => z.monsters.map(m => m.id)), COLOSSUS.id]);
+  assert.ok(!battleActors.aurelion, 'Aurelion keeps the look it has until the new one is approved');
+  assert.deepEqual(battleHeroes, {}, 'the player is always drawn as the player made them');
+  for (const m of ZONES.find(z => z.id === 'emberforge').monsters) assert.ok(battleActors[m.id], m.id);
   for (const [id, art] of Object.entries(battleActors)) { assert.ok(enemies.has(id), id); assert.deepEqual(checkBattleArt(id, art), []); }
   for (const [id, art] of Object.entries(battleHeroes)) { assert.ok(id === 'default' || CLASSES[id], id); assert.deepEqual(checkBattleArt(id, art), []); }
 });
@@ -203,4 +207,41 @@ test('stand-in poses start and end where standing does', () => {
   }
   const windup = standIn({ clip: 'windup', progress: 1, age: 0 }), strike = standIn({ clip: 'strike', progress: 0, age: 0 });
   assert.ok(Math.abs(windup.forward - strike.forward) < .01);
+});
+
+const forge = extra => ({ ...fight(), opening: false, foeInterval: 3000, ...extra });
+test('a creature of Emberforge is shown doing what the engine says it is doing', () => {
+  const warden = battleActors.pr_emberforge_crucible_warden, shell = battleActors.pr_emberforge_basalt_shell;
+  const m = new BattleModel(), cell = art => { const f = sheetFrame(art, m.view('foe')); return f.row * 5 + f.column; };
+  m.sync(forge({ stance: 'tell', foeTimer: 2900 }));
+  assert.equal(m.view('foe').clip, 'telegraph'); assert.ok([15, 16, 17].includes(cell(warden)));
+  m.note('combat-hit', { source: 'enemy', damage: 90, special: 'pulse' });
+  assert.equal(m.view('foe').clip, 'special'); assert.equal(cell(warden), 18, 'the pulse lands on its contact frame');
+  assert.ok(m.effects.some(e => e.kind === 'pulse'));
+  m.sync(forge({ stance: 'open' })); m.step(900);
+  assert.equal(m.view('foe').clip, 'open'); assert.equal(cell(warden), 22, 'and it slumps for as long as it is cooling');
+  m.step(4000); assert.equal(cell(warden), 22);
+  m.sync(forge({ stance: 'shut' })); m.step(700);
+  m.note('combat-hit', { source: 'player', damage: 12 });
+  assert.equal(m.view('foe').clip, 'shut', 'a shut shell does not flinch'); assert.equal(cell(shell), 16);
+  assert.ok(m.effects.some(e => e.kind === 'ward' && e.target === 'foe'));
+  m.sync(forge({ stance: null })); assert.equal(m.view('foe').clip, 'idle');
+  // Sheets with only the four ordinary clips stand in for all of it.
+  for (const clip of ['telegraph', 'special', 'shut', 'open', 'enter']) for (const progress of [0, .5, 1]) assert.ok(sheetFrame(battleActors.slime, { clip, progress, age: 0 }).column >= 0, clip);
+  for (const clip of ['telegraph', 'special', 'shut', 'open']) assert.ok(Object.values(standIn({ clip, progress: .5, age: 0 })).every(Number.isFinite), clip);
+});
+
+test('the portrait comes from who it is and where it is met', async () => {
+  const { namedPortrait, monsterIcon, NAMED } = await import('../src/ui/realm-art.js');
+  const { deepMonster, DEEP } = await import('../src/data/deep.js');
+  for (const d of DUNGEONS) assert.ok(namedPortrait(d.boss), d.boss.name);
+  for (let i = 0; i < 8; i++) assert.ok(namedPortrait(deepMonster(1, i)), 'denizen ' + i);
+  for (let i = 1; i <= 4; i++) assert.ok(namedPortrait(deepMonster(DEEP.WARDEN_EVERY * i)), 'warden ' + i);
+  assert.equal(namedPortrait({ id: 'slime', name: 'The Rat King', boss: true }), null, 'a name alone is not enough');
+  assert.equal(Object.keys(NAMED.unstable).length, 6);
+  hero(); core.state.look = { ...core.state.look, hair: 3, cloth: 2 };
+  const it = deepMonster(DEEP.WARDEN_EVERY * 5); assert.equal(it.name, 'The Understudy');
+  const { heroBust } = await import('../src/ui/heroart.js');
+  assert.ok(monsterIcon(it).includes(heroBust(core.state.look, 116)), 'it wears the face the player made');
+  const before = monsterIcon(it); core.state.look = { ...core.state.look, hair: 5, skin: 4 }; assert.notEqual(monsterIcon(it), before);
 });

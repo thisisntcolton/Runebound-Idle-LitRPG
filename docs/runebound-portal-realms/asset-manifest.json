@@ -199,6 +199,71 @@
    "sha256": "3b38da0b19473f5c7f63ea7905931661e52f9cba8814e8afde02bce0f2f0ac7b"
   },
   {
+   "file": "runtime/battle/cinder-mite.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 719750,
+   "sha256": "432e1632f29408ef4647826cf81642b7c8864d93d3aac3487cba9a25d81c2f56"
+  },
+  {
+   "file": "runtime/bestiary/pr_cinder-mite.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/cinder-mite.png",
+   "bytes": 14435,
+   "sha256": "aca41fa442c356a520d0e7e403f6a210175879bdb559c1b7127652ef00f0bc11"
+  },
+  {
+   "file": "runtime/battle/basalt-shell.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 787286,
+   "sha256": "92aebde456ff92073e1552bae7cb764e06f9671b69f8d03e480ce3e80bc48712"
+  },
+  {
+   "file": "runtime/bestiary/pr_basalt-shell.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/basalt-shell.png",
+   "bytes": 14950,
+   "sha256": "6f4c734b97e18ff264688219d654ed03e6c0d3e55d5d0024838636f725d08543"
+  },
+  {
+   "file": "runtime/battle/forge-wraith.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 630582,
+   "sha256": "482a37c57e540fc250fbfe0bc8460e2b42120c00c3525fd01a608723f4370525"
+  },
+  {
+   "file": "runtime/bestiary/pr_forge-wraith.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/forge-wraith.png",
+   "bytes": 17242,
+   "sha256": "2981dd5d7cd716e3fd348e23a08210b9aeb340a7bf8cc49da2e083e369763fa2"
+  },
+  {
+   "file": "runtime/battle/brass-jackal.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 572070,
+   "sha256": "2d88039c07319068b26a0a28669a2958ba2fe2ac69714b4bbe013c47c54166de"
+  },
+  {
+   "file": "runtime/bestiary/pr_brass-jackal.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/brass-jackal.png",
+   "bytes": 14903,
+   "sha256": "b4247e0b81f11ee09a9d588bbdb32e11520e7fb66c277467d4e9514428a80e7a"
+  },
+  {
+   "file": "runtime/battle/crucible-warden.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 1661408,
+   "sha256": "a42c26614d1709e5cc97325b2d125922aac290d059384dff37b25828b6564810"
+  },
+  {
+   "file": "runtime/bestiary/pr_crucible-warden.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/crucible-warden.png",
+   "bytes": 18744,
+   "sha256": "01830a418ca4756f5a9db8e1ac57ffb074db685d807eb27ef9001983f22838b2"
+  },
+  {
    "file": "runtime/rewards/pr_a006.png",
    "pack": "PR-ART-002-emberforge",
    "bytes": 22100,
@@ -389,6 +454,366 @@
    "pack": "PR-ART-002-emberforge",
    "bytes": 23248,
    "sha256": "c6fdedfcd41c1249ff423e706c1c714729d37c6e3ba7b3f82b21bf6c4fd3738d"
+  },
+  {
+   "file": "runtime/battle/slime.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 119181,
+   "sha256": "711ca99a7c943420599e295b15c7f1c8a74a6554a6059e4b412b8db45d922258"
+  },
+  {
+   "file": "runtime/battle/boar.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 308092,
+   "sha256": "4210aecba4330fcab7ff4584f52c48906c5096b54704dadf361a239dd437753e"
+  },
+  {
+   "file": "runtime/battle/wolf.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 294784,
+   "sha256": "d62153638afa594930a4def39704e3f72c76bc71c6000dd336e2bf881a6ecd36"
+  },
+  {
+   "file": "runtime/battle/meadow.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 408890,
+   "sha256": "c714c8290e62def7a07c662ae7c5006364c670d04cbc11b70ed2c97808fc8ad1"
+  },
+  {
+   "file": "runtime/battle/forest.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 540066,
+   "sha256": "eb37d906866b3c63354864a8da624578cf3227a9d9ff4990455968aaba531d9b"
+  },
+  {
+   "file": "runtime/battle/bat.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 157239,
+   "sha256": "edd9751b9831f6b063af942fcf34126c2d53edd629df006010144e32533dfb08"
+  },
+  {
+   "file": "runtime/battle/caves.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 524689,
+   "sha256": "a1f9a9f842a6ad7c45b7c32f484be16c2af3eea9cc1c86f4fcced856f95c31a5"
+  },
+  {
+   "file": "runtime/battle/deep.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 564767,
+   "sha256": "a805b4eea9fa9b431146aec3910c592f428c1f1bbd0ec73a9a07b9d82a43ef0f"
+  },
+  {
+   "file": "runtime/battle/dragonspire.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 444337,
+   "sha256": "c875374242605df7c374444fa49dd3b043644fe552299c6a9fa9df8347795f40"
+  },
+  {
+   "file": "runtime/battle/drake.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 808897,
+   "sha256": "2e5cf20782839190a1ec504c0cb264f35b1b36bd2f00b4696f66d3ded9378b56"
+  },
+  {
+   "file": "runtime/battle/ent.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 1095332,
+   "sha256": "f3245c3a01cef2e46390710eb831128e749a19930cdcbfe331271d001d423619"
+  },
+  {
+   "file": "runtime/battle/goblin.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 325931,
+   "sha256": "ee676c07d109ac939714af95e5d338f8e41eb647f5e5951453bb7b88bd2f42c8"
+  },
+  {
+   "file": "runtime/battle/golem.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 1034869,
+   "sha256": "c59f22ca577422ecd51dc8234892b9735174dfb3ee245233169abdac088109fb"
+  },
+  {
+   "file": "runtime/battle/knight.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 527287,
+   "sha256": "348afa6fa2d99a44374448767e49d69f97a444a34e0b4ca6fdf76e6aa0d608aa"
+  },
+  {
+   "file": "runtime/battle/orc.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 650600,
+   "sha256": "01120e325cbf4540e78e12261ee946ee4e8382bb34f9d50a14215240d27dbe74"
+  },
+  {
+   "file": "runtime/battle/peaks.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 436361,
+   "sha256": "8d127f9c87c24468adfa55286c482eb77635f31cf5d29f9fe3aa87805548c193"
+  },
+  {
+   "file": "runtime/battle/rat.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 119395,
+   "sha256": "8352760a4d56f0f7fc37e4400988e7a233153719d961a274ce3444fa75258abb"
+  },
+  {
+   "file": "runtime/battle/repo_auditor.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 1072619,
+   "sha256": "409ef295843cf8b2f47d647228034a553562482c55e85437d9f85a433e81632b"
+  },
+  {
+   "file": "runtime/battle/repo_bailiff.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 326531,
+   "sha256": "944b05f75db07dc1a5b53cc5e304252aacdf7ce5009ea4bf083b3d80a6977227"
+  },
+  {
+   "file": "runtime/battle/repo_camp.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 522097,
+   "sha256": "425866c254bee481578708191ee0ab393dc1979477ea62bd1e072d9cdf594757"
+  },
+  {
+   "file": "runtime/battle/repo_clerk.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 321087,
+   "sha256": "b631de77d3ec16be1adfe0a392a7c23a0850cf40b3754bf2eec2bc42b1205f30"
+  },
+  {
+   "file": "runtime/battle/skeleton.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 386020,
+   "sha256": "9c13d2199f53ce520051926eee24aa1b77e4e1654dba54d9089ea7167a17c67e"
+  },
+  {
+   "file": "runtime/battle/spider.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 395186,
+   "sha256": "26f47565f12de37eac759a34ada09113f8db3d082dbb00423b119b3008e43b10"
+  },
+  {
+   "file": "runtime/battle/street.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 505995,
+   "sha256": "c9c9fd6a5716904b5c46ae10112905d4d58786773f6b6eaca3d85ead85a8f5be"
+  },
+  {
+   "file": "runtime/battle/the_vigil.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 2553206,
+   "sha256": "466274e3d1ba58f8da1e6055fb99d8f7f3556713c0d17599812d5ea234d8207a"
+  },
+  {
+   "file": "runtime/battle/vigil.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 518077,
+   "sha256": "1cebfb9976e3c583d3d24219d9e891ad9d7fa9d5c7df101022c3a31e2dc37363"
+  },
+  {
+   "file": "runtime/battle/wyvern.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 855360,
+   "sha256": "47e1fbe1241c9f2102dfa0bfe6b60eb5536e3e7617187068b10b051ef0b3426d"
+  },
+  {
+   "file": "runtime/bestiary/bat.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 76054,
+   "sha256": "fbcc4da1af2a3a22bd4442fafbac75044d3544c2d7d0efb7ac57f78a2c50cec4"
+  },
+  {
+   "file": "runtime/bestiary/drake.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 83124,
+   "sha256": "5b5a6db9495900c20cad1c1182aa109cd7afe5fca6c2165200e0917056c1270a"
+  },
+  {
+   "file": "runtime/bestiary/golem.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 94903,
+   "sha256": "724bcea6a62863e809c8c96329a756a3023bf8f0dc82807c69516fd104c09fb6"
+  },
+  {
+   "file": "runtime/bestiary/knight.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 73943,
+   "sha256": "83f4c749d6c63432f1bc51228d202fa3263856079b1c98f918776e51dffe7a73"
+  },
+  {
+   "file": "runtime/bestiary/orc.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 97768,
+   "sha256": "06fb918431c4bbb08fe3d6b2d23060b4b6dbea4357604e1e9eaf587377426e30"
+  },
+  {
+   "file": "runtime/bestiary/rat.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 79082,
+   "sha256": "335dd8f25767a89fa44e57ef62d7f57f044ce142995ba3d8bad4bb5fcdc9c2bd"
+  },
+  {
+   "file": "runtime/bestiary/repo_auditor.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 90305,
+   "sha256": "1514dc17639e2e7383e5d3546112479f136a63ed925795744c9981fd54ddbcba"
+  },
+  {
+   "file": "runtime/bestiary/repo_bailiff.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 76466,
+   "sha256": "b1e4a70d16ffbc4e4b7a40fed72d7973a9b5c908dce92a6a875fed1fbab4dc7c"
+  },
+  {
+   "file": "runtime/bestiary/repo_clerk.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 64161,
+   "sha256": "59cb13dfdfe0addc828c050e9360ebeb1eb1c01c53474883d4dfd5621131e72b"
+  },
+  {
+   "file": "runtime/bestiary/the_vigil.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 97296,
+   "sha256": "324d2b6a61a966c0a7fc356f3757433dfdc931df2ecb16a90264bea4c0cbbbc2"
+  },
+  {
+   "file": "runtime/bestiary/wyvern.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 94304,
+   "sha256": "c432d081499894a84d65df1f53e730cac19838c7aa0821b01c7a3e47a5f6bcd4"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-cache-revenant.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 80905,
+   "sha256": "4964bdce54ffeb7358eb621eb0644daaeaf6602a4426754ab2059fbf061e2ec6"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-half-deleted-man.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 60177,
+   "sha256": "1e8b8d24a51706e3b5df2cdffadf7207d26ceedf7d285a2bd66b37bc031a21f9"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-null-weaver.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 81752,
+   "sha256": "d3d1899d92983a159f41d15797f5d5617544622b3c9fb31d707eca455ccc5431"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-orphaned-process.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 51549,
+   "sha256": "a8beed428268680474ad801b8a303863c2f8eba5bab5a56fe247aa197ba1f45a"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-recursion.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 84105,
+   "sha256": "11c4466e4c66ccca052ef8e10239c4187bba743f9e810db27cb8624a07bf457e"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-sediment-golem.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 114771,
+   "sha256": "7c2e0a3c2e394d865752eb49eff02a1de210b406f840728791249eecb1f8cd31"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-stack-of-wolves.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 104004,
+   "sha256": "f2db527f12e2594daaadf0a7fceec7266db4b61fe9413141e03f2e40e8857a75"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-sump-crawler.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 92779,
+   "sha256": "bbfcd0b3468e8a4eb5dcbc854d9c827b5d7d77301b9d9350f3bc5ac83fdf025c"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-warden-archivist-of-silt.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 100441,
+   "sha256": "1d95216d458db2123c12170c78596be3af145e6f211b0b585445c566e159102d"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-warden-compression-wyrm.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 112679,
+   "sha256": "8afdfcb3d915e8f6abda225a27d75d8891291c9ae01cf6ddf5369afa8a9cd8f9"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-warden-the-foreman.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 107795,
+   "sha256": "b2e0fff8f91d2009bb51dccac813a09095978839fbf1aeb67a2e9460bd2601a4"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-warden-the-long-auditor.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 60579,
+   "sha256": "56e6dcf767cbfca6a1dd9f9ac9fcdc2ef2cbcc87d27c8de19f7ab4a3ddd2ab66"
+  },
+  {
+   "file": "runtime/bestiary/special/dungeon-boss-forgemaster-vulkan.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 112610,
+   "sha256": "224b37c7a1b651f1afb57a6e911cf907b9c2595a9ee6cb26a55a9bfb37c9fcf9"
+  },
+  {
+   "file": "runtime/bestiary/special/dungeon-boss-the-grave-warden.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 92056,
+   "sha256": "d654d560b5a3ecff600f6ae1f9847eda294c666095372509479d82ca5c52450f"
+  },
+  {
+   "file": "runtime/bestiary/special/dungeon-boss-the-rat-king.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 99892,
+   "sha256": "ec8fd68c0e107689b7809fc344d3371f94d7ee071da67c1733c0c505f541e284"
+  },
+  {
+   "file": "runtime/bestiary/special/dungeon-boss-the-unwritten.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 79405,
+   "sha256": "5a135b2b60e1288ad7a41a032565fdef1d29174c27efe9484c7715b57ce59136"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-bleed-through.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 89458,
+   "sha256": "4d431349ccda9767a2819b202fcf64bd5b89b8f5030997e17006eb2df6735482"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-edge-crawler.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 74646,
+   "sha256": "cd1cdcd14dff6e87df69938e4ac056eff28f71130a8928fe68b13801aa60c675"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-half-written-hound.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 69430,
+   "sha256": "e30a8ba6dba4f8340343cfc5bb62f7f710daf9fa07c435fe9337abf03eb9bdfd"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-spilled-thing.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 96994,
+   "sha256": "be0a8030c405dda88eba7a7ebb7c4259256c82e21bbfbca9d7d1606ca8c9d545"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-torn-sentinel.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 82267,
+   "sha256": "7618b1483af2c4ab09a4dabe80480baa0a97dcdd04155791fd7c91696563cdef"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-unindexed-horror.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 96223,
+   "sha256": "b81bff4904a45f95b87a53c503692b3688c943aa757681a4a76521850ea6c797"
   }
  ]
 }

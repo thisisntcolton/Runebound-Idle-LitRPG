@@ -12,6 +12,8 @@ import { getZone } from '../data/monsters.js';
 import { getDungeon } from '../data/dungeons.js';
 import { battleActors, battleHeroes, battleStages } from '../data/battle-art.js';
 import { currentMonster } from '../systems/combat.js';
+import { foeStance } from '../systems/heat.js';
+import { WARDEN } from '../data/emberforge.js';
 import { equippedAbility } from '../systems/abilities.js';
 import { activePet, petFighting, mood } from '../systems/pets.js';
 import { heroBust } from './heroart.js';
@@ -53,6 +55,7 @@ function place(c) {
   if (c.deep) return { scene: 'deep', label: `The Descent · Floor ${c.deepDepth || 1}` };
   if (c.unstable) return { scene: 'rift', label: 'Unstable Rift' };
   if (c.dungeonId) return { scene: 'rift', label: getDungeon(c.dungeonId)?.name || 'Rift' };
+  if (c.monsterId === WARDEN) return { scene: 'sanctum', label: 'The Warden Sanctum' };
   return { scene: c.zoneId, label: getZone(c.zoneId)?.name || '' };
 }
 
@@ -66,6 +69,7 @@ function readFight() {
     monster, where,
     down: c.respawn > 0,
     opening: c.playerTimer <= 150 && c.monsterTimer <= 150,
+    stance: foeStance(monster),
     warded: (c.drBurstUntil || 0) > Date.now(),
     heroTimer: c.playerTimer || 0, heroInterval: attackInterval(),
     foeTimer: c.monsterTimer || 0, foeInterval: monster.attackSpeed,
@@ -97,9 +101,27 @@ function build() {
 
 const set = (el, html) => { if (el.dataset.shown !== html) { el.dataset.shown = html; el.innerHTML = html; } };
 
+/** Sheets already fetched and unpacked. Nothing is asked for until its owner steps up. */
+const sheets = new Map();
+function ready(url, then) {
+  if (sheets.get(url) === 'ready') return true;
+  if (!sheets.has(url)) {
+    const img = new Image();
+    img.src = url;
+    sheets.set(url, img.decode().then(() => sheets.set(url, 'ready'), () => sheets.delete(url)));
+  }
+  if (sheets.get(url) !== 'ready') sheets.get(url)?.then?.(then);
+  return false;
+}
+
 /** Puts a fighter's drawn sheet on, or the portrait the rest of the game uses. */
 function wear(name, art, portrait) {
   const el = parts[name];
+  // Until a sheet has arrived, and for good if it never does, the portrait fights in its place.
+  if (art) {
+    const sheet = art, url = ART_ROOT + art.sheet, wanted = foeShown;
+    if (!ready(url, () => { if (foeShown === wanted && sheets.get(url) === 'ready') wear(name, sheet, portrait); })) art = null;
+  }
   parts.art[name] = art || null;
   el.parentElement.classList.toggle('drawn', !!art);
   if (!art) { el.style.cssText = ''; set(el, portrait); return; }
@@ -112,7 +134,7 @@ function dress(fight) {
   const { monster, where } = fight;
   const scene = battleStages[where.scene];
   root.dataset.scene = where.scene || '';
-  parts.scene.style.backgroundImage = scene ? `url("${ART_ROOT + scene}.png")` : '';
+  parts.scene.style.backgroundImage = scene ? `url("${ART_ROOT + scene}")` : '';
   parts.label.textContent = where.label;
   parts.foeBox.classList.toggle('boss', !!monster.boss);
   wear('foe', battleActors[monster.id], monsterIcon(monster));
@@ -131,13 +153,16 @@ function dressHero() {
 
 // ---------------- Drawing ----------------
 
+let fit = 1;   // large sheets are drawn smaller on a narrow stage
 function drawFighter(name, side) {
   const el = parts[name], art = parts.art[name], view = model.view(name);
   if (art) {
     const { row, column } = sheetFrame(art, view);
     el.style.backgroundPosition = `${-column * art.cell[0]}px ${-row * art.cell[1]}px`;
     const mirrored = (art.faces === 'right') !== (side > 0);
-    el.style.transform = `scale(${mirrored ? -art.scale : art.scale},${art.scale})`;
+    const size = art.scale * (art.cell[0] > 128 ? fit : 1);
+    el.style.opacity = '1';
+    el.style.transform = `scale(${mirrored ? -size : size},${size})`;
     return view;
   }
   const p = standIn(view);
@@ -191,6 +216,7 @@ function frame(now) {
   if (!stageShowing() || document.hidden) return;   // mounting or returning starts it again
   const dt = Math.min(100, Math.max(0, now - last));
   last = now;
+  fit = root.clientWidth < 600 ? .78 : 1;
   const over = model.step(dt);
   const hero = drawFighter('hero', 1);
   if (!parts.art.hero) drawWeapon(hero);

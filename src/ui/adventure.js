@@ -50,7 +50,7 @@ export function adventurePanel() {
       <div class="panel-subtitle">${v.travelling ? 'Under way' : 'Not currently out'}</div>
     </div>`;
 
-  const scene = locationScene('the-road', 'Beyond Hearthwick', v.travelling ? 'Under way' : 'The road is waiting');
+  const scene = locationScene('locations/the-road.png', 'Beyond Hearthwick', v.travelling ? 'Under way' : 'The road is waiting');
   if (v.open) {
     return header + scene + vignette(v.open);
   }
