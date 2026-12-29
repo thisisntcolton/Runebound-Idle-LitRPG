@@ -1,6 +1,6 @@
 # RB-ART-003 review and artwork integration plan
 
-Pack: *The Original Bestiary*, `art/idle-realms-assets` at `fadad1e`. Nothing from it is in the game yet. This work stays on its own branch, started from `main` after Milestone 1 is live, so it can be reviewed and undone separately.
+Pack: *The Original Bestiary*, `art/idle-realms-assets` at `fadad1e`. **Status:** all four steps are built on `feature/runebound-beyond-the-gate` and waiting for review, except Aurelion, who is a side-by-side candidate only. The rest of this page is the plan as it was agreed. This work stays on its own branch, started from `main` after Milestone 1 is live, so it can be reviewed and undone separately.
 
 ## Verdict
 

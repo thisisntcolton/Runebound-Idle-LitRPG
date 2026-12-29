@@ -67,6 +67,9 @@ export function setKeep(itemId, qty) {
   changed();
 }
 
+/** Off the shelves and onto a cart. The caller has checked spare(). */
+export function takeFromShelves(itemId, n) { unshelve(itemId, n); }
+
 export const routeOf = plotIndex => ({ on: true, shifts: DEFAULT_SHIFTS, ...warehouse().routes[plotIndex] });
 export function setRoute(plotIndex, change) {
   const next = { ...routeOf(plotIndex), ...change };

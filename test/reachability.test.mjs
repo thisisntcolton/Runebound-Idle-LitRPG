@@ -45,6 +45,7 @@ import { ACHIEVEMENTS } from '../src/data/achievements.js';
 import { DEEDS } from '../src/data/quests.js';
 import { defaultState } from '../src/core/state.js';
 import { levelForXp } from '../src/core/xp.js';
+import { REALM_QUESTS, EMBERFORGE_CREATURES, WARDEN } from '../src/data/emberforge.js';
 import { ALL_QUESTS } from '../src/data/quests.js';
 import { HIRELINGS, UPGRADES, PERKS } from '../src/data/upgrades.js';
 import { FRAGMENTS } from '../src/data/lore.js';
@@ -192,6 +193,8 @@ console.log('\n=== ACHIEVEMENTS AND DEEDS: do they even run? ===');
     completed: Object.fromEntries(ALL_QUESTS.map(q => [q.id, true])) };
   maxed.loreSeen = Object.fromEntries(Object.keys(FRAGMENTS).map(k => [k, true]));
   maxed.ending = 'broken';
+  maxed.portalRealms = { ...blank.portalRealms, since: 1, seen: { emberforge: 1 }, firstClears: { [WARDEN]: 1 },
+    tally: Object.fromEntries([...REALM_QUESTS.flatMap(q => q.goal.steps.map(s => [s.key, 9e5])), ...EMBERFORGE_CREATURES.map(id => [`slew.${id}`, 9e5])]) };
   maxed.stats.dungeonClears = Object.fromEntries(DUNGEONS.map(d => [d.id, 99]));
   maxed.codex = { ...blank.codex,
     seen: Object.fromEntries(CODEX.map(e => [e.id, 1])) };
@@ -273,7 +276,7 @@ console.log('\n=== FOOD AND CHARISMA ===');
 
   // A buff key nothing reads is a meal that does nothing — the same
   // failure as a building buff nobody wired up.
-  const BUFF_KEYS = new Set(['xp', 'gold', 'dropRate', 'speed', 'damage', 'reduction']);
+  const BUFF_KEYS = new Set(['xp', 'gold', 'dropRate', 'speed', 'damage', 'reduction', 'heat']);
   const deadKeys = [];
   for (const f of buffFood) {
     for (const k of Object.keys(f.effects)) if (!BUFF_KEYS.has(k)) deadKeys.push(`${f.name}: ${k}`);

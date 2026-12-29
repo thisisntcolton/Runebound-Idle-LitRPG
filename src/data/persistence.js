@@ -43,6 +43,8 @@ export const KEPT = [
   { key: 'ledger', icon: '📒', label: 'The Ledger' },
   { key: 'repo', icon: '📄', label: 'Anything the Syndicate is holding' },
   { key: 'salvage', icon: '🕳️', label: 'Your dig record' },
+  { key: 'portalRealms', icon: '⛩️', label: 'The realms you have reached', era: 2,
+    detail: 'Every place found, creature beaten, contract paid and trophy won, and the outpost itself. The outpost drops one level, its crew leave and its shed empties, the same as Hearthwick. Goods still on the road are called back, fee and all, and then reset with everything else you carry and store.' },
   { key: 'casino', icon: '🎲', label: 'Everything the Gilded Snake has taken',
     detail: 'The house keeps its books across cycles. It would, wouldn\'t it.' },
   { key: 'quests', icon: '📜', label: 'Quests and Deeds you have completed',

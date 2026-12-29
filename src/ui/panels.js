@@ -14,7 +14,7 @@ import { deepView } from '../systems/deep.js';
 import { bossView } from '../systems/worldboss.js';
 import { getDungeon, totalWaves } from '../data/dungeons.js';
 import { displayOdds, ROLLS_PER_PROFILE } from '../data/loot.js';
-import { dropRateMultiplier, levelCap, actionOpen, classSkillBonus, ASCEND_MAX_TOTAL_LEVEL } from '../core/state.js';
+import { dropRateMultiplier, levelCap, actionOpen, questDone, realmSeen, classSkillBonus, ASCEND_MAX_TOTAL_LEVEL } from '../core/state.js';
 import { abilityStatus } from '../systems/abilities.js';
 import { currentMonster } from '../systems/combat.js';
 import { activeRun as unstableRun, UNSTABLE } from '../systems/unstable.js';
@@ -76,61 +76,65 @@ export function masterSkillsPanel() {
     }).join('')}</div><nav class="rb-progression-links" aria-label="Progression"><button class="btn" data-act="nav" data-view="class">${art('skills', 'talents')} Path & Talents</button><button class="btn" data-act="nav" data-view="ascension">${art('skills', 'ascension')} Ascension</button><button class="btn" data-act="nav" data-view="pets">${art('skills', 'beastmaster-path')} Menagerie</button></nav>`;
 }
 
+/** One piece of work, as it is shown on a skill's page and at the place it is done. */
+export function actionCard(skillId, a) {
+  const lvl = skillLevel(skillId), act = state.activity;
+  const unlocked = lvl >= a.level;
+  const isActive = act?.type === 'skill' && act.skillId === skillId && act.actionId === a.id;
+  const time = actionTime(skillId, a);
+  // (skill actions below)
+  const outputs = Object.entries(a.output).map(([id, q]) => {
+    const item = getItem(id);
+    return `${itemIcon(item)} ${q > 1 ? q + '× ' : ''}${item.name}`;
+  }).join(', ');
+  const inputs = a.input ? Object.entries(a.input).map(([id, q]) => {
+    const item = getItem(id);
+    const have = state.inventory[id] || 0;
+    const ok = have >= q;
+    return `<span style="color:${ok ? 'var(--text-dim)' : 'var(--danger)'}">${itemIcon(item)} ${q} ${item.name} (${fmt(have)})</span>`;
+  }).join(' · ') : '';
+
+  // Thieving prints its odds. A hidden risk that occasionally eats your
+  // session reads as the game cheating; the same risk on the card reads
+  // as a decision you made.
+  const risk = skillId === 'thieving' ? stealRisk(a.id) : null;
+  const riskLine = risk ? `
+    <div class="card-sub risk-line">
+      <span class="${risk.chance > 0.12 ? 'risk-high' : risk.chance > 0.06 ? 'risk-mid' : 'risk-low'}">
+        ⚠ ${(risk.chance * 100).toFixed(1)}% caught</span>
+      <span class="muted">— ${risk.guard.icon} ${risk.guard.name}${
+        risk.chance > risk.floor + 0.0005
+          ? `, easing to ${(risk.floor * 100).toFixed(1)}% as you improve`
+          : ', and this is as quiet as you will ever be'}</span>
+    </div>` : '';
+
+  return `
+    <div class="card rb-resource-card clickable ${unlocked ? '' : 'locked'} ${isActive ? 'active-card' : ''}"
+         ${unlocked ? `data-act="${isActive ? 'stop-activity' : 'start-action'}" data-skill="${skillId}" data-action="${a.id}"` : ''}>
+      <div class="rb-resource-illustration">${itemIcon(getItem(Object.keys(a.output)[0])) || a.icon}</div>
+      <div class="card-title">${a.name}</div>
+      <div class="card-sub">${unlocked ? `${(time / 1000).toFixed(1)}s per action` : `<span class="lock-req">Requires Lv. ${a.level}</span>`}</div>
+      ${inputs ? `<div class="card-sub">${inputs}</div>` : ''}
+      ${riskLine}
+      <div class="action-bar-outer"><div class="action-bar-inner" ${isActive ? 'id="active-action-bar"' : ''} style="width:${isActive ? (act.progress / time * 100) : 0}%"></div></div>
+      <div class="card-yield">
+        <span>${outputs}</span>
+        <span class="yield-xp">+${a.xp} XP</span>
+      </div>
+      ${isActive ? '<div class="working-dot"></div>' : ''}
+    </div>`;
+}
+
 export function skillPanel(skillId) {
   const skill = SKILLS[skillId];
   const lvl = skillLevel(skillId);
-  const act = state.activity;
 
   // Actions past the sandbox ceiling do not exist in there. Showing them
   // greyed out with "Requires Lv. 105" would answer the question the
   // whole second band is built to ask, months before it is asked.
   const visibleActions = skill.actions.filter(a => a.level <= levelCap() && actionOpen(a));
-  const cards = visibleActions.map(a => {
-    const unlocked = lvl >= a.level;
-    const isActive = act?.type === 'skill' && act.skillId === skillId && act.actionId === a.id;
-    const time = actionTime(skillId, a);
-    // (skill actions below)
-    const outputs = Object.entries(a.output).map(([id, q]) => {
-      const item = getItem(id);
-      return `${itemIcon(item)} ${q > 1 ? q + '× ' : ''}${item.name}`;
-    }).join(', ');
-    const inputs = a.input ? Object.entries(a.input).map(([id, q]) => {
-      const item = getItem(id);
-      const have = state.inventory[id] || 0;
-      const ok = have >= q;
-      return `<span style="color:${ok ? 'var(--text-dim)' : 'var(--danger)'}">${itemIcon(item)} ${q} ${item.name} (${fmt(have)})</span>`;
-    }).join(' · ') : '';
-
-    // Thieving prints its odds. A hidden risk that occasionally eats your
-    // session reads as the game cheating; the same risk on the card reads
-    // as a decision you made.
-    const risk = skillId === 'thieving' ? stealRisk(a.id) : null;
-    const riskLine = risk ? `
-      <div class="card-sub risk-line">
-        <span class="${risk.chance > 0.12 ? 'risk-high' : risk.chance > 0.06 ? 'risk-mid' : 'risk-low'}">
-          ⚠ ${(risk.chance * 100).toFixed(1)}% caught</span>
-        <span class="muted">— ${risk.guard.icon} ${risk.guard.name}${
-          risk.chance > risk.floor + 0.0005
-            ? `, easing to ${(risk.floor * 100).toFixed(1)}% as you improve`
-            : ', and this is as quiet as you will ever be'}</span>
-      </div>` : '';
-
-    return `
-      <div class="card rb-resource-card clickable ${unlocked ? '' : 'locked'} ${isActive ? 'active-card' : ''}"
-           ${unlocked ? `data-act="${isActive ? 'stop-activity' : 'start-action'}" data-skill="${skillId}" data-action="${a.id}"` : ''}>
-        <div class="rb-resource-illustration">${itemIcon(getItem(Object.keys(a.output)[0])) || a.icon}</div>
-        <div class="card-title">${a.name}</div>
-        <div class="card-sub">${unlocked ? `${(time / 1000).toFixed(1)}s per action` : `<span class="lock-req">Requires Lv. ${a.level}</span>`}</div>
-        ${inputs ? `<div class="card-sub">${inputs}</div>` : ''}
-        ${riskLine}
-        <div class="action-bar-outer"><div class="action-bar-inner" ${isActive ? 'id="active-action-bar"' : ''} style="width:${isActive ? (act.progress / time * 100) : 0}%"></div></div>
-        <div class="card-yield">
-          <span>${outputs}</span>
-          <span class="yield-xp">+${a.xp} XP</span>
-        </div>
-        ${isActive ? '<div class="working-dot"></div>' : ''}
-      </div>`;
-  }).join('');
+  const cards = visibleActions.filter(a => !a.realm).map(a => actionCard(skillId, a)).join('');
+  const beyond = visibleActions.filter(a => a.realm).map(a => actionCard(skillId, a)).join('');
 
   const hireling = HIRELINGS.find(h => h.skill === skillId);
   const upgrades = UPGRADES.filter(u => u.skill === skillId);
@@ -153,7 +157,7 @@ export function skillPanel(skillId) {
       </div>
       ${xpBarBlock(skillId)}
     </div>
-    <div class="rb-skill-workshop"><section aria-label="Skill actions"><div class="card-grid">${cards}</div></section><aside aria-label="Improvements and hirelings">
+    <div class="rb-skill-workshop"><section aria-label="Skill actions"><div class="card-grid">${cards}</div>${beyond ? `<div class="section-title">🌋 In Emberforge</div><p class="panel-desc">Starting any of these takes you through the door.</p><div class="card-grid">${beyond}</div>` : ''}</section><aside aria-label="Improvements and hirelings">
     <div class="section-title">${art('skills', 'smithing')} Improvements & Hirelings</div>
     ${upgrades.map(shopRowUpgrade).join('')}
     ${hireling ? shopRowHireling(hireling) : ''}</aside></div>
@@ -190,7 +194,7 @@ function shopRowHireling(h) {
   const currentTask = hirelingTask(h.skill);
 
   // Task picker — only actions the skill level allows
-  const taskOptions = skill.actions.filter(a => a.level <= levelCap() && actionOpen(a)).map(a => {
+  const taskOptions = skill.actions.filter(a => a.level <= levelCap() && !a.realm && actionOpen(a)).map(a => {
     const locked = skillLevel(h.skill) < a.level;
     return `<option value="${a.id}" ${a.id === currentTask ? 'selected' : ''} ${locked ? 'disabled' : ''}>
       ${a.icon} ${a.name}${locked ? ` (Lv.${a.level})` : ''}</option>`;
@@ -227,14 +231,10 @@ function shopRowHireling(h) {
     </div>`;
 }
 
-// ---------------- Combat panel ----------------
-export function combatPanel(ui) {
-  const inCombat = state.activity?.type === 'combat';
-  const c = state.combat;
-  const cl = combatLevel();
-  const selectedZone = ui.selectedZone ? getZone(ui.selectedZone) : null;
+/** The fight that is running, wherever it is being watched from. Empty when there is none. */
+export function arenaBlock() {
+  const inCombat = state.activity?.type === 'combat', c = state.combat, cl = combatLevel();
   const rift = c.dungeonId ? getDungeon(c.dungeonId) : null;
-
   let arena = '';
   if (inCombat && (rift || c.unstable || c.deep || c.worldBoss || c.guard || (c.zoneId && c.monsterId))) {
     const monster = currentMonster();
@@ -334,7 +334,12 @@ export function combatPanel(ui) {
   } else if (stageOn() && stageLingering()) {
     arena = '<div id="battle-slot"></div>';   // the fall is still being shown
   }
+  return arena;
+}
 
+/** Style, food and the way out: everything about a fight that is yours to set. */
+export function fightControls() {
+  const inCombat = state.activity?.type === 'combat', c = state.combat;
   const foods = Object.entries(state.inventory)
     .map(([id, qty]) => ({ item: getItem(id), qty }))
     .filter(x => x.item?.type === 'food');
@@ -360,10 +365,59 @@ export function combatPanel(ui) {
       ${SKILLS[s].icon} ${SKILLS[s].name} <span class="muted">Lv.${skillLevel(s)}</span>
     </button>`).join('');
 
+  return `
+    ${abilBar ? `<div class="ability-bar">${abilBar}</div>` : ''}
+    <div class="combat-controls">
+      ${styles}
+      <div class="food-slot">🍖 Auto-eat: <select id="food-select">${foodOptions}</select></div>
+      ${viewToggle()}
+      ${inCombat ? '<button class="btn btn-danger btn-sm" data-act="stop-combat">🏳️ Retreat</button>' : ''}
+    </div>`;
+}
+
+/** One creature, with your odds against it. */
+export function monsterCard(m, zoneId) {
+  const c = state.combat;
+  const fighting = state.activity?.type === 'combat' && c.zoneId === zoneId && c.monsterId === m.id;
+  const hc = hitChanceVs(m.defense) * 100;
+  const ttk = timeToKill(m.hp, m.defense);
+  // colour the hit chance so bad matchups are obvious at a glance
+  const hcColor = hc >= 75 ? 'var(--xp)' : hc >= 55 ? 'var(--gold)' : 'var(--danger)';
+  // Rarity odds AFTER luck is applied — this is what LUK actually moves.
+  const odds = displayOdds(m.lootProfile || 'trash', dropRateMultiplier() - 1);
+  const oddsStr = odds
+    .filter(o => o.pct >= 0.005 && (m.loot?.[o.tier]?.length || o.tier === 'common'))
+    .map(o => `<span class="rarity-${o.tier}">${o.pct >= 1 ? o.pct.toFixed(0) : o.pct.toFixed(2)}%</span>`)
+    .join(' / ');
+  const rolls = ROLLS_PER_PROFILE[m.lootProfile || 'trash'] || 1;
+  return `
+    <div class="card rb-monster-card clickable ${fighting ? 'active-card' : ''}" data-act="${fighting ? 'stop-combat' : 'fight'}" data-zone="${zoneId}" data-monster="${m.id}">
+      <div class="rb-monster-illustration">${monsterIcon(m)}</div><div class="card-title">${m.name}${m.boss ? ' 👑' : ''}</div>
+      <div class="card-sub">Lv. ${m.level} · ${fmt(m.hp)} HP · 🛡 ${m.defense} def · hits up to ${m.maxHit}</div>
+      <div class="card-sub">
+        <span style="color:${hcColor}">🎯 you hit ${hc.toFixed(0)}%</span> ·
+        ⏱ ~${ttk < 1 ? '<1' : ttk.toFixed(0)}s to kill
+      </div>
+      <div class="card-sub" title="Common / Uncommon / Rare / Epic / Legendary — shifts with your Luck">
+        🎁 ${oddsStr}${rolls > 1 ? ` <span class="muted">×${rolls} rolls</span>` : ''}
+      </div>
+      <div class="card-yield">
+        <span class="yield-gold">🪙 ${m.gold[0]}–${m.gold[1]}</span>
+        <span class="muted">${m.lootProfile || 'trash'}</span>
+      </div>
+      ${m.habit ? `<div class="card-sub rb-habit"><b>${m.habit.name}.</b> ${m.habit.tell}</div>` : ''}
+      ${fighting ? '<div class="working-dot"></div>' : ''}
+    </div>`;
+}
+
+// ---------------- Combat panel ----------------
+export function combatPanel(ui) {
+  const cl = combatLevel();
+  const selectedZone = ui.selectedZone ? getZone(ui.selectedZone) : null;
   // The Syndicate camp is not a place on the map. It exists only while they
   // are holding something of yours, and it disappears the moment you have
   // it back, so it never sits in the zone list as dead content.
-  const visibleZones = ZONES.filter(z => z.id !== 'repo_camp' || activeCamp());
+  const visibleZones = ZONES.filter(z => (z.id !== 'repo_camp' || activeCamp()) && (!z.realm || realmSeen(z.realm)));
   const zonePills = visibleZones.map(z => {
     const unlocked = cl >= z.level;
     const sel = ui.selectedZone === z.id;
@@ -371,37 +425,7 @@ export function combatPanel(ui) {
       ${z.icon} ${z.name} ${unlocked ? '' : `<span class="lock-req">Lv.${z.level}</span>`}</button>`;
   }).join(' ');
 
-  const monsterCards = selectedZone ? selectedZone.monsters.map(m => {
-    const fighting = inCombat && c.zoneId === selectedZone.id && c.monsterId === m.id;
-    const hc = hitChanceVs(m.defense) * 100;
-    const ttk = timeToKill(m.hp, m.defense);
-    // colour the hit chance so bad matchups are obvious at a glance
-    const hcColor = hc >= 75 ? 'var(--xp)' : hc >= 55 ? 'var(--gold)' : 'var(--danger)';
-    // Rarity odds AFTER luck is applied — this is what LUK actually moves.
-    const odds = displayOdds(m.lootProfile || 'trash', dropRateMultiplier() - 1);
-    const oddsStr = odds
-      .filter(o => o.pct >= 0.005 && (m.loot?.[o.tier]?.length || o.tier === 'common'))
-      .map(o => `<span class="rarity-${o.tier}">${o.pct >= 1 ? o.pct.toFixed(0) : o.pct.toFixed(2)}%</span>`)
-      .join(' / ');
-    const rolls = ROLLS_PER_PROFILE[m.lootProfile || 'trash'] || 1;
-    return `
-      <div class="card rb-monster-card clickable ${fighting ? 'active-card' : ''}" data-act="${fighting ? 'stop-combat' : 'fight'}" data-zone="${selectedZone.id}" data-monster="${m.id}">
-        <div class="rb-monster-illustration">${monsterIcon(m)}</div><div class="card-title">${m.name}${m.boss ? ' 👑' : ''}</div>
-        <div class="card-sub">Lv. ${m.level} · ${fmt(m.hp)} HP · 🛡 ${m.defense} def · hits up to ${m.maxHit}</div>
-        <div class="card-sub">
-          <span style="color:${hcColor}">🎯 you hit ${hc.toFixed(0)}%</span> ·
-          ⏱ ~${ttk < 1 ? '<1' : ttk.toFixed(0)}s to kill
-        </div>
-        <div class="card-sub" title="Common / Uncommon / Rare / Epic / Legendary — shifts with your Luck">
-          🎁 ${oddsStr}${rolls > 1 ? ` <span class="muted">×${rolls} rolls</span>` : ''}
-        </div>
-        <div class="card-yield">
-          <span class="yield-gold">🪙 ${m.gold[0]}–${m.gold[1]}</span>
-          <span class="muted">${m.lootProfile || 'trash'}</span>
-        </div>
-        ${fighting ? '<div class="working-dot"></div>' : ''}
-      </div>`;
-  }).join('') : '';
+  const monsterCards = selectedZone ? selectedZone.monsters.filter(m => !m.quest || questDone(m.quest)).map(m => monsterCard(m, selectedZone.id)).join('') : '';
 
   // Your own combat readout — the numbers that were previously invisible
   const refDef = selectedZone ? selectedZone.monsters[0].defense : 0;
@@ -423,14 +447,8 @@ export function combatPanel(ui) {
     </div>
     <div class="panel-desc">Choose a hunting ground. Your hero fights automatically — keep food equipped or the System will be writing your obituary.</div>
     ${statBar}
-    ${abilBar ? `<div class="ability-bar">${abilBar}</div>` : ''}
-    ${arena}
-    <div class="combat-controls">
-      ${styles}
-      <div class="food-slot">🍖 Auto-eat: <select id="food-select">${foodOptions}</select></div>
-      ${viewToggle()}
-      ${inCombat ? '<button class="btn btn-danger btn-sm" data-act="stop-combat">🏳️ Retreat</button>' : ''}
-    </div>
+    ${arenaBlock()}
+    ${fightControls()}
     <div class="section-title">🗺 Hunting Grounds</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px">${zonePills}</div>
     ${selectedZone ? `${zoneArt[selectedZone.id] ? locationScene(zoneArt[selectedZone.id], selectedZone.name, 'Hunting grounds') : ''}<div class="panel-desc">${selectedZone.desc}</div><div class="zone-monster-list">${monsterCards}</div>` : '<div class="muted">Select a zone above.</div>'}

@@ -153,7 +153,7 @@ console.log('\n[the town pays its people properly]');
 await go('town');
 // The plot is an SVG <g>, which has no .click() method at all — it has to
 // go through Playwright's locator, which dispatches a real pointer event.
-await page.locator('[data-act="select-plot"][data-plot="0"]').click();
+await page.locator('[data-act="select-plot"][data-plot="0"]').first().click();
 await page.waitForTimeout(350);
 const town = await page.textContent('#main-panel');
 ok('wages are broken out', /WAGES \/ SHIFT/.test(town));
@@ -204,7 +204,7 @@ console.log('\n[the town can feed itself]');
 await go('town');
 // Plots are SVG <g> elements, which have no .click() and do not respond
 // to a synthesised MouseEvent the way an HTML button does.
-await page.locator('[data-act="select-plot"][data-plot="1"]').click();
+await page.locator('[data-act="select-plot"][data-plot="1"]').first().click();
 await page.waitForTimeout(350);
 const buildable = await page.evaluate(() =>
   [...document.querySelectorAll('#main-panel')].map(e => e.textContent).join(' '));

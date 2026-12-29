@@ -31,7 +31,7 @@ export function drinkPotion(itemId) {
 export function effectText(effects) {
   const labels = {
     damage: 'damage', xp: 'XP', gold: 'gold', speed: 'speed',
-    dropRate: 'drop rate', reduction: 'damage reduction',
+    dropRate: 'drop rate', reduction: 'damage reduction', heat: 'heat turned aside',
   };
   return Object.entries(effects || {})
     .map(([k, v]) => `+${Math.round(v * 100)}% ${labels[k] || k}`)

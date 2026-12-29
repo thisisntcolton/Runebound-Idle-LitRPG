@@ -6,7 +6,9 @@ import { MAIN_QUESTS, SIDE_QUESTS, BOUNTIES } from '../data/quests.js';
 import { FRAGMENTS } from '../data/lore.js';
 import { ZONES, getZone } from '../data/monsters.js';
 import { getItem } from '../data/items.js';
-import { activeMainQuest, activeSideQuests, questProgress, bountyState } from '../systems/quests.js';
+import { REALM_QUESTS } from '../data/emberforge.js';
+import { realmQuestCard } from './realm-parts.js';
+import { activeRealmQuests, activeMainQuest, activeSideQuests, questProgress, bountyState } from '../systems/quests.js';
 import { fmt } from '../core/format.js';
 import { combatLevel } from '../core/state.js';
 import { art, itemIcon } from './realm-art.js';
@@ -53,7 +55,8 @@ export function journalPanel() {
   const main = activeMainQuest();
   const sides = activeSideQuests();
   const completedCount = Object.keys(state.quests.completed).length;
-  const totalQuests = MAIN_QUESTS.length + SIDE_QUESTS.length;
+  const realmQuests = activeRealmQuests(), beyond = (state.era || 1) >= 2 ? REALM_QUESTS : [];
+  const totalQuests = MAIN_QUESTS.length + SIDE_QUESTS.length + beyond.length;
   const cl = combatLevel();
 
   // Cycle banner
@@ -117,11 +120,12 @@ export function journalPanel() {
     </div>
     ${cycleBanner}
     <div class="rb-journal-layout"><section aria-label="Active quests">
+    ${realmQuests.length ? `<div class="section-title">⛩️ Beyond the Door</div>${[...realmQuests].sort((a, b) => !!b.main - !!a.main).map(q => realmQuestCard(q)).join('')}` : ''}
     <div class="section-title">◈ Main Quest</div>
     ${mainBlock}
     <div class="section-title">🧵 Side Quests</div>
     ${sideBlock}
-    <details class="rb-completed-quests"><summary>Completed quests · ${completedCount}</summary>${[...MAIN_QUESTS, ...SIDE_QUESTS].filter(q => state.quests.completed[q.id]).map(q => `<div class="rb-completed-quest"><strong>✓ ${q.name}</strong><p>${q.brief}</p></div>`).join('') || '<p>No quests completed yet.</p>'}</details>
+    <details class="rb-completed-quests"><summary>Completed quests · ${completedCount}</summary>${[...MAIN_QUESTS, ...SIDE_QUESTS, ...beyond].filter(q => state.quests.completed[q.id]).map(q => `<div class="rb-completed-quest"><strong>✓ ${q.name}</strong><p>${q.brief}</p></div>`).join('') || '<p>No quests completed yet.</p>'}</details>
     </section><aside aria-label="Bounties and lore">
     <button class="btn btn-block" data-act="nav" data-view="codex">${art('navigation', 'codex')} Open the Codex</button>
     <div class="section-title">🎯 Bounties</div>

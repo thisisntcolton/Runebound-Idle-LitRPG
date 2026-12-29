@@ -280,7 +280,7 @@ test('nothing in the chain sells for more than the goods in it plus a fair margi
 
 test('the whole chain, from an empty Quarter to a Warehouse that works by itself', () => {
   start(); const did = [];
-  for (const p of PROJECTS) {
+  for (const p of PROJECTS.filter(x => !x.quest)) {   // the ones past the door: test/runebound-portal-realms.test.mjs
     if (p.building && !projects.hasBuilding(p.building)) assert.notEqual(projects.projectBlocked(p), null);
     for (const [i, c] of CIVIC_LIST.entries()) if (projectDone('freehold_charter') && !projects.hasBuilding(c.id)) { give(c.cost.items); assert.ok(town.build(9 + i, c.id)); }
     if (p.id === 'great_warehouse') {

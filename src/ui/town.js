@@ -22,6 +22,10 @@ import { encounterView } from '../systems/encounters.js';
 import { PLACES } from '../data/places.js';
 
 import { peopleAt } from '../systems/lives.js';
+import { door, firstClear, trophyShown } from '../systems/portals.js';
+import { WARDEN } from '../data/emberforge.js';
+import { doorPicture } from './realm-parts.js';
+import { ART_ROOT } from './realm-art.js';
 
 
 export const townUI = { selectedPlot: null, tab: 'build', district: 'old_hearthwick' };
@@ -97,10 +101,12 @@ function townMap() {
     const locked = place.unlockTownLevel && townLevel() < place.unlockTownLevel;
     return `<button class="btn rb-location-link" data-act="enter-place" data-place="${place.id}" ${locked ? 'disabled' : ''}><strong>${place.name}</strong><small>${locked ? `Town level ${place.unlockTownLevel} required` : `${peopleAt(place.id).length} here now`}</small></button>`;
   }).join('');
+  const era2 = (state.era || 1) >= 2;
+  const landmarks = era2 ? `<button class="rb-town-door" data-act="nav" data-view="atlas" aria-label="The old hearth portal, ${door().name.toLowerCase()}. World Atlas">${doorPicture()}<span class="rb-map-door">${door().tier ? 'World Atlas' : 'The old door'}</span></button>${trophyShown() ? `<img class="rb-town-trophy" src="${ART_ROOT}realms/warden-trophy.png" alt="The Crucible Warden trophy">` : ''}` : '';
   return `<div class="rb-town-diorama"><img src="/assets/runebound/runtime/locations/hearthwick-town-map.png" alt="Hearthwick: your house northwest, the square in the centre, the Long Table northeast and the gate southeast." fetchpriority="high">${civic.map(h => {
     const place = PLACES.find(p => p.id === h.id);
     return `<button class="rb-map-door" style="left:${h.x}%;top:${h.y}%" data-act="enter-place" data-place="${h.id}">${place.name}</button>`;
-  }).join('')}</div><nav class="rb-location-list" aria-label="Hearthwick destinations">${links}<button class="btn rb-location-link" data-act="nav" data-view="pets"><strong>Menagerie</strong><small>Your companions & hatchery</small></button></nav>
+  }).join('')}${landmarks}</div><nav class="rb-location-list" aria-label="Hearthwick destinations">${links}<button class="btn rb-location-link" data-act="nav" data-view="pets"><strong>Menagerie</strong><small>Your companions & hatchery</small></button>${era2 ? '<button class="btn rb-location-link" data-act="nav" data-view="atlas"><strong>World Atlas</strong><small>' + (door().tier ? 'Where the door goes' : 'Something by the green is warm') + '</small></button>' : ''}${firstClear(WARDEN) ? `<button class="btn rb-location-link" data-act="trophy" aria-pressed="${trophyShown()}"><strong>Warden trophy</strong><small>${trophyShown() ? 'Put it away' : 'Stand it by the door'}</small></button>` : ''}</nav>
   ${businessDistrict()}`;
 }
 

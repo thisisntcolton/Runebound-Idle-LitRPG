@@ -81,7 +81,7 @@ export function sellAllOfType(type) {
   for (const [itemId, qty] of Object.entries({ ...state.inventory })) {
     const item = getItem(itemId);
     if (!item) continue;
-    if (KEEP_ON_SELL_ALL.has(itemId)) continue;
+    if (item.keep || KEEP_ON_SELL_ALL.has(itemId)) continue;
     if (item.type === 'egg') continue;          // never bulk-sell an egg
     // 'valuable' items (Thieving spoils) are terminal: no craft, no town
     // input, sold and done. They belong in the bulk sweep or they would

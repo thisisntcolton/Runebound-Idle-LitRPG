@@ -1,5 +1,5 @@
 {
- "note": "Runtime art imported from art/idle-realms-assets for Milestone 1. Nothing else from that branch is in the game.",
+ "note": "Runtime art imported from art/idle-realms-assets, one file at a time, for the Portal Realms work. Nothing else from that branch is in the game.",
  "assets": [
   {
    "file": "runtime/locations/merchant-quarter.webp",
@@ -55,6 +55,765 @@
    "pack": "PR-ART-002-emberforge",
    "bytes": 16856,
    "sha256": "b240953ed830c69a00c6e39b7d3fe24e790da1098512212469977a0b09e75a44"
+  },
+  {
+   "file": "runtime/realms/world-atlas.webp",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 299044,
+   "sha256": "3a48b9934555b4cb19f136d87db187a86294625ff0ad83c01d4c84705a0e818d"
+  },
+  {
+   "file": "runtime/locations/old-hearthwick.webp",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 466040,
+   "sha256": "507ba0e9a6338ba1c48db484e95376decc620d72ab6a836b5a5a22e2da978999"
+  },
+  {
+   "file": "runtime/realms/portal_dormant.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "copied unchanged from runtime/individual/pr_portal_home_dormant.png",
+   "bytes": 105495,
+   "sha256": "88352c6b0f7af19f9c9989e0709e3927cf1200629cd4fba71ec7510e62e66538"
+  },
+  {
+   "file": "runtime/realms/portal_charged.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "copied unchanged from runtime/individual/pr_portal_home_charged.png",
+   "bytes": 109400,
+   "sha256": "46ebd40aebf4baf9175a23c14648c0127f1c1d8f1f456387d86728557cacf74f"
+  },
+  {
+   "file": "runtime/realms/portal_stabilized.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "copied unchanged from runtime/individual/pr_portal_home_stabilized.png",
+   "bytes": 121362,
+   "sha256": "4569f2dc1694f247df74432cb6de9eee06a920ff4bbe41788cf84762d005d31e"
+  },
+  {
+   "file": "runtime/realms/portal_expanded.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "copied unchanged from runtime/individual/pr_portal_home_expanded.png",
+   "bytes": 136530,
+   "sha256": "1e2f0893360e963df474e82e3952b560b8aa5739f039b08293609cd2c11ae5eb"
+  },
+  {
+   "file": "runtime/realms/portal-vfx.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 430293,
+   "sha256": "c9135dcbe217542ad55944555697873dca300f112ca5823c3dea572b5985d3de"
+  },
+  {
+   "file": "runtime/realms/ui-emblems.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 387201,
+   "sha256": "52703c7d1241514238036182fb6b6ecc960a5621d7480b43ca7d55e4ae8b8c7c"
+  },
+  {
+   "file": "runtime/realms/modular-props.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 233442,
+   "sha256": "ff01eccb8f6759536aba708a13110c42dc29a45d12c15ac6a641a1e1db08cda9"
+  },
+  {
+   "file": "runtime/realms/cinderwake-foundry.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 325068,
+   "sha256": "db15cdef17d25e68a0402bb42809c06a08b5f841eaf77b30bf45e760d4ec9854"
+  },
+  {
+   "file": "runtime/realms/basalt-survey.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 308212,
+   "sha256": "7653b1d764c88cc6b118155dd320c6633f13d3e83c39f5ca4292bbfee037141e"
+  },
+  {
+   "file": "runtime/realms/smelting-halls.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 271596,
+   "sha256": "152126ba368d2844e62b036dd611f89e9a0f4afda392157b9c1cbac64cde62e8"
+  },
+  {
+   "file": "runtime/realms/crucible-depths.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 137692,
+   "sha256": "d488ca8c0be71ba07b52a9d38b79a39e4c49ef633609767e1ed9ddcb57915144"
+  },
+  {
+   "file": "runtime/realms/warden-sanctum.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 172946,
+   "sha256": "7ce9ffd419a22090da5b9030e2d7a86df4ba28ec2882481badb52b07c74da483"
+  },
+  {
+   "file": "runtime/realms/regional-fx.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 245408,
+   "sha256": "644f995c53778d3d6f58b425020189ec8ba717749749d03078ebecb948b2a23b"
+  },
+  {
+   "file": "runtime/realms/outpost_camp.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/outposts/pr_emberforge_outpost_camp.png",
+   "bytes": 45954,
+   "sha256": "fc46e23fc209c7791e0c2f6a70a1f3bde2ef2c37a43e3c6e21177eb8a2ef83dc"
+  },
+  {
+   "file": "runtime/realms/outpost_staffed_workshop.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/outposts/pr_emberforge_outpost_staffed_workshop.png",
+   "bytes": 78425,
+   "sha256": "023a41ef729f53a623df6791f980b72b21cd54e03ec2bf600166763ea6085b57"
+  },
+  {
+   "file": "runtime/realms/outpost_improved_outpost.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/outposts/pr_emberforge_outpost_improved_outpost.png",
+   "bytes": 150395,
+   "sha256": "0a1d2e2cc7e0e965cb902667d12ed086d8b342f0b93a53b6b0552ddaa03f6ea0"
+  },
+  {
+   "file": "runtime/realms/warden-trophy.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 121146,
+   "sha256": "53f4252289c48c33ac1e81a3e2553daa3a9ce4247ba27d864eb9ddc59a960286"
+  },
+  {
+   "file": "runtime/realms/npc_guide.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/pr_emberforge_npc_guide_portrait.png",
+   "bytes": 46335,
+   "sha256": "84ef48b55b0293ef24d2297404f8c0c449b1c616f45113595ec71c26613a2a0f"
+  },
+  {
+   "file": "runtime/realms/npc_smelting_specialist.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/pr_emberforge_npc_smelting_specialist_portrait.png",
+   "bytes": 45839,
+   "sha256": "796f8edc036f219f02538ab11f376ada0507d7e68f7305ee086fa3de65f759b5"
+  },
+  {
+   "file": "runtime/realms/npc_trader.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/pr_emberforge_npc_trader_portrait.png",
+   "bytes": 41814,
+   "sha256": "3b38da0b19473f5c7f63ea7905931661e52f9cba8814e8afde02bce0f2f0ac7b"
+  },
+  {
+   "file": "runtime/battle/cinder-mite.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 719750,
+   "sha256": "432e1632f29408ef4647826cf81642b7c8864d93d3aac3487cba9a25d81c2f56"
+  },
+  {
+   "file": "runtime/bestiary/pr_cinder-mite.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/cinder-mite.png",
+   "bytes": 14435,
+   "sha256": "aca41fa442c356a520d0e7e403f6a210175879bdb559c1b7127652ef00f0bc11"
+  },
+  {
+   "file": "runtime/battle/basalt-shell.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 787286,
+   "sha256": "92aebde456ff92073e1552bae7cb764e06f9671b69f8d03e480ce3e80bc48712"
+  },
+  {
+   "file": "runtime/bestiary/pr_basalt-shell.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/basalt-shell.png",
+   "bytes": 14950,
+   "sha256": "6f4c734b97e18ff264688219d654ed03e6c0d3e55d5d0024838636f725d08543"
+  },
+  {
+   "file": "runtime/battle/forge-wraith.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 630582,
+   "sha256": "482a37c57e540fc250fbfe0bc8460e2b42120c00c3525fd01a608723f4370525"
+  },
+  {
+   "file": "runtime/bestiary/pr_forge-wraith.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/forge-wraith.png",
+   "bytes": 17242,
+   "sha256": "2981dd5d7cd716e3fd348e23a08210b9aeb340a7bf8cc49da2e083e369763fa2"
+  },
+  {
+   "file": "runtime/battle/brass-jackal.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 572070,
+   "sha256": "2d88039c07319068b26a0a28669a2958ba2fe2ac69714b4bbe013c47c54166de"
+  },
+  {
+   "file": "runtime/bestiary/pr_brass-jackal.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/brass-jackal.png",
+   "bytes": 14903,
+   "sha256": "b4247e0b81f11ee09a9d588bbdb32e11520e7fb66c277467d4e9514428a80e7a"
+  },
+  {
+   "file": "runtime/battle/crucible-warden.webp",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 1661408,
+   "sha256": "a42c26614d1709e5cc97325b2d125922aac290d059384dff37b25828b6564810"
+  },
+  {
+   "file": "runtime/bestiary/pr_crucible-warden.png",
+   "pack": "PR-ART-002-emberforge",
+   "how": "copied unchanged from runtime/portraits/crucible-warden.png",
+   "bytes": 18744,
+   "sha256": "01830a418ca4756f5a9db8e1ac57ffb074db685d807eb27ef9001983f22838b2"
+  },
+  {
+   "file": "runtime/rewards/pr_a006.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 22100,
+   "sha256": "a76412b53e2a5ae848ae2c0acb4e68e9ff990ccf1b1efc84299e99982092917a"
+  },
+  {
+   "file": "runtime/rewards/pr_a007.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 20616,
+   "sha256": "60d9d81fd592807a30e9cb314fedc93a1a8b0fee16e4a02dd0c4feec73b2f9d0"
+  },
+  {
+   "file": "runtime/rewards/pr_a008.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 23608,
+   "sha256": "8b3394c6845c331b6e5c7824a437603ebc27bdeb12a86a7a05bb4a481e2384f6"
+  },
+  {
+   "file": "runtime/rewards/pr_a009.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 22628,
+   "sha256": "315f8b24d587268bc9a9148ec25a0895b2557731c7671aaf4ea9336fa9f964c5"
+  },
+  {
+   "file": "runtime/rewards/pr_a010.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 20277,
+   "sha256": "d02a5476bca5da39f777f0361e324c2d332be318c024b290bd4acb4565355b22"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_ashglass_stabilizer.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 17686,
+   "sha256": "040c2ffaecc500a0c10daeef7fca67a890043cd84acb7bc3d922426160ca6243"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_ashstep_boots.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 23033,
+   "sha256": "160597926d4f73db640cfbe1cb5766545748d44a2a18838a09dd62fdf5809c89"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_ashward_tonic.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 13605,
+   "sha256": "7ea8e2d287ae6d09f89a93c16c8316c62c7bc274ad7886621f805225d6656c59"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_basalt_hammer.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 12237,
+   "sha256": "05db2fd0ac1f4d2e13336ed1097682d4ccc6d3e0952d2cea1b91c628e5c4342c"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_basalt_legguards.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 19544,
+   "sha256": "4803d0f77acd24ec04d6d4fa85acb655811537e2ec651654b9830d3272ec80cc"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_basalt_plate.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 21255,
+   "sha256": "0059fcb1cb06622d82a286388f62ffb3248255ac486ba8a0cf61f7998a5363aa"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_brassbolt_bow.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 9928,
+   "sha256": "096c64b5066809b79d2ab53b523ba5f02ddef443debb32f2ed6539d072686de0"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_brass_cog.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 24633,
+   "sha256": "20a7377c643b87ab0e94396a3ce6690fdf9e169d232cfdfc368655f9b5b167c8"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_cindersteel_sword.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 9837,
+   "sha256": "e0a6c6f28f2846992fb7cc66754bb3ce71f495c85ee7270f31204c45dc6fd403"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_cinderwake_insignia.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 21564,
+   "sha256": "f188a1fc3914b95a81c0a7ce85927d0b3256984fb45a3eee187d722ac97a3884"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_coalheart_pendant.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 14149,
+   "sha256": "c61c62f6d454e8925bce2a6e9619b657d254025f0b0225807ab6de9c0d361f8f"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_crucible_coolant.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 20867,
+   "sha256": "b22a8aa91b6f5e538ec29dcfeea81189caeb5ab36526e670e0fa776d08d6dc22"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_crucible_helm.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 19533,
+   "sha256": "1fdbfa308f10dd1c91a8f5670988de8b2264136e8d78c5dcefada4a61ccde102"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_ember_loop.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 22209,
+   "sha256": "7c806138d22fd7831ab84a8866195acadc6727a809bd7360da1b176a4557c4ac"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_forgehand_skillet.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 21189,
+   "sha256": "adc453b6965bca3545737de9b0d401e072ddc70a13369e34b583ed81cd4ec363"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_forge_spark_wand.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 8286,
+   "sha256": "12bef3fa5031e4955196c5bd10f39e8c284fa59c7679eff8a5ac8053bf5c3869"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_founders_crucible_token.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 25624,
+   "sha256": "3e73ce62299b4c293bd554f8181f7d090f96e73173f41944c676911f73386e62"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_furnace_glass.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 20830,
+   "sha256": "67849fcd7a89d67b830962c3a957a02a33e0614431870d475cf789c927880af3"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_furnace_staff.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 7922,
+   "sha256": "7904773280093ce0382c1abd41ade114c43cc39cc6fde5c337a9df1f50502a83"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_heatstone.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 17683,
+   "sha256": "ef07b87ea33c5b9407efb2e74f9e0e4eac050c1622c2b127973b22fde8457048"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_riveted_gloves.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 24479,
+   "sha256": "ef057c711c8590f7ac7383b53c81bb2867596e058de2e978170bd4dca9f4c15c"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_slag_pearl.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 18630,
+   "sha256": "2e3c339861ff61578bdbc4459edbb3eea0545899a21208a2c2902b943e9fb71e"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_smelter_coat.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 19439,
+   "sha256": "e4bfa22ea8f57cd369b36619f2c28e2df8c414217dd62af11ac14fe1dd5ab5bb"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_tome_of_furnace_strike.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 21239,
+   "sha256": "21ba460bf9c8474a4daa7f1b872b1a9b8e2495e7ff27cfd5d761330ea49e3c3d"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_tome_of_heat_ward.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 21208,
+   "sha256": "454721cb3e6aa96b7be87f4903db40c39562483c2c83542719d9975394768a17"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_tome_of_tempered_resolve.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 21956,
+   "sha256": "35f9acaafe0bbf5ed85868e19882f623edd0721057ec526f66e94040ef066b48"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_warden_core.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 23248,
+   "sha256": "c6fdedfcd41c1249ff423e706c1c714729d37c6e3ba7b3f82b21bf6c4fd3738d"
+  },
+  {
+   "file": "runtime/battle/slime.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 119181,
+   "sha256": "711ca99a7c943420599e295b15c7f1c8a74a6554a6059e4b412b8db45d922258"
+  },
+  {
+   "file": "runtime/battle/boar.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 308092,
+   "sha256": "4210aecba4330fcab7ff4584f52c48906c5096b54704dadf361a239dd437753e"
+  },
+  {
+   "file": "runtime/battle/wolf.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 294784,
+   "sha256": "d62153638afa594930a4def39704e3f72c76bc71c6000dd336e2bf881a6ecd36"
+  },
+  {
+   "file": "runtime/battle/meadow.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 408890,
+   "sha256": "c714c8290e62def7a07c662ae7c5006364c670d04cbc11b70ed2c97808fc8ad1"
+  },
+  {
+   "file": "runtime/battle/forest.png",
+   "pack": "RB-ART-002-first-fights",
+   "bytes": 540066,
+   "sha256": "eb37d906866b3c63354864a8da624578cf3227a9d9ff4990455968aaba531d9b"
+  },
+  {
+   "file": "runtime/battle/bat.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 157239,
+   "sha256": "edd9751b9831f6b063af942fcf34126c2d53edd629df006010144e32533dfb08"
+  },
+  {
+   "file": "runtime/battle/caves.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 524689,
+   "sha256": "a1f9a9f842a6ad7c45b7c32f484be16c2af3eea9cc1c86f4fcced856f95c31a5"
+  },
+  {
+   "file": "runtime/battle/deep.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 564767,
+   "sha256": "a805b4eea9fa9b431146aec3910c592f428c1f1bbd0ec73a9a07b9d82a43ef0f"
+  },
+  {
+   "file": "runtime/battle/dragonspire.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 444337,
+   "sha256": "c875374242605df7c374444fa49dd3b043644fe552299c6a9fa9df8347795f40"
+  },
+  {
+   "file": "runtime/battle/drake.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 808897,
+   "sha256": "2e5cf20782839190a1ec504c0cb264f35b1b36bd2f00b4696f66d3ded9378b56"
+  },
+  {
+   "file": "runtime/battle/ent.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 1095332,
+   "sha256": "f3245c3a01cef2e46390710eb831128e749a19930cdcbfe331271d001d423619"
+  },
+  {
+   "file": "runtime/battle/goblin.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 325931,
+   "sha256": "ee676c07d109ac939714af95e5d338f8e41eb647f5e5951453bb7b88bd2f42c8"
+  },
+  {
+   "file": "runtime/battle/golem.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 1034869,
+   "sha256": "c59f22ca577422ecd51dc8234892b9735174dfb3ee245233169abdac088109fb"
+  },
+  {
+   "file": "runtime/battle/knight.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 527287,
+   "sha256": "348afa6fa2d99a44374448767e49d69f97a444a34e0b4ca6fdf76e6aa0d608aa"
+  },
+  {
+   "file": "runtime/battle/orc.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 650600,
+   "sha256": "01120e325cbf4540e78e12261ee946ee4e8382bb34f9d50a14215240d27dbe74"
+  },
+  {
+   "file": "runtime/battle/peaks.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 436361,
+   "sha256": "8d127f9c87c24468adfa55286c482eb77635f31cf5d29f9fe3aa87805548c193"
+  },
+  {
+   "file": "runtime/battle/rat.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 119395,
+   "sha256": "8352760a4d56f0f7fc37e4400988e7a233153719d961a274ce3444fa75258abb"
+  },
+  {
+   "file": "runtime/battle/repo_auditor.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 1072619,
+   "sha256": "409ef295843cf8b2f47d647228034a553562482c55e85437d9f85a433e81632b"
+  },
+  {
+   "file": "runtime/battle/repo_bailiff.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 326531,
+   "sha256": "944b05f75db07dc1a5b53cc5e304252aacdf7ce5009ea4bf083b3d80a6977227"
+  },
+  {
+   "file": "runtime/battle/repo_camp.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 522097,
+   "sha256": "425866c254bee481578708191ee0ab393dc1979477ea62bd1e072d9cdf594757"
+  },
+  {
+   "file": "runtime/battle/repo_clerk.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 321087,
+   "sha256": "b631de77d3ec16be1adfe0a392a7c23a0850cf40b3754bf2eec2bc42b1205f30"
+  },
+  {
+   "file": "runtime/battle/skeleton.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 386020,
+   "sha256": "9c13d2199f53ce520051926eee24aa1b77e4e1654dba54d9089ea7167a17c67e"
+  },
+  {
+   "file": "runtime/battle/spider.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 395186,
+   "sha256": "26f47565f12de37eac759a34ada09113f8db3d082dbb00423b119b3008e43b10"
+  },
+  {
+   "file": "runtime/battle/street.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 505995,
+   "sha256": "c9c9fd6a5716904b5c46ae10112905d4d58786773f6b6eaca3d85ead85a8f5be"
+  },
+  {
+   "file": "runtime/battle/the_vigil.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 2553206,
+   "sha256": "466274e3d1ba58f8da1e6055fb99d8f7f3556713c0d17599812d5ea234d8207a"
+  },
+  {
+   "file": "runtime/battle/vigil.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 518077,
+   "sha256": "1cebfb9976e3c583d3d24219d9e891ad9d7fa9d5c7df101022c3a31e2dc37363"
+  },
+  {
+   "file": "runtime/battle/wyvern.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 855360,
+   "sha256": "47e1fbe1241c9f2102dfa0bfe6b60eb5536e3e7617187068b10b051ef0b3426d"
+  },
+  {
+   "file": "runtime/bestiary/bat.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 76054,
+   "sha256": "fbcc4da1af2a3a22bd4442fafbac75044d3544c2d7d0efb7ac57f78a2c50cec4"
+  },
+  {
+   "file": "runtime/bestiary/drake.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 83124,
+   "sha256": "5b5a6db9495900c20cad1c1182aa109cd7afe5fca6c2165200e0917056c1270a"
+  },
+  {
+   "file": "runtime/bestiary/golem.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 94903,
+   "sha256": "724bcea6a62863e809c8c96329a756a3023bf8f0dc82807c69516fd104c09fb6"
+  },
+  {
+   "file": "runtime/bestiary/knight.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 73943,
+   "sha256": "83f4c749d6c63432f1bc51228d202fa3263856079b1c98f918776e51dffe7a73"
+  },
+  {
+   "file": "runtime/bestiary/orc.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 97768,
+   "sha256": "06fb918431c4bbb08fe3d6b2d23060b4b6dbea4357604e1e9eaf587377426e30"
+  },
+  {
+   "file": "runtime/bestiary/rat.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 79082,
+   "sha256": "335dd8f25767a89fa44e57ef62d7f57f044ce142995ba3d8bad4bb5fcdc9c2bd"
+  },
+  {
+   "file": "runtime/bestiary/repo_auditor.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 90305,
+   "sha256": "1514dc17639e2e7383e5d3546112479f136a63ed925795744c9981fd54ddbcba"
+  },
+  {
+   "file": "runtime/bestiary/repo_bailiff.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 76466,
+   "sha256": "b1e4a70d16ffbc4e4b7a40fed72d7973a9b5c908dce92a6a875fed1fbab4dc7c"
+  },
+  {
+   "file": "runtime/bestiary/repo_clerk.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 64161,
+   "sha256": "59cb13dfdfe0addc828c050e9360ebeb1eb1c01c53474883d4dfd5621131e72b"
+  },
+  {
+   "file": "runtime/bestiary/the_vigil.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 97296,
+   "sha256": "324d2b6a61a966c0a7fc356f3757433dfdc931df2ecb16a90264bea4c0cbbbc2"
+  },
+  {
+   "file": "runtime/bestiary/wyvern.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 94304,
+   "sha256": "c432d081499894a84d65df1f53e730cac19838c7aa0821b01c7a3e47a5f6bcd4"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-cache-revenant.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 80905,
+   "sha256": "4964bdce54ffeb7358eb621eb0644daaeaf6602a4426754ab2059fbf061e2ec6"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-half-deleted-man.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 60177,
+   "sha256": "1e8b8d24a51706e3b5df2cdffadf7207d26ceedf7d285a2bd66b37bc031a21f9"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-null-weaver.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 81752,
+   "sha256": "d3d1899d92983a159f41d15797f5d5617544622b3c9fb31d707eca455ccc5431"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-orphaned-process.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 51549,
+   "sha256": "a8beed428268680474ad801b8a303863c2f8eba5bab5a56fe247aa197ba1f45a"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-recursion.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 84105,
+   "sha256": "11c4466e4c66ccca052ef8e10239c4187bba743f9e810db27cb8624a07bf457e"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-sediment-golem.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 114771,
+   "sha256": "7c2e0a3c2e394d865752eb49eff02a1de210b406f840728791249eecb1f8cd31"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-stack-of-wolves.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 104004,
+   "sha256": "f2db527f12e2594daaadf0a7fceec7266db4b61fe9413141e03f2e40e8857a75"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-denizen-sump-crawler.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 92779,
+   "sha256": "bbfcd0b3468e8a4eb5dcbc854d9c827b5d7d77301b9d9350f3bc5ac83fdf025c"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-warden-archivist-of-silt.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 100441,
+   "sha256": "1d95216d458db2123c12170c78596be3af145e6f211b0b585445c566e159102d"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-warden-compression-wyrm.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 112679,
+   "sha256": "8afdfcb3d915e8f6abda225a27d75d8891291c9ae01cf6ddf5369afa8a9cd8f9"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-warden-the-foreman.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 107795,
+   "sha256": "b2e0fff8f91d2009bb51dccac813a09095978839fbf1aeb67a2e9460bd2601a4"
+  },
+  {
+   "file": "runtime/bestiary/special/descent-warden-the-long-auditor.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 60579,
+   "sha256": "56e6dcf767cbfca6a1dd9f9ac9fcdc2ef2cbcc87d27c8de19f7ab4a3ddd2ab66"
+  },
+  {
+   "file": "runtime/bestiary/special/dungeon-boss-forgemaster-vulkan.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 112610,
+   "sha256": "224b37c7a1b651f1afb57a6e911cf907b9c2595a9ee6cb26a55a9bfb37c9fcf9"
+  },
+  {
+   "file": "runtime/bestiary/special/dungeon-boss-the-grave-warden.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 92056,
+   "sha256": "d654d560b5a3ecff600f6ae1f9847eda294c666095372509479d82ca5c52450f"
+  },
+  {
+   "file": "runtime/bestiary/special/dungeon-boss-the-rat-king.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 99892,
+   "sha256": "ec8fd68c0e107689b7809fc344d3371f94d7ee071da67c1733c0c505f541e284"
+  },
+  {
+   "file": "runtime/bestiary/special/dungeon-boss-the-unwritten.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 79405,
+   "sha256": "5a135b2b60e1288ad7a41a032565fdef1d29174c27efe9484c7715b57ce59136"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-bleed-through.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 89458,
+   "sha256": "4d431349ccda9767a2819b202fcf64bd5b89b8f5030997e17006eb2df6735482"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-edge-crawler.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 74646,
+   "sha256": "cd1cdcd14dff6e87df69938e4ac056eff28f71130a8928fe68b13801aa60c675"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-half-written-hound.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 69430,
+   "sha256": "e30a8ba6dba4f8340343cfc5bb62f7f710daf9fa07c435fe9337abf03eb9bdfd"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-spilled-thing.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 96994,
+   "sha256": "be0a8030c405dda88eba7a7ebb7c4259256c82e21bbfbca9d7d1606ca8c9d545"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-torn-sentinel.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 82267,
+   "sha256": "7618b1483af2c4ab09a4dabe80480baa0a97dcdd04155791fd7c91696563cdef"
+  },
+  {
+   "file": "runtime/bestiary/special/unstable-rift-unindexed-horror.png",
+   "pack": "RB-ART-003-original-bestiary",
+   "bytes": 96223,
+   "sha256": "b81bff4904a45f95b87a53c503692b3688c943aa757681a4a76521850ea6c797"
   }
  ]
 }

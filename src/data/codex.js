@@ -55,6 +55,8 @@ export const CATEGORY_LIST = Object.values(CATEGORIES);
  *   deeper  optional [{ cycle, text }] appended once you have Ascended enough
  *   quiet   true = no popup, it just appears in the Codex (for small ones)
  */
+import { EMBERFORGE_CODEX } from './emberforge.js';
+
 export const CODEX = [
   // ------------------------------------------------------------
   // THE WORLD
@@ -589,6 +591,7 @@ export const CODEX = [
     and none of them can say where home was.`,
     quiet: true,
   },
+  ...EMBERFORGE_CODEX,
 ];
 
 export const CODEX_BY_ID = Object.fromEntries(CODEX.map(e => [e.id, e]));

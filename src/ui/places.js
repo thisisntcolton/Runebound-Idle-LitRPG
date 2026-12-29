@@ -289,6 +289,7 @@ export function gatePanel() {
 
   return `
     ${header('gate', `${v.completed} expeditions run`)}
+    ${(state.era || 1) < 2 && (state.ascensions || 0) >= 1 ? '<p class="muted">There is a second arch behind the gate, bricked up on this side. Nobody can tell you who did it. The bricks are warm.</p>' : ''}
 
     <div class="section-title">🗺️ Where to</div>
     <div class="card-grid">

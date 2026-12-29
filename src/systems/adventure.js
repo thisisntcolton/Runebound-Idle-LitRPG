@@ -20,6 +20,8 @@
 //  that the road knows you. That is also why chains can be gated on
 //  flags: the payoff for helping somebody is meeting them again.
 // ============================================================
+import { goTo } from './whereabouts.js';
+import { HOME } from '../data/realms.js';
 import { state, charLevel, combatLevel, classBonus } from '../core/state.js';
 import { ADVENTURE, CHAINS, rewardUnit, xpUnit, maxPayout, XP_SHARE } from '../data/adventure.js';
 import { addGold, addItem } from './inventory.js';
@@ -69,6 +71,7 @@ function scheduleNext() {
 export function setOut() {
   const a = adv();
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'adventure' };
   if (!a.nextAt) scheduleNext();
   emit('notify', { type: 'sys', text: '🧭 You set out. The road does the rest.' });

@@ -1,6 +1,8 @@
 # Contract for Milestones 1 and 2
 
-Nothing here is built. M1 is districts, Town Hall and Warehouse. M2 is portals, one shipment route and the scheduler.
+**Status:** M1 is live. M2 and M3 are built and waiting for review; see [M3-REPORT.md](M3-REPORT.md). Where this page and the code differ, the code is right. Decisions A and B are still open.
+
+M1 is districts, Town Hall and Warehouse. M2 is portals, one shipment route and the scheduler.
 
 ## Decisions needed from the owner
 

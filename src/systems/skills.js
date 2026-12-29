@@ -8,6 +8,7 @@ import { levelForXp, SOFT_CAP } from '../core/xp.js';
 import { emit, on } from '../core/events.js';
 import { addItem, hasInputs, consumeInputs } from './inventory.js';
 import { riskFor, guardFor } from '../data/thieving.js';
+import { goTo, placeOfAction } from './whereabouts.js';
 
 // ---------- XP ----------
 export function addXp(skillId, baseAmount, { useMult = true } = {}) {
@@ -94,9 +95,10 @@ export function startSkillAction(skillId, actionId) {
     emit('notify', { type: 'sys', text: `Not enough materials for ${action.name}` });
     return false;
   }
+  if (!goTo(placeOfAction(action))) return false;
   state.activity = { type: 'skill', skillId, actionId, progress: 0 };
-  if (!state.lastAction) state.lastAction = {};
-  state.lastAction[skillId] = actionId;
+  // Hirelings copy whatever you did last, and none of them will go through that door.
+  if (!action.realm) (state.lastAction ??= {})[skillId] = actionId;
   emit('notify', { type: 'sys', text: `Now training: ${SKILLS[skillId].name} — ${action.name}` });
   emit('state-changed');
   return true;
@@ -188,13 +190,14 @@ export function tickActiveSkill(dt) {
  */
 export function hirelingTask(skillId) {
   const assigned = state.hirelingTask?.[skillId];
-  if (assigned && getAction(skillId, assigned)) return assigned;
+  const known = assigned && getAction(skillId, assigned);
+  if (known && !known.realm) return assigned;
   return state.lastAction?.[skillId] || SKILLS[skillId].actions[0].id;
 }
 
 export function setHirelingTask(skillId, actionId) {
   const action = getAction(skillId, actionId);
-  if (!action || !actionOpen(action)) return false;
+  if (!action || !actionOpen(action) || action.realm) return false;
   if (skillLevel(skillId) < action.level) {
     emit('notify', { type: 'sys', text: `Your hireling can't work ${action.name} until ${SKILLS[skillId].name} ${action.level}.` });
     return false;

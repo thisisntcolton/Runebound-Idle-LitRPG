@@ -8,9 +8,10 @@
 // Land follows from finished projects rather than being saved separately,
 // so a save can never say it paid for a district and not have it.
 // ============================================================
-import { state, projectDone } from '../core/state.js';
+import { state, projectDone, questDone } from '../core/state.js';
 import { DISTRICTS, PROJECTS, getProject, districtOfPlot } from '../data/districts.js';
 import { getItem } from '../data/items.js';
+import { getQuest } from '../data/quests.js';
 import { removeItem, itemCount, spendGold } from './inventory.js';
 import { emit } from '../core/events.js';
 
@@ -35,6 +36,7 @@ export function projectBlocked(p) {
   if ((state.era || 1) < 2 || !state.town?.unlocked) return 'Hearthwick is not ready for this yet.';
   const before = (p.after || []).find(id => !projectDone(id));
   if (before) return `Finish ${getProject(before).name} first.`;
+  if (p.quest && !questDone(p.quest)) return `Finish the quest “${getQuest(p.quest).name}” first.`;
   if (p.building && !hasBuilding(p.building)) {
     return `Build the ${p.building === 'pr_town_hall' ? 'Town Hall' : 'Warehouse'} in the Merchant Quarter first.`;
   }

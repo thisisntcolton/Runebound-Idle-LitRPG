@@ -47,6 +47,16 @@ export function validateSave(raw) {
   // A plot list is never trimmed to fit: that would delete buildings.
   if (plotCountOf(raw) > MAX_TOWN_PLOTS) return { ok: false, error: 'too many town plots' };
 
+  // Nor is a realm: past these sizes it is not a save the game could have written.
+  const pr = raw.portalRealms;
+  if (pr !== undefined) {
+    const size = v => (v && typeof v === 'object' ? Object.keys(v).length : 0);
+    if (!pr || typeof pr !== 'object' || Array.isArray(pr)) return { ok: false, error: 'portalRealms must be an object' };
+    if (size(pr.outposts) > 8 || size(pr.shipments) > 24 || size(pr.applied) > 400 || size(pr.history) > 60) {
+      return { ok: false, error: 'too much in portalRealms' };
+    }
+  }
+
   // --- normalize skills, clamp XP ---
   const skills = {};
   for (const id of KNOWN_SKILLS) {

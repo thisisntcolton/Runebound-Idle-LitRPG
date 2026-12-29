@@ -7,11 +7,12 @@
 // long threw the list away and started again. A page from before that,
 // left open in a tab, must therefore never be handed a longer town — and
 // must never be allowed to save over one. It cannot say what it is, so a
-// client that says nothing is taken to be one of those.
+// client that says nothing is taken to be one of those. Protocol 3 knows
+// about the portal realms.
 // ============================================================
 
 /** What this build is. Raise it when an older build would damage a save. */
-export const CLIENT_PROTOCOL = 2;
+export const CLIENT_PROTOCOL = 3;
 
 /** The nine parcels every Hearthwick starts with. Indexes 0-8, forever. */
 export const FIRST_PLOTS = 9;
@@ -21,6 +22,19 @@ export const MAX_TOWN_PLOTS = 18;
 /** The oldest client that can load a town of this many plots unharmed. */
 export function protocolForPlots(count) {
   return Number(count) > FIRST_PLOTS ? 2 : 0;
+}
+
+/**
+ * A client from before the portal realms keeps their field while it plays
+ * but drops it on Ascension: outpost, cargo and first clears with it. So
+ * once somebody has been through the door, only a client that knows about
+ * the door may hold or write the save.
+ */
+export const portalSince = save => { const n = Number(save?.portalRealms?.since); return Number.isFinite(n) && n > 0 ? n : 0; };
+
+/** The oldest client that can hold a save with these in it. */
+export function protocolFor({ plots = 0, since = 0 }) {
+  return Number(since) > 0 ? 3 : protocolForPlots(plots);
 }
 
 export function plotCountOf(save) {

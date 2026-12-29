@@ -3,7 +3,7 @@
 // ============================================================
 import { state, playerAccuracy, playerMaxHit, playerMinHit, playerDefenseRating,
          damageReduction, attackInterval, maxHp, combatLevel,
-         combatXpMultiplier, dropRateMultiplier, BALANCE } from '../core/state.js';
+         combatXpMultiplier, dropRateMultiplier, BALANCE, questDone, realmSeen } from '../core/state.js';
 import { getZone, getMonster } from '../data/monsters.js';
 import { getAction } from '../data/skills.js';
 import { getDungeon, waveMonster, totalWaves } from '../data/dungeons.js';
@@ -29,6 +29,9 @@ import { onUnstableKill, waveMonsterFor, failRun } from './unstable.js';
 import { applyStrike, strikeWillFire, applyGuard, applySurvival, tickUtility, autoElixirWants,
          shredFactor, clearShred, rollTome } from './abilities.js';
 import { drinkPotion } from './potions.js';
+import { goTo } from './whereabouts.js';
+import { HOME } from '../data/realms.js';
+import { clearTactic, foeTime, foeTakes, foeSwing, foeSwung, softenHeat } from './heat.js';
 
 const RESPAWN_MS = 1200;
 const WAVE_MS = 800; // short breather between rift waves
@@ -60,12 +63,14 @@ export function currentMonster() {
 export function startCombat(zoneId, monsterId) {
   const zone = getZone(zoneId);
   const monster = getMonster(zoneId, monsterId);
-  if (!zone || !monster) return false;
+  if (!zone || !monster || (zone.realm && !realmSeen(zone.realm)) || (monster.quest && !questDone(monster.quest))) return false;
   if (combatLevel() < zone.level && !ignoresZoneGate()) {
     emit('notify', { type: 'sys', text: `${zone.name} requires Combat Lv. ${zone.level}` });
     return false;
   }
   stopActivity({ silent: true });
+  goTo(zone.realm || HOME);
+  clearTactic();
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
@@ -102,6 +107,7 @@ export function startDescent() {
   const d = deep();
   if ((state.era || 1) < 2) return false;
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
@@ -139,6 +145,7 @@ export function startBossFight() {
   if (!bossIsUp()) return false;
   if (!bossEngage()) return false;         // locks in preparation for this round
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
@@ -175,6 +182,7 @@ export function startBossFight() {
 export function startGuardFight(guard, resume = null) {
   if (!guard) return false;
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
@@ -229,6 +237,7 @@ export function startDungeon(dungeonId) {
     return false;
   }
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = dungeonId;
@@ -608,12 +617,13 @@ function runCombatTick(dt) {
       resetQuarry();     // a fresh target earns a fresh guaranteed hit
       clearBurn();       // the last one's fire dies with it
       clearShred();      // and its broken guard does not transfer
+      clearTactic();     // nor does whatever it was half-way through
     }
     return;
   }
 
   c.playerTimer += dt;
-  c.monsterTimer += dt;
+  c.monsterTimer += monster.habit ? foeTime(dt, monster) : dt;
 
   // Mage's Ember burns between swings
   const burn = tickBurn(dt);
@@ -674,7 +684,7 @@ function runCombatTick(dt) {
       if (strike.label) state.abilities.primed = false;
       let total = 0;
       for (let h = 0; h < strike.hits; h++) {
-        const dmg = strike.damage;
+        const dmg = monster.habit ? Math.max(1, Math.floor(strike.damage * foeTakes(monster, strike.pierce))) : strike.damage;
         c.monsterHp -= dmg;
         total += dmg;
         if (dmg > state.stats.highestDamage) state.stats.highestDamage = dmg;
@@ -731,9 +741,12 @@ function runCombatTick(dt) {
   if (c.monsterTimer >= monster.attackSpeed) {
     c.monsterTimer -= monster.attackSpeed;
     const hitChance = monster.attack / (monster.attack + playerDefenseRating() + BALANCE.ACCURACY_DEFENSE_CONSTANT);
-    if (Math.random() < hitChance) {
-      const raw = 1 + Math.floor(Math.random() * monster.maxHit);
+    // What a creature of Emberforge does with this swing (systems/heat.js). Null for everything else.
+    const move = monster.habit ? foeSwing(monster) : null;
+    if ((move?.special && move.habit.kind === 'pulse') || Math.random() < hitChance) {
+      const raw = (1 + Math.floor(Math.random() * monster.maxHit)) * (move?.mult || 1);
       let dmg = Math.max(1, Math.floor(raw * (1 - damageReduction())));
+      if (move?.heat) dmg = softenHeat(dmg);
       dmg = applyGuard(dmg);   // parry / iron stance / thornmail / aegis
       // The Warden's whole identity: a share of everything that lands on
       // you goes straight back. Banked alongside Thornmail's share and
@@ -748,9 +761,10 @@ function runCombatTick(dt) {
       }
       if (dmg > 0) {
         c.playerHp -= dmg;
-        emit('combat-hit', { source: 'enemy', damage: dmg });
+        emit('combat-hit', { source: 'enemy', damage: dmg, special: move?.special ? move.habit.kind : null });
         addXp('defense', dmg * 1.2 * combatXpFactor(), { useMult: false });
       }
+      if (move) foeSwung(monster, move);
       // Thornmail returns a share of the blow. Banked by applyGuard and
       // spent here, once the hit it is answering has actually landed.
       if (c.pendingThorns > 0) {
@@ -767,7 +781,8 @@ function runCombatTick(dt) {
       if (c.playerHp <= 0 && !saved) { onDeath(); return; }
       tryEat();
     } else {
-      emit('combat-hit', { source: 'enemy', damage: 0, missed: true });
+      emit('combat-hit', { source: 'enemy', damage: 0, missed: true, special: move?.special ? move.habit.kind : null });
+      if (move) foeSwung(monster, move);
       addXp('defense', 2 * combatXpFactor(), { useMult: false });
     }
   }

@@ -7,16 +7,17 @@
 // to game state, and uses its own random numbers so that watching a fight
 // cannot change the next roll.
 // ============================================================
+import { framePlace } from '../data/battle-art.js';
 
 /** Longest a pose runs. Faster fighters get shorter poses, never later hits. */
-const POSE_MS = { strike: 300, hurt: 260, guard: 320, defeat: 620, enter: 320, victory: 900 };
-const RANK = { idle: 0, enter: 1, hurt: 2, guard: 3, strike: 4, victory: 5, defeat: 6 };
+const POSE_MS = { strike: 300, special: 420, hurt: 260, guard: 320, defeat: 620, enter: 320, victory: 900 };
+const RANK = { idle: 0, enter: 1, hurt: 2, guard: 3, strike: 4, special: 4, victory: 5, defeat: 6 };
 const HOLDS = new Set(['defeat']);
 const WINDUP_MS = 420;
 export const LINGER_MS = 1900;
 /** Effects on screen at once. Past this the oldest gives way. */
 export const MAX_EFFECTS = 14;
-const EFFECT_MS = { text: 900, slash: 260, projectile: 200, burst: 380, burn: 420, heal: 620, ward: 420, loot: 2100 };
+const EFFECT_MS = { text: 900, slash: 260, projectile: 200, burst: 380, burn: 420, pulse: 520, spit: 200, heal: 620, ward: 420, loot: 2100 };
 
 /** Small seeded generator for placement only. */
 export function cosmeticRandom(seed = 0x52554e45) {
@@ -30,6 +31,8 @@ export function cosmeticRandom(seed = 0x52554e45) {
 }
 
 const fighter = () => ({ clip: 'idle', at: 0, length: 0, age: 0, timer: 0, interval: 0 });
+/** The kinds of heavy blow that burn. */
+const HOT = new Set(['spit', 'cast', 'pulse']);
 const HIT_NAMES = { 'your companion': 'pet', Thornmail: 'thorns' };
 
 export class BattleModel {
@@ -47,6 +50,8 @@ export class BattleModel {
     this.outcomeAt = 0;
     this.down = false;
     this.warded = false;
+    this.stance = null;
+    this.stanceAge = 0;
     this.petAt = Infinity;
     this.hero = fighter();
     this.foe = fighter();
@@ -68,7 +73,7 @@ export class BattleModel {
     if (name === 'loot') { this.effect('loot', 'foe', { itemId: data.itemId, qty: data.qty }); return; }
     if (name !== 'combat-hit') return;
 
-    const { source, damage, missed, ability } = data;
+    const { source, damage, missed, ability, special } = data;
     if (source === 'heal') { this.effect('heal', 'hero'); this.text('hero', `+${damage}`, 'heal'); return; }
     if (source === 'burn') { this.effect('burn', 'foe'); this.text('foe', `-${damage}`, 'burn', damage); return; }
     if (source === 'parry') {
@@ -80,10 +85,13 @@ export class BattleModel {
     }
     if (source === 'enemy') {
       // A parry has already shown the swing it turned aside.
-      this.pose(this.foe, 'strike', this.foe.interval);
+      this.pose(this.foe, special ? 'special' : 'strike', this.foe.interval);
+      if (special === 'pulse') this.effect('pulse', 'foe');
+      if (special === 'spit' || special === 'cast') this.effect('spit', 'hero');
       if (missed) { this.text('hero', 'MISS', 'miss'); return; }
       if (this.warded) { this.pose(this.hero, 'guard'); this.effect('ward', 'hero'); }
       else { this.pose(this.hero, 'hurt', this.hero.interval); this.effect('slash', 'hero'); }
+      if (HOT.has(special)) this.effect('burst', 'hero', { tone: 'fire', delay: special === 'pulse' ? 0 : EFFECT_MS.spit });
       this.text('hero', `-${damage}`, 'harm', damage);
       return;
     }
@@ -92,7 +100,9 @@ export class BattleModel {
     if (kind === 'swing') this.pose(this.hero, 'strike', this.hero.interval);
     if (kind === 'pet') this.petAt = 0;
     if (missed) { this.text('foe', 'MISS', 'miss'); return; }
-    this.pose(this.foe, 'hurt', this.foe.interval);
+    // A shut shell does not flinch, and shows why the number was small.
+    if (this.stance === 'shut') this.effect('ward', 'foe');
+    else this.pose(this.foe, 'hurt', this.foe.interval);
     if (kind === 'thrown') { this.effect('projectile', 'foe'); this.effect('burst', 'foe', { tone: 'fire', delay: EFFECT_MS.projectile }); }
     else if (kind === 'thorns') this.effect('ward', 'foe');
     else this.effect('slash', 'foe', { tone: ability && kind === 'swing' ? 'ability' : '' });
@@ -121,6 +131,7 @@ export class BattleModel {
     }
     this.down = !!fight.down;
     this.warded = !!fight.warded;
+    if ((fight.stance || null) !== this.stance) { this.stance = fight.stance || null; this.stanceAge = 0; }
     Object.assign(this.hero, { timer: fight.heroTimer, interval: fight.heroInterval });
     Object.assign(this.foe, { timer: fight.foeTimer, interval: fight.foeInterval });
   }
@@ -174,6 +185,7 @@ export class BattleModel {
       if (who.at >= who.length && !HOLDS.has(who.clip)) { who.clip = 'idle'; who.at = 0; who.length = 0; }
     }
     this.petAt += dt;
+    this.stanceAge += dt;
     for (const e of this.effects) e.at += dt;
     this.effects = this.effects.filter(e => e.at < e.delay + e.life);
     if (this.outcome) {
@@ -187,9 +199,11 @@ export class BattleModel {
   view(name) {
     const who = this[name];
     if (who.clip !== 'idle') return { clip: who.clip, progress: Math.min(1, who.at / who.length), age: who.age };
+    const stance = name === 'foe' && this.live && !this.down ? this.stance : null;
+    if (stance === 'shut' || stance === 'open') return { clip: stance, progress: Math.min(1, this.stanceAge / 640), age: who.age };
     if (this.live && !this.down && who.interval > 0) {
       const wait = Math.min(WINDUP_MS, who.interval * .45), left = who.interval - who.timer;
-      if (left < wait) return { clip: 'windup', progress: 1 - Math.max(0, left) / wait, age: who.age };
+      if (left < wait) return { clip: stance === 'tell' ? 'telegraph' : 'windup', progress: 1 - Math.max(0, left) / wait, age: who.age };
     }
     return { clip: 'idle', progress: 0, age: who.age };
   }
@@ -201,19 +215,21 @@ export class BattleModel {
  * the engine says it did, however fast the fighter is.
  */
 export function sheetFrame(art, { clip, progress, age }) {
+  const own = art.clips[{ shut: 'guard', open: 'cooldown', enter: 'approach' }[clip] || clip];
   const pick = (source, from, to, share) => {
     const times = source.durations.slice(from, to), total = times.reduce((a, b) => a + b, 0);
     let left = Math.min(.9999, share) * total;
-    for (let i = 0; i < times.length; i++) { left -= times[i]; if (left < 0) return { row: source.row, column: from + i }; }
-    return { row: source.row, column: to - 1 };
+    for (let i = 0; i < times.length; i++) { left -= times[i]; if (left < 0) return framePlace(art, source, from + i); }
+    return framePlace(art, source, to - 1);
   };
   const { idle, attack, hurt, defeat } = art.clips;
-  if (clip === 'windup') return pick(attack, 0, attack.contact, progress);
-  if (clip === 'strike') return pick(attack, attack.contact, attack.durations.length, progress);
+  if (clip === 'telegraph' && own) return pick(own, 0, own.durations.length, progress);
+  if (clip === 'special' && own) return pick(own, own.contact, own.durations.length, progress);
+  if (clip === 'windup' || clip === 'telegraph') return pick(attack, 0, attack.contact, progress);
+  if (clip === 'strike' || clip === 'special') return pick(attack, attack.contact, attack.durations.length, progress);
   if (clip === 'hurt') return pick(hurt, 0, hurt.durations.length, progress);
   if (clip === 'defeat') return pick(defeat, 0, defeat.durations.length, progress);
-  const own = clip !== 'idle' && art.clips[clip];
-  if (own) return pick(own, 0, own.durations.length, progress);
+  if (clip !== 'idle' && own) return pick(own, 0, own.durations.length, progress);
   const loop = idle.durations.reduce((a, b) => a + b, 0);
   return pick(idle, 0, idle.durations.length, (age % loop) / loop);
 }
@@ -226,13 +242,17 @@ export function standIn({ clip, progress: p, age }) {
   const still = { forward: 0, lift: 0, turn: 0, wide: 1, tall: 1, fade: 1 };
   const arc = Math.sin(Math.PI * p);
   switch (clip) {
+    case 'telegraph':
     case 'windup': return { ...still, forward: -9 * p, turn: -5 * p, tall: 1 - .03 * p };
+    case 'special':
     case 'strike': {
       const reach = p < .3 ? p / .3 : 1 - (p - .3) / .7;
       return { ...still, forward: -9 * (1 - Math.min(1, p / .15)) + 34 * reach, turn: 9 * reach, wide: 1 + .04 * reach };
     }
     case 'hurt': return { ...still, forward: -11 * arc, turn: -6 * arc, wide: 1 - .03 * arc };
     case 'guard': return { ...still, forward: -4 * arc, tall: 1 - .06 * arc, wide: 1 + .04 * arc };
+    case 'shut': return { ...still, forward: -6, tall: .88, wide: 1.05 };
+    case 'open': return { ...still, forward: -5, turn: -4, tall: .96 };
     case 'defeat': return { ...still, forward: -16 * p, turn: -82 * p * p, fade: 1 - .55 * p };
     case 'enter': return { ...still, forward: -26 * (1 - p), fade: p };
     case 'victory': return { ...still, lift: 14 * Math.abs(Math.sin(Math.PI * 2 * p)) * (1 - p * .5) };

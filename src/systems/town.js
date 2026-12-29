@@ -622,16 +622,16 @@ export function activeTownBuffs() {
 
 /**
  * @param seconds  how much of the absence counts (after the offline cap)
+ * @param alongside called with (ms, until) as each few minutes are played, for
+ *                 whatever shares the town's clock: outposts and cargo
  * @param away     how long it really was; a raid's shutdown is measured from its start
  */
-export function processTownOffline(seconds, away = seconds) {
+export function processTownOffline(seconds, away = seconds, alongside = () => {}) {
   const t = state.town;
   const now = Date.now(), leftAt = now - away * 1000;
-  if (!t?.unlocked) return null;
   const gains = { gold: 0, cycles: 0 };
-  const goldBefore = state.gold;
 
-  const working = t.plots.map((plot, i) => {
+  const working = (t?.unlocked ? t.plots : []).map((plot, i) => {
     const def = getBuilding(plot.building), mods = plotModifiers(i);
     if (!def || mods.count === 0) return null;
     // A raided building is as shut while you are gone as while you watch:
@@ -642,16 +642,18 @@ export function processTownOffline(seconds, away = seconds) {
   // Every business moves through the absence together, a few minutes at a
   // time, so what one puts in the Warehouse at noon another can use at one.
   const end = leftAt + seconds * 1000, STEP = 5 * 60 * 1000;
-  for (let to = Math.min(end, leftAt + STEP); ; to = Math.min(end, to + STEP)) {
+  for (let from = leftAt, to = Math.min(end, leftAt + STEP); ; from = to, to = Math.min(end, to + STEP)) {
+    const before = state.gold;
     for (const w of working) {
       while (w.next + w.cycleMs <= to) {
         w.next += w.cycleMs;
         if (completeCycle(w.i, w.plot, w.def, w.mods, w.next)) gains.cycles++;
       }
     }
+    gains.gold += state.gold - before;    // a net loss is reported as one
+    alongside(to - from, to);
     if (to >= end) break;
   }
-  gains.gold = state.gold - goldBefore;   // a net loss is reported as one
   return gains.cycles > 0 ? gains : null;
 }
 

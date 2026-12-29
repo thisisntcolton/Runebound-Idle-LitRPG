@@ -2,7 +2,8 @@ import { art, abilityIcon } from './realm-art.js';
 // ============================================================
 // ABILITIES PANEL — loadout slots, known tomes, unlock status
 // ============================================================
-import { state } from '../core/state.js';
+import { state, realmSeen } from '../core/state.js';
+import { EMBERFORGE_ABILITIES } from '../data/emberforge.js';
 import { SLOTS, ABILITY_LIST, SLOT_UNLOCK_ENCHANT, tomeIdFor } from '../data/abilities.js';
 import { getItem } from '../data/items.js';
 import { abilityStatus, knowsAbility, weaponEnchant, slotUnlocked,
@@ -34,6 +35,9 @@ function abilityCard(ab, { known, equipped, slotOpen }) {
         : ''}
     </div>`;
 }
+
+/** The realm's own abilities are listed once it has been seen, or if one is somehow already known. */
+const shown = () => [...ABILITY_LIST, ...Object.values(EMBERFORGE_ABILITIES).filter(a => realmSeen('emberforge') || knowsAbility(a.id))];
 
 export function abilitiesPanel() {
   const status = abilityStatus();
@@ -78,7 +82,7 @@ export function abilitiesPanel() {
        each card below says where to look. Sealing an Unstable Rift is the single best odds in the game.</div>`;
 
   const bySlot = SLOTS.map(s => {
-    const list = ABILITY_LIST.filter(a => a.slot === s.id).map(ab => abilityCard(ab, {
+    const list = shown().filter(a => a.slot === s.id).map(ab => abilityCard(ab, {
       known: knowsAbility(ab.id),
       equipped: state.abilities?.equipped?.[s.id] === ab.id,
       slotOpen: slotUnlocked(s.id),
@@ -86,12 +90,12 @@ export function abilitiesPanel() {
     return `<div class="section-title">${s.icon} ${s.name} abilities</div><div class="card-grid">${list}</div>`;
   }).join('');
 
-  const knownCount = ABILITY_LIST.filter(a => knowsAbility(a.id)).length;
+  const knownCount = shown().filter(a => knowsAbility(a.id)).length;
 
   return `
     <div class="panel-header">
       <div class="panel-title">${art('abilities', 'rune-burst')} Combat Abilities</div>
-      <div class="panel-subtitle">${knownCount} / ${ABILITY_LIST.length} learned · weapon +${ench}</div>
+      <div class="panel-subtitle">${knownCount} / ${shown().length} learned · weapon +${ench}</div>
     </div>
     <div class="panel-desc">You pick the loadout; your hero executes it. Abilities fire automatically on cooldown —
     the Strike slot also has a manual trigger in the Fight view if you want a hand in it.

@@ -5,15 +5,17 @@
 // render.js and carried out in systems/projects.js or systems/warehouse.js.
 // ============================================================
 import { state, projectDone } from '../core/state.js';
-import { getBuilding, INPUT_CATEGORIES } from '../data/town.js';
+import { getBuilding, INPUT_CATEGORIES, MAX_BUILDING_LEVEL } from '../data/town.js';
 import { getProject } from '../data/districts.js';
 import { getItem } from '../data/items.js';
-import { plotStatus, plotReport, orderFor } from '../systems/town.js';
+import { plotStatus, plotReport, orderFor, plotsAvailable } from '../systems/town.js';
 import { visibleDistricts, districtStatus, projectView, projectViews } from '../systems/projects.js';
 import { warehouse, shelved, keptBack, storable, routeOf, automatic, hasWarehouse, warehouseShut, SHIFT_CHOICES } from '../systems/warehouse.js';
 import { haltedMinutesLeft } from '../systems/unstable.js';
 import { fmt, fmtInt } from '../core/format.js';
 import { ART_ROOT, itemIcon } from './realm-art.js';
+import { inboundBlock } from './cargo.js';
+import { inbound } from '../systems/cargo.js';
 
 export const needLabel = need => INPUT_CATEGORIES[need]?.label || getItem(need)?.name || need;
 
@@ -49,26 +51,37 @@ export function districtTabs(selected) {
 }
 
 const LEGACY = ['lumber_yard', 'market_stall', 'cafe', 'apothecary', 'smithy', 'inn', 'hatchery', 'herb_garden', 'quarry'];
-const PADS = [19.2, 49.76, 80.74];
+/** Where each parcel's building stands on its district's painting: across, down and wide, in percent. */
+const DISTRICT_ART = {
+  old_hearthwick: { image: 'old-hearthwick', width: 16.6, ratio: '1280/827',
+    pads: [[22.1, 31.9], [49.9, 31.9], [78.4, 31.9], [21.6, 54.8], [50.1, 54.8], [78.3, 54.8], [20.6, 78.7], [50.1, 78.7], [78.9, 78.7]] },
+  merchant_quarter: { image: 'merchant-quarter', width: 17.2, ratio: '16/9', pads: [[19.2, 62.7], [49.76, 62.7], [80.74, 62.7]] },
+};
 /** File for a civic building, as it stands today. */
 export const civicArt = id => `${ART_ROOT}buildings/${id === 'pr_warehouse' && projectDone('great_warehouse') ? 'pr_warehouse_advanced' : id}.png`;
 
-function standing(building, x) {
-  if (!building) return '';
+/** Whatever is really on a parcel: a building at its real size, a site waiting for one, or a sign. */
+function standing(index, [x, y], width) {
+  const plot = state.town.plots[index], building = plot?.building;
+  const spot = (w, cls, image) => `<button class="rb-standing ${cls}" tabindex="-1" aria-hidden="true" data-act="select-plot" data-plot="${index}" style="left:${x}%;top:${y}%;width:${w}%;${image}"></button>`;
+  const prop = n => `background-image:url(${ART_ROOT}realms/modular-props.png);background-size:400% 300%;background-position:${(n % 4) * 33.333}% ${Math.floor(n / 4) * 50}%`;
+  if (!building) return plot?.owned ? spot(width * .5, 'prop', prop(11)) : index < plotsAvailable() ? spot(width * .42, 'prop', prop(4)) : '';
   const cell = LEGACY.indexOf(building), known = getBuilding(building);
   if (!known) return '';
   const image = cell < 0 ? `background-image:url(${civicArt(building)})`
     : `background-image:url(${ART_ROOT}buildings/buildings-legacy.png);background-size:300% 300%;background-position:${(cell % 3) * 50}% ${Math.floor(cell / 3) * 50}%`;
-  return `<span class="rb-standing" style="left:${x}%;${image}"></span>`;
+  const grown = known.civic ? 1 : .8 + .2 * (Math.min(plot.level, MAX_BUILDING_LEVEL) - 1) / Math.max(1, MAX_BUILDING_LEVEL - 1);
+  return spot(width * grown, !known.civic && troubled(index) ? 'still' : '', image);
 }
 
 /** The district's own picture. Decoration: the parcel cards below it are the controls. */
 export function districtScene(d) {
-  if (d.id !== 'merchant_quarter') return '';
+  const look = DISTRICT_ART[d.id];
+  if (!look) return '';
   const open = districtStatus(d) === 'open';
-  return `<div class="rb-district-scene ${open ? '' : 'waiting'}" role="img" aria-label="${d.name}">
-    <img src="${ART_ROOT}locations/merchant-quarter.webp" alt="" decoding="async">
-    ${open ? PADS.map((x, i) => standing(state.town.plots[d.first + i]?.building, x)).join('') : ''}</div>`;
+  return `<div class="rb-district-scene ${open ? '' : 'waiting'}" style="aspect-ratio:${look.ratio}" role="group" aria-label="${d.name}, as it stands">
+    <img src="${ART_ROOT}locations/${look.image}.webp" alt="" decoding="async">
+    ${open ? look.pads.map((at, i) => standing(d.first + i, at, look.width)).join('') : ''}</div>`;
 }
 
 /** What stands in for parcels while a district is not yours. Null once it is. */
@@ -93,7 +106,7 @@ export function projectCard(view) {
     <div class="rb-project-lines">${lines.map(l => {
       const name = l.item ? l.item.name : 'Gold', icon = l.item ? itemIcon(l.item) : '🪙';
       return `<div class="rb-project-line ${l.left ? '' : 'met'}"><span class="rb-line-icon">${icon}</span>
-        <span><b>${name}</b><small>${fmt(l.given)} of ${fmt(l.need)} given${l.left ? ` · you have ${fmt(l.have)}` : ''}</small></span>
+        <span><b>${name}</b><small>${fmt(l.given)} of ${fmt(l.need)} given${l.left ? ` · you have ${fmt(l.have)}` : ''}${l.left && l.item && inbound(l.item.id) ? ` · ${fmt(inbound(l.item.id))} on the road` : ''}</small></span>
         ${l.left ? `<button class="btn btn-sm" data-act="project-give" data-project="${p.id}" data-key="${l.key}" ${!blocked && l.have > 0 ? '' : 'disabled'} aria-label="Give ${name}">Give ${fmt(Math.min(l.left, Math.max(0, l.have)))}</button>` : '<span class="pill">Done</span>'}</div>`;
     }).join('')}</div>
     ${blocked ? `<div class="lock-req">${blocked}</div>`
@@ -115,6 +128,7 @@ export function hallPanel() {
     <div class="rb-hall-list">${rows.map(({ plot, i, def }) => `
       <button class="rb-hall-row ${troubled(i) ? 'trouble' : ''}" data-act="select-plot" data-plot="${i}">
         <span class="card-icon">${def.icon}</span><span><b>${def.name}</b><small>Parcel ${i + 1} · level ${plot.level}</small></span><span>${statusText(i)}</span></button>`).join('')}</div>
+    ${inboundBlock()}
     <div class="section-title">📜 Civic projects</div>
     <div class="rb-project-grid">${views.map(projectCard).join('')}</div>`;
 }
@@ -139,6 +153,7 @@ export function warehousePanel() {
     ${auto ? `<div class="shop-row"><div class="shop-row-info"><div class="shop-row-title">Take in raw goods from the town</div>
       <div class="shop-row-desc">Logs, fish, herbs and ore your businesses produce go ${w.collect ? 'onto these shelves' : 'to your bags'}.</div></div>
       <button class="btn btn-sm ${w.collect ? 'btn-primary' : ''}" data-act="wh-collect" data-on="${w.collect ? '' : '1'}" aria-pressed="${!!w.collect}">${w.collect ? 'On' : 'Off'}</button></div>` : ''}
+    ${inboundBlock()}
     <div class="section-title">📦 On the shelves</div>
     ${shelves.length ? shelves.map(id => goods(id, `${fmtInt(shelved(id))} here · ${keptBack(id) ? `businesses must leave ${fmtInt(keptBack(id))}` : 'businesses may use all of it'}`,
       `<span class="rb-row-buttons">${[[0, 'Keep 0'], [100, 'Keep 100'], [1000, 'Keep 1,000']].map(([n, t]) => `<button class="btn btn-sm ${keptBack(id) === n ? 'btn-primary' : ''}" data-act="wh-keep" data-item="${id}" data-qty="${n}" aria-pressed="${keptBack(id) === n}" aria-label="${t} ${getItem(id).name}">${t}</button>`).join('')}

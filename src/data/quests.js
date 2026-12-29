@@ -14,6 +14,8 @@
 // Main quests form a chain via `requires`.
 // ============================================================
 
+import { REALM_QUESTS } from './emberforge.js';
+
 export const MAIN_QUESTS = [
   {
     id: 'status_awake', name: 'Status: Awake', giver: 'The System',
@@ -426,5 +428,6 @@ export const BOUNTIES = [
   { zone: 'dragonspire', count: 25, gold: 22000 },
 ];
 
-export const ALL_QUESTS = [...MAIN_QUESTS, ...SIDE_QUESTS, ...DEEDS];
+export { REALM_QUESTS };
+export const ALL_QUESTS = [...MAIN_QUESTS, ...SIDE_QUESTS, ...DEEDS, ...REALM_QUESTS];
 export function getQuest(id) { return ALL_QUESTS.find(q => q.id === id); }

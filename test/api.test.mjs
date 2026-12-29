@@ -587,6 +587,35 @@ test('reset: works for an account with nothing saved, and a signed-out reset win
 
 // ---------- Towns with districts ----------
 
+test('realms: once somebody has been through the door, an older page can neither fetch nor overwrite', async () => {
+  const saveApi = await import('../api/save.js');
+  const { sessionCookie } = await import('../api/_lib/session.js');
+  const { db } = await import('../api/_lib/db.js');
+  const sql = db(), me = 'github:3003', cookie = sessionCookie({ id: me }).split(';')[0];
+  const call = async (method, path, body) => {
+    const res = await saveApi[method](req(path, { method, headers: { 'content-type': 'application/json', cookie }, body: body && JSON.stringify(body) }));
+    return { status: res.status, ...(await res.json()) };
+  };
+  await sql`DELETE FROM saves WHERE user_id = ${me}`;
+  const realms = (more = {}) => ({ v: 1, at: 'emberforge', since: 0, seen: {}, tally: {}, firstClears: {}, paid: {}, outposts: {}, depots: {}, shipments: {}, applied: [], history: [], nextShipment: 1, draft: null, ...more });
+
+  // Before the first journey the old page still works.
+  const before = await call('POST', '/api/save', { save: makeSave({ portalRealms: realms() }), force: true, revision: null, client: 2 });
+  assert.equal(before.status, 200); assert.equal((await call('GET', '/api/save?client=2')).status, 200);
+
+  const full = realms({ since: 1799109901000, firstClears: { pr_emberforge_crucible_warden: 5 }, shipments: { s1: { id: 's1', goods: { trout: 9 }, state: 'transit', left: 10 } } });
+  assert.equal((await call('POST', '/api/save', { save: makeSave({ portalRealms: full }), force: true, revision: before.revision, client: 2 })).status, 426);
+  const kept = await call('POST', '/api/save', { save: makeSave({ portalRealms: full }), force: true, revision: before.revision, client: 3 });
+  assert.equal(kept.status, 200);
+  assert.equal((await call('GET', '/api/save?client=2')).status, 426);
+  // An older page's save, with the realms dropped or never there.
+  assert.equal((await call('POST', '/api/save', { save: makeSave(), force: true, revision: kept.revision, client: 2 })).status, 426);
+  assert.deepEqual((await call('GET', '/api/save?client=3')).save.portalRealms, full, 'every field comes back as it went');
+  const tooMuch = realms({ since: 1, shipments: Object.fromEntries(Array.from({ length: 25 }, (_, i) => ['s' + i, {}])) });
+  assert.equal((await call('POST', '/api/save', { save: makeSave({ portalRealms: tooMuch }), force: true, revision: kept.revision, client: 3 })).status, 400);
+  await sql`DELETE FROM saves WHERE user_id = ${me}`;
+});
+
 test('town: a page too old for a long town can neither fetch it nor save over it', async () => {
   const saveApi = await import('../api/save.js');
   const townApi = await import('../api/town.js');
