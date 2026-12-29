@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "checks": {
+    "filesHashAndDimensions": 70,
+    "modularPieces": 112,
+    "itemIcons": 56,
+    "legacyItemIdMappings": 28,
+    "proposedUnregisteredMailMappings": 28,
+    "fullSuitsRendered": 14,
+    "sharedAnimationKeyframesSampled": 100,
+    "mixedBuildMotionSamples": 30,
+    "totalRasterChecks": 148,
+    "clippedSampledFrames": 0,
+    "helmetToggle": "same look and equipment",
+    "reducedMotion": "pixel-equal idle",
+    "registryCatalog": "56 matching IDs",
+    "fallbacks": "legacy/unknown/wrong slot/proposed gated, weapon exact fallback"
+  },
+  "renderer": "sharp/librsvg; standalone armory adapter, not a real browser or game integration",
+  "setRenders": [
+    {
+      "set": "plate/bronze",
+      "sha256": "dd3e4e1096f01fea9a166c253dce0a03e28a44601c867cdb6762eb35a53a1f12"
+    },
+    {
+      "set": "mail/copperweave",
+      "sha256": "5a415cf723ce526988f4a200e852039c3840f05dd3d2eed8789b65e0235ea652"
+    },
+    {
+      "set": "plate/iron",
+      "sha256": "bfd0f6482b433ec052ad92c4a23f04851036458edcb564fc4e25fab7b4b92624"
+    },
+    {
+      "set": "mail/ironmail",
+      "sha256": "6098d9af9a7c4d8f63db4e9388dd2c72031904254e81caaa6281d94685169009"
+    },
+    {
+      "set": "plate/steel",
+      "sha256": "37c16b6e07ce6af81174a7b069f80481ba086902b98a843cac0fe14ad70cba7d"
+    },
+    {
+      "set": "mail/steelmail",
+      "sha256": "b2bfa3903929b962c56865989ee70b4319cda1c841b1f9e2f0bd62febb334f1c"
+    },
+    {
+      "set": "plate/mythril",
+      "sha256": "788a69e49e35850d8da736950877f941a8fdcd04fd0b3811d41f7e00e922391a"
+    },
+    {
+      "set": "mail/silverweave",
+      "sha256": "e835ef1ad1330ac37dcd8a97b0900e8e738e11a3bd16a7bcd587cea00bbbe5fa"
+    },
+    {
+      "set": "plate/runite",
+      "sha256": "3f9f0c4dcd22c73febaa8916eb681b1c450a6c85aba0c7285400adc3b24af857"
+    },
+    {
+      "set": "mail/runemail",
+      "sha256": "59a91d75cb7ae1667365c22721a5a0e1d4bc44a72ece0fb15763a77a5e2be978"
+    },
+    {
+      "set": "plate/adamant",
+      "sha256": "0fe6ffed5e72be4de20761156bc84680b596cefacf83fb3580eda9ed41b77c45"
+    },
+    {
+      "set": "mail/cinderweave",
+      "sha256": "918028b8a799d1707b9519536120e42ef398714807be47601a3ff92fe901496f"
+    },
+    {
+      "set": "plate/starfall",
+      "sha256": "7991da24c24c60fc1ee6f1aab9ad59d09b616fde478c79bb65db169195df6b82"
+    },
+    {
+      "set": "mail/celestial",
+      "sha256": "af18d6245d65cba65973ca4631a6c224639cf50528a344b04d8f6a135a2e137b"
+    }
+  ]
+}

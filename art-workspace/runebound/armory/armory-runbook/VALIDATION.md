@@ -1,0 +1,8 @@
+# Design/art validation — 2026-12-29
+
+- The two catalogs contain 216 distinct IDs (168 core armor/weapon + 48 named-set/accessory/regional).
+- 54 existing IDs (35 core metal gear + 7 original accessories + all 12 Emberforge gear entries) were verified against the new main 1a5299d's generated core, literal definitions and Emberforge helper-prefixed definitions. The four current Emberforge armor pieces map to a proposed set tag, not duplicate items.
+- 162 IDs are proposals. A static collision scan found zero conflicts with literal and core generated main IDs, Emberforge helper-prefixed IDs, or the older 200-item runbook proposal IDs. This does not replace actual full generated registry, dynamic ID and future Portal Realm feature-branch collision tests before implementation. Existing named items beyond the catalog remain untouched.
+- 112 armor pieces: 28 existing Plate IDs + 84 proposed pieces across Mail, Leather, Cloth. No new items registered.
+- Armory/RB-ART-005: 14 sets, 112 independently generated parts, 56 individual icons, 70 file dimension/hash checks, 148 standalone SVG raster checks including 100 authored keyframes (50 each Plate/Mail), 30 mixed-build pose samples and 14 complete suit poses, no sampled clipping; helmet toggle, reduced motion and exact-item fallback verified. See [pack validation](../RB-ART-005-plate-mail/previews/validation.json).
+- Art is for owner review. No live game builds, device testing, save migrations, balance simulation, class implementations, deployment or production changes were performed. All economic proposals/recipes, set triggers and new slots require owner approval and a full engineering baseline.

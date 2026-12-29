@@ -92,3 +92,10 @@ Create an isolated feature branch from the latest agreed Runebound main; read AG
 - **2026-12-29 — [PR-ART-007A: Paladin & Necromancer](portal-realms/PR-ART-007A-paladin-necromancer/README.md)**: two class portraits and mastery crests, 50 fixed archetype reference poses, four event-driven FX strips (20 frames), manifest and validation. Not a personalized hero renderer; no game classes or mechanics added.
 
 - **2026-12-29 — [RB-ART-004: The Living Hero](RB-ART-004-living-hero/README.md)**: 16 body pieces, 16 wardrobes including all 13 class designs, 12 candidate weapon designs, 10 shared motion clips, 91 saved appearance option values and 15 additional class effects. Raster validation passed; no class or gameplay additions.
+
+## The Armory — design and art track
+
+- **[ARM-EXP-001: The Armory](armory/armory-runbook/README.md)** — four armor families, 216 tracked equipment entries (54 existing IDs incl. Emberforge, 162 proposals), class identity, materials, economy, migration and QA gates. Design/art only; no items registered.
+- **[Armory/RB-ART-005: Modular Plate and Mail](armory/RB-ART-005-plate-mail/README.md)** — 14 suits, 112 isolated parts, 56 individual item icons, actual-ID mapping to 28 legacy items and 28 unregistered proposals, compatible standalone rig adapter and previews. 148 raster checks; no clipped sampled poses. Main and deployment not modified by this art work.
+
+The Armory pack IDs are explicitly scoped to this new track; the original Beyond the Last Flame roadmap retains its historic icon/zone assignments.

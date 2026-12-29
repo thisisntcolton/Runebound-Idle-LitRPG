@@ -1,0 +1,110 @@
+{
+  "id": "ARM-EXP-001",
+  "status": "design-and-art",
+  "baseline": "1a5299d013357bc441deffc27f23a05892b58434",
+  "scope": "Runebound Armory; preserve original roadmap IDs under separate namespace",
+  "milestones": [
+    {
+      "id": "ARM-M0",
+      "title": "Baseline, safety, balance contract",
+      "gate": "Engine and server audit; no mechanical changes; owner approves pilot"
+    },
+    {
+      "id": "ARM-M1",
+      "title": "Legacy plate mapping, visual rig, mail pilot",
+      "depends": [
+        "ARM-M0",
+        "RB-ART-004",
+        "Armory/RB-ART-005"
+      ],
+      "gate": "Exact legacy parity + no ownership loss + mixed gear test"
+    },
+    {
+      "id": "ARM-M2",
+      "title": "Four armor families and weapon paths",
+      "depends": [
+        "ARM-M1",
+        "Armory/RB-ART-006",
+        "Armory/RB-ART-007"
+      ],
+      "gate": "New recipes and item registries validated; server-first skills and stat approval"
+    },
+    {
+      "id": "ARM-M3",
+      "title": "Gear presets, named sets and collection",
+      "depends": [
+        "ARM-M2",
+        "Armory/RB-ART-008"
+      ],
+      "gate": "Atomic ownership, set effects measured, no save wipe/reset abuse"
+    },
+    {
+      "id": "ARM-M4",
+      "title": "Optional offhand, accessory and enchant extensions",
+      "depends": [
+        "ARM-M3",
+        "Armory/RB-ART-009"
+      ],
+      "gate": "Separate owner approval; server schema and rollback protection"
+    },
+    {
+      "id": "ARM-M5",
+      "title": "Advanced regional equipment and workshops",
+      "depends": [
+        "ARM-M3",
+        "Armory/RB-ART-010"
+      ],
+      "gate": "Portal progression dependency and class milestones complete"
+    },
+    {
+      "id": "ARM-M6",
+      "title": "Release review",
+      "depends": [
+        "ARM-M5"
+      ],
+      "gate": "Real phone preview, long run, parity, save migration and explicit user release approval"
+    }
+  ],
+  "art": [
+    {
+      "id": "Armory/RB-ART-005",
+      "title": "Plate and Mail",
+      "scope": "14 sets, 56 item icons, 112 modular pieces target",
+      "status": "art-exported-standalone-validation-passed",
+      "validation": {
+        "sets": 14,
+        "pieces": 112,
+        "icons": 56,
+        "rasterChecks": 148,
+        "clippedSampledFrames": 0
+      }
+    },
+    {
+      "id": "Armory/RB-ART-006",
+      "title": "Leather and Cloth",
+      "scope": "14 sets, 56 item icons, 112 modular pieces target",
+      "status": "proposed"
+    },
+    {
+      "id": "Armory/RB-ART-007",
+      "title": "Weapons and off-hand",
+      "scope": "8 core weapon families plus select signatures, actual legacy and future icon grip maps",
+      "status": "proposed"
+    },
+    {
+      "id": "Armory/RB-ART-008",
+      "title": "Named boss and regional sets",
+      "status": "proposed"
+    },
+    {
+      "id": "Armory/RB-ART-009",
+      "title": "Enchantments and event FX",
+      "status": "proposed"
+    },
+    {
+      "id": "Armory/RB-ART-010",
+      "title": "Crafting facilities and resource icons",
+      "status": "proposed"
+    }
+  ]
+}
