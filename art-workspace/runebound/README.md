@@ -108,3 +108,5 @@ The Armory pack IDs are explicitly scoped to this new track; the original Beyond
 
 - **[AOD-ART-002: Hearthwick — The Dominion Districts](age-of-dominion/AOD-ART-002-hearthwick-districts/README.md)** — 27 legacy building upgrade sprites across nine exact registry keys, eight civic/industry architectural candidates, twelve street/prop modules, five lossless atlases, one connected city overview and six district composites using PR-ART-001's 18 proposed parcel anchors. Art-only; no parcel, business, worker or balance changes.
 
+- **[AOD-ART-003B: Dominion item icon backlog](age-of-dominion/AOD-ART-003B-dominion-icons/README.md)** — original painted icons for all nine exact registered items listed as missing by the live Dominion release (33c7125), with transparent 96×96 PNGs, atlas, manifest and review art. No registry changes.
+

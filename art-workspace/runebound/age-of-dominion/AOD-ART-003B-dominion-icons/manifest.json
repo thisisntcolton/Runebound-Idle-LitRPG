@@ -1,0 +1,399 @@
+{
+  "packId": "AOD-ART-003B",
+  "name": "Dominion item icon backlog",
+  "sourceCommit": "33c7125fbf48c740ad3f39052a0f9604818b06a0",
+  "sourceRegistry": "src/data/dominion.js:DOMINION_ITEMS",
+  "cell": [
+    96,
+    96
+  ],
+  "pivot": [
+    48,
+    48
+  ],
+  "boards": [
+    {
+      "key": "dominion-icons",
+      "cols": 3,
+      "rows": 3,
+      "items": [
+        {
+          "id": "dom_seasoned_beam",
+          "name": "Seasoned Beam",
+          "type": "component",
+          "rarity": "rare"
+        },
+        {
+          "id": "dom_civic_girder",
+          "name": "Civic Girder",
+          "type": "component",
+          "rarity": "epic"
+        },
+        {
+          "id": "dom_field_kit",
+          "name": "Field Kit",
+          "type": "component",
+          "rarity": "rare"
+        },
+        {
+          "id": "dom_warded_lantern",
+          "name": "Warded Lantern",
+          "type": "component",
+          "rarity": "epic"
+        },
+        {
+          "id": "dom_medics_satchel",
+          "name": "Medic's Satchel",
+          "type": "component",
+          "rarity": "rare"
+        },
+        {
+          "id": "dom_relic_fragment",
+          "name": "Relic Fragment",
+          "type": "resource",
+          "rarity": "epic"
+        },
+        {
+          "id": "dom_old_chart",
+          "name": "Old Chart",
+          "type": "resource",
+          "rarity": "rare"
+        },
+        {
+          "id": "dom_wayfarers_charm",
+          "name": "Wayfarer's Charm",
+          "type": "equipment",
+          "slot": "amulet",
+          "rarity": "epic"
+        },
+        {
+          "id": "dom_quartermasters_band",
+          "name": "Quartermaster's Band",
+          "type": "equipment",
+          "slot": "ring",
+          "rarity": "epic"
+        }
+      ]
+    }
+  ],
+  "status": "art only; original visual candidates tied to existing registry IDs",
+  "atlases": {
+    "dominion-icons": {
+      "file": "runtime/atlases/dominion-icons.webp",
+      "dimensions": [
+        288,
+        288
+      ],
+      "grid": [
+        3,
+        3
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "sourceCoreComponentCount": 11,
+      "sha256": "a5f7f80726cbda8fbbd9a0b7a8b07f6186889b28808cbf5ccfefb2e335568891"
+    }
+  },
+  "assets": {
+    "dom_seasoned_beam": {
+      "id": "dom_seasoned_beam",
+      "name": "Seasoned Beam",
+      "type": "component",
+      "rarity": "rare",
+      "file": "runtime/icons/dom_seasoned_beam.png",
+      "atlas": "dominion-icons",
+      "rect": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        48
+      ],
+      "visibleBounds": [
+        5,
+        6,
+        86,
+        84
+      ],
+      "sourceBounds": [
+        60,
+        70,
+        325,
+        316
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "a02fc64c416bc49bcdf5e6d28ad93157854121f88e6d3df961de940ed8985b1c"
+    },
+    "dom_civic_girder": {
+      "id": "dom_civic_girder",
+      "name": "Civic Girder",
+      "type": "component",
+      "rarity": "epic",
+      "file": "runtime/icons/dom_civic_girder.png",
+      "atlas": "dominion-icons",
+      "rect": [
+        96,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        48
+      ],
+      "visibleBounds": [
+        5,
+        12,
+        86,
+        73
+      ],
+      "sourceBounds": [
+        450,
+        76,
+        344,
+        293
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "dc9d00f0a5e82df24472b25ae10785b3e1e6c9e36024a313b3a0d75f55ed251d"
+    },
+    "dom_field_kit": {
+      "id": "dom_field_kit",
+      "name": "Field Kit",
+      "type": "component",
+      "rarity": "rare",
+      "file": "runtime/icons/dom_field_kit.png",
+      "atlas": "dominion-icons",
+      "rect": [
+        192,
+        0,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        48
+      ],
+      "visibleBounds": [
+        5,
+        8,
+        86,
+        81
+      ],
+      "sourceBounds": [
+        856,
+        50,
+        356,
+        336
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "be33057691ed024b6e2c7c7554f3bf9ef6e530d54c6cfc725cb097bf715252ce"
+    },
+    "dom_warded_lantern": {
+      "id": "dom_warded_lantern",
+      "name": "Warded Lantern",
+      "type": "component",
+      "rarity": "epic",
+      "file": "runtime/icons/dom_warded_lantern.png",
+      "atlas": "dominion-icons",
+      "rect": [
+        0,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        48
+      ],
+      "visibleBounds": [
+        23,
+        5,
+        50,
+        86
+      ],
+      "sourceBounds": [
+        113,
+        424,
+        213,
+        368
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "18a36730e7d1128c05ccee65f513fbe5ea7566458383a3e6ca0e6eab9712faad"
+    },
+    "dom_medics_satchel": {
+      "id": "dom_medics_satchel",
+      "name": "Medic's Satchel",
+      "type": "component",
+      "rarity": "rare",
+      "file": "runtime/icons/dom_medics_satchel.png",
+      "atlas": "dominion-icons",
+      "rect": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        48
+      ],
+      "visibleBounds": [
+        5,
+        13,
+        86,
+        71
+      ],
+      "sourceBounds": [
+        424,
+        458,
+        397,
+        328
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "9144acea03e5d33e4af03327f87ee90b247155ec5c5f67311664d00c2e386031"
+    },
+    "dom_relic_fragment": {
+      "id": "dom_relic_fragment",
+      "name": "Relic Fragment",
+      "type": "resource",
+      "rarity": "epic",
+      "file": "runtime/icons/dom_relic_fragment.png",
+      "atlas": "dominion-icons",
+      "rect": [
+        192,
+        96,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        48
+      ],
+      "visibleBounds": [
+        10,
+        5,
+        77,
+        86
+      ],
+      "sourceBounds": [
+        890,
+        453,
+        293,
+        328
+      ],
+      "sourceComponentCount": 3,
+      "sha256": "d33beb17c69f7d4684b7c9644658271e8dcc5a251226baf183b39ca2e6bfd895"
+    },
+    "dom_old_chart": {
+      "id": "dom_old_chart",
+      "name": "Old Chart",
+      "type": "resource",
+      "rarity": "rare",
+      "file": "runtime/icons/dom_old_chart.png",
+      "atlas": "dominion-icons",
+      "rect": [
+        0,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        48
+      ],
+      "visibleBounds": [
+        5,
+        11,
+        86,
+        75
+      ],
+      "sourceBounds": [
+        38,
+        865,
+        367,
+        321
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "d8d6fade0a2edb18e6e37fa9c973c2fc91d4bdf260d3218fea0684cd845d1ba8"
+    },
+    "dom_wayfarers_charm": {
+      "id": "dom_wayfarers_charm",
+      "name": "Wayfarer's Charm",
+      "type": "equipment",
+      "slot": "amulet",
+      "rarity": "epic",
+      "file": "runtime/icons/dom_wayfarers_charm.png",
+      "atlas": "dominion-icons",
+      "rect": [
+        96,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        48
+      ],
+      "visibleBounds": [
+        6,
+        5,
+        85,
+        86
+      ],
+      "sourceBounds": [
+        456,
+        838,
+        350,
+        355
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "df1edd3592f393d1fccd5f1503fe7fc7a6d9b4f776f29bc1e4883baeac630c01"
+    },
+    "dom_quartermasters_band": {
+      "id": "dom_quartermasters_band",
+      "name": "Quartermaster's Band",
+      "type": "equipment",
+      "slot": "ring",
+      "rarity": "epic",
+      "file": "runtime/icons/dom_quartermasters_band.png",
+      "atlas": "dominion-icons",
+      "rect": [
+        192,
+        192,
+        96,
+        96
+      ],
+      "pivot": [
+        48,
+        48
+      ],
+      "visibleBounds": [
+        5,
+        9,
+        86,
+        79
+      ],
+      "sourceBounds": [
+        861,
+        859,
+        347,
+        317
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "3b0e27e8ada1f89f63154129a1dd407d8649a892858bb5faffe87f9100f93b42"
+    }
+  },
+  "reviewNotes": [],
+  "warnings": [],
+  "preview": {
+    "file": "previews/dominion-icons-review.webp",
+    "columns": 3,
+    "rows": 3,
+    "order": "board row major; stages left to right; see spec.json"
+  }
+}

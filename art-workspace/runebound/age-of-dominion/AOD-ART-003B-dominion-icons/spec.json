@@ -1,0 +1,21 @@
+{
+  "packId": "AOD-ART-003B",
+  "name": "Dominion item icon backlog",
+  "sourceCommit": "33c7125fbf48c740ad3f39052a0f9604818b06a0",
+  "sourceRegistry": "src/data/dominion.js:DOMINION_ITEMS",
+  "cell": [96,96],
+  "pivot": [48,48],
+  "boards": [
+    { "key": "dominion-icons", "cols": 3, "rows": 3, "items": [
+      {"id":"dom_seasoned_beam","name":"Seasoned Beam","type":"component","rarity":"rare"},
+      {"id":"dom_civic_girder","name":"Civic Girder","type":"component","rarity":"epic"},
+      {"id":"dom_field_kit","name":"Field Kit","type":"component","rarity":"rare"},
+      {"id":"dom_warded_lantern","name":"Warded Lantern","type":"component","rarity":"epic"},
+      {"id":"dom_medics_satchel","name":"Medic's Satchel","type":"component","rarity":"rare"},
+      {"id":"dom_relic_fragment","name":"Relic Fragment","type":"resource","rarity":"epic"},
+      {"id":"dom_old_chart","name":"Old Chart","type":"resource","rarity":"rare"},
+      {"id":"dom_wayfarers_charm","name":"Wayfarer's Charm","type":"equipment","slot":"amulet","rarity":"epic"},
+      {"id":"dom_quartermasters_band","name":"Quartermaster's Band","type":"equipment","slot":"ring","rarity":"epic"}
+    ]}
+  ]
+}
