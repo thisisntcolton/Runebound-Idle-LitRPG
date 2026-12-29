@@ -12,6 +12,7 @@ import { save, backupSave } from '../core/save.js';
 import { snapshotCycle, showReturnReport } from './codex.js';
 import { strainRealms } from './portals.js';
 import { recallAll } from './cargo.js';
+import { strainDominion } from './dominion.js';
 
 export function canAscend() {
   return totalSkillLevel() >= ascendRequirement() && pendingShards() > 0;
@@ -147,6 +148,8 @@ export function ascend() {
   // The far side of the door was never on the loop's books. What you found
   // and did there stays; the outpost takes the same strain as the town.
   keep.portalRealms = strainRealms(state.portalRealms);
+  // Institutions stay; contracts end (systems/dominion.js).
+  keep.dominion = strainDominion(state.dominion);
 
   // Hearthwick falls — but only while the loop still owns it.
   //

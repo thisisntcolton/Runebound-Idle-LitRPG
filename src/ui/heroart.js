@@ -348,6 +348,15 @@ export function heroArt(rawLook) {
     ${marks(look)}`;
 }
 
+/** Only the head and its hair, for a body drawn elsewhere (ui/living-hero.js). The neck ends at 70,104. */
+export function heroHead(rawLook) {
+  const look = normalizeLook(rawLook);
+  const { back, front } = hairLayers(look);
+  const chin = CY + pick(FACE_SHAPES, look.face).ry - 3;
+  return `${back}<path d="M60 ${chin} L60 104 L80 104 L80 ${chin} Z" fill="${shade(pick(SKIN, look.skin), .16)}"/>
+    ${ears(look)}${head(look)}${front}${brows(look)}${eyes(look)}${mouth(look)}${facialHair(look)}${marks(look)}`;
+}
+
 /** A plain fringe, used by styles whose bulk is drawn behind the head. */
 function hairFringe(look) {
   const c = pick(HAIR_COLOR, look.hairCol);

@@ -1,9 +1,10 @@
 # Portal Realms, Milestones 0 to 3
 
-Milestone 0 is a safe reset, fixes and measurements. Milestone 1 adds the first district, Town Hall, Warehouse and Emberforge supply line. Milestones 0 and 1 are live. Milestones 2 and 3, travel, shipments, Emberforge and animated combat, are built and waiting for review.
+Milestone 0 is a safe reset, fixes and measurements. Milestone 1 adds the first district, Town Hall, Warehouse and Emberforge supply line. Milestones 0 and 1 are live. Milestones 2 and 3, travel, shipments, Emberforge and animated combat, are live too. The next expansion, on its own branch, is [DOMINION.md](DOMINION.md).
 
 | Document | What it answers |
 |---|---|
+| [DOMINION.md](DOMINION.md) | The Age of Dominion: where its numbers live, what a save keeps, what art is missing |
 | [M3-RELEASE.md](M3-RELEASE.md) | Is it ready, what a rollback would cost, how to fix forward, and the brief checked line by line |
 | [M3-REPORT.md](M3-REPORT.md) | What Milestones 2 and 3 add, how they were tested and how to play them |
 | [M1-RELEASE.md](M1-RELEASE.md) | Is Milestone 1 ready, how it was tested, how to deploy it and how to undo it |

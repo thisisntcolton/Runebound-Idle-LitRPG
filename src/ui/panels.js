@@ -490,19 +490,6 @@ export function inventoryPanel() {
 
 // ---------------- Equipment ----------------
 export function equipmentPanel() {
-  const gear = gearStats();
-  const slotEls = EQUIP_SLOTS.map(slot => {
-    const itemId = state.equipment[slot];
-    const item = itemId ? getItem(itemId) : null;
-    const ench = itemId ? (state.enchants?.[itemId] || 0) : 0;
-    return `
-      <button class="equip-slot ${item ? borderCls(item) : 'empty'}" ${item ? `data-act="unequip" data-slot="${slot}" title="${itemDescription(item)} · Activate to unequip" aria-label="${itemDescription(item)} · Unequip"` : `disabled aria-label="Empty ${slot} slot"`}>
-        <div class="slot-label">${slot}</div>
-        ${item ? `<div class="inv-icon">${itemIcon(item)}</div><div class="inv-name ${rarityCls(item)}">${item.name}${ench ? ` <b style="color:var(--shard)">+${ench}</b>` : ''}</div>`
-               : `<div class="rb-slot-silhouette">${slotArt[slot] ? art('gear', slotArt[slot]) : '◇'}</div><small>Empty</small>`}
-      </button>`;
-  }).join('');
-
   // ---- Enchanting (equipped items only) ----
   const enchantRows = EQUIP_SLOTS.map(slot => {
     const itemId = state.equipment[slot];
@@ -528,46 +515,10 @@ export function equipmentPanel() {
   }).join('');
   const anyEquipped = EQUIP_SLOTS.some(s => state.equipment[s]);
 
-  const equipables = Object.entries(state.inventory)
-    .map(([id, qty]) => ({ item: getItem(id), qty }))
-    .filter(x => x.item?.type === 'equipment');
-
-  const equipList = equipables.length ? equipables.map(e => `
-    <div class="shop-row">
-      <div style="font-size:20px">${itemIcon(e.item)}</div>
-      <div class="shop-row-info">
-        <div class="shop-row-title ${rarityCls(e.item)}">${e.item.name} ${e.qty > 1 ? '×' + e.qty : ''}</div>
-        <div class="shop-row-desc">${statLine(e.item.stats)} · ${e.item.slot}${e.item.stats?.str
-          ? ` · <span style="color:var(--gold)">+${Math.floor(e.item.stats.str * BALANCE.MAXHIT_PER_GEAR_STR)} max hit</span>` : ''}</div>
-      </div>
-      <button class="btn btn-sm btn-primary" data-act="equip-item" data-item="${e.item.id}">Equip</button>
-    </div>`).join('') : '<div class="muted">No equipment in your bags. Forge some at the smithy, or take it from something\'s corpse.</div>';
-
   return `
-    <div class="panel-header"><div class="panel-title">🛡️ Equipment</div></div>
-    <div class="equip-layout">
-      <div class="equip-slots">${slotEls}</div>
-      <div class="gear-stats-box">
-        <div class="char-sheet">
-          <div class="char-sheet-header"><span>GEAR TOTALS</span><span>WHAT IT ACTUALLY DOES</span></div>
-          <div class="stat-row"><span class="stat-name">ATK</span><span class="stat-value">+${gear.atk}</span>
-            <span class="stat-desc">accuracy ${playerAccuracy() - gear.atk} → <b>${playerAccuracy()}</b></span></div>
-          <div class="stat-row"><span class="stat-name">STR</span><span class="stat-value">+${gear.str}</span>
-            <span class="stat-desc">+${Math.floor(gear.str * BALANCE.MAXHIT_PER_GEAR_STR)} max hit (${BALANCE.MAXHIT_PER_GEAR_STR} per point)</span></div>
-          <div class="stat-row"><span class="stat-name">DEF</span><span class="stat-value">+${gear.def}</span>
-            <span class="stat-desc">defense rating ${playerDefenseRating()} → ${Math.round(damageReduction() * 100)}% reduction</span></div>
-          <div class="stat-row"><span class="stat-name">HP</span><span class="stat-value">+${gear.hp}</span>
-            <span class="stat-desc">max HP <b>${maxHp()}</b></span></div>
-          <div class="stat-row"><span class="stat-name">DMG</span><span class="stat-value">${playerMinHit()}–${playerMaxHit()}</span>
-            <span class="stat-desc">your current damage range</span></div>
-        </div>
-      </div>
-    </div>
     <div class="section-title">✨ Enchanting</div>
     <div class="panel-desc">Runes from the Rifts push equipped gear to +5 — each rank adds 10% to the item's stats. Enchants stick to the item even if you unequip it.</div>
     ${anyEquipped ? enchantRows : '<div class="muted">Equip something first — the runes need a surface to bite into.</div>'}
-    <div class="section-title">🎒 Equipable items</div>
-    ${equipList}
   `;
 }
 
@@ -605,15 +556,7 @@ export function characterPanel() {
       <div class="panel-title">📜 ${escapeHtml(state.look?.name || 'Character Sheet')}</div>
       <div class="panel-subtitle">${currentClass() ? `${currentClass().icon} ${currentClass().name}` : 'No path chosen'}</div>
     </div>
-    <div class="char-hero-row">
-      <div class="char-hero-art">${heroBust(state.look, 120)}</div>
-      <div class="muted" style="flex:1;min-width:200px">
-        ${currentClass()
-          ? `<b>${currentClass().signature.icon} ${currentClass().signature.name}</b> — ${currentClass().signature.desc}`
-          : 'Reach character level 10 to choose a path.'}
-        <div style="margin-top:8px"><button class="btn btn-sm" data-act="nav" data-view="look">🪞 Change appearance</button></div>
-      </div>
-    </div>
+    ${currentClass() ? `<div class="muted" style="margin-bottom:10px"><b>${currentClass().signature.icon} ${currentClass().signature.name}</b>: ${currentClass().signature.desc}</div>` : '<div class="muted" style="margin-bottom:10px">Reach character level 10 to choose a path.</div>'}
     <div class="char-sheet" style="max-width:760px">
       <div class="char-sheet-header">
         <span>ADVENTURER — ${state.ascensions > 0 ? `ASCENDED ×${state.ascensions}` : 'MORTAL'}</span>

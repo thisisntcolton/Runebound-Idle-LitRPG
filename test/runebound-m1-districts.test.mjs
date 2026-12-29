@@ -132,12 +132,14 @@ test('two parcels are kept for the civic buildings, whatever is finished or pull
   start(PROJECTS.map(p => p.id)); state.gold = 1e12;
   for (let i = 0; i < 9; i++) { state.town.plots[i] = lot('inn', 5); assert.equal(reservedFor(i), null); }
   for (const b of [...BUILDING_LIST, ...CIVIC_LIST]) for (let k = 0; k < 9; k++) give(b.cost.items);
+  const ward = Array(6).fill(null);   // every parcel of the newer districts is kept too
+  for (let i = 12; i < 18; i++) assert.ok(reservedFor(i));
   const businesses = () => { for (const i of [HALL, STORE, SPARE]) for (const b of BUILDING_LIST) town.build(i, b.id); return state.town.plots.slice(9).map(p => p.building); };
-  assert.deepEqual(businesses(), [null, null, 'lumber_yard']);
+  assert.deepEqual(businesses(), [null, null, 'lumber_yard', ...ward]);
   assert.equal(town.build(HALL, 'pr_warehouse'), false); assert.equal(town.build(STORE, 'pr_town_hall'), false);
   assert.equal(town.build(HALL, 'pr_town_hall'), true); assert.equal(town.build(STORE, 'pr_warehouse'), true);
   town.demolish(HALL); town.demolish(STORE);
-  assert.deepEqual(businesses(), [null, null, 'lumber_yard'], 'pulling the civic buildings down frees nothing for a business');
+  assert.deepEqual(businesses(), [null, null, 'lumber_yard', ...ward], 'pulling the civic buildings down frees nothing for a business');
   assert.equal(town.build(HALL, 'pr_town_hall'), true, 'and they can be put back');
 });
 
@@ -280,9 +282,9 @@ test('nothing in the chain sells for more than the goods in it plus a fair margi
 
 test('the whole chain, from an empty Quarter to a Warehouse that works by itself', () => {
   start(); const did = [];
-  for (const p of PROJECTS.filter(x => !x.quest)) {   // the ones past the door: test/runebound-portal-realms.test.mjs
+  for (const p of PROJECTS.filter(x => !x.quest && !x.dominion)) {   // the rest: test/runebound-portal-realms.test.mjs and runebound-dominion.test.mjs
     if (p.building && !projects.hasBuilding(p.building)) assert.notEqual(projects.projectBlocked(p), null);
-    for (const [i, c] of CIVIC_LIST.entries()) if (projectDone('freehold_charter') && !projects.hasBuilding(c.id)) { give(c.cost.items); assert.ok(town.build(9 + i, c.id)); }
+    for (const [i, c] of CIVIC_LIST.slice(0, 2).entries()) if (projectDone('freehold_charter') && !projects.hasBuilding(c.id)) { give(c.cost.items); assert.ok(town.build(9 + i, c.id)); }
     if (p.id === 'great_warehouse') {
       state.town.plots[0] = lot('smithy', 1); state.town.staff.a = worker('a', 0); assert.ok(town.setOrder(0, WORK_ORDERS.smithy.id));
       state.town.plots[0].stock = { pr_emberforge_ember_steel: 200, elder_log: 200 };

@@ -2,11 +2,10 @@
 // JOURNAL PANEL — quests, bounties, lore archive
 // ============================================================
 import { state } from '../core/state.js';
-import { MAIN_QUESTS, SIDE_QUESTS, BOUNTIES } from '../data/quests.js';
+import { MAIN_QUESTS, SIDE_QUESTS, REALM_QUESTS, BOUNTIES } from '../data/quests.js';
 import { FRAGMENTS } from '../data/lore.js';
 import { ZONES, getZone } from '../data/monsters.js';
 import { getItem } from '../data/items.js';
-import { REALM_QUESTS } from '../data/emberforge.js';
 import { realmQuestCard } from './realm-parts.js';
 import { activeRealmQuests, activeMainQuest, activeSideQuests, questProgress, bountyState } from '../systems/quests.js';
 import { fmt } from '../core/format.js';
@@ -120,7 +119,7 @@ export function journalPanel() {
     </div>
     ${cycleBanner}
     <div class="rb-journal-layout"><section aria-label="Active quests">
-    ${realmQuests.length ? `<div class="section-title">⛩️ Beyond the Door</div>${[...realmQuests].sort((a, b) => !!b.main - !!a.main).map(q => realmQuestCard(q)).join('')}` : ''}
+    ${[['🏛️ The Age of Dominion', realmQuests.filter(q => q.view)], ['⛩️ Beyond the Door', realmQuests.filter(q => !q.view)]].map(([title, list]) => list.length ? `<div class="section-title">${title}</div>${list.sort((a, b) => !!b.main - !!a.main).map(q => realmQuestCard(q)).join('')}` : '').join('')}
     <div class="section-title">◈ Main Quest</div>
     ${mainBlock}
     <div class="section-title">🧵 Side Quests</div>

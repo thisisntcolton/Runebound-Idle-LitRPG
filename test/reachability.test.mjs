@@ -45,7 +45,8 @@ import { ACHIEVEMENTS } from '../src/data/achievements.js';
 import { DEEDS } from '../src/data/quests.js';
 import { defaultState } from '../src/core/state.js';
 import { levelForXp } from '../src/core/xp.js';
-import { REALM_QUESTS, EMBERFORGE_CREATURES, WARDEN } from '../src/data/emberforge.js';
+import { EMBERFORGE_CREATURES, WARDEN } from '../src/data/emberforge.js';
+import { REALM_QUESTS } from '../src/data/quests.js';
 import { ALL_QUESTS } from '../src/data/quests.js';
 import { HIRELINGS, UPGRADES, PERKS } from '../src/data/upgrades.js';
 import { FRAGMENTS } from '../src/data/lore.js';
@@ -194,7 +195,7 @@ console.log('\n=== ACHIEVEMENTS AND DEEDS: do they even run? ===');
   maxed.loreSeen = Object.fromEntries(Object.keys(FRAGMENTS).map(k => [k, true]));
   maxed.ending = 'broken';
   maxed.portalRealms = { ...blank.portalRealms, since: 1, seen: { emberforge: 1 }, firstClears: { [WARDEN]: 1 },
-    tally: Object.fromEntries([...REALM_QUESTS.flatMap(q => q.goal.steps.map(s => [s.key, 9e5])), ...EMBERFORGE_CREATURES.map(id => [`slew.${id}`, 9e5])]) };
+    tally: Object.fromEntries([['dom.legend', 9e5], ...REALM_QUESTS.flatMap(q => q.goal.steps.map(s => [s.key, 9e5])), ...EMBERFORGE_CREATURES.map(id => [`slew.${id}`, 9e5])]) };
   maxed.stats.dungeonClears = Object.fromEntries(DUNGEONS.map(d => [d.id, 99]));
   maxed.codex = { ...blank.codex,
     seen: Object.fromEntries(CODEX.map(e => [e.id, 1])) };

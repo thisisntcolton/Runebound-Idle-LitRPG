@@ -113,7 +113,7 @@ export function stopActivity({ silent = false } = {}) {
 
 // Complete one action: consume inputs, grant outputs + xp.
 // Returns false if inputs ran dry.
-export function completeAction(skillId, action, { announce = true } = {}) {
+export function completeAction(skillId, action, { announce = true, xp = true } = {}) {
   if (action.input) {
     if (!consumeInputs(action.input)) return false;
   }
@@ -123,7 +123,7 @@ export function completeAction(skillId, action, { announce = true } = {}) {
     addItem(itemId, qty * mult);
     emit('loot', { itemId, qty: qty * mult, source: 'skill' });
   }
-  addXp(skillId, action.xp);
+  if (xp) addXp(skillId, action.xp);
   state.stats.actions++;
   if (doubled && announce) emit('notify', { type: 'loot', text: `Double yield! (${action.name})` });
   emit('action-done', { skillId, actionId: action.id });

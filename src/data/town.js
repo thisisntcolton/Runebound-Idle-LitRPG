@@ -17,6 +17,8 @@
 
 // ---------------- Plots ----------------
 // A 3x3 parcel grid. Cost escalates; the first one unlocks the town.
+import { DOMINION_CIVIC } from './dominion.js';
+
 export const PLOT_COUNT = 9;
 
 // Parcel costs climb steeply and demand progressively better lumber,
@@ -186,6 +188,7 @@ export const CIVIC_BUILDINGS = {
     cost: { gold: 300000, items: { elder_log: 80, steel_bar: 60 } },
   },
 };
+Object.assign(CIVIC_BUILDINGS, DOMINION_CIVIC);
 export const CIVIC_LIST = Object.values(CIVIC_BUILDINGS);
 export function getBuilding(id) { return BUILDINGS[id] || CIVIC_BUILDINGS[id]; }
 

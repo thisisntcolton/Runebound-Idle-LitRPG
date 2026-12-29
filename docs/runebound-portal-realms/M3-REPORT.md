@@ -1,6 +1,6 @@
 # Beyond the Gate: Milestones 2 and 3
 
-The World Atlas, travel, shipments, the first other world, and moving artwork for every campaign creature except Aurelion. Built on production `ae46798`, on the local branch `feature/runebound-beyond-the-gate`. **Committed locally only. Not pushed, merged or deployed.** Whether it is ready is in [M3-RELEASE.md](M3-RELEASE.md).
+The World Atlas, travel, shipments, the first other world, and moving artwork for every campaign creature except Aurelion. Built on production `ae46798`, on the local branch `feature/runebound-beyond-the-gate`. **Merged to `main` as `1a5299d` and live.** Whether it is ready is in [M3-RELEASE.md](M3-RELEASE.md).
 
 ## What a player gets
 

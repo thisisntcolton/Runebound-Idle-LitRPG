@@ -53,7 +53,9 @@ export function projectView(p) {
   return { p, lines, done: projectDone(p.id), blocked: projectBlocked(p),
     pct: lines.reduce((n, l) => n + l.given / l.need, 0) / lines.length };
 }
-export const projectViews = () => PROJECTS.map(projectView);
+export const projectViews = () => PROJECTS.filter(p => !p.work).map(projectView);
+/** Finished stages of a Great Work, 0 to 3. */
+export const workStage = id => PROJECTS.filter(p => p.work === id && projectDone(p.id)).length;
 
 /**
  * Give what the project still needs of one good, up to what you have.
@@ -82,6 +84,7 @@ export function contributeAll(projectId) {
 function finish(p, record) {
   record.doneAt = Date.now();
   grantLand();
+  if (p.dominion) state.dominion.since ||= Date.now();
   emit('notify', { type: 'gold', text: `${p.icon} ${p.name} is finished. ${p.reward}` });
   emit('project-done', { id: p.id, name: p.name });
 }

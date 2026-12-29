@@ -11,7 +11,7 @@
 // ============================================================
 import { goTo } from './whereabouts.js';
 import { HOME } from '../data/realms.js';
-import { state, maxHp, combatLevel, dropRateMultiplier } from '../core/state.js';
+import { state, maxHp, combatLevel, dropRateMultiplier, projectDone } from '../core/state.js';
 import { getItem } from '../data/items.js';
 import { addGold, addItem, itemCount, removeItem } from './inventory.js';
 import { rollEggDrop } from './pets.js';
@@ -262,7 +262,7 @@ function endRun() {
 // ---------------- The raid ----------------
 // Whatever got through goes looking for the nearest town.
 
-function raidTown(wavesCleared) {
+export function raidTown(wavesCleared) {
   const t = state.town;
   if (!t?.unlocked) return null;
   const built = t.plots.map((p, i) => ({ p, i })).filter(x => x.p.building);
@@ -273,13 +273,14 @@ function raidTown(wavesCleared) {
   const hitCount = Math.max(1, Math.round(built.length * severity * 0.6));
   const targets = built.sort(() => Math.random() - 0.5).slice(0, hitCount);
 
+  const haltMs = UNSTABLE.RAID_HALT_MS * severity * (projectDone('gw_wall_1') ? .5 : 1);   // the Great Wall
   const damaged = [];
   let stockLost = 0;
   for (const { p, i } of targets) {
-    p.haltedUntil = Date.now() + UNSTABLE.RAID_HALT_MS * severity;
+    p.haltedUntil = Date.now() + haltMs;
     p.progress = 0;
     // they ransack the stockroom
-    for (const [id, qty] of Object.entries(p.stock || {})) {
+    if (!projectDone('gw_wall_2')) for (const [id, qty] of Object.entries(p.stock || {})) {
       const take = Math.ceil(qty * 0.5 * severity);
       p.stock[id] = qty - take;
       stockLost += take;
@@ -287,12 +288,12 @@ function raidTown(wavesCleared) {
     }
     damaged.push(getBuilding(p.building)?.name || `parcel ${i + 1}`);
   }
-  const goldLost = Math.floor(state.gold * 0.05 * severity);
+  const goldLost = projectDone('gw_wall_3') ? 0 : Math.floor(state.gold * 0.05 * severity);
   state.gold -= goldLost;
 
   emit('notify', { type: 'combat', text: `🏘️ HEARTHWICK RAIDED — ${damaged.join(', ')} shut down, ${stockLost} stock stolen, 🪙 ${goldLost.toLocaleString()} lost.` });
   emit('town-changed', {});
-  return { damaged, stockLost, goldLost, haltMinutes: Math.round(UNSTABLE.RAID_HALT_MS * severity / 60000) };
+  return { damaged, stockLost, goldLost, haltMinutes: Math.round(haltMs / 60000) };
 }
 
 /** True while a building is shut down after a raid. */

@@ -15,6 +15,7 @@ import { masterSkillsPanel, skillPanel, combatPanel, inventoryPanel, equipmentPa
          characterPanel, ascensionPanel, settingsPanel } from './panels.js';
 import { journalPanel } from './journal.js';
 import { atlasPanel } from './atlas.js';
+import { DOMINION_VIEWS, badges, dominionAction, dominionTick } from './dominion.js';
 import { cargoPanel, suggestedLoad } from './cargo.js';
 import { emberforgePanel, fightingHere, foeLine } from './emberforge.js';
 import { awayBar, emblem, realmUI, showArrival } from './realm-parts.js';
@@ -49,7 +50,8 @@ import { bossView } from '../systems/worldboss.js';
 import { DEEP } from '../data/deep.js';
 import { contest, settle as repoSettle, pendingNotice as repoNotice, activeCamp } from '../systems/repo.js';
 import { payOff as ledgerPayOff, isOpen as ledgerOpen } from '../systems/ledger.js';
-import { heroBust } from './heroart.js';
+import { heroStage, heroUI, openSlot, closeInspector, tryOn } from './hero-sheet.js';
+import { act as heroAct, strikeClip, wakeHeroes } from './living-hero.js';
 import { normalizeLook, randomLook, defaultLook } from '../data/appearance.js';
 import { chooseClass, currentClass, classPending, classUnlocked,
          setClassUIHooks, buyTalent, talentPoints } from '../systems/classes.js';
@@ -132,6 +134,7 @@ function navItem(view, icon, label, { level = null, working = false } = {}) {
   else if (view === 'atlas') icon = art('realms', 'portal_charged');
   else if (view === 'emberforge') icon = emblem(1);
   else if (view === 'cargo') icon = emblem(6);
+  else if (DOMINION_ART[view]) icon = art(...DOMINION_ART[view]);
   return `
     <button class="nav-item ${ui.view === view ? 'active' : ''}" data-act="nav" data-view="${view}">
       <span class="nav-icon">${icon}</span>
@@ -141,6 +144,7 @@ function navItem(view, icon, label, { level = null, working = false } = {}) {
     </button>`;
 }
 
+const DOMINION_ART = { finance: ['resources', 'gold-coins'], workforce: ['rewards', 'guild-laurel'], works: ['rewards', 'master-craftsman'], orders: ['gear', 'quest-scroll'], greatworks: ['rewards', 'realm-explorer'], guild: ['rewards', 'sword-champion'] };
 // Presentation-only grouping: game view IDs and their handlers remain unchanged.
 const HUBS = [
   { id: 'town', label: 'Town Map', icon: 'town-map', defaultView: 'town', views: ['town','home','square','table','gate','visit','pets','casino'] },
@@ -148,6 +152,7 @@ const HUBS = [
   { id: 'skills', label: 'Skills', icon: 'codex', defaultView: 'skills', views: ['skills','class','ascension'] },
   { id: 'combat', label: 'Combat', icon: 'combat', defaultView: 'combat', views: ['combat','rifts','road','abilities','wastes'] },
   { id: 'realms', label: 'Realms', era: 2, defaultView: 'atlas', views: ['atlas','emberforge','cargo'] },
+  { id: 'dominion', label: 'Dominion', era: 2, art: 'buildings/pr_town_hall', defaultView: 'greatworks', views: Object.keys(DOMINION_VIEWS) },
   { id: 'journal', label: 'Journal', icon: 'journal', defaultView: 'journal', views: ['journal','codex','leaderboard','settings'] },
 ];
 const hubFor = view => view.startsWith('skill:') ? HUBS[2] : HUBS.find(h => h.views.includes(view)) || HUBS[1];
@@ -155,7 +160,7 @@ function renderHubNav() {
   const el = document.getElementById('hub-nav');
   if (!el) return;
   const current = hubFor(ui.view);
-  el.innerHTML = HUBS.filter(h => (state.era || 1) >= (h.era || 1)).map(h => `<button class="hub-tab ${h === current ? 'active' : ''}" data-act="nav" data-view="${h.defaultView}" ${h === current ? 'aria-current="page"' : ''}><img src="${ART_ROOT}${h.icon ? 'navigation/' + h.icon : 'realms/portal_charged'}.png" alt="" loading="lazy"><span>${h.label}</span></button>`).join('');
+  el.innerHTML = HUBS.filter(h => (state.era || 1) >= (h.era || 1)).map(h => `<button class="hub-tab ${h === current ? 'active' : ''}" data-act="nav" data-view="${h.defaultView}" ${h === current ? 'aria-current="page"' : ''}><img src="${ART_ROOT}${h.art || (h.icon ? 'navigation/' + h.icon : 'realms/portal_charged')}.png" alt="" loading="lazy"><span>${h.label}</span></button>`).join('');
 }
 
 /**
@@ -202,6 +207,12 @@ export function renderSidebar() {
     ${navItem('atlas', '', 'World Atlas')}
     ${realmSeen('emberforge') ? navItem('emberforge', '', 'Emberforge', { working: here() !== HOME }) : ''}
     ${cargoOpen() ? navItem('cargo', '', 'Loading Dock', { level: shipments().length || null }) : ''}
+    ${navItem('greatworks', '', 'Great Works')}
+    ${navItem('guild', '', "Adventurers' Guild", { level: badges.guild(), working: Object.keys(state.dominion.guild.missions).length > 0 })}
+    ${navItem('workforce', '', 'Workforce', { level: badges.workforce() })}
+    ${navItem('works', '', 'Workshops', { level: badges.works() })}
+    ${navItem('orders', '', 'Orders')}
+    ${navItem('finance', '', 'Finances')}
     <div class="nav-section-label">Hero</div>
     ${navItem('character', '📜', 'Character', { level: 'Lv.' + charLevel() })}
     ${navItem('journal', '🗺️', 'Journal', { working: !!activeMainQuest() })}
@@ -298,6 +309,7 @@ export function renderView() {
   else if (v === 'atlas' || (v === 'emberforge' && !realmSeen('emberforge'))) el.innerHTML = atlasPanel();
   else if (v === 'emberforge') el.innerHTML = emberforgePanel();
   else if (v === 'cargo') el.innerHTML = cargoPanel();
+  else if (DOMINION_VIEWS[v]) el.innerHTML = DOMINION_VIEWS[v]();
   else if (v === 'rifts') el.innerHTML = riftsPanel();
   else if (v === 'abilities') el.innerHTML = abilitiesPanel();
   else if (v === 'town') el.innerHTML = townPanel();
@@ -310,7 +322,7 @@ export function renderView() {
   else if (v === 'achievements') el.innerHTML = achievementsPanel();
   else if (v === 'combat') el.innerHTML = combatPanel(ui);
   else if (v === 'inventory') el.innerHTML = inventoryPanel();
-  else if (v === 'equipment') el.innerHTML = equipmentPanel();
+  else if (v === 'equipment') el.innerHTML = heroStage() + equipmentPanel();
   else if (v === 'ascension') el.innerHTML = ascensionPanel();
   else if (v === 'casino') el.innerHTML = casinoPanel();
   else if (v === 'home') el.innerHTML = homePanel();
@@ -320,12 +332,13 @@ export function renderView() {
   else if (v === 'visit') el.innerHTML = visitPanel();
   else if (v === 'leaderboard') el.innerHTML = leaderboardPanel();
   else if (v === 'settings') el.innerHTML = settingsPanel();
-  else if (v === 'character') el.innerHTML = `<div class="rb-hero-workbench"><section class="rb-hero-stats" aria-label="Character statistics">${characterPanel()}</section><section class="rb-hero-loadout" aria-label="Equipment and enchanting">${equipmentPanel()}</section><section class="rb-hero-bag" aria-label="Inventory">${inventoryPanel()}</section></div>`;
+  else if (v === 'character') el.innerHTML = `${heroStage()}<div class="rb-hero-workbench"><section class="rb-hero-stats" aria-label="Character statistics">${characterPanel()}</section><section class="rb-hero-loadout" aria-label="Equipment and enchanting">${equipmentPanel()}</section><section class="rb-hero-bag" aria-label="Inventory">${inventoryPanel()}</section></div>`;
   else el.innerHTML = characterPanel();
   el.dataset.realmView = v.split(':')[0];
   el.insertAdjacentHTML('afterbegin', awayBar());
   document.body.classList.toggle('in-emberforge', here() === 'emberforge');
   mountStage(document.getElementById('battle-slot'));
+  wakeHeroes();
   // Preserve existing delegated actions while making legacy card controls
   // operable by keyboard as well as pointer/touch.
   for (const control of el.querySelectorAll('[data-act]:not(button):not(a):not(input):not(select)')) {
@@ -405,6 +418,7 @@ const validView = view => HUBS.some(h => h.views.includes(view) && (state.era ||
 export function setView(view, { historyEntry = true } = {}) {
   if (typeof view !== 'string' || !validView(view)) return;
   const changed = ui.view !== view;
+  if (changed) closeInspector();
   ui.view = view;
   if (historyEntry && location.hash !== '#' + view) history.pushState(null, '', '#' + view);
   if (view === 'codex') markRead();
@@ -486,6 +500,7 @@ function updateDynamic() {
   updateTopbar();
   updateBuffBar();
   updateAbilityBar();
+  if (DOMINION_VIEWS[ui.view]) dominionTick();
   const act = state.activity;
 
   // unstable rift countdown
@@ -651,6 +666,7 @@ function showAscendConfirm() {
              emptied, and each business drops one level</b> (never below 1). Take back any stock you would
              rather sell first.</p>
            ${shipments().length || shiftPlan('emberforge') ? `<p><b style="color:var(--danger)">Beyond the door:</b> ${shipments().length ? `the ${shipments().length === 1 ? 'shipment' : `${shipments().length} shipments`} still on the road will be called back first, goods and fee, and then reset with the rest of what you carry and store. ` : ''}${shiftPlan('emberforge') ? 'The outpost drops a level (never below 1), its crew leave and its shed is emptied. ' : ''}Realms found, quests, first clears and the trophy stay.</p>` : ''}
+           ${state.dominion.since ? `<p><b style="color:var(--danger)">Contracts end:</b> specialists leave, workshop batches and orders are dropped${Object.keys(state.dominion.guild.missions).length ? ', and the party still out comes home with nothing' : ''}. Adventurers go home but keep their rank. <b>Finished Great Works and districts, what you have given to the next ones, the Guild's charter and its discoveries all stay.</b></p>` : ''}
            <p style="color:var(--sys-blue)"><b>The Descent goes ${DEEP.CAP_PER_CYCLE} floors deeper
              after this.</b> That is what a cycle buys you now.</p>
            <p class="muted">[ SYSTEM ] Reset will be logged. Settlement will not be reclaimed. This continues to be noted.</p>`
@@ -672,8 +688,10 @@ function showAscendConfirm() {
 }
 
 // ---------------- Event delegation ----------------
+function goTo(view, top = false) { setView(view); if (top) document.getElementById('main-panel').scrollTop = 0; }
 function handleAction(target) {
   const act = target.dataset.act;
+  if (dominionAction(act, target.dataset, goTo)) { renderView(); return; }
   switch (act) {
     case 'nav':
       if (target.dataset.zone && ZONES.some(z => z.id === target.dataset.zone)) ui.selectedZone = target.dataset.zone;
@@ -748,6 +766,14 @@ function handleAction(target) {
     case 'equip-item': equipItem(target.dataset.item); closeModal(); break;
     case 'set-food': setFood(target.dataset.item); closeModal(); break;
     case 'unequip': unequipItem(target.dataset.slot); break;
+    case 'hero-slot': heroUI.slot === target.dataset.slot ? closeInspector() : openSlot(target.dataset.slot); renderView();
+      if (heroUI.slot && innerWidth < 1000) document.getElementById('hero-inspector')?.scrollIntoView({ block: 'nearest' }); break;
+    case 'hero-close': closeInspector(); renderView(); break;
+    case 'hero-try': tryOn(target.dataset.item); renderView(); break;
+    case 'hero-equip': heroUI.trying = null; equipItem(target.dataset.item); break;
+    case 'hero-unequip': heroUI.trying = null; unequipItem(target.dataset.slot); break;
+    case 'hero-show': heroAct(document.getElementById('hero-figure'), strikeClip(state.classId)); break;
+    case 'hero-helmet': state.settings.hideHelmet = !state.settings.hideHelmet; renderView(); break;
     case 'alloc-stat': allocateStat(target.dataset.stat); break;
     case 'ascend': showAscendConfirm(); break;
     case 'confirm-ascend': closeModal(); ascend(); setView('character'); break;
@@ -1051,6 +1077,8 @@ export function initRenderer() {
       }
     } else if (e.key === 'Escape' && modalOpen) {
       if (!resetBusy()) closeModal();
+    } else if (e.key === 'Escape' && closeInspector()) {
+      const slot = document.activeElement?.closest?.('.rb-slot'); renderView(); if (!slot) document.querySelector('.rb-slot')?.focus();
     } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) {
       e.preventDefault();
       e.target.click();
@@ -1059,9 +1087,17 @@ export function initRenderer() {
 
   document.addEventListener('click', e => {
     const target = e.target.closest('[data-act]');
+    // Clicking away from the slot inspector closes it.
+    if (heroUI.slot && !e.target.closest('.rb-inspector,.rb-slot,.rb-armory,.rb-armory-buttons,#modal-overlay')) { closeInspector(); if (!target) renderView(); }
     if (target) handleAction(target);
     // Clicking away cancels a reset. Story and choice dialogs stay put.
     else if (e.target.id === 'modal-overlay' && document.getElementById('reset-dialog') && !resetBusy()) closeModal();
+  });
+
+  // A choice from a list, on the Dominion pages.
+  document.addEventListener('change', e => {
+    const { change, ...data } = e.target.dataset || {};
+    if (change && dominionAction(change, { ...data, value: e.target.value }, goTo)) renderView();
   });
 
   on('tick', updateDynamic);
@@ -1091,6 +1127,7 @@ export function initRenderer() {
   });
   on('kill', () => { if (watching()) renderView(); });
   on('town-changed', () => { if (ui.view === 'town') safeRenderView(); });
+  on('guild-changed', () => { if (ui.view === 'guild') safeRenderView(); else renderSidebar(); });
   on('pets-changed', () => { if (ui.view === 'pets') safeRenderView(); });
   on('codex-discovered', () => { if (ui.view === 'codex') safeRenderView(); else renderSidebar(); });
   on('class-chosen', renderView);
@@ -1155,7 +1192,7 @@ export function initRenderer() {
     if (ui.view === 'cargo' && shipments().length) {
       cargoRefresh += dt;
       if (cargoRefresh > 1000) { cargoRefresh = 0; safeRenderView(); }
-    } else if (ui.view === 'town') {
+    } else if (ui.view === 'town' || DOMINION_VIEWS[ui.view]) {
       townRefresh += dt;
       if (townRefresh > 3000) { townRefresh = 0; safeRenderView(); }
     } else if (ui.view === 'wastes') {

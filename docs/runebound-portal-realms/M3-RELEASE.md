@@ -1,10 +1,10 @@
 # Release readiness: Beyond the Gate
 
-**Ready for a preview build and a phone playthrough. Not yet ready for production,** because nobody has played it on a real phone, and because rolling it back would cost some players progress (below).
+**Live: merged to `main` as `1a5299d`.** What follows is how it stood before release. Nobody had played it on a real phone, and rolling it back would cost some players progress (below).
 
 | | State |
 |---|---|
-| Code | Committed locally on `feature/runebound-beyond-the-gate`, from production `ae46798` |
+| Code | Merged to `main` as `1a5299d`, from production `ae46798` |
 | Automated and browser tests | All current suites pass. See [M3-REPORT.md](M3-REPORT.md) |
 | Old Playwright suites | Same result as production in all fourteen |
 | Database, settings, packages | No change |

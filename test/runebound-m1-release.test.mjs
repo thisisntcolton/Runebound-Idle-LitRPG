@@ -64,8 +64,9 @@ const plain = v => JSON.parse(JSON.stringify(v));
 
 // ---------- Nothing else moved ----------
 
-/** Everything the save holds, except the fields the Portal Realms milestones introduce. */
+/** Everything the save holds, except the fields the Portal Realms milestones and the Age of Dominion introduce. */
 const comparable = s => { const c = JSON.parse(JSON.stringify(s), (_, v) => typeof v === 'number' ? Number(v.toPrecision(12)) : v); delete c.town.projects; delete c.town.warehouse; delete c.portalRealms;
+  assert.ok(!c.dominion?.since, 'nobody in this life has touched the Age of Dominion'); delete c.dominion;
   // Which achievements, not the second they were noticed: the new listeners make it look a little sooner.
   for (const id of Object.keys(c.achievements || {})) c.achievements[id] = true;
   return c; };
@@ -109,11 +110,11 @@ for (const [name, era, start] of [
 test('what every existing action, item, building and multiplier is worth has not changed', { skip }, async () => {
   const both = f => Promise.all([ROOT, resolve(import.meta.dirname, '..')].map(r => import(pathToFileURL(resolve(r, 'src/data', f)).href)));
   const [a, b] = await both('skills.js');
-  for (const [id, d] of Object.entries(a.SKILLS)) assert.deepEqual(plain((b.SKILLS[id].actions || []).filter(x => !x.id.startsWith('pr_') && (!x.requires || d.actions.some(y => y.id === x.id)))), plain(d.actions || []), id);
+  for (const [id, d] of Object.entries(a.SKILLS)) assert.deepEqual(plain((b.SKILLS[id].actions || []).filter(x => d.actions.some(y => y.id === x.id) || !(x.id.startsWith('pr_') || x.requires))), plain(d.actions || []), id);
   const [ia, ib] = await both('items.js'); for (const [id, it] of Object.entries(ia.ITEMS)) assert.deepEqual(ib.ITEMS[id], it, id);
-  for (const id of Object.keys(ib.ITEMS)) assert.ok(ia.ITEMS[id] || id.startsWith('pr_'), `${id} is new and not marked as from the realms`);
+  for (const id of Object.keys(ib.ITEMS)) assert.ok(ia.ITEMS[id] || /^(pr_|dom_|arm_mail_)/.test(id), `${id} is new and not marked as from the realms or the Dominion`);
   const [ta, tb] = await both('town.js'); assert.deepEqual(tb.BUILDINGS, ta.BUILDINGS);
-  for (const f of ['monsters.js', 'upgrades.js', 'talents.js']) { const [x, y] = (await both(f)).map(plain); if (y.ZONES) y.ZONES = y.ZONES.filter(z => !z.realm); assert.deepEqual(y, x, f); }
+  for (const f of ['monsters.js', 'upgrades.js', 'talents.js']) { const [x, y] = (await both(f)).map(plain); if (y.ZONES) y.ZONES = y.ZONES.filter(z => !z.realm || x.ZONES.some(o => o.id === z.id)); assert.deepEqual(y, x, f); }
   for (const shards of [0, 50, 300, 1000]) for (const g of [live, now]) { g.core.replaceState({ ...g.core.defaultState(), shards }); g.m = [g.core.xpMultiplier(), g.core.goldMultiplier()]; if (g === now) assert.deepEqual(now.m, live.m); }
 });
 
@@ -167,9 +168,27 @@ test('production can hold an Emberforge save and hand all of it back', { skip },
   s.combat.zoneId = 'emberforge'; s.combat.monsterId = E + 'cinder_mite'; s.activity = { type: 'combat' };
   const before = plain(s); through(now, live); live.play(HOUR); live.away(8 * HOUR);
   assert.ok(Number.isFinite(live.core.state.gold)); through(live, now); const after = plain(now.core.state);
-  for (const key of ['since', 'seen', 'tally', 'firstClears', 'paid', 'outposts', 'depots', 'shipments', 'applied', 'nextShipment']) assert.deepEqual(after.portalRealms[key], before.portalRealms[key], key);
+  // A production that knows the realms goes on with them, so the shipment lands. One that does not must leave them alone.
+  const knows = !!live.core.defaultState().portalRealms, a = after.portalRealms, b = before.portalRealms;
+  for (const key of ['since', 'seen', 'firstClears', 'paid', 'nextShipment', ...(knows ? [] : ['tally', 'outposts', 'depots', 'shipments', 'applied'])]) assert.deepEqual(a[key], b[key], key);
+  if (knows) {
+    for (const [key, n] of Object.entries(b.tally)) assert.ok(a.tally[key] >= n, key);
+    assert.ok(a.applied.includes('s1') && a.applied.filter(x => x === 's4').length === 1 && !a.shipments.s4, 'delivered once'); assert.equal(a.outposts.emberforge.level, 2);
+  }
   for (const id of ['warden_core', 'crucible_coolant', 'cindersteel_sword']) assert.equal(after.inventory[E + id], before.inventory[E + id], id);
   assert.equal(after.equipment.ring, before.equipment.ring); assert.equal(after.quests.completed.pr_q014, 4); assert.equal(after.abilities.known.furnace_strike, true);
+});
+
+test('production can hold a Dominion save and hand all of it back', { skip }, () => {
+  midway(); const s = now.core.state;
+  s.town.projects.gw_wall_1 = { given: {}, doneAt: 5 }; s.town.projects.craftsmens_charter = { given: { gold: 9 }, doneAt: null }; now.projects.grantLand();
+  Object.assign(s.dominion, { since: 5, specialists: { mining: { rank: 2, action: 'copper', carry: 0, paused: false, limit: 0, spent: 0, made: {}, paid: 1, worked: 1 } }, batches: { pr_weapons_foundry: { recipe: 'fitting', count: 1, ms: 5, left: 5 } } });
+  Object.assign(s.dominion.guild, { level: 2, people: { a1: { id: 'a1', role: 'mage', xp: 7, signed: true } }, missions: { m2: { id: 'm2', mission: 'm_boarrun', party: ['a1'], startedAt: 1, readyAt: 2, outcome: { tier: 'success', haul: {} } } } });
+  Object.assign(s.inventory, { dom_civic_girder: 3, arm_mail_runemail_chest: 1 });
+  const before = plain(s); through(now, live); live.play(HOUR); live.away(8 * HOUR); assert.ok(Number.isFinite(live.core.state.gold));
+  through(live, now); const after = plain(now.core.state);
+  assert.deepEqual(after.dominion, before.dominion); assert.deepEqual(after.town.projects, before.town.projects);
+  for (const id of ['dom_civic_girder', 'arm_mail_runemail_chest']) assert.equal(after.inventory[id], before.inventory[id], id);
 });
 
 test('an Ascension on the production build does not cost the Quarter', { skip }, () => {

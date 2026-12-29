@@ -814,6 +814,447 @@
    "pack": "RB-ART-003-original-bestiary",
    "bytes": 96223,
    "sha256": "b81bff4904a45f95b87a53c503692b3688c943aa757681a4a76521850ea6c797"
+  },
+  {
+   "file": "runtime/hero/body.png",
+   "pack": "RB-ART-004-living-hero",
+   "how": "copied unchanged from runtime/body.png",
+   "bytes": 285550,
+   "sha256": "0ac8ad061b351ddecfc61bcb643a00e245660c6dfab9df80ad897ca64643ab73"
+  },
+  {
+   "file": "runtime/hero/wardrobes.png",
+   "pack": "RB-ART-004-living-hero",
+   "how": "copied unchanged from runtime/wardrobes.png",
+   "bytes": 361156,
+   "sha256": "a6a0e63416ab7dce4d2ede2260be5627be13e84723b09a1ec656279473c712f6"
+  },
+  {
+   "file": "runtime/hero/wardrobes-tint.png",
+   "pack": "RB-ART-004-living-hero",
+   "how": "copied unchanged from runtime/wardrobes-tint.png",
+   "bytes": 40416,
+   "sha256": "5c471589539d04f123d24e784c8727bf498190f29b48ffc6eab1043d1b6d4b84"
+  },
+  {
+   "file": "runtime/hero/armor/01-bronze-copperweave.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/atlases/01-bronze-copperweave.png",
+   "bytes": 356765,
+   "sha256": "38ddbfbcfb2e4d6d40a0d2bd0704897b79ff3c074445fb9bdb650cc31cc66964"
+  },
+  {
+   "file": "runtime/hero/armor/02-iron-ironmail.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/atlases/02-iron-ironmail.png",
+   "bytes": 336474,
+   "sha256": "0698adb89707f3af6c9db4839aa2cc139faa07232d3721d4eaf15807c0813906"
+  },
+  {
+   "file": "runtime/hero/armor/03-steel-steelmail.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/atlases/03-steel-steelmail.png",
+   "bytes": 354746,
+   "sha256": "510f34afb6092c067eb5aefcf0db82a010d1fd58af68939610e96eaad2e1957d"
+  },
+  {
+   "file": "runtime/hero/armor/04-mythril-silverweave.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/atlases/04-mythril-silverweave.png",
+   "bytes": 371541,
+   "sha256": "21f0a6062ae48da1a78bcf55bfb08175361ba52437c2e999b54ac2b97ca0dc71"
+  },
+  {
+   "file": "runtime/hero/armor/05-runic-runemail.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/atlases/05-runic-runemail.png",
+   "bytes": 345965,
+   "sha256": "f6106de92761800f81f0c2d4b28303801fb1d7aa15079a0168e54c2cdbe56cdf"
+  },
+  {
+   "file": "runtime/hero/armor/06-adamant-cinderweave.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/atlases/06-adamant-cinderweave.png",
+   "bytes": 334363,
+   "sha256": "95ef02e8414ebcf831502504a7e60efb9150a564165ec42259e1661a276f17be"
+  },
+  {
+   "file": "runtime/hero/armor/07-starfall-celestial.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/atlases/07-starfall-celestial.png",
+   "bytes": 354770,
+   "sha256": "6d68434e16b90c41e71267b4e17c06f7de22e4abe4206738f99f1ed2d39ffa78"
+  },
+  {
+   "file": "runtime/gear/armor/adamant_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/adamant_boots.png",
+   "bytes": 13392,
+   "sha256": "6a9c89490f8bf596d1fe0c83b57fec5cb014b26e890db101ebb8773aad25341b"
+  },
+  {
+   "file": "runtime/gear/armor/adamant_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/adamant_chest.png",
+   "bytes": 13228,
+   "sha256": "ea425f9f5e1a2c8e2c058cb745339c004306674e557944e00847fb40e93a9823"
+  },
+  {
+   "file": "runtime/gear/armor/adamant_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/adamant_helmet.png",
+   "bytes": 12131,
+   "sha256": "45a7ff768fbfaae6894c520c900e218b1ec1893c4e33ab5058f74de5e31b957a"
+  },
+  {
+   "file": "runtime/gear/armor/adamant_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/adamant_legs.png",
+   "bytes": 5769,
+   "sha256": "b6808f7da66ca2b59cfe4f49201480437e74dbf464a9658b3f80a3438cda427b"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_cinderweave_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_cinderweave_boots.png",
+   "bytes": 13166,
+   "sha256": "1d69bda379da3396ddb524f8b78ab141d5bb7c0bfde923eceff05a6cba7237f2"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_cinderweave_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_cinderweave_chest.png",
+   "bytes": 13297,
+   "sha256": "be770f429846047132d6bd092ab6551449d161d96303aa5b0d4ed297f0171e3d"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_cinderweave_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_cinderweave_helmet.png",
+   "bytes": 11863,
+   "sha256": "148fe0c46856f54f7e77645fe7bec352d780774b47dbdb20d562a546e20fc208"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_cinderweave_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_cinderweave_legs.png",
+   "bytes": 5865,
+   "sha256": "2871cf1dc6cab15cbd4e3f0585eba6572244490a77abb334f24509c2b7bae949"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_runemail_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_runemail_boots.png",
+   "bytes": 13627,
+   "sha256": "cb7874718ffea64584894114396ab5c79336ffb89d14c66a575368320c0d7d9e"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_runemail_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_runemail_chest.png",
+   "bytes": 13731,
+   "sha256": "cce4d1e46d6335a8c4c57fe616626aa9a32ec3393b139c6618b0bbe9528ab79d"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_runemail_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_runemail_helmet.png",
+   "bytes": 13189,
+   "sha256": "9dfff2666430631161b5fa48025331a5db9dd24f8e8f87e3437b01dd996a4f03"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_runemail_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_runemail_legs.png",
+   "bytes": 5938,
+   "sha256": "24472d1ce5a3bb755be8cddeaad0f1cc38604872e8ded2fa132ce655c155248c"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_silverweave_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_silverweave_boots.png",
+   "bytes": 14235,
+   "sha256": "1f9735c3248f908f112d8d6d77b377d46fb9da3a4526c6089f239d26b4e0b0f5"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_silverweave_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_silverweave_chest.png",
+   "bytes": 14292,
+   "sha256": "5eaef8b0d83e938c135564ed8d87c5dbba02dbb770001d1345d6c5f94b5235fd"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_silverweave_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_silverweave_helmet.png",
+   "bytes": 12796,
+   "sha256": "222aee781f9df9808ce5818f1a2be78a645559c7a9ad426b2026cd8c5a7e776a"
+  },
+  {
+   "file": "runtime/gear/armor/arm_mail_silverweave_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/arm_mail_silverweave_legs.png",
+   "bytes": 6253,
+   "sha256": "e12006ce8878ab9c68cc8c95e27d6a756133c248eb20da0afee35ba7edb2f7dd"
+  },
+  {
+   "file": "runtime/gear/armor/bronze_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/bronze_boots.png",
+   "bytes": 12999,
+   "sha256": "9fa0b071c83c2700dac9a346f96899b7ab5159f71d012475f91c20ae20fb2ec7"
+  },
+  {
+   "file": "runtime/gear/armor/bronze_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/bronze_chest.png",
+   "bytes": 14128,
+   "sha256": "2fd862e64d84df0e2f2c790243929f4698fcd1f168981f0b91624c324967e0dc"
+  },
+  {
+   "file": "runtime/gear/armor/bronze_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/bronze_helmet.png",
+   "bytes": 13372,
+   "sha256": "9e7185dd7fee7d349201fe0c58a884225b17b5ee5788f9cb1a68a01b8a617150"
+  },
+  {
+   "file": "runtime/gear/armor/bronze_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/bronze_legs.png",
+   "bytes": 6222,
+   "sha256": "a548c10d58504246ca18256c46ead8040a7d36bc143d0cf7594d37900c761fda"
+  },
+  {
+   "file": "runtime/gear/armor/iron_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/iron_boots.png",
+   "bytes": 13327,
+   "sha256": "9ecf9743a125deba72464a5deaf711c42767971a1116bc75d80f1002b1f279ff"
+  },
+  {
+   "file": "runtime/gear/armor/iron_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/iron_chest.png",
+   "bytes": 13541,
+   "sha256": "eebcc297f4f2db888a6ab3fb05c47daa169357a6ce3f8252c7e5e0b7b962a0b9"
+  },
+  {
+   "file": "runtime/gear/armor/iron_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/iron_helmet.png",
+   "bytes": 12874,
+   "sha256": "6375f1d03bace23c70dc304c3ca36954d1c380cf578f7298f533d42afd05b0b5"
+  },
+  {
+   "file": "runtime/gear/armor/iron_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/iron_legs.png",
+   "bytes": 5926,
+   "sha256": "293eb63a89a1e2038d091c8ae86f9635940a5866a6cef36dd2b94fc6b1c57967"
+  },
+  {
+   "file": "runtime/gear/armor/mythril_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/mythril_boots.png",
+   "bytes": 15058,
+   "sha256": "0652c5c17b65d0941d7f3ca3ae4424672f9ff9d19938195a162be9b1f934f76d"
+  },
+  {
+   "file": "runtime/gear/armor/mythril_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/mythril_chest.png",
+   "bytes": 14541,
+   "sha256": "f4b6eb27a99ce0abc29c88123b1a707e1c9da239bce040e7359dd4ba62e2029a"
+  },
+  {
+   "file": "runtime/gear/armor/mythril_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/mythril_helmet.png",
+   "bytes": 13024,
+   "sha256": "4f75a8eb1454321b323a9fb85f3a23b759db6d5a7ea376fc2fa6cf6571e9a95e"
+  },
+  {
+   "file": "runtime/gear/armor/mythril_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/mythril_legs.png",
+   "bytes": 6264,
+   "sha256": "3ae817627dd65fd823ea6f49b1c0e29794274b8399512feb5e88eeb9bd338e86"
+  },
+  {
+   "file": "runtime/gear/armor/runite_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/runite_boots.png",
+   "bytes": 13815,
+   "sha256": "ce9d1d5f01c335d5c69a51d91c130c20567ea4edd97ef99da65588b4ae52a523"
+  },
+  {
+   "file": "runtime/gear/armor/runite_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/runite_chest.png",
+   "bytes": 13534,
+   "sha256": "c1729d5ef3e002b352cc16226c115c1acf3b553890049916a7005d508dc1ec13"
+  },
+  {
+   "file": "runtime/gear/armor/runite_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/runite_helmet.png",
+   "bytes": 11852,
+   "sha256": "3fca2f781d7202d89880f369545bbc2c412435d432c06b3d22b0c1fc62bba093"
+  },
+  {
+   "file": "runtime/gear/armor/runite_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/runite_legs.png",
+   "bytes": 5834,
+   "sha256": "bb308ff236abab4f9b006466083249a1b33a0501501bdf268a96af7ef9d6e081"
+  },
+  {
+   "file": "runtime/gear/armor/starfall_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/starfall_boots.png",
+   "bytes": 13895,
+   "sha256": "c4d48d6ce1132c163cb1e68d539f863730c460022b6de4c0be6684d29d9805a8"
+  },
+  {
+   "file": "runtime/gear/armor/starfall_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/starfall_chest.png",
+   "bytes": 13848,
+   "sha256": "a7bb48a102e17feb5648bf9b8e14d8b2922c4ef42e492944668e3238430cfede"
+  },
+  {
+   "file": "runtime/gear/armor/starfall_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/starfall_helmet.png",
+   "bytes": 13391,
+   "sha256": "9fddf3e49bdf6383d3d967170ef06166c79afae6a504b3f55ce9d1ea1a586c53"
+  },
+  {
+   "file": "runtime/gear/armor/starfall_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/starfall_legs.png",
+   "bytes": 5957,
+   "sha256": "62213a7e4ad39f5a1c73fa5e762bed91f78285a41a65d1e96fe0945938ed3179"
+  },
+  {
+   "file": "runtime/gear/armor/steel_boots.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/steel_boots.png",
+   "bytes": 14061,
+   "sha256": "e7fe0da569b65db8777df59bd27575528a6839f07b62b44f7886cc9f90ab6659"
+  },
+  {
+   "file": "runtime/gear/armor/steel_chest.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/steel_chest.png",
+   "bytes": 14257,
+   "sha256": "f5b5aee63b3657757ece84a3466e76f68dc6132f7e637568978dbe98393e8763"
+  },
+  {
+   "file": "runtime/gear/armor/steel_helmet.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/steel_helmet.png",
+   "bytes": 12745,
+   "sha256": "afa4aa71dd0c3ddd4005288f7796e3b397775740cae561fdc34d132ca797d51e"
+  },
+  {
+   "file": "runtime/gear/armor/steel_legs.png",
+   "pack": "RB-ART-005-plate-mail",
+   "how": "copied unchanged from runtime/icons/steel_legs.png",
+   "bytes": 6081,
+   "sha256": "5b4aa2da30f1e1ab36c6151465ed95dca59064fd5a2e0e106a98801487e079cd"
+  },
+  {
+   "file": "runtime/buildings/buildings-expansion-a.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "copied unchanged from runtime/atlases/buildings-expansion-a.png",
+   "bytes": 811897,
+   "sha256": "f0f5fb88ee4c8901cb08f4fd4fd89f56f2b71f67685e635ddf42397fb8dae646"
+  },
+  {
+   "file": "runtime/buildings/buildings-expansion-b.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "copied unchanged from runtime/atlases/buildings-expansion-b.png",
+   "bytes": 511822,
+   "sha256": "f9e77266834a0f0317a1fababfc71bb51fa5d4b12721cc4b2eb3b533d7444220"
+  },
+  {
+   "file": "runtime/buildings/building-variations.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "copied unchanged from runtime/atlases/building-variations.png",
+   "bytes": 516328,
+   "sha256": "a65bb01117515af3e74061f3ae1a865b686e6f484fc917c3db3ae18196ad8d61"
+  },
+  {
+   "file": "runtime/locations/craftsmens-ward.webp",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "copied unchanged from runtime/locations/craftsmens-ward.webp",
+   "bytes": 361678,
+   "sha256": "20108c1d0432e69bf3cda5a04951f4a3b65b064670c61fa3ad524135bbcf1dc4"
+  },
+  {
+   "file": "runtime/locations/arcane-district.webp",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "copied unchanged from runtime/locations/arcane-district.webp",
+   "bytes": 392390,
+   "sha256": "6664c997847acc411579d1dda0c007707982c2d6071a82a9f4535748579b71fe"
+  },
+  {
+   "file": "runtime/resources/pr_bridge_portal_essence.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "one 128px cell of runtime/atlases/bridge-resource-icons.png",
+   "bytes": 20380,
+   "sha256": "cfda84891d0366ef5e3efe6bde3243b1d939892a8ca87a3db1df6ec738d0e4db"
+  },
+  {
+   "file": "runtime/resources/pr_bridge_trail_leather.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "one 128px cell of runtime/atlases/bridge-resource-icons.png",
+   "bytes": 20481,
+   "sha256": "244344fbf56fb293c73257c96145c40f4ed8df60a385dc3df5527efb03c49dad"
+  },
+  {
+   "file": "runtime/resources/pr_bridge_stitching_cord.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "one 128px cell of runtime/atlases/bridge-resource-icons.png",
+   "bytes": 23770,
+   "sha256": "48b1b1ece28b72535b04a4a33fa838fc95629e6e8bf1faedd48f2de9a45f1172"
+  },
+  {
+   "file": "runtime/resources/pr_bridge_bronze_fitting.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "one 128px cell of runtime/atlases/bridge-resource-icons.png",
+   "bytes": 19125,
+   "sha256": "25cdfbcb24d90d6f7250c6d882d85164fa03320a143d10e963b6963a35e748c0"
+  },
+  {
+   "file": "runtime/resources/pr_bridge_charter_seal.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "one 128px cell of runtime/atlases/bridge-resource-icons.png",
+   "bytes": 28175,
+   "sha256": "3d8006b7b9702132fda6c283098e96d36ac9570cab7877ac797d84944db91dec"
+  },
+  {
+   "file": "runtime/resources/pr_bridge_survey_stakes.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "one 128px cell of runtime/atlases/bridge-resource-icons.png",
+   "bytes": 19951,
+   "sha256": "338c4e3e657f26990e2e26e62d6268e59ba0d88d5fce17f1047721e6d1853ffe"
+  },
+  {
+   "file": "runtime/resources/pr_bridge_packing_crate.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "one 128px cell of runtime/atlases/bridge-resource-icons.png",
+   "bytes": 27387,
+   "sha256": "ae6dd40f41ada3f20cd69171666d5712118b0a8b30ded3d124057f1ad4799043"
+  },
+  {
+   "file": "runtime/resources/pr_bridge_attuned_keystone.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "one 128px cell of runtime/atlases/bridge-resource-icons.png",
+   "bytes": 25596,
+   "sha256": "ef03a3ac52f3e134dc9f983f12197c32f9a6a352b880371562699ecc0637663b"
   }
  ]
 }

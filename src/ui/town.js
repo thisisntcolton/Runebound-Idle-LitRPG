@@ -12,7 +12,9 @@ import { townLevel, plotsAvailable, buildingUnlocked, plotReport, plotStaff,
 import { DISTRICTS, getDistrict, districtOfPlot, reservedFor } from '../data/districts.js';
 import { districtStatus } from '../systems/projects.js';
 import { districtTabs, districtScene, districtGate, hallPanel, warehousePanel, routePanel, orderPanel,
-         statusText, civicArt, needLabel } from './civic.js';
+         statusText, civicArt, civicPicture, needLabel } from './civic.js';
+import { cellSvg } from './dominion-parts.js';
+import { skyline } from './works.js';
 import { masteryBonus } from '../systems/classes.js';
 import { emptyPlot, lockedPlot, forSalePlot, buildingArt } from './townart.js';
 import { NOTABLES } from '../data/npcs.js';
@@ -107,7 +109,7 @@ function townMap() {
     const place = PLACES.find(p => p.id === h.id);
     return `<button class="rb-map-door" style="left:${h.x}%;top:${h.y}%" data-act="enter-place" data-place="${h.id}">${place.name}</button>`;
   }).join('')}${landmarks}</div><nav class="rb-location-list" aria-label="Hearthwick destinations">${links}<button class="btn rb-location-link" data-act="nav" data-view="pets"><strong>Menagerie</strong><small>Your companions & hatchery</small></button>${era2 ? '<button class="btn rb-location-link" data-act="nav" data-view="atlas"><strong>World Atlas</strong><small>' + (door().tier ? 'Where the door goes' : 'Something by the green is warm') + '</small></button>' : ''}${firstClear(WARDEN) ? `<button class="btn rb-location-link" data-act="trophy" aria-pressed="${trophyShown()}"><strong>Warden trophy</strong><small>${trophyShown() ? 'Put it away' : 'Stand it by the door'}</small></button>` : ''}</nav>
-  ${businessDistrict()}`;
+  ${skyline()}${businessDistrict()}`;
 }
 
 function businessDistrict() {
@@ -120,7 +122,7 @@ function businessDistrict() {
     if (index < d.first || index >= d.first + d.plots) return '';
     const available = index < plotsAvailable();
     const def = plot.building ? getBuilding(plot.building) : null;
-    return `<button class="rb-parcel ${townUI.selectedPlot === index ? 'selected' : ''}" data-act="select-plot" data-plot="${index}" aria-pressed="${townUI.selectedPlot === index}"><svg viewBox="0 0 ${PLOT_W} ${PLOT_H}" aria-hidden="true">${def?.civic ? `<image href="${civicArt(def.id)}" width="${PLOT_W}" height="${PLOT_H}"/>` : def ? buildingArt(plot.building, PLOT_W, PLOT_H, index) : plot.owned ? emptyPlot(PLOT_W, PLOT_H) : available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H)}</svg><strong>Parcel ${index + 1} · ${def?.name || (plot.building ? 'Unknown building' : plot.owned ? (reservedFor(index) ? `Kept for the ${getBuilding(reservedFor(index)).name}` : 'Ready to build') : available ? 'For sale' : 'Locked')}</strong><small>${def?.civic ? 'Select to manage' : def ? `Level ${plot.level} · ${plotStaff(index).length} staff · ${statusText(index)}` : plot.owned || available ? 'Select to manage' : `Town level ${index} required`}</small></button>`;
+    return `<button class="rb-parcel ${townUI.selectedPlot === index ? 'selected' : ''}" data-act="select-plot" data-plot="${index}" aria-pressed="${townUI.selectedPlot === index}"><svg viewBox="0 0 ${PLOT_W} ${PLOT_H}" aria-hidden="true">${def?.art ? cellSvg(def.art, PLOT_W, PLOT_H) : def?.civic ? `<image href="${civicArt(def.id)}" width="${PLOT_W}" height="${PLOT_H}"/>` : def ? buildingArt(plot.building, PLOT_W, PLOT_H, index) : plot.owned ? emptyPlot(PLOT_W, PLOT_H) : available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H)}</svg><strong>Parcel ${index + 1} · ${def?.name || (plot.building ? 'Unknown building' : plot.owned ? (reservedFor(index) ? `Kept for the ${getBuilding(reservedFor(index)).name}` : 'Ready to build') : available ? 'For sale' : 'Locked')}</strong><small>${def?.civic ? 'Select to manage' : def ? `Level ${plot.level} · ${plotStaff(index).length} staff · ${statusText(index)}` : plot.owned || available ? 'Select to manage' : `Town level ${index} required`}</small></button>`;
   }).join('')}</div>`}</section>`;
 }
 // ---------------- Plot detail ----------------
@@ -128,7 +130,7 @@ function businessDistrict() {
 function civicCard(index, def) {
   const blocked = siteBlocked(index, def), ok = !blocked && canAfford(def.cost);
   return `<div class="card"><div class="card-title"><span class="card-icon">${def.icon}</span> ${def.name} <span class="pill">Civic</span></div>
-      <img class="rb-civic-art" src="${civicArt(def.id)}" alt="">
+      ${civicPicture(def.id)}
       <div class="card-sub">${def.desc}</div><div class="card-sub" style="font-style:italic;opacity:0.7">${def.blurb}</div>
       <div class="card-sub">One per town · no staff, no wages, no town bonus · this parcel is kept for it</div>
       ${blocked ? `<div class="lock-req">${blocked}</div>` : ''}
@@ -289,7 +291,8 @@ function plotDetail(index) {
     <div class="card-sub">It came from a newer version of Runebound. It is safe where it stands. Reload the page to manage it.</div></div>`;
   const def = report.def;
   if (def.civic) return `<div class="section-title">${def.icon} ${def.name}</div>
-    ${def.id === 'pr_town_hall' ? hallPanel() : warehousePanel()}
+    ${def.id === 'pr_town_hall' ? hallPanel() : def.id === 'pr_warehouse' ? warehousePanel() : `<div class="card dom-needs">${civicPicture(def.id)}<div><div class="card-sub">${def.desc}</div><div class="card-sub" style="font-style:italic;opacity:.7">${def.blurb}</div>
+      ${def.opens ? `<button class="btn btn-primary" data-act="nav" data-view="${def.opens}">Go inside</button>` : '<span class="pill">Working</span>'}</div></div>`}
     <button class="btn btn-sm btn-danger" style="margin-top:12px" data-act="demolish" data-plot="${index}">Demolish</button>`;
   const upCost = plot.level < MAX_BUILDING_LEVEL ? upgradeCostFor(def, plot.level) : null;
   const tabs = [['build', '📊 Overview'], ['stock', '📦 Stock'], ['staff', '👥 Staff']];

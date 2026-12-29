@@ -51,7 +51,7 @@ await Promise.all([['desktop', 1440, 900], ['tablet', 768, 1024], ['phone', 390,
     const kinds=['smithy','market_stall','cafe','inn','quarry','lumber_yard'];kinds.forEach((b,i)=>{Object.assign(s.town.plots[i],{owned:true,building:b,level:2,stock:{},progress:0});s.town.staff['w'+i]={id:'w'+i,name:'Worker '+i,icon:'🧑‍🌾',trait:'charming',skill:3,wage:20,assigned:i}});
     h.dismiss();h.go('town')})()`); await sleep(300);
   await click('[data-act="district-tab"][data-district="craftsmens_ward"]');
-  ok(!await ev(`!!document.querySelector('.rb-business-district [data-act="buy-plot"], .rb-business-district [data-act="project-give"]')`), `${name}: a later district sells nothing`);
+  ok(!await ev(`!!document.querySelector('.rb-business-district [data-act="buy-plot"], .rb-business-district [data-act="project-give"]:not(:disabled)')`), `${name}: a district whose turn has not come takes nothing`);
   await click('[data-act="district-tab"][data-district="merchant_quarter"]'); await look('charter', '.rb-district-tabs');
   await click('[data-act="project-give"][data-key="gold"]'); ok(await plots() === 9, 'part paid opens nothing');
   await click('[data-act="project-give-all"][data-project="freehold_charter"]'); ok(await plots() === 12, `${name}: twelve plots`);

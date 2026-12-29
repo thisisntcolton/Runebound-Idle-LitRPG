@@ -17,6 +17,7 @@ import { tickLedger } from '../systems/ledger.js';
 import { tickBoss } from '../systems/worldboss.js';
 import { tickAdventure } from '../systems/adventure.js';
 import { playRealms } from '../systems/realmclock.js';
+import { playDominion } from '../systems/dominion.js';
 import { emit } from './events.js';
 
 let buffSweep = 0;
@@ -43,6 +44,7 @@ export function startLoop(onGap = () => {}) {
     tickAbilities(dt);
     tickTown(dt);
     playRealms(dt);
+    playDominion(dt);
     tickUnstable(dt);
     tickPets(dt);
     tickCodex(dt);

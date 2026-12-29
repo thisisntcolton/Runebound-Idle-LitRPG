@@ -6,6 +6,7 @@
 // ============================================================
 
 import { EMBERFORGE_ACHIEVEMENTS } from './emberforge.js';
+import { DOMINION_ACHIEVEMENTS } from './dominion.js';
 
 export const ACHIEVEMENTS = [
   // ---------- Slaughter ----------
@@ -251,6 +252,7 @@ export const ACHIEVEMENTS = [
   { id: 'era_2', icon: '🌍', name: 'Out of the Box', desc: 'Break the cycle',
     cond: c => (c.state.era || 1) >= 2, title: 'Unindexed' },
   ...EMBERFORGE_ACHIEVEMENTS,
+  ...DOMINION_ACHIEVEMENTS,
 ];
 
 export const TITLES = ACHIEVEMENTS.filter(a => a.title).map(a => ({ achievementId: a.id, title: a.title }));

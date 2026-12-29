@@ -43,8 +43,11 @@ export function portalTier() {
 /** What the door can do now. The Foundry Road adds to whichever tier it is at. */
 export function door() {
   const t = PORTAL_TIERS[portalTier()];
-  return t.tier && projectDone(ROAD.project)
-    ? { ...t, look: ROAD.look, name: ROAD.name, hold: t.hold + ROAD.hold, transitMs: Math.min(t.transitMs, ROAD.transitMs) } : t;
+  if (!t.tier) return t;
+  const built = projectDone(ROAD.project) ? { ...t, look: ROAD.look, name: ROAD.name, hold: t.hold + ROAD.hold, transitMs: Math.min(t.transitMs, ROAD.transitMs) } : t;
+  // The Interrealm Caravan Network adds to whatever the door can already carry.
+  if (!built.slots || !projectDone('gw_caravans_1')) return built;
+  return { ...built, hold: built.hold + 120, slots: built.slots + (projectDone('gw_caravans_3') ? 1 : 0) };
 }
 
 /** 'home', 'open', 'sealed' (has a way in) or 'later'. */

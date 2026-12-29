@@ -1,5 +1,6 @@
 import { state } from '../core/state.js';
 import { heroBust } from './heroart.js';
+import { HERO_ARMOR } from '../data/hero-art.js';
 // Explicit presentation mappings. Unknown entities retain their original art.
 // Artwork never creates an item, changes an ID, or consumes gameplay RNG.
 export const ART_ROOT = '/assets/runebound/runtime/';
@@ -27,14 +28,15 @@ export const itemArt = {
   raw_trout: 'resources/raw-fish', trout: 'resources/cooked-fish', bread: 'resources/bread',
   wheat: 'resources/wheat', rune_shard: 'resources/runic-shard',
   herb_sagewort: 'resources/green-herb', herb_mooncap: 'resources/mushroom',
-  bronze_weapon: 'gear/bronze-sword', bronze_helmet: 'gear/bronze-helm',
-  iron_weapon: 'gear/iron-longsword', iron_helmet: 'gear/iron-helm', iron_chest: 'gear/iron-chestplate',
+  bronze_weapon: 'gear/bronze-sword', iron_weapon: 'gear/iron-longsword',
   cutpurse_coin: 'resources/gold-coins', pilfered_goods: 'resources/sack',
 };
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/** Painted icon for an item, under ART_ROOT and without its ending, or null. */
+export const itemArtPath = item => itemArt[item?.id] || (item?.id?.startsWith('pr_') ? `resources/${item.id}` : HERO_ARMOR[item?.id] ? `gear/armor/${item.id}` : null);
 export function itemIcon(item, className = '') {
-  const path = itemArt[item?.id] || (item?.id?.startsWith('pr_') ? `resources/${item.id}` : null);
-  return path ? art(...path.split('/'), className) : item?.type === 'tome' ? art('gear', 'red-tome', className) : (item?.icon || '');
+  const path = itemArtPath(item);
+  return path ? art(path.slice(0, path.lastIndexOf('/')), path.slice(path.lastIndexOf('/') + 1), className) : item?.type === 'tome' ? art('gear', 'red-tome', className) : (item?.icon || '');
 }
 export function itemDescription(item, qty = null) {
   return escapeHtml([item.name, qty !== null ? `Owned: ${qty}` : '',

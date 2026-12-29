@@ -10,6 +10,7 @@ import { itemArt, furnitureArt, monsterArt, abilityArt, itemIcon, escapeHtml } f
 import { usedArt } from './runebound-art-usage.mjs';
 import { state, defaultState, replaceState } from '../src/core/state.js';
 import { masterSkillsPanel, inventoryPanel, equipmentPanel, skillPanel } from '../src/ui/panels.js';
+import { heroStage } from '../src/ui/hero-sheet.js';
 import { TRAINABLE_SKILLS } from '../src/data/skills.js';
 
 test('art mappings refer only to existing gameplay IDs and shipped pack assets', () => {
@@ -47,9 +48,9 @@ test('old/default inventory and equipment render without fabricating owned gear'
   replaceState(defaultState());
   const before = JSON.stringify(state);
   assert.ok(inventoryPanel().includes('Empty.'));
-  const gear = equipmentPanel();
-  assert.ok(gear.includes('Empty weapon slot'));
-  assert.ok(!gear.includes('data-act="unequip"'));
+  const gear = heroStage() + equipmentPanel();
+  assert.equal((gear.match(/class="rb-slot[^"]*empty/g) || []).length, 7);
+  assert.ok(!gear.includes('data-act="hero-unequip"'));
   assert.equal(JSON.stringify(state), before);
   state.inventory.bronze_weapon = 2;
   const bag = inventoryPanel();

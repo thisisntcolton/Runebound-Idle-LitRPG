@@ -13,8 +13,11 @@
 // Civic projects are finite. Each takes a fixed list of goods once, at
 // any pace, and finishes for good: they are the town's memory, so they
 // survive Ascension along with the land. None of them grants XP or a
-// town-wide bonus.
+// town-wide bonus. The stages of the Great Works (data/dominion.js) are
+// projects too, and are listed here with the rest.
 // ============================================================
+
+import { GREAT_WORKS } from './dominion.js';
 
 export const DISTRICTS = [
   { id: 'old_hearthwick', name: 'Old Hearthwick', first: 0, plots: 9,
@@ -22,8 +25,10 @@ export const DISTRICTS = [
   { id: 'merchant_quarter', name: 'The Merchant Quarter', first: 9, plots: 3, project: 'freehold_charter',
     reserved: ['pr_town_hall', 'pr_warehouse'],
     blurb: 'Paved ground outside the old wall, close to the road. One parcel is kept for a Town Hall, one for a Warehouse, and the third is for a business of your choice.' },
-  { id: 'craftsmens_ward', name: "The Craftsmen's Ward", first: 12, plots: 3, later: 'Opens when two realms are trading with Hearthwick.' },
-  { id: 'arcane_district', name: 'The Arcane District', first: 15, plots: 3, later: 'Opens when the town can put the old magic to work.' },
+  { id: 'craftsmens_ward', name: "The Craftsmen's Ward", first: 12, plots: 3, project: 'craftsmens_charter', reserved: ['pr_expedition_hall', 'pr_weapons_foundry', 'pr_artificers_workshop'],
+    blurb: "Three yards for things that are made here, or set out from here. They are kept for the Adventurers' Guild, the Advanced Foundry and the Great Workshop." },
+  { id: 'arcane_district', name: 'The Arcane District', first: 15, plots: 3, project: 'arcane_charter', reserved: ['pr_arcane_academy', 'pr_trade_guild', 'pr_caravan_depot'],
+    blurb: 'The ground below the old gate, where the paving hums. Kept for the Arcane Academy, the Merchant Guild and the Caravan Depot, all of which have business with whatever is at the top of the steps.' },
 ];
 export const getDistrict = id => DISTRICTS.find(d => d.id === id);
 export const districtOfPlot = index => DISTRICTS.find(d => index >= d.first && index < d.first + d.plots);
@@ -49,5 +54,14 @@ export const PROJECTS = [
     text: 'The door was made for people. Widen it, pave it, and set something in the lintel that will keep it from arguing. Everything on this list has to come through it first.',
     reward: 'The portal is expanded: 240 more in the hold, and the road takes six minutes instead of ten.',
     needs: { gold: 3000000, pr_bridge_caravan_frame: 24, pr_emberforge_ember_steel: 120, pr_emberforge_brass_cog: 80, pr_emberforge_furnace_glass: 40, pr_emberforge_ashglass_stabilizer: 1, elder_log: 150 } },
+  { id: 'craftsmens_charter', name: "The Craftsmen's Charter", icon: '⚒️', building: 'pr_town_hall', after: ['cinderworks_gate'], dominion: true,
+    text: 'The workshops have outgrown the Quarter and started leaning on it. There is good flat ground past the mill road, and the people who own it are prepared to be reasonable.',
+    reward: "Opens the Craftsmen's Ward: ground for the Adventurers' Guild, the Advanced Foundry and the Great Workshop, yours at once.",
+    needs: { gold: 6000000, maple_log: 500, yew_log: 300, steel_bar: 250, runite_bar: 50, pr_bridge_charter_seal: 2 } },
+  { id: 'arcane_charter', name: 'The Arcane Charter', icon: '🔮', building: 'pr_town_hall', after: ['craftsmens_charter', 'great_warehouse'], dominion: true,
+    text: 'Nobody has built below the old gate because of the humming. It has been looked into. It is humming because it is ready.',
+    reward: 'Opens the Arcane District: ground for the Arcane Academy, the Merchant Guild and the Caravan Depot, yours at once.',
+    needs: { gold: 20000000, elder_log: 500, dom_seasoned_beam: 20, greater_rune: 80, void_rune: 15, pr_bridge_caravan_frame: 15, pr_bridge_charter_seal: 10 } },
+  ...GREAT_WORKS.flatMap(w => w.stages),
 ];
 export const getProject = id => PROJECTS.find(p => p.id === id);

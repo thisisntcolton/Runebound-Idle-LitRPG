@@ -7,6 +7,7 @@
 
 import { EMBERFORGE_ITEMS } from './emberforge.js';
 
+import { DOMINION_ITEMS } from './dominion.js';
 export const ITEMS = {};
 
 function def(item) { ITEMS[item.id] = item; return item; }
@@ -275,6 +276,7 @@ def({ id: 'starfall_bar',   name: 'Starfall Bar',   icon: '✨', type: 'resource
 def({ id: 'pr_emberforge_cinder_iron',  name: 'Cinder Iron',   icon: '🟥', type: 'resource',  rarity: 'epic', sell: 330 });
 def({ id: 'pr_emberforge_smelter_flux', name: 'Smelter Flux',  icon: '🧂', type: 'resource',  rarity: 'uncommon', sell: 35 });
 def({ id: 'pr_emberforge_ember_steel',  name: 'Ember Steel',   icon: '♨️', type: 'resource',  rarity: 'epic', sell: 780 });
+for (const item of DOMINION_ITEMS) def(item);     // the Age of Dominion (data/dominion.js)
 for (const item of EMBERFORGE_ITEMS) def(item);   // the rest of the realm (data/emberforge.js)
 def({ id: 'pr_bridge_caravan_frame',    name: 'Caravan Frame', icon: '🛞', type: 'component', rarity: 'epic', sell: 1500 });
 
