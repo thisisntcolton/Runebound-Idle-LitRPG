@@ -45,10 +45,17 @@ export class Service {
 
   /** Fills the empty mugs before anyone asks. */
   pourAhead(worker: WorkerId): boolean {
-    const s = this.save(), product = drinkIds.find(id => s.stock[id].units);
-    const count = product ? Math.min(mugCapacity(s) - s.mugs.length, s.stock[product].units) : 0;
-    if (this.work.has(worker) || !product || count <= 0) return false;
-    this.work.set(worker, { lines: {}, food: [], need: Array.from({ length: count }, () => product), mugs: 0 });
+    const s = this.save(), need: ProductId[] = [], planned = (id: ProductId) => need.filter(item => item === id).length;
+    if (this.work.has(worker)) return false;
+    // An even mix of what is on the menu, so whoever comes next probably finds theirs ready.
+    while (s.mugs.length + need.length < mugCapacity(s)) {
+      const left = drinkIds.filter(id => s.stock[id].units > planned(id)), wanted = left.filter(id => s.menu[id]);
+      const next = (wanted.length ? wanted : left).sort((a, b) => filled(s, a) + planned(a) - filled(s, b) - planned(b))[0];
+      if (!next) break;
+      need.push(next);
+    }
+    if (!need.length) return false;
+    this.work.set(worker, { lines: {}, food: [], need, mugs: 0 });
     return true;
   }
 
@@ -92,6 +99,18 @@ export class Service {
       .reduce((sum, other) => sum + drinks(other.lines), 0) <= mugCapacity(this.save());
   }
 
+  /**
+   * Empties one mug back into its barrel when the counter is full of drinks that nobody up to this order wants.
+   * Without it, mugs of pale ale poured ahead would keep an amber drinker waiting for good.
+   */
+  private makeRoom(work: Work): boolean {
+    const s = this.save();
+    if (work.order === undefined || s.mugs.length < mugCapacity(s) || !this.mugsAllow(work)) return false;
+    const spare = (id: ProductId, last: number) => filled(s, id) - this.byOrder().filter(other => other.order! <= last).reduce((sum, other) => sum + (other.lines[id] ?? 0), 0);
+    const product = drinkIds.filter(id => spare(id, work.order!) > 0).sort((a, b) => spare(b, Infinity) - spare(a, Infinity))[0];
+    return Boolean(product && this.commit({ type: 'unpour', product }));
+  }
+
   update(worker: WorkerId, seconds: number, slower = 1): Progress {
     let work = this.work.get(worker);
     if (!work) return 'none';
@@ -111,7 +130,9 @@ export class Service {
       this.traffic.complete(order.id);
       return 'served';
     }
-    const s = this.save(), drink = drinkIds.includes(product);
+    const drink = drinkIds.includes(product);
+    if (drink && this.save().stock[product].units && this.makeRoom(work)) this.share();
+    const s = this.save();
     if (drink && (!s.stock[product].units || s.mugs.length >= mugCapacity(s) || !this.mugsAllow(work))) {
       work.task = undefined;
       if (work.order === undefined) { this.drop(worker); return 'done'; }

@@ -109,7 +109,7 @@ const fits = t => t.page('document.documentElement.scrollWidth<=innerWidth&&docu
 const menus = { supply: 'Supplier', build: 'Business upgrades', stock: 'Stock', staff: 'Staff', books: 'Business ledger', settings: 'Settings' };
 /** Cash and stock explained by the ledger, in hundredths of gold. */
 const balanced = (s, start) => {
-  const l = s.lifetime, value = Object.values(s.stock).reduce((sum, h) => sum + h.value, 0) + s.mugs.reduce((a, b) => a + b.cost, 0);
+  const l = s.lifetime, value = [...Object.values(s.pantry), ...s.batches, ...Object.values(s.stock)].reduce((sum, h) => sum + h.value, 0) + s.mugs.reduce((a, b) => a + b.cost, 0);
   assert.equal(s.gold * 100, start.gold * 100 + l.revenue - s.till * 100 - l.purchases - l.wages - l.capital, 'cash');
   assert.equal(value, start.stock + l.purchases - l.goods, 'stock');
 };
@@ -314,12 +314,13 @@ const scenes = [
   scene('upgrades and stage change redraw the establishment and keep the merchant in place', { save: base({ gold: 400, reputation: 60, stock: shelf(40, 12, 12) }) }, async t => {
     await t.shot('stand-desktop');
     await t.click('[data-panel=build]');
-    for (const id of all) await t.click(`[data-command="upgrade:${id}"]`);
+    for (const id of all.filter(id => id !== 'brewery')) await t.click(`[data-command="upgrade:${id}"]`);
     await t.shot('upgrades-desktop');
     await t.click('#close');
     await delay(300);
     await t.shot('stand-upgraded-desktop');
     await t.click('[data-panel=build]');
+    assert.ok(await t.page('document.querySelector("[data-command=\'upgrade:brewery\']").disabled'), 'the station waits for the Tiki Bar');
     await t.click('[data-command=expand]');
     await t.click('#close');
     assert.ok(Math.abs((await t.look()).position.x - 400) < 1);
@@ -349,7 +350,9 @@ const scenes = [
     await t.wait(`JSON.parse(localStorage.getItem('${key}')).version===3`);
     const s = await t.read(), old = JSON.parse(await t.page(`localStorage.getItem('${key}:before-v04')`));
     assert.equal(old.version, 2);
-    for (const field of ['gold', 'stage', 'day', 'menu', 'reputation', 'upgrades', 'staff', 'history', 'intro', 'tutorial']) assert.deepEqual(s[field], old[field], field);
+    for (const field of ['gold', 'stage', 'day', 'reputation', 'upgrades', 'staff', 'intro', 'tutorial']) assert.deepEqual(s[field], old[field], field);
+    assert.deepEqual({ ...old.menu, amber: true }, s.menu);
+    assert.deepEqual([s.history[0].revenue, s.history[0].closing.units.ale, s.history[0].brewed], [6200, 24, 0]);
     assert.ok(s.lifetime.revenue >= old.lifetime.revenue && s.mugs.every(mug => mug.product === 'ale'));
     await t.mouse('[data-panel=books]');
     assert.equal(await t.menu(), menus.books);
@@ -387,6 +390,83 @@ const scenes = [
     await t.cdp('Network.setBlockedURLs', { urls: [] });
     await t.open();
     t.errors.length = 0;
+  }),
+  scene('brewing: build the station, buy a batch, brew it, collect it and sell it', { speed: 6, save: base({ gold: 120, stage: 'tiki', reputation: 40, position: { x: 400, y: 198 }, xp: { Hospitality: 0, Commerce: 0, Brewing: 110, Management: 0 }, stock: shelf(30, 10, 10), staff: [{ ...bartender, paidDay: 1 }] }) }, async t => {
+    assert.equal(await t.page('document.querySelector("[data-panel=brew]").offsetParent'), null, 'no brewing menu before the station');
+    const worth = 30 * 75 + 10 * 50 + 10 * 80;
+    await t.click('[data-panel=build]');
+    await t.click('[data-command="upgrade:brewery"]');
+    await t.click('#close');
+    await t.mouse('[data-panel=brew]');
+    assert.equal(await t.menu(), 'Brewing station');
+    assert.match(await t.page('document.querySelector("#panel-content").innerText'), /Walk to the brewing station[\s\S]*barrel is empty[\s\S]*malt 0 \/ 14/);
+    assert.ok(await t.page('document.querySelector("[data-command=\'brew:amber\']").disabled'));
+    await t.shot('brewing-empty-desktop');
+    await t.click('#close');
+    await t.hold('A', 'aleDebug().position.x<=292');
+    await t.hold('S', 'aleDebug().position.y>=348');
+    await t.ready('Trade');
+    await t.click('#interact');
+    await t.page('document.querySelector("#panel-content details").open=true');
+    await t.click('[data-command="supply:hops"]');
+    assert.ok(await t.page('document.querySelector("#panel-content details").open'), 'the section stays open while shopping');
+    await t.click('[data-command="provision:amber"]');
+    await t.shot('ingredients-desktop');
+    await t.click('#close');
+    let s = await t.read();
+    assert.deepEqual([s.pantry.malt.units, s.pantry.hops.units, s.pantry.water.units, s.pantry.yeast.units], [20, 8, 20, 4]);
+    await t.hold('W', 'aleDebug().position.y<=199');
+    await t.hold('A', 'aleDebug().position.x<=276');
+    await t.ready('Open the brewing station');
+    assert.match(await t.page('document.querySelector("#guide").textContent'), /you have ingredients/);
+    await t.click('#interact');
+    await t.click('[data-command="brew:amber"]');
+    assert.ok(await t.page('document.querySelector("[data-command=\'brew:pale\']").disabled'), 'one batch at a time');
+    await t.shot('brewing-started-desktop');
+    const left = (await t.look()).brewing[0].left;
+    await delay(900);
+    assert.equal((await t.look()).brewing[0].left, left, 'menus pause the barrel');
+    await t.click('#close');
+    await t.wait('aleDebug().brewing[0].left<90', 30000);
+    await t.shot('station-brewing-desktop');
+    await t.open();
+    assert.ok((await t.look()).brewing[0].left < 100, 'a reload keeps the batch');
+    await t.wait('aleDebug().brewing[0].left===0||!document.querySelector("#panel").hidden', 40000);
+    if (await t.menu()) { await t.click('#close'); await t.wait('aleDebug().brewing[0].left===0', 40000); }
+    await t.ready('Collect 20 amber ales');
+    await t.shot('station-ready-desktop');
+    await t.click('#interact');
+    assert.match(await t.page('document.querySelector("#message").textContent'), /Collected 20/);
+    assert.equal(await t.menu(), 'Brewing station', 'ready to start the next one');
+    assert.deepEqual([(await t.read()).stock.amber.units, (await t.read()).batches.length], [20, 0]);
+    await t.click('#close');
+    await t.hold('D', 'aleDebug().position.x>=398');
+    await t.wait(`(()=>{if(!document.querySelector('#panel').hidden)document.querySelector('#close').click();const s=JSON.parse(localStorage.getItem('${key}'));return s.stock.amber.units+s.mugs.filter(m=>m.product==='amber').length<20&&aleDebug().guests.some(g=>g.lines.amber&&g.mode==='drinking')})()`, 60000);
+    await t.shot('amber-desktop');
+    s = await t.read();
+    balanced(s, { gold: 120, stock: worth });
+  }),
+  scene('brewing on phones: seven menu buttons, the station page and both orientations fit', { width: 360, height: 640, ratio: 2, mobile: true, save: base({ gold: 60, stage: 'tiki', reputation: 120, upgrades: all, position: { x: 275, y: 197 }, xp: { Hospitality: 0, Commerce: 0, Brewing: 220, Management: 0 },
+    stock: { ...shelf(70, 30, 30), amber: { units: 78, value: 5700 } }, pantry: { malt: { units: 20, value: 1200 }, hops: { units: 8, value: 500 }, water: { units: 20, value: 200 }, yeast: { units: 4, value: 300 } }, batches: [{ recipe: 'amber', units: 30, value: 2000, left: 0, total: 140 }] }) }, async t => {
+    for (const [width, height] of [[360, 640], [390, 844], [844, 390]]) {
+      await t.cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: true });
+      await delay(400);
+      assert.ok(await fits(t), width + ' overflows');
+      const cramped = await t.page('[...document.querySelectorAll(".toolbar button")].filter(b=>b.scrollWidth>b.clientWidth+1||b.getBoundingClientRect().height<44||b.getBoundingClientRect().right>innerWidth).map(b=>b.textContent+b.scrollWidth+"/"+b.clientWidth)');
+      assert.deepEqual(cramped, [], width + ' menu buttons');
+      assert.ok(await t.page('(()=>{const r=document.querySelector(".world-ledger").getBoundingClientRect(),w=document.querySelector("#world").getBoundingClientRect();return r.right<=w.right})()'), width + ' counters run off');
+      await t.shot('station-' + width);
+      await t.mouse('[data-panel=brew]');
+      assert.equal(await t.menu(), 'Brewing station');
+      assert.ok(await t.page('document.querySelector("#panel-content").scrollWidth<=document.querySelector("#panel-content").clientWidth'), width + ' brewing page');
+      await t.shot('brewing-' + width);
+      await t.mouse('[data-panel=brew]');
+      assert.equal(await t.menu(), '');
+    }
+    // Two fit: the rest stays in the barrel.
+    await t.ready('Collect 2');
+    await t.click('#interact');
+    assert.deepEqual([(await t.read()).stock.amber.units, (await t.read()).batches[0].units], [80, 28]);
   }),
   scene('a damaged and a newer save are left alone', { save: { ...base(), version: 4 } }, async t => {
     assert.match(await t.page('document.querySelector("#message").textContent'), /newer version/);
@@ -436,7 +516,7 @@ const scenes = [
   scene('small phone and closed evening', { width: 360, height: 640, ratio: 2, mobile: true, save: base({ time: 164 }) }, async t => {
     await t.wait('document.querySelector("#hours").textContent==="Closed"');
     assert.ok(await fits(t), 'small phone overflow');
-    assert.ok(await t.page('[...document.querySelectorAll(".toolbar button")].every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().height>=44)'), 'menu buttons fit');
+    assert.ok(await t.page('[...document.querySelectorAll(".toolbar button:not([hidden])")].every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().height>=44)'), 'menu buttons fit');
     await t.shot('night-mobile');
   }),
 ];

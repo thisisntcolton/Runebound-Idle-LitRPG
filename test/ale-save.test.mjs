@@ -16,6 +16,14 @@ const released = { version: 2, position: { x: 400, y: 198 }, stage: 'tiki', day:
   history: [{ day: 3, revenue: 6200, goods: 1500, wages: 500, capital: 2000, purchases: 1500, served: 21, missed: 1, short: 0, closing: { inventory: 2200, units: { ale: 24, rolls: 4, pretzel: 0 }, till: 6, gold: 120 } }],
   lastOrder: 92, tutorial: 6, intro: true, reducedMotion: false, lastSeen: 1766300000000 };
 
+/** The parts of a converted value that the older save had; anything added since must be empty. */
+function kept(now, before) {
+  if (Array.isArray(before)) return now.map((item, i) => kept(item, before[i]));
+  if (typeof before !== 'object') return now;
+  for (const key of Object.keys(now)) if (!Object.hasOwn(before, key)) assert.ok(now[key] === 0 || now[key] === true || now[key].units === 0, key + ' starts empty');
+  return Object.fromEntries(Object.keys(before).map(key => [key, kept(now[key], before[key])]));
+}
+
 /** Adds something to the catalog for one test, the way a new version would, and takes it away again. */
 function during(changes, body) {
   const undo = changes.map(([target, key, value]) => { const had = Object.hasOwn(target, key), old = target[key]; target[key] = value; return () => { if (had) target[key] = old; else delete target[key]; }; });
@@ -25,7 +33,7 @@ function during(changes, body) {
 test('a v0.3 save opens with every value, and its original is kept', () => {
   const raw = JSON.stringify(released), storage = memory([[SAVE_KEY, raw], ['runebound-save-v1', 'other game']]), store = new BusinessStore(storage), s = store.load();
   const { version, mugs, ...rest } = released;
-  for (const key of Object.keys(rest)) assert.deepEqual(s[key], rest[key], key);
+  for (const key of Object.keys(rest)) assert.deepEqual(['stock', 'menu', 'lifetime', 'today', 'history'].includes(key) ? kept(s[key], rest[key]) : s[key], rest[key], key);
   assert.equal(s.version, VERSION);
   assert.deepEqual(s.mugs, mugs.map(cost => ({ product: 'ale', cost })));
   assert.equal(inventoryValue(s), 2550 + 350 + 150);
@@ -45,17 +53,17 @@ test('played on from the converted save, the books still explain every coin', ()
 });
 
 test('a new product, upgrade or skill does not disturb any earlier save', () => {
-  const amber = { ...products.ale, name: 'Amber ale' };
+  const stout = { ...products.ale, name: 'Stout' };
   // productIds is a list made at start-up, so it is extended as well.
-  for (const save of [released, { ...fresh(), gold: 77 }]) { during([[products, 'amber', amber], [upgrades, 'kettle', upgrades.mugs], [productIds, 3, 'amber']], () => {
+  for (const save of [released, { ...fresh(), gold: 77 }]) { during([[products, 'stout', stout], [upgrades, 'kettle', upgrades.mugs], [productIds, 4, 'stout']], () => {
     const s = decode(JSON.stringify(save));
     assert.ok(s, 'version ' + save.version);
     assert.equal(s.gold, save.gold);
     assert.deepEqual(s.stock.ale, save.stock.ale);
-    assert.deepEqual(s.stock.amber, { units: 0, value: 0 });
-    assert.equal(s.menu.amber, true);
+    assert.deepEqual(s.stock.stout, { units: 0, value: 0 });
+    assert.equal(s.menu.stout, true);
     assert.deepEqual(s.history.map(day => day.revenue), save.history.map(day => day.revenue));
-  }); productIds.length = 3; }
+  }); productIds.length = 4; }
   assert.deepEqual(productIds, Object.keys(products));
 });
 
@@ -73,7 +81,7 @@ test('changing prices or making storage smaller never damages a save; the extra 
 test('a save with something unknown came from a newer game: it is left alone, never repaired or replaced', () => {
   const s = fresh(), blank = { units: 1, value: 1 };
   for (const change of [{ version: VERSION + 1 }, { stage: 'shack' }, { stage: 'castle' }, { upgrades: ['kettle'] }, { staff: [{ job: 'brewer', rota: true, paidDay: 0 }] },
-    { stock: { ...s.stock, amber: blank } }, { menu: { ...s.menu, amber: true } }, { mugs: [{ product: 'amber', cost: 5 }] }, { xp: { ...s.xp, Logistics: 4 } }]) {
+    { stock: { ...s.stock, stout: blank } }, { menu: { ...s.menu, stout: true } }, { mugs: [{ product: 'stout', cost: 5 }] }, { xp: { ...s.xp, Logistics: 4 } }, { pantry: { ...s.pantry, honey: blank } }, { batches: [{ recipe: 'stout', units: 20, value: 900, left: 5, total: 90 }] }]) {
     const raw = JSON.stringify({ ...s, ...change }), storage = memory([[SAVE_KEY, raw]]), store = new BusinessStore(storage);
     assert.equal(store.load(), null);
     assert.equal(store.status, 'newer', JSON.stringify(change));
@@ -84,7 +92,7 @@ test('a save with something unknown came from a newer game: it is left alone, ne
 
 test('nonsense is refused, whatever it looks like, and never written over', () => {
   const s = fresh();
-  for (const change of [{ gold: -1 }, { gold: 1.5 }, { gold: null }, { stock: null }, { stock: { ...s.stock, ale: { units: 0, value: 50 } } }, { stock: { ...s.stock, ale: null } }, { mugs: [75] }, { mugs: [{ product: 'rolls', cost: 5 }] }, { mugs: null },
+  for (const change of [{ gold: -1 }, { gold: 1.5 }, { gold: null }, { stock: null }, { stock: { ...s.stock, ale: { units: 0, value: 50 } } }, { stock: { ...s.stock, ale: null } }, { mugs: [75] }, { mugs: [{ product: 'rolls', cost: 5 }] }, { mugs: null }, { pantry: { ...s.pantry, malt: { units: -1, value: 0 } } }, { pantry: 3 }, { batches: null }, { batches: [{ recipe: 'pale', units: 20, value: 900, left: 95, total: 90 }] }, { batches: [{ recipe: 'pale', units: 0, value: 0, left: 0, total: 90 }] }, { batches: [7] },
     { history: [null] }, { history: [{ day: 1, revenue: -5 }] }, { lifetime: [] }, { today: 7 }, { staff: [{ job: 'bartender' }] }, { staff: ['bartender'] }, { upgrades: ['mugs', 'mugs'] }, { upgrades: [4] }, { stage: 3 }, { position: null }, { xp: null }, { time: 999 }, { day: 0 }, { open: 1 }, { version: 0 }, { version: 'x' }]) {
     const raw = JSON.stringify({ ...s, ...change }), storage = memory([[SAVE_KEY, raw]]), store = new BusinessStore(storage);
     assert.equal(store.load(), null, JSON.stringify(change));
@@ -104,7 +112,7 @@ test('establishments are data: six in order, two playable, each with a trade and
   const rich = { ...fresh(), stage: 'tiki', gold: 1e6, reputation: 999 };
   assert.equal(transact(rich, { type: 'expand' }), rich);
   // The released numbers, so moving them into data changed nothing.
-  const at = (stage, owned = []) => { const s = { ...fresh(), stage, upgrades: owned }; return [mugCapacity(s), queueCapacity(s), ...productIds.map(id => capacity(s, id)), ...productIds.map(id => price(s, id))]; };
+  const at = (stage, owned = []) => { const s = { ...fresh(), stage, upgrades: owned }; return [mugCapacity(s), queueCapacity(s), ...first.map(id => capacity(s, id)), ...first.map(id => price(s, id))]; }, first = ['ale', 'rolls', 'pretzel'];
   assert.deepEqual(at('stand'), [2, 2, 40, 20, 20, 2, 1, 2]);
   assert.deepEqual(at('tiki'), [4, 3, 60, 40, 40, 3, 1, 2]);
   assert.deepEqual(at('tiki', ['mugs', 'counter', 'storage']), [6, 4, 80, 50, 50, 3, 1, 2]);

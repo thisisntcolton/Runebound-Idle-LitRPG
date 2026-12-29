@@ -1,5 +1,5 @@
-import { jobs, productIds, products, SAVE_KEY, skills, stages, trade, upgrades } from './catalog.ts';
-import { emptyLedger, fresh, perProduct, type Journal, type Ledger, type Save } from './business.ts';
+import { ingredientIds, ingredients, jobs, productIds, products, recipes, SAVE_KEY, skills, stages, trade, upgrades } from './catalog.ts';
+import { emptyLedger, emptyPantry, fresh, perProduct, type Journal, type Ledger, type Save } from './business.ts';
 
 // How saves survive new versions
 //
@@ -24,24 +24,27 @@ function known(value: Loose, names: object) { for (const key of Object.keys(valu
 // ---------------- Today's rules ----------------
 
 /** Fields added since version 3 began, which older version 3 saves do not have. */
-const later: (keyof Save)[] = [];
+const later: (keyof Save)[] = ['pantry', 'batches'];
 const books = (l: unknown): l is Ledger => object(l) && Object.keys(emptyLedger()).every(key => integer(l[key]));
+const holding = (h: unknown) => object(h) && integer(h.units) && integer(h.value) && (h.units > 0 || h.value === 0);
 const flags = (s: Save) => [s.open, s.intro, s.reducedMotion].every(flag => typeof flag === 'boolean');
 
 function read(raw: Loose): Save | null {
   const blank = fresh(), s = structuredClone(raw) as unknown as Save;
   for (const key of later) if (!own(raw, key)) Object.assign(s, { [key]: blank[key] });
-  if (![s.stock, s.menu, s.xp, s.lifetime, s.today].every(object) || ![s.mugs, s.upgrades, s.staff, s.history].every(Array.isArray)) return null;
-  if (!s.history.every(object) || !s.staff.every(object) || !s.mugs.every(object)) return null;
+  if (![s.stock, s.menu, s.xp, s.lifetime, s.today, s.pantry].every(object) || ![s.mugs, s.batches, s.upgrades, s.staff, s.history].every(Array.isArray)) return null;
+  if (!s.history.every(object) || !s.staff.every(object) || !s.mugs.every(object) || !s.batches.every(object)) return null;
   // Written by a newer build: a product, upgrade, job, skill or establishment that does not exist yet here.
   const listed = (ids: unknown[], names: object) => { for (const id of ids) if (typeof id === 'string' && !own(names, id)) throw new Newer(id); };
   known(s.stock, products); known(s.menu, products);
-  known(s.xp, blank.xp);
+  known(s.xp, blank.xp); known(s.pantry, ingredients);
+  listed(s.batches.map(item => item.recipe), recipes);
   listed(s.mugs.map(mug => mug.product), products); listed(s.upgrades, upgrades); listed(s.staff.map(person => person.job), jobs);
   const stage = stages.find(item => item.id === s.stage);
   if (typeof s.stage === 'string' && !stage?.playable) throw new Newer(s.stage);
   // Written before something was added.
   s.stock = { ...perProduct(() => ({ units: 0, value: 0 })), ...s.stock };
+  s.pantry = { ...emptyPantry(), ...s.pantry };
   s.menu = { ...blank.menu, ...s.menu };
   s.xp = { ...blank.xp, ...s.xp };
   const ledger = <T extends Ledger>(l: T): T => ({ ...emptyLedger(), ...l });
@@ -55,7 +58,8 @@ function valid(s: Save) {
   return s.version === VERSION && own(trade, s.stage) && integer(s.day) && s.day > 0 && finite(s.time, 180) && object(s.position) && finite(s.position.x, 1e4) && finite(s.position.y, 1e4) &&
     [s.gold, s.till, s.reputation, s.lastOrder, s.tutorial].every(n => integer(n)) && integer(s.lastSeen, Number.MAX_SAFE_INTEGER) && flags(s) &&
     skills.every(skill => integer(s.xp[skill])) &&
-    productIds.every(id => { const h = s.stock[id]; return object(h) && integer(h.units) && integer(h.value) && (h.units > 0 || h.value === 0) && typeof s.menu[id] === 'boolean'; }) &&
+    productIds.every(id => holding(s.stock[id]) && typeof s.menu[id] === 'boolean') && ingredientIds.every(id => holding(s.pantry[id])) &&
+    s.batches.length <= 100 && s.batches.every(item => own(recipes, item.recipe) && integer(item.units) && item.units > 0 && integer(item.value) && finite(item.total, 1e6) && finite(item.left, item.total)) &&
     s.mugs.length <= 1000 && s.mugs.every(mug => own(products, mug.product) && products[mug.product].kind === 'drink' && integer(mug.cost)) &&
     s.upgrades.every(id => own(upgrades, id)) && new Set(s.upgrades).size === s.upgrades.length &&
     new Set(s.staff.map(person => person.job)).size === s.staff.length &&
@@ -101,7 +105,7 @@ function second(old: First): Second | null {
     !kept(old.lifetime) || !kept(old.today) || !old.history.every(row => kept(row) && integer(row.day))) return null;
   const { beer, beerValue, lifetime, today, history, ...rest } = old;
   // Everything "expenses" ever recorded was an upgrade or the Tiki Bar.
-  const split = (l: FirstLedger): Ledger => ({ revenue: l.revenue, goods: l.goods, wages: 0, capital: l.expenses, purchases: 0, served: l.served, missed: 0, short: 0 });
+  const split = (l: FirstLedger): Ledger => ({ revenue: l.revenue, goods: l.goods, wages: 0, capital: l.expenses, purchases: 0, served: l.served, missed: 0, short: 0, brewed: 0 });
   const next: Second = { ...rest, version: 2, menu: { ale: true, rolls: true, pretzel: true } as Save['menu'], staff: [],
     stock: { ale: { units: beer, value: beerValue }, rolls: { units: 0, value: 0 }, pretzel: { units: 0, value: 0 } },
     lifetime: split(lifetime), today: split(today), history: history.map(row => ({ ...split(row), day: row.day })) };

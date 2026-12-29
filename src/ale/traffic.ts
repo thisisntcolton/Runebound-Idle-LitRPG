@@ -1,5 +1,5 @@
-import { customers, foodIds, market, orderLimit, productIds, type ProductId } from './catalog.ts';
-import { onHand, openNow, owns, patience, queueCapacity, units, type Lines, type Order, type Point, type Save } from './business.ts';
+import { boughtIds, customers, foodIds, market, orderLimit, productIds, type ProductId } from './catalog.ts';
+import { onHand, onMenu, openNow, owns, patience, queueCapacity, units, type Lines, type Order, type Point, type Save } from './business.ts';
 import { Arrivals } from './arrivals.ts';
 import { entrance, follow, gone, lanes, sights, type Direction, type Traveler } from './road.ts';
 import { halt, steer } from './walk.ts';
@@ -63,22 +63,29 @@ export class Traffic {
 
   /** What this visitor asks for, limited to what is on the menu and on hand. */
   private choose(guest: Guest, s: Save, first: boolean): Lines {
-    const { likes, second } = customers[guest.kind]!, lines: Lines = {};
-    const free = (id: ProductId) => s.menu[id] ? Math.max(0, onHand(s, id) - this.promised(id)) : 0;
+    const { likes, second, amber } = customers[guest.kind]!, lines: Lines = {};
+    const free = (id: ProductId) => onMenu(s, id) ? Math.max(0, onHand(s, id) - this.promised(id)) : 0;
     const ask = (id: ProductId, count: number) => {
       const got = Math.min(count, orderLimit, free(id));
       if (got) lines[id] = got;
-      if (s.menu[id] && got < count) this.events.push({ type: 'short', kind: guest.kind, product: id, units: count - got });
+      if (onMenu(s, id) && got < count) this.events.push({ type: 'short', kind: guest.kind, product: id, units: count - got });
     };
     if (first) ask('ale', 1);
     else {
-      const wanted = productIds.filter(id => this.random() < likes[id]);
+      const wanted = boughtIds.filter(id => this.random() < likes[id]);
       if (!wanted.length) wanted.push('ale');
-      for (const id of wanted) ask(id, 1 + Number(this.random() < (foodIds.includes(id) ? .15 : second)));
+      for (const id of wanted) {
+        const count = 1 + Number(this.random() < (foodIds.includes(id) ? .15 : second));
+        if (id !== 'ale' || !onMenu(s, 'amber') || (s.menu.ale && this.random() >= amber)) { ask(id, count); continue; }
+        // A second beer changes what people drink, not how much. Without it, they settle for pale ale.
+        ask('amber', count);
+        if (!lines.amber) ask('ale', count);
+      }
     }
     // Half of those who cannot have their first choice settle for something else.
     if (!units(lines) && this.random() < .5) {
-      const other = productIds.filter(free).sort((a, b) => likes[b] - likes[a])[0];
+      const fondness = (id: ProductId) => id === 'amber' ? likes.ale - .01 : likes[id];
+      const other = productIds.filter(free).sort((a, b) => fondness(b) - fondness(a))[0];
       if (other) lines[other] = 1;
     }
     return lines;

@@ -17,6 +17,8 @@ export type Placement = {
 export type Plan = { floor: { id: ModuleId; x: number; y: number; columns: number; rows: number }; pieces: Placement[] };
 export type BuildingState = Pick<Save, 'stage' | 'upgrades'>;
 export const anchor: Point = { x: 400, y: 226 };
+/** The brewing bench stands west of the path to the road; the barrel beside it holds the batch. */
+export const station: Point = { x: anchor.x - 160, y: anchor.y - 38 }, vessel: Point = { x: anchor.x - 204, y: anchor.y - 38 };
 /** Height of a counter's working surface above its front edge. */
 const surface = 27;
 const at = (id: ModuleId, x: number, y: number, extra: Partial<Placement> = {}): Placement =>
@@ -34,6 +36,7 @@ export function plan(s: BuildingState): Plan {
   const { floor, pieces, seating = [] } = buildings[s.stage];
   const shared = [
     ...(owns(s, 'storage') ? [at('service.triple_barrel_rack', 140, -40)] : []),
+    ...(owns(s, 'brewery') ? [at('service.brewing_workbench', -160, -38), at('service.upright_barrel', -204, -38)] : []),
     ...(owns(s, 'signs') ? [at('stand.tankard_signpost', -166, 34)] : []),
     ...(owns(s, 'seating') ? [
       at('seating.bench_horizontal', 76, 186), at('seating.bench_horizontal', 140, 186), at('seating.table_horizontal', 108, 226),
@@ -97,7 +100,7 @@ export function stockProps(s: Save): Prop[] {
     x: Math.round(anchor.x + (i - (mugs - 1) / 2) * (mugs > 4 ? 13 : 14)), y: anchor.y - surface, row,
   }));
   const yard = stockYard(s);
-  const kegs = Array.from({ length: drinkIds.reduce((sum, id) => sum + Math.ceil(s.stock[id].units / products[id].packSize), 0) }, (_, i): Prop => {
+  const kegs = Array.from({ length: Math.min(6, drinkIds.reduce((sum, id) => sum + Math.ceil(s.stock[id].units / products[id].packSize), 0)) }, (_, i): Prop => {
     const y = yard.y - 16 + Math.floor(i / 2) * 14;
     return { id: 'items.containers_supply.upright_sealed_keg', x: yard.x - 14 + i % 2 * 28, y, row: y };
   });
@@ -127,7 +130,7 @@ export const isRoof = (piece: Placement) => modules[piece.id].layer === 'roof_ov
 /** Only the textures the playable world can show; the rest of the library stays on the server. */
 export function requiredTextures(): TextureId[] {
   const all = Object.keys(upgrades) as (keyof typeof upgrades)[];
-  const needed = new Set<TextureId>(['world.served_drinks', 'world.bakery_snacks', 'icon.served_drinks', 'icon.bakery_snacks', 'world.containers_supply', 'module.terrain', 'icon.inventory_utility']);
+  const needed = new Set<TextureId>(['world.served_drinks', 'world.bakery_snacks', 'icon.served_drinks', 'icon.bakery_snacks', 'world.containers_supply', 'module.terrain', 'icon.inventory_utility', 'icon.brewing_ingredients']);
   for (const id of productIds) for (const region of [items[products[id].icon].icon, items[products[id].icon].world]) if (region) needed.add(region.texture);
   for (const { id: stage } of stages.filter(item => item.playable)) for (const owned of [[], all])
     for (const piece of plan({ stage, upgrades: owned }).pieces) needed.add(modules[piece.id].texture);

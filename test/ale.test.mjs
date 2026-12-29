@@ -23,7 +23,7 @@ test('starter inventory, fulfilled order, receivable and one-time collection rec
   assert.equal(s.till, 5);
   assert.equal(s.gold, 25);
   assert.equal(inventoryValue(s), 1350);
-  assert.deepEqual(s.today, {revenue:500,goods:150,wages:0,capital:0,purchases:0,served:1,missed:0,short:0});
+  assert.deepEqual(s.today, {revenue:500,goods:150,wages:0,capital:0,purchases:0,served:1,missed:0,short:0,brewed:0});
   assert.equal(operatingProfit(s.today), 350);
   s = transact(s, {type:'collect'});
   assert.equal(s.gold, 30);
@@ -54,7 +54,8 @@ test('every upgrade has a distinct effect, stage is gated, and capital expenses 
   s = transact(s, {type:'upgrade',id:'awning'});
   s = transact(s, {type:'upgrade',id:'signs'});
   assert.equal(transact(s,{type:'upgrade',id:'signs'}),s);
-  assert.equal(s.upgrades.length,Object.keys(upgrades).length);
+  assert.equal(transact(s,{type:'upgrade',id:'brewery'}),s,'the station waits for the Tiki Bar');
+  assert.equal(s.upgrades.length,Object.keys(upgrades).length-1);
   s = transact(s,{type:'expand'});
   assert.equal(s.stage,'tiki');
   assert.equal(price(s),3);

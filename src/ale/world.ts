@@ -2,9 +2,9 @@ import Phaser from 'phaser';
 import assetMap from './assets.json';
 import { carried, guestPose, MerchantAnimator, staffPose, type Pose } from './animation.ts';
 import { characterId, characters, items, merchant, modules, textures, type CharacterId, type Region, type TextureId } from './art/registry.ts';
-import { customers, foodIds, productIds, products, type ProductId } from './catalog.ts';
-import { startPosition, type Lines, type Point, type Save } from './business.ts';
-import { anchor, depthOf, handheld, isRoof, plan, propRegion, requiredTextures, stockProps, stockYard, supplierGoods, tap, type Prop } from './establishment.ts';
+import { customers, foodIds, productIds, products, recipes, type ProductId } from './catalog.ts';
+import { finished, startPosition, type Lines, type Point, type Save } from './business.ts';
+import { anchor, depthOf, handheld, isRoof, plan, propRegion, requiredTextures, stockProps, stockYard, supplierGoods, tap, vessel, type Prop } from './establishment.ts';
 import { behindCounter, blocked, collision, dimensions, landscape, type Scenery } from './layout.ts';
 import type { Shop } from './shop.ts';
 
@@ -57,6 +57,9 @@ export class VillageScene extends Phaser.Scene {
   private guests = new Map<number, GuestView>();
   private wash!: Phaser.GameObjects.Rectangle;
   private till!: Phaser.GameObjects.Image;
+  /** Over the brewing barrel: how far the batch is, and then the drink itself. */
+  private gauge!: Phaser.GameObjects.Graphics;
+  private brewed!: Phaser.GameObjects.Image;
   private clock = 0;
   private pose: Pose = { clip: 'idle-east', frame: 0 };
 
@@ -82,6 +85,8 @@ export class VillageScene extends Phaser.Scene {
     this.anims.create({ key: 'sale-spark', frames: this.anims.generateFrameNumbers('effects.effects_atlas',
       { start: 0, end: 4 }), frameRate: 10 });
     this.till = this.region(coin, 0, 0).setDepth(760).setVisible(false);
+    this.gauge = this.add.graphics().setDepth(755);
+    this.brewed = this.region(items['items.served_drinks.pale_ale'].icon, 0, 0).setDepth(760).setVisible(false);
     this.hero = this.add.sprite(startPosition.x, startPosition.y, merchant.texture, 0).setOrigin(merchant.origin[0], merchant.origin[1]);
     this.staff = this.add.sprite(0, 0, bartenderTexture, 0).setOrigin(merchant.origin[0], merchant.origin[1]).setVisible(false);
     const plate = () => this.prop({ id: handheld.pretzel!, x: 0, y: 0, row: 0 }).setScale(.5).setVisible(false);
@@ -140,6 +145,7 @@ export class VillageScene extends Phaser.Scene {
       staff: { duty: bartender.duty, x: bartender.point.x, y: bartender.point.y, moving: bartender.moving, ...staffPose(bartender) },
       work: [...service.work].map(([worker, work]) => ({ worker, order: work.order, need: work.need.length })),
       props: stockProps(save).map(p => p.id), kegs: stockProps(save).filter(p => p.id.endsWith('keg')).length,
+      brewing: save.batches.map(item => ({ ...item })),
       missing: this.children.list.filter(o => 'texture' in o && (o as Phaser.GameObjects.Image).texture.key === '__MISSING').length };
   }
 
@@ -240,10 +246,23 @@ export class VillageScene extends Phaser.Scene {
     this.syncStock(current);
     this.till.setVisible(current.till > 0).setPosition(anchor.x + 62,
       anchor.y - 58 - (current.reducedMotion ? 0 : Math.round(Math.sin(this.clock * 3) * 2)));
+    this.renderBatch(current);
     const { x, y } = current.position, hidden = Math.abs(x - anchor.x) < 110 && y < anchor.y - 60 && y > anchor.y - 150;
     for (const image of this.roof) image.setAlpha(hidden ? .4 : 1);
     this.wash.setAlpha(current.time < 120 ? 0 : current.time < 165 ? .12 : .30);
     this.renderGuests(shop.traffic, current.reducedMotion);
+  }
+
+  private renderBatch(s: Save) {
+    const done = finished(s), busy = s.batches.find(item => item.left > 0), x = vessel.x, y = vessel.y - 46;
+    this.gauge.clear();
+    if (busy) this.gauge.fillStyle(0x2a1d14).fillRect(x - 14, y, 28, 6).fillStyle(0x6d5236).fillRect(x - 13, y + 1, 26, 4)
+      .fillStyle(0xf0b650).fillRect(x - 13, y + 1, Math.round(26 * (1 - busy.left / busy.total)), 4);
+    this.brewed.setVisible(Boolean(done));
+    if (!done) return;
+    const { icon } = items[products[recipes[done.recipe].product].icon], name = frameName(icon), sheet = this.textures.get(icon.texture);
+    if (!sheet.has(name)) sheet.add(name, 0, icon.x, icon.y, icon.width, icon.height);
+    this.brewed.setTexture(icon.texture, name).setPosition(x, y - 8 - (s.reducedMotion ? 0 : Math.round(Math.sin(this.clock * 3) * 2)));
   }
 
   private renderStaff({ bartender, service, save }: Shop) {

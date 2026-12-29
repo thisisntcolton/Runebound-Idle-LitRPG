@@ -156,7 +156,7 @@ test('orders mix products, only ever ask for what is there, and running dry cost
     if (shop.save.time > 160) shop.save.time = 1;
   });
   assert.ok([...kinds].some(k => k.includes('+')), 'mixed orders: ' + [...kinds]);
-  assert.deepEqual(productIds.map(id => onHand(shop.save, id)), [0, 0, 0]);
+  assert.deepEqual(productIds.map(id => onHand(shop.save, id)), [0, 0, 0, 0]);
   assert.ok(events.some(e => e.type === 'missed' && e.reason === 'soldout') && shop.save.lifetime.short > 0);
   assert.equal(shop.save.lifetime.missed, events.filter(e => e.type === 'missed').length);
   const paid = events.filter(e => e.type === 'served').reduce((sum, e) => sum + e.payment, 0);
@@ -307,7 +307,7 @@ test('earlier saves migrate with every economic value intact', () => {
   assert.deepEqual(s.mugs, old.mugs.map(cost => ({ product: 'ale', cost })));
   for (const key of ['position', 'stage', 'day', 'time', 'open', 'gold', 'till', 'reputation', 'xp', 'upgrades', 'lastOrder', 'tutorial', 'intro', 'reducedMotion', 'lastSeen'])
     assert.deepEqual(s[key], old[key], key);
-  assert.deepEqual(s.stock, { ale: { units: 12, value: 900 }, rolls: { units: 0, value: 0 }, pretzel: { units: 0, value: 0 } });
+  assert.deepEqual(s.stock, { ale: { units: 12, value: 900 }, amber: { units: 0, value: 0 }, rolls: { units: 0, value: 0 }, pretzel: { units: 0, value: 0 } });
   assert.deepEqual([s.lifetime.revenue, s.lifetime.goods, s.lifetime.capital, s.lifetime.served], [9100, 3000, 9900, 29]);
   assert.equal(s.lifetime.purchases, 3000 + 1050 - 1500);
   assert.equal(s.history[0].capital, 9900);
@@ -340,6 +340,6 @@ test('the original is kept until a new game; damaged and newer saves are never o
 
 test('capacity upgrades reach every product', () => {
   const plain = fresh(), more = { ...fresh(), upgrades: ['storage'] };
-  assert.deepEqual(productIds.map(id => capacity(more, id) - capacity(plain, id)), [20, 10, 10]);
-  assert.ok(Object.keys(upgrades).length === 7);
+  assert.deepEqual(productIds.map(id => capacity(more, id) - capacity(plain, id)), [20, 20, 10, 10]);
+  assert.ok(Object.keys(upgrades).length === 8);
 });

@@ -31,9 +31,9 @@ function send(method,params={},sessionId){
     ws.send(JSON.stringify({id,method,params,sessionId}));
   });
 }
-/** Runs in the page: serves, collects, walks to the cart, restocks and buys the counter and the Tiki Bar. */
-function owner(){
-  const log=window.ownerLog={presses:0,highestQueue:0,seconds:0},q=x=>document.querySelector(x),start=performance.now();
+/** Runs in the page: serves, collects, walks to the cart, restocks and buys the counter and the Tiki Bar. With "amber" as goal, goes on to brew until somebody drinks an amber ale. */
+function owner(goal){
+  const log=window.ownerLog={presses:0,at:{},highestQueue:0,seconds:0},q=x=>document.querySelector(x),start=performance.now();
   const first=JSON.parse(localStorage.getItem('idle-realms:ale-to-empire:v1')).lifetime.served;
   const keys={},key=(code,on)=>{if(Boolean(keys[code])===on)return;keys[code]=on;window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code}))};
   const free=()=>['KeyW','KeyA','KeyS','KeyD'].forEach(code=>key(code,false));
@@ -42,22 +42,35 @@ function owner(){
   const step=()=>{
     if(log.stop)return free();
     requestAnimationFrame(step);
-    const now=performance.now(),s=JSON.parse(localStorage.getItem('idle-realms:ale-to-empire:v1')),{position}=aleDebug();
+    const brew=goal==='amber',now=performance.now(),s=JSON.parse(localStorage.getItem('idle-realms:ale-to-empire:v1')),{position}=aleDebug();
     log.seconds=(now-start)/1000;log.served=s.lifetime.served-first;
     log.highestQueue=Math.max(log.highestQueue,aleDebug().guests.filter(g=>g.mode==='queue').length);
-    if(s.stage==='tiki')return free();
+    if(goal==='tiki'&&s.stage==='tiki')return free();
+    const mark=(name,yes)=>{if(yes)log.at[name]??=+(log.seconds/60).toFixed(1)};
+    mark('station',s.upgrades.includes('brewery'));mark('brewing',s.batches.length);mark('batch',s.lifetime.brewed);
+    if(aleDebug().guests.some(g=>g.mode==='drinking'&&g.lines.amber)){mark('amber',true);return free()}
     if(now<ready)return;
     if(route){
       if(now-legStart>15000){log.failed='stuck at '+JSON.stringify(position)+' '+JSON.stringify(route);return}
-      const goal=route[0];
-      if(goal==='trade'){
+      const leg=route[0];
+      if(leg==='bench'){
+        free();
+        if(q('#panel').hidden){
+          if(!/^(Collect|Open the brewing)/.test(q('#interact').textContent)){if(now-legStart<3000)return;log.failed='no station at '+JSON.stringify(position);return}
+          log.presses++;q('#interact').click();ready=now+400;return;
+        }
+        if(press('[data-command="brew:amber"]')||press('[data-command="brew:pale"]'))log.presses++;
+        q('#close').click();route.shift();legStart=now;ready=now+400;return;
+      }
+      if(leg==='trade'){
         free();
         if(q('#panel').hidden){q('#interact').click();ready=now+400;return}
         for(const [id,least] of [['ale',12],['pretzel',3],['rolls',3]])if(s.stock[id].units<=least&&JSON.parse(localStorage.getItem('idle-realms:ale-to-empire:v1')).gold>=(id==='ale'?15:8))press('[data-command="buy:'+id+'"]');
+        if(brew&&(press('[data-command="provision:amber"]')||press('[data-command="provision:pale"]')))log.presses++;
         q('#close').click();route.shift();legStart=now;ready=now+400;return;
       }
       if(!q('#panel').hidden){free();q('#close').click();return}
-      const [axis,to]=goal,off=to-position[axis],[less,more]=axis==='x'?['KeyA','KeyD']:['KeyW','KeyS'];
+      const [axis,to]=leg,off=to-position[axis],[less,more]=axis==='x'?['KeyA','KeyD']:['KeyW','KeyS'];
       if(Math.abs(off)<4){free();route.shift();legStart=now;if(!route.length)route=null;return}
       key(off<0?more:less,false);key(off<0?less:more,true);
       return;
@@ -66,10 +79,15 @@ function owner(){
     if(!q('#panel').hidden){q('#close').click();return}
     const text=q('#interact').disabled?'':q('#interact').textContent;
     if(/^(Serve|Collect)/.test(text)){log.presses++;q('#interact').click();return}
-    const buy=!s.upgrades.includes('counter')&&s.gold>=14&&s.reputation>=1?'upgrade:counter':s.gold>=85&&s.reputation>=20?'expand':'';
+    const buy=!s.upgrades.includes('counter')&&s.gold>=14&&s.reputation>=1?'upgrade:counter':s.gold>=85&&s.stage==='stand'&&s.reputation>=20?'expand':brew&&s.stage==='tiki'&&!s.upgrades.includes('brewery')&&s.gold>=50&&s.reputation>=25?'upgrade:brewery':'';
     if(buy){q('[data-panel=build]').click();press('[data-command="'+buy+'"]');q('#close').click();return}
     const waiting=aleDebug().guests.some(g=>g.mode==='queue'),low=s.stock.ale.units<=6&&s.gold>=15,snack=s.gold>=20&&(s.stock.rolls.units===0||s.stock.pretzel.units===0);
-    if(!waiting&&(low||snack)){route=[['x',292],['y',350],'trade',['y',197],['x',400]];legStart=now}
+    if(brew&&!waiting&&s.upgrades.includes('brewery')){
+      const has=(malt,hops)=>s.pantry.malt.units>=malt&&s.pantry.hops.units>=hops&&s.pantry.water.units>=10&&s.pantry.yeast.units>=2,done=s.batches[0]?.left===0;
+      if(done||(!s.batches.length&&(s.xp.Brewing>=105?has(14,6):has(10,4)))){route=[['x',274],'bench',['x',400]];legStart=now;return}
+      if(!s.batches.length&&s.gold>=25){route=[['x',s.stage==='tiki'?271:292],['y',350],'trade',['y',197],['x',400]];legStart=now;return}
+    }
+    if(!waiting&&(low||snack)){route=[['x',s.stage==='tiki'?271:292],['y',350],'trade',['y',197],['x',400]];legStart=now}
   };
   requestAnimationFrame(step);
 }
@@ -164,7 +182,7 @@ try{
   const {identifier}=await cdp('Page.addScriptToEvaluateOnNewDocument',{source:fastClock(speed)});
   await cdp('Page.reload');
   await wait('window.aleDebug&&document.querySelector("#loading").hidden');
-  await evalPage(`(${owner})()`);
+  await evalPage(`(${owner})('tiki')`);
   const started=Date.now();
   await wait(`window.ownerLog.failed||${stored}.stage==='tiki'`,200000);
   const played=await evalPage('window.ownerLog');
@@ -176,6 +194,16 @@ try{
   assert.ok(tiki.stock.rolls.value>=0&&tiki.lifetime.purchases>1500);
   assert.deepEqual(reconcile(tiki),{cash:0,stock:0});
   await evalPage('ownerLog.stop=true');
+  // On into brewing, still through the page: build the station, buy ingredients, brew, collect and pour.
+  await evalPage(`(${owner})('amber')`);
+  await wait("window.ownerLog.failed||window.ownerLog.at.amber",240000);
+  const brewer=await evalPage('window.ownerLog'),beer=await read();
+  assert.equal(brewer.failed,undefined);
+  assert.ok(beer.lifetime.brewed>=20&&beer.upgrades.includes('brewery'));
+  assert.deepEqual(reconcile(beer),{cash:0,stock:0});
+  await screenshot('amber-served-desktop');
+  await evalPage('ownerLog.stop=true');
+  console.log('PASS natural brewing, from the Tiki Bar to the first amber ale drunk',JSON.stringify({minutesAfterTiki:brewer.at,pressesPerMinute:+(brewer.presses/brewer.seconds*60).toFixed(1),day:beer.day,brewed:beer.lifetime.brewed}));
   await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier});
   await cdp('Page.reload');
   await wait('document.querySelector("#location")?.textContent==="Tiki Bar"');

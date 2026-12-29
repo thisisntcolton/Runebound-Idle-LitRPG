@@ -5,7 +5,7 @@ Branch `feature/ale-to-empire-v004-supply-brewing`, started from `main` at `aa15
 | Milestone | State |
 | --- | --- |
 | 0. Foundations | **Approved and committed** on this branch. Not pushed, merged or deployed |
-| 1. Brewing | Not started |
+| 1. Brewing | **Approved and committed** on this branch. Not pushed, merged or deployed |
 | 2. Suppliers and logistics | Not started |
 | 3. Business management | Not started |
 | 4. Living establishment | Not started |
@@ -66,14 +66,13 @@ Only what v0.3 already uses; the list of required images is identical. Reviewed 
 | Need | Available |
 | --- | --- |
 | Barley, pale, dark and roasted malt, hops, yeast, spring water | G6-ART-005, icon and world sprites |
-| Amber ale | G6-ART-005, bottle |
+| Amber ale | G6-ART-005, mug and bottle |
 | Brewing station | G6-ART-004, `brewing_workbench` |
 | Storage and deliveries | G6-ART-004 and 005: casks, kegs, barrel racks, grain sacks, crates |
 
 ## 7. Missing artwork
 
 - Brew kettle or fermenting vessel with stages (empty, brewing, ready). The workbench can stand in, with a progress bar.
-- A mug of amber ale that differs from pale ale.
 - Brewing poses for the merchant.
 - Supplier characters and a delivery cart in motion (Milestone 2).
 - Still open from v0.3: a bartender sheet, eating poses, carrying poses.
@@ -135,7 +134,7 @@ Not tested: physical phones, Safari, Firefox. Browser tests for the other games 
 
 ## 11. Known limitations
 
-- **Two drinks need one more rule.** If the counter is full of pale ale poured ahead and the first customer wants amber, nobody can pour. It cannot happen with one drink. Milestone 1 must solve it, for example by keeping one mug free or emptying one back into the barrel.
+- **Two drinks need one more rule** (solved in Milestone 1). If the counter is full of pale ale poured ahead and the first customer wants amber, nobody can pour. It cannot happen with one drink. Milestone 1 must solve it, for example by keeping one mug free or emptying one back into the barrel.
 - The four later establishments are listed but have no numbers or buildings.
 - The emergency barrel for a broke owner is always pale ale.
 - One missing image stops the whole game.
@@ -157,10 +156,163 @@ Ale to Empire v0.4 M0: fix counter lock-up, extensible saves, data-driven establ
 - Measure pacing over completed business days and record the baseline
 ```
 
+---
+
+# Milestone 1: Brewing and production
+
+## 1. Summary
+
+At the Tiki Bar the owner can build a brewing station (30 gold, 25 reputation) and make their own beer from malt, hops, water and yeast. Pale ale can be brewed or still bought. The new amber ale can only be brewed.
+
+**How a batch works**
+
+1. Buy ingredients at the cart. One press buys whatever a batch still needs; single ingredients are there too.
+2. Start the batch at the station, west of the bar.
+3. It brews while the game runs, day and night. Menus, closed tabs and time away do not count.
+4. Collect it at the station. If storage is full, what fits is taken and the rest waits in the barrel.
+
+| | Pale ale | Amber ale |
+| --- | --- | --- |
+| Ingredients for 20 | 10 malt, 4 hops, 10 water, 2 yeast | 14 malt, 6 hops, 10 water, 2 yeast |
+| Cost each, brewed | 0.55 (bought: 0.75) | 0.73 |
+| Sells for at the Tiki Bar | 3 | 4 |
+| Time | 2:00 | 2:45 |
+| Brewing level | 1 | 4 |
+
+| Ingredient | Pack | Price |
+| --- | --- | --- |
+| Malt | 10 | 6 |
+| Hops | 8 | 5 |
+| Water | 20 | 2 |
+| Yeast | 4 | 3 |
+
+**What the Brewing skill adds:** level 4 amber ale, 5 batches 15% sooner, 6 batches of 30, 7 about 10% fewer ingredients, 8 one extra gold for each well-served order with amber. Each comes once, and level 8 is the last.
+
+Pouring teaches Brewing up to 175 points (level 6), the same limit as before. Only finished batches teach the last two levels. Nobody loses points, and a player already at 175 starts at level 6.
+
+## 2. Files changed
+
+| File | Change |
+| --- | --- |
+| [catalog.ts](../../src/ale/catalog.ts) | Ingredients, recipes, skill effects, amber ale, brewing station |
+| [business.ts](../../src/ale/business.ts) | Buying ingredients, starting and collecting batches, costs, skill levels |
+| [service.ts](../../src/ale/service.ts) | The two-drink rule; mugs filled ahead are a mix |
+| [traffic.ts](../../src/ale/traffic.ts) | Drinkers may prefer amber |
+| [save.ts](../../src/ale/save.ts) | Ingredients and batches |
+| [main.ts](../../src/ale/main.ts), [world.ts](../../src/ale/world.ts), [establishment.ts](../../src/ale/establishment.ts), [shop.ts](../../src/ale/shop.ts), [stock.ts](../../src/ale/stock.ts), [animation.ts](../../src/ale/animation.ts), [style.css](../../src/ale/style.css), [ale-to-empire.html](../../ale-to-empire.html) | Brewing menu, cart supplies, station and progress in the scene |
+| [ale-brewing.test.mjs](../../test/ale-brewing.test.mjs) | New, 12 tests |
+| Existing Ale tests, [ale-player.mjs](../../test/ale-player.mjs), [ale-pacing.mjs](../../tools/ale-pacing.mjs) | Amber ale, a simulated owner who brews, brewing measurements |
+
+No shared file and no other game was changed.
+
+## 3. Gameplay improvements
+
+- A reason to keep playing after the Tiki Bar: a second drink, a skill to finish and stock to plan.
+- A real choice: buy for convenience, or brew for a better margin and more walking.
+- A batch takes about three presses for 20 or 30 drinks. Nothing is clicked per drink.
+- The scene shows a bar filling over the barrel, then the finished drink. The Brewing menu appears once the station is built.
+- The Brewing page compares the cost of brewing with buying, and shows what is missing.
+
+## 4. Bugs fixed
+
+- **A full counter could block a second drink.** With every mug full of pale ale and an amber drinker first in line, nobody could pour. A mug nobody ahead wants now goes back into its barrel at its cost.
+- **Leftover pale ale assumptions** in the drinking, carrying and bartender poses. Milestone 0 said these were gone; a few remained.
+- **Corrected in the Milestone 0 report:** it listed an amber ale mug as missing artwork. It exists and is used.
+
+## 5. Save compatibility
+
+- v0.1, v0.2, v0.3 and Milestone 0 saves open with everything intact. They gain empty ingredient stores and no batches, through the additions list built in Milestone 0. The save version stays 3.
+- A batch in progress survives a reload.
+- Ingredients and unfinished beer count as stock at cost, so cash and stock balance at every step. Beer becomes a cost only when sold.
+- v0.3 cannot open these saves; the `:before-v04` copy still can be used.
+
+## 6. Artwork used
+
+Existing art only: brewing workbench and upright barrel (G6-ART-004), amber ale mug, barley, hops, spring water and yeast (G6-ART-005).
+
+## 7. Missing artwork
+
+- A brew kettle or fermenting barrel with visible stages. The barrel and a progress bar stand in.
+- Brewing poses for the merchant.
+- A customer drinking pose with amber ale. The drawn pose shows the same mug for every drink.
+
+## 8. Balance
+
+40 random seeds per row.
+
+### Established Tiki Bar, operating profit per day over ten completed days
+
+| Strategy | Owner alone | Presses a minute | With bartender, owner there half the time | Presses a minute |
+| --- | --- | --- | --- | --- |
+| Buys everything | 46.7 | 8.3 | 40.7 | 3.0 |
+| Brews pale only | 49.0 | 9.3 | 43.9 | 4.0 |
+| Brews both, level 4 | 53.2 | 9.6 | 47.9 | 4.2 |
+| Brews both, level 8 | 59.0 | 9.5 | 53.8 | 4.1 |
+
+### New game, 20 days (60 minutes), median times
+
+| Strategy | Tiki Bar | Station | First batch | First batch paid for | Profit after all investments |
+| --- | --- | --- | --- | --- | --- |
+| Buys everything | 13.4 min | – | – | – | 704 |
+| Brews pale only | 13.4 | 16.8 | 19.2 | 19.8 | 715 |
+| Brews both | 13.4 | 16.8 | 19.9 | 21.5 | 787 |
+| Bartender, buys everything | 19.9 | – | – | – | 524 |
+| Bartender, brews pale only | 19.9 | 23.8 | 27.1 | 28.3 | 526 |
+| Bartender, brews both | 19.9 | 23.8 | 28.1 | 30.6 | 585 |
+
+- **Buying stays viable.** Brewing both beers earns 14% more at level 4 and 26% more at level 8.
+- **The station pays for itself** in about 5 days (15 minutes) with amber at level 4.
+- **Brewing only pale ale is marginal:** about 2 gold a day. It is mainly the way to learn.
+- **Players who do not brew are unaffected.** All 18 Milestone 0 baseline rows are identical.
+
+## 9. Test results
+
+| Check | Result |
+| --- | --- |
+| Ale unit tests | 65 of 65 passed |
+| – two drinks, three customers, every mix of orders, mugs and worker sequence | 1,728 combinations |
+| Ale browser scenes, desktop and emulated phone | 19 of 19 passed |
+| New game to Tiki Bar to first amber ale drunk, in the real page | Passed: Tiki Bar after 12.5 game minutes, station 2.7 later, amber 6.3 later |
+| Seven menu buttons and the Brewing page at 360, 390 and 844 pixels wide | Passed |
+| Busy Tiki Bar frame time | 16.7 ms median, 17.6 ms for 95% of frames, 31.8 ms worst |
+| Type checks (Ale, God's Pit, Blackroot) and production build | Passed |
+| God's Pit, hub and Blackroot unit tests | Passed |
+| Runebound unit tests | 103 of 104; the same one that needs an old production checkout |
+
+Not tested: physical phones, Safari, Firefox. Browser tests for the other games were not rerun, because none of their files changed.
+
+## 10. Screenshots
+
+[Batch brewing](./screenshots/v04/station-brewing-desktop.png) · [Brewing page](./screenshots/v04/brewing-started-desktop.png) · [Ingredients at the cart](./screenshots/v04/ingredients-desktop.png) · [Amber ale on sale](./screenshots/v04/amber-desktop.png) · [Phone, batch ready](./screenshots/v04/station-360.png) · [Phone, Brewing page](./screenshots/v04/brewing-390.png) · [Phone, landscape](./screenshots/v04/station-844.png)
+
+## 11. Known limitations
+
+- One barrel, one batch at a time. The rules allow more, but one already covers demand at the Tiki Bar.
+- The owner carries everything between cart, station and bar. A brewer is planned as a role in Milestone 3.
+- An owner who learns amber but never brews it sees "asked for amber ale" messages until it is taken off the menu.
+- Beer never spoils and has no quality grades.
+
+## 12. Recommended next steps
+
+1. Approve this milestone and commit it.
+2. Play it on a real phone, mainly the walk between cart, station and bar.
+3. Milestone 2: a wholesaler with cheaper, larger, slower deliveries, and one recurring order. Brewing gives both a purpose.
+
+## 13. Proposed commit message
+
+```
+Ale to Empire v0.4 M1: brewing station, ingredients and amber ale
+
+- Brew pale and amber ale from four ingredients at the Tiki Bar
+- Extend the Brewing skill to level 8 with one bounded effect per level
+- Return unwanted poured drinks to the barrel so two drinks cannot block the line
+- Keep earlier saves, prices and balance unchanged for players who only buy
+```
+
 ## Run the checks
 
 ```powershell
-node --test test/ale.test.mjs test/ale-art.test.mjs test/ale-business.test.mjs test/ale-service.test.mjs test/ale-save.test.mjs
+node --test test/ale.test.mjs test/ale-art.test.mjs test/ale-business.test.mjs test/ale-service.test.mjs test/ale-save.test.mjs test/ale-brewing.test.mjs
 npm.cmd run typecheck:ale
 node tools/ale-pacing.mjs 40
 # With a page server and an isolated Chrome (see README):
