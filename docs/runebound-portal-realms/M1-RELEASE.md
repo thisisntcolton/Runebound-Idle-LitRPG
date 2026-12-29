@@ -48,7 +48,7 @@ While that Smithy makes Caravan Frames, income is about the same as today (−1%
 
 ## Things to know
 
-1. **"Two Timelines" can still cost a player the Quarter.** If two devices have both moved on, the game asks which save to keep. It compares gold, XP and shards, but does not mention that one side has a bigger town. Choosing "Keep this device" on the older one replaces the newer town. That is how every conflict works today, but there is now more to lose. Adding a line about the town is a small follow-up.
+1. **"Two Timelines" now compares the towns.** If two devices have both moved on, the message lists each town and names what only one save has, such as the Merchant Quarter ([picture](screenshots/two-timelines-phone.jpg)). Added just after the first release. Pages still open from before it show the old wording.
 2. **Old tabs from the current release are safe.** They can load a twelve-plot town, show every screen, keep playing and sync back without losing anything. They cannot manage the new buildings. Tabs from before Milestone 0 are told to reload.
 3. **Rounding.** Businesses now take turns during an absence. If an Era II debt is paid off while away, a different shift pays its last coin. The difference was 50 gold in 2.8 million.
 4. **Demolish still has no confirmation**, and that now includes a 400,000 gold Town Hall. Finished projects survive it.
