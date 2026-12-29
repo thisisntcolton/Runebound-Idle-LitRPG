@@ -7,6 +7,7 @@ import { UPGRADES, HIRELINGS, PERKS, SHARD_XP_BONUS, SHARD_GOLD_BONUS,
          HIRELING_BASE_RATE, HIRELING_RATE_PER_RANK } from '../data/upgrades.js';
 import { getItem } from '../data/items.js';
 import { CLASSES } from '../data/classes.js';
+import { HOME, getRealm } from '../data/realms.js';
 import { levelForXp, xpForLevel, MAX_LEVEL, SOFT_CAP } from './xp.js';
 
 export const SAVE_VERSION = 1;
@@ -226,6 +227,25 @@ export function defaultState() {
     worldBoss: { nextAt: 0, playMs: 0, up: false, hp: 0, maxHp: 0, surfacedAt: 0,
                  expiresAt: 0, felled: 0, dealt: 0, contactMs: 0, lastContactAt: 0, prep: 0 },
 
+    // The door, and everything on the other side of it (data/realms.js,
+    // systems/portals.js, cargo.js, outpost.js). Survives Ascension.
+    portalRealms: {
+      v: 1,
+      since: 0,           // when somebody first went through; raises the client protocol
+      at: HOME,           // where the hero is standing
+      seen: {},           // realmId -> first arrival
+      tally: {},          // lifetime counts that quests and gates read
+      firstClears: {},    // monsterId -> when
+      paid: {},           // contractId -> when
+      outposts: {},       // realmId -> { licensedAt, level, crew, job, progress, ... }
+      depots: {},         // realmId -> { stock }
+      shipments: {},      // id -> { from, to, goods, fee, state, left, ... }
+      draft: null,
+      applied: [],        // ids already delivered, so none is ever paid twice
+      history: [],
+      nextShipment: 1,
+    },
+
     // Which Era the world is in. 1 = the sandbox (the tutorial, though
     // nobody has told you that). 2 = the Scrap Wastes, after the break.
     // Persists through Ascension: you cannot fall back into the box.
@@ -246,7 +266,16 @@ export function replaceState(next) { state = next; }
 
 /** Some work only exists once the town has opened the way to it. */
 export const projectDone = id => !!state.town?.projects?.[id]?.doneAt;
-export const actionOpen = action => !action?.requires || projectDone(action.requires);
+export const questDone = id => !!state.quests?.completed?.[id];
+/** Can the hero stand there? Home always; anywhere else once its quest is done, out in the Wastes. */
+export function realmOpen(id) {
+  if (id === HOME) return true;
+  const r = getRealm(id);
+  return !!r && !r.later && (state.era || 1) >= 2 && (!r.quest || questDone(r.quest));
+}
+export const realmSeen = id => id === HOME || (realmOpen(id) && !!state.portalRealms?.seen?.[id]);
+export const actionOpen = action => (!action?.requires || projectDone(action.requires))
+  && (!action?.quest || questDone(action.quest)) && (!action?.realm || realmSeen(action.realm));
 
 /**
  * The ceiling on every skill, right now.

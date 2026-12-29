@@ -3,7 +3,7 @@
 // ============================================================
 import { state, playerAccuracy, playerMaxHit, playerMinHit, playerDefenseRating,
          damageReduction, attackInterval, maxHp, combatLevel,
-         combatXpMultiplier, dropRateMultiplier, BALANCE } from '../core/state.js';
+         combatXpMultiplier, dropRateMultiplier, BALANCE, questDone, realmSeen } from '../core/state.js';
 import { getZone, getMonster } from '../data/monsters.js';
 import { getAction } from '../data/skills.js';
 import { getDungeon, waveMonster, totalWaves } from '../data/dungeons.js';
@@ -29,6 +29,8 @@ import { onUnstableKill, waveMonsterFor, failRun } from './unstable.js';
 import { applyStrike, strikeWillFire, applyGuard, applySurvival, tickUtility, autoElixirWants,
          shredFactor, clearShred, rollTome } from './abilities.js';
 import { drinkPotion } from './potions.js';
+import { goTo } from './whereabouts.js';
+import { HOME } from '../data/realms.js';
 
 const RESPAWN_MS = 1200;
 const WAVE_MS = 800; // short breather between rift waves
@@ -60,12 +62,13 @@ export function currentMonster() {
 export function startCombat(zoneId, monsterId) {
   const zone = getZone(zoneId);
   const monster = getMonster(zoneId, monsterId);
-  if (!zone || !monster) return false;
+  if (!zone || !monster || (zone.realm && !realmSeen(zone.realm)) || (monster.quest && !questDone(monster.quest))) return false;
   if (combatLevel() < zone.level && !ignoresZoneGate()) {
     emit('notify', { type: 'sys', text: `${zone.name} requires Combat Lv. ${zone.level}` });
     return false;
   }
   stopActivity({ silent: true });
+  goTo(zone.realm || HOME);
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
@@ -102,6 +105,7 @@ export function startDescent() {
   const d = deep();
   if ((state.era || 1) < 2) return false;
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
@@ -139,6 +143,7 @@ export function startBossFight() {
   if (!bossIsUp()) return false;
   if (!bossEngage()) return false;         // locks in preparation for this round
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
@@ -175,6 +180,7 @@ export function startBossFight() {
 export function startGuardFight(guard, resume = null) {
   if (!guard) return false;
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
@@ -229,6 +235,7 @@ export function startDungeon(dungeonId) {
     return false;
   }
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = dungeonId;

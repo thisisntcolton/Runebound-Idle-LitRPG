@@ -6,7 +6,7 @@ import { db, ensureSchema, json } from './_lib/db.js';
 import { validateSave, MAX_SAVE_BYTES } from './_lib/validate.js';
 import { defaultState } from '../src/core/state.js';
 import { nextResetEpoch, phraseMatches, resetEpochOf } from '../src/core/reset.js';
-import { plotCountOf, protocolForPlots, UPDATE_MESSAGE } from '../src/core/compat.js';
+import { plotCountOf, portalSince, protocolFor, UPDATE_MESSAGE } from '../src/core/compat.js';
 
 const MIN_PUSH_INTERVAL_MS = 10_000; // throttle writes per user
 
@@ -29,7 +29,7 @@ export async function GET(request) {
 
     const row = rows[0];
     const client = protocolOf(new URL(request.url).searchParams.get('client'));
-    if (client < protocolForPlots(plotCountOf(row.data))) return tooOld();
+    if (client < protocolFor({ plots: plotCountOf(row.data), since: portalSince(row.data) })) return tooOld();
     const v = validateSave(row.data);
     return json({
       save: row.data,
@@ -126,14 +126,16 @@ export async function POST(request) {
     const existing = await sql`
       SELECT updated_at, client_updated_at, data->>'resetEpoch' AS reset_epoch,
              CASE WHEN jsonb_typeof(data#>'{town,plots}') = 'array'
-                  THEN jsonb_array_length(data#>'{town,plots}') ELSE 0 END AS plot_count
+                  THEN jsonb_array_length(data#>'{town,plots}') ELSE 0 END AS plot_count,
+             data#>'{portalRealms,since}' AS portal_since
       FROM saves WHERE user_id = ${session.userId} LIMIT 1`;
     const storedEpoch = resetEpochOf({ resetEpoch: existing[0]?.reset_epoch });
     if (save.resetEpoch < storedEpoch) {
       return json({ error: 'save_reset', resetEpoch: storedEpoch }, 409);
     }
     const plots = Math.max(plotCountOf(save), Number(existing[0]?.plot_count) || 0);
-    if (protocolOf(body?.client) < protocolForPlots(plots)) return tooOld();
+    const since = portalSince(save) || portalSince({ portalRealms: { since: existing[0]?.portal_since } });
+    if (protocolOf(body?.client) < protocolFor({ plots, since })) return tooOld();
     if (existing.length) {
       const age = Date.now() - new Date(existing[0].updated_at).getTime();
       if (age < MIN_PUSH_INTERVAL_MS && !body?.force) {

@@ -11,6 +11,7 @@ import { initQuests } from './systems/quests.js';
 import { initAchievements, setAchievementUIHooks } from './systems/achievements.js';
 import { initCloud } from './core/cloud.js';
 import { initTown, townBuff } from './systems/town.js';
+import { initPortals } from './systems/portals.js';
 import { setNpcUIHooks } from './systems/npcs.js';
 import { initPets, petBonus, setPetUIHooks } from './systems/pets.js';
 import { initCodex } from './systems/codex.js';
@@ -52,6 +53,7 @@ const hadSave = load();
 // Town must exist and be wired into the multiplier chain before anything
 // reads a bonus off it.
 initTown();
+initPortals();
 registerTownBuff(townBuff);
 
 // The house and the household both feed the same multiplier chain as
@@ -75,8 +77,10 @@ registerAbilityBonus(abilityBonus);
 
 // A save that arrives later (import, cloud, reset) may not have a town laid out yet.
 on('save-restored', initTown);
+on('save-restored', initPortals);
 // Nor does the one an Ascension leaves behind: without this there was no land to buy until a reload.
 on('ascended', initTown);
+on('ascended', initPortals);
 
 initNotifications();
 initRenderer();

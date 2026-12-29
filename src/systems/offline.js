@@ -9,6 +9,7 @@ import { getItem } from '../data/items.js';
 import { hasInputs } from './inventory.js';
 import { completeAction, hirelingTask } from './skills.js';
 import { processTownOffline } from './town.js';
+import { playRealms } from './realmclock.js';
 import { settleAll } from './pets.js';
 import { getSpecies } from '../data/pets.js';
 
@@ -67,11 +68,18 @@ export function processOffline(elapsedOverride) {
   }
 
   // Hearthwick keeps trading while you're away
-  const townGains = processTownOffline(seconds, elapsed);
+  const pr = state.portalRealms, arrived = pr.applied.length, shifts = Object.values(pr.outposts).reduce((n, o) => n + (o.shifts || 0), 0);
+  const lastBefore = pr.applied.at(-1);
+  const townGains = processTownOffline(seconds, elapsed, playRealms);
   if (townGains) {
     gains.push({ icon: '🏘️', text: `Hearthwick worked ${townGains.cycles} shift${townGains.cycles > 1 ? 's' : ''} — net 🪙 ${Math.floor(townGains.gold).toLocaleString()}` });
 
   }
+
+  const worked = Object.values(pr.outposts).reduce((n, o) => n + (o.shifts || 0), 0) - shifts;
+  if (worked) gains.push({ icon: '🏕️', text: `The outpost worked ${worked} shift${worked > 1 ? 's' : ''}.` });
+  const delivered = lastBefore ? pr.applied.length - 1 - pr.applied.lastIndexOf(lastBefore) : pr.applied.length - arrived;
+  if (delivered) gains.push({ icon: '📦', text: `${delivered} shipment${delivered > 1 ? 's' : ''} arrived.` });
 
   // Pets: care decays against the wall clock, so this is just a report.
   // Eggs, notably, are NOT capped by offline hours — they warm on real time.

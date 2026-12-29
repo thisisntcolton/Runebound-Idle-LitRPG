@@ -10,6 +10,8 @@ import { spendGold } from './inventory.js';
 import { retireCurrentSelf } from './legacy.js';
 import { save, backupSave } from '../core/save.js';
 import { snapshotCycle, showReturnReport } from './codex.js';
+import { strainRealms } from './portals.js';
+import { recallAll } from './cargo.js';
 
 export function canAscend() {
   return totalSkillLevel() >= ascendRequirement() && pendingShards() > 0;
@@ -54,6 +56,9 @@ export function ascend() {
   if (!canAscend()) return false;
   backupSave("before-ascension");
   const shards = pendingShards();
+  // Goods between two places belong to neither. Call them back first, so the
+  // reset below finds them where it finds everything else.
+  recallAll();
   // Record what this cycle cost before the numbers stop existing.
   snapshotCycle();
   // And retire the person you have been into the town. This has to happen
@@ -138,6 +143,10 @@ export function ascend() {
     seenOffers: state.quests?.seenOffers || {},
     progress: {},
   };
+
+  // The far side of the door was never on the loop's books. What you found
+  // and did there stays; the outpost takes the same strain as the town.
+  keep.portalRealms = strainRealms(state.portalRealms);
 
   // Hearthwick falls — but only while the loop still owns it.
   //

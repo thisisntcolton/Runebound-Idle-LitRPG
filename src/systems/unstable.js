@@ -9,6 +9,8 @@
 // Lose → the rift floods, and whatever came through goes looking
 //        for the nearest town. Yours.
 // ============================================================
+import { goTo } from './whereabouts.js';
+import { HOME } from '../data/realms.js';
 import { state, maxHp, combatLevel, dropRateMultiplier } from '../core/state.js';
 import { getItem } from '../data/items.js';
 import { addGold, addItem, itemCount, removeItem } from './inventory.js';
@@ -136,6 +138,7 @@ export function enterRift() {
   const offer = pendingRift();
   if (!offer || state.unstable.run) return false;
   stopActivity({ silent: true });
+  goTo(HOME);
   state.activity = { type: 'combat' };
 
   const c = state.combat;
