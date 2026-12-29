@@ -1,5 +1,5 @@
 import { characters, characterId, merchant, type Clip } from './art/registry.ts';
-import { customers, foodIds, productIds, type ProductId } from './catalog.ts';
+import { drinkIds, customers, foodIds, productIds, type ProductId } from './catalog.ts';
 import type { Lines, Point } from './business.ts';
 import { facingFor, type Facing } from './facing.ts';
 import type { Bartender } from './staff.ts';
@@ -84,7 +84,7 @@ export function staffPose(b: Bartender, still = false): Pose {
   };
   if (b.moving) return pose('walk', b.stride / pace.merchant * 1000);
   if (b.duty === 'serving') return pose('serve', b.clock * 1000);
-  if (b.duty === 'preparing' && b.task?.product === 'ale') return pose('pour', b.task.elapsed * 1000, b.task.length * 1000);
+  if (b.duty === 'preparing' && b.task && drinkIds.includes(b.task.product)) return pose('pour', b.task.elapsed * 1000, b.task.length * 1000);
   return pose('idle', still ? 0 : b.clock * 1000);
 }
 
@@ -94,7 +94,7 @@ export function enjoying(guest: Guest): { product: ProductId; bite: number } {
   const turn = Math.min(all.length - 1, Math.floor(guest.clock / service.sip));
   return { product: all[Math.max(0, turn)] ?? 'ale', bite: guest.clock % service.sip / service.sip };
 }
-export const hasDrink = (lines: Lines) => Boolean(lines.ale);
+export const hasDrink = (lines: Lines) => drinkIds.some(id => lines[id]);
 
 /** Seconds between repeats of the ordering gesture while the head customer waits. */
 const orderEvery = 6;
@@ -113,7 +113,7 @@ export function guestPose(guest: Guest, still = false): Pose {
   // About to step aside: keep holding the mug.
   if (guest.mode === 'stepping') return hasDrink(guest.lines) ? pose('receive', Infinity) : pose('order', 200);
   // There is no drawn eating pose: the open hand holds the food, and the still pose is the bite.
-  if (guest.mode === 'drinking' && enjoying(guest).product !== 'ale') return enjoying(guest).bite < .5 ? pose('order', 200) : pose('idle', 0);
+  if (guest.mode === 'drinking' && !drinkIds.includes(enjoying(guest).product)) return enjoying(guest).bite < .5 ? pose('order', 200) : pose('idle', 0);
   if (guest.mode === 'drinking') return pose('drink', guest.clock * 1000 % (service.sip * 1000), service.sip * 1000);
   if (guest.ready > 0) {
     const since = guest.ready % orderEvery * 1000;
@@ -126,9 +126,9 @@ export function guestPose(guest: Guest, still = false): Pose {
 export function carried(guest: Guest): (Point & { product: ProductId }) | undefined {
   if (guest.mode === 'drinking') {
     const { product, bite } = enjoying(guest);
-    return product === 'ale' ? undefined : bite < .5 ? { product, x: -16, y: -21 } : { product, x: -1, y: -31 };
+    return drinkIds.includes(product) ? undefined : bite < .5 ? { product, x: -16, y: -21 } : { product, x: -1, y: -31 };
   }
   if (guest.mode !== 'stepping' || guest.facing === 'north') return;
-  const product = hasDrink(guest.lines) ? 'ale' : foodIds.find(id => guest.lines[id]) ?? 'ale';
+  const product = productIds.find(id => drinkIds.includes(id) && guest.lines[id]) ?? foodIds.find(id => guest.lines[id]) ?? 'ale';
   return { product, x: guest.facing === 'west' ? -13 : guest.facing === 'east' ? 13 : 9, y: -16 };
 }

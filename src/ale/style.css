@@ -51,7 +51,7 @@ progress{width:100%;height:8px;accent-color:#eabc69}
 .guide{color:#f0d7a4;line-height:1.4;font-size:.91rem;border-left:2px solid #e2ac60;padding-left:9px;min-height:36px}
 .message{font-size:.82rem;color:#f5cb85;min-height:24px}
 .key-hint{text-align:center;font-size:.73rem}
-.toolbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:5px;gap:6px;border-radius:8px}
+.toolbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:5px;gap:6px;border-radius:8px}
 .toolbar button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;white-space:nowrap}
 .toolbar img{width:32px;height:32px}
 .pad{position:absolute;left:12px;bottom:12px;display:none;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:2px;touch-action:none}
@@ -91,12 +91,19 @@ dialog::backdrop{background:#14100bd9}
 .slots.menu{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .slots.menu button{grid-column:2;min-height:44px;padding:4px 8px;font-size:.78rem}
 .slots.menu button[aria-pressed=false]{background:#3a2a22;border-color:#7d6349;color:var(--muted)}
+.vessel{display:grid;gap:6px;padding:10px;background:#251f19;border:1px solid #a27a4c;border-radius:6px}
+.vessel progress{height:10px}
+.needs{display:flex;flex-wrap:wrap;gap:3px 12px;margin:4px 0 0;padding:0;list-style:none;font-size:.8rem;font-variant-numeric:tabular-nums}
+.needs .lacking{color:#ff9d7d}
+.lessons{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.84rem;color:var(--muted)}
+.lessons .known{color:#f1cf91}
 .book-list .total{font-weight:700;color:#ffe3a6;border-top:1px solid #8a653b;padding-top:5px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:0;padding:0;list-style:none}
 .slot{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 9px;padding:7px;background:#251f19;border:1px solid #795a42;border-radius:6px;font-size:.82rem;line-height:1.25}
 .slot-art{grid-row:span 2;display:grid;place-items:center;width:42px;height:42px;background:#1b1612;border:1px solid #a27a4c;border-radius:4px;box-shadow:inset 0 0 0 2px #3a2a1e}
 .slot strong{color:#f1cf91;font-variant-numeric:tabular-nums}
 .slot.built .slot-art{width:66px;height:58px;overflow:hidden}
+.rows{display:grid;gap:8px}
 .shop-row small{display:block;line-height:1.35}
 .shop-row button{font-size:.81rem;padding-inline:8px}
 .book-list{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;padding:8px;background:#251f19;font-size:.86rem}
@@ -113,8 +120,8 @@ details summary{cursor:pointer;min-height:44px;align-content:center}
  .order strong{font-size:.77rem}.order small{font-size:.66rem}.mug-row{font-size:.69rem;padding:2px 4px}.mug-row .sprite{--s:.5}
  .service progress{grid-column:1/-1;height:4px}.guide{grid-column:1/-1;font-size:.78rem;min-height:0}
  .interact,.message{grid-column:1/-1}.message{font-size:.73rem;min-height:15px}
- .toolbar{gap:4px;padding:4px}.toolbar button{flex-direction:column;gap:1px;padding:3px 1px;font-size:.72rem}.toolbar .sprite{--s:.5}.toolbar img{width:16px;height:16px}
- .world-ledger{top:6px;left:6px;padding:3px}.world-ledger .sprite{--s:.5}.world-ledger>span{grid-template-columns:16px auto;min-width:42px;padding:1px 3px}.world-location{top:52px;right:auto;left:6px;font-size:.75rem;padding:4px 6px}
+ .toolbar{gap:4px;padding:4px}.toolbar:not(:has([hidden])){grid-auto-columns:auto;gap:3px}.toolbar:not(:has([hidden])) button{font-size:.69rem}.toolbar button{flex-direction:column;gap:1px;padding:3px 1px;font-size:.72rem}.toolbar .sprite{--s:.5}.toolbar img{width:16px;height:16px}
+ .world-ledger{top:6px;left:6px;padding:3px}.world-ledger .sprite{--s:.5}.world-ledger>span{grid-template-columns:16px auto;min-width:42px;padding:1px 3px}.world-ledger:not(:has([hidden])){gap:0}.world-ledger:not(:has([hidden])) small{font-size:.6rem}.world-location{top:52px;right:auto;left:6px;font-size:.75rem;padding:4px 6px}
 }
 @media(max-height:520px) and (orientation:landscape){
  .shell{gap:4px}.masthead{min-height:34px}.masthead h1{font-size:1.18rem}.hub{min-height:32px}

@@ -1,5 +1,5 @@
-import { customers, jobs, market, products, type ProductId } from './catalog.ts';
-import { advance, describe, employee, mugCapacity, onHand, openNow, transact, type Command, type Lines, type Point, type Save } from './business.ts';
+import { customers, drinkIds, jobs, market, productIds, products, recipes, type ProductId } from './catalog.ts';
+import { advance, collectable, describe, employee, finished, mugCapacity, onHand, openNow, transact, type Command, type Lines, type Point, type Save } from './business.ts';
 import { Service, type WorkerId } from './service.ts';
 import { Bartender } from './staff.ts';
 import { Traffic } from './traffic.ts';
@@ -8,9 +8,10 @@ export type ShopEvent =
   | { type: 'served'; by: WorkerId; payment: number; lines: Lines }
   | { type: 'missed'; reason: 'soldout' | 'impatient' | 'full'; who: string }
   | { type: 'short'; who: string; product: ProductId }
+  | { type: 'brewed'; product: ProductId; units: number }
   | { type: 'canceled' | 'shift' | 'unpaid' | 'day' };
-export type Prompt = { action: 'serve' | 'collect' | 'fill' | 'supplier' | 'wait'; text: string; available: boolean };
-export type Whereabouts = { point: Point; atCounter: boolean; atSupplier: boolean; nearStand: boolean };
+export type Prompt = { action: 'serve' | 'collect' | 'fill' | 'supplier' | 'tap' | 'brew' | 'wait'; text: string; available: boolean };
+export type Whereabouts = { point: Point; atCounter: boolean; atSupplier: boolean; nearStand: boolean; atStation?: boolean };
 
 /** The running business: everything that happens while time passes, with no knowledge of the page or the canvas. */
 export class Shop {
@@ -38,7 +39,7 @@ export class Shop {
     return true;
   }
 
-  prompt({ atCounter, atSupplier, nearStand }: Whereabouts): Prompt {
+  prompt({ atCounter, atSupplier, nearStand, atStation }: Whereabouts): Prompt {
     const { save: s, service } = this;
     if (atCounter) {
       const work = service.work.get('merchant'), next = service.next();
@@ -47,12 +48,16 @@ export class Shop {
       if (next) return { action: 'serve', available: true, text: 'Serve ' + describe(next.lines) };
       if (work) return { action: 'wait', available: false, text: 'Filling mugs' };
       if (s.till) return { action: 'collect', available: true, text: 'Collect ' + s.till + ' gold' };
-      if (s.stock.ale.units && s.mugs.length < mugCapacity(s)) return { action: 'fill', available: true, text: 'Fill the mugs ahead' };
-      const empty = (Object.keys(products) as ProductId[]).every(id => !onHand(s, id));
+      if (drinkIds.some(id => s.stock[id].units) && s.mugs.length < mugCapacity(s)) return { action: 'fill', available: true, text: 'Fill the mugs ahead' };
+      const empty = productIds.every(id => !onHand(s, id));
       return { action: 'wait', available: false, text: this.traffic.claimed.size ? 'The bartender has this order'
         : empty ? 'Restock at the supplier' : openNow(s) ? 'Waiting for customers' : 'Closed' };
     }
     if (atSupplier) return { action: 'supplier', available: true, text: 'Trade with supplier' };
+    if (atStation) {
+      const done = finished(s), count = collectable(s);
+      return done && count ? { action: 'tap', available: true, text: 'Collect ' + count + ' ' + products[recipes[done.recipe].product].many } : { action: 'brew', available: true, text: 'Open the brewing station' };
+    }
     return { action: 'wait', available: false, text: nearStand ? 'Step behind the counter' : 'Approach the stand or cart' };
   }
 
@@ -64,11 +69,14 @@ export class Shop {
     }
     if (action === 'fill') return this.service.pourAhead('merchant');
     if (action === 'collect') return this.apply({ type: 'collect' });
+    if (action === 'tap') return this.apply({ type: 'tap' });
     return false;
   }
 
   tick(seconds: number, where: Whereabouts) {
-    if (advance(this.save, seconds)) {
+    const ready = Boolean(finished(this.save)), night = advance(this.save, seconds), done = finished(this.save);
+    if (done && !ready) this.report({ type: 'brewed', product: recipes[done.recipe].product, units: done.units });
+    if (night) {
       this.persist(this.save);
       this.report({ type: 'day' });
       // The owner reads the report before anyone is paid for the new day.

@@ -194,7 +194,7 @@ test('each upgrade visibly changes both establishments', () => {
 test('world stock and the Stock panel mirror the save', () => {
   for (const [units, kegs] of [[0, 0], [1, 1], [20, 1], [21, 2], [80, 4]])
     assert.equal(stockProps({ ...fresh(), stage: 'tiki', upgrades: all, stock: { ...fresh().stock, ale: { units, value: 0 } } }).filter(p => p.id.endsWith('upright_sealed_keg')).length, kegs);
-  const s = { ...fresh(), upgrades: ['mugs', 'storage'], mugs: [75], till: 7 };
+  const s = { ...fresh(), upgrades: ['mugs', 'storage'], mugs: [{ product: 'ale', cost: 75 }], till: 7 };
   const props = stockProps(s);
   assert.equal(props.filter(p => p.id.endsWith('pale_ale')).length, 1);
   assert.equal(props.filter(p => p.id.endsWith('empty_pewter_mug')).length, mugCapacity(s) - 1);

@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Arrivals } from '../src/ale/arrivals.ts';
 import { advance, capacity, fresh, inventoryValue, mugCapacity, onHand, onShift, operatingProfit, transact } from '../src/ale/business.ts';
-import { demand, jobs, market, productIds, SAVE_KEY, upgrades } from '../src/ale/catalog.ts';
+import { demand, jobs, market, productIds, SAVE_KEY, trade, upgrades } from '../src/ale/catalog.ts';
 import { anchor } from '../src/ale/establishment.ts';
 import { counter } from '../src/ale/layout.ts';
 import { ends } from '../src/ale/road.ts';
-import { BACKUP_KEY, BusinessStore, decode } from '../src/ale/save.ts';
+import { backups, BusinessStore, decode } from '../src/ale/save.ts';
 import { Shop } from '../src/ale/shop.ts';
 import { Traffic } from '../src/ale/traffic.ts';
-import { play, reconcile, seeded } from './ale-player.mjs';
+import { days, play, reconcile, seeded } from './ale-player.mjs';
 
 const at = { point: counter, atCounter: true, atSupplier: false, nearStand: true };
 const gone = { point: { x: 100, y: 440 }, atCounter: false, atSupplier: false, nearStand: false };
@@ -61,7 +61,7 @@ test('the road stays busy while the stand is closed, and passers-by never order'
 
 test('interested customers come 12 to 30 seconds apart, with small rushes and quiet spells', () => {
   for (const stage of ['stand', 'tiki']) {
-    const arrivals = new Arrivals(seeded(11), 0), s = { ...stocked(), stage, time: 90 }, pace = demand[stage];
+    const arrivals = new Arrivals(seeded(11), 0), s = { ...stocked(), stage, time: 90 }, pace = trade[stage].demand;
     const gaps = Array.from({ length: 4000 }, () => arrivals.interval(s));
     const regular = gaps.filter(g => g >= pace.shortest && g <= pace.longest).length / gaps.length, quick = gaps.filter(g => g < pace.shortest).length / gaps.length;
     assert.ok(regular > .65, stage + ' ' + regular);
@@ -156,7 +156,7 @@ test('orders mix products, only ever ask for what is there, and running dry cost
     if (shop.save.time > 160) shop.save.time = 1;
   });
   assert.ok([...kinds].some(k => k.includes('+')), 'mixed orders: ' + [...kinds]);
-  assert.deepEqual(productIds.map(id => onHand(shop.save, id)), [0, 0, 0]);
+  assert.deepEqual(productIds.map(id => onHand(shop.save, id)), [0, 0, 0, 0]);
   assert.ok(events.some(e => e.type === 'missed' && e.reason === 'soldout') && shop.save.lifetime.short > 0);
   assert.equal(shop.save.lifetime.missed, events.filter(e => e.type === 'missed').length);
   const paid = events.filter(e => e.type === 'served').reduce((sum, e) => sum + e.payment, 0);
@@ -268,6 +268,16 @@ test('a full game from an empty roadside reaches the Tiki Bar with books that ex
   }
 });
 
+test('ten business days are measured as ten: ten closed books and ten wages, whatever the frame length', () => {
+  for (const seed of [1, 2, 3]) {
+    const s = { ...fresh(), gold: 60, tutorial: 6, reputation: 30, staff: [{ job: 'bartender', rota: true, paidDay: 0 }] };
+    s.lifetime.served = 20;
+    const { save } = play({ seed, save: s, build: [], stage: false, seconds: Infinity, until: days(10) });
+    assert.deepEqual([save.day, save.history.length, save.lifetime.wages, save.today.wages], [11, 10, 10 * jobs.bartender.wage * 100, 0]);
+    assert.equal(save.history.reduce((sum, day) => sum + operatingProfit(day), 0), operatingProfit(save.lifetime));
+  }
+});
+
 test('average cost never drifts above the purchase price, whatever is mixed', () => {
   const random = seeded(9);
   let s = { ...stocked(), stage: 'tiki', upgrades: ['storage'] };
@@ -293,10 +303,11 @@ const memory = entries => { const bag = new Map(entries); return { bag, getItem:
 
 test('earlier saves migrate with every economic value intact', () => {
   const s = decode(JSON.stringify(old));
-  assert.equal(s.version, 2);
-  for (const key of ['position', 'stage', 'day', 'time', 'open', 'gold', 'mugs', 'till', 'reputation', 'xp', 'upgrades', 'lastOrder', 'tutorial', 'intro', 'reducedMotion', 'lastSeen'])
+  assert.equal(s.version, 3);
+  assert.deepEqual(s.mugs, old.mugs.map(cost => ({ product: 'ale', cost })));
+  for (const key of ['position', 'stage', 'day', 'time', 'open', 'gold', 'till', 'reputation', 'xp', 'upgrades', 'lastOrder', 'tutorial', 'intro', 'reducedMotion', 'lastSeen'])
     assert.deepEqual(s[key], old[key], key);
-  assert.deepEqual(s.stock, { ale: { units: 12, value: 900 }, rolls: { units: 0, value: 0 }, pretzel: { units: 0, value: 0 } });
+  assert.deepEqual(s.stock, { ale: { units: 12, value: 900 }, amber: { units: 0, value: 0 }, rolls: { units: 0, value: 0 }, pretzel: { units: 0, value: 0 } });
   assert.deepEqual([s.lifetime.revenue, s.lifetime.goods, s.lifetime.capital, s.lifetime.served], [9100, 3000, 9900, 29]);
   assert.equal(s.lifetime.purchases, 3000 + 1050 - 1500);
   assert.equal(s.history[0].capital, 9900);
@@ -312,13 +323,13 @@ test('the original is kept until a new game; damaged and newer saves are never o
   const raw = JSON.stringify(old), storage = memory([[SAVE_KEY, raw], ['orc-village-v1', 'other game']]), store = new BusinessStore(storage), s = store.load();
   assert.equal(storage.getItem(SAVE_KEY), raw, 'loading alone writes nothing');
   assert.ok(store.write(s) && store.write(s));
-  assert.equal(storage.getItem(BACKUP_KEY), raw);
-  assert.equal(JSON.parse(storage.getItem(SAVE_KEY)).version, 2);
+  assert.equal(storage.getItem(backups[1]), raw);
+  assert.equal(JSON.parse(storage.getItem(SAVE_KEY)).version, 3);
   assert.ok(store.reset());
   assert.deepEqual([...storage.bag], [['orc-village-v1', 'other game']]);
-  for (const [text, status] of [[JSON.stringify({ ...fresh(), version: 3 }), 'newer'], ['{', 'corrupt'], [JSON.stringify({ ...old, beer: -1 }), 'corrupt'], [JSON.stringify({ ...old, beer: 999 }), 'corrupt'],
-    [JSON.stringify({ ...fresh(), stock: undefined }), 'corrupt'], [JSON.stringify({ ...fresh(), staff: [{ job: 'wizard', rota: true, paidDay: 0 }] }), 'corrupt'],
-    [JSON.stringify({ ...fresh(), menu: { ale: true } }), 'corrupt'], [JSON.stringify({ ...fresh(), history: [null] }), 'corrupt']]) {
+  for (const [text, status] of [[JSON.stringify({ ...fresh(), version: 4 }), 'newer'], ['{', 'corrupt'], [JSON.stringify({ ...old, beer: -1 }), 'corrupt'], [JSON.stringify({ ...old, beer: 999 }), 'corrupt'],
+    [JSON.stringify({ ...fresh(), stock: undefined }), 'corrupt'], [JSON.stringify({ ...fresh(), staff: [{ job: 'wizard', rota: true, paidDay: 0 }] }), 'newer'],
+    [JSON.stringify({ ...fresh(), menu: { ale: 'yes' } }), 'corrupt'], [JSON.stringify({ ...fresh(), history: [null] }), 'corrupt']]) {
     const kept = memory([[SAVE_KEY, text]]), broken = new BusinessStore(kept);
     assert.equal(broken.load(), null, text.slice(0, 60));
     assert.equal(broken.status, status);
@@ -329,6 +340,6 @@ test('the original is kept until a new game; damaged and newer saves are never o
 
 test('capacity upgrades reach every product', () => {
   const plain = fresh(), more = { ...fresh(), upgrades: ['storage'] };
-  assert.deepEqual(productIds.map(id => capacity(more, id) - capacity(plain, id)), [20, 10, 10]);
-  assert.ok(Object.keys(upgrades).length === 7);
+  assert.deepEqual(productIds.map(id => capacity(more, id) - capacity(plain, id)), [20, 20, 10, 10]);
+  assert.ok(Object.keys(upgrades).length === 8);
 });

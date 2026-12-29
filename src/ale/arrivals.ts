@@ -1,5 +1,5 @@
 import { owns, type Save } from './business.ts';
-import { demand, market } from './catalog.ts';
+import { demand, market, trade } from './catalog.ts';
 
 /** Decides when someone wants to buy. It has nothing to do with how many people walk by. */
 export class Arrivals {
@@ -10,7 +10,7 @@ export class Arrivals {
 
   /** Seconds to the next interested customer. */
   interval(s: Save): number {
-    const pace = demand[s.stage];
+    const pace = trade[s.stage].demand;
     if (this.rush > 0) {
       // A rush is two or three people close together, always followed by a breather.
       return --this.rush ? demand.rushGap[0] + this.random() * demand.rushGap[1] : pace.longest;
