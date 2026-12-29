@@ -473,7 +473,7 @@ console.log('\n=== WHAT IS ERA II ONLY ===');
 let eraLocked = 0, eraOpen = 0;
 for (const id of Object.keys(SKILLS)) {
   const acts = SKILLS[id].actions || [];
-  const locked = acts.filter(a => a.level > SOFT_CAP).length;
+  const locked = acts.filter(a => a.level > SOFT_CAP || a.requires).length;
   eraLocked += locked; eraOpen += acts.length - locked;
   if (locked) console.log(`  ${SKILLS[id].icon || ' '} ${SKILLS[id].name.padEnd(14)} ${String(acts.length - locked).padStart(3)} in Era I, ${String(locked).padStart(3)} above the ceiling`);
 }

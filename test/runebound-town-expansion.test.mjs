@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { state, defaultState, replaceState } from '../src/core/state.js';
-import { initTown, ensurePlots, tickTown, plotReport, processTownOffline, townLevel, assignStaff,
+import { initTown, tickTown, plotReport, processTownOffline, townLevel, assignStaff,
          upgradeBuilding, demolish } from '../src/systems/town.js';
 import { processOffline } from '../src/systems/offline.js';
 import { ascend } from '../src/systems/prestige.js';
@@ -109,9 +109,6 @@ test('a short or damaged list is filled in around what is there', () => {
   assert.deepEqual(state.town.plots[0], lot('inn', 4, { trout: 9 }));
   assert.equal(state.town.plots[1].owned, false);
   assert.deepEqual(state.town.plots[2], { owned: true, building: 'cafe', level: 2, stock: {} });
-  ensurePlots(12);
-  assert.equal(state.town.plots.length, 12);
-  assert.equal(state.town.plots[0].building, 'inn');
 });
 
 test('a building from a newer version is kept, and breaks nothing', () => {

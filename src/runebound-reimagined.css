@@ -469,3 +469,27 @@ body.rb-theme.era-wastes #system-log {border-top-color:#a17a42}
 .rb-fighter:not(.drawn) .rb-body {left:-55px;width:110px;font-size:66px;min-height:90px}.rb-fighter:not(.drawn) .rb-body .rb-art {width:112px;height:112px}.rb-hero:not(.drawn) .hero-svg {width:86px;height:86px}
 .rb-fighter .rb-shade {left:-44px;width:88px;height:17px}.rb-weapon {left:22px;width:40px;height:40px;font-size:28px;line-height:40px}.rb-weapon .rb-art {width:40px!important;height:40px!important}
 .rb-companion {left:4px;bottom:14px;width:46px;height:46px}.rb-companion .pet-svg {width:46px;height:46px}.rb-fx {left:74%}.rb-fx.on-hero {left:27%}.rb-fx-text {bottom:calc(118px + var(--y));font-size:19px}.rb-fx-text.crit {bottom:calc(142px + var(--y));font-size:23px}.rb-fx-loot {font-size:12px}}
+/* RB-PR-010 — districts, civic projects, Town Hall and Warehouse. */
+.rb-theme .rb-district-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.rb-theme .rb-district-tabs .btn {display:grid;gap:3px;white-space:normal;text-align:left;padding:9px 11px}
+.rb-theme .rb-district-tabs small {font-size:11px;font-weight:400;opacity:.85}
+.rb-theme .rb-district-scene {position:relative;border:6px ridge #967247;margin-bottom:12px;overflow:hidden;aspect-ratio:16/9}
+.rb-theme .rb-district-scene img {display:block;width:100%;height:100%;object-fit:cover}
+.rb-theme .rb-district-scene.waiting img {filter:saturate(.55) brightness(.75)}
+.rb-theme .rb-standing {position:absolute;top:62.7%;width:17.2%;aspect-ratio:1;transform:translate(-50%,-95.3%);background-repeat:no-repeat;background-size:100% 100%}
+.rb-theme .rb-civic-art {display:block;width:120px;height:120px;margin:4px auto}
+.rb-theme .rb-project-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}
+.rb-theme .rb-project-lines {display:grid;gap:6px;margin:12px 0}
+.rb-theme .rb-project-line {display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center}
+.rb-theme .rb-project-line small,.rb-theme .rb-hall-row small {display:block;font-size:12px;opacity:.85}
+.rb-theme .rb-project-line.met {opacity:.7}
+.rb-theme .rb-line-icon {width:38px;font-size:22px;text-align:center}
+.rb-theme .rb-line-icon .rb-art {width:36px;height:36px}
+.rb-theme .rb-row-buttons {display:flex;flex-wrap:wrap;gap:6px}
+.rb-theme .rb-row-buttons .rb-art {width:26px;height:26px}
+.rb-theme .shop-row:has(.rb-row-buttons) {flex-wrap:wrap}
+.rb-theme .rb-hall-list {display:grid;gap:6px}
+.rb-theme .rb-hall-row {display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px 12px;background:#e8dcbf;color:#1f1a14;border:2px ridge #a88652;cursor:pointer}
+.rb-theme .rb-hall-row.trouble {border-color:#a4453c;background:#efd6c2}
+@media(max-width:768px) {.rb-theme .rb-district-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}.rb-theme .rb-hall-row {grid-template-columns:28px minmax(0,1fr)}.rb-theme .rb-hall-row>span:last-child {grid-column:2}}
+.rb-theme :is(.rb-district-tabs,.rb-project,.rb-row-buttons) .btn {min-height:44px}

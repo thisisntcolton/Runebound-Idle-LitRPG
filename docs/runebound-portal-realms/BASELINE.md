@@ -37,9 +37,9 @@ The XP formula is unchanged. XP lost before the fix is not paid back, because sa
 
 | Problem | Why it waits |
 |---|---|
-| Buildings halted by a raid still work while the player is away | Changes earnings; needs approval |
-| `initTown` replaces the whole plot list if its length is not nine | Harmless today, destroys towns once there are twelve plots. First job in M1 |
-| Public town snapshot keeps at most 12 plots | Must rise before plots 13–18 |
+| Buildings halted by a raid still work while the player is away | **Fixed before Milestone 1**; see [M1-REPORT.md](M1-REPORT.md) |
+| `initTown` replaces the whole plot list if its length is not nine | **Fixed before Milestone 1**; see [M1-REPORT.md](M1-REPORT.md) |
+| Public town snapshot keeps at most 12 plots | **Fixed before Milestone 1**; see [M1-REPORT.md](M1-REPORT.md) |
 | Out-of-stock buildings keep their town-wide bonus; identical bonuses stack without limit | Balance; decision A |
 | Masteries stack without limit | Balance; decision B |
 | The server's leaderboard level counts XP banked past 99 in Era I | Changes public rankings; do it with the M1 server work |

@@ -42,6 +42,8 @@
     "sim:cycle": "node test/cycle.sim.mjs",
     "sim:era2": "node test/era2-economy.sim.mjs",
     "test:reset": "node --test test/runebound-reset.test.mjs test/runebound-m0-rewards.test.mjs test/runebound-town-expansion.test.mjs",
+    "test:districts": "node --test test/runebound-m1-districts.test.mjs",
+    "test:release": "node --test test/runebound-production-rollback.test.mjs test/runebound-m1-release.test.mjs",
     "test:v20": "node test/v20.browser.mjs",
     "typecheck:ale": "tsc -p tsconfig.ale.json",
     "typecheck:orc": "tsc -p tsconfig.orcvillage.json"

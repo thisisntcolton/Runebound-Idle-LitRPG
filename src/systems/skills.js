@@ -2,7 +2,7 @@
 // SKILL TRAINING — XP awards, active action loop, hirelings
 // ============================================================
 import { state, skillLevel, xpMultiplier, actionTime, doubleChance,
-         hirelingRate, charLevel, levelCap, uncappedSkillLevel } from '../core/state.js';
+         hirelingRate, charLevel, levelCap, uncappedSkillLevel, actionOpen } from '../core/state.js';
 import { SKILLS, getAction, TRAINABLE_SKILLS, SKILL_IDS } from '../data/skills.js';
 import { levelForXp, SOFT_CAP } from '../core/xp.js';
 import { emit, on } from '../core/events.js';
@@ -88,7 +88,7 @@ export function initSkills() {
 // ---------- Activity control ----------
 export function startSkillAction(skillId, actionId) {
   const action = getAction(skillId, actionId);
-  if (!action) return false;
+  if (!action || !actionOpen(action)) return false;
   if (skillLevel(skillId) < action.level) return false;
   if (action.input && !hasInputs(action.input)) {
     emit('notify', { type: 'sys', text: `Not enough materials for ${action.name}` });
@@ -194,7 +194,7 @@ export function hirelingTask(skillId) {
 
 export function setHirelingTask(skillId, actionId) {
   const action = getAction(skillId, actionId);
-  if (!action) return false;
+  if (!action || !actionOpen(action)) return false;
   if (skillLevel(skillId) < action.level) {
     emit('notify', { type: 'sys', text: `Your hireling can't work ${action.name} until ${SKILLS[skillId].name} ${action.level}.` });
     return false;

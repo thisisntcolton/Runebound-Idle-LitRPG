@@ -73,6 +73,7 @@ export function sellItem(itemId, qty) {
 const KEEP_ON_SELL_ALL = new Set([
   'rune_shard', 'greater_rune', 'void_rune',
   'rune_essence', 'minor_rune', 'binding_sigil', 'blank_tome',
+  'pr_bridge_caravan_frame',   // made for the town, not for the stall
 ]);
 
 export function sellAllOfType(type) {

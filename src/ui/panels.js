@@ -14,7 +14,7 @@ import { deepView } from '../systems/deep.js';
 import { bossView } from '../systems/worldboss.js';
 import { getDungeon, totalWaves } from '../data/dungeons.js';
 import { displayOdds, ROLLS_PER_PROFILE } from '../data/loot.js';
-import { dropRateMultiplier, levelCap, classSkillBonus, ASCEND_MAX_TOTAL_LEVEL } from '../core/state.js';
+import { dropRateMultiplier, levelCap, actionOpen, classSkillBonus, ASCEND_MAX_TOTAL_LEVEL } from '../core/state.js';
 import { abilityStatus } from '../systems/abilities.js';
 import { currentMonster } from '../systems/combat.js';
 import { activeRun as unstableRun, UNSTABLE } from '../systems/unstable.js';
@@ -84,7 +84,7 @@ export function skillPanel(skillId) {
   // Actions past the sandbox ceiling do not exist in there. Showing them
   // greyed out with "Requires Lv. 105" would answer the question the
   // whole second band is built to ask, months before it is asked.
-  const visibleActions = skill.actions.filter(a => a.level <= levelCap());
+  const visibleActions = skill.actions.filter(a => a.level <= levelCap() && actionOpen(a));
   const cards = visibleActions.map(a => {
     const unlocked = lvl >= a.level;
     const isActive = act?.type === 'skill' && act.skillId === skillId && act.actionId === a.id;
@@ -190,7 +190,7 @@ function shopRowHireling(h) {
   const currentTask = hirelingTask(h.skill);
 
   // Task picker — only actions the skill level allows
-  const taskOptions = skill.actions.filter(a => a.level <= levelCap()).map(a => {
+  const taskOptions = skill.actions.filter(a => a.level <= levelCap() && actionOpen(a)).map(a => {
     const locked = skillLevel(h.skill) < a.level;
     return `<option value="${a.id}" ${a.id === currentTask ? 'selected' : ''} ${locked ? 'disabled' : ''}>
       ${a.icon} ${a.name}${locked ? ` (Lv.${a.level})` : ''}</option>`;

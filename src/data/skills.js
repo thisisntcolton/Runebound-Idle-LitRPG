@@ -31,6 +31,7 @@ export const SKILLS = {
       { id: 'coal',    name: 'Coal Seam',     icon: '⚫', level: 20, baseTime: 4800, xp: 40,  output: { coal: 1 } },
       { id: 'mythril', name: 'Mythril Vein',  icon: '💎', level: 40, baseTime: 7500, xp: 105, output: { mythril_ore: 1 } },
       { id: 'runite',  name: 'Runite Deposit', icon: '🔷', level: 60, baseTime: 10000, xp: 240, output: { runite_ore: 1 } },
+      { id: 'cinder_iron', name: 'Cinder Iron Freight', icon: '🟥', level: 99, baseTime: 10500, xp: 340, requires: 'cinderworks_gate', output: { pr_emberforge_cinder_iron: 1 } },
       // --- past the ceiling ---
       { id: 'adamant',  name: 'Adamant Lode',   icon: '🟩', level: 105, baseTime: 11500, xp: 940,  output: { adamant_ore: 1 } },
       { id: 'voidiron', name: 'Voidiron Shelf', icon: '⬛', level: 132, baseTime: 13500, xp: 2200, output: { voidiron_ore: 1 } },
@@ -62,6 +63,10 @@ export const SKILLS = {
       { id: 'steel_bar',   name: 'Smelt Steel',   icon: '🔩', level: 25, baseTime: 4600, xp: 55,  input: { iron_ore: 1, coal: 2 }, output: { steel_bar: 1 } },
       { id: 'mythril_bar', name: 'Smelt Mythril', icon: '🟦', level: 45, baseTime: 6500, xp: 120, input: { mythril_ore: 2, coal: 2 }, output: { mythril_bar: 1 } },
       { id: 'runite_bar',  name: 'Smelt Runite',  icon: '🟪', level: 65, baseTime: 9000, xp: 260, input: { runite_ore: 2, coal: 4 }, output: { runite_bar: 1 } },
+      { id: 'smelter_flux', name: 'Refine Smelter Flux', icon: '🧂', level: 99, baseTime: 6000, xp: 130, requires: 'cinderworks_gate',
+        input: { iron_ore: 3, coal: 3 }, output: { pr_emberforge_smelter_flux: 2 } },
+      { id: 'ember_steel', name: 'Smelt Ember Steel', icon: '♨️', level: 99, baseTime: 10000, xp: 380, requires: 'cinderworks_gate',
+        input: { pr_emberforge_cinder_iron: 2, pr_emberforge_smelter_flux: 1, coal: 2 }, output: { pr_emberforge_ember_steel: 1 } },
       // --- past the ceiling ---
       { id: 'adamant_bar',  name: 'Smelt Adamant',  icon: '🟢', level: 110, baseTime: 11500, xp: 1000,
         input: { adamant_ore: 2, coal: 6 }, output: { adamant_bar: 1 } },

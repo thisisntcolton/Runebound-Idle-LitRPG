@@ -16,7 +16,7 @@ import { masterSkillsPanel, skillPanel, combatPanel, inventoryPanel, equipmentPa
 import { journalPanel } from './journal.js';
 import { riftsPanel } from './rifts.js';
 import { abilitiesPanel } from './abilities.js';
-import { townPanel, townUI } from './town.js';
+import { townPanel, townUI, selectPlot, selectDistrict } from './town.js';
 import { petsPanel, petsUI } from './pets.js';
 import { casinoPanel, casinoUI } from './casino.js';
 import { homePanel, squarePanel, tablePanel, gatePanel, visitPanel, placesUI } from './places.js';
@@ -46,7 +46,9 @@ import { setCodexUIHooks, markRead, codex as codexState, progress as codexProgre
 import { startIncubation, hatch, feed, play, renamePet, setActive, release,
          breed, buyEgg, sendOnErrand, collectErrand } from '../systems/pets.js';
 import { buyPlot, build, upgradeBuilding, demolish, hire, fire, assignStaff,
-         stockBuilding, withdrawStock, refreshApplicants } from '../systems/town.js';
+         stockBuilding, withdrawStock, refreshApplicants, setOrder, sendFromWarehouse } from '../systems/town.js';
+import { contribute, contributeAll } from '../systems/projects.js';
+import { deposit, withdraw, setKeep, setCollect, setRoute } from '../systems/warehouse.js';
 import { achievementsPanel } from './achievements.js';
 import { learnTome, equipAbility, manualTrigger, abilityStatus } from '../systems/abilities.js';
 import { leaderboardPanel, loadLeaderboard, lbState } from './leaderboard.js';
@@ -698,13 +700,24 @@ function handleAction(target) {
     case 'fire-ability': manualTrigger(); break;
     // ---- Town ----
     case 'select-plot':
-      townUI.selectedPlot = Number(target.dataset.plot);
-      townUI.tab = 'build';
+      selectPlot(Number(target.dataset.plot));
       renderView();
+      break;
+    case 'district-tab': selectDistrict(target.dataset.district); renderView(); break;
+    case 'project-give': contribute(target.dataset.project, target.dataset.key); break;
+    case 'project-give-all': contributeAll(target.dataset.project); break;
+    case 'smithy-order': setOrder(Number(target.dataset.plot), target.dataset.order || null); break;
+    case 'wh-deposit': deposit(target.dataset.item, target.dataset.qty === 'all' ? 'all' : Number(target.dataset.qty)); break;
+    case 'wh-withdraw': withdraw(target.dataset.item); break;
+    case 'wh-keep': setKeep(target.dataset.item, Number(target.dataset.qty)); break;
+    case 'wh-collect': setCollect(!!target.dataset.on); break;
+    case 'wh-route': setRoute(Number(target.dataset.plot), target.dataset.shifts ? { shifts: Number(target.dataset.shifts) } : { on: !!target.dataset.on }); break;
+    case 'wh-send':
+      if (!sendFromWarehouse(Number(target.dataset.plot))) emit('notify', { type: 'sys', text: 'Nothing to send: it is already full, or the Warehouse has nothing it can use.' });
       break;
     case 'town-tab': townUI.tab = target.dataset.tab; renderView(); break;
     case 'buy-plot':
-      if (buyPlot(Number(target.dataset.plot))) townUI.selectedPlot = Number(target.dataset.plot);
+      if (buyPlot(Number(target.dataset.plot))) selectPlot(Number(target.dataset.plot));
       break;
     case 'build': build(Number(target.dataset.plot), target.dataset.building); break;
     case 'upgrade-building': upgradeBuilding(Number(target.dataset.plot)); break;

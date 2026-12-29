@@ -2,17 +2,21 @@
 // TOWN SYSTEM — plots, buildings, staff, stock and the business tick
 // ============================================================
 import { state } from '../core/state.js';
-import { BUILDINGS, BUILDING_LIST, getBuilding, BUILDING_UNLOCK_LEVEL,
-         MAX_BUILDING_LEVEL, PLOT_COUNT, plotCost, upgradeCostFor,
+import { getBuilding, BUILDING_UNLOCK_LEVEL,
+         MAX_BUILDING_LEVEL, plotCost, upgradeCostFor,
          INPUT_CATEGORIES, STAFF_TRAITS, rollApplicant, APPLICANT_POOL_SIZE,
-         REROLL_COST, plotsUnlockedAt, WAGES } from '../data/town.js';
+         REROLL_COST, plotsUnlockedAt, WAGES, WORK_ORDERS, fitsNeed } from '../data/town.js';
 import { getItem } from '../data/items.js';
 import { addGold, spendGold, addItem, removeItem, itemCount } from './inventory.js';
 import { afterGarnish } from './ledger.js';
 import { emit } from '../core/events.js';
 import { plotHalted } from './unstable.js';
 import { residentBonus } from './npcs.js';
-import { classBonus, buyPrice, homeBonus, goldMultiplier } from '../core/state.js';
+import { classBonus, buyPrice, homeBonus, goldMultiplier, projectDone } from '../core/state.js';
+import { FIRST_PLOTS } from '../core/compat.js';
+import { reservedFor } from '../data/districts.js';
+import { grantLand, hasBuilding } from './projects.js';
+import { autoFill, emptyShelves, fill, receive, routeOf, hasWarehouse, willFill } from './warehouse.js';
 
 // ---------------- Helpers ----------------
 
@@ -46,6 +50,7 @@ export function plotStaff(plotIndex) { return staffOnPlot(plotIndex); }
 
 /** Staff slots on a building, including the Artisan's extra. */
 export function staffSlotsFor(def) {
+  if (def?.civic) return 0;
   return (def?.staffSlots || 0) + classBonus('staff_slots');
 }
 
@@ -104,11 +109,20 @@ export function canAfford(cost) {
   return Object.entries(c.items || {}).every(([id, q]) => itemCount(id) >= q);
 }
 
+/** Why this building cannot go on this plot, or null. */
+export function siteBlocked(plotIndex, def) {
+  const kept = reservedFor(plotIndex);
+  if (kept && kept !== def.id) return `This parcel is kept for the ${getBuilding(kept).name}.`;
+  if (!def.civic) return null;
+  if (!kept) return `The ${def.name} has a parcel of its own.`;
+  return hasBuilding(def.id) ? 'Hearthwick already has one.' : null;
+}
+
 export function build(plotIndex, buildingId) {
   const plot = state.town.plots[plotIndex];
   const def = getBuilding(buildingId);
   if (!plot || !plot.owned || plot.building || !def) return false;
-  if (!buildingUnlocked(buildingId)) return false;
+  if (siteBlocked(plotIndex, def) || (!def.civic && !buildingUnlocked(buildingId))) return false;
   if (!canAfford(def.cost)) return false;
 
   const price = discounted(def.cost);
@@ -128,7 +142,7 @@ export function upgradeBuilding(plotIndex) {
   const plot = state.town.plots[plotIndex];
   if (!plot?.building || plot.level >= MAX_BUILDING_LEVEL) return false;
   const def = getBuilding(plot.building);
-  if (!def) return false;
+  if (!def || def.civic) return false;
   const cost = discounted(upgradeCostFor(def, plot.level));
   if (!canAfford(upgradeCostFor(def, plot.level))) return false;
   spendGold(cost.gold);
@@ -145,9 +159,11 @@ export function demolish(plotIndex) {
   if (!plot?.building) return false;
   // return stock to your bags, free the staff
   for (const [id, qty] of Object.entries(plot.stock || {})) addItem(id, qty);
+  if (plot.building === 'pr_warehouse') emptyShelves();
   for (const s of staffOnPlot(plotIndex)) s.assigned = null;
   const def = getBuilding(plot.building);
   plot.building = null; plot.level = 0; plot.stock = {}; plot.progress = 0;
+  delete plot.order;
   emit('notify', { type: 'sys', text: `${def?.name || 'The building'} demolished. Materials were not recovered; the stock was.` });
   emit('town-changed', {});
   emit('state-changed');
@@ -211,19 +227,42 @@ export function assignStaff(staffId, plotIndex) {
   return true;
 }
 
+// ---------------- Work orders ----------------
+
+/** The order this building could take, once the town has opened the way to it. */
+export function orderFor(plot) {
+  const order = WORK_ORDERS[plot?.building];
+  return order && projectDone(order.project) ? order : null;
+}
+/** The one it is working on, if it is. */
+export function activeOrder(plot) {
+  const order = orderFor(plot);
+  return order && plot.order === order.id ? order : null;
+}
+export function setOrder(plotIndex, orderId) {
+  const plot = state.town.plots[plotIndex], order = orderFor(plot);
+  if (!order || (orderId && orderId !== order.id)) return false;
+  if (orderId) plot.order = orderId; else delete plot.order;
+  plot.progress = 0; plot.stockWarned = false;
+  emit('town-changed', {});
+  emit('state-changed');
+  return true;
+}
+const inputsOf = (plot, def) => activeOrder(plot)?.inputs ?? def.inputs ?? {};
+
 // ---------------- Stocking ----------------
 
-/** Items in your bags that satisfy a building's input categories. */
-export function eligibleStock(buildingId) {
-  const def = getBuilding(buildingId);
+/** Items in your bags that satisfy what a plot is working with. */
+export function eligibleStock(plotIndex) {
+  const plot = state.town.plots[plotIndex], def = getBuilding(plot?.building);
   if (!def) return [];
-  const cats = Object.keys(def.inputs || {});
+  const cats = Object.keys(inputsOf(plot, def));
   if (!cats.length) return [];
   const out = [];
   for (const itemId of Object.keys(state.inventory)) {
     const item = getItem(itemId);
     if (!item) continue;
-    if (cats.some(c => INPUT_CATEGORIES[c]?.match(item))) out.push(item);
+    if (cats.some(c => fitsNeed(c, item))) out.push(item);
   }
   return out;
 }
@@ -255,29 +294,25 @@ export function withdrawStock(plotIndex, itemId) {
 
 /** Total units of stock a building holds that count toward a category. */
 function stockForCategory(plot, category) {
-  const cat = INPUT_CATEGORIES[category];
-  if (!cat) return 0;
   let total = 0;
   for (const [id, qty] of Object.entries(plot.stock || {})) {
     const item = getItem(id);
-    if (item && cat.match(item)) total += qty;
+    if (item && fitsNeed(category, item)) total += qty;
   }
   return total;
 }
 
 /** Items in a plot's stock matching a category, cheapest first. */
 function categoryEntries(plot, category) {
-  const cat = INPUT_CATEGORIES[category];
-  if (!cat) return [];
   return Object.entries(plot.stock || {})
     .map(([id, qty]) => ({ id, qty, item: getItem(id) }))
-    .filter(e => e.item && cat.match(e.item))
+    .filter(e => e.item && fitsNeed(category, e.item))
     .sort((a, b) => (a.item.sell || 0) - (b.item.sell || 0));
 }
 
 /** Units of each category one shift uses, after thrifty staff. */
 function shiftNeeds(plot, def, mods) {
-  return Object.fromEntries(Object.entries(def.inputs || {})
+  return Object.fromEntries(Object.entries(inputsOf(plot, def))
     .map(([cat, qty]) => [cat, Math.max(1, Math.ceil(qty * plot.level * (1 - mods.inputSave)))]));
 }
 
@@ -339,6 +374,29 @@ function plotModifiers(plotIndex) {
   return mods;
 }
 
+const partsPerShift = (plot, mods) => Math.max(1, Math.round(plot.level * mods.output));
+
+/** What a building is doing right now, in one word the panels can translate. */
+export function plotStatus(plotIndex) {
+  const plot = state.town.plots[plotIndex], def = getBuilding(plot?.building);
+  if (!def) return plot?.building ? 'unknown' : 'empty';
+  if (plotHalted(plot)) return 'raided';
+  if (def.civic) return 'open';
+  const r = plotReport(plotIndex);
+  if (!r.staffed) return 'unstaffed';
+  if (r.starved && !willFill(plotIndex, plot, r.needs)) return 'starved';
+  return state.gold < r.wagePerCycle ? 'unpaid' : 'working';
+}
+
+/** Send goods from the Warehouse now. Returns how much was moved. */
+export function sendFromWarehouse(plotIndex) {
+  const plot = state.town.plots[plotIndex], report = plotReport(plotIndex);
+  if (!report || report.def.civic || !hasWarehouse()) return 0;
+  const moved = fill(plot, report.needs, routeOf(plotIndex).shifts);
+  if (moved) { plot.stockWarned = false; emit('town-changed', {}); emit('state-changed'); }
+  return moved;
+}
+
 /** Everything the UI needs to describe a plot's economics. */
 export function plotReport(plotIndex) {
   const plot = state.town.plots[plotIndex];
@@ -360,8 +418,9 @@ export function plotReport(plotIndex) {
   // goods this shift will actually move. Projected off the real stock, so
   // the panel tells you what the NEXT shift pays, not a generic average.
   const markup = markupFor(def, plot.level);
-  const { goodsValue } = planShift(plot, needs);
-  const labour = ((def.revenue[0] + def.revenue[1]) / 2) * levelMult;
+  const order = activeOrder(plot);           // made for the town: nobody buys it
+  const goodsValue = order ? 0 : planShift(plot, needs).goodsValue;
+  const labour = order ? 0 : ((def.revenue[0] + def.revenue[1]) / 2) * levelMult;
   // Quoted as what reaches your purse: every coin in the game passes through
   // the gold multiplier and, while it is open, the Ledger.
   const revMid = afterGarnish((labour + goodsValue * markup) * mods.revenue * skillMult
@@ -379,7 +438,8 @@ export function plotReport(plotIndex) {
     plot, def, mods, levelMult, cycleMs,
     staffed: mods.count > 0,
     fullyStaffed: mods.count >= staffSlotsFor(def),
-    needs, stocked, cyclesLeft,
+    needs, stocked, cyclesLeft, order,
+    makes: order ? partsPerShift(plot, mods) : 0,
     markup, goodsValue, labour,
     wagePerCycle: payroll,
     baseWagePerCycle: mods.wage * wageLevelMult,
@@ -405,7 +465,7 @@ function reportStockOut(plotIndex, plot, def, category) {
   if (plot.stockWarned && now - (plot.stockWarnedAt || 0) < STOCKOUT_QUIET_MS) return;
   plot.stockWarned = true;
   plot.stockWarnedAt = now;
-  const label = INPUT_CATEGORIES[category]?.label || category;
+  const label = INPUT_CATEGORIES[category]?.label || getItem(category)?.name || category;
   emit('notify', { type: 'combat',
     text: `⚠️ ${def.icon} ${def.name} (parcel ${plotIndex + 1}) is out of ${label} and has stopped working.` });
   emit('town-stockout', { plotIndex, building: def.id, name: def.name, icon: def.icon, category, label });
@@ -425,19 +485,24 @@ function reportUnpaid(plotIndex, plot, def, wage) {
 
 // ---------------- The business tick ----------------
 
-function completeCycle(plotIndex, plot, def, mods) {
+/** `at` is when this shift ends: now, or a moment in an absence being caught up on. */
+function completeCycle(plotIndex, plot, def, mods, at = Date.now()) {
   const levelMult = 1 + (plot.level - 1) * 0.6;
   const skillMult = 1 + mods.skill * 0.08;
 
   // A building that can't fill its order downs tools. Nothing is taken from
   // the storeroom until the wages are known to be covered as well: a shift
   // either happens whole or does not happen.
-  const shift = planShift(plot, shiftNeeds(plot, def, mods));
+  const order = activeOrder(plot);
+  const needs = shiftNeeds(plot, def, mods);
+  let shift = planShift(plot, needs);
+  const refilled = shift.missing && autoFill(plotIndex, plot, needs, at) > 0;
+  if (refilled) shift = planShift(plot, needs);
   if (shift.missing) {
     reportStockOut(plotIndex, plot, def, shift.missing);
     return false;
   }
-  const goodsValue = shift.goodsValue;
+  const goodsValue = order ? 0 : shift.goodsValue;
 
   // Wages first — no coin, no shift. This must use the SAME payroll the
   // panel quotes, commission included, or the town's projected profit is
@@ -454,10 +519,19 @@ function completeCycle(plotIndex, plot, def, mods) {
     spendGold(payroll);
   }
   plot.stock = shift.stock;
-  plot.stockWarned = false;   // it's working again; re-arm the warnings
+  // It's working again; re-arm the warnings. Not for a shift that needed the
+  // Warehouse to happen: one living on a trickle would warn after every load.
+  if (!refilled) plot.stockWarned = false;
   plot.wageWarned = false;
 
   // Revenue = flat labour + a markup on the value of the goods moved.
+  // A work order is made for the town, so nobody pays for it.
+  if (order) {
+    addItem(order.makes, partsPerShift(plot, mods));
+    state.town.cycles = (state.town.cycles || 0) + 1;
+    emit('town-cycle', { plotIndex, gained: 0 });
+    return true;
+  }
   const labour = def.revenue[0] + Math.random() * (def.revenue[1] - def.revenue[0]);
   const rev = labour * levelMult + goodsValue * markupFor(def, plot.level);
   const gained = addGold(rev * mods.revenue * skillMult * (1 + classBonus('town_revenue') + homeBonus('town_revenue')), { silent: true });
@@ -467,7 +541,7 @@ function completeCycle(plotIndex, plot, def, mods) {
   // passive resource generation
   for (const [itemId, qty] of Object.entries(def.generates || {})) {
     const n = Math.max(1, Math.round(qty * plot.level * mods.output));
-    addItem(itemId, n);
+    receive(itemId, n, at);
   }
   // exclusive goods
   for (const [itemId, qty] of Object.entries(def.produces || {})) {
@@ -512,15 +586,20 @@ export function townBuff(key) {
   if (!t?.unlocked) return 0;
   // Notable residents contribute their own permanent bonuses
   let total = residentBonus(key);
+  // Old Hearthwick adds up as it always has. A district never piles more on
+  // top: its best building of a kind counts only where it beats that total,
+  // so new land is for making things rather than for a tenth Gilded Bean.
+  let old = 0, added = 0;
   for (let i = 0; i < t.plots.length; i++) {
     const plot = t.plots[i];
     if (!plot.building) continue;
     const def = getBuilding(plot.building);
     if (def?.buff?.key !== key) continue;
     if (staffOnPlot(i).length === 0) continue;   // must be staffed to count
-    total += def.buff.value * plot.level;
+    const worth = def.buff.value * plot.level;
+    if (i < FIRST_PLOTS) old += worth; else added = Math.max(added, worth);
   }
-  return total;
+  return total + Math.max(old, added);
 }
 
 export function activeTownBuffs() {
@@ -549,32 +628,28 @@ export function processTownOffline(seconds, away = seconds) {
   const t = state.town;
   const now = Date.now(), leftAt = now - away * 1000;
   if (!t?.unlocked) return null;
-  const gains = { gold: 0, items: {}, cycles: 0 };
+  const gains = { gold: 0, cycles: 0 };
   const goldBefore = state.gold;
 
-  for (let i = 0; i < t.plots.length; i++) {
-    const plot = t.plots[i];
-    if (!plot.building) continue;
-    const def = getBuilding(plot.building);
-    const mods = plotModifiers(i);
-    if (!def || mods.count === 0) continue;
-    const cycleMs = Math.max(4000, def.cycleMs * mods.speed);
+  const working = t.plots.map((plot, i) => {
+    const def = getBuilding(plot.building), mods = plotModifiers(i);
+    if (!def || mods.count === 0) return null;
     // A raided building is as shut while you are gone as while you watch:
     // the hours it was boarded up come off the front of the absence.
-    const shutMs = Math.max(0, Math.min(plot.haltedUntil || 0, now) - leftAt);
-    let cycles = Math.floor(Math.max(0, seconds * 1000 - shutMs) / cycleMs);
-    let done = 0;
-    while (cycles-- > 0) {
-      if (!completeCycle(i, plot, def, mods)) break;
-      done++;
-      for (const [itemId, qty] of Object.entries(def.generates || {})) {
-        gains.items[itemId] = (gains.items[itemId] || 0) + Math.max(1, Math.round(qty * plot.level * mods.output));
-      }
-      for (const [itemId, qty] of Object.entries(def.produces || {})) {
-        gains.items[itemId] = (gains.items[itemId] || 0) + Math.max(1, Math.round(qty * mods.output));
+    const opens = Math.max(leftAt, Math.min(plot.haltedUntil || 0, now));
+    return { i, plot, def, mods, cycleMs: Math.max(4000, def.cycleMs * mods.speed), next: opens };
+  }).filter(Boolean);
+  // Every business moves through the absence together, a few minutes at a
+  // time, so what one puts in the Warehouse at noon another can use at one.
+  const end = leftAt + seconds * 1000, STEP = 5 * 60 * 1000;
+  for (let to = Math.min(end, leftAt + STEP); ; to = Math.min(end, to + STEP)) {
+    for (const w of working) {
+      while (w.next + w.cycleMs <= to) {
+        w.next += w.cycleMs;
+        if (completeCycle(w.i, w.plot, w.def, w.mods, w.next)) gains.cycles++;
       }
     }
-    gains.cycles += done;
+    if (to >= end) break;
   }
   gains.gold = state.gold - goldBefore;   // a net loss is reported as one
   return gains.cycles > 0 ? gains : null;
@@ -582,25 +657,13 @@ export function processTownOffline(seconds, away = seconds) {
 
 // ---------------- Init ----------------
 
-const emptyLot = () => ({ owned: false, building: null, level: 0, stock: {}, progress: 0 });
-
 /**
- * Make sure the town has at least `count` plots. Only ever adds to the end:
- * a plot is its index (staff, liens and raids all point at it), and a list
- * longer than expected is somebody's town, not a mistake to correct.
+ * Lay the town out. Only ever adds to the end of the plot list: a plot is its
+ * index (staff, liens and raids all point at it), and a list longer than
+ * expected is somebody's town, not a mistake to correct.
  */
-export function ensurePlots(count = PLOT_COUNT) {
-  const t = state.town;
-  if (!Array.isArray(t.plots)) t.plots = [];
-  for (let i = 0; i < Math.max(count, t.plots.length); i++) {
-    const p = t.plots[i];
-    if (!p || typeof p !== 'object') t.plots[i] = emptyLot();
-    else if (!p.stock || typeof p.stock !== 'object') p.stock = {};
-  }
-}
-
 export function initTown() {
   const t = state.town;
-  ensurePlots();
+  grantLand();
   if (!t.applicants || t.applicants.length === 0) refreshApplicants({ free: true });
 }
