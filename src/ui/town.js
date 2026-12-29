@@ -2,15 +2,15 @@
 // TOWN VIEW — the map plus its management panels
 // ============================================================
 import { state } from '../core/state.js';
-import { BUILDING_LIST, CIVIC_LIST, getBuilding, BUILDING_UNLOCK_LEVEL, MAX_BUILDING_LEVEL,
+import { BUILDING_LIST, getBuilding, BUILDING_UNLOCK_LEVEL, MAX_BUILDING_LEVEL,
          PLOT_W, PLOT_H, plotCost, upgradeCostFor,
          STAFF_TRAITS, REROLL_COST } from '../data/town.js';
 import { getItem } from '../data/items.js';
 import { townLevel, plotsAvailable, buildingUnlocked, plotReport, plotStaff,
          unassignedStaff, eligibleStock, canAfford, activeTownBuffs,
-         staffSlotsFor, discounted, civicBlocked, plotStatus } from '../systems/town.js';
-import { DISTRICTS, getDistrict, districtOfPlot } from '../data/districts.js';
-import { districtStatus, hasBuilding } from '../systems/projects.js';
+         staffSlotsFor, discounted, siteBlocked, plotStatus } from '../systems/town.js';
+import { DISTRICTS, getDistrict, districtOfPlot, reservedFor } from '../data/districts.js';
+import { districtStatus } from '../systems/projects.js';
 import { districtTabs, districtScene, districtGate, hallPanel, warehousePanel, routePanel, orderPanel,
          statusText, civicArt, needLabel } from './civic.js';
 import { masteryBonus } from '../systems/classes.js';
@@ -114,25 +114,25 @@ function businessDistrict() {
     if (index < d.first || index >= d.first + d.plots) return '';
     const available = index < plotsAvailable();
     const def = plot.building ? getBuilding(plot.building) : null;
-    return `<button class="rb-parcel ${townUI.selectedPlot === index ? 'selected' : ''}" data-act="select-plot" data-plot="${index}" aria-pressed="${townUI.selectedPlot === index}"><svg viewBox="0 0 ${PLOT_W} ${PLOT_H}" aria-hidden="true">${def?.civic ? `<image href="${civicArt(def.id)}" width="${PLOT_W}" height="${PLOT_H}"/>` : def ? buildingArt(plot.building, PLOT_W, PLOT_H, index) : plot.owned ? emptyPlot(PLOT_W, PLOT_H) : available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H)}</svg><strong>Parcel ${index + 1} · ${def?.name || (plot.building ? 'Unknown building' : plot.owned ? 'Ready to build' : available ? 'For sale' : 'Locked')}</strong><small>${def?.civic ? 'Select to manage' : def ? `Level ${plot.level} · ${plotStaff(index).length} staff · ${statusText(index)}` : available ? 'Select to manage' : `Town level ${index} required`}</small></button>`;
+    return `<button class="rb-parcel ${townUI.selectedPlot === index ? 'selected' : ''}" data-act="select-plot" data-plot="${index}" aria-pressed="${townUI.selectedPlot === index}"><svg viewBox="0 0 ${PLOT_W} ${PLOT_H}" aria-hidden="true">${def?.civic ? `<image href="${civicArt(def.id)}" width="${PLOT_W}" height="${PLOT_H}"/>` : def ? buildingArt(plot.building, PLOT_W, PLOT_H, index) : plot.owned ? emptyPlot(PLOT_W, PLOT_H) : available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H)}</svg><strong>Parcel ${index + 1} · ${def?.name || (plot.building ? 'Unknown building' : plot.owned ? (reservedFor(index) ? `Kept for the ${getBuilding(reservedFor(index)).name}` : 'Ready to build') : available ? 'For sale' : 'Locked')}</strong><small>${def?.civic ? 'Select to manage' : def ? `Level ${plot.level} · ${plotStaff(index).length} staff · ${statusText(index)}` : plot.owned || available ? 'Select to manage' : `Town level ${index} required`}</small></button>`;
   }).join('')}</div>`}</section>`;
 }
 // ---------------- Plot detail ----------------
 
-function civicCards(index) {
-  return CIVIC_LIST.filter(def => districtOfPlot(index)?.id === def.district && !hasBuilding(def.id)).map(def => {
-    const ok = !civicBlocked(index, def) && canAfford(def.cost);
-    return `<div class="card"><div class="card-title"><span class="card-icon">${def.icon}</span> ${def.name} <span class="pill">Civic</span></div>
+function civicCard(index, def) {
+  const blocked = siteBlocked(index, def), ok = !blocked && canAfford(def.cost);
+  return `<div class="card"><div class="card-title"><span class="card-icon">${def.icon}</span> ${def.name} <span class="pill">Civic</span></div>
       <img class="rb-civic-art" src="${civicArt(def.id)}" alt="">
       <div class="card-sub">${def.desc}</div><div class="card-sub" style="font-style:italic;opacity:0.7">${def.blurb}</div>
-      <div class="card-sub">One per town · no staff, no wages, no town bonus</div>
+      <div class="card-sub">One per town · no staff, no wages, no town bonus · this parcel is kept for it</div>
+      ${blocked ? `<div class="lock-req">${blocked}</div>` : ''}
       <div class="card-yield"><span>${costLine(def.cost)}</span></div>
       <button class="btn btn-sm ${ok ? 'btn-primary' : ''} btn-block" data-act="build" data-plot="${index}" data-building="${def.id}" ${ok ? '' : 'disabled'}>Build</button></div>`;
-  }).join('');
 }
 
 function buildMenu(index) {
-  const cards = civicCards(index) + BUILDING_LIST.map(def => {
+  const kept = reservedFor(index);
+  const cards = kept ? civicCard(index, getBuilding(kept)) : BUILDING_LIST.map(def => {
     const unlocked = buildingUnlocked(def.id);
     const afford = canAfford(def.cost);
     const inputs = Object.keys(def.inputs || {}).map(needLabel).join(' + ') || 'nothing';

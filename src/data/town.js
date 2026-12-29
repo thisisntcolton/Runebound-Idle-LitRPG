@@ -168,10 +168,10 @@ export const BUILDING_LIST = Object.values(BUILDINGS);
 
 // ---------------- Civic buildings ----------------
 //
-// One of each, in the Merchant Quarter, on a parcel a business could have
-// had. They run no shifts, hire nobody and give no town-wide bonus, so they
+// One of each, on the parcel its district keeps for it (`reserved` in
+// data/districts.js). They run no shifts, hire nobody and give no town-wide bonus, so they
 // are kept out of BUILDINGS and everything that counts businesses.
-const CIVIC = { civic: true, district: 'merchant_quarter', staffSlots: 0, cycleMs: Infinity, inputs: {}, revenue: [0, 0] };
+const CIVIC = { civic: true, staffSlots: 0, cycleMs: Infinity, inputs: {}, revenue: [0, 0] };
 export const CIVIC_BUILDINGS = {
   pr_town_hall: {
     ...CIVIC, id: 'pr_town_hall', name: 'Town Hall', icon: '🏛️',

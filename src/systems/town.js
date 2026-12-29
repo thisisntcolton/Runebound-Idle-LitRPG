@@ -14,7 +14,7 @@ import { plotHalted } from './unstable.js';
 import { residentBonus } from './npcs.js';
 import { classBonus, buyPrice, homeBonus, goldMultiplier, projectDone } from '../core/state.js';
 import { FIRST_PLOTS } from '../core/compat.js';
-import { getDistrict } from '../data/districts.js';
+import { reservedFor } from '../data/districts.js';
 import { grantLand, hasBuilding } from './projects.js';
 import { autoFill, emptyShelves, fill, receive, routeOf, hasWarehouse, willFill } from './warehouse.js';
 
@@ -109,10 +109,12 @@ export function canAfford(cost) {
   return Object.entries(c.items || {}).every(([id, q]) => itemCount(id) >= q);
 }
 
-/** Why a civic building cannot go on this plot, or null. */
-export function civicBlocked(plotIndex, def) {
-  const d = getDistrict(def.district);
-  if (plotIndex < d.first || plotIndex >= d.first + d.plots) return `Stands only in ${d.name}.`;
+/** Why this building cannot go on this plot, or null. */
+export function siteBlocked(plotIndex, def) {
+  const kept = reservedFor(plotIndex);
+  if (kept && kept !== def.id) return `This parcel is kept for the ${getBuilding(kept).name}.`;
+  if (!def.civic) return null;
+  if (!kept) return `The ${def.name} has a parcel of its own.`;
   return hasBuilding(def.id) ? 'Hearthwick already has one.' : null;
 }
 
@@ -120,7 +122,7 @@ export function build(plotIndex, buildingId) {
   const plot = state.town.plots[plotIndex];
   const def = getBuilding(buildingId);
   if (!plot || !plot.owned || plot.building || !def) return false;
-  if (def.civic ? civicBlocked(plotIndex, def) : !buildingUnlocked(buildingId)) return false;
+  if (siteBlocked(plotIndex, def) || (!def.civic && !buildingUnlocked(buildingId))) return false;
   if (!canAfford(def.cost)) return false;
 
   const price = discounted(def.cost);

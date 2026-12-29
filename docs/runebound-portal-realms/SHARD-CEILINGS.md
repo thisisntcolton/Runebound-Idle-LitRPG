@@ -2,7 +2,9 @@
 
 A simulation only. The game still gives 2% per unspent shard with no limit.
 
-**Recommendation: the 10× ceiling, with every existing player keeping at least the multiplier they have on the day it arrives.** It ends the runaway and changes least for people playing now. Choose 7.5× if long-term pace matters more than a gentle change. 5× makes shards after about 300 feel worthless.
+> **Superseded.** The owner chose the 10× direction and ruled out permanent protected multipliers. The current recommendation is in [BALANCE-OPTIONS.md](BALANCE-OPTIONS.md). The tables below still hold.
+
+**Earlier recommendation: the 10× ceiling, with every existing player keeping at least the multiplier they have on the day it arrives.** It ends the runaway and changes least for people playing now. Choose 7.5× if long-term pace matters more than a gentle change. 5× makes shards after about 300 feel worthless.
 
 All three curves match today's bonus up to 50 shards, then ease towards the ceiling. "Ceiling" means the shard multiplier alone. Class, perk, pet and town bonuses still multiply on top of it.
 

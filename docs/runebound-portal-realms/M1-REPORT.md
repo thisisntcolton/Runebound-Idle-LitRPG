@@ -1,6 +1,6 @@
 # Milestone 1: implementation and test report
 
-Status: built and tested locally on `feature/runebound-m0-foundation`. Not committed, pushed or deployed. The Fate Shard bonus is unchanged; see [SHARD-CEILINGS.md](SHARD-CEILINGS.md).
+Status: built and committed on `feature/runebound-m0-foundation` and approved for release. Release checks, and changes made after this report, are in [M1-RELEASE.md](M1-RELEASE.md). The Fate Shard bonus is unchanged; see [SHARD-CEILINGS.md](SHARD-CEILINGS.md).
 
 ## Fixed first
 
@@ -17,7 +17,7 @@ Status: built and tested locally on `feature/runebound-m0-foundation`. Not commi
 
 Everything needs Era II. In order:
 
-1. **A Charter Beyond the Cycle.** 1.5M gold, 200 Yew, 120 Elderwood, 80 Steel, 25 Runite. Give goods at any pace. It opens the **Merchant Quarter**: three more parcels, already owned.
+1. **A Charter Beyond the Cycle.** 1.5M gold, 200 Yew, 120 Elderwood, 80 Steel, 25 Runite. Give goods at any pace. It opens the **Merchant Quarter**: three more parcels, already owned. One is kept for the Town Hall and one for the Warehouse.
 2. **Town Hall.** Shows every business and whether it is working, raided, unstaffed, out of stock or unable to pay. It also runs the civic projects.
 3. **The Cinderworks Gate.** Opens Emberforge freight: mine Cinder Iron, refine Smelter Flux, smelt Ember Steel. The Town Smithy can then take an order for **Caravan Frames**, which cost goods and wages and earn no gold.
 4. **Warehouse.** One shared store. Send goods to a business by hand and mark an amount businesses must leave alone.
@@ -34,16 +34,16 @@ The Craftsmen's Ward and Arcane District appear as "Not yet" and sell nothing. T
 | Cost of everything, new to Era II (60 shards) | About 4.1 hours of town income, plus 2.7 hours of gathering and smelting by hand |
 | The first step, the Charter | 1.2 hours of town income plus 0.8 hours of making |
 | Cost for an established player (300 shards) | 0.2 hours of town income plus 2.2 hours of making |
-| Town income with Hall, Warehouse and one more business | +23% at level 3 |
+| Town income with Hall, Warehouse and one more business | +23% at level 3 with a Smithy; up to +27% with an Inn |
 | The same, with that smithy making frames | About the same as today (−1%) |
-| Town income if all three parcels become businesses | **+62%** at level 3 |
+| Town income if all three parcels became businesses | +62% at level 3. **No longer possible** |
 | Sharing goods through the Warehouse instead of splitting them evenly | +4% over eight hours with limited goods |
 | Cinder Iron against Runite, levels 99–104 | +35% XP and +57% vendor value an hour, before Adamant opens at 105 |
 | Ember Steel against Runite Bars, XP an hour | +31% |
 
 Two rules hold the income down. Town-wide bonuses in the Quarter do not add to Old Hearthwick's: only the better of the two counts. A finished frame sells for no more than the goods in it.
 
-Reaching +62% means having no Town Hall or Warehouse. A player could still finish the projects first and demolish them afterwards, because finished projects are kept. If that is too much, the simplest limit is to reserve two of the three parcels for civic buildings.
+The owner chose to keep two of the three parcels for civic buildings, so +62% cannot be reached, even by demolishing them after the projects are done.
 
 These figures use one of each business with ordinary stock. Rune Shards, 10 of which the gate needs, are not counted because they are found, not made.
 

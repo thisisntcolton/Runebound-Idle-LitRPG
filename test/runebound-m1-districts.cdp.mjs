@@ -56,6 +56,14 @@ await Promise.all([['desktop', 1440, 900], ['tablet', 768, 1024], ['phone', 390,
   await click('[data-act="project-give"][data-key="gold"]'); ok(await plots() === 9, 'part paid opens nothing');
   await click('[data-act="project-give-all"][data-project="freehold_charter"]'); ok(await plots() === 12, `${name}: twelve plots`);
 
+  const offered = () => ev(`[...document.querySelectorAll('[data-act="build"]')].map(b=>b.dataset.building).join()`);
+  for (const [i, kept] of [[9, 'pr_town_hall'], [10, 'pr_warehouse']]) {
+    await click(`[data-act="select-plot"][data-plot="${i}"]`); ok(await offered() === kept, `${name}: parcel ${i + 1} offers only ${kept}`);
+    ok(/Kept for the/.test(await ev(`document.querySelector('.rb-parcel[data-plot="${i}"]').textContent`)), `${name}: and says so`);
+  }
+  ok(!/required/.test(await ev(`document.querySelector('.rb-parcel-grid').textContent`)), `${name}: owned land asks for no town level`);
+  await look('kept-parcels', '.rb-parcel-grid');
+  await click('[data-act="select-plot"][data-plot="11"]'); ok(!/pr_/.test(await offered()) && (await offered()).includes('smithy'), `${name}: the third is for a business`);
   await click('[data-act="select-plot"][data-plot="9"]'); await click('[data-act="build"][data-building="pr_town_hall"]');
   await click('[data-act="select-plot"][data-plot="10"]'); await click('[data-act="build"][data-building="pr_warehouse"]');
   await click('[data-act="select-plot"][data-plot="11"]'); await click('[data-act="build"][data-building="smithy"]');

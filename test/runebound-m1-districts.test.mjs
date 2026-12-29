@@ -8,8 +8,8 @@ import * as wh from '../src/systems/warehouse.js';
 import { startSkillAction } from '../src/systems/skills.js';
 import { SKILLS } from '../src/data/skills.js';
 import { ITEMS, getItem } from '../src/data/items.js';
-import { PROJECTS, DISTRICTS } from '../src/data/districts.js';
-import { BUILDINGS, CIVIC_LIST, WORK_ORDERS } from '../src/data/town.js';
+import { PROJECTS, DISTRICTS, reservedFor } from '../src/data/districts.js';
+import { BUILDINGS, BUILDING_LIST, CIVIC_LIST, WORK_ORDERS } from '../src/data/town.js';
 import { sellAllOfType } from '../src/systems/inventory.js';
 import { processOffline } from '../src/systems/offline.js';
 import { residentBonus } from '../src/systems/npcs.js';
@@ -126,6 +126,35 @@ test('civic buildings: one each, only in the Quarter, no staff, no levels', () =
   assert.equal(town.assignStaff('a', HALL), false);
   const gold = state.gold; town.tickTown(1e6); town.processTownOffline(HOUR); assert.equal(state.gold, gold);
   assert.equal(town.plotStatus(HALL), 'open');
+});
+
+test('two parcels are kept for the civic buildings, whatever is finished or pulled down', () => {
+  start(PROJECTS.map(p => p.id)); state.gold = 1e12;
+  for (let i = 0; i < 9; i++) { state.town.plots[i] = lot('inn', 5); assert.equal(reservedFor(i), null); }
+  for (const b of [...BUILDING_LIST, ...CIVIC_LIST]) for (let k = 0; k < 9; k++) give(b.cost.items);
+  const businesses = () => { for (const i of [HALL, STORE, SPARE]) for (const b of BUILDING_LIST) town.build(i, b.id); return state.town.plots.slice(9).map(p => p.building); };
+  assert.deepEqual(businesses(), [null, null, 'lumber_yard']);
+  assert.equal(town.build(HALL, 'pr_warehouse'), false); assert.equal(town.build(STORE, 'pr_town_hall'), false);
+  assert.equal(town.build(HALL, 'pr_town_hall'), true); assert.equal(town.build(STORE, 'pr_warehouse'), true);
+  town.demolish(HALL); town.demolish(STORE);
+  assert.deepEqual(businesses(), [null, null, 'lumber_yard'], 'pulling the civic buildings down frees nothing for a business');
+  assert.equal(town.build(HALL, 'pr_town_hall'), true, 'and they can be put back');
+});
+
+test('a district that keeps nothing back is open to any business', () => {
+  for (const d of DISTRICTS) {
+    const kept = Array.from({ length: d.plots }, (_, k) => reservedFor(d.first + k)).filter(Boolean);
+    assert.deepEqual(kept, d.reserved || []); assert.ok(kept.every(id => CIVIC_LIST.some(c => c.id === id)));
+  }
+  assert.deepEqual(CIVIC_LIST.filter(c => !DISTRICTS.some(d => d.reserved?.includes(c.id))), [], 'every civic building has a parcel');
+  assert.equal(reservedFor(99), null);
+});
+
+test('a business already on a kept parcel stays and works; only new building is refused', () => {
+  start(['freehold_charter']); state.town.plots[HALL] = lot('market_stall', 3, { iron_ore: 500 }); state.town.staff.a = worker('a', HALL);
+  town.initTown(); town.tickTown(1e5);
+  assert.equal(state.town.plots[HALL].building, 'market_stall'); assert.ok(state.town.cycles > 0);
+  town.demolish(HALL); assert.equal(town.build(HALL, 'market_stall'), false);
 });
 
 test('businesses in the Quarter never stack their town bonus on the old town', () => {

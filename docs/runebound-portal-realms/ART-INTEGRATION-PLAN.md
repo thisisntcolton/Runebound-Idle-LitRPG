@@ -1,10 +1,10 @@
 # RB-ART-003 review and artwork integration plan
 
-Pack: *The Original Bestiary*, `art/idle-realms-assets` at `fadad1e`. Nothing from it is in the game yet. This is the plan for approval.
+Pack: *The Original Bestiary*, `art/idle-realms-assets` at `fadad1e`. Nothing from it is in the game yet. This work stays on its own branch, started from `main` after Milestone 1 is live, so it can be reviewed and undone separately.
 
 ## Verdict
 
-**Ready to integrate, after two design approvals.** Together with RB-ART-002, all 18 zone enemies and the world boss would be animated.
+**Ready to integrate, after one visual approval.** Together with RB-ART-002, all 18 zone enemies and the world boss would be animated.
 
 | Checked | Result |
 |---|---|
@@ -17,10 +17,12 @@ Pack: *The Original Bestiary*, `art/idle-realms-assets` at `fadad1e`. Nothing fr
 
 The trial fed the pack to a test browser only. Pictures: [the Vigil](screenshots/trial-only-RB-ART-003-vigil-desktop.jpg), [Aurelion at 320 px](screenshots/trial-only-RB-ART-003-aurelion-320.jpg).
 
-## Decisions for the owner
+## Design decisions
 
-1. **Aurelion's bronze-gold design.** It is new, and he is the end of the first story.
-2. **The Understudy.** The pack gives this Descent warden a fixed face, but the character is meant to be the player's double. Recommendation: do not use that picture; show the player's own saved portrait.
+Both are shown on one sheet: [the Understudy and Aurelion](screenshots/trial-only-understudy-and-aurelion.jpg).
+
+1. **Aurelion stays bronze-gold, pending the owner's visual review.** He ships in step 2 only once that is given; until then his fight keeps today's portrait.
+2. **The Understudy is the player's own saved look, made spectral.** Decided. The pack's fixed face is not used. The portrait is the one the game already draws, mirrored, paler and cold-lit, with a faint second outline and fading below the shoulders. Face, hair, beard and marks stay recognisable. It needs no new picture and no saved field, is drawn at the moment of the fight so it follows any change of look, and holds still when reduced motion is on. It changes the picture only, never the fight.
 
 Minor, and fine to accept: a few leaf tips on the Ent and one leg tip on the Broodmother touched the edge of the source painting. The Golem, Wyvern, Bailiff and Skeleton are slightly smaller than first planned.
 
@@ -38,7 +40,7 @@ Minor, and fine to accept: a few leaf tips on the Ent and one leg tip on the Bro
 | 1 | RB-ART-002's three enemies and two arenas, plus the loading rule below | See its own manifest |
 | 2 | Fifteen zone enemies, their arenas and 11 missing portraits | About 13 MB |
 | 3 | The Vigil, its arena and portrait; the Descent and street arenas | About 4 MB |
-| 4 | 22 special portraits for dungeon bosses, Descent creatures and rift creatures (not the Understudy) | 2 MB |
+| 4 | The Understudy's spectral treatment, and 22 special portraits for dungeon bosses, Descent creatures and rift creatures (not the Understudy) | 2 MB |
 
 Each step is separate and can be undone by removing its entries. Fights without art keep today's portraits.
 

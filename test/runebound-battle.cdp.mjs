@@ -157,7 +157,7 @@ const scenes = {
     assert.ok(off.kills > 20, 'kills ' + off.kills);
     assert.equal(onStage.rolls, off.rolls);
     const differ = (a, b, at = '') => { if (a && b && typeof a === 'object' && typeof b === 'object') return [...new Set([...Object.keys(a), ...Object.keys(b)])].flatMap(k => differ(a[k], b[k], at + '.' + k)); return a === b ? [] : [`${at}: ${a} / ${b}`]; };
-    assert.deepEqual(differ(off.s, onStage.s).filter(d => !/At:|At \w*:|\.at:|createdAt|metNotables|\.codex\.seen|expiresAt|nextVisitor/.test(d)), []);
+    assert.deepEqual(differ(off.s, onStage.s).filter(d => !/At:|At \w*:|\.at:|createdAt|metNotables|\.codex\.seen|expiresAt|nextVisitor|\.graceMs/.test(d)), []);
     console.log(`   ${off.kills} kills, ${off.rolls} rolls, identical`);
   },
   async 'a long fast fight does not grow'(p) {

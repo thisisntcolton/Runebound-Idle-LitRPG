@@ -353,7 +353,7 @@ const extra = (list, projects = ALL) => { base(); core.state.town.projects = don
     if (def) for (let j = 0; j < town.staffSlotsFor(def); j++) core.state.town.staff['x' + n] = { ...STAFF(n++), assigned: 9 + k }; }); };
 const cases = {
   'Nine plots, as live': base,
-  '+ 3 more businesses (no civics)': () => extra(['smithy', 'inn', 'cafe']),
+  '+ 3 businesses (now impossible)': () => extra(['smithy', 'inn', 'cafe']),
   '+ Hall, Warehouse, 1 business': () => extra(['pr_town_hall', 'pr_warehouse', 'smithy']),
   '  same, one smithy on frames': () => { extra(['pr_town_hall', 'pr_warehouse', 'smithy']); town.setOrder(11, 'caravan_frame'); core.state.town.plots[11].stock = { pr_emberforge_ember_steel: 1e9, elder_log: 1e9 }; },
 };
@@ -375,5 +375,122 @@ for (const [name, f] of Object.entries(cases)) { const v = report.m1.town[name] 
   const xp = (skill, id) => { const a = SKILLS[skill].actions.find(x => x.id === id); return a.xp * 3.6e6 / core.actionTime(skill, a); };
   report.m1.xp = { runite: xp('mining', 'runite'), cinder: xp('mining', 'cinder_iron'), runite_bar: xp('smithing', 'runite_bar'), ember_steel: xp('smithing', 'ember_steel') };
   out('  Base XP an hour: ' + Object.entries(report.m1.xp).map(([n, x]) => `${n} ${big(x)}`).join(', ')); }
+
+// ---------- Balance investigation: nothing below is in the game ----------
+//
+// One plot, fully staffed, from the panel's own report (which the tick is
+// tested to match). `goods` is what its stock would have fetched if the
+// player had sold it instead, at the same gold multiplier.
+const KINDS = Object.keys(BUILDINGS);
+function plotHour(kind, level = 5, shards = 60) {
+  player({ ...PROFILES['New to Era II'], shards }); townOf([kind], level);
+  // One plot only, so that nine Market Stalls do not raise their own prices here.
+  core.state.town.plots.forEach((p, i) => { if (i) Object.assign(p, { building: null, level: 0 }); });
+  const r = town.plotReport(0), per = 3.6e6 / r.cycleMs, def = BUILDINGS[kind];
+  const units = Object.values(r.needs).reduce((n, q) => n + q, 0) * per;
+  const made = Object.entries({ ...def.generates }).reduce((n, [id, q]) => n + getItem(id).sell * Math.round(q * level * r.mods.output), 0) * per * core.goldMultiplier();
+  return { rev: r.revenuePerCycle * per, wage: r.wagePerCycle * per, units, goods: r.goodsValue * per * core.goldMultiplier(), made };
+}
+out('\n=== 15. WHY INNS WIN: ONE LEVEL 5 PLOT, AN HOUR, 60 SHARDS ===');
+out('  ' + 'business'.padEnd(16) + ['takings', 'wages', 'net', 'goods used', 'their value', 'net less goods', 'raw goods made'].map(t => pad(t, 15)).join(''));
+const UNIT = report.units = Object.fromEntries(KINDS.map(k => [k, plotHour(k)]));
+for (const [k, u] of Object.entries(UNIT)) out('  ' + k.padEnd(16) + [u.rev, u.wage, u.rev - u.wage, u.units, u.goods, u.rev - u.wage - u.goods + u.made, u.made].map(v => pad(big(v), 15)).join(''));
+
+// Every way to fill nine plots: 24,310 of them.
+const FILLS = []; (function pick(i, left, now) { if (i === KINDS.length - 1) { FILLS.push([...now, left]); return; } for (let n = 0; n <= left; n++) pick(i + 1, left - n, [...now, n]); })(0, 9, []);
+const show = f => f.map((n, i) => n ? `${n} ${KINDS[i]}` : '').filter(Boolean).join(', ');
+const only = k => KINDS.map(x => x === k ? 9 : 0), EACH = KINDS.map(() => 1);
+// Which goods a business makes that another uses. Real links: they exist in the live data.
+const FEEDS = { hatchery: ['cafe', 'inn'], herb_garden: ['apothecary'], quarry: ['smithy', 'market_stall'], lumber_yard: ['market_stall', 'inn'], market_stall: ['inn'], cafe: ['inn'], apothecary: ['cafe'], smithy: ['quarry', 'lumber_yard'] };
+/** The nth business of a kind takes this share of a full day's custom. */
+const demand = (free, step, floor) => n => n <= free ? 1 : Math.max(floor, 1 - step * (n - free));
+const flat = () => 1;
+const MODELS = {
+  'Live': { crowd: flat, bonus: () => 0 },
+  'Demand, gentle: 3 full, then -15%, floor 40%': { crowd: demand(3, .15, .4), bonus: () => 0 },
+  'Demand, firm: 2 full, then -20%, floor 25%': { crowd: demand(2, .2, .25), bonus: () => 0 },
+  'Chains: +12% per supplier standing (max 2)': { crowd: flat, bonus: (f, i) => .12 * Math.min(2, KINDS.filter((k, j) => f[j] && FEEDS[k]?.includes(KINDS[i])).length) },
+  'Variety: +4% per different business past 3': { crowd: flat, bonus: f => .04 * Math.max(0, f.filter(Boolean).length - 3) },
+  'Specialised: +15% to the most common kind': { crowd: flat, bonus: (f, i) => f[i] === Math.max(...f) && f[i] >= 3 ? .15 : 0 },
+  'Gentle demand + chains + variety': { crowd: demand(3, .15, .4), bonus: (f, i) => .12 * Math.min(2, KINDS.filter((k, j) => f[j] && FEEDS[k]?.includes(KINDS[i])).length) + .04 * Math.max(0, f.filter(Boolean).length - 3) },
+};
+/** Takings move; wages and goods do not. That is what custom means. */
+function income(f, m, goods) {
+  let sum = 0;
+  f.forEach((n, i) => { const u = UNIT[KINDS[i]], b = 1 + m.bonus(f, i); for (let c = 1; c <= n; c++) sum += u.rev * m.crowd(c) * b - u.wage - (goods ? u.goods - u.made : 0); });
+  return sum;
+}
+out('\n=== 16. WHAT WOULD MAKE A MIXED TOWN WORTH BUILDING (level 5, 60 shards; net gold an hour, goods free / goods at vendor value) ===');
+out('  ' + 'rule'.padEnd(48) + pad('nine Inns', 18) + pad('one of each', 18) + '   Inns : mix   best of all 24,310 towns, goods free | goods counted');
+report.models = {};
+for (const [name, m] of Object.entries(MODELS)) {
+  const best = goods => FILLS.reduce((b, f) => { const v = income(f, m, goods); return v > b[0] ? [v, f] : b; }, [-Infinity]);
+  const [a, c] = [best(false), best(true)], inns = [income(only('inn'), m), income(only('inn'), m, true)], each = [income(EACH, m), income(EACH, m, true)];
+  report.models[name] = { inns, each, best: [a[0], show(a[1])], bestCounted: [c[0], show(c[1])] };
+  out('  ' + name.padEnd(48) + pad(inns.map(big).join(' / '), 18) + pad(each.map(big).join(' / '), 18) + `   ${(inns[0] / each[0]).toFixed(2)} / ${(inns[1] / each[1]).toFixed(2)}` + `   ${big(a[0])} ${show(a[1])} | ${big(c[0])} ${show(c[1])}`);
+}
+out('\n=== 17. TOWN-WIDE BONUSES FROM NINE OF A KIND: ADDED UP (LIVE), OR EACH FURTHER ONE WORTH HALF ===');
+report.stack = {};
+for (const k of KINDS) { const b = BUILDINGS[k].buff; if (!b) continue; const one = b.value * 5; let half = 0; for (let i = 0; i < 9; i++) half += one / 2 ** i;
+  report.stack[k] = [one, one * 9, half]; const t = v => b.key === 'offline_hours' ? `+${v.toFixed(1)}h` : `+${Math.round(100 * v)}%`; out(`  ${k.padEnd(14)} ${b.key.padEnd(18)} one ${t(one).padStart(7)}   nine, live ${t(one * 9).padStart(7)}   nine, halving ${t(half).padStart(7)}`); }
+
+out('\n=== 18. THE QUARTER\'S ONE OPEN PARCEL: INCOME ADDED BY EACH CHOICE (same level throughout) ===');
+report.open = {};
+const mixAt = (level, shards, extraKind) => () => { player({ ...PROFILES['New to Era II'], shards }); townOf(KINDS, level); if (!extraKind) return; core.state.town.projects = done(ALL); town.initTown();
+  const def = BUILDINGS[extraKind]; Object.assign(core.state.town.plots[11], { owned: true, building: extraKind, level, stock: Object.fromEntries(Object.keys(def.inputs).map(c => [BINS[c], 1e9])) });
+  for (let j = 0; j < town.staffSlotsFor(def); j++) core.state.town.staff['z' + j] = { ...STAFF(900 + j), assigned: 11 }; };
+for (const [level, shards] of [[1, 60], [3, 60], [5, 60], [5, 300], [5, 1000]]) {
+  const b = netHour(mixAt(level, shards)), row = report.open[`${level}/${shards}`] = Object.fromEntries(KINDS.map(k => [k, netHour(mixAt(level, shards, k)) / b - 1]));
+  out(`  level ${level}, ${String(shards).padStart(4)} shards: ` + Object.entries(row).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k} +${Math.round(100 * v)}%`).join(', '));
+}
+
+// ---------- Fate Shards: a 10x ceiling, XP and gold on their own curves ----------
+/** 2% a shard to 50, as today, then towards 10x. `half` is how many more shards reach half way from 2x. */
+const toTen = half => s => s <= 50 ? LIVE(s) : 2 + 8 * (s - 50) / (s - 50 + half);
+const quick = CURVES['F ceiling 10x'];
+const PAIRS = {
+  'Live': [LIVE, LIVE], 'Fast (last review) for both': [quick, quick], 'Long tail for both (400)': [toTen(400), toTen(400)],
+  'XP 400, gold 800': [toTen(400), toTen(800)], 'XP 400, gold 1,600': [toTen(400), toTen(1600)], 'XP 800, gold 400': [toTen(800), toTen(400)],
+};
+const STEPS = [50, 60, 100, 150, 300, 500, 1000, 2000, 5000];
+out('\n=== 19. TOWARDS 10x, XP AND GOLD APART: XP / GOLD MULTIPLIER BY SHARDS HELD ===');
+out('  ' + 'curves'.padEnd(30) + STEPS.map(s => pad(s, 13)).join(''));
+report.pairs = {};
+for (const [name, [x, g]] of Object.entries(PAIRS)) { report.pairs[name] = { mult: STEPS.map(s => [x(s), g(s)]) }; out('  ' + name.padEnd(30) + STEPS.map(s => pad(`${x(s).toFixed(2)}/${g(s).toFixed(2)}`, 13)).join('')); }
+out('  What 10 more shards add at 100 / 300 / 1,000 / 2,000:');
+for (const [n, f] of [['live', LIVE], ['fast', quick], ['400', toTen(400)], ['800', toTen(800)], ['1,600', toTen(1600)]]) out('    ' + n.padEnd(8) + [100, 300, 1000, 2000].map(s => pad(`+${(100 * (f(s + 10) / f(s) - 1)).toFixed(2)}%`, 9)).join(''));
+
+/** Section 5's loop with the two halves of the bonus moved separately. */
+function cycle2(n, shards, [x, g]) {
+  const s = player({ ...PROFILES['New to Era II'], ascensions: n, shards, level: 1, ranks: 5, hire: 3, classId: null, masteries: {} });
+  const sx = x(shards) / LIVE(shards), sg = g(shards) / LIVE(shards), goal = core.ascendThreshold(n), ids = TRAINABLE_SKILLS;
+  const level = Object.fromEntries(ids.map(i => [i, 1])), xp = Object.fromEntries(ids.map(i => [i, 0])), rate = {}, value = {}, helper = Object.fromEntries(ids.map(i => [i, core.hirelingRate(i)]));
+  const price = i => { const a = bestAction(i, level[i]); rate[i] = xpHour(i, level[i]) * sx; value[i] = Object.entries(a.output).reduce((v, [o, q]) => v + (getItem(o)?.sell || 0) * q, 0) * 3.6e6 / core.actionTime(i, a); };
+  ids.forEach(price); const gm = core.goldMultiplier() * sg; let hours = 0, gold = 0;
+  const total = () => 13 + ids.reduce((v, i) => v + level[i], 0);
+  while (total() < goal && hours < 5000) {
+    let pickd = null, soon = Infinity; for (const i of ids) if (level[i] < 199) { const t = (xpForLevel(level[i] + 1) - xp[i]) / rate[i]; if (t < soon) { soon = t; pickd = i; } }
+    const dt = Math.max(soon, 1 / 3600);
+    for (const i of ids) { const w = (i === pickd ? 1 : 0) + helper[i]; xp[i] += rate[i] * w * dt; gold += value[i] * w * dt * gm; const l = Math.min(199, levelForXp(xp[i])); if (l !== level[i]) { level[i] = l; price(i); } }
+    hours += dt;
+  }
+  for (const i of ids) s.skills[i].xp = xpForLevel(level[i]); s.lifetimeGold = gold;
+  return { hours, shards: core.pendingShards() };
+}
+out('\n=== 20. THE SAME PAIRS, ASCENDING ON REPEAT AND NEVER SPENDING (hours for that cycle / shards held after) ===');
+const AT = [3, 5, 8, 10, 15, 20, 30]; out('  ' + 'curves'.padEnd(30) + AT.map(c => pad(c, 12)).join('') + pad('total hours', 13));
+for (const [name, p] of Object.entries(PAIRS)) { let held = 0, sum = 0; const rows = []; for (let n = 0; n < 30; n++) { const c = cycle2(n, held, p); held += c.shards; sum += c.hours; rows.push([c.hours, held]); }
+  report.pairs[name].loop = rows; out('  ' + name.padEnd(30) + AT.map(c => pad(`${rows[c - 1][0].toFixed(1)}/${rows[c - 1][1]}`, 12)).join('') + pad(sum.toFixed(0), 13)); }
+
+out('\n=== 21. THE SAME PAIRS: HOURS FROM 99 TO 120 / 150 / 199 (median skill), AND MIXED TOWN NET AN HOUR ===');
+for (const [name, [x, g]] of Object.entries(PAIRS)) {
+  const row = [['New to Era II', 60], ['Established Era II', 300], ['Shard hoarder', 1000], ['Shard hoarder', 2000]].map(([who, held]) => {
+    player({ ...PROFILES[who], shards: as(x, held) }); const h = [120, 150, 199].map(t => quantile(TRAINABLE_SKILLS.map(i => hoursBetween(i, 99, t)), .5));
+    return [held, h, netHour(() => { player({ ...PROFILES['New to Era II'], shards: as(g, held) }); townOf(KINDS, 5); }, 1)]; });
+  report.pairs[name].pace = row; out('  ' + name.padEnd(30) + row.map(([s, h, n]) => pad(`${s}: ${h.map(v => v.toFixed(1)).join('/')} ${big(n)}`, 30)).join(''));
+}
+out('\n=== 22. MOVING OVER WITHOUT A PERMANENT EXCEPTION: XP MULTIPLIER BY WEEK, EIGHT EQUAL STEPS (XP 400) ===');
+report.ease = {};
+for (const held of [100, 300, 1000, 2000]) { const from = LIVE(held), to = toTen(400)(held), step = (to / from) ** (1 / 8); report.ease[held] = { from, to, step }; out(`  ${String(held).padStart(5)} shards: ` + Array.from({ length: 9 }, (_, w) => `${(from * step ** w).toFixed(1)}x`).join(' → ') + `   (${(100 * (step - 1)).toFixed(0)}% a week)`); }
 if (JSON_OUT) console.log(JSON.stringify(report, null, 1));
 
