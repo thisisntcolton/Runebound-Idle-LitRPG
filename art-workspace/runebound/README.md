@@ -106,3 +106,5 @@ The Armory pack IDs are explicitly scoped to this new track; the original Beyond
 - **[AOD-ART-001: Living Workforce & Adventurers' Guild](age-of-dominion/AOD-ART-001-workforce-and-guild/README.md)** — nine specialists with four work poses each, seven recruit-role standing references, guildmaster, 17 portraits, four runtime atlases, source review boards, animation preview.
 - **[AOD-AUD-001: Hearthwick & Guild Sound Design](age-of-dominion/AOD-AUD-001-hearthwick-guild/README.md)** — 21 original browser-ready audio candidates (3 loops, 18 cues), event/bus metadata. Listening approval pending; all masters preserved in the private project audio archive. No audio playback code changed.
 
+- **[AOD-ART-002: Hearthwick — The Dominion Districts](age-of-dominion/AOD-ART-002-hearthwick-districts/README.md)** — 27 legacy building upgrade sprites across nine exact registry keys, eight civic/industry architectural candidates, twelve street/prop modules, five lossless atlases, one connected city overview and six district composites using PR-ART-001's 18 proposed parcel anchors. Art-only; no parcel, business, worker or balance changes.
+

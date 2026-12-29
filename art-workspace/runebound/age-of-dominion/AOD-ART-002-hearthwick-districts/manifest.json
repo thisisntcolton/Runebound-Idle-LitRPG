@@ -1,0 +1,2386 @@
+{
+  "packId": "AOD-ART-002",
+  "name": "Hearthwick: The Dominion Districts",
+  "version": "1.0.0",
+  "status": "art_candidates_only",
+  "cell": [
+    256,
+    256
+  ],
+  "pivot": [
+    128,
+    244
+  ],
+  "atlas": {
+    "legacy-commerce": {
+      "file": "runtime/atlases/legacy-commerce.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "grid": [
+        3,
+        3
+      ],
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "sourceCoreBoundsByRow": [
+        [
+          [
+            30,
+            112,
+            331,
+            251
+          ],
+          [
+            399,
+            83,
+            366,
+            274
+          ],
+          [
+            801,
+            72,
+            425,
+            285
+          ]
+        ],
+        [
+          [
+            36,
+            524,
+            305,
+            239
+          ],
+          [
+            399,
+            456,
+            342,
+            302
+          ],
+          [
+            790,
+            418,
+            453,
+            338
+          ]
+        ],
+        [
+          [
+            26,
+            885,
+            316,
+            295
+          ],
+          [
+            378,
+            846,
+            342,
+            339
+          ],
+          [
+            762,
+            799,
+            477,
+            385
+          ]
+        ]
+      ],
+      "sha256": "68116504c6cda1a94ca69da2b522655d5ee7502f8595fe8f6a82ddeed3a4f5d0"
+    },
+    "legacy-production": {
+      "file": "runtime/atlases/legacy-production.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "grid": [
+        3,
+        3
+      ],
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "sourceCoreBoundsByRow": [
+        [
+          [
+            45,
+            130,
+            299,
+            262
+          ],
+          [
+            407,
+            93,
+            347,
+            299
+          ],
+          [
+            794,
+            46,
+            419,
+            353
+          ]
+        ],
+        [
+          [
+            45,
+            500,
+            295,
+            273
+          ],
+          [
+            387,
+            483,
+            385,
+            288
+          ],
+          [
+            805,
+            449,
+            412,
+            325
+          ]
+        ],
+        [
+          [
+            29,
+            904,
+            296,
+            269
+          ],
+          [
+            351,
+            875,
+            401,
+            297
+          ],
+          [
+            784,
+            834,
+            442,
+            342
+          ]
+        ]
+      ],
+      "sha256": "dd2420111a2d687e0ffe14e700ff6fb6d821d0a9925734880a63a9b398db0084"
+    },
+    "legacy-resource": {
+      "file": "runtime/atlases/legacy-resource.webp",
+      "dimensions": [
+        768,
+        768
+      ],
+      "grid": [
+        3,
+        3
+      ],
+      "sourceDimensions": [
+        1278,
+        1230
+      ],
+      "sourceCoreBoundsByRow": [
+        [
+          [
+            25,
+            139,
+            298,
+            218
+          ],
+          [
+            386,
+            77,
+            357,
+            281
+          ],
+          [
+            799,
+            42,
+            444,
+            316
+          ]
+        ],
+        [
+          [
+            14,
+            522,
+            320,
+            232
+          ],
+          [
+            357,
+            453,
+            393,
+            301
+          ],
+          [
+            784,
+            407,
+            481,
+            349
+          ]
+        ],
+        [
+          [
+            16,
+            882,
+            284,
+            268
+          ],
+          [
+            335,
+            828,
+            401,
+            325
+          ],
+          [
+            771,
+            803,
+            493,
+            349
+          ]
+        ]
+      ],
+      "sha256": "7119c0c7874c453bd0948ed66a123785580057d47649f1fd7f59a742cf057a01"
+    },
+    "new-district-buildings": {
+      "file": "runtime/atlases/new-district-buildings.webp",
+      "dimensions": [
+        1024,
+        512
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "sourceCoreBoundsByRow": [
+        [
+          [
+            20,
+            61,
+            411,
+            365
+          ],
+          [
+            460,
+            70,
+            400,
+            354
+          ],
+          [
+            888,
+            50,
+            419,
+            373
+          ],
+          [
+            1336,
+            80,
+            423,
+            345
+          ]
+        ],
+        [
+          [
+            19,
+            462,
+            400,
+            397
+          ],
+          [
+            449,
+            526,
+            413,
+            331
+          ],
+          [
+            879,
+            469,
+            426,
+            388
+          ],
+          [
+            1326,
+            519,
+            433,
+            340
+          ]
+        ]
+      ],
+      "sha256": "5cc43fcc870749d0aca8a4c2b67434808656b446a6faa298c43eb2a5ee2bde79"
+    },
+    "roads-and-props": {
+      "file": "runtime/atlases/roads-and-props.webp",
+      "dimensions": [
+        1024,
+        768
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "sourceCoreBoundsByRow": [
+        [
+          [
+            24,
+            121,
+            311,
+            136
+          ],
+          [
+            444,
+            36,
+            183,
+            292
+          ],
+          [
+            752,
+            62,
+            287,
+            250
+          ],
+          [
+            1103,
+            47,
+            325,
+            268
+          ]
+        ],
+        [
+          [
+            16,
+            406,
+            326,
+            268
+          ],
+          [
+            378,
+            454,
+            332,
+            211
+          ],
+          [
+            745,
+            391,
+            324,
+            277
+          ],
+          [
+            1135,
+            410,
+            288,
+            259
+          ]
+        ],
+        [
+          [
+            20,
+            805,
+            315,
+            219
+          ],
+          [
+            381,
+            785,
+            319,
+            256
+          ],
+          [
+            745,
+            745,
+            318,
+            300
+          ],
+          [
+            1145,
+            734,
+            248,
+            318
+          ]
+        ]
+      ],
+      "sha256": "4c3b03c6cfc1dac8e0eb9867cec79505ebfb70d13f29ac5c6cba93c574857173"
+    }
+  },
+  "legacyBuildings": {
+    "lumber_yard": {
+      "registryId": "lumber_yard",
+      "bands": {
+        "starter": {
+          "id": "lumber_yard-starter",
+          "file": "runtime/sprites/lumber_yard-starter.png",
+          "atlas": "legacy-commerce",
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            36,
+            104,
+            184,
+            140
+          ],
+          "sourceBounds": [
+            30,
+            111,
+            331,
+            252
+          ],
+          "sha256": "b48b1b6227c9a1d3ef4c151ade379cfe0eda21e6620282197d2dd9c69f18a487"
+        },
+        "developed": {
+          "id": "lumber_yard-developed",
+          "file": "runtime/sprites/lumber_yard-developed.png",
+          "atlas": "legacy-commerce",
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            27,
+            92,
+            203,
+            152
+          ],
+          "sourceBounds": [
+            399,
+            83,
+            366,
+            274
+          ],
+          "sha256": "9d0b07d7c6828b8947559b590194219e775475f6f655bb3191b03c8c0f52d3a8"
+        },
+        "masterwork": {
+          "id": "lumber_yard-masterwork",
+          "file": "runtime/sprites/lumber_yard-masterwork.png",
+          "atlas": "legacy-commerce",
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            10,
+            86,
+            236,
+            158
+          ],
+          "sourceBounds": [
+            801,
+            72,
+            425,
+            285
+          ],
+          "sha256": "511352a9bd8fe9ed0cfb7d94f57eddc6f53f05a63f8e250c0f133ac4b788bb9d"
+        }
+      }
+    },
+    "market_stall": {
+      "registryId": "market_stall",
+      "bands": {
+        "starter": {
+          "id": "market_stall-starter",
+          "file": "runtime/sprites/market_stall-starter.png",
+          "atlas": "legacy-commerce",
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            49,
+            119,
+            159,
+            125
+          ],
+          "sourceBounds": [
+            36,
+            524,
+            305,
+            239
+          ],
+          "sha256": "d656187141eb38e0125510849cf9e0d9c8e565797f7d5dd9f8755c47c255b7a4"
+        },
+        "developed": {
+          "id": "market_stall-developed",
+          "file": "runtime/sprites/market_stall-developed.png",
+          "atlas": "legacy-commerce",
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            39,
+            87,
+            179,
+            157
+          ],
+          "sourceBounds": [
+            399,
+            456,
+            343,
+            302
+          ],
+          "sha256": "cd6617ebdffe18a4f56916a11a334a1298b2782f5b4c6d135cd3d54fb5482348"
+        },
+        "masterwork": {
+          "id": "market_stall-masterwork",
+          "file": "runtime/sprites/market_stall-masterwork.png",
+          "atlas": "legacy-commerce",
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            10,
+            68,
+            236,
+            176
+          ],
+          "sourceBounds": [
+            790,
+            418,
+            453,
+            338
+          ],
+          "sha256": "1349b74fce58d2de98bfa62ffd32b53616297c51bdb117b8a57766735570d5f6"
+        }
+      }
+    },
+    "cafe": {
+      "registryId": "cafe",
+      "bands": {
+        "starter": {
+          "id": "cafe-starter",
+          "file": "runtime/sprites/cafe-starter.png",
+          "atlas": "legacy-commerce",
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            50,
+            98,
+            157,
+            146
+          ],
+          "sourceBounds": [
+            26,
+            885,
+            317,
+            296
+          ],
+          "sha256": "f39281eb321c6228bc0b99ee066708b1f1aab4cc4a62c1fcb59b369ed53f6436"
+        },
+        "developed": {
+          "id": "cafe-developed",
+          "file": "runtime/sprites/cafe-developed.png",
+          "atlas": "legacy-commerce",
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            44,
+            76,
+            169,
+            168
+          ],
+          "sourceBounds": [
+            378,
+            845,
+            342,
+            340
+          ],
+          "sha256": "4a2a40a1fd8de39298c6321a26b99a2b8404a8d6a8e55e125f6863d22d5dea90"
+        },
+        "masterwork": {
+          "id": "cafe-masterwork",
+          "file": "runtime/sprites/cafe-masterwork.png",
+          "atlas": "legacy-commerce",
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            10,
+            53,
+            236,
+            191
+          ],
+          "sourceBounds": [
+            762,
+            798,
+            477,
+            386
+          ],
+          "sha256": "4cc56900a4aaa56583b132c985c40ce56532d8771ea44faf1ae6337b3eda118b"
+        }
+      }
+    },
+    "hatchery": {
+      "registryId": "hatchery",
+      "bands": {
+        "starter": {
+          "id": "hatchery-starter",
+          "file": "runtime/sprites/hatchery-starter.png",
+          "atlas": "legacy-production",
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            44,
+            97,
+            169,
+            147
+          ],
+          "sourceBounds": [
+            44,
+            130,
+            300,
+            262
+          ],
+          "sha256": "e66ad0c161f92ae1804629a8fcf022d3e69f120de8778d43f2e70ba6f4c0dad7"
+        },
+        "developed": {
+          "id": "hatchery-developed",
+          "file": "runtime/sprites/hatchery-developed.png",
+          "atlas": "legacy-production",
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            31,
+            75,
+            195,
+            169
+          ],
+          "sourceBounds": [
+            407,
+            92,
+            347,
+            301
+          ],
+          "sha256": "79198a1e02ee4bb01a05d4a973da22f072fcb47d1c688e23c1c6b82c17eff905"
+        },
+        "masterwork": {
+          "id": "hatchery-masterwork",
+          "file": "runtime/sprites/hatchery-masterwork.png",
+          "atlas": "legacy-production",
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            10,
+            46,
+            236,
+            198
+          ],
+          "sourceBounds": [
+            794,
+            46,
+            420,
+            353
+          ],
+          "sha256": "bec4ccb8a4c3f588d923b03dd888a4bf92e18e836cf0549a2153ac439005fe34"
+        }
+      }
+    },
+    "apothecary": {
+      "registryId": "apothecary",
+      "bands": {
+        "starter": {
+          "id": "apothecary-starter",
+          "file": "runtime/sprites/apothecary-starter.png",
+          "atlas": "legacy-production",
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            44,
+            88,
+            169,
+            156
+          ],
+          "sourceBounds": [
+            45,
+            500,
+            295,
+            273
+          ],
+          "sha256": "bb144b4f69183ca9b672d80e3c0df17025cfb98109e3b3a4e86571b06f8766e4"
+        },
+        "developed": {
+          "id": "apothecary-developed",
+          "file": "runtime/sprites/apothecary-developed.png",
+          "atlas": "legacy-production",
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            18,
+            79,
+            220,
+            165
+          ],
+          "sourceBounds": [
+            387,
+            482,
+            385,
+            289
+          ],
+          "sha256": "bafb01fb2b309ce8b120fe5e4a8caa96b302be64882a294f6b5e2bdf6a9d0670"
+        },
+        "masterwork": {
+          "id": "apothecary-masterwork",
+          "file": "runtime/sprites/apothecary-masterwork.png",
+          "atlas": "legacy-production",
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            10,
+            58,
+            236,
+            186
+          ],
+          "sourceBounds": [
+            804,
+            449,
+            413,
+            325
+          ],
+          "sha256": "499c96e145a9e5322e37a18b0dbd8829077bab42f58544cde7b523d0c6d427c7"
+        }
+      }
+    },
+    "inn": {
+      "registryId": "inn",
+      "bands": {
+        "starter": {
+          "id": "inn-starter",
+          "file": "runtime/sprites/inn-starter.png",
+          "atlas": "legacy-production",
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            49,
+            101,
+            158,
+            143
+          ],
+          "sourceBounds": [
+            28,
+            904,
+            297,
+            269
+          ],
+          "sha256": "9ce55ad24edf699f757359ec142c70379e982eb6aa64166c9fb387384788b75a"
+        },
+        "developed": {
+          "id": "inn-developed",
+          "file": "runtime/sprites/inn-developed.png",
+          "atlas": "legacy-production",
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            21,
+            86,
+            214,
+            158
+          ],
+          "sourceBounds": [
+            350,
+            875,
+            402,
+            297
+          ],
+          "sha256": "52ada3a11506a8a467cf0b9f51c25fd0a6fd34a908a1d12a899fbd1ebfc03bd9"
+        },
+        "masterwork": {
+          "id": "inn-masterwork",
+          "file": "runtime/sprites/inn-masterwork.png",
+          "atlas": "legacy-production",
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            10,
+            61,
+            236,
+            183
+          ],
+          "sourceBounds": [
+            783,
+            833,
+            443,
+            343
+          ],
+          "sha256": "1b1c7be682ff5d121f54d9c41450031e3783788fa8cc6122ac4f67c81804fb01"
+        }
+      }
+    },
+    "herb_garden": {
+      "registryId": "herb_garden",
+      "bands": {
+        "starter": {
+          "id": "herb_garden-starter",
+          "file": "runtime/sprites/herb_garden-starter.png",
+          "atlas": "legacy-resource",
+          "rect": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            49,
+            128,
+            159,
+            116
+          ],
+          "sourceBounds": [
+            25,
+            139,
+            299,
+            218
+          ],
+          "sha256": "15cbf3b9feec8b3dcfb4ae146f219b9840241bd804391e8da5fd8a433925697e"
+        },
+        "developed": {
+          "id": "herb_garden-developed",
+          "file": "runtime/sprites/herb_garden-developed.png",
+          "atlas": "legacy-resource",
+          "rect": [
+            256,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            33,
+            95,
+            190,
+            149
+          ],
+          "sourceBounds": [
+            386,
+            77,
+            357,
+            281
+          ],
+          "sha256": "de52af329780506d3a3a29490e29abf296295ae1d5fc4befd8a5957534348704"
+        },
+        "masterwork": {
+          "id": "herb_garden-masterwork",
+          "file": "runtime/sprites/herb_garden-masterwork.png",
+          "atlas": "legacy-resource",
+          "rect": [
+            512,
+            0,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            10,
+            76,
+            236,
+            168
+          ],
+          "sourceBounds": [
+            799,
+            41,
+            444,
+            317
+          ],
+          "sha256": "9c3c7dec7e7fff1bbe521f88358fbe8010b8558a4fca7fcdf918bf21c3550c29"
+        }
+      }
+    },
+    "quarry": {
+      "registryId": "quarry",
+      "bands": {
+        "starter": {
+          "id": "quarry-starter",
+          "file": "runtime/sprites/quarry-starter.png",
+          "atlas": "legacy-resource",
+          "rect": [
+            0,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            50,
+            131,
+            156,
+            113
+          ],
+          "sourceBounds": [
+            14,
+            522,
+            320,
+            232
+          ],
+          "sha256": "71dfbbdab319aa14410fd3c6d5ab65db34d7c3f153aa19bc1c02e901990182b3"
+        },
+        "developed": {
+          "id": "quarry-developed",
+          "file": "runtime/sprites/quarry-developed.png",
+          "atlas": "legacy-resource",
+          "rect": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            32,
+            97,
+            193,
+            147
+          ],
+          "sourceBounds": [
+            356,
+            453,
+            395,
+            301
+          ],
+          "sha256": "487d5defccbc6fca054bb6ba30b6869afe19b7892fe0ee25d92faebc918579d7"
+        },
+        "masterwork": {
+          "id": "quarry-masterwork",
+          "file": "runtime/sprites/quarry-masterwork.png",
+          "atlas": "legacy-resource",
+          "rect": [
+            512,
+            256,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            10,
+            73,
+            236,
+            171
+          ],
+          "sourceBounds": [
+            783,
+            406,
+            483,
+            350
+          ],
+          "sha256": "dd6949b82b74176d2a7e92d139adc90f5f8cfc46f441d175606471e992d93118"
+        }
+      }
+    },
+    "smithy": {
+      "registryId": "smithy",
+      "bands": {
+        "starter": {
+          "id": "smithy-starter",
+          "file": "runtime/sprites/smithy-starter.png",
+          "atlas": "legacy-resource",
+          "rect": [
+            0,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            60,
+            116,
+            136,
+            128
+          ],
+          "sourceBounds": [
+            15,
+            882,
+            285,
+            268
+          ],
+          "sha256": "53be5d88809858e4f3e796f55d5712a6d6897070a2a71f1cec0bfa6780fede1d"
+        },
+        "developed": {
+          "id": "smithy-developed",
+          "file": "runtime/sprites/smithy-developed.png",
+          "atlas": "legacy-resource",
+          "rect": [
+            256,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            32,
+            89,
+            192,
+            155
+          ],
+          "sourceBounds": [
+            334,
+            828,
+            402,
+            325
+          ],
+          "sha256": "348189e3abfff8ded76c7f8857d3a99e1a6bb50e25ec310a6e7714e973ac19d4"
+        },
+        "masterwork": {
+          "id": "smithy-masterwork",
+          "file": "runtime/sprites/smithy-masterwork.png",
+          "atlas": "legacy-resource",
+          "rect": [
+            512,
+            512,
+            256,
+            256
+          ],
+          "pivot": [
+            128,
+            244
+          ],
+          "visibleBounds": [
+            10,
+            77,
+            236,
+            167
+          ],
+          "sourceBounds": [
+            770,
+            803,
+            494,
+            349
+          ],
+          "sha256": "b5bd32e36781670c9cb010fea08e32923557fd5152c3a86cb0984f1a3a4e194e"
+        }
+      }
+    }
+  },
+  "civicBuildings": {
+    "aod_adventurers_guild": {
+      "id": "aod_adventurers_guild",
+      "file": "runtime/sprites/aod_adventurers_guild.png",
+      "atlas": "new-district-buildings",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        35,
+        236,
+        209
+      ],
+      "sourceBounds": [
+        19,
+        61,
+        413,
+        366
+      ],
+      "sha256": "020e53eacc3fcd612442a5ba02a9a184f735dee279a308ccaac2e310d7096fa0",
+      "registered": false,
+      "reviewOnlyId": true
+    },
+    "aod_guild_dispatch": {
+      "id": "aod_guild_dispatch",
+      "file": "runtime/sprites/aod_guild_dispatch.png",
+      "atlas": "new-district-buildings",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        36,
+        236,
+        208
+      ],
+      "sourceBounds": [
+        459,
+        70,
+        401,
+        354
+      ],
+      "sha256": "0eed0229793fa21ac2bda6e8ea28fd0fb9229c5f16edf743cba669d65a5cf2ed",
+      "registered": false,
+      "reviewOnlyId": true
+    },
+    "aod_merchant_exchange": {
+      "id": "aod_merchant_exchange",
+      "file": "runtime/sprites/aod_merchant_exchange.png",
+      "atlas": "new-district-buildings",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        35,
+        236,
+        209
+      ],
+      "sourceBounds": [
+        887,
+        50,
+        421,
+        373
+      ],
+      "sha256": "03b9b438007abe036d1671e2bc2f9d5d9da72962e3fd92c20854e44084bff46c",
+      "registered": false,
+      "reviewOnlyId": true
+    },
+    "aod_grand_warehouse": {
+      "id": "aod_grand_warehouse",
+      "file": "runtime/sprites/aod_grand_warehouse.png",
+      "atlas": "new-district-buildings",
+      "rect": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        51,
+        236,
+        193
+      ],
+      "sourceBounds": [
+        1336,
+        79,
+        423,
+        346
+      ],
+      "sha256": "ae680ce1c68a2469be8bfa85cb67b51c6efb47b2349a4da66fd6e6aa804f6a35",
+      "registered": false,
+      "reviewOnlyId": true
+    },
+    "aod_foremen_hall": {
+      "id": "aod_foremen_hall",
+      "file": "runtime/sprites/aod_foremen_hall.png",
+      "atlas": "new-district-buildings",
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        12,
+        14,
+        232,
+        230
+      ],
+      "sourceBounds": [
+        18,
+        461,
+        401,
+        398
+      ],
+      "sha256": "de9e807bdbac926e46012db8f0d46cafd574467558c55f239b068e44fa6ed2af",
+      "registered": false,
+      "reviewOnlyId": true
+    },
+    "aod_artisans_cooperative": {
+      "id": "aod_artisans_cooperative",
+      "file": "runtime/sprites/aod_artisans_cooperative.png",
+      "atlas": "new-district-buildings",
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        55,
+        236,
+        189
+      ],
+      "sourceBounds": [
+        448,
+        526,
+        414,
+        331
+      ],
+      "sha256": "1d5845b5c958d36c2c47de1fa32853d9219a9b1ccb2bf900b9e6cf093c378cd3",
+      "registered": false,
+      "reviewOnlyId": true
+    },
+    "aod_rune_research_institute": {
+      "id": "aod_rune_research_institute",
+      "file": "runtime/sprites/aod_rune_research_institute.png",
+      "atlas": "new-district-buildings",
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        29,
+        236,
+        215
+      ],
+      "sourceBounds": [
+        879,
+        469,
+        426,
+        388
+      ],
+      "sha256": "b040acec4995e20f2b0c0b1e3fc716185695f2a8aeb4aa9f4029b1d56412ad0f",
+      "registered": false,
+      "reviewOnlyId": true
+    },
+    "aod_alchemists_conservatory": {
+      "id": "aod_alchemists_conservatory",
+      "file": "runtime/sprites/aod_alchemists_conservatory.png",
+      "atlas": "new-district-buildings",
+      "rect": [
+        768,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        60,
+        236,
+        184
+      ],
+      "sourceBounds": [
+        1325,
+        519,
+        435,
+        340
+      ],
+      "sha256": "9ea4c6a34b330bbcfddf3a9badd3cf7a592d3ff755aac56242843070048d346c",
+      "registered": false,
+      "reviewOnlyId": true
+    }
+  },
+  "streetModules": {
+    "road_horizontal": {
+      "id": "road_horizontal",
+      "file": "runtime/sprites/road_horizontal.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        139,
+        236,
+        105
+      ],
+      "sourceBounds": [
+        24,
+        120,
+        311,
+        138
+      ],
+      "sha256": "707cdba44477ea3c608831957a69762fbe95d8cd0bf56a5ad0e6a7a44193687c",
+      "tileable": false
+    },
+    "road_vertical": {
+      "id": "road_vertical",
+      "file": "runtime/sprites/road_vertical.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        256,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        56,
+        14,
+        144,
+        230
+      ],
+      "sourceBounds": [
+        444,
+        35,
+        183,
+        293
+      ],
+      "sha256": "0b9e53418f0241764abc30b55fc1a5394798cee0f35d3443566e15649324d2e7",
+      "tileable": false
+    },
+    "road_corner": {
+      "id": "road_corner",
+      "file": "runtime/sprites/road_corner.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        512,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        38,
+        236,
+        206
+      ],
+      "sourceBounds": [
+        751,
+        61,
+        288,
+        251
+      ],
+      "sha256": "32cea5b715a50d484ce9480f765a032afdda8cc55af6bce9ad7399f0be92efd4",
+      "tileable": false
+    },
+    "road_t_junction": {
+      "id": "road_t_junction",
+      "file": "runtime/sprites/road_t_junction.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        768,
+        0,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        50,
+        236,
+        194
+      ],
+      "sourceBounds": [
+        1102,
+        47,
+        326,
+        268
+      ],
+      "sha256": "c9118159dd0d1d2af8ab3a3202727a14f68ce40bc72c172e298668235dcaa309",
+      "tileable": false
+    },
+    "stone_archway": {
+      "id": "stone_archway",
+      "file": "runtime/sprites/stone_archway.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        0,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        49,
+        236,
+        195
+      ],
+      "sourceBounds": [
+        16,
+        405,
+        327,
+        270
+      ],
+      "sha256": "86a8c70776e8d73eec7320c7becd7175f0ad1cd899360968e31934dbbc07b15d",
+      "tileable": false
+    },
+    "footbridge": {
+      "id": "footbridge",
+      "file": "runtime/sprites/footbridge.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        94,
+        236,
+        150
+      ],
+      "sourceBounds": [
+        378,
+        454,
+        332,
+        211
+      ],
+      "sha256": "adc05edd5156ccb454e79a974ce239da39bd9d002647a191185e09cad61b250d",
+      "tileable": false
+    },
+    "market_awning_arch": {
+      "id": "market_awning_arch",
+      "file": "runtime/sprites/market_awning_arch.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        512,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        42,
+        236,
+        202
+      ],
+      "sourceBounds": [
+        745,
+        390,
+        324,
+        278
+      ],
+      "sha256": "587cf7af857fee3e4c3d20a70c34cddd7073e76008b85d9c2483bb6c6450e668",
+      "tileable": false
+    },
+    "street_well": {
+      "id": "street_well",
+      "file": "runtime/sprites/street_well.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        768,
+        256,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        32,
+        236,
+        212
+      ],
+      "sourceBounds": [
+        1134,
+        410,
+        289,
+        259
+      ],
+      "sha256": "9a345be5d32e27be1047c784a6c2e9e11bb38094ddcad6703ea68ce7088e0ad5",
+      "tileable": false
+    },
+    "flower_bed": {
+      "id": "flower_bed",
+      "file": "runtime/sprites/flower_bed.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        0,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        80,
+        236,
+        164
+      ],
+      "sourceBounds": [
+        20,
+        805,
+        315,
+        219
+      ],
+      "sha256": "64868c139dbcaf05455022e35656612a0b327df2c1529b5ef02d41a90e4b7826",
+      "tileable": false
+    },
+    "cargo_pallet": {
+      "id": "cargo_pallet",
+      "file": "runtime/sprites/cargo_pallet.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        256,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        54,
+        236,
+        190
+      ],
+      "sourceBounds": [
+        381,
+        785,
+        319,
+        257
+      ],
+      "sha256": "8c91a877a26e7a85cb97d1b301035c5e10fe7c6e9a8806d4681500ad85127f09",
+      "tileable": false
+    },
+    "guild_notice_board": {
+      "id": "guild_notice_board",
+      "file": "runtime/sprites/guild_notice_board.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        512,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        10,
+        20,
+        236,
+        224
+      ],
+      "sourceBounds": [
+        745,
+        744,
+        318,
+        302
+      ],
+      "sha256": "53d2cc63e3e4fae33152fbad2dae701ac4496d7817f6d1cbcfa49a90f0e4474a",
+      "tileable": false
+    },
+    "double_street_lantern": {
+      "id": "double_street_lantern",
+      "file": "runtime/sprites/double_street_lantern.png",
+      "atlas": "roads-and-props",
+      "rect": [
+        768,
+        512,
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        244
+      ],
+      "visibleBounds": [
+        39,
+        14,
+        179,
+        230
+      ],
+      "sourceBounds": [
+        1145,
+        733,
+        248,
+        319
+      ],
+      "sha256": "67678c84a99b83f66e54e03ca33df93aa8eb23ea38647e76b6804f144ff3f13c",
+      "tileable": false
+    }
+  },
+  "locations": {
+    "overview": {
+      "file": "runtime/locations/hearthwick-dominion-overview.webp",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "2373f2ad24957f2275431ba190c0849b26f16201bbe0e8778cf1b94f6acb3d37",
+      "kind": "illustrative overview—not a registry/parcel map"
+    }
+  },
+  "districts": [
+    {
+      "id": "old-hearthwick",
+      "dependency": "PR-ART-001",
+      "file": "runtime/locations/old-hearthwick.webp",
+      "dimensions": [
+        1280,
+        827
+      ],
+      "nativeSize": [
+        1560,
+        1008
+      ],
+      "plots": [
+        {
+          "proposedIndex": 0,
+          "groundAnchorPx": [
+            345,
+            322
+          ],
+          "groundAnchorUV": [
+            0.221154,
+            0.319444
+          ],
+          "buildPadPx": [
+            165,
+            165,
+            364,
+            181
+          ],
+          "buildPadUV": [
+            0.105769,
+            0.16369,
+            0.233333,
+            0.179563
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 1,
+          "groundAnchorPx": [
+            779,
+            322
+          ],
+          "groundAnchorUV": [
+            0.499359,
+            0.319444
+          ],
+          "buildPadPx": [
+            591,
+            166,
+            369,
+            179
+          ],
+          "buildPadUV": [
+            0.378846,
+            0.164683,
+            0.236538,
+            0.177579
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 2,
+          "groundAnchorPx": [
+            1223,
+            322
+          ],
+          "groundAnchorUV": [
+            0.783974,
+            0.319444
+          ],
+          "buildPadPx": [
+            1028,
+            165,
+            402,
+            181
+          ],
+          "buildPadUV": [
+            0.658974,
+            0.16369,
+            0.257692,
+            0.179563
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 3,
+          "groundAnchorPx": [
+            337,
+            552
+          ],
+          "groundAnchorUV": [
+            0.216026,
+            0.547619
+          ],
+          "buildPadPx": [
+            145,
+            390,
+            382,
+            182
+          ],
+          "buildPadUV": [
+            0.092949,
+            0.386905,
+            0.244872,
+            0.180556
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 4,
+          "groundAnchorPx": [
+            782,
+            552
+          ],
+          "groundAnchorUV": [
+            0.501282,
+            0.547619
+          ],
+          "buildPadPx": [
+            584,
+            390,
+            389,
+            182
+          ],
+          "buildPadUV": [
+            0.374359,
+            0.386905,
+            0.249359,
+            0.180556
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 5,
+          "groundAnchorPx": [
+            1221,
+            552
+          ],
+          "groundAnchorUV": [
+            0.782692,
+            0.547619
+          ],
+          "buildPadPx": [
+            1030,
+            390,
+            394,
+            182
+          ],
+          "buildPadUV": [
+            0.660256,
+            0.386905,
+            0.252564,
+            0.180556
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 6,
+          "groundAnchorPx": [
+            322,
+            793
+          ],
+          "groundAnchorUV": [
+            0.20641,
+            0.786706
+          ],
+          "buildPadPx": [
+            127,
+            619,
+            397,
+            198
+          ],
+          "buildPadUV": [
+            0.08141,
+            0.614087,
+            0.254487,
+            0.196429
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 7,
+          "groundAnchorPx": [
+            781,
+            793
+          ],
+          "groundAnchorUV": [
+            0.500641,
+            0.786706
+          ],
+          "buildPadPx": [
+            587,
+            620,
+            393,
+            193
+          ],
+          "buildPadUV": [
+            0.376282,
+            0.615079,
+            0.251923,
+            0.191468
+          ],
+          "displayCellNativePx": 213
+        },
+        {
+          "proposedIndex": 8,
+          "groundAnchorPx": [
+            1231,
+            793
+          ],
+          "groundAnchorUV": [
+            0.789103,
+            0.786706
+          ],
+          "buildPadPx": [
+            1035,
+            619,
+            397,
+            196
+          ],
+          "buildPadUV": [
+            0.663462,
+            0.614087,
+            0.254487,
+            0.194444
+          ],
+          "displayCellNativePx": 213
+        }
+      ],
+      "policy": "Keep actual save IDs; proposed indices are art-only. Review occupancy is hypothetical."
+    },
+    {
+      "id": "merchant-quarter",
+      "dependency": "PR-ART-001",
+      "file": "runtime/locations/merchant-quarter.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "nativeSize": [
+        1672,
+        941
+      ],
+      "plots": [
+        {
+          "proposedIndex": 9,
+          "groundAnchorPx": [
+            321,
+            590
+          ],
+          "groundAnchorUV": [
+            0.191986,
+            0.626993
+          ],
+          "buildPadPx": [
+            113,
+            395,
+            426,
+            215
+          ],
+          "buildPadUV": [
+            0.067584,
+            0.419766,
+            0.254785,
+            0.22848
+          ],
+          "displayCellNativePx": 288
+        },
+        {
+          "proposedIndex": 10,
+          "groundAnchorPx": [
+            832,
+            590
+          ],
+          "groundAnchorUV": [
+            0.497608,
+            0.626993
+          ],
+          "buildPadPx": [
+            622,
+            395,
+            431,
+            215
+          ],
+          "buildPadUV": [
+            0.37201,
+            0.419766,
+            0.257775,
+            0.22848
+          ],
+          "displayCellNativePx": 288
+        },
+        {
+          "proposedIndex": 11,
+          "groundAnchorPx": [
+            1350,
+            590
+          ],
+          "groundAnchorUV": [
+            0.807416,
+            0.626993
+          ],
+          "buildPadPx": [
+            1126,
+            395,
+            442,
+            215
+          ],
+          "buildPadUV": [
+            0.673445,
+            0.419766,
+            0.264354,
+            0.22848
+          ],
+          "displayCellNativePx": 288
+        }
+      ],
+      "policy": "Keep actual save IDs; proposed indices are art-only. Review occupancy is hypothetical."
+    },
+    {
+      "id": "craftsmens-ward",
+      "dependency": "PR-ART-001",
+      "file": "runtime/locations/craftsmens-ward.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "nativeSize": [
+        1672,
+        941
+      ],
+      "plots": [
+        {
+          "proposedIndex": 12,
+          "groundAnchorPx": [
+            335,
+            550
+          ],
+          "groundAnchorUV": [
+            0.200359,
+            0.584485
+          ],
+          "buildPadPx": [
+            153,
+            335,
+            371,
+            236
+          ],
+          "buildPadUV": [
+            0.091507,
+            0.356004,
+            0.22189,
+            0.250797
+          ],
+          "displayCellNativePx": 282
+        },
+        {
+          "proposedIndex": 13,
+          "groundAnchorPx": [
+            836,
+            550
+          ],
+          "groundAnchorUV": [
+            0.5,
+            0.584485
+          ],
+          "buildPadPx": [
+            635,
+            327,
+            391,
+            246
+          ],
+          "buildPadUV": [
+            0.379785,
+            0.347503,
+            0.233852,
+            0.261424
+          ],
+          "displayCellNativePx": 282
+        },
+        {
+          "proposedIndex": 14,
+          "groundAnchorPx": [
+            1325,
+            550
+          ],
+          "groundAnchorUV": [
+            0.792464,
+            0.584485
+          ],
+          "buildPadPx": [
+            1121,
+            329,
+            404,
+            243
+          ],
+          "buildPadUV": [
+            0.670455,
+            0.349628,
+            0.241627,
+            0.258236
+          ],
+          "displayCellNativePx": 282
+        }
+      ],
+      "policy": "Keep actual save IDs; proposed indices are art-only. Review occupancy is hypothetical."
+    },
+    {
+      "id": "arcane-district",
+      "dependency": "PR-ART-001",
+      "file": "runtime/locations/arcane-district.webp",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "nativeSize": [
+        1672,
+        941
+      ],
+      "plots": [
+        {
+          "proposedIndex": 15,
+          "groundAnchorPx": [
+            330,
+            630
+          ],
+          "groundAnchorUV": [
+            0.197368,
+            0.669501
+          ],
+          "buildPadPx": [
+            130,
+            416,
+            405,
+            224
+          ],
+          "buildPadUV": [
+            0.077751,
+            0.442083,
+            0.242225,
+            0.238045
+          ],
+          "displayCellNativePx": 288
+        },
+        {
+          "proposedIndex": 16,
+          "groundAnchorPx": [
+            835,
+            630
+          ],
+          "groundAnchorUV": [
+            0.499402,
+            0.669501
+          ],
+          "buildPadPx": [
+            628,
+            416,
+            413,
+            224
+          ],
+          "buildPadUV": [
+            0.375598,
+            0.442083,
+            0.24701,
+            0.238045
+          ],
+          "displayCellNativePx": 288
+        },
+        {
+          "proposedIndex": 17,
+          "groundAnchorPx": [
+            1344,
+            630
+          ],
+          "groundAnchorUV": [
+            0.803828,
+            0.669501
+          ],
+          "buildPadPx": [
+            1135,
+            416,
+            402,
+            224
+          ],
+          "buildPadUV": [
+            0.678828,
+            0.442083,
+            0.240431,
+            0.238045
+          ],
+          "displayCellNativePx": 288
+        }
+      ],
+      "policy": "Keep actual save IDs; proposed indices are art-only. Review occupancy is hypothetical."
+    }
+  ],
+  "warnings": [],
+  "notes": [
+    "All level bands are illustrative art states; use the actual game building registry and real levels.",
+    "Civic building names/asset IDs are proposed, not registered game IDs. Grand Warehouse is an advanced warehouse art candidate; do not create a duplicate warehouse business.",
+    "Road tiles are decorative perspective modules; not a tested seamless tileset.",
+    "City overview is an atmospheric district navigation illustration, not the actual save, parcel registry or map geometry.",
+    "Atlases are lossless WebP for download efficiency; each isolated sprite remains RGBA PNG."
+  ],
+  "previewScenarios": {
+    "old-hearthwick": {
+      "starter": [
+        "lumber_yard",
+        "market_stall",
+        "cafe",
+        "apothecary",
+        "smithy",
+        "inn",
+        "hatchery",
+        "herb_garden",
+        "quarry"
+      ],
+      "developed": [
+        "lumber_yard",
+        "market_stall",
+        "cafe",
+        "apothecary",
+        "smithy",
+        "inn",
+        "hatchery",
+        "herb_garden",
+        "quarry"
+      ],
+      "masterwork": [
+        "lumber_yard",
+        "market_stall",
+        "cafe",
+        "apothecary",
+        "smithy",
+        "inn",
+        "hatchery",
+        "herb_garden",
+        "quarry"
+      ]
+    },
+    "merchant-quarter": {
+      "review": [
+        "pr_town_hall",
+        "aod_grand_warehouse",
+        "aod_merchant_exchange"
+      ]
+    },
+    "craftsmens-ward": {
+      "review": [
+        "aod_adventurers_guild",
+        "aod_artisans_cooperative",
+        "aod_foremen_hall"
+      ]
+    },
+    "arcane-district": {
+      "review": [
+        "aod_rune_research_institute",
+        "aod_alchemists_conservatory",
+        "aod_guild_dispatch"
+      ]
+    }
+  }
+}
