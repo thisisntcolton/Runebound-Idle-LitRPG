@@ -16,6 +16,7 @@ import { fmt, fmtInt } from '../core/format.js';
 import { ART_ROOT, itemIcon } from './realm-art.js';
 import { inboundBlock } from './cargo.js';
 import { inbound } from '../systems/cargo.js';
+import { buildingCell, cellStyle } from './dominion-parts.js';
 
 export const needLabel = need => INPUT_CATEGORIES[need]?.label || getItem(need)?.name || need;
 
@@ -55,10 +56,15 @@ const LEGACY = ['lumber_yard', 'market_stall', 'cafe', 'apothecary', 'smithy', '
 const DISTRICT_ART = {
   old_hearthwick: { image: 'old-hearthwick', width: 16.6, ratio: '1280/827',
     pads: [[22.1, 31.9], [49.9, 31.9], [78.4, 31.9], [21.6, 54.8], [50.1, 54.8], [78.3, 54.8], [20.6, 78.7], [50.1, 78.7], [78.9, 78.7]] },
+  craftsmens_ward: { image: 'craftsmens-ward', width: 16.9, ratio: '16/9', pads: [[20.04, 58.45], [50, 58.45], [79.25, 58.45]] },
+  arcane_district: { image: 'arcane-district', width: 17.2, ratio: '16/9', pads: [[19.74, 66.95], [49.94, 66.95], [80.38, 66.95]] },
   merchant_quarter: { image: 'merchant-quarter', width: 17.2, ratio: '16/9', pads: [[19.2, 62.7], [49.76, 62.7], [80.74, 62.7]] },
 };
 /** File for a civic building, as it stands today. */
 export const civicArt = id => `${ART_ROOT}buildings/${id === 'pr_warehouse' && projectDone('great_warehouse') ? 'pr_warehouse_advanced' : id}.png`;
+
+/** The same, as a picture for a card. The newer ones are cells of a shared sheet. */
+export const civicPicture = id => buildingCell(id, 'large') || `<img class="rb-civic-art" src="${civicArt(id)}" alt="">`;
 
 /** Whatever is really on a parcel: a building at its real size, a site waiting for one, or a sign. */
 function standing(index, [x, y], width) {
@@ -68,7 +74,7 @@ function standing(index, [x, y], width) {
   if (!building) return plot?.owned ? spot(width * .5, 'prop', prop(11)) : index < plotsAvailable() ? spot(width * .42, 'prop', prop(4)) : '';
   const cell = LEGACY.indexOf(building), known = getBuilding(building);
   if (!known) return '';
-  const image = cell < 0 ? `background-image:url(${civicArt(building)})`
+  const image = known.art ? cellStyle(known.art) : cell < 0 ? `background-image:url(${civicArt(building)})`
     : `background-image:url(${ART_ROOT}buildings/buildings-legacy.png);background-size:300% 300%;background-position:${(cell % 3) * 50}% ${Math.floor(cell / 3) * 50}%`;
   const grown = known.civic ? 1 : .8 + .2 * (Math.min(plot.level, MAX_BUILDING_LEVEL) - 1) / Math.max(1, MAX_BUILDING_LEVEL - 1);
   return spot(width * grown, !known.civic && troubled(index) ? 'still' : '', image);
@@ -123,6 +129,7 @@ export function hallPanel() {
   const net = rows.filter(r => plotStatus(r.i) === 'working').reduce((n, r) => n + plotReport(r.i).profitPerMin, 0);
   const views = projectViews().sort((a, b) => a.done - b.done);
   return `
+    <nav class="dom-tabs" aria-label="Town Hall"><button class="btn btn-sm btn-primary" data-act="nav" data-view="greatworks">The Great Works</button><button class="btn btn-sm" data-act="nav" data-view="orders">Commercial orders</button><button class="btn btn-sm" data-act="nav" data-view="finance">The town's books</button></nav>
     <div class="section-title">🏛️ Every business at a glance</div>
     <div class="panel-desc">${rows.length ? `${rows.length - stopped} of ${rows.length} working · 🪙 ${fmt(Math.round(net * 60))} an hour after wages, at the current stock.` : 'No businesses yet.'}</div>
     <div class="rb-hall-list">${rows.map(({ plot, i, def }) => `

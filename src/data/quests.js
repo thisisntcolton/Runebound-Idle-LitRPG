@@ -14,7 +14,7 @@
 // Main quests form a chain via `requires`.
 // ============================================================
 
-import { REALM_QUESTS } from './emberforge.js';
+import { REALM_QUESTS as DOOR_QUESTS } from './emberforge.js';
 
 export const MAIN_QUESTS = [
   {
@@ -428,6 +428,8 @@ export const BOUNTIES = [
   { zone: 'dragonspire', count: 25, gold: 22000 },
 ];
 
+import { DOMINION_QUESTS } from './dominion.js';
+const REALM_QUESTS = [...DOOR_QUESTS, ...DOMINION_QUESTS];
 export { REALM_QUESTS };
 export const ALL_QUESTS = [...MAIN_QUESTS, ...SIDE_QUESTS, ...DEEDS, ...REALM_QUESTS];
 export function getQuest(id) { return ALL_QUESTS.find(q => q.id === id); }

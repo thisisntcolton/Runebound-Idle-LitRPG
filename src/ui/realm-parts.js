@@ -43,18 +43,20 @@ export const speech = key => realmUI.said?.key === key ? `<blockquote class="rb-
 
 // ---------------- Quests ----------------
 
+const VIEW_NAME = { town: 'Go to town', workforce: 'Go to the Workforce', orders: 'See the orders', works: 'Go to the workshops', greatworks: 'See the Great Works', guild: 'Go to the Guild', finance: 'Open the books' };
 const PLACE_NAME = { atlas: 'Go to the door', foundry: 'Go to the Foundry', survey: 'Go to the Survey', halls: 'Go to the Halls', depths: 'Go to the Depths', sanctum: 'Go to the Sanctum', outpost: 'Go to the outpost', cargo: 'Go to the loading dock' };
 
 export function realmQuestCard(q, { link = true } = {}) {
   const { cur, max } = questProgress(q), h = handover(q.id), r = q.reward || {};
   return `<article class="card rb-quest-card rb-realm-quest ${q.main ? 'main-quest' : ''}">
-    <div class="card-title">${art('gear', 'quest-scroll')} ${q.name} ${q.main ? '<span class="pill">THE DOOR</span>' : ''}</div>
+    <div class="card-title">${art('gear', 'quest-scroll')} ${q.name} ${q.main ? `<span class="pill">${q.badge || 'THE DOOR'}</span>` : ''}</div>
     <div class="card-sub">${q.giver} — ${q.brief}</div>
     <ul class="rb-steps">${q.goal.steps.map(s => { const p = stepProgress(s); return `<li class="${p.done ? 'done' : ''}"><span aria-hidden="true">${p.done ? '✓' : '○'}</span> ${s.text}${s.count > 1 ? ` <b>${fmt(p.cur)} / ${fmt(p.max)}</b>` : p.done ? '<span class="rb-sr"> (done)</span>' : ''}</li>`; }).join('')}</ul>
     ${h ? `<div class="rb-handover">${h.lines.map(l => `<span class="rb-good ${l.have >= l.need ? '' : 'short'}">${l.id ? itemIcon(getItem(l.id)) : '🍽️'} ${fmt(l.need)} ${l.name} <small>(you have ${fmt(l.have)})</small></span>`).join(' ')}
       <button class="btn btn-sm btn-primary" data-act="realm-give" data-quest="${q.id}" ${h.ready ? '' : 'disabled'}>Hand it over</button></div>` : ''}
     <div class="card-yield"><span>${cur} / ${max}</span><span>🪙 ${fmt(r.gold || 0)}${r.items ? ' · ' + goodsLine(r.items) : ''}</span></div>
     <div class="card-sub"><b>Opens:</b> ${q.unlocks}</div>
+    ${link && q.view ? `<nav class="rb-quest-links" aria-label="Quest activities"><button class="btn btn-sm" data-act="nav" data-view="${q.view}">${VIEW_NAME[q.view]}</button></nav>` : ''}
     ${link && q.place ? `<nav class="rb-quest-links" aria-label="Quest activities"><button class="btn btn-sm" data-act="realm-place" data-place="${q.place}">${PLACE_NAME[q.place]}</button></nav>` : ''}
   </article>`;
 }

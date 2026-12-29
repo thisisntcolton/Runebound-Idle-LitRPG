@@ -45,6 +45,8 @@ export const KEPT = [
   { key: 'salvage', icon: '🕳️', label: 'Your dig record' },
   { key: 'portalRealms', icon: '⛩️', label: 'The realms you have reached', era: 2,
     detail: 'Every place found, creature beaten, contract paid and trophy won, and the outpost itself. The outpost drops one level, its crew leave and its shed empties, the same as Hearthwick. Goods still on the road are called back, fee and all, and then reset with everything else you carry and store.' },
+  { key: 'dominion', icon: '🏛️', label: 'The Guild and the Great Works', era: 2,
+    detail: 'Every finished stage of a Great Work and everything given to the next one, the new districts, the Guild\'s charter, its reports and its discoveries. Specialists leave, and workshop batches, orders and parties still out are lost. Adventurers go home but keep their rank, and sign again for half the price.' },
   { key: 'casino', icon: '🎲', label: 'Everything the Gilded Snake has taken',
     detail: 'The house keeps its books across cycles. It would, wouldn\'t it.' },
   { key: 'quests', icon: '📜', label: 'Quests and Deeds you have completed',

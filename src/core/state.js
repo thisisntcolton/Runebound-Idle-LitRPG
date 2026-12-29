@@ -249,6 +249,16 @@ export function defaultState() {
     // Which Era the world is in. 1 = the sandbox (the tutorial, though
     // nobody has told you that). 2 = the Scrap Wastes, after the break.
     // Persists through Ascension: you cannot fall back into the box.
+    dominion: {           // the Age of Dominion (systems/workforce, works, guild)
+      v: 1,
+      since: 0,           // when any of it was first used; raises the client protocol
+      specialists: {},    // skillId -> { rank, action, carry, paused, limit, spent, made, paid, worked }
+      batches: {},        // buildingId -> the batch it is working on
+      orders: { list: [], nextAt: 0, seq: 0 },
+      guild: { level: 1, people: {}, board: [], boardAt: 0, missions: {}, reports: [], found: {}, kinds: {}, seq: 0 },
+      books: { wages: 0, parties: 0, works: 0, orders: 0 },   // gold through each, this cycle
+    },
+
     era: 1,
     eraEnteredAt: 0,
     eraSeen: {},         // one-off Era intro flags

@@ -426,7 +426,7 @@ export function initQuests() {
   on('realm-tally', checkAll);
   on('era-changed', offerRealmQuests);
   // What you did before being asked counts, so the next one may be finished already.
-  on('quest-complete', ({ questId }) => { if (getQuest(questId)?.place) { offerRealmQuests(); checkAll(); } });
+  on('quest-complete', ({ questId }) => { const q = getQuest(questId); if (q?.place || q?.view) { offerRealmQuests(); checkAll(); } });
   offerRealmQuests();
 
   // Systems that finish a `flag` goal announce it; quests listens. Keeps

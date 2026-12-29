@@ -43,6 +43,8 @@
     "sim:era2": "node test/era2-economy.sim.mjs",
     "test:reset": "node --test test/runebound-reset.test.mjs test/runebound-m0-rewards.test.mjs test/runebound-town-expansion.test.mjs",
     "test:districts": "node --test test/runebound-m1-districts.test.mjs",
+    "test:dominion": "node --test test/runebound-dominion.test.mjs",
+    "test:dominion:browser": "node test/runebound-dominion.cdp.mjs",
     "test:realms": "node --test test/runebound-portal-realms.test.mjs",
     "test:realms:browser": "node test/runebound-emberforge.cdp.mjs",
     "sim:emberforge": "node test/emberforge.sim.mjs",

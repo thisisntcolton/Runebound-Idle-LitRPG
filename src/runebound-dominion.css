@@ -1,0 +1,118 @@
+/* The Age of Dominion: the living hero, the workforce, the books, the guild and the great works. */
+
+/* ---- The living figure ---- */
+.rb-living {display:block;width:100%;height:auto;overflow:visible}
+.rb-stage .rb-hero .rb-body {left:0;bottom:0;width:0;min-height:0}
+.rb-stage .rb-hero .rb-living {position:absolute;width:250px;left:-125px;top:-192px}
+@media(max-width:600px){.rb-stage .rb-hero .rb-living {width:200px;left:-100px;top:-154px}}
+
+/* ---- Hero sheet ---- */
+.rb-theme .rb-hero-sheet {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:22px}
+.rb-theme .rb-hero-sheet.inspecting {grid-template-columns:minmax(0,1.25fr) minmax(320px,.95fr);align-items:start}
+.rb-theme .rb-hero-main {border:5px ridge #a98546;padding:14px;background:#3a2a1b url('/assets/runebound/runtime/textures/walnut-texture.png');box-shadow:inset 0 0 60px #0009}
+.rb-theme .rb-hero-name {text-align:center;margin-bottom:10px}
+.rb-theme .rb-hero-name h1 {margin:0;font:700 26px Georgia,serif;color:#f6dfaa}
+.rb-theme .rb-hero-name span {color:#dcc79c;font-size:14px}
+.rb-theme .rb-hero-ring {display:grid;grid-template-columns:minmax(92px,132px) minmax(0,1fr) minmax(92px,132px);gap:12px;align-items:stretch;justify-content:center}
+.rb-theme .rb-slots {display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.rb-theme .rb-slot {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;min-height:92px;padding:7px 5px;background:#332d24 url('/assets/runebound/runtime/controls/slot-stone.png') center/100% 100%;border:3px ridge #a88c56;color:#f5ead4;font:inherit;cursor:pointer;min-width:0}
+.rb-theme .rb-slot .slot-label {font-size:11px;letter-spacing:.06em;color:#f0d39c}
+.rb-theme .rb-slot .inv-icon {font-size:28px;line-height:1;height:40px;display:grid;place-items:center}
+.rb-theme .rb-slot .inv-icon .rb-art {width:40px;height:40px}
+.rb-theme .rb-slot.empty .inv-icon {opacity:.32;filter:grayscale(1)}
+.rb-theme .rb-slot .inv-name {color:#f5dfb0;text-shadow:0 1px 2px #000,0 0 3px #000;font-size:12px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.rb-theme .rb-slot:hover {filter:brightness(1.12)}
+.rb-theme .rb-slot.chosen,.rb-theme .rb-slot:focus-visible {outline:3px solid #f1d68f;outline-offset:1px}
+.rb-theme .rb-rank {color:#e8b9ff}
+.rb-theme .rb-armory {position:relative;min-height:100%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border:3px ridge #8a6a38;
+  background:radial-gradient(60% 44% at 50% 40%,#e9a94a4d,transparent 72%),repeating-linear-gradient(90deg,#0000 0 62px,#0004 62px 65px),linear-gradient(#4a3a2a 0 74%,#2a1e13 74% 75%,#5b452d 75%,#33251a)}
+.rb-theme .rb-armory::before,.rb-theme .rb-armory::after {content:'';position:absolute;top:13%;width:16px;height:26px;border-radius:50% 50% 45% 45%;background:radial-gradient(#fff3c0,#f0a63c 45%,#b4551d 70%,transparent 72%);box-shadow:0 0 40px 18px #f3a83f55}
+.rb-theme .rb-armory::before {left:7%}.rb-theme .rb-armory::after {right:7%}
+.rb-theme .rb-armory>.rb-living {width:min(100%,400px);flex:none}
+.rb-theme .rb-hero-middle {display:flex;flex-direction:column;min-width:0}
+.rb-theme .rb-hero-middle .rb-armory {flex:1;min-height:340px}
+.rb-theme .rb-armory-buttons {display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.rb-theme .rb-armory-buttons .btn {min-height:40px}
+.rb-theme .rb-trying {position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:4px 12px;background:#1f1b16e6;border:1px solid #c9a24a;color:#f6dfaa;font-size:13px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.rb-theme .rb-by-icon {position:absolute;right:6px;bottom:6px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.rb-theme .rb-by-icon span {display:flex;align-items:center;gap:5px;padding:2px 7px;background:#1f1b16d9;color:#f5dfb0;font-size:18px}
+.rb-theme .rb-by-icon small {font-size:11px}.rb-theme .rb-by-icon .rb-art {width:26px;height:26px}
+.rb-theme .rb-hero-sums {display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;margin:12px 0 0}
+.rb-theme .rb-hero-sums div {text-align:center}.rb-theme .rb-hero-sums dt {font-size:12px;color:#d3bd90}.rb-theme .rb-hero-sums dd {margin:0;color:#fff1ce;font-weight:700}
+.rb-theme .rb-hero-hint {text-align:center;margin:0}
+.rb-theme .rb-inspector {border:5px ridge #a98546;background:#3a2b1c;padding:14px;color:#f5ead4}
+.rb-theme .rb-inspector header {display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rb-theme .rb-inspector h2 {margin:0;font:700 21px Georgia,serif;color:#f6dfaa}
+.rb-theme .rb-inspector h3 {margin:16px 0 8px;font:700 16px Georgia,serif;color:#e9cf95}
+.rb-theme .rb-inspector .btn {min-height:44px}
+.rb-theme .rb-worn {display:flex;gap:12px;align-items:center;padding:10px;background:#231a11;border:2px solid #8a6a38}
+.rb-theme .rb-worn small {display:block;color:#d3bd90}
+.rb-theme .rb-worn-icon {font-size:44px;line-height:1}.rb-theme .rb-worn-icon .rb-art {width:64px;height:64px}
+.rb-theme .rb-stat-chips {display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px;font-size:13px}
+.rb-theme .rb-enchant {display:flex;gap:10px;align-items:center;justify-content:space-between;margin:10px 0}
+.rb-theme .rb-enchant .rb-art {width:18px;height:18px;vertical-align:middle}
+.rb-theme .rb-options {display:grid;gap:7px;max-height:62vh;overflow:auto;padding:3px}
+.rb-theme .rb-option {display:flex;gap:10px;align-items:center;width:100%;min-height:52px;padding:6px 10px;text-align:left;background:#2a2015;border:2px solid #7d6034;color:inherit;font:inherit;cursor:pointer}
+.rb-theme .rb-option small {display:block;color:#d3bd90}.rb-theme .rb-option .inv-icon {font-size:26px;flex:none;width:38px;text-align:center}.rb-theme .rb-option .rb-art {width:38px;height:38px}
+.rb-theme .rb-option.chosen,.rb-theme .rb-option:focus-visible {outline:3px solid #f1d68f;outline-offset:-1px}
+.rb-theme .rb-verdict {padding:10px;background:#1f170f;border:2px solid #c9a24a}
+.rb-theme .rb-verdict-buttons {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rb-theme .rb-verdict-buttons .btn-primary {flex:1}
+.rb-theme .rb-compare {width:100%;border-collapse:collapse;font-size:13px}
+.rb-theme .rb-compare th,.rb-theme .rb-compare td {padding:4px 6px;text-align:right;border-bottom:1px solid #5a452a}.rb-theme .rb-compare th:first-child {text-align:left;font-weight:400}
+.rb-theme .rb-better {color:#9be07f;font-weight:700}.rb-theme .rb-worse {color:#ff9d8a;font-weight:700}.rb-theme .rb-same {color:#b9a884}
+@media(max-width:1000px){.rb-theme .rb-hero-sheet.inspecting {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.rb-theme .rb-hero-main {padding:8px}.rb-theme .rb-hero-ring {grid-template-columns:78px minmax(0,1fr) 78px;gap:6px}.rb-theme .rb-slot {min-height:78px;padding:4px 2px}.rb-theme .rb-slot .inv-name {font-size:10.5px}
+  .rb-theme .rb-hero-middle .rb-armory {min-height:270px}.rb-theme .rb-armory>.rb-living {width:140%}.rb-theme .rb-armory-buttons .btn {flex:1 1 100%}.rb-theme .rb-by-icon small {display:none}}
+
+/* ---- Dominion pages ---- */
+.dom-cell {display:block;width:96px;aspect-ratio:1;background-repeat:no-repeat;flex:none}
+.dom-cell.large {width:170px;max-width:100%}
+.rb-theme .dom-header {display:flex;align-items:center;gap:14px}.rb-theme .dom-header>.rb-art {width:58px;height:58px;object-fit:contain}
+.dom-tiles {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 14px}
+.rb-theme .dom-tile {padding:9px 12px;background:#241a10;border:2px ridge #8a6a38;color:#fff1ce}.dom-tile dt {font-size:12px;color:#d9c496}.dom-tile dd {margin:2px 0 0;font-weight:700;font-size:18px}
+.rb-theme .dom-tile.good dd {color:#a9e58e}.rb-theme .dom-tile.bad dd {color:#ffa694}
+.dom-tabs {display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.rb-theme .dom-tabs .btn,.rb-theme .dom-choice .btn {min-height:42px}
+.dom-workers,.dom-people {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.dom-worker,.dom-person {display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}
+.dom-portrait {background:radial-gradient(circle at 50% 38%,#e9a94a40,transparent 70%),linear-gradient(#4a3a2a 0 80%,#2f2114 80%);border:3px ridge #8a6a38;overflow:hidden}
+.dom-worker.unsigned .dom-portrait {filter:grayscale(.7) brightness(.8)}
+.dom-worker .card-title .rb-art,.dom-hireling .rb-art {width:26px;height:26px}
+.dom-status {font-weight:700;font-size:13px;margin:5px 0;padding-left:15px;position:relative}.dom-status::before {content:'';position:absolute;left:0;top:.35em;width:9px;height:9px;border-radius:50%;background:#b04a35}
+.dom-status.working::before {background:#4f9a3c}.dom-status.paused::before {background:#a08a5c}
+.dom-field {display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;margin:7px 0}.rb-theme .dom-field select {flex:1;min-width:0;max-width:100%;min-height:40px;padding:4px 8px;background:#f2e2bb;color:#33220f;border:2px solid #8a6a38;font:inherit}
+.dom-lines {margin:8px 0;font-size:13px}.dom-lines>div {display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:4px 0;border-bottom:1px solid #8a6a3855}.dom-lines dt {opacity:.8}.dom-lines dd {margin:0;font-weight:600}.dom-lines small {font-weight:400}
+.dom-lines .good,.dom-table .good {color:#2f6d22}.dom-lines .bad,.dom-table .bad,.dom-report .bad {color:#a02c1a}
+.dom-price {display:flex;flex-wrap:wrap;gap:5px 8px;margin:8px 0;font-size:13px}.dom-price .rb-art,.dom-lines .rb-art,.dom-recipe .card-yield .rb-art,.dom-order .card-yield .rb-art {width:22px;height:22px;vertical-align:middle}
+.dom-ledgers,.dom-shops,.dom-recipes,.dom-orders,.dom-reports {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.dom-table {width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.dom-table th {text-align:left;font-weight:400}.dom-table td {text-align:right;white-space:nowrap;font-weight:600}.dom-table th,.dom-table td {padding:5px 2px;border-bottom:1px solid #8a6a3855}.dom-table .sum th,.dom-table .sum td {font-weight:700;border-top:2px solid #8a6a38}
+.dom-shopfront,.dom-needs {display:flex;gap:16px;align-items:center;margin-bottom:12px}.dom-shopfront>div,.dom-needs>div {flex:1;min-width:0}.dom-needs .rb-civic-art {width:170px}
+.dom-order.done {opacity:.65}.dom-order-line {display:flex;gap:9px;align-items:center;margin-top:8px}.dom-order-line .rb-art {width:32px;height:32px}.dom-order-line small {display:block}
+.dom-recipe .rb-line-icon .rb-art {width:34px;height:34px}
+/* The Great Works, as they stand */
+.rb-theme .dom-skyline {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;padding:14px 10px 8px;margin:0 0 14px;border:4px ridge #a98546;background:linear-gradient(#6f8fa8,#c9b98f 58%,#6d7a44 59%,#46532c)}
+.rb-theme .dom-skyline button {display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:150px;padding:4px;border:0;background:none;color:#fff6dc;font:inherit;text-shadow:0 1px 3px #000,0 0 2px #000;cursor:pointer}
+.rb-theme .dom-skyline button:hover,.rb-theme .dom-skyline button:focus-visible {outline:3px solid #f1d68f}.dom-skyline b {font-size:13px;line-height:1.15;text-align:center}.dom-skyline small {font-size:12px}
+.dom-cell.ghost {opacity:.45;filter:grayscale(1)}.dom-building {position:relative;display:block}.dom-building .scaffold {position:absolute;right:-14%;bottom:-4%;width:50%}
+.dom-cell.grown-1 {transform:scale(.72);transform-origin:50% 100%}.dom-cell.grown-2 {transform:scale(.88);transform-origin:50% 100%}
+.dom-wall {display:flex;justify-content:center;width:150px;max-width:100%}.dom-wall .dom-cell {width:42%;margin:0 -5%}.dom-wall.n1 .dom-cell {transform:scaleY(.6);transform-origin:50% 90%}.dom-wall.large {width:230px}
+.dom-work {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}.dom-work-story>.large {margin:0 auto}
+.dom-stages {padding-left:22px}.dom-stages li {margin:9px 0;opacity:.75}.dom-stages li.now,.dom-stages li.done {opacity:1}.dom-stages li.done::marker {content:'✓  '}.dom-stages span {display:block;font-size:13px}
+/* The Guild */
+.dom-missions {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.rb-theme .dom-mission {display:flex;flex-direction:column;gap:3px;padding:0 0 9px;text-align:left;border:3px ridge #a98546;background:#2c2015;color:#f8ebcb;font:inherit;cursor:pointer}.dom-mission b,.dom-mission small {padding:0 10px}.dom-mission small {color:#dcc79c}
+.dom-mission-scene {display:block;width:100%;aspect-ratio:16/7;background-size:cover;background-position:50% 60%;margin-bottom:5px}.dom-mission:disabled {cursor:default}.dom-mission:disabled .dom-mission-scene {filter:grayscale(.85) brightness(.55)}.rb-theme .dom-mission:not(:disabled):hover,.rb-theme .dom-mission:focus-visible {outline:3px solid #f1d68f}
+.dom-out,.dom-plan-scene {position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;margin-bottom:14px;border:4px ridge #a98546;background-size:cover;background-position:50% 70%;color:#fff3d3;text-shadow:0 1px 3px #000}
+.dom-out.back {border-color:#f1d68f}.dom-out-text {display:grid;gap:6px}.dom-out-text b,.dom-plan-scene>b {font:700 20px Georgia,serif}
+.dom-marching {display:flex;justify-content:center;flex:1;align-items:flex-end}.dom-marching .rb-living {width:min(24%,150px);margin:0 -1%}
+.dom-pick {display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px;margin:7px 0}
+.rb-theme .dom-pick button {display:flex;flex-direction:column;align-items:center;padding:4px;border:2px solid #7d6034;background:#33261a;color:#f8ebcb;font:inherit;font-size:12px;cursor:pointer}.rb-theme .dom-pick button.on {outline:3px solid #f1d68f;background:#5b452a}.dom-pick button.wanted small {color:#a9e58e}.rb-theme .dom-pick button:disabled {opacity:.5;cursor:default}
+.dom-choice-title {font-weight:700;margin-top:10px}.dom-choice {display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:12px 0}.dom-choice legend {font-weight:700;margin-bottom:5px}.dom-choice small {flex-basis:100%}
+.dom-beat {margin:7px 0;padding-left:10px;border-left:3px solid #8a6a38}.dom-beat.good,.dom-beat.triumph {border-color:#4f9a3c}.dom-beat.bad {border-color:#b04a35}
+@media(max-width:600px){.dom-worker,.dom-person {grid-template-columns:84px minmax(0,1fr)}.dom-shopfront,.dom-needs {flex-direction:column;align-items:stretch}.dom-shopfront .large,.dom-needs .large {margin:0 auto}.dom-lines>div {grid-template-columns:88px minmax(0,1fr)}.rb-theme .dom-skyline {grid-template-columns:repeat(3,1fr)}.rb-theme .dom-skyline button {min-height:120px}.dom-skyline .dom-cell {width:78px}.dom-skyline .dom-wall {width:100px}.dom-skyline .dom-building .scaffold {width:50%}}
+.dom-portrait .rb-living,.dom-pick .rb-living {filter:brightness(1.35)}.dom-worker.unsigned .dom-portrait {filter:saturate(.45)}
+.dom-lines .rb-good,.dom-price .rb-good {white-space:normal}.dom-lines dd {overflow-wrap:anywhere}
+.dom-building.large {width:170px}.rb-theme .dom-tabs .btn[aria-pressed=true],.rb-theme .dom-choice .btn[aria-pressed=true] {outline:3px solid #f1d68f;outline-offset:-1px;background:linear-gradient(#a97a35,#7a5420);color:#fff8df}
+.rb-theme .card .dom-choice .btn[aria-pressed=true] {outline-color:#5b3a12}
+.dom-worker .pill,.dom-shop .pill {white-space:nowrap}
+@media(max-width:600px){.rb-theme .hub-tab {font-size:8px}.rb-theme .hub-tab span {max-width:100%;overflow:hidden}.rb-theme .dom-header {flex-direction:row;align-items:center}.rb-theme .dom-header>.rb-art {width:44px;height:44px}}
+@media(max-width:360px){.rb-theme .hub-tab {font-size:7px}}

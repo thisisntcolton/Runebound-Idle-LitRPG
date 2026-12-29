@@ -57,6 +57,16 @@ export function validateSave(raw) {
     }
   }
 
+  const dom = raw.dominion;
+  if (dom !== undefined) {
+    const plain = v => !!v && typeof v === 'object' && !Array.isArray(v), size = v => (v && typeof v === 'object' ? Object.keys(v).length : 0);
+    if (!plain(dom)) return { ok: false, error: 'dominion must be an object' };
+    const g = plain(dom.guild) ? dom.guild : {};
+    if (size(dom.specialists) > 9 || size(dom.batches) > 6 || size(dom.orders?.list) > 12 || size(g.people) > 40 || size(g.missions) > 4 || size(g.reports) > 30 || size(g.found) > 60) {
+      return { ok: false, error: 'too much in dominion' };
+    }
+  }
+
   // --- normalize skills, clamp XP ---
   const skills = {};
   for (const id of KNOWN_SKILLS) {

@@ -5,6 +5,8 @@ import { battleActors, battleStages } from '../src/data/battle-art.js';
 import { ITEMS } from '../src/data/items.js';
 import { EMBERFORGE_PEOPLE, EMBERFORGE_SITES, EMBERFORGE_ACHIEVEMENTS } from '../src/data/emberforge.js';
 import { OUTPOSTS, PORTAL_TIERS, ROAD } from '../src/data/realms.js';
+import { HERO_ARMOR, HERO_SHEETS } from '../src/data/hero-art.js';
+import { DOMINION_CIVIC, GREAT_WORKS, MISSIONS } from '../src/data/dominion.js';
 const category = (name, files) => files.map(file => `${name}/${file}.png`);
 export const usedArt = new Set([
   ...Object.values(itemArt).map(path => `${path}.png`),
@@ -24,6 +26,10 @@ export const usedArt = new Set([
   ...category('skills', [...TRAINABLE_SKILLS, 'beastmaster-path', 'talents', 'ascension']),
   ...category('navigation', ['town-map','hero-sheet','codex','combat','journal','house','square-market','long-table','gate','achievements','inventory','settings']),
   ...category('rewards', ['runebound-emblem','sword-champion','master-craftsman','guild-laurel','rift-conqueror','realm-explorer','rune-sigil']),
+  // The Age of Dominion: the hero in armour, the newer buildings, the newer districts.
+  ...Object.values(HERO_SHEETS).map(s => s[0]), ...category('gear/armor', Object.keys(HERO_ARMOR)),
+  ...category('buildings', [...Object.values(DOMINION_CIVIC), ...GREAT_WORKS].map(b => b.art[0]).filter(Boolean)), ...MISSIONS.map(m => m.scene),
+  'locations/craftsmens-ward.webp', 'locations/arcane-district.webp',
   'controls/slot-stone.png', 'frames/stone-outer-frame.png',
   ...category('textures', ['walnut-texture','parchment-texture','slate-texture']),
 ]);

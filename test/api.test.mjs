@@ -587,6 +587,26 @@ test('reset: works for an account with nothing saved, and a signed-out reset win
 
 // ---------- Towns with districts ----------
 
+test('dominion: once it is in use, an older page can neither fetch nor overwrite it', async () => {
+  const saveApi = await import('../api/save.js');
+  const { sessionCookie } = await import('../api/_lib/session.js');
+  const { db } = await import('../api/_lib/db.js');
+  const me = 'github:3003', cookie = sessionCookie({ id: me }).split(';')[0];
+  const call = async (method, path, body) => {
+    const res = await saveApi[method](req(path, { method, headers: { 'content-type': 'application/json', cookie }, body: body && JSON.stringify(body) }));
+    return { status: res.status, ...(await res.json()) };
+  };
+  await db()`DELETE FROM saves WHERE user_id = ${me}`;
+  const post = (dominion, client, revision) => call('POST', '/api/save', { save: makeSave(dominion ? { dominion } : {}), force: true, revision, client });
+  const before = await post({ v: 1, since: 0 }, 3, null); assert.equal(before.status, 200);
+  const full = { v: 1, since: 1799109901000, specialists: { mining: { rank: 2 } }, guild: { level: 2, people: { a1: { xp: 5 } }, missions: {} } };
+  assert.equal((await post(full, 3, before.revision)).status, 426);
+  const kept = await post(full, 4, before.revision); assert.equal(kept.status, 200);
+  assert.equal((await call('GET', '/api/save?client=3')).status, 426);
+  assert.equal((await post(null, 3, kept.revision)).status, 426, 'not even with a save that never had it');
+  assert.deepEqual((await call('GET', '/api/save?client=4')).save.dominion, full);
+});
+
 test('realms: once somebody has been through the door, an older page can neither fetch nor overwrite', async () => {
   const saveApi = await import('../api/save.js');
   const { sessionCookie } = await import('../api/_lib/session.js');

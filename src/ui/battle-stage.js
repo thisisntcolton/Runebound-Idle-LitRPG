@@ -16,7 +16,7 @@ import { foeStance } from '../systems/heat.js';
 import { WARDEN } from '../data/emberforge.js';
 import { equippedAbility } from '../systems/abilities.js';
 import { activePet, petFighting, mood } from '../systems/pets.js';
-import { heroBust } from './heroart.js';
+import { CLIPS, heroFigure, kitKey, myKit, poseHero, strikeClip, wakeHeroes } from './living-hero.js';
 import { petPortrait } from './petart.js';
 import { ART_ROOT, abilityIcon, escapeHtml, itemIcon, monsterIcon } from './realm-art.js';
 import { BattleModel, sheetFrame, standIn } from './battle-model.js';
@@ -90,12 +90,12 @@ function build() {
   root.className = 'rb-stage';
   root.setAttribute('role', 'img');
   root.innerHTML = `<div class="rb-stage-scene"></div>
-    <div class="rb-fighter rb-hero"><div class="rb-shade"></div><div class="rb-body"></div><div class="rb-weapon"></div></div>
+    <div class="rb-fighter rb-hero"><div class="rb-shade"></div><div class="rb-body"></div></div>
     <div class="rb-companion"></div>
     <div class="rb-fighter rb-foe"><div class="rb-shade"></div><div class="rb-body"></div></div>
     <div class="rb-stage-effects"></div><div class="rb-stage-label"></div>`;
   const find = name => root.querySelector(name);
-  parts = { scene: find('.rb-stage-scene'), hero: find('.rb-hero .rb-body'), weapon: find('.rb-weapon'), pet: find('.rb-companion'),
+  parts = { scene: find('.rb-stage-scene'), hero: find('.rb-hero .rb-body'), pet: find('.rb-companion'),
     foe: find('.rb-foe .rb-body'), foeBox: find('.rb-foe'), effects: find('.rb-stage-effects'), label: find('.rb-stage-label'), art: {} };
 }
 
@@ -143,10 +143,14 @@ function dress(fight) {
 }
 
 function dressHero() {
-  const body = battleHeroes[state.classId] || battleHeroes.default;
-  wear('hero', body, heroBust(state.look, 116));
-  const weapon = getItem(state.equipment?.weapon);
-  set(parts.weapon, weapon && !body ? itemIcon(weapon) : '');
+  const body = battleHeroes[state.classId] || battleHeroes.default, kit = myKit(), key = body ? '' : kitKey(kit);
+  if (body) wear('hero', body, '');
+  else if (parts.hero.dataset.kit !== key) {
+    parts.art.hero = null;
+    parts.hero.dataset.kit = key;
+    parts.hero.innerHTML = heroFigure(kit);
+    wakeHeroes();
+  }
   const pet = activePet();
   set(parts.pet, pet && petFighting() ? petPortrait(pet, mood(pet).id, 66) : '');
 }
@@ -165,19 +169,22 @@ function drawFighter(name, side) {
     el.style.transform = `scale(${mirrored ? -size : size},${size})`;
     return view;
   }
+  if (name === 'hero') { poseLiving(el, view); return view; }
   const p = standIn(view);
   el.style.transform = `translate(${(p.forward * side).toFixed(1)}px,${(-p.lift).toFixed(1)}px) rotate(${(p.turn * side).toFixed(1)}deg) scale(${p.wide.toFixed(3)},${p.tall.toFixed(3)})`;
   el.style.opacity = p.fade.toFixed(2);
   return view;
 }
 
-function drawWeapon(view) {
-  // The equipped item's own icon, swung beside the portrait until a hero body is drawn.
-  const p = view.progress;
-  const turn = view.clip === 'windup' ? -45 * p : view.clip === 'strike' ? (p < .3 ? -45 + 150 * (p / .3) : 105 * (1 - (p - .3) / .7)) : 0;
-  const forward = view.clip === 'strike' ? 34 * Math.sin(Math.PI * Math.min(1, p * 1.3)) : 0;
-  parts.weapon.style.transform = `translateX(${forward.toFixed(1)}px) rotate(${turn.toFixed(1)}deg)`;
-  parts.weapon.style.opacity = view.clip === 'defeat' ? '0' : '1';
+/** The hero's own body, moved to match where the fight says they are in a swing. */
+function poseLiving(el, { clip, progress, age }) {
+  const svg = el.firstElementChild, blow = strikeClip(state.classId), contact = CLIPS[blow].contact;
+  if (!svg) return;
+  if (clip === 'windup' || clip === 'telegraph') poseHero(svg, blow, contact * .75 * progress);
+  else if (clip === 'strike' || clip === 'special') poseHero(svg, blow, contact * .75 + (1 - contact * .75) * progress);
+  else if (clip === 'hurt' || clip === 'defeat' || clip === 'victory') poseHero(svg, clip, progress);
+  else if (clip === 'enter') poseHero(svg, 'approach', age / CLIPS.approach.ms);
+  else poseHero(svg, 'idle', age / (CLIPS.idle.ms * 2));
 }
 
 function effectHtml(e) {
@@ -218,8 +225,7 @@ function frame(now) {
   last = now;
   fit = root.clientWidth < 600 ? .78 : 1;
   const over = model.step(dt);
-  const hero = drawFighter('hero', 1);
-  if (!parts.art.hero) drawWeapon(hero);
+  drawFighter('hero', 1);
   drawFighter('foe', -1);
   const hop = model.petAt < 320 ? Math.sin(Math.PI * model.petAt / 320) : 0;
   parts.pet.style.transform = `translate(${(46 * hop).toFixed(1)}px,${(-18 * hop).toFixed(1)}px)`;
