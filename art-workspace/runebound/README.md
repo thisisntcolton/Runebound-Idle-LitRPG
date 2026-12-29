@@ -110,3 +110,5 @@ The Armory pack IDs are explicitly scoped to this new track; the original Beyond
 
 - **[AOD-ART-003B: Dominion item icon backlog](age-of-dominion/AOD-ART-003B-dominion-icons/README.md)** — original painted icons for all nine exact registered items listed as missing by the live Dominion release (33c7125), with transparent 96×96 PNGs, atlas, manifest and review art. No registry changes.
 
+- **[AOD-ART-003: Great Works of Hearthwick](age-of-dominion/AOD-ART-003-great-works/README.md)** — 18 unique completed-stage sprites for the six exact live Great Works, 3 lossless atlas sheets, 384×384 standalone PNGs, original source review art, actual stage IDs, and integration map for live Dominion. Preserves real stage-zero and payment logic; no gameplay changes.
+

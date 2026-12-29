@@ -1,0 +1,768 @@
+{
+  "packId": "AOD-ART-003",
+  "name": "Great Works of Hearthwick",
+  "sourceCommit": "33c7125fbf48c740ad3f39052a0f9604818b06a0",
+  "sourceRegistry": "src/data/dominion.js:GREAT_WORKS",
+  "sourceRenderer": "src/ui/works.js:workPicture",
+  "cell": [
+    384,
+    384
+  ],
+  "pivot": [
+    192,
+    366
+  ],
+  "boards": [
+    {
+      "key": "wall-market",
+      "cols": 3,
+      "rows": 2,
+      "works": [
+        {
+          "id": "wall",
+          "name": "Hearthwick Great Wall",
+          "stages": [
+            "Foundations",
+            "Ramparts",
+            "The Gatehouse"
+          ]
+        },
+        {
+          "id": "market",
+          "name": "Grand Market",
+          "stages": [
+            "The Square",
+            "The Arcades",
+            "The Exchange"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "foundry-library",
+      "cols": 3,
+      "rows": 2,
+      "works": [
+        {
+          "id": "foundry",
+          "name": "Royal Foundry",
+          "stages": [
+            "The Great Hearth",
+            "The Bellows Hall",
+            "The Crown Mould"
+          ]
+        },
+        {
+          "id": "library",
+          "name": "Grand Library",
+          "stages": [
+            "The Reading Room",
+            "The Stacks",
+            "The Closed Shelf"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "caravan-legends",
+      "cols": 3,
+      "rows": 2,
+      "works": [
+        {
+          "id": "caravans",
+          "name": "Interrealm Caravan Network",
+          "stages": [
+            "Waystations",
+            "The Paved Road",
+            "The Timetable"
+          ]
+        },
+        {
+          "id": "legends",
+          "name": "Hall of Legends",
+          "stages": [
+            "The Long Gallery",
+            "The Infirmary",
+            "The Eternal Flame"
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "art only; original visual candidates tied to existing registry IDs",
+  "atlases": {
+    "wall-market": {
+      "file": "runtime/atlases/wall-market.webp",
+      "dimensions": [
+        1152,
+        768
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "sourceCoreComponentCount": 6,
+      "sha256": "0a8ae0fa29aa38f9e514f54748722053f526e21952459b0688749705df35a589"
+    },
+    "foundry-library": {
+      "file": "runtime/atlases/foundry-library.webp",
+      "dimensions": [
+        1152,
+        768
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "sourceCoreComponentCount": 6,
+      "sha256": "1c86974b91bf4a0f50e01e02771a8900ae5739af823f0e555c1971544da74f6f"
+    },
+    "caravan-legends": {
+      "file": "runtime/atlases/caravan-legends.webp",
+      "dimensions": [
+        1152,
+        768
+      ],
+      "grid": [
+        3,
+        2
+      ],
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "sourceCoreComponentCount": 6,
+      "sha256": "ab82113cb385dfb0cb7aa94b226f5e9cbf9dc6ce7ae39c4bc29a061e6efa2d78"
+    }
+  },
+  "assets": {
+    "gw_wall_1": {
+      "id": "gw_wall_1",
+      "workId": "wall",
+      "workName": "Hearthwick Great Wall",
+      "stage": 1,
+      "stageTitle": "Foundations",
+      "projectId": "gw_wall_1",
+      "file": "runtime/sprites/gw_wall_1.png",
+      "atlas": "wall-market",
+      "rect": [
+        0,
+        0,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        17,
+        235,
+        351,
+        131
+      ],
+      "sourceBounds": [
+        25,
+        239,
+        470,
+        176
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "05c3e160f292116b097537af2ff9ce882e2cdb1e07cffec1f2d5adfdfa429e03"
+    },
+    "gw_wall_2": {
+      "id": "gw_wall_2",
+      "workId": "wall",
+      "workName": "Hearthwick Great Wall",
+      "stage": 2,
+      "stageTitle": "Ramparts",
+      "projectId": "gw_wall_2",
+      "file": "runtime/sprites/gw_wall_2.png",
+      "atlas": "wall-market",
+      "rect": [
+        384,
+        0,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        13,
+        199,
+        359,
+        167
+      ],
+      "sourceBounds": [
+        521,
+        193,
+        481,
+        223
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "53eb625509046e19afa54cf3c7d10268f5c657074cba7d28e69e2c991743abcf"
+    },
+    "gw_wall_3": {
+      "id": "gw_wall_3",
+      "workId": "wall",
+      "workName": "Hearthwick Great Wall",
+      "stage": 3,
+      "stageTitle": "The Gatehouse",
+      "projectId": "gw_wall_3",
+      "file": "runtime/sprites/gw_wall_3.png",
+      "atlas": "wall-market",
+      "rect": [
+        768,
+        0,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        12,
+        131,
+        360,
+        235
+      ],
+      "sourceBounds": [
+        1025,
+        107,
+        482,
+        314
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "775a276ee75a07201c3afb6e9f51bbf14f0b3d1d6e861b21927e3074d937ce12"
+    },
+    "gw_market_1": {
+      "id": "gw_market_1",
+      "workId": "market",
+      "workName": "Grand Market",
+      "stage": 1,
+      "stageTitle": "The Square",
+      "projectId": "gw_market_1",
+      "file": "runtime/sprites/gw_market_1.png",
+      "atlas": "wall-market",
+      "rect": [
+        0,
+        384,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        25,
+        208,
+        335,
+        158
+      ],
+      "sourceBounds": [
+        25,
+        701,
+        456,
+        215
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "d6b45d7e5783163b3236c530f7410d516c2daf0a231d8037327236f85c64723e"
+    },
+    "gw_market_2": {
+      "id": "gw_market_2",
+      "workId": "market",
+      "workName": "Grand Market",
+      "stage": 2,
+      "stageTitle": "The Arcades",
+      "projectId": "gw_market_2",
+      "file": "runtime/sprites/gw_market_2.png",
+      "atlas": "wall-market",
+      "rect": [
+        384,
+        384,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        12,
+        134,
+        360,
+        232
+      ],
+      "sourceBounds": [
+        511,
+        603,
+        490,
+        316
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "731954c2516ecf24fc72e6e1cc92d6602a3ddae8dd8cd661c50a3ce31eb77bb5"
+    },
+    "gw_market_3": {
+      "id": "gw_market_3",
+      "workId": "market",
+      "workName": "Grand Market",
+      "stage": 3,
+      "stageTitle": "The Exchange",
+      "projectId": "gw_market_3",
+      "file": "runtime/sprites/gw_market_3.png",
+      "atlas": "wall-market",
+      "rect": [
+        768,
+        384,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        12,
+        66,
+        360,
+        300
+      ],
+      "sourceBounds": [
+        1019,
+        511,
+        490,
+        408
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "abeccc212196577d364e49dcb296e75e9dcc40df279eb0f5f70feb11d9235a0d"
+    },
+    "gw_foundry_1": {
+      "id": "gw_foundry_1",
+      "workId": "foundry",
+      "workName": "Royal Foundry",
+      "stage": 1,
+      "stageTitle": "The Great Hearth",
+      "projectId": "gw_foundry_1",
+      "file": "runtime/sprites/gw_foundry_1.png",
+      "atlas": "foundry-library",
+      "rect": [
+        0,
+        0,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        49,
+        115,
+        286,
+        251
+      ],
+      "sourceBounds": [
+        42,
+        117,
+        397,
+        348
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "ab3300ce330d0cf11521c46d187b625ad2547024851d979f748c96080c11589f"
+    },
+    "gw_foundry_2": {
+      "id": "gw_foundry_2",
+      "workId": "foundry",
+      "workName": "Royal Foundry",
+      "stage": 2,
+      "stageTitle": "The Bellows Hall",
+      "projectId": "gw_foundry_2",
+      "file": "runtime/sprites/gw_foundry_2.png",
+      "atlas": "foundry-library",
+      "rect": [
+        384,
+        0,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        19,
+        101,
+        347,
+        265
+      ],
+      "sourceBounds": [
+        487,
+        97,
+        482,
+        368
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "b6fcdf018acff4a5a4d0a4a04e86c564436498b11dd7288be0520355aa7d89f6"
+    },
+    "gw_foundry_3": {
+      "id": "gw_foundry_3",
+      "workId": "foundry",
+      "workName": "Royal Foundry",
+      "stage": 3,
+      "stageTitle": "The Crown Mould",
+      "projectId": "gw_foundry_3",
+      "file": "runtime/sprites/gw_foundry_3.png",
+      "atlas": "foundry-library",
+      "rect": [
+        768,
+        0,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        12,
+        61,
+        360,
+        305
+      ],
+      "sourceBounds": [
+        1007,
+        42,
+        500,
+        424
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "5beff64ade0d013085814e66540f57d8722c346ad546d18521044054f79ce15a"
+    },
+    "gw_library_1": {
+      "id": "gw_library_1",
+      "workId": "library",
+      "workName": "Grand Library",
+      "stage": 1,
+      "stageTitle": "The Reading Room",
+      "projectId": "gw_library_1",
+      "file": "runtime/sprites/gw_library_1.png",
+      "atlas": "foundry-library",
+      "rect": [
+        0,
+        384,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        47,
+        155,
+        291,
+        211
+      ],
+      "sourceBounds": [
+        43,
+        674,
+        404,
+        292
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "4818e639f0f018853a949c004a2bb62ea0958502e87dfc4971f52bae2920a841"
+    },
+    "gw_library_2": {
+      "id": "gw_library_2",
+      "workId": "library",
+      "workName": "Grand Library",
+      "stage": 2,
+      "stageTitle": "The Stacks",
+      "projectId": "gw_library_2",
+      "file": "runtime/sprites/gw_library_2.png",
+      "atlas": "foundry-library",
+      "rect": [
+        384,
+        384,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        30,
+        58,
+        325,
+        308
+      ],
+      "sourceBounds": [
+        490,
+        539,
+        450,
+        427
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "adffdb377023db69da2586c36496c53639cf2837c3c1aeaa7b56c288f9d617dd"
+    },
+    "gw_library_3": {
+      "id": "gw_library_3",
+      "workId": "library",
+      "workName": "Grand Library",
+      "stage": 3,
+      "stageTitle": "The Closed Shelf",
+      "projectId": "gw_library_3",
+      "file": "runtime/sprites/gw_library_3.png",
+      "atlas": "foundry-library",
+      "rect": [
+        768,
+        384,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        12,
+        44,
+        360,
+        322
+      ],
+      "sourceBounds": [
+        997,
+        525,
+        499,
+        446
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "1fa8b025dfc8d870f2a071c27a6011ef9165b48ab54c53f1a5b8347529c4d5e6"
+    },
+    "gw_caravans_1": {
+      "id": "gw_caravans_1",
+      "workId": "caravans",
+      "workName": "Interrealm Caravan Network",
+      "stage": 1,
+      "stageTitle": "Waystations",
+      "projectId": "gw_caravans_1",
+      "file": "runtime/sprites/gw_caravans_1.png",
+      "atlas": "caravan-legends",
+      "rect": [
+        0,
+        0,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        74,
+        159,
+        236,
+        207
+      ],
+      "sourceBounds": [
+        27,
+        118,
+        386,
+        340
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "124fc24899ffc0ffc280d1af115022546624fe89b579e5901a49724d1773a060"
+    },
+    "gw_caravans_2": {
+      "id": "gw_caravans_2",
+      "workId": "caravans",
+      "workName": "Interrealm Caravan Network",
+      "stage": 2,
+      "stageTitle": "The Paved Road",
+      "projectId": "gw_caravans_2",
+      "file": "runtime/sprites/gw_caravans_2.png",
+      "atlas": "caravan-legends",
+      "rect": [
+        384,
+        0,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        52,
+        140,
+        281,
+        226
+      ],
+      "sourceBounds": [
+        448,
+        108,
+        460,
+        371
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "f29f3dbb3ddd0219e30df53a7005e6d2358936a2ae185f2f272645381faf90aa"
+    },
+    "gw_caravans_3": {
+      "id": "gw_caravans_3",
+      "workId": "caravans",
+      "workName": "Interrealm Caravan Network",
+      "stage": 3,
+      "stageTitle": "The Timetable",
+      "projectId": "gw_caravans_3",
+      "file": "runtime/sprites/gw_caravans_3.png",
+      "atlas": "caravan-legends",
+      "rect": [
+        768,
+        0,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        12,
+        126,
+        360,
+        240
+      ],
+      "sourceBounds": [
+        929,
+        87,
+        590,
+        394
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "9822347f80a8e7dbc5593d019bce3a25680a5e3caeacd9353610c4a101d9e962"
+    },
+    "gw_legends_1": {
+      "id": "gw_legends_1",
+      "workId": "legends",
+      "workName": "Hall of Legends",
+      "stage": 1,
+      "stageTitle": "The Long Gallery",
+      "projectId": "gw_legends_1",
+      "file": "runtime/sprites/gw_legends_1.png",
+      "atlas": "caravan-legends",
+      "rect": [
+        0,
+        384,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        74,
+        196,
+        236,
+        170
+      ],
+      "sourceBounds": [
+        13,
+        655,
+        387,
+        279
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "5038e52714fc954af57d48ab59656852784def21a06890b6932a54cdf1212b17"
+    },
+    "gw_legends_2": {
+      "id": "gw_legends_2",
+      "workId": "legends",
+      "workName": "Hall of Legends",
+      "stage": 2,
+      "stageTitle": "The Infirmary",
+      "projectId": "gw_legends_2",
+      "file": "runtime/sprites/gw_legends_2.png",
+      "atlas": "caravan-legends",
+      "rect": [
+        384,
+        384,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        40,
+        162,
+        305,
+        204
+      ],
+      "sourceBounds": [
+        416,
+        600,
+        500,
+        334
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "f63c03f7e500a4e912e352a373515298fce28e841eaa867f0542a373ec8c0234"
+    },
+    "gw_legends_3": {
+      "id": "gw_legends_3",
+      "workId": "legends",
+      "workName": "Hall of Legends",
+      "stage": 3,
+      "stageTitle": "The Eternal Flame",
+      "projectId": "gw_legends_3",
+      "file": "runtime/sprites/gw_legends_3.png",
+      "atlas": "caravan-legends",
+      "rect": [
+        768,
+        384,
+        384,
+        384
+      ],
+      "pivot": [
+        192,
+        366
+      ],
+      "visibleBounds": [
+        12,
+        118,
+        360,
+        248
+      ],
+      "sourceBounds": [
+        937,
+        551,
+        590,
+        407
+      ],
+      "sourceComponentCount": 1,
+      "sha256": "ed821149dc539f8a94cf5c5fe38a7fc7e501183f042735ddc9941f227a8399ee"
+    }
+  },
+  "reviewNotes": [],
+  "warnings": [],
+  "preview": {
+    "file": "previews/great-works-stages-review.webp",
+    "columns": 3,
+    "rows": 6,
+    "order": "board row major; stages left to right; see spec.json"
+  }
+}

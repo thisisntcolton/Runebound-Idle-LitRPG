@@ -1,0 +1,23 @@
+{
+  "packId": "AOD-ART-003",
+  "name": "Great Works of Hearthwick",
+  "sourceCommit": "33c7125fbf48c740ad3f39052a0f9604818b06a0",
+  "sourceRegistry": "src/data/dominion.js:GREAT_WORKS",
+  "sourceRenderer": "src/ui/works.js:workPicture",
+  "cell": [384,384],
+  "pivot": [192,366],
+  "boards": [
+    { "key": "wall-market", "cols": 3, "rows": 2, "works": [
+      {"id":"wall","name":"Hearthwick Great Wall","stages":["Foundations","Ramparts","The Gatehouse"]},
+      {"id":"market","name":"Grand Market","stages":["The Square","The Arcades","The Exchange"]}
+    ]},
+    { "key": "foundry-library", "cols": 3, "rows": 2, "works": [
+      {"id":"foundry","name":"Royal Foundry","stages":["The Great Hearth","The Bellows Hall","The Crown Mould"]},
+      {"id":"library","name":"Grand Library","stages":["The Reading Room","The Stacks","The Closed Shelf"]}
+    ]},
+    { "key": "caravan-legends", "cols": 3, "rows": 2, "works": [
+      {"id":"caravans","name":"Interrealm Caravan Network","stages":["Waystations","The Paved Road","The Timetable"]},
+      {"id":"legends","name":"Hall of Legends","stages":["The Long Gallery","The Infirmary","The Eternal Flame"]}
+    ]}
+  ]
+}
