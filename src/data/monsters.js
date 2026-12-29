@@ -13,6 +13,8 @@
 // the ladder, so nothing ever rolls into nothing.
 // ============================================================
 
+import { EMBERFORGE_ZONE } from './emberforge.js';
+
 export const ZONES = [
   {
     id: 'meadow', name: 'Sunlit Meadow', icon: '🌾', level: 1,
@@ -253,6 +255,8 @@ export const ZONES = [
     ],
   },
 ];
+
+ZONES.push(EMBERFORGE_ZONE);
 
 export function getZone(zoneId) { return ZONES.find(z => z.id === zoneId); }
 export function getMonster(zoneId, monsterId) {

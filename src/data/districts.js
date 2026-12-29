@@ -45,5 +45,9 @@ export const PROJECTS = [
     text: 'Hoists, rails and a clerk with a slate. Built out of foundry frames, because nothing local will hold the weight.',
     reward: 'The Warehouse keeps your businesses stocked by itself, and can take in what the town produces.',
     needs: { gold: 2000000, pr_bridge_caravan_frame: 20, pr_emberforge_ember_steel: 20, elder_log: 150 } },
+  { id: 'foundry_road', name: 'The Foundry Road', icon: '🛤️', building: 'pr_town_hall', after: ['cinderworks_gate'], quest: 'pr_q005',
+    text: 'The door was made for people. Widen it, pave it, and set something in the lintel that will keep it from arguing. Everything on this list has to come through it first.',
+    reward: 'The portal is expanded: 240 more in the hold, and the road takes six minutes instead of ten.',
+    needs: { gold: 3000000, pr_bridge_caravan_frame: 24, pr_emberforge_ember_steel: 120, pr_emberforge_brass_cog: 80, pr_emberforge_furnace_glass: 40, pr_emberforge_ashglass_stabilizer: 1, elder_log: 150 } },
 ];
 export const getProject = id => PROJECTS.find(p => p.id === id);

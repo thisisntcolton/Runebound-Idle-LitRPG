@@ -31,6 +31,7 @@ import { applyStrike, strikeWillFire, applyGuard, applySurvival, tickUtility, au
 import { drinkPotion } from './potions.js';
 import { goTo } from './whereabouts.js';
 import { HOME } from '../data/realms.js';
+import { clearTactic, foeTime, foeTakes, foeSwing, foeSwung, softenHeat } from './heat.js';
 
 const RESPAWN_MS = 1200;
 const WAVE_MS = 800; // short breather between rift waves
@@ -69,6 +70,7 @@ export function startCombat(zoneId, monsterId) {
   }
   stopActivity({ silent: true });
   goTo(zone.realm || HOME);
+  clearTactic();
   state.activity = { type: 'combat' };
   const c = state.combat;
   c.dungeonId = null;
@@ -615,12 +617,13 @@ function runCombatTick(dt) {
       resetQuarry();     // a fresh target earns a fresh guaranteed hit
       clearBurn();       // the last one's fire dies with it
       clearShred();      // and its broken guard does not transfer
+      clearTactic();     // nor does whatever it was half-way through
     }
     return;
   }
 
   c.playerTimer += dt;
-  c.monsterTimer += dt;
+  c.monsterTimer += monster.habit ? foeTime(dt, monster) : dt;
 
   // Mage's Ember burns between swings
   const burn = tickBurn(dt);
@@ -681,7 +684,7 @@ function runCombatTick(dt) {
       if (strike.label) state.abilities.primed = false;
       let total = 0;
       for (let h = 0; h < strike.hits; h++) {
-        const dmg = strike.damage;
+        const dmg = monster.habit ? Math.max(1, Math.floor(strike.damage * foeTakes(monster, strike.pierce))) : strike.damage;
         c.monsterHp -= dmg;
         total += dmg;
         if (dmg > state.stats.highestDamage) state.stats.highestDamage = dmg;
@@ -738,9 +741,12 @@ function runCombatTick(dt) {
   if (c.monsterTimer >= monster.attackSpeed) {
     c.monsterTimer -= monster.attackSpeed;
     const hitChance = monster.attack / (monster.attack + playerDefenseRating() + BALANCE.ACCURACY_DEFENSE_CONSTANT);
-    if (Math.random() < hitChance) {
-      const raw = 1 + Math.floor(Math.random() * monster.maxHit);
+    // What a creature of Emberforge does with this swing (systems/heat.js). Null for everything else.
+    const move = monster.habit ? foeSwing(monster) : null;
+    if ((move?.special && move.habit.kind === 'pulse') || Math.random() < hitChance) {
+      const raw = (1 + Math.floor(Math.random() * monster.maxHit)) * (move?.mult || 1);
       let dmg = Math.max(1, Math.floor(raw * (1 - damageReduction())));
+      if (move?.heat) dmg = softenHeat(dmg);
       dmg = applyGuard(dmg);   // parry / iron stance / thornmail / aegis
       // The Warden's whole identity: a share of everything that lands on
       // you goes straight back. Banked alongside Thornmail's share and
@@ -755,9 +761,10 @@ function runCombatTick(dt) {
       }
       if (dmg > 0) {
         c.playerHp -= dmg;
-        emit('combat-hit', { source: 'enemy', damage: dmg });
+        emit('combat-hit', { source: 'enemy', damage: dmg, special: move?.special ? move.habit.kind : null });
         addXp('defense', dmg * 1.2 * combatXpFactor(), { useMult: false });
       }
+      if (move) foeSwung(monster, move);
       // Thornmail returns a share of the blow. Banked by applyGuard and
       // spent here, once the hit it is answering has actually landed.
       if (c.pendingThorns > 0) {
@@ -774,7 +781,8 @@ function runCombatTick(dt) {
       if (c.playerHp <= 0 && !saved) { onDeath(); return; }
       tryEat();
     } else {
-      emit('combat-hit', { source: 'enemy', damage: 0, missed: true });
+      emit('combat-hit', { source: 'enemy', damage: 0, missed: true, special: move?.special ? move.habit.kind : null });
+      if (move) foeSwung(monster, move);
       addXp('defense', 2 * combatXpFactor(), { useMult: false });
     }
   }

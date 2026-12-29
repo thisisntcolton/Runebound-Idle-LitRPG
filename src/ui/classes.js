@@ -35,7 +35,7 @@ export function persistenceBlock({ compact = false } = {}) {
     <div class="persist-grid">
       <div>
         <div class="persist-head kept">✓ Survives Ascension</div>
-        ${KEPT.map(e => row(e, true)).join('')}
+        ${KEPT.filter(e => (state.era || 1) >= (e.era || 1)).map(e => row(e, true)).join('')}
       </div>
       <div>
         <div class="persist-head lost">✕ Does not</div>

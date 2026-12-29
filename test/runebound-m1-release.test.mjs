@@ -1,4 +1,4 @@
-// Release check for Milestone 1: this build beside the one it replaces.
+// Release check: this build beside the one it replaces.
 //
 //   RB_ROLLBACK_ROOT=<checkout of production> npm run test:release
 //
@@ -64,8 +64,11 @@ const plain = v => JSON.parse(JSON.stringify(v));
 
 // ---------- Nothing else moved ----------
 
-/** Everything the save holds, except the fields Milestone 1 introduces. */
-const comparable = s => { const c = JSON.parse(JSON.stringify(s), (_, v) => typeof v === 'number' ? Number(v.toPrecision(12)) : v); delete c.town.projects; delete c.town.warehouse; return c; };
+/** Everything the save holds, except the fields the Portal Realms milestones introduce. */
+const comparable = s => { const c = JSON.parse(JSON.stringify(s), (_, v) => typeof v === 'number' ? Number(v.toPrecision(12)) : v); delete c.town.projects; delete c.town.warehouse; delete c.portalRealms;
+  // Which achievements, not the second they were noticed: the new listeners make it look a little sooner.
+  for (const id of Object.keys(c.achievements || {})) c.achievements[id] = true;
+  return c; };
 
 /** A long, varied life. Returns the save after every chapter. */
 function life(g, era, start) {
@@ -106,11 +109,11 @@ for (const [name, era, start] of [
 test('what every existing action, item, building and multiplier is worth has not changed', { skip }, async () => {
   const both = f => Promise.all([ROOT, resolve(import.meta.dirname, '..')].map(r => import(pathToFileURL(resolve(r, 'src/data', f)).href)));
   const [a, b] = await both('skills.js');
-  for (const [id, d] of Object.entries(a.SKILLS)) assert.deepEqual(plain((b.SKILLS[id].actions || []).filter(x => !x.requires)), plain(d.actions || []), id);
+  for (const [id, d] of Object.entries(a.SKILLS)) assert.deepEqual(plain((b.SKILLS[id].actions || []).filter(x => !x.id.startsWith('pr_') && (!x.requires || d.actions.some(y => y.id === x.id)))), plain(d.actions || []), id);
   const [ia, ib] = await both('items.js'); for (const [id, it] of Object.entries(ia.ITEMS)) assert.deepEqual(ib.ITEMS[id], it, id);
-  assert.deepEqual(Object.keys(ib.ITEMS).filter(id => !ia.ITEMS[id]).sort(), ['pr_bridge_caravan_frame', 'pr_emberforge_cinder_iron', 'pr_emberforge_ember_steel', 'pr_emberforge_smelter_flux']);
+  for (const id of Object.keys(ib.ITEMS)) assert.ok(ia.ITEMS[id] || id.startsWith('pr_'), `${id} is new and not marked as from the realms`);
   const [ta, tb] = await both('town.js'); assert.deepEqual(tb.BUILDINGS, ta.BUILDINGS);
-  for (const f of ['monsters.js', 'upgrades.js', 'talents.js']) { const [x, y] = await both(f); assert.deepEqual(plain(y), plain(x), f); }
+  for (const f of ['monsters.js', 'upgrades.js', 'talents.js']) { const [x, y] = (await both(f)).map(plain); if (y.ZONES) y.ZONES = y.ZONES.filter(z => !z.realm); assert.deepEqual(y, x, f); }
   for (const shards of [0, 50, 300, 1000]) for (const g of [live, now]) { g.core.replaceState({ ...g.core.defaultState(), shards }); g.m = [g.core.xpMultiplier(), g.core.goldMultiplier()]; if (g === now) assert.deepEqual(now.m, live.m); }
 });
 
@@ -149,8 +152,24 @@ test('production can hold a Milestone 1 save for hours and hand all of it back',
   assert.deepEqual(after.town.projects, before.town.projects); assert.deepEqual(after.town.warehouse, before.town.warehouse);
   assert.deepEqual(after.town.plots.map(p => [p.owned, p.building, p.level]), before.town.plots.map(p => [p.owned, p.building, p.level]));
   assert.equal(after.town.plots[0].order, 'caravan_frame');
-  for (const id of ['pr_emberforge_cinder_iron', 'pr_emberforge_smelter_flux', 'pr_emberforge_ember_steel', 'pr_bridge_caravan_frame']) assert.equal(after.inventory[id], before.inventory[id], id);
-  now.play(HOUR); assert.ok(now.core.state.inventory.pr_bridge_caravan_frame > before.inventory.pr_bridge_caravan_frame, 'and the forge picks its order up again');
+  // A production that knows these goods goes on working with them. One that does not must leave them alone.
+  if (!live.projects) for (const id of ['pr_emberforge_cinder_iron', 'pr_emberforge_smelter_flux', 'pr_emberforge_ember_steel', 'pr_bridge_caravan_frame']) assert.equal(after.inventory[id], before.inventory[id], id);
+  const frames = now.core.state.inventory.pr_bridge_caravan_frame; now.play(HOUR); assert.ok(live.projects || now.core.state.inventory.pr_bridge_caravan_frame > frames, 'and the forge picks its order up again');
+});
+
+test('production can hold an Emberforge save and hand all of it back', { skip }, () => {
+  midway(); const E = 'pr_emberforge_', s = now.core.state;
+  Object.assign(s.quests.completed, { pr_q001: 1, pr_q011: 2, pr_q012: 3, pr_q014: 4 });
+  s.portalRealms = { ...s.portalRealms, since: clock, at: 'emberforge', seen: { emberforge: clock }, tally: { 'site.foundry': 1, [`slew.${E}cinder_mite`]: 7 }, firstClears: { [E + 'crucible_warden']: clock }, paid: { pr_c01: clock },
+    outposts: { emberforge: { licensedAt: clock, level: 2, crew: [worker('z', null)], applicants: [], job: 'survey', progress: 9, paused: false, shifts: 4 } }, depots: { emberforge: { stock: { trout: 9 } } },
+    shipments: { s4: { id: 's4', from: 'emberforge', to: 'hearthwick', goods: { [E + 'ember_steel']: 9 }, fee: 500, state: 'transit', left: 6e5, transitMs: 6e5, reservedAt: clock } }, applied: ['s1'], history: [], nextShipment: 5 };
+  Object.assign(s.inventory, { [E + 'warden_core']: 2, [E + 'crucible_coolant']: 5, [E + 'cindersteel_sword']: 1 }); s.equipment.ring = E + 'riveted_gloves'; s.abilities.known.furnace_strike = true;
+  s.combat.zoneId = 'emberforge'; s.combat.monsterId = E + 'cinder_mite'; s.activity = { type: 'combat' };
+  const before = plain(s); through(now, live); live.play(HOUR); live.away(8 * HOUR);
+  assert.ok(Number.isFinite(live.core.state.gold)); through(live, now); const after = plain(now.core.state);
+  for (const key of ['since', 'seen', 'tally', 'firstClears', 'paid', 'outposts', 'depots', 'shipments', 'applied', 'nextShipment']) assert.deepEqual(after.portalRealms[key], before.portalRealms[key], key);
+  for (const id of ['warden_core', 'crucible_coolant', 'cindersteel_sword']) assert.equal(after.inventory[E + id], before.inventory[E + id], id);
+  assert.equal(after.equipment.ring, before.equipment.ring); assert.equal(after.quests.completed.pr_q014, 4); assert.equal(after.abilities.known.furnace_strike, true);
 });
 
 test('an Ascension on the production build does not cost the Quarter', { skip }, () => {

@@ -5,6 +5,8 @@
 // the leaderboard. Everything here is data + pure functions.
 // ============================================================
 
+import { EMBERFORGE_ACHIEVEMENTS } from './emberforge.js';
+
 export const ACHIEVEMENTS = [
   // ---------- Slaughter ----------
   { id: 'kills_100', icon: '⚔️', name: 'Blooded', desc: 'Slay 100 monsters',
@@ -248,6 +250,7 @@ export const ACHIEVEMENTS = [
     cond: c => (c.state.worldBoss?.felled || 0) >= 5, title: 'And Again' },
   { id: 'era_2', icon: '🌍', name: 'Out of the Box', desc: 'Break the cycle',
     cond: c => (c.state.era || 1) >= 2, title: 'Unindexed' },
+  ...EMBERFORGE_ACHIEVEMENTS,
 ];
 
 export const TITLES = ACHIEVEMENTS.filter(a => a.title).map(a => ({ achievementId: a.id, title: a.title }));

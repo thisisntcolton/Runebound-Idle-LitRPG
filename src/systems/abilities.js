@@ -8,6 +8,7 @@ import { ABILITIES, SLOTS, SLOT_UNLOCK_ENCHANT, getAbility, ABILITY_LIST,
 import { getItem } from '../data/items.js';
 import { ZONES } from '../data/monsters.js';
 import { DUNGEONS } from '../data/dungeons.js';
+import { TRADES, EMBERFORGE_PEOPLE } from '../data/emberforge.js';
 import { itemCount, removeItem, addItem } from './inventory.js';
 import { emit } from '../core/events.js';
 
@@ -157,7 +158,7 @@ let _sourceIndexEra = null;
 function buildSourceIndex(era) {
   const idx = {};
   const note = (itemId, where) => {
-    if (!itemId?.startsWith?.('tome_')) return;
+    if (getItem(itemId)?.type !== 'tome') return;
     (idx[itemId] ||= new Set()).add(where);
   };
   // Loot tables are hand-authored data and not perfectly uniform — some
@@ -173,6 +174,7 @@ function buildSourceIndex(era) {
     if ((zone.era || 1) > era) continue;     // do not name what has not been revealed
     for (const m of zone.monsters || []) walkLoot(m.loot, `${m.icon || ''} ${m.name}`.trim());
   }
+  if (era >= 2) for (const t of TRADES) for (const id of Object.keys(t.gives)) note(id, `${EMBERFORGE_PEOPLE.trader.name}'s shelf`);
   for (const d of DUNGEONS) {
     for (const w of d.waves || []) walkLoot(w.loot, `${d.icon || ''} ${d.name}`.trim());
     walkLoot(d.boss?.loot, `${d.icon || ''} ${d.name}`.trim());
@@ -267,7 +269,7 @@ export function applyStrike(baseDamage) {
 
   if (e.type === 'damageMult') {
     startCooldown(ability);
-    return { damage: Math.floor(baseDamage * e.value), hits: 1, label: ability.name };
+    return { damage: Math.floor(baseDamage * e.value), hits: 1, label: ability.name, pierce: e.pierce };
   }
   if (e.type === 'multiHit') {
     startCooldown(ability);
@@ -339,6 +341,8 @@ export function applyGuard(incoming) {
     }
     return incoming;
   }
+
+  if (e.type === 'ward') return Math.max(1, Math.floor(incoming * (1 - e.value)));
 
   if (e.type === 'riposte') {
     // A parry that answers back. The counter is banked the same way

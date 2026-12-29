@@ -4,7 +4,7 @@
 // ============================================================
 import { state, skillLevel } from '../core/state.js';
 import { SOFT_CAP } from '../core/xp.js';
-import { MAIN_QUESTS, SIDE_QUESTS, DEEDS, BOUNTIES, ALL_QUESTS, getQuest } from '../data/quests.js';
+import { MAIN_QUESTS, SIDE_QUESTS, DEEDS, REALM_QUESTS, BOUNTIES, ALL_QUESTS, getQuest } from '../data/quests.js';
 import { FRAGMENTS, CYCLES, ENDING, WHISPERS, WASTE_TRAFFIC, WASTES_ARRIVAL } from '../data/lore.js';
 import { getItem } from '../data/items.js';
 import { getZone } from '../data/monsters.js';
@@ -40,7 +40,7 @@ export function setQuestFlag(name) {
 export function activeSideQuests() {
   const open = SIDE_QUESTS.filter(q =>
     !state.quests.completed[q.id] && (state.hirelings[q.unlockHireling] || 0) > 0);
-  return [...open, ...activeDeeds()];
+  return [...open, ...activeDeeds(), ...activeRealmQuests()];
 }
 
 /**
@@ -51,15 +51,19 @@ export function activeSideQuests() {
  * whatever it is actually about.
  */
 export function activeDeeds() {
-  const era = state.era || 1;
-  return DEEDS.filter(q => {
-    if (state.quests.completed[q.id]) return false;
-    const w = q.when || {};
-    if (w.era && era < w.era) return false;
-    if (w.ascensions !== undefined && (state.ascensions || 0) < w.ascensions) return false;
-    if (w.requires && !state.quests.completed[w.requires]) return false;
-    return true;
-  });
+  return DEEDS.filter(offered);
+}
+/** The same, for the quests of the realms. */
+export const activeRealmQuests = () => REALM_QUESTS.filter(offered);
+
+function offered(q) {
+  if (state.quests.completed[q.id]) return false;
+  const w = q.when || {};
+  if (w.era && (state.era || 1) < w.era) return false;
+  if (w.ascensions !== undefined && (state.ascensions || 0) < w.ascensions) return false;
+  if (w.requires && !state.quests.completed[w.requires]) return false;
+  if (w.also?.some(id => !state.quests.completed[id])) return false;
+  return true;
 }
 
 export function questProgress(q) {
@@ -82,8 +86,15 @@ export function questProgress(q) {
     // each one would mean the quest engine grows a branch per feature
     // forever. One dotted path reads all of them.
     case 'count': return { cur: Math.min(readPath(g.path), g.count), max: g.count };
+    // Several things at once, each a lifetime tally the realms keep.
+    case 'steps': return { cur: g.steps.filter(s => stepProgress(s).done).length, max: g.steps.length };
     default: return { cur: 0, max: 1 };
   }
+}
+
+export function stepProgress(s) {
+  const cur = Math.min(state.portalRealms?.tally?.[s.key] || 0, s.count);
+  return { cur, max: s.count, done: cur >= s.count };
 }
 
 /** Read a dotted path off state, treating anything missing as zero. */
@@ -115,6 +126,7 @@ function bumpCounters(fn) {
 
 // ---------------- Completion ----------------
 function completeQuest(q) {
+  if (state.quests.completed[q.id]) return;
   state.quests.completed[q.id] = true;
   const r = q.reward || {};
   const parts = [];
@@ -400,8 +412,23 @@ export function reconcileSalvage() {
   checkAll();
 }
 
+/** Say once that a realm quest is waiting. */
+function offerRealmQuests() {
+  for (const q of activeRealmQuests()) {
+    if (state.quests.seenOffers[q.id]) continue;
+    state.quests.seenOffers[q.id] = true;
+    emit('notify', { type: 'sys', text: q.offer });
+  }
+}
+
 // ---------------- Init ----------------
 export function initQuests() {
+  on('realm-tally', checkAll);
+  on('era-changed', offerRealmQuests);
+  // What you did before being asked counts, so the next one may be finished already.
+  on('quest-complete', ({ questId }) => { if (getQuest(questId)?.place) { offerRealmQuests(); checkAll(); } });
+  offerRealmQuests();
+
   // Systems that finish a `flag` goal announce it; quests listens. Keeps
   // the dependency one-way.
   on('ledger-settled', () => setQuestFlag('ledger_settled'));

@@ -6,6 +6,8 @@
 // baseTime in ms; xp per completed action.
 // ============================================================
 
+import { EMBERFORGE_ACTIONS } from './emberforge.js';
+
 export const SKILLS = {
   woodcutting: {
     id: 'woodcutting', name: 'Woodcutting', icon: '🪓', kind: 'gathering',
@@ -284,6 +286,9 @@ for (const r of FORGE_RECIPES) {
     });
   }
 }
+
+// Work that can only be done past the door, or that somebody there teaches.
+for (const [skillId, actions] of Object.entries(EMBERFORGE_ACTIONS)) SKILLS[skillId].actions.push(...actions);
 
 export const SKILL_IDS = Object.keys(SKILLS);
 export const TRAINABLE_SKILLS = SKILL_IDS.filter(id => SKILLS[id].actions);

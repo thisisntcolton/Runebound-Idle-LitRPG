@@ -60,3 +60,37 @@ export function richFixture() {
   for(const entry of CODEX)s.codex.seen[entry.id]=now;
   renderer.applyEra();dismiss();
 }
+
+// ---------------- Time, for playing the game faster than it runs ----------------
+import { tickActiveSkill, tickHirelings } from '../src/systems/skills.js';
+import { tickCombat, currentMonster } from '../src/systems/combat.js';
+import { tickAbilities } from '../src/systems/abilities.js';
+import { tickTown } from '../src/systems/town.js';
+import { playRealms } from '../src/systems/realmclock.js';
+import { xpForLevel } from '../src/core/xp.js';
+import { settleRealms } from '../src/systems/portals.js';
+export { currentMonster, xpForLevel, settleRealms };
+/** The loop's own steps in the loop's own order, `ms` of them, stopping early once `until` is true. */
+export function skip(ms, until = () => false) {
+  const back = renderer.ui.view;
+  renderer.setView('settings', { historyEntry: false });
+  let t = 0;
+  for (; t < ms && !until(); t += 100) { tickActiveSkill(100); tickHirelings(100); tickCombat(100); tickAbilities(100); tickTown(100); playRealms(100); }
+  renderer.setView(back, { historyEntry: false });
+  dismiss();
+  return t;
+}
+/** An ordinary save that has just come out of the box: level 95 or so, Runite gear, a working town, nothing of the realms. */
+export function eligibleSave({ level = 95 } = {}) {
+  richFixture();
+  const s = state;
+  Object.assign(s, { era: 2, ending: 'broken', ascensions: 5, shards: 60, gold: 6_000_000 });
+  for (const id in s.skills) s.skills[id].xp = xpForLevel(level);
+  Object.assign(s.equipment, { weapon: 'runite_weapon', helmet: 'runite_helmet', chest: 'runite_chest', legs: 'runite_legs', boots: 'runite_boots' });
+  Object.assign(s.inventory, { coal: 6000, iron_ore: 4000, rune_shard: 60, maple_log: 400, elder_log: 300, steel_bar: 400, bronze_bar: 600, runite_bar: 60,
+    trout: 400, leviathan_steak: 6000, herb_kingsleaf: 60, herb_voidbloom: 60, emberpepper: 60, silkleaf: 40 });
+  s.combat.foodItem = 'leviathan_steak';
+  s.combat.playerHp = 99999;
+  settleRealms();
+  dismiss(); go('town');
+}

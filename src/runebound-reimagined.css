@@ -17,7 +17,7 @@
 .rb-theme .game-title {font-family:Georgia,serif;letter-spacing:.13em;color:#f5d58c;background:none;-webkit-text-fill-color:currentColor;text-shadow:1px 2px #241a0c;font-size:clamp(19px,2.2vw,29px)}
 .rb-theme .game-title::before {content:'';display:inline-block;width:37px;height:37px;vertical-align:middle;margin-right:8px;background:url('/assets/runebound/runtime/rewards/runebound-emblem.png') center/contain no-repeat}
 .rb-theme .topbar-left a {color:var(--text);padding:6px 9px;border:1px solid var(--rb-gold);text-decoration:none}
-.rb-theme #hub-nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px;background:linear-gradient(#694a2f,#3d2b1b);border-bottom:3px ridge #ab7c3a;flex-shrink:0}
+.rb-theme #hub-nav {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:7px;background:linear-gradient(#694a2f,#3d2b1b);border-bottom:3px ridge #ab7c3a;flex-shrink:0}
 .rb-theme .hub-tab {display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:48px;padding:5px 7px;border:2px outset #6e6c66;background:linear-gradient(#5d5c56,#393832);color:#f5ead4;font:700 clamp(11px,1.15vw,15px) Georgia,serif;text-transform:uppercase;letter-spacing:.04em}
 .rb-theme .hub-tab img {width:28px;height:28px;object-fit:contain;flex:none}
 .rb-theme .hub-tab:hover {filter:brightness(1.2)}

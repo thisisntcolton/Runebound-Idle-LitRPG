@@ -3,18 +3,17 @@ import { art } from './realm-art.js';
 // ACHIEVEMENTS PANEL — grid of deeds, done and undone
 // ============================================================
 import { state } from '../core/state.js';
-import { ACHIEVEMENTS } from '../data/achievements.js';
-import { achievementProgress } from '../systems/achievements.js';
+import { achievementProgress, shownAchievements } from '../systems/achievements.js';
 
 export function achievementsPanel() {
   const { done, total } = achievementProgress();
 
-  const cards = ACHIEVEMENTS.map(a => {
+  const cards = shownAchievements().map(a => {
     const unlocked = !!state.achievements[a.id];
     const when = unlocked ? new Date(state.achievements[a.id]).toLocaleDateString() : null;
     return `
       <div class="card ${unlocked ? '' : 'locked'}">
-        <div class="card-title"><span class="card-icon">${art('rewards', a.id.startsWith('kills_') || a.id.startsWith('boss_') ? 'sword-champion' : a.id.startsWith('level_') || a.id.startsWith('total_') ? 'master-craftsman' : 'guild-laurel')}</span> ${a.name}</div>
+        <div class="card-title"><span class="card-icon">${art('rewards', /^pr_a0(0[6-9]|10)$/.test(a.id) ? a.id : a.id.startsWith('kills_') || a.id.startsWith('boss_') ? 'sword-champion' : a.id.startsWith('level_') || a.id.startsWith('total_') ? 'master-craftsman' : 'guild-laurel')}</span> ${a.name}</div>
         <div class="card-sub">${a.desc}</div>
         <div class="card-yield">
           <span>${unlocked ? `✅ ${when}` : '🔒 Locked'}</span>

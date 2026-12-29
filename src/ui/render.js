@@ -14,6 +14,17 @@ import { on, emit } from '../core/events.js';
 import { masterSkillsPanel, skillPanel, combatPanel, inventoryPanel, equipmentPanel,
          characterPanel, ascensionPanel, settingsPanel } from './panels.js';
 import { journalPanel } from './journal.js';
+import { atlasPanel } from './atlas.js';
+import { cargoPanel, suggestedLoad } from './cargo.js';
+import { emberforgePanel, fightingHere, foeLine } from './emberforge.js';
+import { awayBar, emblem, realmUI, showArrival } from './realm-parts.js';
+import { travel, here, meet, visitSite, lookAtDoor, askAboutDoor, handOver, fulfil, trade, toggleTrophy } from '../systems/portals.js';
+import { cargoOpen, draft as cargoDraft, setRoute as setCargoRoute, pack, clearDraft, reserve, cancel as cancelCargo, shipments } from '../systems/cargo.js';
+import { improve as improveOutpost, hireCrew, dismissCrew, rerollCrew, setJob, setPaused, shiftPlan } from '../systems/outpost.js';
+import { HOME } from '../data/realms.js';
+import { ART_ROOT } from './realm-art.js';
+import { realmSeen } from '../core/state.js';
+import { effectText } from '../systems/potions.js';
 import { riftsPanel } from './rifts.js';
 import { abilitiesPanel } from './abilities.js';
 import { townPanel, townUI, selectPlot, selectDistrict } from './town.js';
@@ -118,6 +129,9 @@ function navItem(view, icon, label, { level = null, working = false } = {}) {
   else if (view === 'rifts') icon = art('rewards', 'rift-conqueror');
   else if (view === 'road') icon = art('rewards', 'realm-explorer');
   else if (view === 'abilities') icon = art('abilities', 'rune-burst');
+  else if (view === 'atlas') icon = art('realms', 'portal_charged');
+  else if (view === 'emberforge') icon = emblem(1);
+  else if (view === 'cargo') icon = emblem(6);
   return `
     <button class="nav-item ${ui.view === view ? 'active' : ''}" data-act="nav" data-view="${view}">
       <span class="nav-icon">${icon}</span>
@@ -133,6 +147,7 @@ const HUBS = [
   { id: 'hero', label: 'Hero Sheet', icon: 'hero-sheet', defaultView: 'character', views: ['character','equipment','inventory','look','achievements'] },
   { id: 'skills', label: 'Skills', icon: 'codex', defaultView: 'skills', views: ['skills','class','ascension'] },
   { id: 'combat', label: 'Combat', icon: 'combat', defaultView: 'combat', views: ['combat','rifts','road','abilities','wastes'] },
+  { id: 'realms', label: 'Realms', era: 2, defaultView: 'atlas', views: ['atlas','emberforge','cargo'] },
   { id: 'journal', label: 'Journal', icon: 'journal', defaultView: 'journal', views: ['journal','codex','leaderboard','settings'] },
 ];
 const hubFor = view => view.startsWith('skill:') ? HUBS[2] : HUBS.find(h => h.views.includes(view)) || HUBS[1];
@@ -140,7 +155,7 @@ function renderHubNav() {
   const el = document.getElementById('hub-nav');
   if (!el) return;
   const current = hubFor(ui.view);
-  el.innerHTML = HUBS.map(h => `<button class="hub-tab ${h === current ? 'active' : ''}" data-act="nav" data-view="${h.defaultView}" ${h === current ? 'aria-current="page"' : ''}><img src="/assets/runebound/runtime/navigation/${h.icon}.png" alt="" loading="lazy"><span>${h.label}</span></button>`).join('');
+  el.innerHTML = HUBS.filter(h => (state.era || 1) >= (h.era || 1)).map(h => `<button class="hub-tab ${h === current ? 'active' : ''}" data-act="nav" data-view="${h.defaultView}" ${h === current ? 'aria-current="page"' : ''}><img src="${ART_ROOT}${h.icon ? 'navigation/' + h.icon : 'realms/portal_charged'}.png" alt="" loading="lazy"><span>${h.label}</span></button>`).join('');
 }
 
 /**
@@ -183,6 +198,10 @@ export function renderSidebar() {
     ${navItem('square', '📋', 'The Square', { level: askingCount() || null })}
     ${navItem('table', '🪑', 'The Long Table')}
     ${navItem('gate', '⛩️', 'The Gate', { working: !!state.expedition?.active })}
+    <div class="nav-section-label">Realms</div>
+    ${navItem('atlas', '', 'World Atlas')}
+    ${realmSeen('emberforge') ? navItem('emberforge', '', 'Emberforge', { working: here() !== HOME }) : ''}
+    ${cargoOpen() ? navItem('cargo', '', 'Loading Dock', { level: shipments().length || null }) : ''}
     <div class="nav-section-label">Hero</div>
     ${navItem('character', '📜', 'Character', { level: 'Lv.' + charLevel() })}
     ${navItem('journal', '🗺️', 'Journal', { working: !!activeMainQuest() })}
@@ -259,12 +278,26 @@ function hasWorkingHireling(skillId) {
 }
 
 // ---------------- Main panel ----------------
+/** Which control the keyboard is on, so a repaint can put it back there. */
+const signature = el => JSON.stringify(el.dataset);
+function focusedControl(panel) {
+  const el = document.activeElement;
+  return el?.dataset?.act && panel.contains(el) ? signature(el) : null;
+}
+
+/** Screens a fight can be watched on. */
+const watching = () => ui.view === 'combat' || (ui.view === 'emberforge' && fightingHere() && ['depths', 'sanctum'].includes(realmUI.site));
+
 export function renderView() {
   const el = document.getElementById('main-panel');
   const v = ui.view;
+  const held = focusedControl(el);
   if (v === 'skills') el.innerHTML = masterSkillsPanel();
   else if (v.startsWith('skill:')) el.innerHTML = skillPanel(v.slice(6));
   else if (v === 'journal') el.innerHTML = journalPanel();
+  else if (v === 'atlas' || (v === 'emberforge' && !realmSeen('emberforge'))) el.innerHTML = atlasPanel();
+  else if (v === 'emberforge') el.innerHTML = emberforgePanel();
+  else if (v === 'cargo') el.innerHTML = cargoPanel();
   else if (v === 'rifts') el.innerHTML = riftsPanel();
   else if (v === 'abilities') el.innerHTML = abilitiesPanel();
   else if (v === 'town') el.innerHTML = townPanel();
@@ -290,6 +323,8 @@ export function renderView() {
   else if (v === 'character') el.innerHTML = `<div class="rb-hero-workbench"><section class="rb-hero-stats" aria-label="Character statistics">${characterPanel()}</section><section class="rb-hero-loadout" aria-label="Equipment and enchanting">${equipmentPanel()}</section><section class="rb-hero-bag" aria-label="Inventory">${inventoryPanel()}</section></div>`;
   else el.innerHTML = characterPanel();
   el.dataset.realmView = v.split(':')[0];
+  el.insertAdjacentHTML('afterbegin', awayBar());
+  document.body.classList.toggle('in-emberforge', here() === 'emberforge');
   mountStage(document.getElementById('battle-slot'));
   // Preserve existing delegated actions while making legacy card controls
   // operable by keyboard as well as pointer/touch.
@@ -297,6 +332,7 @@ export function renderView() {
     control.tabIndex = 0;
     control.setAttribute('role', 'button');
   }
+  if (held) [...el.querySelectorAll('[data-act]')].find(c => signature(c) === held)?.focus({ preventScroll: true });
   renderSidebar();
 
   renderDropFeed();
@@ -364,7 +400,7 @@ document.addEventListener('focusout', () => {
   }
 });
 
-const validView = view => HUBS.some(h => h.views.includes(view)) ||
+const validView = view => HUBS.some(h => h.views.includes(view) && (state.era || 1) >= (h.era || 1)) ||
   (view.startsWith('skill:') && TRAINABLE_SKILLS.includes(view.slice(6)));
 export function setView(view, { historyEntry = true } = {}) {
   if (typeof view !== 'string' || !validView(view)) return;
@@ -424,7 +460,7 @@ function updateBuffBar() {
 
 let lastAbilKey = '';
 function updateAbilityBar() {
-  if (ui.view !== 'combat') return;
+  if (!watching()) return;
   const chips = document.querySelectorAll('.ability-chip');
   if (!chips.length) return;
   const st = abilityStatus().filter(s => s.unlocked && s.ability);
@@ -461,6 +497,12 @@ function updateDynamic() {
       setText('unstable-time-left', `${Math.max(0, Math.ceil(run.remaining / 1000))}s left`);
     }
   }
+
+  // the outpost's shift, and what a creature of Emberforge is up to
+  const shift = document.getElementById('outpost-bar');
+  if (shift) { const p = shiftPlan('emberforge'); if (p) shift.style.width = Math.min(100, p.o.progress / p.shiftMs * 100) + '%'; }
+  const line = document.getElementById('rb-foe-line');
+  if (line) { const now = foeLine(); if (line.dataset.shown !== now) { line.dataset.shown = now; line.innerHTML = now; } }
 
   // the excavation bar
   const digBar = document.getElementById('dig-bar');
@@ -573,16 +615,18 @@ function showItemMenu(itemId) {
     <div class="modal-body" style="text-align:center">
       <p>Owned: <b>${fmt(qty)}</b> · Sells for <span class="cost">🪙 ${fmt(item.sell)}</span> each</p>
       ${item.heal ? `<p>🍖 Heals <b>${item.heal}</b> HP when set as combat food.</p>` : ''}
-      ${item.type === 'potion' ? `<p>🧪 ${Object.entries(item.effects || {}).map(([k, v]) => `+${Math.round(v * 100)}% ${k}`).join(' · ')} for 10 minutes</p>` : ''}
+      ${item.type === 'potion' ? `<p>🧪 ${effectText(item.effects)} for ${Math.round((item.duration || 600) / 60)} minutes</p>` : ''}
+      ${item.ward ? `<p>🌡️ Turns aside <b>${Math.round(item.ward * 100)}%</b> of heat attacks</p>` : ''}
+      ${item.use ? `<p class="muted">${item.use}</p>` : ''}
       ${item.stats ? `<p>${Object.entries(item.stats).map(([k, v]) => `+${v} ${k.toUpperCase()}`).join(' · ')}</p>` : ''}
-      ${item.type === 'valuable' ? `<p class="muted">Stolen goods. Nothing crafts with these and no business will touch them — they are worth exactly what a fence will pay.</p>` : ''}
+      ${item.type === 'valuable' && !item.use ? `<p class="muted">Stolen goods. Nothing crafts with these and no business will touch them — they are worth exactly what a fence will pay.</p>` : ''}
     </div>
     <div class="modal-actions">
       <button class="btn btn-sm" data-act="sell-one" data-item="${itemId}">Sell 1</button>
       <button class="btn btn-sm btn-gold" data-act="sell-all-item" data-item="${itemId}">Sell all (🪙 ${fmt(item.sell * qty)})</button>
       ${item.type === 'equipment' ? `<button class="btn btn-sm btn-primary" data-act="equip-item" data-item="${itemId}">Equip</button>` : ''}
       ${item.type === 'food' ? `<button class="btn btn-sm btn-primary" data-act="set-food" data-item="${itemId}">Set as combat food</button>` : ''}
-      ${item.type === 'potion' ? `<button class="btn btn-sm btn-primary" data-act="drink-potion" data-item="${itemId}">🧪 Drink (10 min buff)</button>` : ''}
+      ${item.type === 'potion' ? `<button class="btn btn-sm btn-primary" data-act="drink-potion" data-item="${itemId}">🧪 Drink (${Math.round((item.duration || 600) / 60)} min)</button>` : ''}
       ${item.type === 'tome' ? `<button class="btn btn-sm btn-primary" data-act="learn-tome" data-item="${itemId}">📖 Study tome</button>` : ''}
       <button class="btn btn-sm" data-act="close-modal">Close</button>
     </div>
@@ -606,6 +650,7 @@ function showAscendConfirm() {
            <p>It still takes a toll: <b style="color:var(--danger)">every worker leaves, every storeroom is
              emptied, and each business drops one level</b> (never below 1). Take back any stock you would
              rather sell first.</p>
+           ${shipments().length || shiftPlan('emberforge') ? `<p><b style="color:var(--danger)">Beyond the door:</b> ${shipments().length ? `the ${shipments().length === 1 ? 'shipment' : `${shipments().length} shipments`} still on the road will be called back first, goods and fee, and then reset with the rest of what you carry and store. ` : ''}${shiftPlan('emberforge') ? 'The outpost drops a level (never below 1), its crew leave and its shed is emptied. ' : ''}Realms found, quests, first clears and the trophy stay.</p>` : ''}
            <p style="color:var(--sys-blue)"><b>The Descent goes ${DEEP.CAP_PER_CYCLE} floors deeper
              after this.</b> That is what a cycle buys you now.</p>
            <p class="muted">[ SYSTEM ] Reset will be logged. Settlement will not be reclaimed. This continues to be noted.</p>`
@@ -643,6 +688,49 @@ function handleAction(target) {
       }
       break;
     }
+    // ---- the realms ----
+    case 'realm-select': realmUI.realm = target.dataset.realm; renderView(); break;
+    case 'realm-travel': {
+      if (!travel(target.dataset.realm)) break;
+      if (here() !== HOME) { realmUI.site = 'foundry'; setView('emberforge'); }
+      else if (ui.view === 'emberforge') setView('town');
+      else renderView();
+      break;
+    }
+    case 'realm-site': case 'realm-place': {
+      const to = target.dataset.site || target.dataset.place;
+      if (to === 'atlas' || to === 'cargo') { setView(to); break; }
+      realmUI.site = to; realmUI.said = null; visitSite(to);
+      if (ui.view === 'emberforge') { renderView(); document.getElementById('main-panel').scrollTop = 0; } else setView('emberforge');
+      break;
+    }
+    case 'realm-meet': { const line = meet(target.dataset.person); if (line) realmUI.said = { key: target.dataset.person, line }; renderView(); break; }
+    case 'door-look': lookAtDoor(); realmUI.said = { key: 'door', line: 'It is only an arch. But the dust on the step has been trodden from the other side.' }; renderView(); break;
+    case 'door-ask': askAboutDoor(); realmUI.said = { key: 'door', line: '“I have drawn that arch eleven times,” says Sable Quill, “and in nine of them it is shut. Feed it. Coal, and something with a rune in it. Then stand to one side.”' }; renderView(); break;
+    case 'realm-give': handOver(target.dataset.quest); renderView(); break;
+    case 'realm-trade': trade(target.dataset.id); break;
+    case 'realm-contract': fulfil(target.dataset.id); break;
+    case 'realm-drink': (getItem(target.dataset.item)?.type === 'food' ? eat : drinkPotion)(target.dataset.item); renderView(); break;
+    case 'trophy': toggleTrophy(); break;
+    case 'outpost-improve': improveOutpost('emberforge'); break;
+    case 'outpost-job': setJob('emberforge', target.dataset.job); break;
+    case 'outpost-pause': setPaused('emberforge', !!target.dataset.on); break;
+    case 'outpost-hire': hireCrew('emberforge', target.dataset.worker); break;
+    case 'outpost-dismiss': dismissCrew('emberforge', target.dataset.worker); break;
+    case 'outpost-reroll': rerollCrew('emberforge'); break;
+    case 'cargo-route': realmUI.more = false; setCargoRoute(target.dataset.from); break;
+    case 'cargo-pack': pack(target.dataset.item, Number(target.dataset.qty)); break;
+    case 'cargo-suggest': {
+      const from = cargoDraft().from, load = suggestedLoad(from);
+      setCargoRoute(from);
+      for (const [id, n] of Object.entries(load)) pack(id, n);
+      if (!Object.keys(load).length) emit('notify', { type: 'sys', text: '📦 There is nothing there it can use just now.' });
+      break;
+    }
+    case 'cargo-clear': clearDraft(); break;
+    case 'cargo-send': reserve(); break;
+    case 'cargo-cancel': cancelCargo(target.dataset.id); break;
+    case 'cargo-more': realmUI.more = !realmUI.more; renderView(); break;
     case 'start-action': startSkillAction(target.dataset.skill, target.dataset.action); break;
     case 'stop-activity': stopActivity(); break;
     case 'select-zone': ui.selectedZone = target.dataset.zone; renderView(); break;
@@ -977,7 +1065,14 @@ export function initRenderer() {
   });
 
   on('tick', updateDynamic);
-  initBattleStage({ onEnded: () => { if (ui.view === 'combat') safeRenderView(); } });
+  initBattleStage({ onEnded: () => { if (ui.view === 'combat' || ui.view === 'emberforge') safeRenderView(); } });
+  on('realm-changed', ({ to }) => { showArrival(to); renderView(); });
+  for (const ev of ['cargo-changed', 'outpost-shift', 'outpost-status']) on(ev, () => { if (hubFor(ui.view).id === 'realms') safeRenderView(); });
+  on('realm-first-clear', () => queueModal(`<div class="modal-tag">◈ FIRST CLEAR ◈</div><div class="modal-title">The Crucible Warden</div>
+    <div class="modal-body" style="text-align:center"><img class="rb-trophy-large" src="${ART_ROOT}realms/warden-trophy.png" alt="A trophy made from the Warden's faceplate">
+    <p>The chest closes, the light behind it goes down, and for the first time in forty years somebody can hear the kettle.</p>
+    <p>The trophy stands in Hearthwick, by the door. It is the first and only one. The Warden itself gets back up; it always has.</p></div>
+    <div class="modal-actions"><button class="btn btn-primary" data-act="close-modal">Take it home</button></div>`));
   on('state-changed', safeRenderView);
   on('level-up', renderView);
   on('char-level', renderView);
@@ -988,13 +1083,13 @@ export function initRenderer() {
   let actionRefresh = 0;
   on('action-done', () => {
     const v = ui.view;
-    if (v !== 'inventory' && v !== 'character' && v !== 'skills' && !v.startsWith('skill:')) return;
+    if (v !== 'inventory' && v !== 'character' && v !== 'skills' && v !== 'emberforge' && !v.startsWith('skill:')) return;
     const now = performance.now();
     if (now - actionRefresh < 1500) return;
     actionRefresh = now;
     safeRenderView();
   });
-  on('kill', () => { if (ui.view === 'combat') renderView(); });
+  on('kill', () => { if (watching()) renderView(); });
   on('town-changed', () => { if (ui.view === 'town') safeRenderView(); });
   on('pets-changed', () => { if (ui.view === 'pets') safeRenderView(); });
   on('codex-discovered', () => { if (ui.view === 'codex') safeRenderView(); else renderSidebar(); });
@@ -1042,7 +1137,7 @@ export function initRenderer() {
   on('repo-progress', () => { if (ui.view === 'wastes') safeRenderView(); });
   on('encounter-resolved', () => { if (ui.view === 'town') renderView(); });
   on('combat-crit', ({ damage }) => {
-    if (ui.view === 'combat') spawnSplat('monster-box', `CRIT ${damage}`, '#ff8a8e');
+    if (watching()) spawnSplat('monster-box', `CRIT ${damage}`, '#ff8a8e');
   });
   on('unstable-offer', o => {
     popup('UNSTABLE RIFT', `⚠️ ${o.name}<br><span style="font-size:12px;color:var(--text-dim)">Answer it from the Rifts tab — you have 10 minutes.</span>`, { ttl: 8 });
@@ -1055,9 +1150,12 @@ export function initRenderer() {
     renderView();
   });
   // Town revenue ticks constantly; refresh the view at a calm pace
-  let townRefresh = 0, riftRefresh = 0, petRefresh = 0, wastesRefresh = 0;
+  let cargoRefresh = 0, townRefresh = 0, riftRefresh = 0, petRefresh = 0, wastesRefresh = 0;
   on('tick', ({ dt }) => {
-    if (ui.view === 'town') {
+    if (ui.view === 'cargo' && shipments().length) {
+      cargoRefresh += dt;
+      if (cargoRefresh > 1000) { cargoRefresh = 0; safeRenderView(); }
+    } else if (ui.view === 'town') {
       townRefresh += dt;
       if (townRefresh > 3000) { townRefresh = 0; safeRenderView(); }
     } else if (ui.view === 'wastes') {
@@ -1082,7 +1180,7 @@ export function initRenderer() {
     recentDrops.unshift({ item, qty, tier: tier || item.rarity, t: Date.now() });
     if (recentDrops.length > 12) recentDrops.length = 12;
 
-    if (source === 'combat' && ui.view === 'combat' && !stageShowing()) {
+    if (source === 'combat' && watching() && !stageShowing()) {
       const box = document.getElementById('monster-box');
       if (box) {
         const el = document.createElement('div');
@@ -1099,7 +1197,7 @@ export function initRenderer() {
   });
 
   on('combat-hit', ({ source, damage, missed }) => {
-    if (ui.view !== 'combat') return;
+    if (!watching()) return;
     if (source === 'player') spawnSplat('monster-box', missed ? 'MISS' : '-' + damage, missed ? '#8fa0c4' : '#ffd166');
     else if (source === 'enemy') spawnSplat('player-box', missed ? 'MISS' : '-' + damage, missed ? '#8fa0c4' : '#ff6369');
     else if (source === 'burn') spawnSplat('monster-box', '🔥' + damage, '#ff9d4d');

@@ -9,6 +9,8 @@
 // Slot 1 is always open; slots 2 and 3 unlock at weapon +3 / +5.
 // ============================================================
 
+import { EMBERFORGE_ABILITIES } from './emberforge.js';
+
 export const SLOTS = [
   { id: 'strike',  name: 'Strike',  icon: '⚔️', desc: 'Offensive — fires on your attack' },
   { id: 'guard',   name: 'Guard',   icon: '🛡️', desc: 'Defensive — reacts when you are hit' },
@@ -230,11 +232,14 @@ Object.assign(ABILITIES, {
   },
 });
 
+/** The world's pool: any boss or rift can hand over any of these. */
 export const ABILITY_LIST = Object.values(ABILITIES);
+/** Learned the same way, but found only in the realm that has them. */
+export const REALM_ABILITY_LIST = Object.values(EMBERFORGE_ABILITIES);
 
-export function getAbility(id) { return ABILITIES[id]; }
+export function getAbility(id) { return ABILITIES[id] || EMBERFORGE_ABILITIES[id]; }
 export function abilitiesForSlot(slot) { return ABILITY_LIST.filter(a => a.slot === slot); }
 
 // Tome item id for an ability, e.g. heavy_blow -> tome_heavy_blow
-export const tomeIdFor = abilityId => `tome_${abilityId}`;
+export const tomeIdFor = abilityId => EMBERFORGE_ABILITIES[abilityId]?.tome || `tome_${abilityId}`;
 export const abilityIdFromTome = tomeId => tomeId.replace(/^tome_/, '');

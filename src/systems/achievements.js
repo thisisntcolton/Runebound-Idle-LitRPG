@@ -71,8 +71,11 @@ export function setTitle(title) {
   return true;
 }
 
+/** Nobody inside the box is told what is outside it. */
+export const shownAchievements = () => ACHIEVEMENTS.filter(a => (a.era || 1) <= (state.era || 1) || state.achievements[a.id]);
+
 export function achievementProgress() {
-  const total = ACHIEVEMENTS.length;
+  const total = shownAchievements().length;
   const done = Object.keys(state.achievements).length;
   return { done, total };
 }
@@ -81,7 +84,7 @@ export function initAchievements() {
   // Cheap re-checks on the events that can change conditions.
   for (const ev of ['kill', 'level-up', 'char-level', 'gold', 'quest-complete',
                     'ascended', 'death', 'dungeon-complete', 'enchanted',
-                    'potion-drunk', 'hireling-hired', 'action-done']) {
+                    'potion-drunk', 'hireling-hired', 'action-done', 'realm-tally', 'codex-discovered']) {
     on(ev, checkAchievements);
   }
   // Catch anything the events missed (e.g. migrated saves) shortly after boot.
