@@ -16,9 +16,9 @@ test('art mappings refer only to existing gameplay IDs and shipped pack assets',
   for (const id of Object.keys(furnitureArt)) assert.ok(FURNITURE.some(f => f.id === id), id);
   for (const id of Object.keys(monsterArt)) assert.ok(ZONES.some(z => z.monsters.some(m => m.id === id)), id);
   for (const id of Object.keys(abilityArt)) assert.ok(ABILITIES[id], id);
-  const manifest = JSON.parse(readFileSync(new URL('../docs/runebound-art/asset-manifest.json', import.meta.url)));
+  const assets = ['runebound-art', 'runebound-portal-realms'].flatMap(d => JSON.parse(readFileSync(new URL(`../docs/${d}/asset-manifest.json`, import.meta.url))).assets);
   for (const file of usedArt) {
-    assert.ok(manifest.assets.some(a => a.file === 'runtime/' + file), file);
+    assert.ok(assets.some(a => a.file === 'runtime/' + file), file);
     assert.ok(existsSync(new URL('../public/assets/runebound/runtime/' + file, import.meta.url)), file);
   }
 });

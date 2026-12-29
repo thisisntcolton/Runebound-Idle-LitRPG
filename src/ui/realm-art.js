@@ -27,6 +27,8 @@ export const itemArt = {
   herb_sagewort: 'resources/green-herb', herb_mooncap: 'resources/mushroom',
   bronze_weapon: 'gear/bronze-sword', bronze_helmet: 'gear/bronze-helm',
   iron_weapon: 'gear/iron-longsword', iron_helmet: 'gear/iron-helm', iron_chest: 'gear/iron-chestplate',
+  pr_emberforge_cinder_iron: 'resources/pr_emberforge_cinder_iron', pr_emberforge_smelter_flux: 'resources/pr_emberforge_smelter_flux',
+  pr_emberforge_ember_steel: 'resources/pr_emberforge_ember_steel', pr_bridge_caravan_frame: 'resources/pr_bridge_caravan_frame',
   cutpurse_coin: 'resources/gold-coins', pilfered_goods: 'resources/sack',
 };
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

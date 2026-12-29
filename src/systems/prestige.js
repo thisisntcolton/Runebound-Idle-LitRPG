@@ -40,6 +40,7 @@ function strainTown(town) {
     plot.stock = {};
     plot.progress = 0;
   }
+  if (Object.keys(t.warehouse?.stock || {}).length) { t.warehouse.stock = {}; emptied++; }
   const lost = Object.keys(t.staff || {}).length;
   t.staff = {};
   t.applicants = [];

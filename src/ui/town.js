@@ -2,13 +2,17 @@
 // TOWN VIEW — the map plus its management panels
 // ============================================================
 import { state } from '../core/state.js';
-import { BUILDING_LIST, getBuilding, BUILDING_UNLOCK_LEVEL, MAX_BUILDING_LEVEL,
+import { BUILDING_LIST, CIVIC_LIST, getBuilding, BUILDING_UNLOCK_LEVEL, MAX_BUILDING_LEVEL,
          PLOT_W, PLOT_H, plotCost, upgradeCostFor,
-         INPUT_CATEGORIES, STAFF_TRAITS, REROLL_COST } from '../data/town.js';
+         STAFF_TRAITS, REROLL_COST } from '../data/town.js';
 import { getItem } from '../data/items.js';
 import { townLevel, plotsAvailable, buildingUnlocked, plotReport, plotStaff,
          unassignedStaff, eligibleStock, canAfford, activeTownBuffs,
-         staffSlotsFor, discounted } from '../systems/town.js';
+         staffSlotsFor, discounted, civicBlocked, plotStatus } from '../systems/town.js';
+import { DISTRICTS, getDistrict, districtOfPlot } from '../data/districts.js';
+import { districtStatus, hasBuilding } from '../systems/projects.js';
+import { districtTabs, districtScene, districtGate, hallPanel, warehousePanel, routePanel, orderPanel,
+         statusText, civicArt, needLabel } from './civic.js';
 import { masteryBonus } from '../systems/classes.js';
 import { emptyPlot, lockedPlot, forSalePlot, buildingArt } from './townart.js';
 import { NOTABLES } from '../data/npcs.js';
@@ -20,7 +24,19 @@ import { PLACES } from '../data/places.js';
 import { peopleAt } from '../systems/lives.js';
 
 
-export const townUI = { selectedPlot: null, tab: 'build' };
+export const townUI = { selectedPlot: null, tab: 'build', district: 'old_hearthwick' };
+
+/** Pick a parcel, and look at the district it is in. */
+export function selectPlot(index) {
+  townUI.selectedPlot = index;
+  townUI.tab = 'build';
+  townUI.district = districtOfPlot(index)?.id || 'old_hearthwick';
+}
+export function selectDistrict(id) {
+  if (!getDistrict(id)) return;
+  townUI.district = id;
+  if (districtOfPlot(townUI.selectedPlot)?.id !== id) townUI.selectedPlot = null;
+}
 
 /**
  * The encounter banner. Sits above the map because it is time-limited and
@@ -85,20 +101,41 @@ function townMap() {
     const place = PLACES.find(p => p.id === h.id);
     return `<button class="rb-map-door" style="left:${h.x}%;top:${h.y}%" data-act="enter-place" data-place="${h.id}">${place.name}</button>`;
   }).join('')}</div><nav class="rb-location-list" aria-label="Hearthwick destinations">${links}<button class="btn rb-location-link" data-act="nav" data-view="pets"><strong>Menagerie</strong><small>Your companions & hatchery</small></button></nav>
-  <section class="rb-business-district" aria-label="Business parcels"><h2 class="section-title">The business district</h2><div class="rb-parcel-grid">${state.town.plots.map((plot, index) => {
+  ${businessDistrict()}`;
+}
+
+function businessDistrict() {
+  let d = getDistrict(townUI.district);
+  if (districtStatus(d) === 'hidden') d = DISTRICTS[0];
+  const gate = districtGate(d), many = districtTabs(d.id);
+  return `<section class="rb-business-district" aria-label="Business parcels"><h2 class="section-title">${many ? 'Districts' : 'The business district'}</h2>${many}
+  ${many ? `<p class="panel-desc">${d.blurb || ''}${gate || d.first === 0 ? '' : ' Town-wide bonuses here do not add to Old Hearthwick\'s: only the better of the two counts.'}</p>` : ''}${districtScene(d)}
+  ${gate ?? `<div class="rb-parcel-grid">${state.town.plots.map((plot, index) => {
+    if (index < d.first || index >= d.first + d.plots) return '';
     const available = index < plotsAvailable();
     const def = plot.building ? getBuilding(plot.building) : null;
-    const report = plot.building ? plotReport(index) : null;
-    return `<button class="rb-parcel ${townUI.selectedPlot === index ? 'selected' : ''}" data-act="select-plot" data-plot="${index}" aria-pressed="${townUI.selectedPlot === index}"><svg viewBox="0 0 ${PLOT_W} ${PLOT_H}" aria-hidden="true">${def ? buildingArt(plot.building, PLOT_W, PLOT_H, index) : plot.owned ? emptyPlot(PLOT_W, PLOT_H) : available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H)}</svg><strong>Parcel ${index + 1} · ${def?.name || (plot.building ? 'Unknown building' : plot.owned ? 'Ready to build' : available ? 'For sale' : 'Locked')}</strong><small>${def ? `Level ${plot.level} · ${plotStaff(index).length} staff${report?.starved ? ' · Needs stock' : ''}` : available ? 'Select to manage' : `Town level ${index} required`}</small></button>`;
-  }).join('')}</div></section>`;
+    return `<button class="rb-parcel ${townUI.selectedPlot === index ? 'selected' : ''}" data-act="select-plot" data-plot="${index}" aria-pressed="${townUI.selectedPlot === index}"><svg viewBox="0 0 ${PLOT_W} ${PLOT_H}" aria-hidden="true">${def?.civic ? `<image href="${civicArt(def.id)}" width="${PLOT_W}" height="${PLOT_H}"/>` : def ? buildingArt(plot.building, PLOT_W, PLOT_H, index) : plot.owned ? emptyPlot(PLOT_W, PLOT_H) : available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H)}</svg><strong>Parcel ${index + 1} · ${def?.name || (plot.building ? 'Unknown building' : plot.owned ? 'Ready to build' : available ? 'For sale' : 'Locked')}</strong><small>${def?.civic ? 'Select to manage' : def ? `Level ${plot.level} · ${plotStaff(index).length} staff · ${statusText(index)}` : available ? 'Select to manage' : `Town level ${index} required`}</small></button>`;
+  }).join('')}</div>`}</section>`;
 }
 // ---------------- Plot detail ----------------
 
+function civicCards(index) {
+  return CIVIC_LIST.filter(def => districtOfPlot(index)?.id === def.district && !hasBuilding(def.id)).map(def => {
+    const ok = !civicBlocked(index, def) && canAfford(def.cost);
+    return `<div class="card"><div class="card-title"><span class="card-icon">${def.icon}</span> ${def.name} <span class="pill">Civic</span></div>
+      <img class="rb-civic-art" src="${civicArt(def.id)}" alt="">
+      <div class="card-sub">${def.desc}</div><div class="card-sub" style="font-style:italic;opacity:0.7">${def.blurb}</div>
+      <div class="card-sub">One per town · no staff, no wages, no town bonus</div>
+      <div class="card-yield"><span>${costLine(def.cost)}</span></div>
+      <button class="btn btn-sm ${ok ? 'btn-primary' : ''} btn-block" data-act="build" data-plot="${index}" data-building="${def.id}" ${ok ? '' : 'disabled'}>Build</button></div>`;
+  }).join('');
+}
+
 function buildMenu(index) {
-  const cards = BUILDING_LIST.map(def => {
+  const cards = civicCards(index) + BUILDING_LIST.map(def => {
     const unlocked = buildingUnlocked(def.id);
     const afford = canAfford(def.cost);
-    const inputs = Object.keys(def.inputs || {}).map(c => INPUT_CATEGORIES[c]?.label).join(' + ') || 'nothing';
+    const inputs = Object.keys(def.inputs || {}).map(needLabel).join(' + ') || 'nothing';
     return `
       <div class="card ${unlocked ? '' : 'locked'}">
         <div class="card-title"><span class="card-icon">${def.icon}</span> ${def.name}</div>
@@ -126,14 +163,14 @@ function stockPanel(index, report) {
     const ok = have >= need;
     return `<div class="shop-row">
       <div class="shop-row-info">
-        <div class="shop-row-title">${INPUT_CATEGORIES[cat]?.label}</div>
+        <div class="shop-row-title">${needLabel(cat)}</div>
         <div class="shop-row-desc" style="color:${ok ? 'var(--text-dim)' : 'var(--danger)'}">
           ${fmt(have)} in stock · uses ${need} per shift · ${ok ? `${report.cyclesLeft} shifts left` : 'OUT OF STOCK'}</div>
       </div>
     </div>`;
   }).join('');
 
-  const eligible = eligibleStock(def.id);
+  const eligible = eligibleStock(index);
   const supply = eligible.length ? eligible.map(item => `
     <div class="shop-row">
       <div style="font-size:20px">${item.icon}</div>
@@ -157,6 +194,7 @@ function stockPanel(index, report) {
 
   return `
     ${rows}
+    ${routePanel(index, report)}
     <div class="section-title">📦 Supply from your bags</div>
     ${supply}
     ${held ? `<div class="section-title">🏬 Currently stocked</div>${held}` : ''}`;
@@ -207,7 +245,7 @@ function staffPanel(index, report) {
       </div>
       <button class="btn btn-sm btn-primary" data-act="assign-staff" data-staff="${s.id}" data-plot="${index}">Assign</button>
     </div>`;
-  }).join('') : '<div class="muted">Nobody on the bench. Hire from the Town Hall tab.</div>';
+  }).join('') : '<div class="muted">Nobody on the bench. Hire from the notices further down.</div>';
 
   return `
     <div class="muted" style="margin-bottom:10px">${onSite.length} / ${staffSlotsFor(report.def)} positions filled.
@@ -244,6 +282,9 @@ function plotDetail(index) {
   if (!report) return `<div class="card"><div class="card-title">A building this version does not know</div>
     <div class="card-sub">It came from a newer version of Runebound. It is safe where it stands. Reload the page to manage it.</div></div>`;
   const def = report.def;
+  if (def.civic) return `<div class="section-title">${def.icon} ${def.name}</div>
+    ${def.id === 'pr_town_hall' ? hallPanel() : warehousePanel()}
+    <button class="btn btn-sm btn-danger" style="margin-top:12px" data-act="demolish" data-plot="${index}">Demolish</button>`;
   const upCost = plot.level < MAX_BUILDING_LEVEL ? upgradeCostFor(def, plot.level) : null;
   const tabs = [['build', '📊 Overview'], ['stock', '📦 Stock'], ['staff', '👥 Staff']];
 
@@ -260,9 +301,11 @@ function plotDetail(index) {
       <div><div class="muted">SHIFT LENGTH</div><div class="shop-row-title">${(report.cycleMs / 1000).toFixed(0)}s</div></div>
       <div><div class="muted">STAFF</div><div class="shop-row-title">${report.mods.count}/${staffSlotsFor(def)}</div></div>
     </div>
+    ${report.order ? `<div class="stat-points-banner">🛠️ Making ${report.makes} ${getItem(report.order.makes).name}${report.makes > 1 ? 's' : ''} a shift for the town. Wages only.</div>` : ''}
     ${!report.staffed ? '<div class="stat-points-banner" style="border-color:var(--gold);color:var(--gold)">💤 No staff assigned — this building is idle.</div>' : ''}
-    ${report.starved ? '<div class="stat-points-banner" style="border-color:var(--danger);color:var(--danger)">⚠ Out of materials — stock it or it stops earning.</div>' : ''}
-    ${report.profitPerCycle < 0 && report.staffed ? '<div class="stat-points-banner" style="border-color:var(--danger);color:var(--danger)">📉 Wages exceed revenue. Upgrade the building or hire cheaper staff.</div>' : ''}
+    ${plotStatus(index) === 'raided' ? `<div class="stat-points-banner" style="border-color:var(--danger);color:var(--danger)">⚠ ${statusText(index)}. Nothing is made and nobody is paid until then.</div>` : ''}
+    ${plotStatus(index) === 'starved' ? '<div class="stat-points-banner" style="border-color:var(--danger);color:var(--danger)">⚠ Out of materials — stock it or it stops earning.</div>' : ''}
+    ${report.profitPerCycle < 0 && report.staffed && !report.order ? '<div class="stat-points-banner" style="border-color:var(--danger);color:var(--danger)">📉 Wages exceed revenue. Upgrade the building or hire cheaper staff.</div>' : ''}
 
     <div style="display:flex;gap:8px;margin:14px 0">
       ${tabs.map(([id, label]) => `<button class="btn btn-sm ${townUI.tab === id ? 'btn-primary' : ''}" data-act="town-tab" data-tab="${id}">${label}</button>`).join('')}
@@ -272,6 +315,7 @@ function plotDetail(index) {
       : townUI.tab === 'staff' ? staffPanel(index, report)
       : `
         <div class="panel-desc">${def.blurb}</div>
+        ${orderPanel(index, report)}
         ${def.buff ? `<div class="card"><div class="card-title">🏘️ Town bonus</div>
           <div class="card-sub">${def.buff.label} — currently <b>+${Math.round(def.buff.value * plot.level * 100)}%</b> while staffed.</div></div>` : ''}
         ${upCost ? `
@@ -319,7 +363,7 @@ function townHall() {
   }).join('') : '<div class="muted">Nobody on the payroll yet.</div>';
 
   return `
-    <div class="section-title">🏛️ Town Hall — applicants</div>
+    <div class="section-title">🪧 Hiring notices</div>
     <div class="panel-desc">Hiring costs a signing fee up front; after that each completed shift pays their wage from your gold.
     A business with no staff produces nothing.</div>
     <div class="card-grid">${rows || '<div class="muted">No applicants right now.</div>'}</div>
@@ -408,12 +452,12 @@ export function townPanel() {
       return nextParcel !== null
         ? `<div class="stat-points-banner">◈ Town level ${lvl} — parcel ${avail + 1} unlocks at town level ${nextParcel}.
              Build or upgrade anything to raise it.</div>`
-        : `<div class="stat-points-banner">◈ Town level ${lvl} — every parcel in Hearthwick is available.</div>`;
+        : `<div class="stat-points-banner">◈ Town level ${lvl} — every parcel in ${(state.era || 1) >= 2 ? 'Old Hearthwick' : 'Hearthwick'} is available.</div>`;
     })()}
     ${encounterBanner()}
     ${visitorBlock()}
     <div class="shop-row" style="border-color:var(--border-bright);gap:22px;flex-wrap:wrap">
-      <div><div class="muted">PARCELS</div><div class="shop-row-title">${owned}/${plotsAvailable()}</div></div>
+      <div><div class="muted">PARCELS</div><div class="shop-row-title">${owned}/${Math.max(plotsAvailable(), owned)}</div></div>
       <div><div class="muted">POPULATION</div><div class="shop-row-title">${population()}</div></div>
       <div><div class="muted">LIFETIME REVENUE</div><div class="shop-row-title yield-gold">🪙 ${fmt(t.lifetimeRevenue || 0)}</div></div>
       <div><div class="muted">SHIFTS WORKED</div><div class="shop-row-title">${fmtInt(t.cycles || 0)}</div></div>

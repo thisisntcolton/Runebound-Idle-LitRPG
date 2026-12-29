@@ -44,11 +44,15 @@ function seed(n) { Math.random = () => { n |= 0; n = n + 0x6D2B79F5 | 0; let t =
 
 // ---------- Shard curves ----------
 const LIVE = s => 1 + 0.02 * s;
+/** Today's 2% a shard up to 50, then the same slope easing towards a ceiling of `c`. */
+const ceiling = c => s => s <= 50 ? LIVE(s) : 2 + (c - 2) * (1 - Math.exp(-(s - 50) * 0.02 / (c - 2)));
 const CURVES = {
   'A live, linear': LIVE,
   'B soft log after 50': s => 1 + 0.02 * Math.min(s, 50) + 0.25 * Math.log2(1 + Math.max(0, s - 50) / 25),
   'C square root after 50': s => s <= 50 ? LIVE(s) : 1 + Math.sqrt(s / 50),
-  'D saturating at 5x': s => s <= 50 ? LIVE(s) : 2 + 3 * (1 - Math.exp(-(s - 50) / 150)),
+  'D ceiling 5x': ceiling(5),
+  'E ceiling 7.5x': ceiling(7.5),
+  'F ceiling 10x': ceiling(10),
 };
 const SHARDS = [0, 50, 100, 250, 500, 1000];
 
@@ -81,7 +85,7 @@ function player(p) {
 const setLevel = (id, l) => { core.state.skills[id].xp = xpForLevel(l); };
 function bestAction(id, level) {
   let best = null, rate = 0;
-  for (const a of SKILLS[id].actions) if (a.level <= level) {
+  for (const a of SKILLS[id].actions) if (a.level <= level && core.actionOpen(a)) {
     const r = a.xp / core.actionTime(id, a); if (r > rate) { rate = r; best = a; }
   }
   return best;
@@ -272,5 +276,104 @@ for (const id of Object.keys(MASTERIES)) {
   const r = report.classes[id];
   out(`  ${id.padEnd(12)} XP ${pad(big(r.xp))} (${big(r.xpLow)}-${big(r.xpHigh)})   gold ${pad(big(r.gold))}   deaths ${r.deaths}`);
 }
+
+// ---------- Ceilings ----------
+//
+// The shard bonus is one factor in the live XP and gold chains, so a curve is
+// played on the real code by giving the player the number of shards that the
+// LIVE formula turns into the same multiplier.
+const CEILINGS = Object.fromEntries(Object.entries(CURVES).filter(([n]) => /live|ceiling/.test(n)));
+const as = (f, shards) => (f(shards) - 1) / 0.02;
+const HELD = [15, 60, 100, 150, 300, 500, 1000, 2000];
+out('\n=== 10. WHAT A CEILING DOES TO A PLAYER ON THE DAY IT ARRIVES (multiplier, and change from live) ===');
+out('  ' + 'shards held'.padEnd(20) + HELD.map(s => pad(s, 14)).join(''));
+report.ceilings = { held: HELD, day: {}, next: {}, past99: {}, town: {} };
+for (const [name, f] of Object.entries(CEILINGS)) {
+  report.ceilings.day[name] = HELD.map(s => [f(s), f(s) / LIVE(s) - 1]);
+  report.ceilings.next[name] = HELD.map(s => 100 * (f(s + 10) / f(s) - 1));
+  out('  ' + name.padEnd(20) + report.ceilings.day[name].map(([m, d]) => pad(`${m.toFixed(2)}x ${d < -.0005 ? `${(100 * d).toFixed(0)}%` : '='}`, 14)).join(''));
+  out('  ' + '  +10 shards adds'.padEnd(20) + report.ceilings.next[name].map(v => pad(`${v.toFixed(1)}%`, 14)).join(''));
+}
+out('\n=== 11. ONE SKILL, 99 TO 120 / 150 / 199, IN ACTIVE HOURS (median skill), BY SHARDS HELD ===');
+for (const [who, balances] of [['New to Era II', [60, 150]], ['Established Era II', [300, 500]], ['Shard hoarder', [1000, 2000]]]) for (const held of balances) {
+  const row = {};
+  for (const [name, f] of Object.entries(CEILINGS)) { player({ ...PROFILES[who], shards: as(f, held) }); row[name] = [120, 150, 199].map(g => quantile(TRAINABLE_SKILLS.map(id => hoursBetween(id, 99, g)), .5)); }
+  report.ceilings.past99[`${who}, ${held}`] = row;
+  out('  ' + `${who}, ${held}`.padEnd(26) + Object.entries(row).map(([n, r]) => pad(`${n.replace(/^. (ceiling )?/, '').replace(', linear', '')}: ${r.map(h => h.toFixed(1)).join(' / ')}`, 27)).join(''));
+}
+out('\n=== 12. TOWN NET AN HOUR, ONE OF EACH AT LEVEL 5, BY SHARDS HELD ===');
+out('  ' + 'shards held'.padEnd(20) + [60, 150, 300, 500, 1000, 2000].map(s => pad(s, 11)).join(''));
+function netHour(setup, runs = 3, hours = 1) {
+  const nets = [];
+  for (let k = 0; k < runs; k++) { seed(100 + k); setup(); core.state.gold = 1e12; const b = core.state.gold; for (let t = 0; t < 3600 * hours; t++) town.tickTown(1000); nets.push((core.state.gold - b) / hours); }
+  return quantile(nets, .5);
+}
+for (const [name, f] of Object.entries(CEILINGS)) {
+  report.ceilings.town[name] = [60, 150, 300, 500, 1000, 2000].map(s => netHour(() => { player({ ...PROFILES['New to Era II'], shards: as(f, s) }); townOf(Object.keys(BUILDINGS), 5); }));
+  out('  ' + name.padEnd(20) + report.ceilings.town[name].map(v => pad(big(v), 11)).join(''));
+}
+
+// ---------- Milestone 1 ----------
+const { PROJECTS } = await import('../src/data/districts.js');
+const { CIVIC_BUILDINGS, WORK_ORDERS } = await import('../src/data/town.js');
+const wh = await import('../src/systems/warehouse.js');
+const done = ids => Object.fromEntries(ids.map(id => [id, { given: {}, doneAt: 1 }]));
+const ALL = PROJECTS.map(p => p.id);
+out('\n=== 13. WHAT THE MERCHANT QUARTER COSTS, IN HOURS ===');
+out('  Making hours: gathering and smelting every item yourself, one at a time, no hirelings.');
+out('  Gold hours: earned only by a nine-business town (one of each, level 3), with nothing sold by hand.');
+const makers = Object.entries(SKILLS).flatMap(([skill, d]) => (d.actions || []).map(a => ({ skill, a })));
+const maker = id => makers.filter(m => m.a.output?.[id]).sort((x, y) => x.a.level - y.a.level)[0];
+function makeMs(id) { // one unit, everything in it included
+  const o = Object.values(WORK_ORDERS).find(w => w.makes === id);
+  if (o) return Object.entries(o.inputs).reduce((n, [i, q]) => n + q * makeMs(i), 0);
+  const m = maker(id); if (!m) return 0;
+  return (core.actionTime(m.skill, m.a) + Object.entries(m.a.input || {}).reduce((n, [i, q]) => n + q * makeMs(i), 0)) / m.a.output[id];
+}
+const steps = [
+  ['Charter (3 plots)', PROJECTS[0].needs], ['Town Hall', { gold: CIVIC_BUILDINGS.pr_town_hall.cost.gold, ...CIVIC_BUILDINGS.pr_town_hall.cost.items }],
+  ['Cinderworks Gate', PROJECTS[1].needs], ['Warehouse', { gold: CIVIC_BUILDINGS.pr_warehouse.cost.gold, ...CIVIC_BUILDINGS.pr_warehouse.cost.items }], ['Great Warehouse', PROJECTS[2].needs]];
+report.m1 = { steps: {} };
+for (const [who, held] of [['New to Era II', 60], ['Established Era II', 300]]) {
+  const income = netHour(() => { player(PROFILES[who]); townOf(Object.keys(BUILDINGS), 3); });
+  player(PROFILES[who]); core.state.town.projects = done(ALL);
+  let tg = 0, tm = 0; const rows = steps.map(([name, needs]) => {
+    const g = needs.gold / income, m = Object.entries(needs).reduce((n, [id, q]) => id === 'gold' ? n : n + q * makeMs(id), 0) / 3.6e6; tg += g; tm += m;
+    return [name, g, m];
+  });
+  report.m1.steps[who] = { income, rows, gold: tg, making: tm };
+  out(`  ${who} (${held} shards, town earns ${big(income)}/h): ` + rows.map(([n, g, m]) => `${n} ${g.toFixed(1)}h gold + ${m.toFixed(1)}h making`).join('; ') + `; ALL ${tg.toFixed(1)}h + ${tm.toFixed(1)}h`);
+}
+out('  Not makeable by a skill (found or bought): ' + [...new Set(steps.flatMap(([, n]) => Object.keys(n)))].filter(id => id !== 'gold' && !maker(id) && !Object.values(WORK_ORDERS).some(o => o.makes === id)).join(', '));
+
+out('\n=== 14. WHAT THE QUARTER DOES TO TOWN INCOME (60 shards, level 3, net gold an hour) ===');
+const base = () => { player(PROFILES['New to Era II']); townOf(Object.keys(BUILDINGS), 3); };
+const extra = (list, projects = ALL) => { base(); core.state.town.projects = done(projects); town.initTown(); let n = 500;
+  list.forEach((id, k) => { const plot = core.state.town.plots[9 + k], def = BUILDINGS[id]; Object.assign(plot, { owned: true, building: id, level: def ? 3 : 1, stock: def ? Object.fromEntries(Object.keys(def.inputs).map(c => [BINS[c], 1e9])) : {} });
+    if (def) for (let j = 0; j < town.staffSlotsFor(def); j++) core.state.town.staff['x' + n] = { ...STAFF(n++), assigned: 9 + k }; }); };
+const cases = {
+  'Nine plots, as live': base,
+  '+ 3 more businesses (no civics)': () => extra(['smithy', 'inn', 'cafe']),
+  '+ Hall, Warehouse, 1 business': () => extra(['pr_town_hall', 'pr_warehouse', 'smithy']),
+  '  same, one smithy on frames': () => { extra(['pr_town_hall', 'pr_warehouse', 'smithy']); town.setOrder(11, 'caravan_frame'); core.state.town.plots[11].stock = { pr_emberforge_ember_steel: 1e9, elder_log: 1e9 }; },
+};
+report.m1.town = {};
+for (const [name, f] of Object.entries(cases)) { const v = report.m1.town[name] = netHour(f, 5); out('  ' + name.padEnd(36) + pad(big(v), 10) + `  ${(100 * (v / report.m1.town['Nine plots, as live'] - 1)).toFixed(0)}%`); }
+{ // The same finite goods, on four businesses: split by guesswork, or shared from the shelves.
+  const goods = 4000, list = ['market_stall', 'market_stall', 'market_stall', 'market_stall'], levels = [1, 2, 4, 5];
+  const set = () => { player(PROFILES['New to Era II']); core.state.town.projects = done(ALL); core.state.town.unlocked = true; town.initTown(); core.state.town.plots[10] = { owned: true, building: 'pr_warehouse', level: 1, stock: {}, progress: 0 };
+    list.forEach((b, i) => { Object.assign(core.state.town.plots[i], { owned: true, building: b, level: levels[i], stock: {} }); core.state.town.staff['q' + i] = { ...STAFF(i), assigned: i }; }); };
+  const row = [['split evenly by hand', () => { set(); list.forEach((_, i) => { core.state.town.plots[i].stock.iron_ore = goods / 4; }); }], ['shared from the Warehouse', () => { set(); core.state.inventory.iron_ore = goods; wh.deposit('iron_ore'); }]]
+    .map(([n, f]) => [n, 8 * netHour(f, 3, 8)]);
+  report.m1.sharing = row; out(`  ${goods} iron ore, four stalls of different levels, 8 hours: ` + row.map(([n, v]) => `${n} ${big(v)}`).join(', '));
+}
+{ const v = id => getItem(id).sell, ore = 'pr_emberforge_cinder_iron';
+  player(PROFILES['New to Era II']); core.state.town.projects = done(ALL);
+  const perHour = (id, skill) => v(id) * 3.6e6 / makeMs(id);
+  report.m1.value = Object.fromEntries(['runite_ore', ore, 'runite_bar', 'pr_emberforge_ember_steel', 'pr_bridge_caravan_frame'].map(id => [id, perHour(id)]));
+  out('  Vendor gold for an hour of making, before multipliers: ' + Object.entries(report.m1.value).map(([id, n]) => `${getItem(id).name} ${big(n)}`).join(', '));
+  const xp = (skill, id) => { const a = SKILLS[skill].actions.find(x => x.id === id); return a.xp * 3.6e6 / core.actionTime(skill, a); };
+  report.m1.xp = { runite: xp('mining', 'runite'), cinder: xp('mining', 'cinder_iron'), runite_bar: xp('smithing', 'runite_bar'), ember_steel: xp('smithing', 'ember_steel') };
+  out('  Base XP an hour: ' + Object.entries(report.m1.xp).map(([n, x]) => `${n} ${big(x)}`).join(', ')); }
 if (JSON_OUT) console.log(JSON.stringify(report, null, 1));
 

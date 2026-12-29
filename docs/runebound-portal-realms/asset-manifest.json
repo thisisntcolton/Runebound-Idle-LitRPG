@@ -1,0 +1,60 @@
+{
+ "note": "Runtime art imported from art/idle-realms-assets for Milestone 1. Nothing else from that branch is in the game.",
+ "assets": [
+  {
+   "file": "runtime/locations/merchant-quarter.webp",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 403194,
+   "sha256": "fc7ea293f6a640a50e8b3c162781d8ad05b776bf83ba342a02877c6e8fc02a27"
+  },
+  {
+   "file": "runtime/buildings/pr_town_hall.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 94964,
+   "sha256": "57f2fcd47ebef7a5a81bd848b2d84cdf2968ab7ce6aedd1c738cdeddbfd08771"
+  },
+  {
+   "file": "runtime/buildings/pr_warehouse.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 78882,
+   "sha256": "a997d3eef52f57add7cae4137739b41308a846dc9c5c73704ee936a854600f74"
+  },
+  {
+   "file": "runtime/buildings/pr_warehouse_advanced.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 73864,
+   "sha256": "1d08edcba7ccaad5ca7cc654d9dc6fa2fdc536f65583d2dbfdee4c50288e7105"
+  },
+  {
+   "file": "runtime/buildings/buildings-legacy.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "bytes": 816371,
+   "sha256": "af76d9d64154cfaeef94c10ce20432fbe1d799fb813c4cfe09650a5a4b34f92a"
+  },
+  {
+   "file": "runtime/resources/pr_bridge_caravan_frame.png",
+   "pack": "PR-ART-001-hearthwick-portals",
+   "how": "cut from atlases/bridge-resource-icons.png, x256 y128 128x128",
+   "bytes": 23840,
+   "sha256": "981c439843ad3c42c1ba89499b13e7174c72af4632e1516a9c76aebfa904397d"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_cinder_iron.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 20791,
+   "sha256": "7033dd0baf43cecddd673abbe7301fb06116f8d08a858269f5a9c5835b84dbe0"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_smelter_flux.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 19348,
+   "sha256": "ed6c138c872caa94156a9059d5e958b8f026a8cbe7f44f0288f319330d3f3a35"
+  },
+  {
+   "file": "runtime/resources/pr_emberforge_ember_steel.png",
+   "pack": "PR-ART-002-emberforge",
+   "bytes": 16856,
+   "sha256": "b240953ed830c69a00c6e39b7d3fe24e790da1098512212469977a0b09e75a44"
+  }
+ ]
+}

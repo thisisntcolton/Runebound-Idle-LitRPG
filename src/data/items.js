@@ -266,6 +266,15 @@ def({ id: 'adamant_bar',    name: 'Adamant Bar',    icon: '🟢', type: 'resourc
 def({ id: 'voidiron_bar',   name: 'Voidiron Bar',   icon: '⬜', type: 'resource', rarity: 'epic',      sell: 6200 });
 def({ id: 'starfall_bar',   name: 'Starfall Bar',   icon: '✨', type: 'resource', rarity: 'legendary', sell: 22000 });
 
+// ---------- Emberforge ----------
+// Freight through the Cinderworks Gate (data/districts.js). Priced between
+// runite and adamant, and nothing here is worth more than what went into it
+// once the wages are paid: this is a supply line, not a mint.
+def({ id: 'pr_emberforge_cinder_iron',  name: 'Cinder Iron',   icon: '🟥', type: 'resource',  rarity: 'epic', sell: 330 });
+def({ id: 'pr_emberforge_smelter_flux', name: 'Smelter Flux',  icon: '🧂', type: 'resource',  rarity: 'uncommon', sell: 35 });
+def({ id: 'pr_emberforge_ember_steel',  name: 'Ember Steel',   icon: '♨️', type: 'resource',  rarity: 'epic', sell: 780 });
+def({ id: 'pr_bridge_caravan_frame',    name: 'Caravan Frame', icon: '🛞', type: 'component', rarity: 'epic', sell: 1500 });
+
 // ---------- Fishing ----------
 def({ id: 'raw_glasseel',   name: 'Glass Eel',      icon: '🐍', type: 'resource', rarity: 'rare',      sell: 580 });
 def({ id: 'raw_sunfish',    name: 'Sunfish',        icon: '🐠', type: 'resource', rarity: 'epic',      sell: 1750 });

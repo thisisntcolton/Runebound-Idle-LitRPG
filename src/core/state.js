@@ -148,6 +148,9 @@ export function defaultState() {
       extraPopulation: 0,
       visitor: null,
       nextVisitorAt: 0,
+      // civic life (data/districts.js, systems/projects.js, systems/warehouse.js)
+      projects: {},       // projectId -> { given: { gold|itemId: n }, doneAt }
+      warehouse: { stock: {}, keep: {}, routes: {}, collect: false },
       timesRazed: 0,
       lifetimeRevenueAllCycles: 0,
     },
@@ -240,6 +243,10 @@ export let state = defaultState();
 export function replaceState(next) { state = next; }
 
 // ---------------- Derived values ----------------
+
+/** Some work only exists once the town has opened the way to it. */
+export const projectDone = id => !!state.town?.projects?.[id]?.doneAt;
+export const actionOpen = action => !action?.requires || projectDone(action.requires);
 
 /**
  * The ceiling on every skill, right now.

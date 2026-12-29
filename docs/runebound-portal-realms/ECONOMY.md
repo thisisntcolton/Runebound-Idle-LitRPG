@@ -1,6 +1,6 @@
 # Economy and progression report
 
-`npm run sim:era2` prints every table here in about ten seconds. It runs the game's own code; the candidate curves exist only in the simulator.
+`npm run sim:era2` prints every table here in about twenty seconds. It runs the game's own code; the candidate curves exist only in the simulator.
 
 **Assumptions.** Crafting materials are supplied, the player always picks the best available action, and five upgrade ranks plus hirelings are owned from the start. Early cycles therefore look faster than they are. Compare the rows with each other; do not read them as playtime promises.
 

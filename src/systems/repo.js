@@ -394,7 +394,7 @@ export function recoverCamp(campId) {
   let what = 'your property';
   if (held.kind === 'building') {
     const plot = state.town.plots[held.plotIndex];
-    if (plot?.building) plot.level += 1;
+    if (plot?.building && !getBuilding(plot.building)?.civic) plot.level += 1;
     what = `${getBuilding(held.building)?.name || 'your building'} is whole again`;
   } else if (held.kind === 'enchant') {
     if (!state.enchants) state.enchants = {};

@@ -165,7 +165,41 @@ export const BUILDINGS = {
 };
 
 export const BUILDING_LIST = Object.values(BUILDINGS);
-export function getBuilding(id) { return BUILDINGS[id]; }
+
+// ---------------- Civic buildings ----------------
+//
+// One of each, in the Merchant Quarter, on a parcel a business could have
+// had. They run no shifts, hire nobody and give no town-wide bonus, so they
+// are kept out of BUILDINGS and everything that counts businesses.
+const CIVIC = { civic: true, district: 'merchant_quarter', staffSlots: 0, cycleMs: Infinity, inputs: {}, revenue: [0, 0] };
+export const CIVIC_BUILDINGS = {
+  pr_town_hall: {
+    ...CIVIC, id: 'pr_town_hall', name: 'Town Hall', icon: '🏛️',
+    blurb: 'Marrow has opinions about the roof. He has had them in writing, twice.',
+    desc: 'Runs civic projects and keeps an eye on every business at once.',
+    cost: { gold: 400000, items: { elder_log: 60, runite_bar: 15 } },
+  },
+  pr_warehouse: {
+    ...CIVIC, id: 'pr_warehouse', name: 'Warehouse', icon: '🏚️',
+    blurb: 'Dry, plain, and enormous. Everything in it has a label.',
+    desc: 'One shared store for every business. Send goods where they are needed, and mark what must be kept back.',
+    cost: { gold: 300000, items: { elder_log: 80, steel_bar: 60 } },
+  },
+};
+export const CIVIC_LIST = Object.values(CIVIC_BUILDINGS);
+export function getBuilding(id) { return BUILDINGS[id] || CIVIC_BUILDINGS[id]; }
+
+// ---------------- Work orders ----------------
+//
+// Goods a business makes FOR the town instead of for customers. An order
+// takes exact items, pays the usual wages, earns nothing, and makes one
+// finished part per building level each shift.
+export const WORK_ORDERS = {
+  smithy: {
+    id: 'caravan_frame', name: 'Caravan Frames', project: 'cinderworks_gate',
+    inputs: { pr_emberforge_ember_steel: 2, elder_log: 3 }, makes: 'pr_bridge_caravan_frame',
+  },
+};
 
 // Buildings unlock as the town grows
 export const BUILDING_UNLOCK_LEVEL = {
@@ -196,6 +230,8 @@ export const INPUT_CATEGORIES = {
   any_bar:      { label: 'any metal bar',    match: item => item.id.endsWith('_bar') },
   any_log:      { label: 'any log',          match: item => item.id.endsWith('_log') },
 };
+/** A need is a category above or, in a work order, one exact item. */
+export const fitsNeed = (need, item) => INPUT_CATEGORIES[need] ? INPUT_CATEGORIES[need].match(item) : item.id === need;
 
 // ---------------- Staff ----------------
 export const STAFF_TRAITS = {
