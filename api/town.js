@@ -19,6 +19,7 @@
 // ============================================================
 import { getSession } from './_lib/session.js';
 import { db, ensureSchema, json } from './_lib/db.js';
+import { resetEpochOf } from '../src/core/reset.js';
 
 const MAX_NOTE = 140;
 const MAX_PLOTS = 12;
@@ -115,6 +116,12 @@ export async function PUT(request) {
     const snapshot = cleanSnapshot(body?.snapshot || {});
     await ensureSchema();
     const sql = db();
+    // A tab left open through a reset must not put the old town back on show.
+    const saves = await sql`
+      SELECT data->>'resetEpoch' AS reset_epoch FROM saves WHERE user_id = ${session.userId} LIMIT 1`;
+    if (resetEpochOf(body) < resetEpochOf({ resetEpoch: saves[0]?.reset_epoch })) {
+      return json({ error: 'save_reset' }, 409);
+    }
     const users = await sql`SELECT display_name FROM users WHERE id = ${session.userId} LIMIT 1`;
     const name = users[0]?.display_name || 'Somebody';
     await sql`

@@ -1682,3 +1682,12 @@ body.era-wastes .ascend-shards-preview { color: #c9b6f0; text-shadow: 0 0 20px r
 .beat-neutral  { color: var(--text-dim); }
 .beat-bad      { color: #d8a35c; }
 .beat-disaster { color: var(--danger); }
+
+/* ---------- Reset dialog ---------- */
+.reset-phrase {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 6px;
+  min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px;
+}
+.reset-error { min-height: 1.4em; font-weight: 600; }
+#reset-dialog .modal-body p { margin: 0 0 10px; }
+#modal-window .save-io { margin-top: 6px; }

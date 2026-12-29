@@ -13,6 +13,7 @@ import { levelForXp, MAX_LEVEL } from '../../src/core/xp.js';
 import { TITLE_SET } from '../../src/data/achievements.js';
 
 import { SKILL_IDS as KNOWN_SKILLS } from '../../src/data/skills.js';
+import { resetEpochOf } from '../../src/core/reset.js';
 
 export const MAX_SAVE_BYTES = 512 * 1024;      // 512 KB
 const MAX_XP = 1e12;                            // far beyond level 99 (~13M)
@@ -53,6 +54,7 @@ export function validateSave(raw) {
   const save = {
     ...raw,
     skills,
+    resetEpoch: resetEpochOf(raw),
     gold: clampNum(raw.gold, MAX_CURRENCY),
     lifetimeGold: clampNum(raw.lifetimeGold, MAX_CURRENCY),
     shards: clampNum(raw.shards, MAX_COUNT),

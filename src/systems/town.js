@@ -8,10 +8,11 @@ import { BUILDINGS, BUILDING_LIST, getBuilding, BUILDING_UNLOCK_LEVEL,
          REROLL_COST, plotsUnlockedAt, WAGES } from '../data/town.js';
 import { getItem } from '../data/items.js';
 import { addGold, spendGold, addItem, removeItem, itemCount } from './inventory.js';
+import { afterGarnish } from './ledger.js';
 import { emit } from '../core/events.js';
 import { plotHalted } from './unstable.js';
 import { residentBonus } from './npcs.js';
-import { classBonus, buyPrice, homeBonus } from '../core/state.js';
+import { classBonus, buyPrice, homeBonus, goldMultiplier } from '../core/state.js';
 
 // ---------------- Helpers ----------------
 
@@ -273,42 +274,42 @@ function categoryEntries(plot, category) {
     .sort((a, b) => (a.item.sell || 0) - (b.item.sell || 0));
 }
 
-/**
- * What `need` units of a category are WORTH, without consuming them.
- * Cheapest first, matching what consumeCategory will actually take, so the
- * projection the UI shows is the number the next shift really pays.
- */
-function categoryValue(plot, category, need) {
-  let taken = 0, value = 0;
-  for (const e of categoryEntries(plot, category)) {
-    if (taken >= need) break;
-    const take = Math.min(e.qty, need - taken);
-    value += take * (e.item.sell || 0);
-    taken += take;
-  }
-  return value;
+/** Units of each category one shift uses, after thrifty staff. */
+function shiftNeeds(plot, def, mods) {
+  return Object.fromEntries(Object.entries(def.inputs || {})
+    .map(([cat, qty]) => [cat, Math.max(1, Math.ceil(qty * plot.level * (1 - mods.inputSave)))]));
 }
 
 /**
- * Consume `need` units matching a category, cheapest items first, and
- * return the vendor value of what was taken.
+ * What the next shift will take out of the storeroom, decided WITHOUT
+ * touching it: the stock left afterwards, the vendor value of the goods
+ * moved, and the first category it could not fill.
  *
  * That value is the whole point: a shift's pay is mostly a markup on the
  * goods it moved, so ten mythril ore through a stall is worth vastly more
  * than ten logs. Cheapest-first is deliberate — it burns your junk before
  * it touches the good stuff.
+ *
+ * The panel's quote and the shift itself both read this, so they cannot
+ * disagree, and a shift that turns out not to be affordable has nothing
+ * to put back.
  */
-function consumeCategory(plot, category, need) {
-  let taken = 0, value = 0;
-  for (const e of categoryEntries(plot, category)) {
-    if (taken >= need) break;
-    const take = Math.min(e.qty, need - taken);
-    plot.stock[e.id] -= take;
-    if (plot.stock[e.id] <= 0) delete plot.stock[e.id];
-    value += take * (e.item.sell || 0);
-    taken += take;
+function planShift(plot, needs) {
+  const stock = { ...plot.stock };
+  let goodsValue = 0, missing = null;
+  for (const [cat, need] of Object.entries(needs)) {
+    let taken = 0;
+    for (const e of categoryEntries({ stock }, cat)) {
+      if (taken >= need) break;
+      const take = Math.min(e.qty, need - taken);
+      stock[e.id] -= take;
+      if (stock[e.id] <= 0) delete stock[e.id];
+      goodsValue += take * (e.item.sell || 0);
+      taken += take;
+    }
+    if (taken < need) missing ??= cat;
   }
-  return { taken, value };
+  return { stock, goodsValue, missing };
 }
 
 /**
@@ -347,10 +348,7 @@ export function plotReport(plotIndex) {
   const skillMult = 1 + mods.skill * 0.08;
 
   const cycleMs = Math.max(4000, def.cycleMs * mods.speed);
-  const needs = {};
-  for (const [cat, qty] of Object.entries(def.inputs || {})) {
-    needs[cat] = Math.max(1, Math.ceil(qty * plot.level * (1 - mods.inputSave)));
-  }
+  const needs = shiftNeeds(plot, def, mods);
   const stocked = Object.fromEntries(Object.keys(needs).map(c => [c, stockForCategory(plot, c)]));
   const cyclesLeft = Object.keys(needs).length
     ? Math.min(...Object.entries(needs).map(([c, n]) => Math.floor(stocked[c] / n)))
@@ -360,10 +358,12 @@ export function plotReport(plotIndex) {
   // goods this shift will actually move. Projected off the real stock, so
   // the panel tells you what the NEXT shift pays, not a generic average.
   const markup = markupFor(def, plot.level);
-  let goodsValue = 0;
-  for (const [cat, n] of Object.entries(needs)) goodsValue += categoryValue(plot, cat, n);
+  const { goodsValue } = planShift(plot, needs);
   const labour = ((def.revenue[0] + def.revenue[1]) / 2) * levelMult;
-  const revMid = (labour + goodsValue * markup) * mods.revenue * skillMult * (1 + classBonus('town_revenue') + homeBonus('town_revenue'));
+  // Quoted as what reaches your purse: every coin in the game passes through
+  // the gold multiplier and, while it is open, the Ledger.
+  const revMid = afterGarnish((labour + goodsValue * markup) * mods.revenue * skillMult
+    * (1 + classBonus('town_revenue') + homeBonus('town_revenue')) * goldMultiplier());
 
   // Payroll: the hired rate, scaled by how big an operation they are
   // running, plus a commission on the goods they actually move. Without
@@ -427,20 +427,15 @@ function completeCycle(plotIndex, plot, def, mods) {
   const levelMult = 1 + (plot.level - 1) * 0.6;
   const skillMult = 1 + mods.skill * 0.08;
 
-  // consume inputs — a building that can't fill its order downs tools
-  for (const [cat, qty] of Object.entries(def.inputs || {})) {
-    const need = Math.max(1, Math.ceil(qty * plot.level * (1 - mods.inputSave)));
-    if (stockForCategory(plot, cat) < need) {
-      reportStockOut(plotIndex, plot, def, cat);
-      return false;
-    }
+  // A building that can't fill its order downs tools. Nothing is taken from
+  // the storeroom until the wages are known to be covered as well: a shift
+  // either happens whole or does not happen.
+  const shift = planShift(plot, shiftNeeds(plot, def, mods));
+  if (shift.missing) {
+    reportStockOut(plotIndex, plot, def, shift.missing);
+    return false;
   }
-  let goodsValue = 0;
-  for (const [cat, qty] of Object.entries(def.inputs || {})) {
-    const need = Math.max(1, Math.ceil(qty * plot.level * (1 - mods.inputSave)));
-    goodsValue += consumeCategory(plot, cat, need).value;
-  }
-  plot.stockWarned = false;   // it's working again; re-arm the warning
+  const goodsValue = shift.goodsValue;
 
   // Wages first — no coin, no shift. This must use the SAME payroll the
   // panel quotes, commission included, or the town's projected profit is
@@ -456,6 +451,8 @@ function completeCycle(plotIndex, plot, def, mods) {
     }
     spendGold(payroll);
   }
+  plot.stock = shift.stock;
+  plot.stockWarned = false;   // it's working again; re-arm the warnings
   plot.wageWarned = false;
 
   // Revenue = flat labour + a markup on the value of the goods moved.
@@ -558,9 +555,7 @@ export function processTownOffline(seconds) {
     let cycles = Math.floor((seconds * 1000) / cycleMs);
     let done = 0;
     while (cycles-- > 0) {
-      const before = { ...plot.stock };
       if (!completeCycle(i, plot, def, mods)) break;
-      void before;
       done++;
       for (const [itemId, qty] of Object.entries(def.generates || {})) {
         gains.items[itemId] = (gains.items[itemId] || 0) + Math.max(1, Math.round(qty * plot.level * mods.output));
@@ -571,7 +566,7 @@ export function processTownOffline(seconds) {
     }
     gains.cycles += done;
   }
-  gains.gold = Math.max(0, state.gold - goldBefore);
+  gains.gold = state.gold - goldBefore;   // a net loss is reported as one
   return gains.cycles > 0 ? gains : null;
 }
 

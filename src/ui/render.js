@@ -77,7 +77,8 @@ import { startCombat, stopCombat, setCombatStyle, setFood, startDescent,
 import { sellItem, sellAllOfType, equipItem, unequipItem } from '../systems/inventory.js';
 import { allocateStat } from '../systems/character.js';
 import { buyUpgrade, buyHireling, buyPerk, ascend, canAscend } from '../systems/prestige.js';
-import { exportSave, importSave, hardReset } from '../core/save.js';
+import { exportSave, importSave } from '../core/save.js';
+import { openResetDialog, confirmReset, downloadBackup, resetBusy } from './reset.js';
 import { pendingShards } from '../core/state.js';
 import { fmtDuration } from '../core/format.js';
 
@@ -674,17 +675,9 @@ function handleAction(target) {
       }
       break;
     }
-    case 'hard-reset':
-      showModal(`
-        <div class="modal-tag">◈ WARNING ◈</div>
-        <div class="modal-title">Erase everything?</div>
-        <div class="modal-body"><p>This deletes your save completely — shards, perks, chronicle, all of it.</p></div>
-        <div class="modal-actions">
-          <button class="btn btn-danger" data-act="confirm-reset">💀 Erase</button>
-          <button class="btn" data-act="close-modal">Keep playing</button>
-        </div>`);
-      break;
-    case 'confirm-reset': closeModal(); hardReset(); setView('character'); break;
+    case 'reset-open': openResetDialog(showModal); break;
+    case 'reset-backup': downloadBackup(); break;
+    case 'reset-confirm': confirmReset(); break;
     case 'close-modal': closeModal(); break;
     case 'ending-feed': closeModal(); chooseEnding('feed'); break;
     case 'ending-break': closeModal(); chooseEnding('break'); break;
@@ -957,7 +950,7 @@ export function initRenderer() {
         (e.shiftKey ? last : first).focus();
       }
     } else if (e.key === 'Escape' && modalOpen) {
-      closeModal();
+      if (!resetBusy()) closeModal();
     } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) {
       e.preventDefault();
       e.target.click();
@@ -967,6 +960,8 @@ export function initRenderer() {
   document.addEventListener('click', e => {
     const target = e.target.closest('[data-act]');
     if (target) handleAction(target);
+    // Clicking away cancels a reset. Story and choice dialogs stay put.
+    else if (e.target.id === 'modal-overlay' && document.getElementById('reset-dialog') && !resetBusy()) closeModal();
   });
 
   on('tick', updateDynamic);

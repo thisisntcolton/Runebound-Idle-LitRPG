@@ -490,6 +490,101 @@ test('town: gifts require a session', async () => {
   assert.equal(del.status, 401);
 });
 
+// ---------- Full reset ----------
+
+test('reset: starts one account over, and no older save can come back', async () => {
+  const saveApi = await import('../api/save.js');
+  const townApi = await import('../api/town.js');
+  const { sessionCookie } = await import('../api/_lib/session.js');
+  const { db } = await import('../api/_lib/db.js');
+  const sql = db();
+  const me = 'github:3003', other = 'google:2002';
+  for (const id of [me, other]) {
+    await sql`INSERT INTO users (id, provider, provider_id, display_name)
+              VALUES (${id}, 'x', ${id}, 'Tester') ON CONFLICT (id) DO NOTHING`;
+    await sql`DELETE FROM saves WHERE user_id = ${id}`;
+  }
+  const cookie = id => sessionCookie({ id }).split(';')[0];
+  const call = async (api, method, path, body, id = me) => {
+    const res = await api[method](req(path, { method, headers: { 'content-type': 'application/json', ...(id ? { cookie: cookie(id) } : {}) },
+      ...(body ? { body: JSON.stringify(body) } : {}) }));
+    return { status: res.status, ...(await res.json()) };
+  };
+  const post = (body, id) => call(saveApi, 'POST', '/api/save', body, id);
+  const publish = (body, id) => call(townApi, 'PUT', '/api/town', body, id);
+  const count = async (table, id) => Number((table === 'towns'
+    ? await sql`SELECT count(*) AS n FROM towns WHERE user_id = ${id}`
+    : await sql`SELECT count(*) AS n FROM leaderboard WHERE user_id = ${id}`)[0].n);
+
+  const first = await post({ save: makeSave(), force: true });
+  await post({ save: makeSave(), force: true }, other);
+  await publish({ snapshot: { townName: 'Old' } });
+  await publish({ snapshot: { townName: 'Neighbour' } }, other);
+
+  assert.equal((await post({ action: 'reset', confirm: 'RESET RUNEBOUND', revision: first.revision }, null)).status, 401);
+  assert.equal((await post({ action: 'reset', confirm: 'yes', revision: first.revision })).status, 400);
+  assert.equal((await post({ action: 'reset', confirm: 'RESET RUNEBOUND', revision: first.revision - 1 })).status, 409);
+  assert.equal((await call(saveApi, 'GET', '/api/save')).save.gold, 5000, 'refusals change nothing');
+
+  const reset = await post({ action: 'reset', confirm: 'RESET RUNEBOUND', revision: first.revision });
+  assert.equal(reset.status, 200);
+  assert.ok(reset.revision > first.revision);
+  const stored = await call(saveApi, 'GET', '/api/save');
+  assert.equal(stored.save.gold, 0);
+  assert.equal(stored.save.shards, 0);
+  assert.equal(stored.save.skills.woodcutting.xp, 0);
+  assert.equal(stored.save.resetEpoch, reset.save.resetEpoch);
+  assert.equal(await count('leaderboard', me), 0);
+  assert.equal(await count('towns', me), 0);
+
+  // A write that was already in flight, a device that has just fetched the
+  // current revision, and a client too old to know about any of this.
+  for (const revision of [first.revision, reset.revision, null]) {
+    const stale = await post({ save: makeSave(), force: true, revision });
+    assert.equal(stale.status, 409);
+    assert.equal(stale.error, 'save_reset');
+  }
+  assert.equal((await publish({ snapshot: { townName: 'Old' } })).status, 409, 'nor can the old town');
+  assert.equal(await count('towns', me), 0);
+
+  // The new character plays on, syncs and publishes normally.
+  const epoch = reset.save.resetEpoch;
+  const played = await post({ save: makeSave({ gold: 7, resetEpoch: epoch }), force: true, revision: reset.revision });
+  assert.equal(played.status, 200);
+  assert.equal((await publish({ snapshot: { townName: 'New' }, resetEpoch: epoch })).status, 200);
+
+  // Resetting again still moves forward.
+  const again = await post({ action: 'reset', confirm: 'reset runebound', revision: played.revision });
+  assert.ok(again.save.resetEpoch > epoch);
+
+  // The neighbour never noticed, and the account itself is still there.
+  assert.equal((await call(saveApi, 'GET', '/api/save', null, other)).save.gold, 5000);
+  assert.equal(await count('leaderboard', other), 1);
+  assert.equal(await count('towns', other), 1);
+  assert.equal((await sql`SELECT 1 FROM users WHERE id = ${me}`).length, 1);
+});
+
+test('reset: works for an account with nothing saved, and a signed-out reset wins only by choice', async () => {
+  const saveApi = await import('../api/save.js');
+  const { sessionCookie } = await import('../api/_lib/session.js');
+  const { db } = await import('../api/_lib/db.js');
+  const sql = db();
+  const me = 'github:3003';
+  const post = async body => {
+    const res = await saveApi.POST(req('/api/save', { method: 'POST',
+      headers: { 'content-type': 'application/json', cookie: sessionCookie({ id: me }).split(';')[0] }, body: JSON.stringify(body) }));
+    return { status: res.status, ...(await res.json()) };
+  };
+  await sql`DELETE FROM saves WHERE user_id = ${me}`;
+  const empty = await post({ action: 'reset', confirm: 'RESET RUNEBOUND', revision: null });
+  assert.equal(empty.status, 200);
+
+  await sql`INSERT INTO towns (user_id, display_name, snapshot) VALUES (${me}, 'T', '{}') ON CONFLICT (user_id) DO NOTHING`;
+  const kept = await post({ save: makeSave({ gold: 1, resetEpoch: empty.save.resetEpoch + 5000 }), force: true, revision: empty.revision });
+  assert.equal(kept.status, 200);
+  assert.equal((await sql`SELECT 1 FROM towns WHERE user_id = ${me}`).length, 0, 'the older town goes with it');
+});
+
 // =============================================================
 await resetFixtures();
 

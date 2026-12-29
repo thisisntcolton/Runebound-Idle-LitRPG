@@ -3,6 +3,7 @@
 // ============================================================
 import { state, replaceState, defaultState, SAVE_VERSION } from './state.js';
 import { emit } from './events.js';
+import { resetEpochOf } from './reset.js';
 
 const KEY = 'runebound-save-v1';
 let lastWritten = null;
@@ -104,6 +105,7 @@ export function restoreSave(data, label = 'before-import') {
     blocked = false;
     storageError = false;
     replaceState(nextState);
+    emit('save-restored');
   } catch (e) {
     console.warn('Restore failed; current save preserved', e);
     return false;
@@ -115,19 +117,45 @@ export function restoreSave(data, label = 'before-import') {
 export function importSave(text) {
   try {
     const data = JSON.parse(decodeURIComponent(escape(atob(text.trim()))));
+    // Importing is somebody deciding to have this save back, even one from
+    // before a reset, so it belongs to the present and may sync.
+    data.resetEpoch = Math.max(resetEpochOf(data), resetEpochOf(state));
     return restoreSave(data, 'before-import');
   } catch { return false; }
 }
 
-export function hardReset() {
-  backupSave("before-reset");
-  localStorage.removeItem(KEY);
-  lastWritten = null;
-  blocked = false;
-  lastSaved = null;
-  storageError = false;
-  replaceState(defaultState());
+/** Set the stored save aside before a reset. False if the browser would not. */
+export function backupBeforeReset() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw !== null) localStorage.setItem(`${KEY}-backup-before-reset`, raw);
+    return true;
+  } catch { return false; }
+}
+
+/**
+ * Put a fresh character where this device's save was. Touches that one
+ * key: the backup, display preferences and every other game stay put.
+ * Written before it is adopted, so a full disk leaves the old game running.
+ */
+export function replaceWithFresh(fresh) {
+  try {
+    const nextState = migrate(fresh);
+    nextState.settings = state.settings;
+    const next = JSON.stringify(nextState);
+    localStorage.setItem(KEY, next);
+    lastWritten = next;
+    lastSaved = Date.now();
+    blocked = false;
+    storageError = false;
+    replaceState(nextState);
+  } catch (e) {
+    console.warn('Reset could not be written; current save preserved', e);
+    return false;
+  }
+  emit('save-restored');
   emit('state-changed');
+  return true;
 }
 
 export function startAutosave() {

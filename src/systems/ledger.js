@@ -122,6 +122,12 @@ export function garnish(amount) {
   return amount - take;
 }
 
+/** What garnish() would leave of an amount, without collecting it. */
+export function afterGarnish(amount) {
+  if (!isOpen() || amount <= 0) return amount;
+  return amount - Math.min(ledger().balance, amount * LEDGER.GARNISH);
+}
+
 /** Pay the remainder outright. */
 export function payOff() {
   const l = ledger();

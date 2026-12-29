@@ -843,9 +843,11 @@ export function settingsPanel() {
     <div style="display:flex; gap:8px; margin-bottom:10px">
       <button class="btn btn-sm" data-act="export-save">📤 Export save</button>
       <button class="btn btn-sm" data-act="import-save">📥 Import save</button>
-      <button class="btn btn-sm btn-danger" data-act="hard-reset">💀 Hard reset</button>
     </div>
     <textarea class="save-io" id="save-io" placeholder="Exported saves appear here. Paste a save string here, then press Import."></textarea>
+    <div class="section-title">Start over</div>
+    <div class="panel-desc">Erases your Runebound character and begins a new one. Your account and your other Idle Realms games are not affected.</div>
+    <button class="btn btn-sm btn-danger" data-act="reset-open" style="margin-bottom:10px">Reset Runebound progress…</button>
     <div class="section-title">About</div>
     <div class="panel-desc">
       RUNEBOUND — an idle LitRPG. Train skills, slay monsters, hoard gear, ascend, repeat.<br>
