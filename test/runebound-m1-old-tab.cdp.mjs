@@ -96,6 +96,16 @@ try {
     assert.match(await old.modal(), /Timelines|Two/i); await old.shot('old-tab-asked');
     assert.deepEqual(civic(await cloud()).slice(0, 2), want.slice(0, 2));
   });
+  await step('the updated page says what each town has, at every size', async () => {
+    for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) {
+      const d = await device(NEW, w, h); open.push(d); await d.open(player(false)); await d.until(`/Two Timelines/.test(document.getElementById('modal-window').innerText)`);
+      const text = await d.modal(); assert.match(text, /4 buildings on 4 parcels/); assert.match(text, /1 building on 1 parcel/);
+      assert.match(text, /Only in this save: The Merchant Quarter, the Town Hall, the Warehouse, The Cinderworks Gate, 3 more parcels, 3 more buildings/); assert.equal(text.match(/Only in this save/g).length, 1);
+      const fit = await d.ev(`(()=>{const m=document.getElementById('modal-window'),r=m.getBoundingClientRect(),b=m.querySelector('[data-act="cloud-use-local"]');b.scrollIntoView();const q=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&m.scrollWidth<=m.clientWidth+1&&q.bottom<=innerHeight+1&&q.top>=0})()`);
+      assert.ok(fit, `${w}px: both choices can be reached`); await d.ev(`document.getElementById('modal-window').scrollTop=0`); await d.shot(`two-timelines-${w}`); await d.close();
+    }
+    assert.deepEqual(civic(await cloud()), want, 'asking changed nothing');
+  });
   await step('taking the newer town, the old page shows every screen without an error', async () => {
     await old.ev(`document.querySelector('[data-act="cloud-use-remote"]').click()`); await sleep(1500); await old.quiet();
     assert.equal((await old.local()).town.plots.length, 12);
@@ -118,6 +128,6 @@ try {
     const c = await cloud(); assert.equal(c.shards, 0); assert.ok(c.town.plots.length <= 9); assert.deepEqual(c.town.projects, {});
   });
   await step('no page errors on either', async () => assert.deepEqual(errors, []));
-  console.log(`\n${passed}/8 passed`);
+  console.log(`\n${passed}/9 passed`);
 } catch (e) { console.error(`\nFAILED after ${passed} steps:`, e, errors); process.exitCode = 1; }
 finally { for (const d of open) await d.close().catch(() => {}); await sql`DELETE FROM users WHERE id = ${USER}`; await closePool(); ws.close(); }

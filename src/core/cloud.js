@@ -11,6 +11,7 @@ import { nextResetEpoch, resetEpochOf, RESET_PHRASE } from './reset.js';
 import { emit } from './events.js';
 import { CLIENT_PROTOCOL, UPDATE_MESSAGE } from './compat.js';
 import { xpForLevel } from './xp.js';
+import { townFacts, townLine, onlyIn } from './town-summary.js';
 
 // A fresh character is not at zero XP — Hitpoints starts at level 10.
 // Progress is measured above that baseline so a new device is correctly
@@ -254,6 +255,9 @@ async function reconcile() {
   // Genuine divergence — let the player choose.
   const fmtN = n => n.toLocaleString('en-US');
   const when = t => t ? new Date(t).toLocaleString() : 'unknown';
+  const cloudTown = townFacts(remote.save), localTown = townFacts(state);
+  const townRow = (mine, other) => { const extra = onlyIn(mine, other);
+    return `🏘️ ${townLine(mine)}<br>${extra.length ? `<b>Only in this save:</b> ${extra.join(', ')}<br>` : ''}`; };
   hooks.queueModal(`
     <div class="modal-tag">◈ SAVE CONFLICT ◈</div>
     <div class="modal-title">Two Timelines</div>
@@ -261,11 +265,13 @@ async function reconcile() {
       <p>The System found a cloud save that differs from the one on this device. Choose which one is real.</p>
       <ul>
         <li><b>☁️ Cloud</b> — ${fmtN(cloudSum.totalXp)} total XP · 🪙 ${fmtN(cloudSum.gold)} · 💠 ${cloudSum.shards} · ${cloudSum.ascensions} ascensions · 📜 ${cloudSum.questsDone} quests<br>
+            ${townRow(cloudTown, localTown)}
             <span class="muted">saved ${when(cloudSum.when)}</span></li>
         <li><b>💾 This device</b> — ${fmtN(local.totalXp)} total XP · 🪙 ${fmtN(local.gold)} · 💠 ${local.shards} · ${local.ascensions} ascensions · 📜 ${local.questsDone} quests<br>
+            ${townRow(localTown, cloudTown)}
             <span class="muted">saved ${when(local.when)}</span></li>
       </ul>
-      <p class="muted">Whichever you pick overwrites the other. Export a backup in Settings first if you're unsure.</p>
+      <p class="muted">Whichever you pick overwrites the other, town included. Export a backup in Settings first if you're unsure.</p>
     </div>
     <div class="modal-actions">
       <button class="btn btn-primary" data-act="cloud-use-remote">☁️ Use cloud save</button>
