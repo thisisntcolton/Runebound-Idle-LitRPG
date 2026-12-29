@@ -10,7 +10,7 @@ import { HIRELINGS } from '../data/upgrades.js';
 import { getMonster, ZONES } from '../data/monsters.js';
 import { getItem } from '../data/items.js';
 import { fmt } from '../core/format.js';
-import { on } from '../core/events.js';
+import { on, emit } from '../core/events.js';
 import { masterSkillsPanel, skillPanel, combatPanel, inventoryPanel, equipmentPanel,
          characterPanel, ascensionPanel, settingsPanel } from './panels.js';
 import { journalPanel } from './journal.js';
@@ -77,7 +77,8 @@ import { startCombat, stopCombat, setCombatStyle, setFood, startDescent,
 import { sellItem, sellAllOfType, equipItem, unequipItem } from '../systems/inventory.js';
 import { allocateStat } from '../systems/character.js';
 import { buyUpgrade, buyHireling, buyPerk, ascend, canAscend } from '../systems/prestige.js';
-import { exportSave, importSave, hardReset } from '../core/save.js';
+import { exportSave, importSave } from '../core/save.js';
+import { openResetDialog, confirmReset, downloadBackup, resetBusy } from './reset.js';
 import { pendingShards } from '../core/state.js';
 import { fmtDuration } from '../core/format.js';
 
@@ -598,12 +599,11 @@ function showAscendConfirm() {
       <p>You will gain <b style="color:var(--shard)">💠 ${pendingShards()} Fate Shards</b>.</p>
       <p>All skills, gold, items, gear, upgrades and hirelings will be <b style="color:var(--danger)">reset</b>.</p>
       ${inWastes
-        ? `<p><b style="color:var(--gold)">Hearthwick stays.</b> Every building, worker and crate of stock
-             is yours to keep. The loop does not get it back any more.</p>
-           <p class="muted">It will carry you for about half an hour and then stop. The bins are what
-             you leave in them, and the skills that fill them are going back to level one with
-             everything else — so the businesses run until the stock runs out, and then they wait
-             for you. Leave them well stocked.</p>
+        ? `<p><b style="color:var(--gold)">Hearthwick stays.</b> Your land and every building are yours to keep.
+             The loop does not get them back any more.</p>
+           <p>It still takes a toll: <b style="color:var(--danger)">every worker leaves, every storeroom is
+             emptied, and each business drops one level</b> (never below 1). Take back any stock you would
+             rather sell first.</p>
            <p style="color:var(--sys-blue)"><b>The Descent goes ${DEEP.CAP_PER_CYCLE} floors deeper
              after this.</b> That is what a cycle buys you now.</p>
            <p class="muted">[ SYSTEM ] Reset will be logged. Settlement will not be reclaimed. This continues to be noted.</p>`
@@ -674,17 +674,9 @@ function handleAction(target) {
       }
       break;
     }
-    case 'hard-reset':
-      showModal(`
-        <div class="modal-tag">◈ WARNING ◈</div>
-        <div class="modal-title">Erase everything?</div>
-        <div class="modal-body"><p>This deletes your save completely — shards, perks, chronicle, all of it.</p></div>
-        <div class="modal-actions">
-          <button class="btn btn-danger" data-act="confirm-reset">💀 Erase</button>
-          <button class="btn" data-act="close-modal">Keep playing</button>
-        </div>`);
-      break;
-    case 'confirm-reset': closeModal(); hardReset(); setView('character'); break;
+    case 'reset-open': openResetDialog(showModal); break;
+    case 'reset-backup': downloadBackup(); break;
+    case 'reset-confirm': confirmReset(); break;
     case 'close-modal': closeModal(); break;
     case 'ending-feed': closeModal(); chooseEnding('feed'); break;
     case 'ending-break': closeModal(); chooseEnding('break'); break;
@@ -957,7 +949,7 @@ export function initRenderer() {
         (e.shiftKey ? last : first).focus();
       }
     } else if (e.key === 'Escape' && modalOpen) {
-      closeModal();
+      if (!resetBusy()) closeModal();
     } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) {
       e.preventDefault();
       e.target.click();
@@ -967,6 +959,8 @@ export function initRenderer() {
   document.addEventListener('click', e => {
     const target = e.target.closest('[data-act]');
     if (target) handleAction(target);
+    // Clicking away cancels a reset. Story and choice dialogs stay put.
+    else if (e.target.id === 'modal-overlay' && document.getElementById('reset-dialog') && !resetBusy()) closeModal();
   });
 
   on('tick', updateDynamic);

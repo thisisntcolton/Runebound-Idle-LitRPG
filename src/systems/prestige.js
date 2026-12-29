@@ -62,6 +62,9 @@ export function ascend() {
   const keep = {
     shards: state.shards + shards,
     ascensions: state.ascensions + 1,
+    // Not progress: which character this is. Without it the account would
+    // take the next sync for a save from before the last full reset.
+    resetEpoch: state.resetEpoch,
     perks: state.perks,
     stats: state.stats,
     settings: state.settings,

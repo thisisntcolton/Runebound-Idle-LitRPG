@@ -50,6 +50,7 @@ export function defaultState() {
 
   return {
     version: SAVE_VERSION,
+    resetEpoch: 0,      // when this character's last full reset happened (core/reset.js)
     createdAt: Date.now(),
     lastSeen: Date.now(),
 

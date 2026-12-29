@@ -13,6 +13,8 @@ import { levelForXp, MAX_LEVEL } from '../../src/core/xp.js';
 import { TITLE_SET } from '../../src/data/achievements.js';
 
 import { SKILL_IDS as KNOWN_SKILLS } from '../../src/data/skills.js';
+import { resetEpochOf } from '../../src/core/reset.js';
+import { MAX_TOWN_PLOTS, plotCountOf } from '../../src/core/compat.js';
 
 export const MAX_SAVE_BYTES = 512 * 1024;      // 512 KB
 const MAX_XP = 1e12;                            // far beyond level 99 (~13M)
@@ -42,6 +44,9 @@ export function validateSave(raw) {
     return { ok: false, error: 'save.skills missing' };
   }
 
+  // A plot list is never trimmed to fit: that would delete buildings.
+  if (plotCountOf(raw) > MAX_TOWN_PLOTS) return { ok: false, error: 'too many town plots' };
+
   // --- normalize skills, clamp XP ---
   const skills = {};
   for (const id of KNOWN_SKILLS) {
@@ -53,6 +58,7 @@ export function validateSave(raw) {
   const save = {
     ...raw,
     skills,
+    resetEpoch: resetEpochOf(raw),
     gold: clampNum(raw.gold, MAX_CURRENCY),
     lifetimeGold: clampNum(raw.lifetimeGold, MAX_CURRENCY),
     shards: clampNum(raw.shards, MAX_COUNT),

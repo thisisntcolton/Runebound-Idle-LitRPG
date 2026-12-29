@@ -62,7 +62,7 @@ export async function publish({ force = false } = {}) {
     await api('/api/town', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ snapshot: snapshot() }),
+      body: JSON.stringify({ snapshot: snapshot(), resetEpoch: state.resetEpoch || 0 }),
     });
     visiting.lastPublished = Date.now();
     return true;

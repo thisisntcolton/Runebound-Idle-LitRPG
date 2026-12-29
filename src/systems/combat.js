@@ -693,10 +693,8 @@ function runCombatTick(dt) {
         const bite = Math.max(1, Math.round(total * petShare));
         c.monsterHp -= bite;
         emit('combat-hit', { source: 'player', damage: bite, ability: 'your companion' });
-        if (c.monsterHp <= 0) {
-          resolveKill(monster);
-          return;
-        }
+        // If that finished it, the kill is settled below with every other
+        // swing. Settling it here skipped the XP the swing had earned.
       }
 
       // Bloodletter takes a share of what it dealt back as health.

@@ -34,6 +34,7 @@ import { legacyRate as _legacyRate } from './systems/legacy.js';
 import { registerHomeBonus, registerLegacyRate } from './core/state.js';
 import { tickExpedition, initExpeditions, setExpeditionUIHooks } from './systems/expeditions.js';
 import { buildLabel, buildInfo } from './core/build.js';
+import { cameFromReset } from './ui/reset.js';
 
 // Before anything else, say what this page is. If a deploy ever goes
 // sideways again, the answer is on screen and in the console rather than
@@ -71,6 +72,11 @@ registerRepoPenalty(repoPenalty);
 registerDeepBonus(deepBonus);
 registerBossBonus(bossBonus);
 registerAbilityBonus(abilityBonus);
+
+// A save that arrives later (import, cloud, reset) may not have a town laid out yet.
+on('save-restored', initTown);
+// Nor does the one an Ascension leaves behind: without this there was no land to buy until a reload.
+on('ascended', initTown);
 
 initNotifications();
 initRenderer();
@@ -113,7 +119,7 @@ if (offline) {
   renderView();
 }
 
-if (!hadSave) {
+if (!hadSave || cameFromReset()) {
   pushLog('sys', '[ SYSTEM ] Initializing… soul detected. Welcome, Adventurer.');
   pushLog('sys', 'Pick a skill on the left and click an action to begin. Your Journal holds your first quest.');
   popup('SYSTEM AWAKENED', '⚔️ Welcome to <b>RUNEBOUND</b><br><span style="font-size:12px;color:var(--text-dim)">Your grind begins now. It never truly ends.</span>', { ttl: 5 });

@@ -21,6 +21,7 @@ const ROUTES = {
   '/api/me': '../api/me.js',
   '/api/save': '../api/save.js',
   '/api/leaderboard': '../api/leaderboard.js',
+  '/api/town': '../api/town.js',
   '/api/auth/login': '../api/auth/login.js',
   '/api/auth/callback': '../api/auth/callback.js',
   '/api/auth/logout': '../api/auth/logout.js',

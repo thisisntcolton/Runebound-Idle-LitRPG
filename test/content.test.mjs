@@ -117,7 +117,7 @@ console.log('\n=== ASCENSION PERSISTENCE ===');
   }
   // A few keep-list entries are plumbing nobody needs told about.
   const PLUMBING = new Set(['ascensions', 'settings', 'createdAt', 'log', 'perks',
-                            'cycleSeen', 'ending', 'endingOfferedCycle', 'activeTitle', 'eraEnteredAt', 'eraSeen']);
+                            'cycleSeen', 'ending', 'endingOfferedCycle', 'activeTitle', 'eraEnteredAt', 'eraSeen', 'resetEpoch']);
   for (const k of actually) {
     if (!claimed.has(k) && !PLUMBING.has(k)) {
       console.log(`  \u2717 prestige.js keeps "${k}" and nothing tells the player so`); bad++;
