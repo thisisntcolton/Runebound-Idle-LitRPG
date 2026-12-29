@@ -99,3 +99,10 @@ Create an isolated feature branch from the latest agreed Runebound main; read AG
 - **[Armory/RB-ART-005: Modular Plate and Mail](armory/RB-ART-005-plate-mail/README.md)** — 14 suits, 112 isolated parts, 56 individual item icons, actual-ID mapping to 28 legacy items and 28 unregistered proposals, compatible standalone rig adapter and previews. 148 raster checks; no clipped sampled poses. Main and deployment not modified by this art work.
 
 The Armory pack IDs are explicitly scoped to this new track; the original Beyond the Last Flame roadmap retains its historic icon/zone assignments.
+
+## Age of Dominion — living town, hero and sound
+
+- **[RB-UI-001: Living Hero Sheet](RB-UI-001-living-hero-sheet/README.md)** — interactive art review source, polished equipment design, armory backdrop, eight exact-ID weapon/jewelry candidates, build script and model-validation notes. No gameplay integration.
+- **[AOD-ART-001: Living Workforce & Adventurers' Guild](age-of-dominion/AOD-ART-001-workforce-and-guild/README.md)** — nine specialists with four work poses each, seven recruit-role standing references, guildmaster, 17 portraits, four runtime atlases, source review boards, animation preview.
+- **[AOD-AUD-001: Hearthwick & Guild Sound Design](age-of-dominion/AOD-AUD-001-hearthwick-guild/README.md)** — 21 original browser-ready audio candidates (3 loops, 18 cues), event/bus metadata. Listening approval pending; all masters preserved in the private project audio archive. No audio playback code changed.
+

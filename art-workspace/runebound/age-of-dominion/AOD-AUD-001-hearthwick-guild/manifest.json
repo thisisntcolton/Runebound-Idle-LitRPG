@@ -1,0 +1,407 @@
+{
+  "pack": "AOD-AUD-001",
+  "format": "Ogg Vorbis",
+  "source": "original Sound recordings, edited; no continuation files included",
+  "listeningReview": "Not available in this session; candidate names and musical/ambience contents remain subject to manual audition. No claim of audio listening.",
+  "assets": [
+    {
+      "id": "hearthwick-town-day",
+      "path": "runtime/ambience/hearthwick-town-day.ogg",
+      "master": "masters/ambience/hearthwick-town-day.wav",
+      "bus": "ambience",
+      "loop": true,
+      "seconds": 28.7,
+      "gain": 0.35,
+      "retriggerCooldownMs": 0,
+      "source": "hearthwick-ambience.wav",
+      "sourceWindowSeconds": [
+        0,
+        30
+      ],
+      "peakDbfs": -10.51,
+      "rmsDbfs": -29.98,
+      "notes": "1.30s equal-power circular overlap; audition seam before shipping.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "guild-hall-interior",
+      "path": "runtime/ambience/guild-hall-interior.ogg",
+      "master": "masters/ambience/guild-hall-interior.wav",
+      "bus": "ambience",
+      "loop": true,
+      "seconds": 23.15,
+      "gain": 0.32,
+      "retriggerCooldownMs": 0,
+      "source": "guild-ambience.wav",
+      "sourceWindowSeconds": [
+        0.15,
+        24.4
+      ],
+      "peakDbfs": -10.12,
+      "rmsDbfs": -35.83,
+      "notes": "1.10s equal-power circular overlap; audition seam before shipping.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "hearthwick-dominion-theme",
+      "path": "runtime/music/hearthwick-dominion-theme.ogg",
+      "master": "masters/music/hearthwick-dominion-theme.wav",
+      "bus": "music",
+      "loop": true,
+      "seconds": 41.1,
+      "gain": 0.25,
+      "retriggerCooldownMs": 0,
+      "source": "hearthwick-music.wav",
+      "sourceWindowSeconds": [
+        0,
+        42.7
+      ],
+      "peakDbfs": -6.0,
+      "rmsDbfs": -26.09,
+      "notes": "1.60s equal-power circular overlap; audition seam before shipping.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "ui-wood-click",
+      "path": "runtime/sfx/ui-wood-click.ogg",
+      "master": "masters/sfx/ui-wood-click.wav",
+      "bus": "ui",
+      "loop": false,
+      "seconds": 0.23,
+      "gain": 0.55,
+      "retriggerCooldownMs": 90,
+      "source": "ui-cue-reel.wav",
+      "sourceWindowSeconds": [
+        0.76,
+        0.99
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -30.32,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "ui-page-turn",
+      "path": "runtime/sfx/ui-page-turn.ogg",
+      "master": "masters/sfx/ui-page-turn.wav",
+      "bus": "ui",
+      "loop": false,
+      "seconds": 0.34,
+      "gain": 0.5,
+      "retriggerCooldownMs": 150,
+      "source": "ui-cue-reel.wav",
+      "sourceWindowSeconds": [
+        3.03,
+        3.37
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -34.64,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "gear-equip",
+      "path": "runtime/sfx/gear-equip.ogg",
+      "master": "masters/sfx/gear-equip.wav",
+      "bus": "ui",
+      "loop": false,
+      "seconds": 0.28,
+      "gain": 0.55,
+      "retriggerCooldownMs": 200,
+      "source": "ui-cue-reel.wav",
+      "sourceWindowSeconds": [
+        6.03,
+        6.31
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -35.08,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "gear-weapon-draw",
+      "path": "runtime/sfx/gear-weapon-draw.ogg",
+      "master": "masters/sfx/gear-weapon-draw.wav",
+      "bus": "ui",
+      "loop": false,
+      "seconds": 0.33,
+      "gain": 0.55,
+      "retriggerCooldownMs": 220,
+      "source": "ui-cue-reel.wav",
+      "sourceWindowSeconds": [
+        9.03,
+        9.36
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -35.18,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "ui-coin-pouch",
+      "path": "runtime/sfx/ui-coin-pouch.ogg",
+      "master": "masters/sfx/ui-coin-pouch.wav",
+      "bus": "ui",
+      "loop": false,
+      "seconds": 0.31,
+      "gain": 0.48,
+      "retriggerCooldownMs": 250,
+      "source": "ui-cue-reel.wav",
+      "sourceWindowSeconds": [
+        12.03,
+        12.34
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -34.05,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "ui-denied-knock",
+      "path": "runtime/sfx/ui-denied-knock.ogg",
+      "master": "masters/sfx/ui-denied-knock.wav",
+      "bus": "ui",
+      "loop": false,
+      "seconds": 0.61,
+      "gain": 0.46,
+      "retriggerCooldownMs": 400,
+      "source": "ui-cue-reel.wav",
+      "sourceWindowSeconds": [
+        15.04,
+        15.65
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -26.79,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "ui-achievement-chime",
+      "path": "runtime/sfx/ui-achievement-chime.ogg",
+      "master": "masters/sfx/ui-achievement-chime.wav",
+      "bus": "ui",
+      "loop": false,
+      "seconds": 0.66,
+      "gain": 0.6,
+      "retriggerCooldownMs": 2000,
+      "source": "ui-cue-reel.wav",
+      "sourceWindowSeconds": [
+        18.03,
+        18.69
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -28.51,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "ui-project-complete",
+      "path": "runtime/sfx/ui-project-complete.ogg",
+      "master": "masters/sfx/ui-project-complete.wav",
+      "bus": "ui",
+      "loop": false,
+      "seconds": 0.43,
+      "gain": 0.62,
+      "retriggerCooldownMs": 1500,
+      "source": "ui-cue-reel.wav",
+      "sourceWindowSeconds": [
+        21.03,
+        21.46
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -29.94,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "worker-axe",
+      "path": "runtime/sfx/worker-axe.ogg",
+      "master": "masters/sfx/worker-axe.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 0.55,
+      "gain": 0.55,
+      "retriggerCooldownMs": 500,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        1.05,
+        1.6
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -32.88,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "worker-pickaxe",
+      "path": "runtime/sfx/worker-pickaxe.ogg",
+      "master": "masters/sfx/worker-pickaxe.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 0.61,
+      "gain": 0.52,
+      "retriggerCooldownMs": 500,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        2.97,
+        3.58
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -33.69,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "worker-smith-hammer",
+      "path": "runtime/sfx/worker-smith-hammer.ogg",
+      "master": "masters/sfx/worker-smith-hammer.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 0.49,
+      "gain": 0.5,
+      "retriggerCooldownMs": 500,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        5.97,
+        6.46
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -32.0,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "worker-fishing-splash",
+      "path": "runtime/sfx/worker-fishing-splash.ogg",
+      "master": "masters/sfx/worker-fishing-splash.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 0.6,
+      "gain": 0.52,
+      "retriggerCooldownMs": 550,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        8.97,
+        9.57
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -33.84,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "worker-cooking-pot",
+      "path": "runtime/sfx/worker-cooking-pot.ogg",
+      "master": "masters/sfx/worker-cooking-pot.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 2.98,
+      "gain": 0.4,
+      "retriggerCooldownMs": 2500,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        11.97,
+        14.95
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -43.12,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "worker-alchemy-glass",
+      "path": "runtime/sfx/worker-alchemy-glass.ogg",
+      "master": "masters/sfx/worker-alchemy-glass.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 0.97,
+      "gain": 0.44,
+      "retriggerCooldownMs": 700,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        14.97,
+        15.94
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -37.4,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "worker-farming-hoe",
+      "path": "runtime/sfx/worker-farming-hoe.ogg",
+      "master": "masters/sfx/worker-farming-hoe.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 0.51,
+      "gain": 0.5,
+      "retriggerCooldownMs": 500,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        17.97,
+        18.48
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -41.45,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "worker-scribe-quill",
+      "path": "runtime/sfx/worker-scribe-quill.ogg",
+      "master": "masters/sfx/worker-scribe-quill.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 1.05,
+      "gain": 0.4,
+      "retriggerCooldownMs": 700,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        20.97,
+        22.02
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -35.31,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "guild-crate-delivery",
+      "path": "runtime/sfx/guild-crate-delivery.ogg",
+      "master": "masters/sfx/guild-crate-delivery.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 0.91,
+      "gain": 0.54,
+      "retriggerCooldownMs": 1000,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        23.97,
+        24.88
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -33.22,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    },
+    {
+      "id": "guild-expedition-horn",
+      "path": "runtime/sfx/guild-expedition-horn.ogg",
+      "master": "masters/sfx/guild-expedition-horn.wav",
+      "bus": "world",
+      "loop": false,
+      "seconds": 1.59,
+      "gain": 0.6,
+      "retriggerCooldownMs": 2500,
+      "source": "work-cue-reel.wav",
+      "sourceWindowSeconds": [
+        26.98,
+        28.57
+      ],
+      "peakDbfs": -9.0,
+      "rmsDbfs": -27.48,
+      "notes": "Proposed cue label from requested reel sequence; cropped using measured onsets/tails. Listen and approve identity before integration.",
+      "review": "timing and levels verified; listening review required"
+    }
+  ]
+}

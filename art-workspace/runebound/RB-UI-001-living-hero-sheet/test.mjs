@@ -1,0 +1,45 @@
+import {createRequire} from 'node:module'; const {chromium}=createRequire(import.meta.url)('playwright');
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import fs from 'node:fs';
+const url=pathToFileURL(path.resolve(import.meta.dirname,'Runebound-Hero-Sheet-Preview.html')).href;
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage'],headless:true});
+let passed=0;const errors=[];const requests=[];
+const track=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url())});page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})};
+const check=(val,msg)=>{assert.ok(val,msg);passed++;console.log('PASS',msg)};
+const page=await browser.newPage({viewport:{width:1366,height:860},deviceScaleFactor:1});track(page);
+await page.goto(url);await page.locator('#hero svg').waitFor({timeout:15000});await page.waitForTimeout(500);
+check(await page.locator('[data-slot]').count()===7,'seven canonical slots');
+check(await page.locator('#hero').getAttribute('data-weapon-mode')==='canonical-grip','actual Runic weapon grip');
+let pose1=await page.locator('#hero svg').innerHTML();await page.waitForTimeout(250);let pose2=await page.locator('#hero svg').innerHTML();check(pose1!==pose2,'animated idle changes pose');
+await page.locator('#play').click();await page.waitForTimeout(200);await page.screenshot({path:path.join(import.meta.dirname,'desktop.png'),fullPage:true});
+check((await page.locator('#hero').getAttribute('data-resolved')).includes('mythril_chest'),'exact chest ID mapped');
+await page.locator('[data-slot=chest]').click();await page.locator('[data-id=runite_chest]').click();let before=await page.locator('#hero').getAttribute('data-resolved');check(before.includes('mythril_chest'),'select item does not equip');
+await page.locator('#equip').click();check((await page.locator('#hero').getAttribute('data-resolved')).includes('runite_chest'),'equipping changes armor immediately');
+check((await page.locator('#bag-list').innerText()).includes('Mythril Chest'),'prior equipment returned to inventory');
+await page.locator('#unequip').click();check(!(await page.locator('#hero').getAttribute('data-resolved')).includes('runite_chest'),'unequip removes armor layer');
+await page.locator('[data-slot=weapon]').click();await page.locator('[data-id=bronze_weapon]').click();await page.locator('#equip').click();check(await page.locator('#hero').getAttribute('data-weapon-mode')==='canonical-grip','bronze equipped in hand');
+await page.locator('[data-id=vulkan_hammer]').click();await page.locator('#equip').click();check((await page.locator('#mapping-status').innerText()).includes('weapon'),'named unmapped weapon clearly flagged, not invented');
+await page.locator('#reset').click();await page.locator('#helmet').click();check(await page.locator('#helmet').getAttribute('aria-pressed')==='true','hide helmet toggle is cosmetic');
+await page.locator('#tab-look').click();let old=await page.locator('#hero svg').innerHTML();await page.locator('select[data-look=hair]').selectOption('4');check(old!==(await page.locator('#hero svg').innerHTML()),'appearance selection changes hero');
+await page.locator('#tab-attributes').click();check(await page.locator('#panel-attributes').isVisible(),'attributes tab available');
+await page.locator('#import-button').click();await page.locator('#save-input').fill('invalid');await page.locator('#load-import').click();check((await page.locator('#import-error').innerText()).includes('not a valid'),'invalid import rejected');
+const fixture={look:{name:'Review Hero',hair:3,skin:6,beard:3,build:0},classId:'mage',era:2,ascensions:5,activeTitle:'Test Title',equipment:{helmet:'starfall_helmet',chest:'starfall_chest',legs:'runite_legs',boots:'iron_boots',weapon:'iron_weapon',ring:'warden_ring',amulet:'wolf_fang_charm'},inventory:{mythril_chest:1,iron_weapon:2},enchants:{starfall_chest:3},charStats:{STR:42,VIT:21},skills:{attack:{xp:0}}};
+await page.locator('#save-input').fill(Buffer.from(JSON.stringify(fixture)).toString('base64'));await page.locator('#load-import').click();check((await page.locator('#hero-name').innerText())==='Review Hero','read-only export string import');
+check((await page.locator('#hero').getAttribute('data-resolved')).includes('starfall_chest'),'imported gear rendered by exact ID');
+check((await page.locator('#preview-mode').innerText()).includes('imported hero'),'source clearly marked');
+check((await page.evaluate(()=>{try{return localStorage.length}catch{return 0}}))===0,'no local save write');
+await page.screenshot({path:path.join(import.meta.dirname,'imported.png'),fullPage:true});
+await page.locator('#reset').click();await page.locator('#attack').click();await page.waitForTimeout(430);check((await page.locator('#hero svg').getAttribute('aria-label')).includes('attack'),'attack animation preview');await page.waitForTimeout(450);check((await page.locator('#hero svg').getAttribute('aria-label')).includes('idle'),'attack returns to idle');
+for(const width of [320,390,768,1024,1440]){
+ const p=await browser.newPage({viewport:{width,height:width<500?844:900},deviceScaleFactor:1,reducedMotion:'reduce'});track(p);await p.goto(url);await p.locator('#hero svg').waitFor();await p.waitForTimeout(150);
+ check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+'px no page overflow');
+ check(await p.locator('#attack').isDisabled(),width+'px reduced-motion attack disabled');
+ if(width===390)await p.screenshot({path:path.join(import.meta.dirname,'mobile.png'),fullPage:true});
+ if(width===320){await p.locator('[data-slot=chest]').click();await p.locator('[data-id=runite_chest]').click();await p.locator('#equip').click();check((await p.locator('#hero').getAttribute('data-resolved')).includes('runite_chest'),'320px equipment action works')}
+ await p.close();
+}
+check(errors.length===0,'no browser errors');check(requests.length===0,'zero external HTTP requests');
+fs.writeFileSync(path.join(import.meta.dirname,'VALIDATION.json'),JSON.stringify({passed,errors,requests,engine:'Chromium',viewports:[320,390,768,1024,1366,1440],scope:'standalone local HTML only, not actual game integration'},null,2));
+await browser.close();console.log('PASS TOTAL',passed);

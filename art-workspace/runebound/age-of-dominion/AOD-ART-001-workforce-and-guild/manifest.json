@@ -1,0 +1,1190 @@
+{
+  "version": 1,
+  "pack": "AOD-ART-001 Living Workforce and Adventurers Guild",
+  "status": "art only, exact skill keys, proposed guild role keys; no registered game state",
+  "cell": [
+    192,
+    192
+  ],
+  "pivot": [
+    96,
+    180
+  ],
+  "atlases": {
+    "workers-gather": {
+      "file": "runtime/atlases/workers-gather.png",
+      "dimensions": [
+        768,
+        576
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "sourceGrid": {
+        "xs": [
+          0,
+          362,
+          724,
+          1092,
+          1448
+        ],
+        "ys": [
+          0,
+          362,
+          723,
+          1086
+        ]
+      },
+      "sha256": "310308d5914419702bb531f740524ff1b4047cb39a48be2bd2ad9232ba7ef9c9"
+    },
+    "workers-craft": {
+      "file": "runtime/atlases/workers-craft.png",
+      "dimensions": [
+        768,
+        576
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "sourceGrid": {
+        "xs": [
+          0,
+          362,
+          724,
+          1086,
+          1448
+        ],
+        "ys": [
+          0,
+          362,
+          724,
+          1086
+        ]
+      },
+      "sha256": "3b4e54dc066371dd03731d0d6ae9aaba1367e9b056108c9b3f72e879ab5a2e12"
+    },
+    "workers-civic": {
+      "file": "runtime/atlases/workers-civic.png",
+      "dimensions": [
+        768,
+        576
+      ],
+      "grid": [
+        4,
+        3
+      ],
+      "sourceDimensions": [
+        1448,
+        1086
+      ],
+      "sourceGrid": {
+        "xs": [
+          0,
+          362,
+          724,
+          1086,
+          1448
+        ],
+        "ys": [
+          0,
+          359,
+          724,
+          1086
+        ]
+      },
+      "sha256": "087d963920413367b9a8326e1e561f29230101570ae78373751c477361562b2e"
+    },
+    "guild-roster": {
+      "file": "runtime/atlases/guild-roster.png",
+      "dimensions": [
+        768,
+        384
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "sourceGrid": {
+        "xs": [
+          0,
+          443,
+          887,
+          1330,
+          1774
+        ],
+        "ys": [
+          0,
+          443,
+          887
+        ]
+      },
+      "sha256": "5a35b12297c31e4701b760c3f6c81eb2ac62fc0d225f27e4e70cbec13fcf9d28"
+    }
+  },
+  "workers": {
+    "woodcutting": {
+      "skillId": "woodcutting",
+      "assetId": "specialist_woodcutting",
+      "name": "Master Forester",
+      "atlas": "workers-gather",
+      "portrait": "runtime/portraits/specialist-woodcutting.png",
+      "standaloneIdle": "runtime/actors/specialist-woodcutting.png",
+      "pivot": [
+        96,
+        180
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            73,
+            16,
+            224,
+            332
+          ]
+        },
+        {
+          "rect": [
+            192,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            435,
+            10,
+            192,
+            338
+          ]
+        },
+        {
+          "rect": [
+            384,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            786,
+            53,
+            261,
+            294
+          ]
+        },
+        {
+          "rect": [
+            576,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            1154,
+            19,
+            239,
+            329
+          ]
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "durationMs": 1000
+        },
+        "work": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            210,
+            180,
+            180,
+            300
+          ],
+          "loop": true,
+          "contactFrame": 2
+        }
+      },
+      "notes": "Four drawn work key poses; idle is pose 0. Timing illustrative; authoritative work completion remains in gameplay."
+    },
+    "mining": {
+      "skillId": "mining",
+      "assetId": "specialist_mining",
+      "name": "Deep Earth Prospector",
+      "atlas": "workers-gather",
+      "portrait": "runtime/portraits/specialist-mining.png",
+      "standaloneIdle": "runtime/actors/specialist-mining.png",
+      "pivot": [
+        96,
+        180
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            67,
+            383,
+            226,
+            328
+          ]
+        },
+        {
+          "rect": [
+            192,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            413,
+            366,
+            215,
+            345
+          ]
+        },
+        {
+          "rect": [
+            384,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            774,
+            414,
+            274,
+            296
+          ]
+        },
+        {
+          "rect": [
+            576,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            1153,
+            383,
+            224,
+            328
+          ]
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "durationMs": 1000
+        },
+        "work": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            210,
+            180,
+            180,
+            300
+          ],
+          "loop": true,
+          "contactFrame": 2
+        }
+      },
+      "notes": "Four drawn work key poses; idle is pose 0. Timing illustrative; authoritative work completion remains in gameplay."
+    },
+    "fishing": {
+      "skillId": "fishing",
+      "assetId": "specialist_fishing",
+      "name": "Master Angler",
+      "atlas": "workers-gather",
+      "portrait": "runtime/portraits/specialist-fishing.png",
+      "standaloneIdle": "runtime/actors/specialist-fishing.png",
+      "pivot": [
+        96,
+        180
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            51,
+            750,
+            278,
+            324
+          ]
+        },
+        {
+          "rect": [
+            192,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            424,
+            725,
+            243,
+            349
+          ]
+        },
+        {
+          "rect": [
+            384,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            751,
+            744,
+            340,
+            330
+          ]
+        },
+        {
+          "rect": [
+            576,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            1129,
+            761,
+            299,
+            313
+          ]
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "durationMs": 1000
+        },
+        "work": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            210,
+            180,
+            180,
+            300
+          ],
+          "loop": true,
+          "contactFrame": 2
+        }
+      },
+      "notes": "Four drawn work key poses; idle is pose 0. Timing illustrative; authoritative work completion remains in gameplay."
+    },
+    "smithing": {
+      "skillId": "smithing",
+      "assetId": "specialist_smithing",
+      "name": "Foundry Engineer",
+      "atlas": "workers-craft",
+      "portrait": "runtime/portraits/specialist-smithing.png",
+      "standaloneIdle": "runtime/actors/specialist-smithing.png",
+      "pivot": [
+        96,
+        180
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            53,
+            14,
+            258,
+            326
+          ]
+        },
+        {
+          "rect": [
+            192,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            416,
+            8,
+            256,
+            332
+          ]
+        },
+        {
+          "rect": [
+            384,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            781,
+            35,
+            254,
+            305
+          ]
+        },
+        {
+          "rect": [
+            576,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            1163,
+            16,
+            233,
+            324
+          ]
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "durationMs": 1000
+        },
+        "work": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            210,
+            180,
+            180,
+            300
+          ],
+          "loop": true,
+          "contactFrame": 2
+        }
+      },
+      "notes": "Four drawn work key poses; idle is pose 0. Timing illustrative; authoritative work completion remains in gameplay."
+    },
+    "cooking": {
+      "skillId": "cooking",
+      "assetId": "specialist_cooking",
+      "name": "Master Chef",
+      "atlas": "workers-craft",
+      "portrait": "runtime/portraits/specialist-cooking.png",
+      "standaloneIdle": "runtime/actors/specialist-cooking.png",
+      "pivot": [
+        96,
+        180
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            53,
+            369,
+            267,
+            333
+          ]
+        },
+        {
+          "rect": [
+            192,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            421,
+            378,
+            257,
+            324
+          ]
+        },
+        {
+          "rect": [
+            384,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            768,
+            371,
+            276,
+            331
+          ]
+        },
+        {
+          "rect": [
+            576,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            1142,
+            369,
+            263,
+            333
+          ]
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "durationMs": 1000
+        },
+        "work": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            210,
+            180,
+            180,
+            300
+          ],
+          "loop": true,
+          "contactFrame": 2
+        }
+      },
+      "notes": "Four drawn work key poses; idle is pose 0. Timing illustrative; authoritative work completion remains in gameplay."
+    },
+    "alchemy": {
+      "skillId": "alchemy",
+      "assetId": "specialist_alchemy",
+      "name": "Arcane Chemist",
+      "atlas": "workers-craft",
+      "portrait": "runtime/portraits/specialist-alchemy.png",
+      "standaloneIdle": "runtime/actors/specialist-alchemy.png",
+      "pivot": [
+        96,
+        180
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            67,
+            732,
+            194,
+            339
+          ]
+        },
+        {
+          "rect": [
+            192,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            432,
+            732,
+            200,
+            339
+          ]
+        },
+        {
+          "rect": [
+            384,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            796,
+            729,
+            188,
+            342
+          ]
+        },
+        {
+          "rect": [
+            576,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            1157,
+            734,
+            190,
+            337
+          ]
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "durationMs": 1000
+        },
+        "work": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            210,
+            180,
+            180,
+            300
+          ],
+          "loop": true,
+          "contactFrame": 2
+        }
+      },
+      "notes": "Four drawn work key poses; idle is pose 0. Timing illustrative; authoritative work completion remains in gameplay."
+    },
+    "farming": {
+      "skillId": "farming",
+      "assetId": "specialist_farming",
+      "name": "Agricultural Steward",
+      "atlas": "workers-civic",
+      "portrait": "runtime/portraits/specialist-farming.png",
+      "standaloneIdle": "runtime/actors/specialist-farming.png",
+      "pivot": [
+        96,
+        180
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            137,
+            9,
+            205,
+            334
+          ]
+        },
+        {
+          "rect": [
+            192,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            461,
+            7,
+            166,
+            335
+          ]
+        },
+        {
+          "rect": [
+            384,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            782,
+            52,
+            209,
+            290
+          ]
+        },
+        {
+          "rect": [
+            576,
+            0,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            1127,
+            9,
+            206,
+            333
+          ]
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "durationMs": 1000
+        },
+        "work": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            210,
+            180,
+            180,
+            300
+          ],
+          "loop": true,
+          "contactFrame": 2
+        }
+      },
+      "notes": "Four drawn work key poses; idle is pose 0. Timing illustrative; authoritative work completion remains in gameplay."
+    },
+    "thieving": {
+      "skillId": "thieving",
+      "assetId": "specialist_thieving",
+      "name": "Guild Informant",
+      "atlas": "workers-civic",
+      "portrait": "runtime/portraits/specialist-thieving.png",
+      "standaloneIdle": "runtime/actors/specialist-thieving.png",
+      "pivot": [
+        96,
+        180
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            116,
+            361,
+            167,
+            351
+          ]
+        },
+        {
+          "rect": [
+            192,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            450,
+            362,
+            173,
+            348
+          ]
+        },
+        {
+          "rect": [
+            384,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            782,
+            365,
+            173,
+            345
+          ]
+        },
+        {
+          "rect": [
+            576,
+            192,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            1117,
+            361,
+            165,
+            349
+          ]
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "durationMs": 1000
+        },
+        "work": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            210,
+            180,
+            180,
+            300
+          ],
+          "loop": true,
+          "contactFrame": 2
+        }
+      },
+      "notes": "Four drawn work key poses; idle is pose 0. Timing illustrative; authoritative work completion remains in gameplay."
+    },
+    "runecrafting": {
+      "skillId": "runecrafting",
+      "assetId": "specialist_runecrafting",
+      "name": "Runic Scholar",
+      "atlas": "workers-civic",
+      "portrait": "runtime/portraits/specialist-runecrafting.png",
+      "standaloneIdle": "runtime/actors/specialist-runecrafting.png",
+      "pivot": [
+        96,
+        180
+      ],
+      "frames": [
+        {
+          "rect": [
+            0,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            125,
+            731,
+            179,
+            351
+          ]
+        },
+        {
+          "rect": [
+            192,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            454,
+            731,
+            188,
+            351
+          ]
+        },
+        {
+          "rect": [
+            384,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            782,
+            739,
+            190,
+            343
+          ]
+        },
+        {
+          "rect": [
+            576,
+            384,
+            192,
+            192
+          ],
+          "sourceBounds": [
+            1125,
+            731,
+            171,
+            351
+          ]
+        }
+      ],
+      "clips": {
+        "idle": {
+          "frames": [
+            0
+          ],
+          "durationMs": 1000
+        },
+        "work": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "frameMs": [
+            210,
+            180,
+            180,
+            300
+          ],
+          "loop": true,
+          "contactFrame": 2
+        }
+      },
+      "notes": "Four drawn work key poses; idle is pose 0. Timing illustrative; authoritative work completion remains in gameplay."
+    }
+  },
+  "guild": {
+    "warrior": {
+      "name": "Warrior",
+      "role": "warrior",
+      "file": "runtime/actors/guild-warrior.png",
+      "portrait": "runtime/portraits/guild-warrior.png",
+      "atlas": "guild-roster",
+      "rect": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "pivot": [
+        96,
+        180
+      ],
+      "animation": "reference standing pose only; use subtle presentation idle, not a drawn combat or walk cycle",
+      "sourceBounds": [
+        134,
+        5,
+        191,
+        425
+      ]
+    },
+    "ranger": {
+      "name": "Ranger",
+      "role": "ranger",
+      "file": "runtime/actors/guild-ranger.png",
+      "portrait": "runtime/portraits/guild-ranger.png",
+      "atlas": "guild-roster",
+      "rect": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "pivot": [
+        96,
+        180
+      ],
+      "animation": "reference standing pose only; use subtle presentation idle, not a drawn combat or walk cycle",
+      "sourceBounds": [
+        543,
+        10,
+        251,
+        418
+      ]
+    },
+    "mage": {
+      "name": "Mage",
+      "role": "mage",
+      "file": "runtime/actors/guild-mage.png",
+      "portrait": "runtime/portraits/guild-mage.png",
+      "atlas": "guild-roster",
+      "rect": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "pivot": [
+        96,
+        180
+      ],
+      "animation": "reference standing pose only; use subtle presentation idle, not a drawn combat or walk cycle",
+      "sourceBounds": [
+        983,
+        6,
+        222,
+        423
+      ]
+    },
+    "healer": {
+      "name": "Healer",
+      "role": "healer",
+      "file": "runtime/actors/guild-healer.png",
+      "portrait": "runtime/portraits/guild-healer.png",
+      "atlas": "guild-roster",
+      "rect": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "pivot": [
+        96,
+        180
+      ],
+      "animation": "reference standing pose only; use subtle presentation idle, not a drawn combat or walk cycle",
+      "sourceBounds": [
+        1403,
+        4,
+        265,
+        425
+      ]
+    },
+    "rogue": {
+      "name": "Rogue",
+      "role": "rogue",
+      "file": "runtime/actors/guild-rogue.png",
+      "portrait": "runtime/portraits/guild-rogue.png",
+      "atlas": "guild-roster",
+      "rect": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "pivot": [
+        96,
+        180
+      ],
+      "animation": "reference standing pose only; use subtle presentation idle, not a drawn combat or walk cycle",
+      "sourceBounds": [
+        110,
+        447,
+        208,
+        434
+      ]
+    },
+    "engineer": {
+      "name": "Engineer",
+      "role": "engineer",
+      "file": "runtime/actors/guild-engineer.png",
+      "portrait": "runtime/portraits/guild-engineer.png",
+      "atlas": "guild-roster",
+      "rect": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "pivot": [
+        96,
+        180
+      ],
+      "animation": "reference standing pose only; use subtle presentation idle, not a drawn combat or walk cycle",
+      "sourceBounds": [
+        538,
+        452,
+        245,
+        429
+      ]
+    },
+    "scholar": {
+      "name": "Scholar",
+      "role": "scholar",
+      "file": "runtime/actors/guild-scholar.png",
+      "portrait": "runtime/portraits/guild-scholar.png",
+      "atlas": "guild-roster",
+      "rect": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "pivot": [
+        96,
+        180
+      ],
+      "animation": "reference standing pose only; use subtle presentation idle, not a drawn combat or walk cycle",
+      "sourceBounds": [
+        977,
+        447,
+        213,
+        433
+      ]
+    },
+    "guildmaster": {
+      "name": "Guildmaster",
+      "role": "guildmaster",
+      "file": "runtime/actors/guild-guildmaster.png",
+      "portrait": "runtime/portraits/guild-guildmaster.png",
+      "atlas": "guild-roster",
+      "rect": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "pivot": [
+        96,
+        180
+      ],
+      "animation": "reference standing pose only; use subtle presentation idle, not a drawn combat or walk cycle",
+      "sourceBounds": [
+        1422,
+        446,
+        231,
+        436
+      ]
+    }
+  },
+  "warnings": []
+}

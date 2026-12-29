@@ -1,0 +1,82 @@
+{
+  "canonical/steel_weapon": {
+    "file": "runtime/weapons/steel_weapon.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "1542d90b42d5cf63978167340dea1965f738822b1a3b1d33fc227490110e6138",
+    "source": "Hero Sheet original exact-ID visual candidate",
+    "gripUV": [
+      0.207,
+      0.794
+    ],
+    "baseAngleDegrees": -45,
+    "reviewGrip": true,
+    "status": "new visual candidate, not integrated"
+  },
+  "canonical/mythril_weapon": {
+    "file": "runtime/weapons/mythril_weapon.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "68f6c14e06ad866d2eff504bfa0d03f0514e4df5da8865cea9dfd5bdbdcdcaad",
+    "source": "Hero Sheet original exact-ID visual candidate",
+    "gripUV": [
+      0.207,
+      0.794
+    ],
+    "baseAngleDegrees": -45,
+    "reviewGrip": true,
+    "status": "new visual candidate, not integrated"
+  },
+  "canonical/runite_weapon": {
+    "file": "runtime/weapons/runite_weapon.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "289ba33d6f1f6d5f8e2e1df77c18c0a7f282ec88eb18a7e75a1b1c8387f73c7d",
+    "source": "Hero Sheet original exact-ID visual candidate",
+    "gripUV": [
+      0.207,
+      0.794
+    ],
+    "baseAngleDegrees": -45,
+    "reviewGrip": true,
+    "status": "new visual candidate, not integrated"
+  },
+  "canonical/adamant_weapon": {
+    "file": "runtime/weapons/adamant_weapon.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "219470399da6c34d2929ee4aba80c2355b92eea1387fce2975afc6e24c4e2e01",
+    "source": "Hero Sheet original exact-ID visual candidate",
+    "gripUV": [
+      0.207,
+      0.794
+    ],
+    "baseAngleDegrees": -45,
+    "reviewGrip": true,
+    "status": "new visual candidate, not integrated"
+  },
+  "canonical/starfall_weapon": {
+    "file": "runtime/weapons/starfall_weapon.png",
+    "size": [
+      96,
+      96
+    ],
+    "sha256": "379c9ea36f955111c21043aa7ff559b9b513f30a5f763076e33b2b54365bc9a4",
+    "source": "Hero Sheet original exact-ID visual candidate",
+    "gripUV": [
+      0.207,
+      0.794
+    ],
+    "baseAngleDegrees": -45,
+    "reviewGrip": true,
+    "status": "new visual candidate, not integrated"
+  }
+}

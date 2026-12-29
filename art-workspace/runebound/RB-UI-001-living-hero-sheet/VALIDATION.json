@@ -1,0 +1,11 @@
+{
+  "passed": 709,
+  "assetFiles": 69,
+  "equipmentRegistry": 61,
+  "armorMappings": 28,
+  "bladeMappings": 7,
+  "newJewelryIcons": 3,
+  "checks": "actual bundled modules and application logic with simulated DOM; no browser layout test",
+  "browser": "blocked: chromium launcher present but executable is missing",
+  "known": "named/realm equipment uses fallback when no actual wearable map; new blade art exact-ID visual candidate"
+}

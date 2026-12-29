@@ -1,0 +1,49 @@
+# RB-UI-001 — Living Hero Sheet
+**Runebound: The Armory | design and art review | 29 December 2026**
+
+Baseline: main commit `1a5299d013357bc441deffc27f23a05892b58434`. Existing art dependencies: RB-ART-004 Living Hero (`105443c`) and Armory/RB-ART-005 Plate & Mail (`471d320`) on `art/idle-realms-assets`. This is an isolated design prototype, not production modification.
+
+## Review it
+Open **Runebound-Hero-Sheet-Preview.html** in a current desktop browser. It is self-contained (all JavaScript, images and data embedded) and does not require a server or network. Start with the sample character Arden. Select each slot, pick owned gear, inspect the actual gear-stat change, equip or unequip, switch appearance choices, hide/show the helmet, pause idle and preview an attack. On reduced motion, idle is static and attack preview disabled.
+
+To preview your existing hero, use the live game's ordinary save export, then click **Load save preview** in the standalone file and paste the export string (base64 or JSON). The demo reads only relevant fields into memory; it does not upload, persist, sync, call the game or write the original save. It does not need a password or account credentials. Refresh restores the sample; Reset demo affects only the preview. Do not share save exports publicly. The preview knows the 61 equipment IDs registered at the audited main revision; future IDs display their original identifier while unmapped.
+
+**Hero-Sheet-Design.png** is the rendered design mockup composed using the real rig, backdrop and icons. It is not a screenshot of a running browser. Sample identity and item holdings are illustrative, not Colton's actual save data.
+
+## Design direction
+- One large animated, full-body character with a physical Hearthwick armory setting, rather than a small bust in a stats page.
+- Seven real existing slots arranged around the body: helmet, chest, legs, boots, weapon, ring, amulet. Independent layers, no implied full suit and no new slots.
+- Equipment is the default actionable inspector. Slot selection shows equipped item, owned alternatives, actual item-stat deltas including enchant rounding, and explicit Equip or Unequip. A click to inspect never silently removes gear.
+- Attributes and Appearance share the same character stage. Production retains the existing Inventory and Achievements navigation as well.
+- Live idle with a stable foot anchor, optional attack demonstration, hide helmet (cosmetic only), and reduced motion. Battle stage eventually shares the exact resolved wearing/weapon components with Hero Sheet.
+- The existing brown/gold HUD, typography and established world art should remain recognizable. Production should embed this view under the current Hero Sheet hub; the prototype's standalone header is not a replacement hub.
+
+## New art
+`preview/armory.webp`: new original painted pixel-style armory backdrop, compressed runtime candidate.
+`preview/weapon-jewelry-source.webp`: original 4×2 icon atlas review master.
+`preview/icons/`: eight transparent 96×96 exact-ID icon candidates:
+- steel_weapon, mythril_weapon, runite_weapon, adamant_weapon, starfall_weapon
+- warden_ring, ember_amulet, bone_ring
+
+`preview/weapon-mappings.json`: proposed per-blade grip UV, base angle, source hash and exact ID. This fills all seven existing smithable Blade tiers when combined with RB-ART-004's Bronze and Iron grip artwork. No new gameplay item, recipe, stat or ability is implied. New icons are visual candidates only. Display ring/amulet in slots; they do not currently include a body-attachment mesh. Named weapons / unique and regional armor not yet wearable retain the actual item icon and identity and explicit fallback. All 28 currently mapped legacy plate pieces work; unregistered Mail is not selectable in the prototype. The articulated head retains the current editor's vector face; improved painted face, helmet fit and high-quality hand-drawn pose polish are later art tasks, not a change to a player's identity.
+
+## Implementation handoff (Codex or Claude)
+1. Inspect the active worktree status, latest branch, repo instructions, actual live Hero Sheet navigation, `src/ui/panels.js` (`characterPanel`, `equipmentPanel`, `inventoryPanel`), `src/ui/render.js`, `src/ui/heroart.js`, `src/ui/realm-art.js`, battle stage and current theme CSS. Avoid parallel branches interfering with other milestones.
+2. Import only runtime files from RB-ART-004 and Armory/RB-ART-005 and new RB-UI-001 art, keeping art review masters and mockups out of production downloads. Merge new exact-ID blade mappings into the common resolver after visual approval; do not overwrite the original art packs. Use game's current appearance definitions and renderer rather than fork index definitions. Inventory icon resolver must honor real registered ID. Existing armor render uses one independent piece per equipped slot, regardless of class; never invent armor, infer a full set, or apply unregistered mail proposal IDs. Preserve regional item stats/ward/effects, pets and existing unique drops.
+3. Consolidate the Character/Equipment presentation, not state or gameplay. Default Hero Sheet view should be Living Character + Equipment; keep all current navigation aliases/routes and deep links. Preserve title selection, allocated/unspent stat points, class signature, derived values, skill summary, chronicle, larder, inventory, achievements, enchanting (+5 limit, correct costs), and actual equipped gear badges. These existing controls still need to be migrated; not all are recreated in the standalone art preview. Existing item menu should open on selection, keyboard/touch friendly, close using Escape, outside click or close affordance. Always allow click-away; no accidental equip/unequip. Avoid making every item-menu tap a state mutation.
+4. Actual hero renderer input is `state.look`, `state.classId`, `state.equipment`, and exact registry item `getItem(state.equipment.weapon)`. Actual gear totals use game `gearStats()`; item comparison uses the exact enchant-floor rule in `src/core/state.js`, plus existing derived-stat functions on safe hypothetical evaluation (no transient state mutation or extra tick, no duplicate balance formulas). Route Equip/Unequip/Enchant/Alloc/Appearance to existing game actions. Never read/import a separate save when displaying the in-game Hero Sheet. No game's save schema/key, server, cloud sync, class or balance changes in this milestone.
+5. Use shared body/armor/weapon renderer across Hero Sheet and auto-battle. Cache textures, reuse pose nodes, throttle work and stop offscreen/hidden rendering. Preserve selected pane, focus, scroll position, animation continuity and click-away behavior across periodic renders. Idle/attack demo is presentation only. Existing battle event clock remains authoritative for combat hits, resource changes, XP and loot. Reduced-motion/simple view retains accessible static character and all actions.
+6. Desktop and mobile: desktop split stage/inspector; mobile stage above inspector, minimum 44px targets, readable names, scrollable inventory comparison, no art/slot overlap, no body clipping and no horizontal overflow at 320px. Preserve global HUD layout and tabs on all supported screens.
+7. Test real imported old saves in a throwaway game instance and all seven actual legacy Blade tiers, 28 actual metal armor IDs, mixed armor, empty slots, all current classes and saved appearance options, mapped/unmapped unique and regional drops, enchantments, actual pets, compare/replace/unequip, repeated clicking, keyboard, touch, escape/back/click-away, reduced motion, resize and orientation, combat parity, save/reload, cloud sync, and existing progression tests. Check CPU and network usage; lazy load only active asset tiers. Physical phone and other browsers before release. Do not commit, push, merge or deploy without explicit approval.
+
+## Validation
+- Self-contained build embeds 69 image references and 61 registered equipment records. Exact legacy weapon coverage seven (five new candidate icons), legacy wearable armor coverage 28, three new jewelry icons.
+- `test-model.mjs` passed 709 assertions: bundled module dependency resolution, all seven blade/plate tiers at sampled idle/attack/guard/hurt/defeat/recovery phases, 91 appearance values, every referenced image mapped, cosmetic helmet, fallback behavior, selection and item conservation, enchant floor comparison, Unicode save parsing, relevant-field-only import and invalid/wrong-slot rejection. Simulated DOM exercises actual app logic; not a browser UI test.
+- Actual rig sampled and rasterized for static desktop design mockup. Bundled script parses.
+- `test.mjs` is a real Playwright browser test suite ready to run, but **not run successfully here**: Chromium launcher is present, underlying executable missing. Browser rendering and responsive QA are unverified until the tester runs it. No device/browser gameplay testing or production integration was performed.
+
+## Rebuild
+In this temporary working directory, `node build.mjs` uses the source registry snapshot and provided local artwork paths. The standalone HTML is directly usable without those source folders. For a GitHub art-workspace commit, preserve this package's new source, review PNG and metadata only; adapt build paths to existing art branch folders. The full original generated art masters are separate review images. Do not ship embedded preview blob assets as a production architecture.
+
+### Art workspace checkout
+Run `node build.mjs` in this directory with the sibling RB-ART-004, Armory and Portal Realms asset packs present to generate the standalone HTML. The source paths have been adapted to the art branch. The original standalone HTML remains in the Idle Realms project review archive rather than duplicating existing art binaries in the repository. The registry is a frozen review snapshot, not new production code.
