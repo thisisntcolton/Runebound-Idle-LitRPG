@@ -66,6 +66,72 @@
         }
       }
     },
+    "goblin": {
+      "sheet": "battle/goblin.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
     "ent": {
       "sheet": "battle/ent.png",
       "cell": [
@@ -145,6 +211,138 @@
       "pivot": [
         64,
         116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
+    "skeleton": {
+      "sheet": "battle/skeleton.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
+    "spider": {
+      "sheet": "battle/spider.png",
+      "cell": [
+        192,
+        192
+      ],
+      "size": [
+        1536,
+        768
+      ],
+      "pivot": [
+        96,
+        174
       ],
       "scale": 1,
       "faces": "left",
@@ -330,6 +528,204 @@
         }
       }
     },
+    "wyvern": {
+      "sheet": "battle/wyvern.png",
+      "cell": [
+        192,
+        192
+      ],
+      "size": [
+        1536,
+        768
+      ],
+      "pivot": [
+        96,
+        174
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
+    "drake": {
+      "sheet": "battle/drake.png",
+      "cell": [
+        192,
+        192
+      ],
+      "size": [
+        1536,
+        768
+      ],
+      "pivot": [
+        96,
+        174
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
+    "knight": {
+      "sheet": "battle/knight.png",
+      "cell": [
+        192,
+        192
+      ],
+      "size": [
+        1536,
+        768
+      ],
+      "pivot": [
+        96,
+        174
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
     "aurelion": {
       "sheet": "battle/aurelion.png",
       "cell": [
@@ -343,6 +739,138 @@
       "pivot": [
         128,
         232
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
+    "repo_clerk": {
+      "sheet": "battle/repo_clerk.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
+    },
+    "repo_bailiff": {
+      "sheet": "battle/repo_bailiff.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
       ],
       "scale": 1,
       "faces": "left",
@@ -461,16 +989,96 @@
           ]
         }
       }
+    },
+    "the_vigil": {
+      "sheet": "battle/the_vigil.png",
+      "cell": [
+        384,
+        384
+      ],
+      "size": [
+        3072,
+        1536
+      ],
+      "pivot": [
+        192,
+        348
+      ],
+      "scale": 0.82,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      }
     }
   },
-  "battleStages": {},
+  "battleStages": {
+    "caves": "battle/caves",
+    "peaks": "battle/peaks",
+    "dragonspire": "battle/dragonspire",
+    "repo_camp": "battle/repo_camp",
+    "deep": "battle/deep",
+    "vigil": "battle/vigil",
+    "street": "battle/street"
+  },
   "monsterArt": {
     "rat": "rat",
     "bat": "bat",
     "orc": "orc",
     "golem": "golem",
+    "wyvern": "wyvern",
+    "drake": "drake",
+    "knight": "knight",
     "aurelion": "aurelion",
-    "repo_auditor": "repo_auditor"
+    "repo_clerk": "repo_clerk",
+    "repo_bailiff": "repo_bailiff",
+    "repo_auditor": "repo_auditor",
+    "the_vigil": "the_vigil"
   },
   "notes": "Merge these exact zone/world-boss keys with RB-ART-002 and existing art maps. Special portraits use separate context selectors; do not add generated encounter IDs to battleActors or create registry entries. Remain presentation only."
 }

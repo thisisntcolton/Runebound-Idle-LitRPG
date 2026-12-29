@@ -60,4 +60,4 @@ Same seeded outcomes, player/monster HP and XP, loot/food/inventory and kill/dea
 
 ## RB-ART-003 production status
 
-[The Original Bestiary](RB-ART-003-original-bestiary/README.md) first batch exported and geometry-validated: 7/15 remaining registered zone actors, 175 unique poses, 23 static special portraits. No new encounter IDs, animations for special generated encounter variants, or gameplay integration are implied. See manifest pending lists for remaining actors and arenas.
+[The Original Bestiary](RB-ART-003-original-bestiary/README.md) export completed and geometry-validated: 15/15 remaining registered zone actors, the Vigil, 400 unique drawn poses, seven arenas and 23 static special portraits. Together with RB-ART-002 this covers all 18 registered zone monsters. No new encounter IDs, animations for special generated variants, or gameplay integration are implied. Ordinary guards and dynamic encounters remain full-animation backlog.

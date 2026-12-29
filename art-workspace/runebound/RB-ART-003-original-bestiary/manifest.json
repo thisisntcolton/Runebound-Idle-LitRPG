@@ -2,7 +2,7 @@
   "packId": "RB-ART-003",
   "title": "The Original Bestiary",
   "version": "1.0.0",
-  "status": "partial-export-for-owner-review",
+  "status": "exported-for-owner-review",
   "mainReference": "7cd81fecc799218c5e8d68c1d1541f6a2deda41c",
   "contract": "docs/runebound-last-flame/ART-REQUEST.md",
   "previousPack": "../RB-ART-002-first-fights",
@@ -729,6 +729,723 @@
       ],
       "bytes": 119395,
       "sha256": "8352760a4d56f0f7fc37e4400988e7a233153719d961a274ce3444fa75258abb"
+    },
+    "goblin": {
+      "id": "goblin",
+      "name": "Goblin Skirmisher",
+      "zone": "forest",
+      "boss": false,
+      "worldBoss": false,
+      "sheet": "battle/goblin.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      },
+      "attackVisual": "knife sweep",
+      "sourceTargetHeight": 80,
+      "actualIdleHeight": 80,
+      "sourceScale": 0.3902439024390244,
+      "acceptedEdgeCells": [],
+      "source": "source/goblin.png",
+      "portrait": {
+        "id": "goblin",
+        "kind": "preserve-existing",
+        "path": "bestiary/goblin-scout.png",
+        "referenceGitBlob": "17eb8eb8f97fb6b4d5bcb439b314825081ed850a"
+      },
+      "frames": [
+        {
+          "source": "goblin",
+          "sourceCell": 0,
+          "sourceRect": [
+            28,
+            34,
+            194,
+            201
+          ],
+          "rect": [
+            26,
+            38,
+            76,
+            78
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "idle",
+          "row": 0,
+          "col": 0,
+          "i": 0
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 1,
+          "sourceRect": [
+            293,
+            32,
+            186,
+            203
+          ],
+          "rect": [
+            28,
+            37,
+            73,
+            79
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "idle",
+          "row": 0,
+          "col": 1,
+          "i": 1
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 2,
+          "sourceRect": [
+            550,
+            24,
+            178,
+            211
+          ],
+          "rect": [
+            30,
+            34,
+            69,
+            82
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "idle",
+          "row": 0,
+          "col": 2,
+          "i": 2
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 3,
+          "sourceRect": [
+            791,
+            15,
+            187,
+            220
+          ],
+          "rect": [
+            28,
+            30,
+            73,
+            86
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "idle",
+          "row": 0,
+          "col": 3,
+          "i": 3
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 4,
+          "sourceRect": [
+            1052,
+            30,
+            187,
+            205
+          ],
+          "rect": [
+            28,
+            36,
+            73,
+            80
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "idle",
+          "row": 0,
+          "col": 4,
+          "i": 4
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 5,
+          "sourceRect": [
+            39,
+            290,
+            186,
+            201
+          ],
+          "rect": [
+            28,
+            38,
+            73,
+            78
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "idle",
+          "row": 0,
+          "col": 5,
+          "i": 5
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 6,
+          "sourceRect": [
+            307,
+            291,
+            181,
+            199
+          ],
+          "rect": [
+            29,
+            38,
+            71,
+            78
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "attack",
+          "row": 1,
+          "col": 0,
+          "i": 6
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 7,
+          "sourceRect": [
+            564,
+            281,
+            156,
+            209
+          ],
+          "rect": [
+            35,
+            34,
+            61,
+            82
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "attack",
+          "row": 1,
+          "col": 1,
+          "i": 7
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 8,
+          "sourceRect": [
+            798,
+            283,
+            189,
+            207
+          ],
+          "rect": [
+            30,
+            35,
+            74,
+            81
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "attack",
+          "row": 1,
+          "col": 2,
+          "i": 8
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 9,
+          "sourceRect": [
+            1013,
+            288,
+            247,
+            202
+          ],
+          "rect": [
+            11,
+            37,
+            96,
+            79
+          ],
+          "offset": [
+            -5,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "attack",
+          "row": 1,
+          "col": 3,
+          "i": 9
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 10,
+          "sourceRect": [
+            10,
+            544,
+            223,
+            198
+          ],
+          "rect": [
+            18,
+            39,
+            87,
+            77
+          ],
+          "offset": [
+            -3,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "attack",
+          "row": 1,
+          "col": 4,
+          "i": 10
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 11,
+          "sourceRect": [
+            297,
+            544,
+            188,
+            198
+          ],
+          "rect": [
+            27,
+            39,
+            73,
+            77
+          ],
+          "offset": [
+            -1,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "attack",
+          "row": 1,
+          "col": 5,
+          "i": 11
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 12,
+          "sourceRect": [
+            537,
+            544,
+            195,
+            198
+          ],
+          "rect": [
+            26,
+            39,
+            76,
+            77
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "attack",
+          "row": 1,
+          "col": 6,
+          "i": 12
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 13,
+          "sourceRect": [
+            794,
+            547,
+            193,
+            196
+          ],
+          "rect": [
+            27,
+            40,
+            75,
+            76
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "attack",
+          "row": 1,
+          "col": 7,
+          "i": 13
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 14,
+          "sourceRect": [
+            1054,
+            534,
+            184,
+            208
+          ],
+          "rect": [
+            31,
+            35,
+            72,
+            81
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "hurt",
+          "row": 2,
+          "col": 0,
+          "i": 14
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 15,
+          "sourceRect": [
+            45,
+            780,
+            182,
+            209
+          ],
+          "rect": [
+            32,
+            34,
+            71,
+            82
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "hurt",
+          "row": 2,
+          "col": 1,
+          "i": 15
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 16,
+          "sourceRect": [
+            302,
+            795,
+            163,
+            194
+          ],
+          "rect": [
+            33,
+            40,
+            64,
+            76
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "hurt",
+          "row": 2,
+          "col": 2,
+          "i": 16
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 17,
+          "sourceRect": [
+            538,
+            807,
+            191,
+            180
+          ],
+          "rect": [
+            27,
+            46,
+            75,
+            70
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "hurt",
+          "row": 2,
+          "col": 3,
+          "i": 17
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 18,
+          "sourceRect": [
+            781,
+            817,
+            202,
+            174
+          ],
+          "rect": [
+            25,
+            48,
+            79,
+            68
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "defeat",
+          "row": 3,
+          "col": 0,
+          "i": 18
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 19,
+          "sourceRect": [
+            1018,
+            838,
+            242,
+            153
+          ],
+          "rect": [
+            18,
+            56,
+            94,
+            60
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "defeat",
+          "row": 3,
+          "col": 1,
+          "i": 19
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 20,
+          "sourceRect": [
+            12,
+            1059,
+            229,
+            155
+          ],
+          "rect": [
+            22,
+            56,
+            89,
+            60
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "defeat",
+          "row": 3,
+          "col": 2,
+          "i": 20
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 21,
+          "sourceRect": [
+            268,
+            1073,
+            222,
+            137
+          ],
+          "rect": [
+            23,
+            63,
+            87,
+            53
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "defeat",
+          "row": 3,
+          "col": 3,
+          "i": 21
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 22,
+          "sourceRect": [
+            512,
+            1085,
+            232,
+            121
+          ],
+          "rect": [
+            20,
+            69,
+            91,
+            47
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "defeat",
+          "row": 3,
+          "col": 4,
+          "i": 22
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 23,
+          "sourceRect": [
+            760,
+            1097,
+            237,
+            111
+          ],
+          "rect": [
+            18,
+            73,
+            92,
+            43
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "defeat",
+          "row": 3,
+          "col": 5,
+          "i": 23
+        },
+        {
+          "source": "goblin",
+          "sourceCell": 24,
+          "sourceRect": [
+            1016,
+            1106,
+            246,
+            101
+          ],
+          "rect": [
+            16,
+            77,
+            96,
+            39
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.3902439024390244,
+          "clip": "defeat",
+          "row": 3,
+          "col": 6,
+          "i": 24
+        }
+      ],
+      "file": "runtime/battle/goblin.png",
+      "dimensions": [
+        1024,
+        512
+      ],
+      "bytes": 325931,
+      "sha256": "ee676c07d109ac939714af95e5d338f8e41eb647f5e5951453bb7b88bd2f42c8"
     },
     "ent": {
       "id": "ent",
@@ -2171,6 +2888,1442 @@
       ],
       "bytes": 157239,
       "sha256": "edd9751b9831f6b063af942fcf34126c2d53edd629df006010144e32533dfb08"
+    },
+    "skeleton": {
+      "id": "skeleton",
+      "name": "Restless Skeleton",
+      "zone": "caves",
+      "boss": false,
+      "worldBoss": false,
+      "sheet": "battle/skeleton.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      },
+      "attackVisual": "sword strike",
+      "sourceTargetHeight": 92,
+      "actualIdleHeight": 89,
+      "sourceScale": 0.417910447761194,
+      "acceptedEdgeCells": [],
+      "source": "source/skeleton.png",
+      "portrait": {
+        "id": "skeleton",
+        "kind": "preserve-existing",
+        "path": "bestiary/skeleton-warrior.png",
+        "referenceGitBlob": "43226f0f9f692ab1c524da06ef211bd676fc05ac"
+      },
+      "frames": [
+        {
+          "source": "skeleton",
+          "sourceCell": 0,
+          "sourceRect": [
+            23,
+            25,
+            199,
+            213
+          ],
+          "rect": [
+            23,
+            27,
+            83,
+            89
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "idle",
+          "row": 0,
+          "col": 0,
+          "i": 0
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 1,
+          "sourceRect": [
+            271,
+            20,
+            194,
+            218
+          ],
+          "rect": [
+            24,
+            25,
+            81,
+            91
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "idle",
+          "row": 0,
+          "col": 1,
+          "i": 1
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 2,
+          "sourceRect": [
+            505,
+            20,
+            196,
+            218
+          ],
+          "rect": [
+            23,
+            25,
+            82,
+            91
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "idle",
+          "row": 0,
+          "col": 2,
+          "i": 2
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 3,
+          "sourceRect": [
+            747,
+            28,
+            197,
+            210
+          ],
+          "rect": [
+            23,
+            28,
+            82,
+            88
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "idle",
+          "row": 0,
+          "col": 3,
+          "i": 3
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 4,
+          "sourceRect": [
+            992,
+            25,
+            188,
+            213
+          ],
+          "rect": [
+            25,
+            27,
+            79,
+            89
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "idle",
+          "row": 0,
+          "col": 4,
+          "i": 4
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 5,
+          "sourceRect": [
+            31,
+            281,
+            192,
+            214
+          ],
+          "rect": [
+            24,
+            27,
+            80,
+            89
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "idle",
+          "row": 0,
+          "col": 5,
+          "i": 5
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 6,
+          "sourceRect": [
+            250,
+            283,
+            215,
+            212
+          ],
+          "rect": [
+            19,
+            27,
+            90,
+            89
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "attack",
+          "row": 1,
+          "col": 0,
+          "i": 6
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 7,
+          "sourceRect": [
+            523,
+            281,
+            177,
+            214
+          ],
+          "rect": [
+            28,
+            27,
+            74,
+            89
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "attack",
+          "row": 1,
+          "col": 1,
+          "i": 7
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 8,
+          "sourceRect": [
+            758,
+            268,
+            187,
+            226
+          ],
+          "rect": [
+            28,
+            22,
+            78,
+            94
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "attack",
+          "row": 1,
+          "col": 2,
+          "i": 8
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 9,
+          "sourceRect": [
+            944,
+            293,
+            268,
+            203
+          ],
+          "rect": [
+            3,
+            31,
+            112,
+            85
+          ],
+          "offset": [
+            -5,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "attack",
+          "row": 1,
+          "col": 3,
+          "i": 9
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 10,
+          "sourceRect": [
+            10,
+            563,
+            238,
+            188
+          ],
+          "rect": [
+            12,
+            37,
+            99,
+            79
+          ],
+          "offset": [
+            -3,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "attack",
+          "row": 1,
+          "col": 4,
+          "i": 10
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 11,
+          "sourceRect": [
+            277,
+            553,
+            204,
+            198
+          ],
+          "rect": [
+            21,
+            33,
+            85,
+            83
+          ],
+          "offset": [
+            -1,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "attack",
+          "row": 1,
+          "col": 5,
+          "i": 11
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 12,
+          "sourceRect": [
+            508,
+            550,
+            202,
+            200
+          ],
+          "rect": [
+            22,
+            32,
+            84,
+            84
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "attack",
+          "row": 1,
+          "col": 6,
+          "i": 12
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 13,
+          "sourceRect": [
+            752,
+            550,
+            189,
+            200
+          ],
+          "rect": [
+            25,
+            32,
+            79,
+            84
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "attack",
+          "row": 1,
+          "col": 7,
+          "i": 13
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 14,
+          "sourceRect": [
+            977,
+            542,
+            219,
+            208
+          ],
+          "rect": [
+            21,
+            29,
+            92,
+            87
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "hurt",
+          "row": 2,
+          "col": 0,
+          "i": 14
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 15,
+          "sourceRect": [
+            32,
+            797,
+            201,
+            214
+          ],
+          "rect": [
+            25,
+            27,
+            84,
+            89
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "hurt",
+          "row": 2,
+          "col": 1,
+          "i": 15
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 16,
+          "sourceRect": [
+            274,
+            808,
+            207,
+            203
+          ],
+          "rect": [
+            22,
+            31,
+            87,
+            85
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "hurt",
+          "row": 2,
+          "col": 2,
+          "i": 16
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 17,
+          "sourceRect": [
+            514,
+            825,
+            204,
+            186
+          ],
+          "rect": [
+            22,
+            38,
+            85,
+            78
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "hurt",
+          "row": 2,
+          "col": 3,
+          "i": 17
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 18,
+          "sourceRect": [
+            745,
+            843,
+            201,
+            168
+          ],
+          "rect": [
+            22,
+            46,
+            84,
+            70
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 0,
+          "i": 18
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 19,
+          "sourceRect": [
+            973,
+            866,
+            237,
+            151
+          ],
+          "rect": [
+            16,
+            53,
+            99,
+            63
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 1,
+          "i": 19
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 20,
+          "sourceRect": [
+            13,
+            1120,
+            222,
+            141
+          ],
+          "rect": [
+            20,
+            57,
+            93,
+            59
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 2,
+          "i": 20
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 21,
+          "sourceRect": [
+            248,
+            1148,
+            230,
+            115
+          ],
+          "rect": [
+            18,
+            68,
+            96,
+            48
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 3,
+          "i": 21
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 22,
+          "sourceRect": [
+            488,
+            1161,
+            231,
+            102
+          ],
+          "rect": [
+            17,
+            73,
+            97,
+            43
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 4,
+          "i": 22
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 23,
+          "sourceRect": [
+            730,
+            1163,
+            230,
+            103
+          ],
+          "rect": [
+            16,
+            73,
+            96,
+            43
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 5,
+          "i": 23
+        },
+        {
+          "source": "skeleton",
+          "sourceCell": 24,
+          "sourceRect": [
+            972,
+            1170,
+            239,
+            107
+          ],
+          "rect": [
+            14,
+            71,
+            100,
+            45
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.417910447761194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 6,
+          "i": 24
+        }
+      ],
+      "file": "runtime/battle/skeleton.png",
+      "dimensions": [
+        1024,
+        512
+      ],
+      "bytes": 386020,
+      "sha256": "9c13d2199f53ce520051926eee24aa1b77e4e1654dba54d9089ea7167a17c67e"
+    },
+    "spider": {
+      "id": "spider",
+      "name": "Broodmother",
+      "zone": "caves",
+      "boss": false,
+      "worldBoss": false,
+      "sheet": "battle/spider.png",
+      "cell": [
+        192,
+        192
+      ],
+      "size": [
+        1536,
+        768
+      ],
+      "pivot": [
+        96,
+        174
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      },
+      "attackVisual": "fang lunge",
+      "sourceTargetHeight": 78,
+      "actualIdleHeight": 78,
+      "sourceScale": 0.4148936170212766,
+      "acceptedEdgeCells": [
+        10
+      ],
+      "source": "source/spider.png",
+      "portrait": {
+        "id": "spider",
+        "kind": "preserve-existing",
+        "path": "bestiary/spider.png",
+        "referenceGitBlob": "29aa12ad087d7a4d4ce9a5a739ff97b54faf5e20"
+      },
+      "frames": [
+        {
+          "source": "spider",
+          "sourceCell": 0,
+          "sourceRect": [
+            16,
+            41,
+            226,
+            188
+          ],
+          "rect": [
+            49,
+            96,
+            94,
+            78
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "idle",
+          "row": 0,
+          "col": 0,
+          "i": 0
+        },
+        {
+          "source": "spider",
+          "sourceCell": 1,
+          "sourceRect": [
+            267,
+            44,
+            221,
+            184
+          ],
+          "rect": [
+            50,
+            98,
+            92,
+            76
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "idle",
+          "row": 0,
+          "col": 1,
+          "i": 1
+        },
+        {
+          "source": "spider",
+          "sourceCell": 2,
+          "sourceRect": [
+            507,
+            39,
+            222,
+            184
+          ],
+          "rect": [
+            50,
+            98,
+            92,
+            76
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "idle",
+          "row": 0,
+          "col": 2,
+          "i": 2
+        },
+        {
+          "source": "spider",
+          "sourceCell": 3,
+          "sourceRect": [
+            759,
+            36,
+            220,
+            190
+          ],
+          "rect": [
+            51,
+            95,
+            91,
+            79
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "idle",
+          "row": 0,
+          "col": 3,
+          "i": 3
+        },
+        {
+          "source": "spider",
+          "sourceCell": 4,
+          "sourceRect": [
+            998,
+            40,
+            229,
+            189
+          ],
+          "rect": [
+            49,
+            96,
+            95,
+            78
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "idle",
+          "row": 0,
+          "col": 4,
+          "i": 4
+        },
+        {
+          "source": "spider",
+          "sourceCell": 5,
+          "sourceRect": [
+            16,
+            298,
+            228,
+            180
+          ],
+          "rect": [
+            49,
+            99,
+            95,
+            75
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "idle",
+          "row": 0,
+          "col": 5,
+          "i": 5
+        },
+        {
+          "source": "spider",
+          "sourceCell": 6,
+          "sourceRect": [
+            268,
+            293,
+            216,
+            190
+          ],
+          "rect": [
+            51,
+            95,
+            90,
+            79
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "attack",
+          "row": 1,
+          "col": 0,
+          "i": 6
+        },
+        {
+          "source": "spider",
+          "sourceCell": 7,
+          "sourceRect": [
+            511,
+            283,
+            217,
+            192
+          ],
+          "rect": [
+            53,
+            94,
+            90,
+            80
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "attack",
+          "row": 1,
+          "col": 1,
+          "i": 7
+        },
+        {
+          "source": "spider",
+          "sourceCell": 8,
+          "sourceRect": [
+            748,
+            276,
+            233,
+            188
+          ],
+          "rect": [
+            54,
+            96,
+            97,
+            78
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "attack",
+          "row": 1,
+          "col": 2,
+          "i": 8
+        },
+        {
+          "source": "spider",
+          "sourceCell": 9,
+          "sourceRect": [
+            974,
+            289,
+            256,
+            189
+          ],
+          "rect": [
+            33,
+            96,
+            106,
+            78
+          ],
+          "offset": [
+            -10,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "attack",
+          "row": 1,
+          "col": 3,
+          "i": 9
+        },
+        {
+          "source": "spider",
+          "sourceCell": 10,
+          "sourceRect": [
+            0,
+            546,
+            249,
+            181
+          ],
+          "rect": [
+            39,
+            99,
+            103,
+            75
+          ],
+          "offset": [
+            -6,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "attack",
+          "row": 1,
+          "col": 4,
+          "i": 10
+        },
+        {
+          "source": "spider",
+          "sourceCell": 11,
+          "sourceRect": [
+            270,
+            548,
+            225,
+            175
+          ],
+          "rect": [
+            48,
+            101,
+            93,
+            73
+          ],
+          "offset": [
+            -2,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "attack",
+          "row": 1,
+          "col": 5,
+          "i": 11
+        },
+        {
+          "source": "spider",
+          "sourceCell": 12,
+          "sourceRect": [
+            517,
+            545,
+            218,
+            180
+          ],
+          "rect": [
+            51,
+            99,
+            90,
+            75
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "attack",
+          "row": 1,
+          "col": 6,
+          "i": 12
+        },
+        {
+          "source": "spider",
+          "sourceCell": 13,
+          "sourceRect": [
+            750,
+            546,
+            228,
+            176
+          ],
+          "rect": [
+            49,
+            101,
+            95,
+            73
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "attack",
+          "row": 1,
+          "col": 7,
+          "i": 13
+        },
+        {
+          "source": "spider",
+          "sourceCell": 14,
+          "sourceRect": [
+            1006,
+            537,
+            224,
+            186
+          ],
+          "rect": [
+            56,
+            97,
+            93,
+            77
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "hurt",
+          "row": 2,
+          "col": 0,
+          "i": 14
+        },
+        {
+          "source": "spider",
+          "sourceCell": 15,
+          "sourceRect": [
+            16,
+            775,
+            231,
+            196
+          ],
+          "rect": [
+            54,
+            93,
+            96,
+            81
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "hurt",
+          "row": 2,
+          "col": 1,
+          "i": 15
+        },
+        {
+          "source": "spider",
+          "sourceCell": 16,
+          "sourceRect": [
+            278,
+            786,
+            211,
+            183
+          ],
+          "rect": [
+            54,
+            98,
+            88,
+            76
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "hurt",
+          "row": 2,
+          "col": 2,
+          "i": 16
+        },
+        {
+          "source": "spider",
+          "sourceCell": 17,
+          "sourceRect": [
+            516,
+            797,
+            219,
+            171
+          ],
+          "rect": [
+            51,
+            103,
+            91,
+            71
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "hurt",
+          "row": 2,
+          "col": 3,
+          "i": 17
+        },
+        {
+          "source": "spider",
+          "sourceCell": 18,
+          "sourceRect": [
+            760,
+            808,
+            223,
+            162
+          ],
+          "rect": [
+            50,
+            107,
+            93,
+            67
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "defeat",
+          "row": 3,
+          "col": 0,
+          "i": 18
+        },
+        {
+          "source": "spider",
+          "sourceCell": 19,
+          "sourceRect": [
+            1006,
+            814,
+            219,
+            158
+          ],
+          "rect": [
+            53,
+            108,
+            91,
+            66
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "defeat",
+          "row": 3,
+          "col": 1,
+          "i": 19
+        },
+        {
+          "source": "spider",
+          "sourceCell": 20,
+          "sourceRect": [
+            20,
+            1063,
+            224,
+            167
+          ],
+          "rect": [
+            54,
+            105,
+            93,
+            69
+          ],
+          "offset": [
+            4,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "defeat",
+          "row": 3,
+          "col": 2,
+          "i": 20
+        },
+        {
+          "source": "spider",
+          "sourceCell": 21,
+          "sourceRect": [
+            268,
+            1064,
+            220,
+            157
+          ],
+          "rect": [
+            55,
+            109,
+            91,
+            65
+          ],
+          "offset": [
+            4,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "defeat",
+          "row": 3,
+          "col": 3,
+          "i": 21
+        },
+        {
+          "source": "spider",
+          "sourceCell": 22,
+          "sourceRect": [
+            513,
+            1072,
+            213,
+            141
+          ],
+          "rect": [
+            54,
+            115,
+            88,
+            59
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "defeat",
+          "row": 3,
+          "col": 4,
+          "i": 22
+        },
+        {
+          "source": "spider",
+          "sourceCell": 23,
+          "sourceRect": [
+            758,
+            1080,
+            223,
+            133
+          ],
+          "rect": [
+            50,
+            119,
+            93,
+            55
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "defeat",
+          "row": 3,
+          "col": 5,
+          "i": 23
+        },
+        {
+          "source": "spider",
+          "sourceCell": 24,
+          "sourceRect": [
+            1005,
+            1083,
+            218,
+            129
+          ],
+          "rect": [
+            51,
+            120,
+            90,
+            54
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4148936170212766,
+          "clip": "defeat",
+          "row": 3,
+          "col": 6,
+          "i": 24
+        }
+      ],
+      "file": "runtime/battle/spider.png",
+      "dimensions": [
+        1536,
+        768
+      ],
+      "bytes": 395186,
+      "sha256": "26f47565f12de37eac759a34ada09113f8db3d082dbb00423b119b3008e43b10"
     },
     "orc": {
       "id": "orc",
@@ -3618,6 +5771,2175 @@
       "bytes": 1034869,
       "sha256": "c59f22ca577422ecd51dc8234892b9735174dfb3ee245233169abdac088109fb"
     },
+    "wyvern": {
+      "id": "wyvern",
+      "name": "Storm Wyvern",
+      "zone": "peaks",
+      "boss": false,
+      "worldBoss": false,
+      "sheet": "battle/wyvern.png",
+      "cell": [
+        192,
+        192
+      ],
+      "size": [
+        1536,
+        768
+      ],
+      "pivot": [
+        96,
+        174
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      },
+      "attackVisual": "wing-assisted bite",
+      "sourceTargetHeight": 118,
+      "actualIdleHeight": 109,
+      "sourceScale": 0.6484375,
+      "acceptedEdgeCells": [],
+      "source": "source/wyvern.png",
+      "portrait": {
+        "id": "wyvern",
+        "kind": "new-derived-idle-pose",
+        "path": "bestiary/wyvern.png",
+        "file": "runtime/bestiary/wyvern.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 94304,
+        "sha256": "c432d081499894a84d65df1f53e730cac19838c7aa0821b01c7a3e47a5f6bcd4"
+      },
+      "frames": [
+        {
+          "source": "wyvern",
+          "sourceCell": 0,
+          "sourceRect": [
+            29,
+            54,
+            202,
+            167
+          ],
+          "rect": [
+            31,
+            66,
+            131,
+            108
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "idle",
+          "row": 0,
+          "col": 0,
+          "i": 0
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 1,
+          "sourceRect": [
+            278,
+            49,
+            199,
+            173
+          ],
+          "rect": [
+            32,
+            62,
+            129,
+            112
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "idle",
+          "row": 0,
+          "col": 1,
+          "i": 1
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 2,
+          "sourceRect": [
+            505,
+            41,
+            206,
+            181
+          ],
+          "rect": [
+            29,
+            57,
+            134,
+            117
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "idle",
+          "row": 0,
+          "col": 2,
+          "i": 2
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 3,
+          "sourceRect": [
+            745,
+            54,
+            204,
+            168
+          ],
+          "rect": [
+            30,
+            65,
+            132,
+            109
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "idle",
+          "row": 0,
+          "col": 3,
+          "i": 3
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 4,
+          "sourceRect": [
+            987,
+            61,
+            206,
+            160
+          ],
+          "rect": [
+            29,
+            70,
+            134,
+            104
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "idle",
+          "row": 0,
+          "col": 4,
+          "i": 4
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 5,
+          "sourceRect": [
+            23,
+            318,
+            212,
+            162
+          ],
+          "rect": [
+            28,
+            69,
+            137,
+            105
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "idle",
+          "row": 0,
+          "col": 5,
+          "i": 5
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 6,
+          "sourceRect": [
+            252,
+            324,
+            227,
+            155
+          ],
+          "rect": [
+            23,
+            73,
+            147,
+            101
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "attack",
+          "row": 1,
+          "col": 0,
+          "i": 6
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 7,
+          "sourceRect": [
+            483,
+            314,
+            224,
+            163
+          ],
+          "rect": [
+            26,
+            68,
+            145,
+            106
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "attack",
+          "row": 1,
+          "col": 1,
+          "i": 7
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 8,
+          "sourceRect": [
+            704,
+            292,
+            253,
+            185
+          ],
+          "rect": [
+            20,
+            54,
+            164,
+            120
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "attack",
+          "row": 1,
+          "col": 2,
+          "i": 8
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 9,
+          "sourceRect": [
+            952,
+            279,
+            256,
+            198
+          ],
+          "rect": [
+            3,
+            38,
+            166,
+            128
+          ],
+          "offset": [
+            -10,
+            -8
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "attack",
+          "row": 1,
+          "col": 3,
+          "i": 9
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 10,
+          "sourceRect": [
+            9,
+            544,
+            239,
+            174
+          ],
+          "rect": [
+            13,
+            57,
+            155,
+            113
+          ],
+          "offset": [
+            -6,
+            -4
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "attack",
+          "row": 1,
+          "col": 4,
+          "i": 10
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 11,
+          "sourceRect": [
+            263,
+            550,
+            214,
+            167
+          ],
+          "rect": [
+            25,
+            66,
+            139,
+            108
+          ],
+          "offset": [
+            -2,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "attack",
+          "row": 1,
+          "col": 5,
+          "i": 11
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 12,
+          "sourceRect": [
+            505,
+            556,
+            216,
+            162
+          ],
+          "rect": [
+            26,
+            69,
+            140,
+            105
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "attack",
+          "row": 1,
+          "col": 6,
+          "i": 12
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 13,
+          "sourceRect": [
+            753,
+            558,
+            196,
+            159
+          ],
+          "rect": [
+            33,
+            71,
+            127,
+            103
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "attack",
+          "row": 1,
+          "col": 7,
+          "i": 13
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 14,
+          "sourceRect": [
+            986,
+            540,
+            221,
+            176
+          ],
+          "rect": [
+            31,
+            60,
+            143,
+            114
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "hurt",
+          "row": 2,
+          "col": 0,
+          "i": 14
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 15,
+          "sourceRect": [
+            28,
+            775,
+            214,
+            198
+          ],
+          "rect": [
+            33,
+            46,
+            139,
+            128
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "hurt",
+          "row": 2,
+          "col": 1,
+          "i": 15
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 16,
+          "sourceRect": [
+            273,
+            786,
+            207,
+            189
+          ],
+          "rect": [
+            31,
+            51,
+            134,
+            123
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "hurt",
+          "row": 2,
+          "col": 2,
+          "i": 16
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 17,
+          "sourceRect": [
+            502,
+            804,
+            216,
+            168
+          ],
+          "rect": [
+            26,
+            65,
+            140,
+            109
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "hurt",
+          "row": 2,
+          "col": 3,
+          "i": 17
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 18,
+          "sourceRect": [
+            747,
+            807,
+            212,
+            165
+          ],
+          "rect": [
+            28,
+            67,
+            137,
+            107
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "defeat",
+          "row": 3,
+          "col": 0,
+          "i": 18
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 19,
+          "sourceRect": [
+            984,
+            821,
+            213,
+            151
+          ],
+          "rect": [
+            29,
+            76,
+            138,
+            98
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "defeat",
+          "row": 3,
+          "col": 1,
+          "i": 19
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 20,
+          "sourceRect": [
+            18,
+            1080,
+            219,
+            139
+          ],
+          "rect": [
+            29,
+            84,
+            142,
+            90
+          ],
+          "offset": [
+            4,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "defeat",
+          "row": 3,
+          "col": 2,
+          "i": 20
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 21,
+          "sourceRect": [
+            254,
+            1090,
+            224,
+            128
+          ],
+          "rect": [
+            28,
+            91,
+            145,
+            83
+          ],
+          "offset": [
+            4,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "defeat",
+          "row": 3,
+          "col": 3,
+          "i": 21
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 22,
+          "sourceRect": [
+            494,
+            1112,
+            222,
+            106
+          ],
+          "rect": [
+            26,
+            105,
+            144,
+            69
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "defeat",
+          "row": 3,
+          "col": 4,
+          "i": 22
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 23,
+          "sourceRect": [
+            729,
+            1126,
+            229,
+            90
+          ],
+          "rect": [
+            22,
+            116,
+            148,
+            58
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "defeat",
+          "row": 3,
+          "col": 5,
+          "i": 23
+        },
+        {
+          "source": "wyvern",
+          "sourceCell": 24,
+          "sourceRect": [
+            968,
+            1131,
+            244,
+            84
+          ],
+          "rect": [
+            17,
+            120,
+            158,
+            54
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6484375,
+          "clip": "defeat",
+          "row": 3,
+          "col": 6,
+          "i": 24
+        }
+      ],
+      "file": "runtime/battle/wyvern.png",
+      "dimensions": [
+        1536,
+        768
+      ],
+      "bytes": 855360,
+      "sha256": "47e1fbe1241c9f2102dfa0bfe6b60eb5536e3e7617187068b10b051ef0b3426d"
+    },
+    "drake": {
+      "id": "drake",
+      "name": "Spire Drake",
+      "zone": "dragonspire",
+      "boss": false,
+      "worldBoss": false,
+      "sheet": "battle/drake.png",
+      "cell": [
+        192,
+        192
+      ],
+      "size": [
+        1536,
+        768
+      ],
+      "pivot": [
+        96,
+        174
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      },
+      "attackVisual": "jaws and foreclaws",
+      "sourceTargetHeight": 106,
+      "actualIdleHeight": 106,
+      "sourceScale": 0.6309523809523809,
+      "acceptedEdgeCells": [],
+      "source": "source/drake.png",
+      "portrait": {
+        "id": "drake",
+        "kind": "new-derived-idle-pose",
+        "path": "bestiary/drake.png",
+        "file": "runtime/bestiary/drake.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 83124,
+        "sha256": "5b5a6db9495900c20cad1c1182aa109cd7afe5fca6c2165200e0917056c1270a"
+      },
+      "frames": [
+        {
+          "source": "drake",
+          "sourceCell": 0,
+          "sourceRect": [
+            12,
+            49,
+            222,
+            169
+          ],
+          "rect": [
+            26,
+            67,
+            140,
+            107
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "idle",
+          "row": 0,
+          "col": 0,
+          "i": 0
+        },
+        {
+          "source": "drake",
+          "sourceCell": 1,
+          "sourceRect": [
+            257,
+            47,
+            216,
+            168
+          ],
+          "rect": [
+            28,
+            68,
+            136,
+            106
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "idle",
+          "row": 0,
+          "col": 1,
+          "i": 1
+        },
+        {
+          "source": "drake",
+          "sourceCell": 2,
+          "sourceRect": [
+            505,
+            41,
+            207,
+            175
+          ],
+          "rect": [
+            31,
+            64,
+            131,
+            110
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "idle",
+          "row": 0,
+          "col": 2,
+          "i": 2
+        },
+        {
+          "source": "drake",
+          "sourceCell": 3,
+          "sourceRect": [
+            732,
+            53,
+            222,
+            164
+          ],
+          "rect": [
+            26,
+            71,
+            140,
+            103
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "idle",
+          "row": 0,
+          "col": 3,
+          "i": 3
+        },
+        {
+          "source": "drake",
+          "sourceCell": 4,
+          "sourceRect": [
+            976,
+            56,
+            231,
+            161
+          ],
+          "rect": [
+            23,
+            72,
+            146,
+            102
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "idle",
+          "row": 0,
+          "col": 4,
+          "i": 4
+        },
+        {
+          "source": "drake",
+          "sourceCell": 5,
+          "sourceRect": [
+            15,
+            308,
+            219,
+            160
+          ],
+          "rect": [
+            27,
+            73,
+            138,
+            101
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "idle",
+          "row": 0,
+          "col": 5,
+          "i": 5
+        },
+        {
+          "source": "drake",
+          "sourceCell": 6,
+          "sourceRect": [
+            264,
+            307,
+            207,
+            160
+          ],
+          "rect": [
+            31,
+            73,
+            131,
+            101
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "attack",
+          "row": 1,
+          "col": 0,
+          "i": 6
+        },
+        {
+          "source": "drake",
+          "sourceCell": 7,
+          "sourceRect": [
+            493,
+            321,
+            219,
+            148
+          ],
+          "rect": [
+            29,
+            81,
+            138,
+            93
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "attack",
+          "row": 1,
+          "col": 1,
+          "i": 7
+        },
+        {
+          "source": "drake",
+          "sourceCell": 8,
+          "sourceRect": [
+            735,
+            330,
+            218,
+            142
+          ],
+          "rect": [
+            33,
+            84,
+            138,
+            90
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "attack",
+          "row": 1,
+          "col": 2,
+          "i": 8
+        },
+        {
+          "source": "drake",
+          "sourceCell": 9,
+          "sourceRect": [
+            963,
+            299,
+            251,
+            165
+          ],
+          "rect": [
+            7,
+            70,
+            158,
+            104
+          ],
+          "offset": [
+            -10,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "attack",
+          "row": 1,
+          "col": 3,
+          "i": 9
+        },
+        {
+          "source": "drake",
+          "sourceCell": 10,
+          "sourceRect": [
+            10,
+            554,
+            230,
+            157
+          ],
+          "rect": [
+            18,
+            75,
+            145,
+            99
+          ],
+          "offset": [
+            -6,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "attack",
+          "row": 1,
+          "col": 4,
+          "i": 10
+        },
+        {
+          "source": "drake",
+          "sourceCell": 11,
+          "sourceRect": [
+            256,
+            565,
+            220,
+            153
+          ],
+          "rect": [
+            25,
+            77,
+            139,
+            97
+          ],
+          "offset": [
+            -2,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "attack",
+          "row": 1,
+          "col": 5,
+          "i": 11
+        },
+        {
+          "source": "drake",
+          "sourceCell": 12,
+          "sourceRect": [
+            493,
+            565,
+            224,
+            153
+          ],
+          "rect": [
+            26,
+            77,
+            141,
+            97
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "attack",
+          "row": 1,
+          "col": 6,
+          "i": 12
+        },
+        {
+          "source": "drake",
+          "sourceCell": 13,
+          "sourceRect": [
+            741,
+            564,
+            214,
+            154
+          ],
+          "rect": [
+            29,
+            77,
+            135,
+            97
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "attack",
+          "row": 1,
+          "col": 7,
+          "i": 13
+        },
+        {
+          "source": "drake",
+          "sourceCell": 14,
+          "sourceRect": [
+            980,
+            558,
+            227,
+            161
+          ],
+          "rect": [
+            31,
+            72,
+            143,
+            102
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "hurt",
+          "row": 2,
+          "col": 0,
+          "i": 14
+        },
+        {
+          "source": "drake",
+          "sourceCell": 15,
+          "sourceRect": [
+            32,
+            786,
+            203,
+            189
+          ],
+          "rect": [
+            38,
+            55,
+            128,
+            119
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "hurt",
+          "row": 2,
+          "col": 1,
+          "i": 15
+        },
+        {
+          "source": "drake",
+          "sourceCell": 16,
+          "sourceRect": [
+            274,
+            781,
+            200,
+            194
+          ],
+          "rect": [
+            35,
+            52,
+            126,
+            122
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "hurt",
+          "row": 2,
+          "col": 2,
+          "i": 16
+        },
+        {
+          "source": "drake",
+          "sourceCell": 17,
+          "sourceRect": [
+            499,
+            794,
+            217,
+            179
+          ],
+          "rect": [
+            28,
+            61,
+            137,
+            113
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "hurt",
+          "row": 2,
+          "col": 3,
+          "i": 17
+        },
+        {
+          "source": "drake",
+          "sourceCell": 18,
+          "sourceRect": [
+            731,
+            809,
+            224,
+            164
+          ],
+          "rect": [
+            26,
+            71,
+            141,
+            103
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "defeat",
+          "row": 3,
+          "col": 0,
+          "i": 18
+        },
+        {
+          "source": "drake",
+          "sourceCell": 19,
+          "sourceRect": [
+            977,
+            808,
+            226,
+            169
+          ],
+          "rect": [
+            27,
+            67,
+            143,
+            107
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "defeat",
+          "row": 3,
+          "col": 1,
+          "i": 19
+        },
+        {
+          "source": "drake",
+          "sourceCell": 20,
+          "sourceRect": [
+            14,
+            1060,
+            221,
+            163
+          ],
+          "rect": [
+            31,
+            71,
+            139,
+            103
+          ],
+          "offset": [
+            4,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "defeat",
+          "row": 3,
+          "col": 2,
+          "i": 20
+        },
+        {
+          "source": "drake",
+          "sourceCell": 21,
+          "sourceRect": [
+            253,
+            1069,
+            218,
+            152
+          ],
+          "rect": [
+            31,
+            78,
+            138,
+            96
+          ],
+          "offset": [
+            4,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "defeat",
+          "row": 3,
+          "col": 3,
+          "i": 21
+        },
+        {
+          "source": "drake",
+          "sourceCell": 22,
+          "sourceRect": [
+            483,
+            1093,
+            233,
+            125
+          ],
+          "rect": [
+            25,
+            95,
+            147,
+            79
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "defeat",
+          "row": 3,
+          "col": 4,
+          "i": 22
+        },
+        {
+          "source": "drake",
+          "sourceCell": 23,
+          "sourceRect": [
+            729,
+            1118,
+            232,
+            103
+          ],
+          "rect": [
+            23,
+            109,
+            146,
+            65
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "defeat",
+          "row": 3,
+          "col": 5,
+          "i": 23
+        },
+        {
+          "source": "drake",
+          "sourceCell": 24,
+          "sourceRect": [
+            974,
+            1126,
+            237,
+            95
+          ],
+          "rect": [
+            21,
+            114,
+            150,
+            60
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.6309523809523809,
+          "clip": "defeat",
+          "row": 3,
+          "col": 6,
+          "i": 24
+        }
+      ],
+      "file": "runtime/battle/drake.png",
+      "dimensions": [
+        1536,
+        768
+      ],
+      "bytes": 808897,
+      "sha256": "2e5cf20782839190a1ec504c0cb264f35b1b36bd2f00b4696f66d3ded9378b56"
+    },
+    "knight": {
+      "id": "knight",
+      "name": "Fallen Dragonknight",
+      "zone": "dragonspire",
+      "boss": false,
+      "worldBoss": false,
+      "sheet": "battle/knight.png",
+      "cell": [
+        192,
+        192
+      ],
+      "size": [
+        1536,
+        768
+      ],
+      "pivot": [
+        96,
+        174
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      },
+      "attackVisual": "greatsword sweep",
+      "sourceTargetHeight": 120,
+      "actualIdleHeight": 120,
+      "sourceScale": 0.5194805194805194,
+      "acceptedEdgeCells": [],
+      "source": "source/knight.png",
+      "portrait": {
+        "id": "knight",
+        "kind": "new-derived-idle-pose",
+        "path": "bestiary/knight.png",
+        "file": "runtime/bestiary/knight.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 73943,
+        "sha256": "83f4c749d6c63432f1bc51228d202fa3263856079b1c98f918776e51dffe7a73"
+      },
+      "frames": [
+        {
+          "source": "knight",
+          "sourceCell": 0,
+          "sourceRect": [
+            14,
+            19,
+            193,
+            231
+          ],
+          "rect": [
+            46,
+            54,
+            100,
+            120
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "idle",
+          "row": 0,
+          "col": 0,
+          "i": 0
+        },
+        {
+          "source": "knight",
+          "sourceCell": 1,
+          "sourceRect": [
+            254,
+            16,
+            188,
+            234
+          ],
+          "rect": [
+            47,
+            52,
+            98,
+            122
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "idle",
+          "row": 0,
+          "col": 1,
+          "i": 1
+        },
+        {
+          "source": "knight",
+          "sourceCell": 2,
+          "sourceRect": [
+            493,
+            15,
+            188,
+            233
+          ],
+          "rect": [
+            47,
+            53,
+            98,
+            121
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "idle",
+          "row": 0,
+          "col": 2,
+          "i": 2
+        },
+        {
+          "source": "knight",
+          "sourceCell": 3,
+          "sourceRect": [
+            735,
+            22,
+            196,
+            225
+          ],
+          "rect": [
+            45,
+            57,
+            102,
+            117
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "idle",
+          "row": 0,
+          "col": 3,
+          "i": 3
+        },
+        {
+          "source": "knight",
+          "sourceCell": 4,
+          "sourceRect": [
+            976,
+            31,
+            204,
+            216
+          ],
+          "rect": [
+            43,
+            62,
+            106,
+            112
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "idle",
+          "row": 0,
+          "col": 4,
+          "i": 4
+        },
+        {
+          "source": "knight",
+          "sourceCell": 5,
+          "sourceRect": [
+            18,
+            293,
+            204,
+            212
+          ],
+          "rect": [
+            43,
+            64,
+            106,
+            110
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "idle",
+          "row": 0,
+          "col": 5,
+          "i": 5
+        },
+        {
+          "source": "knight",
+          "sourceCell": 6,
+          "sourceRect": [
+            271,
+            288,
+            186,
+            218
+          ],
+          "rect": [
+            48,
+            61,
+            97,
+            113
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "attack",
+          "row": 1,
+          "col": 0,
+          "i": 6
+        },
+        {
+          "source": "knight",
+          "sourceCell": 7,
+          "sourceRect": [
+            515,
+            284,
+            178,
+            222
+          ],
+          "rect": [
+            52,
+            59,
+            92,
+            115
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "attack",
+          "row": 1,
+          "col": 1,
+          "i": 7
+        },
+        {
+          "source": "knight",
+          "sourceCell": 8,
+          "sourceRect": [
+            757,
+            280,
+            204,
+            227
+          ],
+          "rect": [
+            49,
+            56,
+            106,
+            118
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "attack",
+          "row": 1,
+          "col": 2,
+          "i": 8
+        },
+        {
+          "source": "knight",
+          "sourceCell": 9,
+          "sourceRect": [
+            938,
+            286,
+            272,
+            217
+          ],
+          "rect": [
+            16,
+            61,
+            141,
+            113
+          ],
+          "offset": [
+            -10,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "attack",
+          "row": 1,
+          "col": 3,
+          "i": 9
+        },
+        {
+          "source": "knight",
+          "sourceCell": 10,
+          "sourceRect": [
+            10,
+            545,
+            227,
+            218
+          ],
+          "rect": [
+            31,
+            61,
+            118,
+            113
+          ],
+          "offset": [
+            -6,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "attack",
+          "row": 1,
+          "col": 4,
+          "i": 10
+        },
+        {
+          "source": "knight",
+          "sourceCell": 11,
+          "sourceRect": [
+            257,
+            550,
+            210,
+            215
+          ],
+          "rect": [
+            40,
+            62,
+            109,
+            112
+          ],
+          "offset": [
+            -2,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "attack",
+          "row": 1,
+          "col": 5,
+          "i": 11
+        },
+        {
+          "source": "knight",
+          "sourceCell": 12,
+          "sourceRect": [
+            500,
+            544,
+            194,
+            221
+          ],
+          "rect": [
+            46,
+            59,
+            101,
+            115
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "attack",
+          "row": 1,
+          "col": 6,
+          "i": 12
+        },
+        {
+          "source": "knight",
+          "sourceCell": 13,
+          "sourceRect": [
+            733,
+            543,
+            198,
+            222
+          ],
+          "rect": [
+            45,
+            59,
+            103,
+            115
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "attack",
+          "row": 1,
+          "col": 7,
+          "i": 13
+        },
+        {
+          "source": "knight",
+          "sourceCell": 14,
+          "sourceRect": [
+            976,
+            535,
+            208,
+            233
+          ],
+          "rect": [
+            48,
+            53,
+            108,
+            121
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "hurt",
+          "row": 2,
+          "col": 0,
+          "i": 14
+        },
+        {
+          "source": "knight",
+          "sourceCell": 15,
+          "sourceRect": [
+            12,
+            792,
+            204,
+            236
+          ],
+          "rect": [
+            49,
+            51,
+            106,
+            123
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "hurt",
+          "row": 2,
+          "col": 1,
+          "i": 15
+        },
+        {
+          "source": "knight",
+          "sourceCell": 16,
+          "sourceRect": [
+            260,
+            803,
+            203,
+            219
+          ],
+          "rect": [
+            46,
+            60,
+            105,
+            114
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "hurt",
+          "row": 2,
+          "col": 2,
+          "i": 16
+        },
+        {
+          "source": "knight",
+          "sourceCell": 17,
+          "sourceRect": [
+            499,
+            811,
+            200,
+            211
+          ],
+          "rect": [
+            44,
+            64,
+            104,
+            110
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "hurt",
+          "row": 2,
+          "col": 3,
+          "i": 17
+        },
+        {
+          "source": "knight",
+          "sourceCell": 18,
+          "sourceRect": [
+            732,
+            822,
+            213,
+            202
+          ],
+          "rect": [
+            41,
+            69,
+            111,
+            105
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 0,
+          "i": 18
+        },
+        {
+          "source": "knight",
+          "sourceCell": 19,
+          "sourceRect": [
+            976,
+            837,
+            233,
+            181
+          ],
+          "rect": [
+            38,
+            80,
+            121,
+            94
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 1,
+          "i": 19
+        },
+        {
+          "source": "knight",
+          "sourceCell": 20,
+          "sourceRect": [
+            5,
+            1091,
+            229,
+            163
+          ],
+          "rect": [
+            41,
+            89,
+            119,
+            85
+          ],
+          "offset": [
+            4,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 2,
+          "i": 20
+        },
+        {
+          "source": "knight",
+          "sourceCell": 21,
+          "sourceRect": [
+            252,
+            1124,
+            215,
+            130
+          ],
+          "rect": [
+            44,
+            106,
+            112,
+            68
+          ],
+          "offset": [
+            4,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 3,
+          "i": 21
+        },
+        {
+          "source": "knight",
+          "sourceCell": 22,
+          "sourceRect": [
+            487,
+            1133,
+            222,
+            116
+          ],
+          "rect": [
+            41,
+            114,
+            115,
+            60
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 4,
+          "i": 22
+        },
+        {
+          "source": "knight",
+          "sourceCell": 23,
+          "sourceRect": [
+            722,
+            1149,
+            234,
+            96
+          ],
+          "rect": [
+            35,
+            124,
+            122,
+            50
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 5,
+          "i": 23
+        },
+        {
+          "source": "knight",
+          "sourceCell": 24,
+          "sourceRect": [
+            967,
+            1165,
+            245,
+            77
+          ],
+          "rect": [
+            33,
+            134,
+            127,
+            40
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.5194805194805194,
+          "clip": "defeat",
+          "row": 3,
+          "col": 6,
+          "i": 24
+        }
+      ],
+      "file": "runtime/battle/knight.png",
+      "dimensions": [
+        1536,
+        768
+      ],
+      "bytes": 527287,
+      "sha256": "348afa6fa2d99a44374448767e49d69f97a444a34e0b4ca6fdf76e6aa0d608aa"
+    },
     "aurelion": {
       "id": "aurelion",
       "name": "Aurelion, the Last Flame",
@@ -4341,6 +8663,1452 @@
       "bytes": 1918662,
       "sha256": "deff56581f0ece6fc663c1bfdb581ee1906b323cebd9d5639fe6ee3bad79d832"
     },
+    "repo_clerk": {
+      "id": "repo_clerk",
+      "name": "Syndicate Clerk",
+      "zone": "repo_camp",
+      "boss": false,
+      "worldBoss": false,
+      "sheet": "battle/repo_clerk.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      },
+      "attackVisual": "ledger strike",
+      "sourceTargetHeight": 94,
+      "actualIdleHeight": 94,
+      "sourceScale": 0.41409691629955947,
+      "acceptedEdgeCells": [],
+      "source": "source/repo_clerk.png",
+      "portrait": {
+        "id": "repo_clerk",
+        "kind": "new-derived-idle-pose",
+        "path": "bestiary/repo_clerk.png",
+        "file": "runtime/bestiary/repo_clerk.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 64161,
+        "sha256": "59cb13dfdfe0addc828c050e9360ebeb1eb1c01c53474883d4dfd5621131e72b"
+      },
+      "frames": [
+        {
+          "source": "repo_clerk",
+          "sourceCell": 0,
+          "sourceRect": [
+            60,
+            24,
+            133,
+            227
+          ],
+          "rect": [
+            37,
+            22,
+            55,
+            94
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "idle",
+          "row": 0,
+          "col": 0,
+          "i": 0
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 1,
+          "sourceRect": [
+            303,
+            23,
+            130,
+            228
+          ],
+          "rect": [
+            37,
+            22,
+            54,
+            94
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "idle",
+          "row": 0,
+          "col": 1,
+          "i": 1
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 2,
+          "sourceRect": [
+            539,
+            30,
+            142,
+            221
+          ],
+          "rect": [
+            35,
+            24,
+            59,
+            92
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "idle",
+          "row": 0,
+          "col": 2,
+          "i": 2
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 3,
+          "sourceRect": [
+            789,
+            21,
+            128,
+            230
+          ],
+          "rect": [
+            38,
+            21,
+            53,
+            95
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "idle",
+          "row": 0,
+          "col": 3,
+          "i": 3
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 4,
+          "sourceRect": [
+            1035,
+            27,
+            136,
+            224
+          ],
+          "rect": [
+            36,
+            23,
+            56,
+            93
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "idle",
+          "row": 0,
+          "col": 4,
+          "i": 4
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 5,
+          "sourceRect": [
+            54,
+            281,
+            140,
+            224
+          ],
+          "rect": [
+            35,
+            23,
+            58,
+            93
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "idle",
+          "row": 0,
+          "col": 5,
+          "i": 5
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 6,
+          "sourceRect": [
+            282,
+            292,
+            158,
+            212
+          ],
+          "rect": [
+            32,
+            28,
+            65,
+            88
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "attack",
+          "row": 1,
+          "col": 0,
+          "i": 6
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 7,
+          "sourceRect": [
+            519,
+            295,
+            171,
+            209
+          ],
+          "rect": [
+            30,
+            29,
+            71,
+            87
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "attack",
+          "row": 1,
+          "col": 1,
+          "i": 7
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 8,
+          "sourceRect": [
+            775,
+            285,
+            157,
+            221
+          ],
+          "rect": [
+            35,
+            24,
+            65,
+            92
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "attack",
+          "row": 1,
+          "col": 2,
+          "i": 8
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 9,
+          "sourceRect": [
+            958,
+            289,
+            245,
+            220
+          ],
+          "rect": [
+            9,
+            25,
+            101,
+            91
+          ],
+          "offset": [
+            -5,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "attack",
+          "row": 1,
+          "col": 3,
+          "i": 9
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 10,
+          "sourceRect": [
+            8,
+            549,
+            233,
+            212
+          ],
+          "rect": [
+            13,
+            28,
+            96,
+            88
+          ],
+          "offset": [
+            -3,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "attack",
+          "row": 1,
+          "col": 4,
+          "i": 10
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 11,
+          "sourceRect": [
+            300,
+            550,
+            150,
+            211
+          ],
+          "rect": [
+            32,
+            29,
+            62,
+            87
+          ],
+          "offset": [
+            -1,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "attack",
+          "row": 1,
+          "col": 5,
+          "i": 11
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 12,
+          "sourceRect": [
+            544,
+            549,
+            145,
+            212
+          ],
+          "rect": [
+            34,
+            28,
+            60,
+            88
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "attack",
+          "row": 1,
+          "col": 6,
+          "i": 12
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 13,
+          "sourceRect": [
+            787,
+            547,
+            138,
+            216
+          ],
+          "rect": [
+            36,
+            27,
+            57,
+            89
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "attack",
+          "row": 1,
+          "col": 7,
+          "i": 13
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 14,
+          "sourceRect": [
+            1016,
+            536,
+            147,
+            228
+          ],
+          "rect": [
+            37,
+            22,
+            61,
+            94
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "hurt",
+          "row": 2,
+          "col": 0,
+          "i": 14
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 15,
+          "sourceRect": [
+            40,
+            792,
+            160,
+            225
+          ],
+          "rect": [
+            34,
+            23,
+            66,
+            93
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "hurt",
+          "row": 2,
+          "col": 1,
+          "i": 15
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 16,
+          "sourceRect": [
+            275,
+            799,
+            169,
+            218
+          ],
+          "rect": [
+            30,
+            26,
+            70,
+            90
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "hurt",
+          "row": 2,
+          "col": 2,
+          "i": 16
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 17,
+          "sourceRect": [
+            509,
+            822,
+            187,
+            196
+          ],
+          "rect": [
+            26,
+            35,
+            77,
+            81
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "hurt",
+          "row": 2,
+          "col": 3,
+          "i": 17
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 18,
+          "sourceRect": [
+            747,
+            841,
+            201,
+            173
+          ],
+          "rect": [
+            23,
+            44,
+            83,
+            72
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "defeat",
+          "row": 3,
+          "col": 0,
+          "i": 18
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 19,
+          "sourceRect": [
+            987,
+            878,
+            220,
+            138
+          ],
+          "rect": [
+            20,
+            59,
+            91,
+            57
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "defeat",
+          "row": 3,
+          "col": 1,
+          "i": 19
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 20,
+          "sourceRect": [
+            13,
+            1093,
+            220,
+            153
+          ],
+          "rect": [
+            21,
+            53,
+            91,
+            63
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "defeat",
+          "row": 3,
+          "col": 2,
+          "i": 20
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 21,
+          "sourceRect": [
+            254,
+            1114,
+            214,
+            124
+          ],
+          "rect": [
+            22,
+            65,
+            89,
+            51
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "defeat",
+          "row": 3,
+          "col": 3,
+          "i": 21
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 22,
+          "sourceRect": [
+            490,
+            1123,
+            224,
+            107
+          ],
+          "rect": [
+            19,
+            72,
+            93,
+            44
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "defeat",
+          "row": 3,
+          "col": 4,
+          "i": 22
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 23,
+          "sourceRect": [
+            728,
+            1137,
+            233,
+            91
+          ],
+          "rect": [
+            16,
+            78,
+            96,
+            38
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "defeat",
+          "row": 3,
+          "col": 5,
+          "i": 23
+        },
+        {
+          "source": "repo_clerk",
+          "sourceCell": 24,
+          "sourceRect": [
+            970,
+            1148,
+            242,
+            79
+          ],
+          "rect": [
+            14,
+            83,
+            100,
+            33
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.41409691629955947,
+          "clip": "defeat",
+          "row": 3,
+          "col": 6,
+          "i": 24
+        }
+      ],
+      "file": "runtime/battle/repo_clerk.png",
+      "dimensions": [
+        1024,
+        512
+      ],
+      "bytes": 321087,
+      "sha256": "b631de77d3ec16be1adfe0a392a7c23a0850cf40b3754bf2eec2bc42b1205f30"
+    },
+    "repo_bailiff": {
+      "id": "repo_bailiff",
+      "name": "Syndicate Bailiff",
+      "zone": "repo_camp",
+      "boss": false,
+      "worldBoss": false,
+      "sheet": "battle/repo_bailiff.png",
+      "cell": [
+        128,
+        128
+      ],
+      "size": [
+        1024,
+        512
+      ],
+      "pivot": [
+        64,
+        116
+      ],
+      "scale": 1,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      },
+      "attackVisual": "baton blow",
+      "sourceTargetHeight": 102,
+      "actualIdleHeight": 87,
+      "sourceScale": 0.4226415094339623,
+      "acceptedEdgeCells": [],
+      "source": "source/repo_bailiff.png",
+      "portrait": {
+        "id": "repo_bailiff",
+        "kind": "new-derived-idle-pose",
+        "path": "bestiary/repo_bailiff.png",
+        "file": "runtime/bestiary/repo_bailiff.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 76466,
+        "sha256": "b1e4a70d16ffbc4e4b7a40fed72d7973a9b5c908dce92a6a875fed1fbab4dc7c"
+      },
+      "frames": [
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 0,
+          "sourceRect": [
+            19,
+            40,
+            179,
+            206
+          ],
+          "rect": [
+            26,
+            29,
+            76,
+            87
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "idle",
+          "row": 0,
+          "col": 0,
+          "i": 0
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 1,
+          "sourceRect": [
+            265,
+            36,
+            169,
+            210
+          ],
+          "rect": [
+            29,
+            27,
+            71,
+            89
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "idle",
+          "row": 0,
+          "col": 1,
+          "i": 1
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 2,
+          "sourceRect": [
+            514,
+            26,
+            158,
+            220
+          ],
+          "rect": [
+            31,
+            23,
+            67,
+            93
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "idle",
+          "row": 0,
+          "col": 2,
+          "i": 2
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 3,
+          "sourceRect": [
+            746,
+            39,
+            175,
+            207
+          ],
+          "rect": [
+            27,
+            29,
+            74,
+            87
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "idle",
+          "row": 0,
+          "col": 3,
+          "i": 3
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 4,
+          "sourceRect": [
+            995,
+            46,
+            177,
+            200
+          ],
+          "rect": [
+            27,
+            31,
+            75,
+            85
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "idle",
+          "row": 0,
+          "col": 4,
+          "i": 4
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 5,
+          "sourceRect": [
+            30,
+            309,
+            176,
+            195
+          ],
+          "rect": [
+            27,
+            34,
+            74,
+            82
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "idle",
+          "row": 0,
+          "col": 5,
+          "i": 5
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 6,
+          "sourceRect": [
+            293,
+            310,
+            156,
+            195
+          ],
+          "rect": [
+            31,
+            34,
+            66,
+            82
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "attack",
+          "row": 1,
+          "col": 0,
+          "i": 6
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 7,
+          "sourceRect": [
+            520,
+            289,
+            166,
+            216
+          ],
+          "rect": [
+            30,
+            25,
+            70,
+            91
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "attack",
+          "row": 1,
+          "col": 1,
+          "i": 7
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 8,
+          "sourceRect": [
+            761,
+            281,
+            167,
+            224
+          ],
+          "rect": [
+            32,
+            21,
+            71,
+            95
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "attack",
+          "row": 1,
+          "col": 2,
+          "i": 8
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 9,
+          "sourceRect": [
+            939,
+            315,
+            265,
+            189
+          ],
+          "rect": [
+            3,
+            36,
+            112,
+            80
+          ],
+          "offset": [
+            -5,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "attack",
+          "row": 1,
+          "col": 3,
+          "i": 9
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 10,
+          "sourceRect": [
+            10,
+            575,
+            216,
+            190
+          ],
+          "rect": [
+            16,
+            36,
+            91,
+            80
+          ],
+          "offset": [
+            -3,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "attack",
+          "row": 1,
+          "col": 4,
+          "i": 10
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 11,
+          "sourceRect": [
+            272,
+            572,
+            183,
+            193
+          ],
+          "rect": [
+            25,
+            34,
+            77,
+            82
+          ],
+          "offset": [
+            -1,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "attack",
+          "row": 1,
+          "col": 5,
+          "i": 11
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 12,
+          "sourceRect": [
+            518,
+            563,
+            167,
+            203
+          ],
+          "rect": [
+            29,
+            30,
+            71,
+            86
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "attack",
+          "row": 1,
+          "col": 6,
+          "i": 12
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 13,
+          "sourceRect": [
+            753,
+            564,
+            171,
+            202
+          ],
+          "rect": [
+            28,
+            31,
+            72,
+            85
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "attack",
+          "row": 1,
+          "col": 7,
+          "i": 13
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 14,
+          "sourceRect": [
+            1017,
+            559,
+            150,
+            205
+          ],
+          "rect": [
+            36,
+            29,
+            63,
+            87
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "hurt",
+          "row": 2,
+          "col": 0,
+          "i": 14
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 15,
+          "sourceRect": [
+            52,
+            809,
+            144,
+            212
+          ],
+          "rect": [
+            37,
+            26,
+            61,
+            90
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "hurt",
+          "row": 2,
+          "col": 1,
+          "i": 15
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 16,
+          "sourceRect": [
+            288,
+            826,
+            155,
+            195
+          ],
+          "rect": [
+            32,
+            34,
+            66,
+            82
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "hurt",
+          "row": 2,
+          "col": 2,
+          "i": 16
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 17,
+          "sourceRect": [
+            515,
+            836,
+            169,
+            184
+          ],
+          "rect": [
+            29,
+            38,
+            71,
+            78
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "hurt",
+          "row": 2,
+          "col": 3,
+          "i": 17
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 18,
+          "sourceRect": [
+            755,
+            855,
+            182,
+            168
+          ],
+          "rect": [
+            26,
+            45,
+            77,
+            71
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "defeat",
+          "row": 3,
+          "col": 0,
+          "i": 18
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 19,
+          "sourceRect": [
+            993,
+            877,
+            192,
+            148
+          ],
+          "rect": [
+            25,
+            53,
+            81,
+            63
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "defeat",
+          "row": 3,
+          "col": 1,
+          "i": 19
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 20,
+          "sourceRect": [
+            19,
+            1107,
+            192,
+            151
+          ],
+          "rect": [
+            26,
+            52,
+            81,
+            64
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "defeat",
+          "row": 3,
+          "col": 2,
+          "i": 20
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 21,
+          "sourceRect": [
+            253,
+            1128,
+            218,
+            134
+          ],
+          "rect": [
+            20,
+            59,
+            92,
+            57
+          ],
+          "offset": [
+            2,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "defeat",
+          "row": 3,
+          "col": 3,
+          "i": 21
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 22,
+          "sourceRect": [
+            493,
+            1142,
+            213,
+            113
+          ],
+          "rect": [
+            20,
+            68,
+            90,
+            48
+          ],
+          "offset": [
+            1,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "defeat",
+          "row": 3,
+          "col": 4,
+          "i": 22
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 23,
+          "sourceRect": [
+            728,
+            1145,
+            225,
+            109
+          ],
+          "rect": [
+            17,
+            70,
+            95,
+            46
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "defeat",
+          "row": 3,
+          "col": 5,
+          "i": 23
+        },
+        {
+          "source": "repo_bailiff",
+          "sourceCell": 24,
+          "sourceRect": [
+            972,
+            1151,
+            236,
+            101
+          ],
+          "rect": [
+            14,
+            73,
+            100,
+            43
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 0.4226415094339623,
+          "clip": "defeat",
+          "row": 3,
+          "col": 6,
+          "i": 24
+        }
+      ],
+      "file": "runtime/battle/repo_bailiff.png",
+      "dimensions": [
+        1024,
+        512
+      ],
+      "bytes": 326531,
+      "sha256": "944b05f75db07dc1a5b53cc5e304252aacdf7ce5009ea4bf083b3d80a6977227"
+    },
     "repo_auditor": {
       "id": "repo_auditor",
       "name": "Armoured Auditor",
@@ -5063,9 +10831,929 @@
       ],
       "bytes": 1072619,
       "sha256": "409ef295843cf8b2f47d647228034a553562482c55e85437d9f85a433e81632b"
+    },
+    "the_vigil": {
+      "id": "the_vigil",
+      "name": "The Vigil",
+      "zone": "vigil",
+      "boss": true,
+      "worldBoss": true,
+      "sheet": "battle/the_vigil.png",
+      "cell": [
+        384,
+        384
+      ],
+      "size": [
+        3072,
+        1536
+      ],
+      "pivot": [
+        192,
+        348
+      ],
+      "scale": 0.82,
+      "faces": "left",
+      "clips": {
+        "idle": {
+          "row": 0,
+          "durations": [
+            120,
+            120,
+            120,
+            120,
+            120,
+            120
+          ],
+          "loop": true
+        },
+        "attack": {
+          "row": 1,
+          "durations": [
+            90,
+            100,
+            110,
+            70,
+            80,
+            90,
+            100,
+            110
+          ],
+          "contact": 3
+        },
+        "hurt": {
+          "row": 2,
+          "durations": [
+            60,
+            80,
+            90,
+            100
+          ]
+        },
+        "defeat": {
+          "row": 3,
+          "durations": [
+            80,
+            90,
+            100,
+            120,
+            140,
+            160,
+            400
+          ]
+        }
+      },
+      "attackVisual": "gantry-arm push; visual only",
+      "sourceTargetHeight": 248,
+      "actualIdleHeight": 248,
+      "sourceScale": 1.1121076233183858,
+      "acceptedEdgeCells": [],
+      "source": "source/the_vigil.png",
+      "portrait": {
+        "id": "the_vigil",
+        "kind": "new-derived-idle-pose",
+        "path": "bestiary/the_vigil.png",
+        "file": "runtime/bestiary/the_vigil.png",
+        "dimensions": [
+          256,
+          256
+        ],
+        "bytes": 97296,
+        "sha256": "324d2b6a61a966c0a7fc356f3757433dfdc931df2ecb16a90264bea4c0cbbbc2"
+      },
+      "frames": [
+        {
+          "source": "the_vigil",
+          "sourceCell": 0,
+          "sourceRect": [
+            24,
+            14,
+            197,
+            223
+          ],
+          "rect": [
+            83,
+            100,
+            219,
+            248
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "idle",
+          "row": 0,
+          "col": 0,
+          "i": 0
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 1,
+          "sourceRect": [
+            264,
+            14,
+            197,
+            223
+          ],
+          "rect": [
+            83,
+            100,
+            219,
+            248
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "idle",
+          "row": 0,
+          "col": 1,
+          "i": 1
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 2,
+          "sourceRect": [
+            496,
+            13,
+            206,
+            224
+          ],
+          "rect": [
+            78,
+            99,
+            229,
+            249
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "idle",
+          "row": 0,
+          "col": 2,
+          "i": 2
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 3,
+          "sourceRect": [
+            744,
+            14,
+            198,
+            223
+          ],
+          "rect": [
+            82,
+            100,
+            220,
+            248
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "idle",
+          "row": 0,
+          "col": 3,
+          "i": 3
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 4,
+          "sourceRect": [
+            979,
+            15,
+            206,
+            222
+          ],
+          "rect": [
+            78,
+            101,
+            229,
+            247
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "idle",
+          "row": 0,
+          "col": 4,
+          "i": 4
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 5,
+          "sourceRect": [
+            15,
+            274,
+            212,
+            221
+          ],
+          "rect": [
+            74,
+            102,
+            236,
+            246
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "idle",
+          "row": 0,
+          "col": 5,
+          "i": 5
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 6,
+          "sourceRect": [
+            254,
+            269,
+            210,
+            226
+          ],
+          "rect": [
+            75,
+            97,
+            234,
+            251
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "attack",
+          "row": 1,
+          "col": 0,
+          "i": 6
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 7,
+          "sourceRect": [
+            477,
+            261,
+            229,
+            234
+          ],
+          "rect": [
+            68,
+            88,
+            255,
+            260
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "attack",
+          "row": 1,
+          "col": 1,
+          "i": 7
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 8,
+          "sourceRect": [
+            710,
+            262,
+            236,
+            234
+          ],
+          "rect": [
+            70,
+            88,
+            262,
+            260
+          ],
+          "offset": [
+            9,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "attack",
+          "row": 1,
+          "col": 2,
+          "i": 8
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 9,
+          "sourceRect": [
+            930,
+            281,
+            288,
+            216
+          ],
+          "rect": [
+            17,
+            108,
+            320,
+            240
+          ],
+          "offset": [
+            -15,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "attack",
+          "row": 1,
+          "col": 3,
+          "i": 9
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 10,
+          "sourceRect": [
+            2,
+            540,
+            255,
+            213
+          ],
+          "rect": [
+            41,
+            111,
+            284,
+            237
+          ],
+          "offset": [
+            -9,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "attack",
+          "row": 1,
+          "col": 4,
+          "i": 10
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 11,
+          "sourceRect": [
+            259,
+            538,
+            225,
+            213
+          ],
+          "rect": [
+            64,
+            111,
+            250,
+            237
+          ],
+          "offset": [
+            -3,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "attack",
+          "row": 1,
+          "col": 5,
+          "i": 11
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 12,
+          "sourceRect": [
+            517,
+            530,
+            202,
+            220
+          ],
+          "rect": [
+            80,
+            103,
+            225,
+            245
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "attack",
+          "row": 1,
+          "col": 6,
+          "i": 12
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 13,
+          "sourceRect": [
+            761,
+            529,
+            199,
+            221
+          ],
+          "rect": [
+            82,
+            102,
+            221,
+            246
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "attack",
+          "row": 1,
+          "col": 7,
+          "i": 13
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 14,
+          "sourceRect": [
+            1001,
+            525,
+            197,
+            227
+          ],
+          "rect": [
+            92,
+            96,
+            219,
+            252
+          ],
+          "offset": [
+            9,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "hurt",
+          "row": 2,
+          "col": 0,
+          "i": 14
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 15,
+          "sourceRect": [
+            25,
+            779,
+            207,
+            228
+          ],
+          "rect": [
+            86,
+            94,
+            230,
+            254
+          ],
+          "offset": [
+            9,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "hurt",
+          "row": 2,
+          "col": 1,
+          "i": 15
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 16,
+          "sourceRect": [
+            276,
+            784,
+            198,
+            222
+          ],
+          "rect": [
+            85,
+            101,
+            220,
+            247
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "hurt",
+          "row": 2,
+          "col": 2,
+          "i": 16
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 17,
+          "sourceRect": [
+            504,
+            787,
+            210,
+            219
+          ],
+          "rect": [
+            75,
+            104,
+            234,
+            244
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "hurt",
+          "row": 2,
+          "col": 3,
+          "i": 17
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 18,
+          "sourceRect": [
+            739,
+            796,
+            221,
+            210
+          ],
+          "rect": [
+            69,
+            114,
+            246,
+            234
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "defeat",
+          "row": 3,
+          "col": 0,
+          "i": 18
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 19,
+          "sourceRect": [
+            982,
+            804,
+            232,
+            202
+          ],
+          "rect": [
+            66,
+            123,
+            258,
+            225
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "defeat",
+          "row": 3,
+          "col": 1,
+          "i": 19
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 20,
+          "sourceRect": [
+            9,
+            1057,
+            230,
+            192
+          ],
+          "rect": [
+            70,
+            134,
+            256,
+            214
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "defeat",
+          "row": 3,
+          "col": 2,
+          "i": 20
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 21,
+          "sourceRect": [
+            249,
+            1074,
+            232,
+            175
+          ],
+          "rect": [
+            69,
+            153,
+            258,
+            195
+          ],
+          "offset": [
+            6,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "defeat",
+          "row": 3,
+          "col": 3,
+          "i": 21
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 22,
+          "sourceRect": [
+            483,
+            1085,
+            227,
+            164
+          ],
+          "rect": [
+            69,
+            166,
+            252,
+            182
+          ],
+          "offset": [
+            3,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "defeat",
+          "row": 3,
+          "col": 4,
+          "i": 22
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 23,
+          "sourceRect": [
+            720,
+            1112,
+            236,
+            136
+          ],
+          "rect": [
+            61,
+            197,
+            262,
+            151
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "defeat",
+          "row": 3,
+          "col": 5,
+          "i": 23
+        },
+        {
+          "source": "the_vigil",
+          "sourceCell": 24,
+          "sourceRect": [
+            965,
+            1128,
+            251,
+            120
+          ],
+          "rect": [
+            53,
+            215,
+            279,
+            133
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "sourceScale": 1.1121076233183858,
+          "clip": "defeat",
+          "row": 3,
+          "col": 6,
+          "i": 24
+        }
+      ],
+      "file": "runtime/battle/the_vigil.png",
+      "dimensions": [
+        3072,
+        1536
+      ],
+      "bytes": 2553206,
+      "sha256": "466274e3d1ba58f8da1e6055fb99d8f7f3556713c0d17599812d5ea234d8207a"
     }
   },
-  "stages": {},
+  "stages": {
+    "caves": {
+      "id": "caves",
+      "name": "Hollowdeep Caves",
+      "path": "battle/caves",
+      "source": "source/stage-caves.png",
+      "floorBaselineUV": 0.82,
+      "heroAnchorUV": [
+        0.26,
+        0.82
+      ],
+      "enemyAnchorUV": [
+        0.74,
+        0.82
+      ],
+      "safeGroundUV": [
+        0.15,
+        0.73,
+        0.7,
+        0.17
+      ],
+      "file": "runtime/battle/caves.png",
+      "dimensions": [
+        1536,
+        512
+      ],
+      "bytes": 524689,
+      "sha256": "a1f9a9f842a6ad7c45b7c32f484be16c2af3eea9cc1c86f4fcced856f95c31a5"
+    },
+    "peaks": {
+      "id": "peaks",
+      "name": "Cindershard Peaks",
+      "path": "battle/peaks",
+      "source": "source/stage-peaks.png",
+      "floorBaselineUV": 0.82,
+      "heroAnchorUV": [
+        0.26,
+        0.82
+      ],
+      "enemyAnchorUV": [
+        0.74,
+        0.82
+      ],
+      "safeGroundUV": [
+        0.15,
+        0.73,
+        0.7,
+        0.17
+      ],
+      "file": "runtime/battle/peaks.png",
+      "dimensions": [
+        1536,
+        512
+      ],
+      "bytes": 436361,
+      "sha256": "8d127f9c87c24468adfa55286c482eb77635f31cf5d29f9fe3aa87805548c193"
+    },
+    "dragonspire": {
+      "id": "dragonspire",
+      "name": "The Dragonspire",
+      "path": "battle/dragonspire",
+      "source": "source/stage-dragonspire.png",
+      "floorBaselineUV": 0.82,
+      "heroAnchorUV": [
+        0.26,
+        0.82
+      ],
+      "enemyAnchorUV": [
+        0.74,
+        0.82
+      ],
+      "safeGroundUV": [
+        0.15,
+        0.73,
+        0.7,
+        0.17
+      ],
+      "file": "runtime/battle/dragonspire.png",
+      "dimensions": [
+        1536,
+        512
+      ],
+      "bytes": 444337,
+      "sha256": "c875374242605df7c374444fa49dd3b043644fe552299c6a9fa9df8347795f40"
+    },
+    "repo_camp": {
+      "id": "repo_camp",
+      "name": "Syndicate Camp",
+      "path": "battle/repo_camp",
+      "source": "source/stage-repo_camp.png",
+      "floorBaselineUV": 0.82,
+      "heroAnchorUV": [
+        0.26,
+        0.82
+      ],
+      "enemyAnchorUV": [
+        0.74,
+        0.82
+      ],
+      "safeGroundUV": [
+        0.15,
+        0.73,
+        0.7,
+        0.17
+      ],
+      "file": "runtime/battle/repo_camp.png",
+      "dimensions": [
+        1536,
+        512
+      ],
+      "bytes": 522097,
+      "sha256": "425866c254bee481578708191ee0ab393dc1979477ea62bd1e072d9cdf594757"
+    },
+    "deep": {
+      "id": "deep",
+      "name": "The Descent",
+      "path": "battle/deep",
+      "source": "source/stage-deep.png",
+      "floorBaselineUV": 0.82,
+      "heroAnchorUV": [
+        0.26,
+        0.82
+      ],
+      "enemyAnchorUV": [
+        0.74,
+        0.82
+      ],
+      "safeGroundUV": [
+        0.15,
+        0.73,
+        0.7,
+        0.17
+      ],
+      "file": "runtime/battle/deep.png",
+      "dimensions": [
+        1536,
+        512
+      ],
+      "bytes": 564767,
+      "sha256": "a805b4eea9fa9b431146aec3910c592f428c1f1bbd0ec73a9a07b9d82a43ef0f"
+    },
+    "vigil": {
+      "id": "vigil",
+      "name": "The Vigil",
+      "path": "battle/vigil",
+      "source": "source/stage-vigil.png",
+      "floorBaselineUV": 0.82,
+      "heroAnchorUV": [
+        0.26,
+        0.82
+      ],
+      "enemyAnchorUV": [
+        0.74,
+        0.82
+      ],
+      "safeGroundUV": [
+        0.15,
+        0.73,
+        0.7,
+        0.17
+      ],
+      "file": "runtime/battle/vigil.png",
+      "dimensions": [
+        1536,
+        512
+      ],
+      "bytes": 518077,
+      "sha256": "1cebfb9976e3c583d3d24219d9e891ad9d7fa9d5c7df101022c3a31e2dc37363"
+    },
+    "street": {
+      "id": "street",
+      "name": "Caught in the act",
+      "path": "battle/street",
+      "source": "source/stage-street.png",
+      "floorBaselineUV": 0.82,
+      "heroAnchorUV": [
+        0.26,
+        0.82
+      ],
+      "enemyAnchorUV": [
+        0.74,
+        0.82
+      ],
+      "safeGroundUV": [
+        0.15,
+        0.73,
+        0.7,
+        0.17
+      ],
+      "file": "runtime/battle/street.png",
+      "dimensions": [
+        1536,
+        512
+      ],
+      "bytes": 505995,
+      "sha256": "c9c9fd6a5716904b5c46ae10112905d4d58786773f6b6eaca3d85ead85a8f5be"
+    }
+  },
   "specialPortraits": [
     {
       "context": "dungeon-boss",
@@ -5479,6 +12167,15 @@
       "sha256": "a0c827b870f07901eb04731ef25b59106ee7c11bb5f4ec7a3cd35d2acc540fa1"
     },
     {
+      "file": "source/drake.png",
+      "dimensions": [
+        1222,
+        1287
+      ],
+      "bytes": 2183592,
+      "sha256": "8d005c7d6c8a6687252dd984aa0a85cfc511a6dc341592d49d801cdecc6300c7"
+    },
+    {
       "file": "source/ent.png",
       "dimensions": [
         1254,
@@ -5488,6 +12185,15 @@
       "sha256": "6bc7bbb2eacf9e651d24ae41d04e8154c697354354b20669ecfc773d86692d10"
     },
     {
+      "file": "source/goblin.png",
+      "dimensions": [
+        1274,
+        1234
+      ],
+      "bytes": 2106720,
+      "sha256": "27207e5374aa1aa1417ba6e8be167d91c886f5f5d26b601c5aa0840e73dc9381"
+    },
+    {
       "file": "source/golem.png",
       "dimensions": [
         1222,
@@ -5495,6 +12201,15 @@
       ],
       "bytes": 2226146,
       "sha256": "bb6ed0d1c76104c0ece57667edf3f1233bfa00fd234b42328da1928135b72682"
+    },
+    {
+      "file": "source/knight.png",
+      "dimensions": [
+        1222,
+        1287
+      ],
+      "bytes": 1918510,
+      "sha256": "8c901a43b253bb0a6183499fbe80c47643c4cffc4c36a76406b11f167451888d"
     },
     {
       "file": "source/orc.png",
@@ -5558,9 +12273,135 @@
       ],
       "bytes": 1811279,
       "sha256": "ab40f07e7d1c229651557f338b7658b8a19616e76d1a784db109427c71560a7c"
+    },
+    {
+      "file": "source/repo_bailiff.png",
+      "dimensions": [
+        1222,
+        1287
+      ],
+      "bytes": 1627339,
+      "sha256": "4ab33e480fb09e2794bd0ee7cafd99091b3097151e97f4cbb20021e69af4b865"
+    },
+    {
+      "file": "source/repo_clerk.png",
+      "dimensions": [
+        1222,
+        1287
+      ],
+      "bytes": 1724619,
+      "sha256": "2d7f8a219338b62d60a1397fa53678f259ed20c8982a2bdbb28b88cd2e0827cd"
+    },
+    {
+      "file": "source/skeleton.png",
+      "dimensions": [
+        1217,
+        1293
+      ],
+      "bytes": 2343264,
+      "sha256": "aebc817451e9e93946ea85faf4ba161b08efd43d508f2e6bcf021e6d0e915fbe"
+    },
+    {
+      "file": "source/spider.png",
+      "dimensions": [
+        1246,
+        1262
+      ],
+      "bytes": 2176571,
+      "sha256": "18a6c8ca1bb4fe3435787e097b1cb328383df7d17db331469d799f8332bfbc2f"
+    },
+    {
+      "file": "source/stage-caves.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 2717874,
+      "sha256": "537ff9292da5628ec88f30cfd36fe0363f299afae361dc4ecb2a6df97b4b75fe"
+    },
+    {
+      "file": "source/stage-deep.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 3397224,
+      "sha256": "cb81d3d43324004c794bc592f6b730ae3e3640684e529bdb307d77672628189b"
+    },
+    {
+      "file": "source/stage-dragonspire.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 2860483,
+      "sha256": "b7a6f2116bf611092008bfe121bb4f5b5a733c8fa84281b5c8ba596609d458b2"
+    },
+    {
+      "file": "source/stage-peaks.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 2373906,
+      "sha256": "2c5a1e71a44ca75c9fa75784a4316e5a935f234bec9b57edbf7e87f6d22de617"
+    },
+    {
+      "file": "source/stage-repo_camp.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 3075446,
+      "sha256": "548511a315218e347ede90c09e613ec528d4f8d429e8f2661a41aa46ebc59f6a"
+    },
+    {
+      "file": "source/stage-street.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 3262012,
+      "sha256": "c451899cc4d349658acc4b02f2aea0f1b21578901fe6a45882dfdeb7325fbbc4"
+    },
+    {
+      "file": "source/stage-vigil.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 2865925,
+      "sha256": "491aa1ecb707fd99142436c221caf00db90099db614064ec8996949ff207c103"
+    },
+    {
+      "file": "source/the_vigil.png",
+      "dimensions": [
+        1222,
+        1287
+      ],
+      "bytes": 2515315,
+      "sha256": "183a251348edde8da2c19d47545ad87e66f405808123b8962e2d9ccd97d35aed"
+    },
+    {
+      "file": "source/wyvern.png",
+      "dimensions": [
+        1222,
+        1287
+      ],
+      "bytes": 2376364,
+      "sha256": "bbcd6a72d3e292065804f181876c6a30620d367c5dc8d25a401baca81d457957"
     }
   ],
   "previews": [
+    {
+      "file": "preview/arena-contact.jpg",
+      "dimensions": [
+        1200,
+        912
+      ],
+      "bytes": 471583,
+      "sha256": "0c38eba2302f71a9bf280bb730ae2293ae8ab76e3ae1821d48fa8ab83545e3fd"
+    },
     {
       "file": "preview/aurelion-combat.gif",
       "dimensions": [
@@ -5583,10 +12424,37 @@
       "file": "preview/bestiary-contact.jpg",
       "dimensions": [
         1008,
-        390
+        780
       ],
-      "bytes": 51099,
-      "sha256": "c48e3f2356f3268ede063b827932577c7d3cd3fe92f68b0b31bd27cd35044c06"
+      "bytes": 107262,
+      "sha256": "4afc62331bab0a2fcebf0bff35e6271fbd618bec51cfddafc1f5c24b1b48cd8a"
+    },
+    {
+      "file": "preview/caves-showcase.jpg",
+      "dimensions": [
+        1080,
+        360
+      ],
+      "bytes": 196107,
+      "sha256": "8b9418077da43f7cfb64dffa19825b54513776973c3343a91e752ef74d6610b6"
+    },
+    {
+      "file": "preview/dragonspire-showcase.jpg",
+      "dimensions": [
+        1080,
+        360
+      ],
+      "bytes": 221769,
+      "sha256": "de9fbdaca100962e72760677e94d7f1df7567dcdf24c61633add66376c01b0ce"
+    },
+    {
+      "file": "preview/drake-combat.gif",
+      "dimensions": [
+        208,
+        208
+      ],
+      "bytes": 277383,
+      "sha256": "5cb988ef34e531f41f74983be4b35b1ed571d99c4b14251f97baf04f54b5f806"
     },
     {
       "file": "preview/ent-combat.gif",
@@ -5598,6 +12466,15 @@
       "sha256": "fd8eeacedee0491fbf74f1c8e5b18eb25879701c484698e304289798a66d53ec"
     },
     {
+      "file": "preview/goblin-combat.gif",
+      "dimensions": [
+        144,
+        144
+      ],
+      "bytes": 106967,
+      "sha256": "5573e06cbfc8a232982e8c0646a46c3cb84cd7af12dd3e47dcba4aeb05e1153f"
+    },
+    {
       "file": "preview/golem-combat.gif",
       "dimensions": [
         208,
@@ -5607,6 +12484,15 @@
       "sha256": "5c3743908bb621c82e63790ac3332b12bea405d35e1864b6287e94160f97528c"
     },
     {
+      "file": "preview/knight-combat.gif",
+      "dimensions": [
+        208,
+        208
+      ],
+      "bytes": 176644,
+      "sha256": "82d3d5230864df1eda9377dfda48b32dbe389458b6f80910fb62f7918065394d"
+    },
+    {
       "file": "preview/orc-combat.gif",
       "dimensions": [
         208,
@@ -5614,6 +12500,15 @@
       ],
       "bytes": 216589,
       "sha256": "0e3982f2829a8f7fdba83ae26a2af7a7b72e470bfd1fcbc9c6de3decb81a03d0"
+    },
+    {
+      "file": "preview/peaks-showcase.jpg",
+      "dimensions": [
+        1080,
+        360
+      ],
+      "bytes": 174014,
+      "sha256": "9cee425aa10d5532fd95dfd201f553d142a5529df17d907344f8923b738c0d06"
     },
     {
       "file": "preview/rat-combat.gif",
@@ -5634,6 +12529,42 @@
       "sha256": "99f383d3c90650d63466554de070fdce12155d0fb54a28c12acfb359dc455fb0"
     },
     {
+      "file": "preview/repo_bailiff-combat.gif",
+      "dimensions": [
+        144,
+        144
+      ],
+      "bytes": 111640,
+      "sha256": "fcbf44c51f67340dfb076ce6f37748789426bb3bd8e887b6869bd2129b1a4d35"
+    },
+    {
+      "file": "preview/repo_camp-showcase.jpg",
+      "dimensions": [
+        1080,
+        360
+      ],
+      "bytes": 200857,
+      "sha256": "a6337f3d0254c1ad1a46dc89587e57d9f6f0c216520bdb8dd695db044bcc73c8"
+    },
+    {
+      "file": "preview/repo_clerk-combat.gif",
+      "dimensions": [
+        144,
+        144
+      ],
+      "bytes": 105900,
+      "sha256": "05f84cee438347d5125e99ce81dc21c2db75d198f61aaf227784ecf1cb1c2e3a"
+    },
+    {
+      "file": "preview/skeleton-combat.gif",
+      "dimensions": [
+        144,
+        144
+      ],
+      "bytes": 127504,
+      "sha256": "eed753d57f2713cd35bfc8ca4adf65db7ff78c2f8b1ab1eddf1703f51a55e333"
+    },
+    {
       "file": "preview/special-portraits-contact.jpg",
       "dimensions": [
         808,
@@ -5641,6 +12572,42 @@
       ],
       "bytes": 221622,
       "sha256": "c15ce867646cded50bf0bde32fd2d128bead93f1cf89e6af9746b35df6bfbe25"
+    },
+    {
+      "file": "preview/spider-combat.gif",
+      "dimensions": [
+        208,
+        208
+      ],
+      "bytes": 129771,
+      "sha256": "c1028a1efd44f12ac0ad58654f772e577def8b5e8858b5a8ff80cf136e1bf7b4"
+    },
+    {
+      "file": "preview/the_vigil-combat.gif",
+      "dimensions": [
+        224,
+        224
+      ],
+      "bytes": 311441,
+      "sha256": "bd8345df9323360fcac4d86ed2b2d58c6bd7d0ebbed353572bb2b0eb93eee8c7"
+    },
+    {
+      "file": "preview/vigil-showcase.jpg",
+      "dimensions": [
+        1080,
+        360
+      ],
+      "bytes": 203284,
+      "sha256": "863649632004555bef6235fef8144cfc111724634c4b6d8557585e9a7ea88bec"
+    },
+    {
+      "file": "preview/wyvern-combat.gif",
+      "dimensions": [
+        208,
+        208
+      ],
+      "bytes": 287596,
+      "sha256": "05c92ea5d1c190b004d1cefb7df34eea79ad74b0391643a52a77c35c324782a7"
     }
   ],
   "notes": [
@@ -5653,35 +12620,17 @@
     "Mockups are art-only compositions, not browser screenshots. Use responsive scale and keep large bosses inside the usable stage; no visual timing or collision drives mechanics."
   ],
   "counts": {
-    "zoneActors": 7,
-    "worldBosses": 0,
-    "actorPoses": 175,
-    "newIdPortraits": 6,
+    "zoneActors": 15,
+    "worldBosses": 1,
+    "actorPoses": 400,
+    "newIdPortraits": 12,
     "specialPortraits": 23,
-    "arenas": 0,
-    "sourceMasters": 11,
-    "previews": 9
+    "arenas": 7,
+    "sourceMasters": 27,
+    "previews": 24
   },
   "pending": {
-    "actors": [
-      "goblin",
-      "skeleton",
-      "spider",
-      "wyvern",
-      "drake",
-      "knight",
-      "repo_clerk",
-      "repo_bailiff",
-      "the_vigil"
-    ],
-    "stages": [
-      "caves",
-      "peaks",
-      "dragonspire",
-      "repo_camp",
-      "deep",
-      "vigil",
-      "street"
-    ]
+    "actors": [],
+    "stages": []
   }
 }

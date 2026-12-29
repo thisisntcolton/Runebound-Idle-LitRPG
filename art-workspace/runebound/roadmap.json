@@ -100,7 +100,7 @@
       "dependencies": [
         "RB-ART-002"
       ],
-      "status": "art-in-production-partial-export",
+      "status": "art-exported-validated-integration-pending",
       "acceptance": [
         "15 other registered zone enemies plus stage coverage",
         "Rift/Descent/Vigil/guards gap list"
@@ -109,37 +109,20 @@
       "manifest": "RB-ART-003-original-bestiary/manifest.json",
       "delivered": {
         "date": "2026-12-28",
-        "zoneActors": 7,
-        "worldBosses": 0,
-        "actorPoses": 175,
-        "newIdPortraits": 6,
+        "zoneActors": 15,
+        "worldBosses": 1,
+        "actorPoses": 400,
+        "newIdPortraits": 12,
         "specialPortraits": 23,
-        "arenas": 0,
-        "sourceMasters": 11,
-        "previews": 9,
+        "arenas": 7,
+        "sourceMasters": 27,
+        "previews": 24,
         "pending": {
-          "actors": [
-            "goblin",
-            "skeleton",
-            "spider",
-            "wyvern",
-            "drake",
-            "knight",
-            "repo_clerk",
-            "repo_bailiff",
-            "the_vigil"
-          ],
-          "stages": [
-            "caves",
-            "peaks",
-            "dragonspire",
-            "repo_camp",
-            "deep",
-            "vigil",
-            "street"
-          ]
+          "actors": [],
+          "stages": []
         },
-        "status": "partial art-only export; owner review and integration pending"
+        "status": "review-ready complete base roster/arenas; art only",
+        "limitations": "23 special portraits are static; dynamic variants/ordinary guards remain animation backlog. No gameplay integration or deployment."
       }
     },
     {

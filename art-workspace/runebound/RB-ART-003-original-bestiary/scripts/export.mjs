@@ -22,6 +22,7 @@ async function crop(q,s,scale){
  if(!q?.box||q.edge&&!overrides[s.name]?.acceptedEdgeCells?.includes(q.index))throw Error('empty / split overlap: '+s.name+' #'+q?.index+' edge '+q?.edge);
  const [x,y,w,h]=q.box,W=Math.max(1,Math.round(w*scale)),H=Math.max(1,Math.round(h*scale));
  let input=sharp(s.file).extract({left:x,top:y,width:w,height:h}).ensureAlpha();
+ if(q.componentMask){const b=await input.raw().toBuffer();for(let i=0;i<q.componentMask.length;i++)if(!q.componentMask[i])b.fill(0,i*4,i*4+4);input=sharp(b,{raw:{width:w,height:h,channels:4}})}
  if(q.mask){const b=await input.raw().toBuffer();for(let yy=0;yy<h;yy++){let cut=q.mask.points[0][1];for(const [t,v] of q.mask.points)if(y+yy>=t)cut=v;for(let xx=0;xx<w;xx++)if(q.mask.side==='right'?x+xx<cut:x+xx>=cut)b.fill(0,(yy*w+xx)*4,(yy*w+xx+1)*4)}input=sharp(b,{raw:{width:w,height:h,channels:4}})}
  const buf=await input.resize(W,H,{fit:'fill',kernel:'lanczos3'}).ensureAlpha().raw().toBuffer();
  return {buf,W,H};

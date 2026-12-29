@@ -6,7 +6,7 @@ This branch is the review and production-art staging area for Idle Realms. It is
 
 - [From Ale to Empire](ale-to-empire/) — merchant, characters, environment, props, and interface art.
 - [Blackroot — The Living Tribe](blackroot/) — current-state audit, 24-pack production roadmap, technical standards and catalog snapshot.
-- [Runebound — Beyond the Last Flame](runebound/) — RB-EXP-001 expansion runbook, named content catalogs, [RB-ART-002 first-fights art](runebound/RB-ART-002-first-fights/), [RB-ART-003 original bestiary (in production)](runebound/RB-ART-003-original-bestiary/), and Portal Realms production packs. 
+- [Runebound — Beyond the Last Flame](runebound/) — RB-EXP-001 expansion runbook, named content catalogs, [RB-ART-002 first-fights art](runebound/RB-ART-002-first-fights/), [RB-ART-003 original bestiary](runebound/RB-ART-003-original-bestiary/), and Portal Realms production packs. 
 
 Additional game directories are created as art work starts, rather than reserving empty placeholders.
 

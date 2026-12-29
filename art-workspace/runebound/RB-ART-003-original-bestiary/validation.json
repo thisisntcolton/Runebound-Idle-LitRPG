@@ -1,15 +1,20 @@
 {
-  "distinctActorPoses": 175,
-  "unusedTransparentCells": 49,
-  "portraitExports": 29,
-  "stageCount": 0,
-  "zoneRegistry": "7 of 15 remaining zone IDs exported; 3 prior in RB-ART-002; 8 pending; world-boss ID verified",
-  "currentArtValidator": "7 entries passed exact current checkBattleArt",
+  "distinctActorPoses": 400,
+  "unusedTransparentCells": 112,
+  "portraitExports": 35,
+  "stageCount": 7,
+  "zoneRegistry": "15 of 15 remaining zone IDs exported; 3 prior in RB-ART-002; 0 pending; world-boss ID verified",
+  "currentArtValidator": "16 entries passed exact current checkBattleArt",
   "actors": {
     "rat": {
       "cell": 128,
       "distinct": 25,
       "actualIdleHeight": 36
+    },
+    "goblin": {
+      "cell": 128,
+      "distinct": 25,
+      "actualIdleHeight": 80
     },
     "ent": {
       "cell": 192,
@@ -21,6 +26,16 @@
       "distinct": 25,
       "actualIdleHeight": 52
     },
+    "skeleton": {
+      "cell": 128,
+      "distinct": 25,
+      "actualIdleHeight": 89
+    },
+    "spider": {
+      "cell": 192,
+      "distinct": 25,
+      "actualIdleHeight": 78
+    },
     "orc": {
       "cell": 192,
       "distinct": 25,
@@ -31,18 +46,48 @@
       "distinct": 25,
       "actualIdleHeight": 138
     },
+    "wyvern": {
+      "cell": 192,
+      "distinct": 25,
+      "actualIdleHeight": 109
+    },
+    "drake": {
+      "cell": 192,
+      "distinct": 25,
+      "actualIdleHeight": 106
+    },
+    "knight": {
+      "cell": 192,
+      "distinct": 25,
+      "actualIdleHeight": 120
+    },
     "aurelion": {
       "cell": 256,
       "distinct": 25,
       "actualIdleHeight": 170
     },
+    "repo_clerk": {
+      "cell": 128,
+      "distinct": 25,
+      "actualIdleHeight": 94
+    },
+    "repo_bailiff": {
+      "cell": 128,
+      "distinct": 25,
+      "actualIdleHeight": 87
+    },
     "repo_auditor": {
       "cell": 256,
       "distinct": 25,
       "actualIdleHeight": 152
+    },
+    "the_vigil": {
+      "cell": 384,
+      "distinct": 25,
+      "actualIdleHeight": 248
     }
   },
-  "sourceMasters": 11,
-  "previewFiles": 9,
-  "runtimeBytes": 8592112
+  "sourceMasters": 27,
+  "previewFiles": 24,
+  "runtimeBytes": 19097234
 }

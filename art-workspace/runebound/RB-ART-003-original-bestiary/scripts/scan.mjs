@@ -16,6 +16,16 @@ export async function scan(file,cols,rows,overrides={}){
  for(let j=0;j<rows;j++){
   const p=Array(w).fill(0);for(let y=yc[j];y<yc[j+1];y++)for(let x=0;x<w;x++)if(a(x,y)>=32)p[x]++;
   const xc=overrides.x?.[j]||cuts(p,cols,w);
+  if(overrides.componentRows?.includes(j)){
+   const y0=yc[j],y1=yc[j+1],rh=y1-y0,labels=new Int32Array(w*rh),components=[],q=new Int32Array(w*rh);let id=0;
+   for(let i=0;i<labels.length;i++){if(labels[i]||a(i%w,y0+Math.floor(i/w))<16)continue;id++;let head=0,tail=1;q[0]=i;labels[i]=id;let l=w,r=-1,t=h,b=-1;
+    while(head<tail){const k=q[head++],x=k%w,y=Math.floor(k/w);l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y+y0);b=Math.max(b,y+y0);for(const v of [x>0?k-1:-1,x<w-1?k+1:-1,y>0?k-w:-1,y<rh-1?k+w:-1])if(v>=0&&!labels[v]&&a(v%w,y0+Math.floor(v/w))>=16){labels[v]=id;q[tail++]=v}}
+    components.push({id,n:tail,box:[l,t,r-l+1,b-t+1]});
+   }
+   const major=components.sort((a,b)=>b.n-a.n).slice(0,cols).sort((a,b)=>a.box[0]-b.box[0]);if(major.length!==cols||major.at(-1).n<100||components.slice(cols).some(c=>c.n>major.at(-1).n*.025))throw Error('component row ambiguous '+j);
+   for(let i=0;i<cols;i++){const c=major[i],[l,t,cw,ch]=c.box,componentMask=Buffer.alloc(cw*ch);for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(labels[(t-y0+y)*w+l+x]===c.id)componentMask[y*cw+x]=1;cells.push({index:j*cols+i,grid:[xc[i],y0,xc[i+1]-xc[i],rh],box:c.box,edge:0,n:c.n,componentMask})}
+   continue;
+  }
   for(let i=0;i<cols;i++){
    const [x0,x1,y0,y1]=[xc[i],xc[i+1],yc[j],yc[j+1]];
    const bent=overrides.bentX?.[j]; 

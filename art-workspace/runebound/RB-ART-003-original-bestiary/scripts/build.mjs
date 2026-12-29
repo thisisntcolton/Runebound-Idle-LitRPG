@@ -15,10 +15,11 @@ const M={packId:'RB-ART-003',title:'The Original Bestiary',version:'1.0.0',statu
  'Mockups are art-only compositions, not browser screenshots. Use responsive scale and keep large bosses inside the usable stage; no visual timing or collision drives mechanics.'
 ]};
 const frames={};
+const prior=fs.existsSync(at('manifest.json'))?JSON.parse(fs.readFileSync(at('manifest.json'))):{};
 for(const a of roster.actors){
  if(partial&&!fs.existsSync(at('source/'+a.id+'.png')))continue;
  const o=await actor(a);M.actors[a.id]=o.entry;frames[a.id]=o.frames;
- await gifs(o.entry,o.frames);
+ if(prior.actors?.[a.id]?.sha256!==o.entry.sha256||!fs.existsSync(at('preview/'+a.id+'-combat.gif')))await gifs(o.entry,o.frames);
  console.log('Built',a.id,o.entry.cell.join('x'),o.entry.actualIdleHeight);
 }
 for(const s of roster.stages){if(partial&&!fs.existsSync(at('source/stage-'+s.id+'.png')))continue;M.stages[s.id]=await stage(s);console.log('Built arena',s.id);}

@@ -22,5 +22,60 @@
       }
     },
     "review": "Custom non-rectangular separation follows transparent gap between the raised axe (source 8) and extended axe (source 9). Each full weapon is preserved."
+  },
+  "spider": {
+    "bentX": {
+      "1": {
+        "cut": 4,
+        "points": [
+          [
+            252,
+            990
+          ],
+          [
+            385,
+            982
+          ],
+          [
+            425,
+            978
+          ],
+          [
+            445,
+            973
+          ]
+        ]
+      }
+    },
+    "acceptedEdgeCells": [
+      10
+    ],
+    "review": "Custom stepped division follows transparent gap between leap and lunge. Source 10 has a small leg-tip contact with outer canvas edge (not adjacent frame); flag for review."
+  },
+  "wyvern": {
+    "componentRows": [
+      1
+    ],
+    "review": "Five non-touching large alpha components in row 1 preserve the full wing and outstretched head despite overlapping rectangular bounds; isolated low-alpha fringe or tiny detached specks discarded."
+  },
+  "knight": {
+    "componentRows": [
+      1
+    ],
+    "review": "Separate the five non-touching row-1 actors by alpha component. Preserves the sword through its entire overlapping horizontal sweep; discards tiny detached alpha specks."
+  },
+  "the_vigil": {
+    "componentRows": [
+      1,
+      2,
+      4
+    ],
+    "review": "Separate non-touching main alpha components for gantry arm and rubble collapse poses where rectangular bounds overlap. Preserve largest connected silhouettes, excluding tiny detached fringe."
+  },
+  "skeleton": {
+    "componentRows": [
+      1
+    ],
+    "review": "Five separated alpha components allow the sword point to extend horizontally between source grid bounds. Preserve the sword and shield silhouettes and discard small detached alpha specks."
   }
 }
