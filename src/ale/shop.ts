@@ -1,4 +1,4 @@
-import { customers, jobs, market, products, type ProductId } from './catalog.ts';
+import { customers, drinkIds, jobs, market, productIds, type ProductId } from './catalog.ts';
 import { advance, describe, employee, mugCapacity, onHand, openNow, transact, type Command, type Lines, type Point, type Save } from './business.ts';
 import { Service, type WorkerId } from './service.ts';
 import { Bartender } from './staff.ts';
@@ -47,8 +47,8 @@ export class Shop {
       if (next) return { action: 'serve', available: true, text: 'Serve ' + describe(next.lines) };
       if (work) return { action: 'wait', available: false, text: 'Filling mugs' };
       if (s.till) return { action: 'collect', available: true, text: 'Collect ' + s.till + ' gold' };
-      if (s.stock.ale.units && s.mugs.length < mugCapacity(s)) return { action: 'fill', available: true, text: 'Fill the mugs ahead' };
-      const empty = (Object.keys(products) as ProductId[]).every(id => !onHand(s, id));
+      if (drinkIds.some(id => s.stock[id].units) && s.mugs.length < mugCapacity(s)) return { action: 'fill', available: true, text: 'Fill the mugs ahead' };
+      const empty = productIds.every(id => !onHand(s, id));
       return { action: 'wait', available: false, text: this.traffic.claimed.size ? 'The bartender has this order'
         : empty ? 'Restock at the supplier' : openNow(s) ? 'Waiting for customers' : 'Closed' };
     }

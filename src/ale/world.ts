@@ -231,7 +231,7 @@ export class VillageScene extends Phaser.Scene {
       this.clock += dt;
       this.hooks.tick(dt);
       const now = shop.save, aim = tap(now), task = shop.service.work.get('merchant')?.task;
-      this.pose = this.animator.update({ seconds: dt, moved: { x: p.x - before.x, y: p.y - before.y }, pour: task?.product === 'ale' ? { elapsed: task.elapsed, duration: task.length } : undefined,
+      this.pose = this.animator.update({ seconds: dt, moved: { x: p.x - before.x, y: p.y - before.y }, pour: task && products[task.product].kind === 'drink' ? { elapsed: task.elapsed, duration: task.length } : undefined,
         toTap: { x: aim.x - p.x, y: aim.y - p.y }, greet: behindCounter(p), still: now.reducedMotion });
       this.hero.setFrame(this.pose.frame).setPosition(Math.round(p.x), Math.round(p.y)).setDepth(p.y);
     }

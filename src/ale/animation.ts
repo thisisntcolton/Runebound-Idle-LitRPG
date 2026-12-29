@@ -1,5 +1,5 @@
 import { characters, characterId, merchant, type Clip } from './art/registry.ts';
-import { customers, foodIds, productIds, type ProductId } from './catalog.ts';
+import { drinkIds, customers, foodIds, productIds, type ProductId } from './catalog.ts';
 import type { Lines, Point } from './business.ts';
 import { facingFor, type Facing } from './facing.ts';
 import type { Bartender } from './staff.ts';
@@ -94,7 +94,7 @@ export function enjoying(guest: Guest): { product: ProductId; bite: number } {
   const turn = Math.min(all.length - 1, Math.floor(guest.clock / service.sip));
   return { product: all[Math.max(0, turn)] ?? 'ale', bite: guest.clock % service.sip / service.sip };
 }
-export const hasDrink = (lines: Lines) => Boolean(lines.ale);
+export const hasDrink = (lines: Lines) => drinkIds.some(id => lines[id]);
 
 /** Seconds between repeats of the ordering gesture while the head customer waits. */
 const orderEvery = 6;

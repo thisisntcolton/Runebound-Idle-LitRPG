@@ -1,13 +1,14 @@
 import Phaser from 'phaser';
 import { SAVE_KEY, customers, jobs, market, productIds, products, skills, stages, upgrades, type ProductId, type Upgrade } from './catalog.ts';
 import { capacity, describe, eligibility, emergency, employee, fresh, gold, hiring, inventoryValue, level, mugCapacity, onHand, onShift,
-  openNow, operatingProfit, perProduct, period, price, restock, units, type Journal, type Ledger } from './business.ts';
+  nextStage, openNow, operatingProfit, perProduct, period, price, restock, units, type Journal, type Ledger } from './business.ts';
 import { characterId, itemIcon, modules, portrait, sprite, type ItemId, type ModuleId } from './art/registry.ts';
 import { behindCounter, near, supplier } from './layout.ts';
 import { BusinessStore } from './save.ts';
 import { Shop, type ShopEvent, type Whereabouts } from './shop.ts';
 import { anchor } from './establishment.ts';
 import { stockSlots } from './stock.ts';
+import { hasDrink } from './animation.ts';
 import { VillageScene } from './world.ts';
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -28,7 +29,7 @@ const ceremony = [
   'Press once to take the order at the counter.', 'Collect the payment from the till.',
   'Restock at the supplier cart south of the road. Bread rolls and pretzels sell there too.', 'Buy your first upgrade at the stand.',
 ];
-const labels = ['Beer Stand', 'Tiki Bar'] as const;
+const stageName = () => stages.find(item => item.id === shop.save.stage)!.name;
 type Page = 'stock' | 'supply' | 'build' | 'staff' | 'books' | 'settings' | 'summary';
 let page: Page = 'books';
 let ready = false, loadError = false, resetting = false, loadedTime = 0, uiTime = 0;
@@ -51,7 +52,7 @@ function message(text: string) {
 function announce(event: ShopEvent) {
   const them = 'who' in event ? 'The ' + event.who : '';
   if (event.type === 'served') {
-    world.serve(event.by === 'merchant', Boolean(event.lines.ale));
+    world.serve(event.by === 'merchant', hasDrink(event.lines));
     message((event.by === 'merchant' ? 'Served. ' : 'The bartender served an order. ') + event.payment + ' gold is at the till.');
   } else if (event.type === 'missed') message(them + (event.reason === 'soldout' ? ' found nothing to buy and left.' :
     event.reason === 'full' ? ' saw the line was full and walked on.' : ' got tired of waiting and left.'));
@@ -68,11 +69,13 @@ function guide() {
   if (s.tutorial < ceremony.length) return ceremony[s.tutorial]!;
   if (productIds.some(id => s.menu[id] && !onHand(s, id))) return 'Out of stock: ' + productIds.filter(id => s.menu[id] && !onHand(s, id)).map(id => products[id].name.toLowerCase()).join(', ') + '. Restock at the cart, or take it off the menu.';
   if (!employee(s, 'bartender')) return s.lifetime.served < room.served ? 'Serve ' + room.served + ' customers and you can hire a bartender (' + s.lifetime.served + ' so far).' : 'You can hire a bartender for ' + room.hire + ' gold. See Staff.';
-  return s.stage === 'tiki' ? 'Your Tiki Bar is open for business. Watch the ledger and keep the shelves filled.' : 'Grow the business: reach 85 gold and 20 reputation for the Tiki Bar.';
+  const next = nextStage(s);
+  return next ? 'Grow the business: reach ' + next.price + ' gold and ' + next.reputation + ' reputation for the ' + next.name + '.'
+    : 'Your ' + stageName() + ' is open for business. Watch the ledger and keep the shelves filled.';
 }
 
 function render() {
-  const { save, traffic, service } = shop, stage = labels[Number(save.stage === 'tiki')]!, command = shop.prompt(where());
+  const { save, traffic, service } = shop, stage = stageName(), command = shop.prompt(where());
   const mine = service.work.get('merchant')?.order, orders = traffic.orders();
   const order = orders.find(item => item.id === mine) ?? orders[0], front = traffic.order();
   const patience = front ? Math.ceil(front.satisfaction * 100) : 0;
@@ -157,15 +160,15 @@ function shopRow(name: string, text: string, art: string, action: string, label:
 }
 function shopRows() {
   const { save } = shop;
-  const stage = stages[1], stageReason = eligibility(save, 'tiki');
+  const next = nextStage(save), stageReason = eligibility(save, 'expand'), later = stages.slice(stages.findIndex(item => item.id === (next?.id ?? save.stage)) + 1);
   return (!atCounter() ? '<p>Return to the beer stand to purchase upgrades.</p>' : '') +
-    shopRow(stage.name, 'More storage, +2 mugs, larger queue, more customers, 3 gold per ale. ' + (stageReason ?? 'Ready to build.'),
-      thumbnail(stage.art), 'tiki', stage.price + ' gold', Boolean(stageReason || !atCounter())) +
+    (next ? shopRow(next.name, next.benefit + '. ' + (stageReason ?? 'Ready to build.'),
+      thumbnail(next.art), 'expand', next.price + ' gold', Boolean(stageReason || !atCounter())) : '') +
     Object.entries(upgrades).map(([id, item]) => {
       const reason = eligibility(save, id as Upgrade);
       return shopRow(item.name, item.benefit + '. ' + (reason ?? 'Ready to build.'), thumbnail(item.art),
         'upgrade:' + id, item.price + ' gold', Boolean(reason || !atCounter()));
-    }).join('') + '<p><small>Later stages: ' + stages.slice(2).map(item => item.name).join(', ') + ' (not open yet).</small></p>';
+    }).join('') + '<p><small>Later stages: ' + later.map(item => item.name).join(', ') + ' (not open yet).</small></p>';
 }
 
 function supplyPage() {
@@ -279,8 +282,8 @@ el('panel-content').addEventListener('click', event => {
   if (verb === 'menu' && product) shop.apply({ type:'menu', product });
   if (action === 'hire' && shop.apply({ type:'hire', job:'bartender' })) notice = 'You hired a bartender.';
   if (action === 'rota') shop.apply({ type:'rota', job:'bartender' });
-  if (action === 'tiki' && atCounter() && shop.apply({ type:'tiki' })) {
-    notice = 'You opened the Tiki Bar!';
+  if (action === 'expand' && atCounter() && shop.apply({ type:'expand' })) {
+    notice = 'You opened the ' + stageName() + '!';
     world.reposition();
   }
   if (verb === 'upgrade' && atCounter()) {

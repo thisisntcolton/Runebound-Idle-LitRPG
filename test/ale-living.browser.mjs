@@ -109,7 +109,7 @@ const fits = t => t.page('document.documentElement.scrollWidth<=innerWidth&&docu
 const menus = { supply: 'Supplier', build: 'Business upgrades', stock: 'Stock', staff: 'Staff', books: 'Business ledger', settings: 'Settings' };
 /** Cash and stock explained by the ledger, in hundredths of gold. */
 const balanced = (s, start) => {
-  const l = s.lifetime, value = Object.values(s.stock).reduce((sum, h) => sum + h.value, 0) + s.mugs.reduce((a, b) => a + b, 0);
+  const l = s.lifetime, value = Object.values(s.stock).reduce((sum, h) => sum + h.value, 0) + s.mugs.reduce((a, b) => a + b.cost, 0);
   assert.equal(s.gold * 100, start.gold * 100 + l.revenue - s.till * 100 - l.purchases - l.wages - l.capital, 'cash');
   assert.equal(value, start.stock + l.purchases - l.goods, 'stock');
 };
@@ -218,7 +218,7 @@ const scenes = [
     await delay(100);
     assert.ok((await t.look()).guests.length <= before.guests.length + 1);
   }),
-  scene('walls, stepping away puts an order back, reload restores position and stock', { save: base({ mugs: [75], stock: shelf(45), upgrades: ['storage'] }) }, async t => {
+  scene('walls, stepping away puts an order back, reload restores position and stock', { save: base({ mugs: [{ product: 'ale', cost: 75 }], stock: shelf(45), upgrades: ['storage'] }) }, async t => {
     assert.equal((await t.look()).kegs, 3);
     await t.ready('Fill');
     await t.click('#interact');
@@ -320,7 +320,7 @@ const scenes = [
     await delay(300);
     await t.shot('stand-upgraded-desktop');
     await t.click('[data-panel=build]');
-    await t.click('[data-command=tiki]');
+    await t.click('[data-command=expand]');
     await t.click('#close');
     assert.ok(Math.abs((await t.look()).position.x - 400) < 1);
     const s = await t.read();
@@ -333,18 +333,66 @@ const scenes = [
     xp: { Hospitality: 116, Commerce: 87, Brewing: 70, Management: 44 }, upgrades: ['counter'], lifetime: { revenue: 9100, goods: 3000, expenses: 9900, served: 29 },
     today: { revenue: 0, goods: 0, expenses: 0, served: 0 }, history: [{ day: 1, revenue: 9100, goods: 3000, expenses: 9900, served: 29 }], lastOrder: 41, tutorial: 6, intro: true, reducedMotion: false, lastSeen: 1766300000000 } }, async t => {
     assert.deepEqual((await t.look()).position, { x: 296, y: 196 }, 'a blocked position is freed');
-    await t.wait(`JSON.parse(localStorage.getItem('${key}')).version===2`);
+    await t.wait(`JSON.parse(localStorage.getItem('${key}')).version===3`);
     const s = await t.read();
-    assert.deepEqual([s.gold, s.reputation, s.stage, s.till, s.stock.ale, s.mugs, s.lifetime.revenue, s.lifetime.capital, s.lastOrder], [31, 57, 'tiki', 6, { units: 12, value: 900 }, [75, 75], 9100, 9900, 41]);
+    assert.deepEqual([s.gold, s.reputation, s.stage, s.till, s.stock.ale, s.mugs, s.lifetime.revenue, s.lifetime.capital, s.lastOrder], [31, 57, 'tiki', 6, { units: 12, value: 900 }, [75, 75].map(cost => ({ product: 'ale', cost })), 9100, 9900, 41]);
     assert.equal(await t.page(`JSON.parse(localStorage.getItem('${key}:before-v03')).beer`), 12);
     await t.open();
     assert.equal((await t.read()).lifetime.revenue, 9100);
   }),
-  scene('a damaged and a newer save are left alone', { save: { ...base(), version: 3 } }, async t => {
+  scene('a v0.3 save opens with everything it had, keeps its original, and plays on', { save: {
+    version: 2, position: { x: 400, y: 200 }, stage: 'tiki', day: 4, time: 20, open: true, gold: 143, stock: shelf(34, 7, 0), menu: { ale: true, rolls: true, pretzel: false }, mugs: [75, 75, 0], till: 12, reputation: 61,
+    xp: { Hospitality: 152, Commerce: 90, Brewing: 118, Management: 86 }, upgrades: ['counter', 'mugs', 'storage'], staff: [{ job: 'bartender', rota: true, paidDay: 4 }],
+    lifetime: { revenue: 24300, goods: 7100, wages: 1500, capital: 15300, purchases: 8600, served: 88, missed: 4, short: 3 }, today: { revenue: 2100, goods: 600, wages: 500, capital: 0, purchases: 1500, served: 7, missed: 0, short: 1 },
+    history: [{ day: 3, revenue: 6200, goods: 1500, wages: 500, capital: 2000, purchases: 1500, served: 21, missed: 1, short: 0, closing: { inventory: 2200, units: { ale: 24, rolls: 4, pretzel: 0 }, till: 6, gold: 120 } }],
+    lastOrder: 92, tutorial: 6, intro: true, reducedMotion: false, lastSeen: 1766300000000 } }, async t => {
+    await t.wait(`JSON.parse(localStorage.getItem('${key}')).version===3`);
+    const s = await t.read(), old = JSON.parse(await t.page(`localStorage.getItem('${key}:before-v04')`));
+    assert.equal(old.version, 2);
+    for (const field of ['gold', 'stage', 'day', 'menu', 'reputation', 'upgrades', 'staff', 'history', 'intro', 'tutorial']) assert.deepEqual(s[field], old[field], field);
+    assert.ok(s.lifetime.revenue >= old.lifetime.revenue && s.mugs.every(mug => mug.product === 'ale'));
+    await t.mouse('[data-panel=books]');
+    assert.equal(await t.menu(), menus.books);
+    await t.mouse('#close');
+    await t.wait(`JSON.parse(localStorage.getItem('${key}')).lifetime.served>=90`, 60000);
+    assert.equal((await t.read()).lifetime.wages, 1500, 'the wage already paid that day is not paid again');
+    await t.shot('v03-save-desktop');
+  }),
+  // Timed, so it runs once the others are finished.
+  () => scene('a busy road stays smooth: nobody jumps, slides or freezes the page', { save: base({ stage: 'tiki', gold: 60, reputation: 200, upgrades: all, time: 60, stock: shelf(80, 40, 40), staff: [{ ...bartender }] }) }, async t => {
+    const seen = await t.page(`new Promise(done=>{const out={frames:[],people:0,jump:0,slide:0,paces:{},ways:{},looks:{}},before=new Map();let last=performance.now();const begin=last;
+      const step=()=>{const now=performance.now(),dt=(now-last)/1000,d=aleDebug();last=now;out.frames.push(dt*1000);out.people=Math.max(out.people,d.guests.length);
+        for(const g of d.guests){const b=before.get(g.key);if(b){const far=Math.hypot(g.x-b.x,g.y-b.y);out.jump=Math.max(out.jump,far/Math.max(dt,1/60));if(far>1.5&&!g.moving&&!b.moving)out.slide++;
+          if(g.mode==='road'&&b.mode==='road'&&dt<.05&&far)(out.paces[g.key]??=[]).push(far/dt)}
+          if(g.mode==='road')out.ways[g.direction]=1;out.looks[g.kind]=1;before.set(g.key,g)}
+        if(now-begin<20000)requestAnimationFrame(step);else done(out)};step()})`);
+    const frames = seen.frames.slice(5).sort((a, b) => a - b), at = share => +frames[Math.floor(frames.length * share)].toFixed(1);
+    const paces = Object.values(seen.paces).filter(p => p.length > 60).map(p => Math.round(p.sort((a, b) => a - b)[p.length >> 1]));
+    console.log('     ' + JSON.stringify({ people: seen.people, frameMs: { median: at(.5), p95: at(.95), worst: at(.999) }, fastestStep: Math.round(seen.jump), paces, looks: Object.keys(seen.looks).length }));
+    assert.ok(seen.people >= 4 && at(.5) < 34, 'frame time ' + at(.5));
+    assert.ok(seen.jump < 400, 'somebody jumped at ' + seen.jump + ' pixels a second');
+    assert.equal(seen.slide, 0, 'moved without walking');
+    assert.deepEqual(Object.keys(seen.ways).sort(), ['-1', '1']);
+    assert.ok(new Set(paces).size > 1, 'everyone walks at one speed');
+    await t.shot('busy-road-desktop');
+  }),
+  scene('missing artwork stops the game with a message, touches nothing, and a reload recovers', { save: base({ stock: shelf(20, 10, 10) }) }, async t => {
+    await t.cdp('Network.setCacheDisabled', { cacheDisabled: true });
+    await t.cdp('Network.setBlockedURLs', { urls: ['*/packs/g6-art-005/*'] });
+    await t.cdp('Page.navigate', { url: origin + '/ale-to-empire.html?ale-debug' });
+    await t.wait('/Artwork could not load. Reload/.test(document.querySelector("#loading")?.textContent)');
+    await delay(1500);
+    await t.shot('missing-artwork-desktop');
+    assert.deepEqual([(await t.read()).stock.ale.units, (await t.read()).lifetime.served], [20, 12]);
+    await t.cdp('Network.setBlockedURLs', { urls: [] });
+    await t.open();
+    t.errors.length = 0;
+  }),
+  scene('a damaged and a newer save are left alone', { save: { ...base(), version: 4 } }, async t => {
     assert.match(await t.page('document.querySelector("#message").textContent'), /newer version/);
     assert.equal(await t.page('document.querySelector("#intro").open'), false);
     await delay(3300);
-    assert.equal((await t.read()).version, 3);
+    assert.equal((await t.read()).version, 4);
     await t.page(`localStorage.setItem('${key}','{broken')`);
     await t.open();
     await delay(3300);
@@ -392,7 +440,8 @@ const scenes = [
     await t.shot('night-mobile');
   }),
 ];
-const results = await Promise.allSettled(scenes);
+const results = await Promise.allSettled(scenes.filter(item => typeof item !== 'function'));
+for (const alone of scenes.filter(item => typeof item === 'function')) results.push(...await Promise.allSettled([alone()]));
 ws.close();
 const failed = results.filter(r => r.status === 'rejected');
 for (const f of failed) console.error('FAIL', f.reason);

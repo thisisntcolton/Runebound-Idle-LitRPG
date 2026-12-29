@@ -1,4 +1,4 @@
-import { foodIds, jobs, market, orderLimit, productIds, products, skills, stages, upgrades,
+import { drinkIds, foodIds, jobs, market, orderLimit, productIds, products, skills, stages, trade, upgrades,
   type JobId, type ProductId, type Skill, type Stage, type Upgrade } from './catalog.ts';
 
 export type Point = { x: number; y: number };
@@ -24,16 +24,19 @@ export type Lines = Partial<Record<ProductId, number>>;
 export type Order = { id: number; lines: Lines; satisfaction: number; tips: boolean };
 /** Units on hand and what they cost altogether. */
 export type Holding = { units: number; value: number };
+/** A filled mug on the counter, and what the drink in it cost. */
+export type Mug = { product: ProductId; cost: number };
 export type Employee = { job: JobId; rota: boolean; paidDay: number };
 export type Save = {
-  version: 2; position: Point; stage: Stage; day: number; time: number; open: boolean;
-  gold: number; stock: Record<ProductId, Holding>; menu: Record<ProductId, boolean>; mugs: number[]; till: number;
+  version: 3; position: Point; stage: Stage; day: number; time: number; open: boolean;
+  gold: number; stock: Record<ProductId, Holding>; menu: Record<ProductId, boolean>; mugs: Mug[]; till: number;
   reputation: number; xp: Record<Skill, number>; upgrades: Upgrade[]; staff: Employee[];
   lifetime: Ledger; today: Ledger; history: Journal[]; lastOrder: number;
   tutorial: number; intro: boolean; reducedMotion: boolean; lastSeen: number;
 };
 export type Command =
-  | { type: 'pour' | 'collect' | 'tiki' | 'toggle' | 'intro' | 'approach' | 'motion' | 'aid' }
+  | { type: 'collect' | 'expand' | 'toggle' | 'intro' | 'approach' | 'motion' | 'aid' }
+  | { type: 'pour'; product?: ProductId }
   | { type: 'buy' | 'menu'; product: ProductId }
   | { type: 'serve'; order: Order }
   | { type: 'upgrade'; id: Upgrade }
@@ -44,7 +47,7 @@ export const emptyLedger = (): Ledger => ({ revenue: 0, goods: 0, wages: 0, capi
 export const perProduct = <T>(value: (id: ProductId) => T) =>
   Object.fromEntries(productIds.map(id => [id, value(id)])) as Record<ProductId, T>;
 export function fresh(): Save {
-  return { version: 2, position: { ...startPosition }, stage: 'stand', day: 1, time: 0, open: true,
+  return { version: 3, position: { ...startPosition }, stage: 'stand', day: 1, time: 0, open: true,
     gold: market.startingGold, stock: perProduct(id => id === 'ale' ? { units: market.startingBeer, value: 1500 } : { units: 0, value: 0 }),
     menu: perProduct(() => true), mugs: [], till: 0,
     reputation: 0, xp: { Hospitality: 0, Commerce: 0, Brewing: 0, Management: 0 }, upgrades: [], staff: [],
@@ -52,20 +55,22 @@ export function fresh(): Save {
     reducedMotion: false, lastSeen: 0 };
 }
 export const owns = (s: Pick<Save, 'upgrades'>, id: Upgrade) => s.upgrades.includes(id);
-export const mugCapacity = (s: Pick<Save, 'upgrades' | 'stage'>) => 2 + (owns(s, 'mugs') ? 2 : 0) + (s.stage === 'tiki' ? 2 : 0);
+export const mugCapacity = (s: Pick<Save, 'upgrades' | 'stage'>) => trade[s.stage].mugs + (owns(s, 'mugs') ? 2 : 0);
 export const capacity = (s: Pick<Save, 'upgrades' | 'stage'>, id: ProductId) =>
-  products[id].capacity[s.stage] + (owns(s, 'storage') ? products[id].kind === 'drink' ? 20 : 10 : 0);
+  trade[s.stage].storage[products[id].kind] + (owns(s, 'storage') ? products[id].kind === 'drink' ? 20 : 10 : 0);
 export const level = (xp: number) => Math.min(5, 1 + Math.floor(xp / 35));
-export const price = (s: Pick<Save, 'stage'>, id: ProductId = 'ale') => products[id].price + (s.stage === 'tiki' ? products[id].tikiBonus : 0);
+export const price = (s: Pick<Save, 'stage'>, id: ProductId = 'ale') => products[id].price + (trade[s.stage].premium[id] ?? 0);
 export const openNow = (s: Save) => s.open && s.time < market.closing;
 export const patience = (s: Save) => (level(s.xp.Hospitality) - 1) * 1.5 + (owns(s, 'seating') ? 8 : 0);
-export const queueCapacity = (s: Save) => Math.min(4, 2 + Number(owns(s, 'counter')) + Number(s.stage === 'tiki') + Number(level(s.xp.Management) >= 3));
+export const queueCapacity = (s: Save) => Math.min(4, trade[s.stage].queue + Number(owns(s, 'counter')) + Number(level(s.xp.Management) >= 3));
 /** Seconds to pour one drink. The base is unhurried because a whole order now runs from one press. */
-export const pourTime = (s: Save) => 1.5 * (owns(s, 'efficiency') ? .65 : 1) * (1 - .06 * (level(s.xp.Brewing) - 1)) * (s.stage === 'tiki' ? .9 : 1);
+export const pourTime = (s: Save) => 1.5 * (owns(s, 'efficiency') ? .65 : 1) * (1 - .06 * (level(s.xp.Brewing) - 1)) * trade[s.stage].pour;
 export const plateTime = .8;
+/** Filled mugs holding one product. */
+export const filled = (s: Pick<Save, 'mugs'>, id: ProductId) => s.mugs.reduce((sum, mug) => sum + Number(mug.product === id), 0);
 /** Units that can still be sold, wherever they are kept. */
-export const onHand = (s: Save, id: ProductId) => s.stock[id].units + (id === 'ale' ? s.mugs.length : 0);
-export const inventoryValue = (s: Save) => productIds.reduce((sum, id) => sum + s.stock[id].value, 0) + s.mugs.reduce((sum, cost) => sum + cost, 0);
+export const onHand = (s: Save, id: ProductId) => s.stock[id].units + filled(s, id);
+export const inventoryValue = (s: Save) => productIds.reduce((sum, id) => sum + s.stock[id].value, 0) + s.mugs.reduce((sum, mug) => sum + mug.cost, 0);
 export const operatingProfit = (l: Ledger) => l.revenue - l.goods - l.wages;
 export const emergency = (s: Save) => productIds.every(id => onHand(s, id) === 0) && s.till === 0 && s.gold < products.ale.packPrice;
 export const employee = (s: Save, job: JobId) => s.staff.find(person => person.job === job);
@@ -115,9 +120,15 @@ function take(holding: Holding, count: number) {
   return cost;
 }
 
-export function eligibility(s: Save, id: Upgrade | 'tiki'): string | undefined {
-  if (id === 'tiki' ? s.stage === 'tiki' : owns(s, id)) return 'Already built';
-  const item = id === 'tiki' ? stages[1] : upgrades[id];
+/** The establishment after this one, if it can be built yet. */
+export function nextStage(s: Pick<Save, 'stage'>) {
+  const next = stages[stages.findIndex(item => item.id === s.stage) + 1];
+  return next?.playable ? next : undefined;
+}
+export function eligibility(s: Save, id: Upgrade | 'expand'): string | undefined {
+  if (id !== 'expand' && owns(s, id)) return 'Already built';
+  const item = id === 'expand' ? nextStage(s) : upgrades[id];
+  if (!item) return 'Not open yet';
   if (s.reputation < item.reputation) return 'Requires ' + item.reputation + ' reputation';
   if (s.gold < item.price) return 'Requires ' + item.price + ' gold';
 }
@@ -153,18 +164,22 @@ export function transact(s: Save, command: Command): Save {
       n.menu[command.product] = !s.menu[command.product];
       break;
     case 'pour': {
-      if (!s.stock.ale.units || s.mugs.length >= mugCapacity(s)) return s;
-      n.mugs.push(take(n.stock.ale, 1));
+      const product = command.product ?? drinkIds[0]!;
+      if (!drinkIds.includes(product) || !s.stock[product].units || s.mugs.length >= mugCapacity(s)) return s;
+      n.mugs.push({ product, cost: take(n.stock[product], 1) });
       xp(n, 'Brewing', 2);
       progress(n, 1);
       break;
     }
     case 'serve': {
       // Orders are accepted only while trading, and an accepted order may still be finished after closing.
-      const o = command.order, drinks = o.lines.ale ?? 0;
-      if (!validOrder(o) || o.id <= s.lastOrder || drinks > s.mugs.length || foodIds.some(id => (o.lines[id] ?? 0) > s.stock[id].units)) return s;
+      const o = command.order;
+      if (!validOrder(o) || o.id <= s.lastOrder || drinkIds.some(id => (o.lines[id] ?? 0) > filled(s, id)) || foodIds.some(id => (o.lines[id] ?? 0) > s.stock[id].units)) return s;
       const pleased = o.satisfaction >= .50, delighted = o.satisfaction >= .72;
-      const cost = n.mugs.splice(0, drinks).reduce((sum, unit) => sum + unit, 0) +
+      const cost = drinkIds.reduce((sum, id) => {
+        for (let i = o.lines[id] ?? 0; i > 0; i--) sum += n.mugs.splice(n.mugs.findIndex(mug => mug.product === id), 1)[0]!.cost;
+        return sum;
+      }, 0) +
         foodIds.reduce((sum, id) => sum + (o.lines[id] ? take(n.stock[id], o.lines[id]) : 0), 0);
       const payment = productIds.reduce((sum, id) => sum + (o.lines[id] ?? 0) * price(s, id), 0) +
         Number(o.tips && o.satisfaction >= .60 - .035 * (level(s.xp.Commerce) - 1));
@@ -224,16 +239,16 @@ export function transact(s: Save, command: Command): Save {
       record(n, 'wages', wage * 100);
       break;
     }
-    case 'tiki':
+    case 'expand':
     case 'upgrade': {
-      const id = command.type === 'upgrade' ? command.id : 'tiki';
+      const id = command.type === 'upgrade' ? command.id : 'expand', next = nextStage(s);
       if (eligibility(s, id)) return s;
-      const item = id === 'tiki' ? stages[1] : upgrades[id];
+      const item = id === 'expand' ? next! : upgrades[id];
       n.gold -= item.price;
       record(n, 'capital', item.price * 100);
-      if (id === 'tiki') n.stage = 'tiki';
+      if (id === 'expand') n.stage = next!.id;
       else n.upgrades.push(id);
-      xp(n, 'Management', id === 'tiki' ? 28 : 16);
+      xp(n, 'Management', id === 'expand' ? 28 : 16);
       progress(n, 5);
     }
   }

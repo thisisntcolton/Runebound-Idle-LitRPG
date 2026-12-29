@@ -44,7 +44,7 @@ export function play({ seed = 1, save = fresh(), seconds = 1800, until, hire = f
     }
     for (const id of build) if (!eligibility(s, id) && s.gold >= 15 && shop.apply({ type: 'upgrade', id })) log.at.upgrade ??= now;
     if (hire && !employee(shop.save, 'bartender')) { log.at.canHire ??= hiring(shop.save, 'bartender') ? undefined : now; if (shop.apply({ type: 'hire', job: 'bartender' })) log.at.hired = now; }
-    if (stage && shop.save.stage !== 'tiki' && shop.apply({ type: 'tiki' })) log.at.tiki = now;
+    if (stage && shop.save.stage !== 'tiki' && shop.apply({ type: 'expand' })) log.at.tiki = now;
     const low = onHand(shop.save, 'ale') <= 6 && !restock(shop.save, 'ale');
     const snack = food && shop.save.gold >= 20 && ['pretzel', 'rolls'].some(id => onHand(shop.save, id) === 0 && !restock(shop.save, id));
     const dry = ['ale', 'rolls', 'pretzel'].every(id => onHand(shop.save, id) === 0);
@@ -52,6 +52,9 @@ export function play({ seed = 1, save = fresh(), seconds = 1800, until, hire = f
   }
   return { shop, save: shop.save, log, seconds: now };
 }
+
+/** Stops as the books of the given number of days close: the next day has begun but nobody has been paid for it. */
+export const days = count => shop => shop.save.day > count;
 
 /** Cash, stock and till must explain each other exactly, in hundredths of gold. */
 export function reconcile(s, start = { gold: 25, stock: 1500 }) {

@@ -66,7 +66,7 @@ function owner(){
     if(!q('#panel').hidden){q('#close').click();return}
     const text=q('#interact').disabled?'':q('#interact').textContent;
     if(/^(Serve|Collect)/.test(text)){log.presses++;q('#interact').click();return}
-    const buy=!s.upgrades.includes('counter')&&s.gold>=14&&s.reputation>=1?'upgrade:counter':s.gold>=85&&s.reputation>=20?'tiki':'';
+    const buy=!s.upgrades.includes('counter')&&s.gold>=14&&s.reputation>=1?'upgrade:counter':s.gold>=85&&s.reputation>=20?'expand':'';
     if(buy){q('[data-panel=build]').click();press('[data-command="'+buy+'"]');q('#close').click();return}
     const waiting=aleDebug().guests.some(g=>g.mode==='queue'),low=s.stock.ale.units<=6&&s.gold>=15,snack=s.gold>=20&&(s.stock.rolls.units===0||s.stock.pretzel.units===0);
     if(!waiting&&(low||snack)){route=[['x',292],['y',350],'trade',['y',197],['x',400]];legStart=now}

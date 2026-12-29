@@ -1,22 +1,28 @@
-import { foodIds, productIds, type JobId, type ProductId } from './catalog.ts';
-import { mugCapacity, plateTime, pourTime, type Command, type Lines, type Save } from './business.ts';
+import { drinkIds, foodIds, productIds, type JobId, type ProductId } from './catalog.ts';
+import { filled, mugCapacity, plateTime, pourTime, type Command, type Lines, type Save } from './business.ts';
 import type { Traffic } from './traffic.ts';
 
 export type WorkerId = 'merchant' | JobId;
 /** Work in hand. Without an order it is pouring ahead. Never saved: finished pours are already in the books. */
 export type Work = {
   order?: number; lines: Lines;
-  /** Units still to get ready, and drinks set aside for this order. */
+  /** Food still to plate; for an order, drinks come from the counter and are worked out each time. */
+  food: ProductId[];
+  /** Units still to get ready, drinks first, and filled mugs set aside for this order. */
   need: ProductId[]; mugs: number;
   task?: { product: ProductId; elapsed: number; length: number };
 };
 export type Place = 'tap' | 'shelf' | 'counter';
 export type Progress = 'working' | 'waiting' | 'served' | 'lost' | 'done' | 'none';
-const list = (lines: Lines) => productIds.flatMap(id => Array.from({ length: lines[id] ?? 0 }, () => id));
+const list = (lines: Lines, ids = productIds) => ids.flatMap(id => Array.from({ length: lines[id] ?? 0 }, () => id));
+const drinks = (lines: Lines) => drinkIds.reduce((sum, id) => sum + (lines[id] ?? 0), 0);
 
 /**
- * The one path from an accepted order to a sale. An order belongs to at most one worker, a filled mug is set aside
- * for at most one order, and the sale itself is a single command that the books accept once per order.
+ * The one path from an accepted order to a sale. An order belongs to at most one worker, and the sale itself is a
+ * single command that the books accept once per order.
+ *
+ * Nobody owns a mug. Each time work moves on, the mugs on the counter are shared out again from the front of the
+ * line, so a later order can never sit on a mug that an earlier one needs, and dropped work leaves nothing reserved.
  */
 export class Service {
   readonly work = new Map<WorkerId, Work>();
@@ -32,15 +38,17 @@ export class Service {
     const order = this.next();
     if (!order || this.work.get(worker)?.order !== undefined) return false;
     this.traffic.claimed.add(order.id);
-    this.work.set(worker, { order: order.id, lines: order.lines, need: list(order.lines), mugs: 0 });
+    this.work.set(worker, { order: order.id, lines: order.lines, food: list(order.lines, foodIds), need: [], mugs: 0 });
+    this.share();
     return true;
   }
 
   /** Fills the empty mugs before anyone asks. */
   pourAhead(worker: WorkerId): boolean {
-    const s = this.save(), count = Math.min(mugCapacity(s) - s.mugs.length, s.stock.ale.units);
-    if (this.work.has(worker) || count <= 0) return false;
-    this.work.set(worker, { lines: {}, need: Array.from({ length: count }, () => 'ale' as const), mugs: 0 });
+    const s = this.save(), product = drinkIds.find(id => s.stock[id].units);
+    const count = product ? Math.min(mugCapacity(s) - s.mugs.length, s.stock[product].units) : 0;
+    if (this.work.has(worker) || !product || count <= 0) return false;
+    this.work.set(worker, { lines: {}, food: [], need: Array.from({ length: count }, () => product), mugs: 0 });
     return true;
   }
 
@@ -49,21 +57,39 @@ export class Service {
     const work = this.work.get(worker);
     if (work?.order !== undefined) this.traffic.claimed.delete(work.order);
     this.work.delete(worker);
+    this.share();
   }
 
   /** Where the next step happens. */
   place(worker: WorkerId): Place {
     const product = this.work.get(worker)?.need[0];
-    return !product ? 'counter' : foodIds.includes(product) ? 'shelf' : this.spareMugs() > 0 ? 'counter' : 'tap';
+    return !product ? 'counter' : foodIds.includes(product) ? 'shelf' : 'tap';
   }
 
-  private spareMugs() { return this.save().mugs.length - [...this.work.values()].reduce((sum, work) => sum + work.mugs, 0); }
+  private byOrder() { return [...this.work.values()].filter(work => work.order !== undefined).sort((a, b) => a.order! - b.order!); }
 
-  /** Earlier orders get the mugs first, so two workers can never each hold half of what both need. */
+  /** Sets the filled mugs aside, first in line first, and works out what each order still lacks. */
+  private share() {
+    const s = this.save(), free = Object.fromEntries(drinkIds.map(id => [id, filled(s, id)])) as Record<ProductId, number>;
+    for (const work of this.byOrder()) {
+      const missing: ProductId[] = [];
+      work.mugs = 0;
+      for (const id of drinkIds) {
+        const wanted = work.lines[id] ?? 0, got = Math.min(wanted, free[id]);
+        free[id] -= got;
+        work.mugs += got;
+        for (let i = got; i < wanted; i++) missing.push(id);
+      }
+      work.need = [...missing, ...work.food];
+      // Someone else filled the mug this pour was for. Nothing has left the barrel yet.
+      if (work.task && work.task.product !== work.need[0]) work.task = undefined;
+    }
+  }
+
+  /** A later order may only fill mugs that no earlier one will want. */
   private mugsAllow(work: Work) {
-    if (work.order === undefined) return true;
-    const earlier = [...this.work.values()].filter(other => other.order !== undefined && other.order <= work.order!);
-    return earlier.reduce((sum, other) => sum + (other.lines.ale ?? 0), 0) <= mugCapacity(this.save());
+    return work.order === undefined || this.byOrder().filter(other => other.order! <= work.order!)
+      .reduce((sum, other) => sum + drinks(other.lines), 0) <= mugCapacity(this.save());
   }
 
   update(worker: WorkerId, seconds: number, slower = 1): Progress {
@@ -75,8 +101,7 @@ export class Service {
       // Somebody left an earlier order behind. Only the front of the line can be served, so take that one first.
       if (next && next.id < work.order) { this.drop(worker); this.take(worker); work = this.work.get(worker)!; }
     }
-    // Filled mugs that nobody has set aside are used at once.
-    while (work.order !== undefined && work.need[0] === 'ale' && !work.task && this.spareMugs() > 0) { work.mugs++; work.need.shift(); }
+    this.share();
     const product = work.need[0];
     if (!product) {
       if (work.order === undefined) { this.drop(worker); return 'done'; }
@@ -86,8 +111,8 @@ export class Service {
       this.traffic.complete(order.id);
       return 'served';
     }
-    const s = this.save(), drink = product === 'ale';
-    if (drink && (!s.stock.ale.units || s.mugs.length >= mugCapacity(s) || !this.mugsAllow(work))) {
+    const s = this.save(), drink = drinkIds.includes(product);
+    if (drink && (!s.stock[product].units || s.mugs.length >= mugCapacity(s) || !this.mugsAllow(work))) {
       work.task = undefined;
       if (work.order === undefined) { this.drop(worker); return 'done'; }
       return 'waiting';
@@ -96,11 +121,12 @@ export class Service {
     work.task.elapsed += seconds;
     if (work.task.elapsed < work.task.length) return 'working';
     work.task = undefined;
-    if (drink) {
-      if (!this.commit({ type: 'pour' })) return 'waiting';
-      if (work.order !== undefined) work.mugs++;
+    if (drink && !this.commit({ type: 'pour', product })) return 'waiting';
+    if (work.order === undefined) work.need.shift();
+    else {
+      if (!drink) work.food.shift();
+      this.share();
     }
-    work.need.shift();
     return 'working';
   }
 }
