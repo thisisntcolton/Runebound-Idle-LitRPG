@@ -4,12 +4,14 @@ Branch `feature/ale-to-empire-v004-supply-brewing`, started from `main` at `aa15
 
 | Milestone | State |
 | --- | --- |
-| 0. Foundations | **Approved and committed** on this branch. Not pushed, merged or deployed |
-| 1. Brewing | **Approved and committed** on this branch. Not pushed, merged or deployed |
+| 0. Foundations | **Released** 29 December 2026 |
+| 1. Brewing | **Released** 29 December 2026 |
 | 2. Suppliers and logistics | Not started |
 | 3. Business management | Not started |
 | 4. Living establishment | Not started |
 | 5. Shack (design only) | Not started |
+
+**If something goes wrong, fix it forward.** v0.3 cannot open a v0.4 save, so going back to an older release would lock players out of their progress until a fix. The `:before-v04` copy only holds the save from before the update.
 
 ---
 

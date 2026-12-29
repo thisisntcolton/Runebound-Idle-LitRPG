@@ -1,6 +1,6 @@
 # The Art of War: validation report
 
-BR-COMBAT-003, branch `feature/blackroot-art-of-war`, 28 December 2026. Windows 11, Node 24, headless Chrome 159. Not merged and not deployed.
+BR-COMBAT-003, branch `feature/blackroot-art-of-war`, 28 December 2026. Windows 11, Node 24, headless Chrome 159. Released 29 December 2026 together with From Ale to Empire v0.4. All suites were run again on the combined release: 160 Node tests, and every browser suite, including all 34 Living Tribe scenes.
 
 **No physical phone or tablet was used.** Phone and tablet results come from Chrome's emulated screen sizes and touch.
 
@@ -67,8 +67,7 @@ Slowing the processor imitates weak hardware. It is not a phone.
 - Arrows serve as bolts.
 - Rolling back to the previous version loses new progress. See [ART_OF_WAR_INTEGRATION_NOTES.md](ART_OF_WAR_INTEGRATION_NOTES.md).
 
-## Before release
+## After release
 
-1. A decision to merge and deploy.
-2. A fight and a look through the menus on a real phone.
-3. A rollback plan, because of the point above.
+1. A fight and a look through the menus on a real phone. Still not done.
+2. **If something goes wrong, fix it forward.** The version before this one opens a new save but drops techniques, modifiers, relics and the ten new items when it next saves. Go back only if players cannot play at all.
