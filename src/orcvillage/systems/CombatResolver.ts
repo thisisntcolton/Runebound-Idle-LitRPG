@@ -10,6 +10,9 @@ export interface CombatStats {
  criticalMultiplier?:number; haste?:number; armor?:number; penetration?:number;
  resistance?:Partial<Record<DamageType,number>>; block?:number; blockStrength?:number;
  lifeSteal?:number; tenacity?:number; guard?:number; vulnerability?:number;
+ /** Used by the director and the character's body, not by a single strike. See data-stats.ts for each one's meaning. */
+ criticalDamage?:number; staggering?:number; bleeding?:number; ranged?:number; guardStrength?:number; stability?:number;
+ maxHealth?:number; maxStamina?:number; recovery?:number; efficiency?:number; heavyEase?:number; durability?:number; movement?:number;
 }
 
 export interface Strike {

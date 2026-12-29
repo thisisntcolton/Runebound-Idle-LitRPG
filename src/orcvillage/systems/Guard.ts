@@ -31,11 +31,14 @@ export const shieldEase=(progress:Progression)=>{
 
 export interface GuardResult {damage:number;stamina:number;wear:number;broken:boolean;perfect:boolean}
 /** Resolves a blow that has already reached a raised guard. `damage` is what it would have done without one. */
-export function resolveGuard(guard:Implement,damage:number,stamina:number,perfect:boolean,ease=1,force=1):GuardResult{
+export function resolveGuard(guard:Implement,damage:number,stamina:number,perfect:boolean,ease=1,force=1,
+ {strength=0,technique=0}:{strength?:number;technique?:number}={}):GuardResult{
  const rules=combatTuning.guard,{style}=guard;
  const cost=Math.min(rules.maxStamina,(rules.baseStamina+damage*style.guardStamina)*ease*force)*(perfect?rules.perfectStamina:1);
  const wear=style.guardWear*(.5+Math.min(2,damage/20))*(perfect?rules.perfectWear:1);
- const taken=(1-style.guard)*(perfect?rules.perfectTaken:1);
+ // Block effectiveness stops part of what would get through. A technique may add to it or take away, but some always lands.
+ const own=style.guard+(1-style.guard)*strength,share=Math.min(.94,technique<0?own*(1+technique):own+(1-own)*technique);
+ const taken=(1-share)*(perfect?rules.perfectTaken:1);
  if(cost>stamina)return {damage:Math.ceil(damage*Math.max(taken,rules.brokenTaken)),stamina,wear,broken:true,perfect:false};
  return {damage:Math.floor(damage*taken+.5),stamina:cost,wear,broken:false,perfect};
 }

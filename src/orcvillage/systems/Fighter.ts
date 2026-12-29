@@ -18,6 +18,9 @@ export class Fighter {
  private raisedAt=-Infinity;
  private loweredAt=-Infinity;
  private canPerfect=false;
+ private window=0;
+ /** Blows of the current action still to come after the one under way. */
+ private more=0;
  private guardReadyAt=0;
  private firmUntil=0;
 
@@ -32,9 +35,10 @@ export class Fighter {
  get remaining(){
   const {timing}=this;
   if(!timing)return this.left;
-  return this.left+(this.current==='windup'?timing.active+timing.recovery:this.current==='active'?timing.recovery:0);
+  return this.left+(this.current==='windup'?timing.active+timing.recovery:this.current==='active'?this.more*this.beat+timing.recovery:0);
  }
  get length(){return this.total;}
+ private get beat(){const {timing}=this;return timing?timing.active/Math.max(1,timing.strikes??1):0;}
 
  begin(action:string,timing:AbilityTiming){
   if(this.current!=='idle')return false;
@@ -51,7 +55,8 @@ export class Fighter {
   while(!['idle','blocking','dead'].includes(this.current)&&this.left<=budget){
    budget-=this.left;this.time+=this.left;
    const {timing,running}=this;
-   if(this.current==='windup'){this.enter('active',timing!.active);events.push({type:'strike',action:running});}
+   if(this.current==='windup'){this.more=Math.max(1,timing!.strikes??1)-1;this.enter('active',this.beat);events.push({type:'strike',action:running});}
+   else if(this.current==='active'&&this.more){this.more--;this.enter('active',this.beat);events.push({type:'strike',action:running});}
    else if(this.current==='active')this.enter('recovery',timing!.recovery);
    else{
     events.push({type:this.current==='recovery'?'finish':'recover',action:running});
@@ -66,16 +71,17 @@ export class Fighter {
  /** Time before a broken guard can be raised again. */
  get guardDelay(){return Math.max(0,this.guardReadyAt-this.time);}
  get guardReady(){return this.current==='idle'&&this.time>=this.guardReadyAt;}
- raise(){
+ /** Some guards are easier to time than others, and some cannot be timed at all. */
+ raise(window:number=this.rules.perfectWindow){
   if(!this.guardReady)return false;
   this.canPerfect=this.time-this.loweredAt>=this.rules.perfectRearm;
-  this.raisedAt=this.time;
+  this.raisedAt=this.time;this.window=window;
   this.enter('blocking',0);
   return true;
  }
  lower(){if(this.current==='blocking'){this.loweredAt=this.time;this.rest();}}
  /** True for a guard raised just now, unless it was only just dropped: tapping quickly is not timing. */
- get perfect(){return this.current==='blocking'&&this.canPerfect&&this.time-this.raisedAt<=this.rules.perfectWindow;}
+ get perfect(){return this.current==='blocking'&&this.canPerfect&&this.time-this.raisedAt<=this.window&&this.window>0;}
  breakGuard(){
   if(this.current==='dead')return;
   this.rest();this.loweredAt=this.time;

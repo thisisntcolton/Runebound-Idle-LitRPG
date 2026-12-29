@@ -1,0 +1,78 @@
+/* The Art of War: ability book, character statistics and item cards. Colours follow the bronze menus. */
+.orc-ability-book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 340px); gap: 10px 14px; align-items: start; }
+.orc-loadout-bar, .orc-ability-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.orc-loadout-bar, .orc-ability-slots { grid-column: 1 / -1; }
+.orc-management .orc-ability-book button { margin: 0; min-width: 0; font: inherit; color: #f3dfb8; background: linear-gradient(#54402b, #382918); border: 1px solid #93713f; border-radius: 6px; cursor: pointer; }
+.orc-management .orc-ability-book button:disabled { opacity: .55; cursor: default; }
+.orc-management .orc-ability-book button[aria-pressed=true] { border-color: #ffe0a0; box-shadow: inset 0 0 0 1px #ffe0a066; background: linear-gradient(#7a5b33, #4e3a20); }
+.orc-management .orc-ability-book button:focus-visible { outline: 2px solid #fff0c4; outline-offset: 1px; }
+.orc-loadout-bar button, .orc-ability-filter button { padding: 6px 11px; min-height: 36px; font-size: 13px; }
+.orc-ability-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.orc-ability-slots button { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; padding: 8px 4px 6px; }
+.orc-ability-slots strong { font-size: 13px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.orc-ability-slots small { color: #ffb18a; font-size: 11px; line-height: 1.15; text-align: center; }
+.orc-ability-book kbd { position: absolute; left: 5px; top: 4px; min-width: 16px; padding: 0 3px; border-radius: 4px; background: #1c140d; color: #ffe0a0; font: 700 11px/16px sans-serif; text-align: center; }
+.orc-ability-icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; }
+.orc-ability-icon img { width: 100%; height: 100%; image-rendering: pixelated; }
+.orc-ability-unfit .orc-ability-icon, .orc-ability-grid [data-state=unfit] .orc-ability-icon { opacity: .55; }
+.orc-ability-catalogue { display: grid; gap: 8px; min-width: 0; }
+.orc-ability-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.orc-ability-grid button { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; min-height: 74px; padding: 7px 3px 5px; font-size: 12px; line-height: 1.15; text-align: center; }
+.orc-ability-grid [data-state=locked] { color: #b8a88b; background: #261c12; border-style: dashed; }
+.orc-ability-grid [data-state=locked] .orc-ability-icon { filter: grayscale(1) brightness(.6); }
+.orc-ability-detail { display: grid; gap: 7px; padding: 11px; border: 1px solid #93713f; border-radius: 8px; background: #241a11; color: #f0dfbd; }
+.orc-ability-head { display: flex; align-items: center; gap: 9px; }
+.orc-ability-detail h3 { margin: 0; font-size: 17px; }
+.orc-ability-head small { color: #cdb488; }
+.orc-ability-detail p { margin: 0; font-size: 13px; line-height: 1.35; }
+.orc-ability-detail dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px; margin: 0; font-size: 12px; }
+.orc-ability-detail dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; border-bottom: 1px solid #ffffff14; }
+.orc-ability-detail dt { color: #cdb488; }
+.orc-ability-detail dd { margin: 0; text-align: right; }
+.orc-ability-needs { margin: 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.4; }
+.orc-met { color: #a9d581; }
+.orc-unmet { color: #f0c795; }
+.orc-ability-assign { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 13px; }
+.orc-management .orc-ability-assign button { width: 44px; min-height: 40px; padding: 0; font-weight: 700; }
+.orc-ability-detail .orc-ability-locked { color: #b8a88b; }
+
+.orc-stat-sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 4px 18px; }
+.orc-stat-sheet h4 { margin: 6px 0 2px; color: #e0b06a; font-size: 13px; }
+.orc-stat-sheet details { border-bottom: 1px solid #ffffff17; font-size: 13px; }
+.orc-stat-sheet summary { display: flex; justify-content: space-between; gap: 10px; padding: 5px 2px; cursor: pointer; }
+.orc-stat-sheet summary b { white-space: nowrap; }
+.orc-stat-sheet p { margin: 0 2px 3px; font-size: 12px; opacity: .85; }
+.orc-stat-sheet ul { margin: 0 0 6px 16px; padding: 0; font-size: 12px; }
+
+.orc-gear-card { flex: 1 0 100%; grid-column: 1 / -1; margin-top: 4px; font-size: 12px; line-height: 1.4; }
+.orc-gear-card p { margin: 0; }
+.orc-gear-card ul { margin: 2px 0 2px 16px; padding: 0; }
+.orc-management .orc-gear-card .orc-gear-tags { color: var(--orc-rarity, #c9c5bb); font-weight: 700; }
+.orc-management .orc-gear-worked { color: #a9e6ff; }
+.orc-management .orc-gear-card .orc-gear-unique { color: #ffc477; }
+.orc-management p.orc-gear-clash { color: #ffb18a; }
+.orc-gear-card summary { padding: 6px 0; cursor: pointer; text-decoration: underline dotted; }
+.orc-gear-card table { width: 100%; border-collapse: collapse; }
+.orc-gear-card td { padding: 1px 6px 1px 0; }
+.orc-gear-card td:last-child { text-align: right; }
+.orc-better td:last-child { color: #a9d581; }
+.orc-worse td:last-child { color: #ff9c86; }
+.orc-management article.orc-has-gear-card { flex-wrap: wrap; }
+
+/* On a phone the chosen ability stays in view while the list scrolls behind it. */
+body.orc-mobile .orc-ability-book { grid-template-columns: minmax(0, 1fr); }
+body.orc-mobile .orc-ability-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+body.orc-mobile .orc-ability-detail { position: sticky; bottom: 0; z-index: 2; max-height: 46dvh; overflow-y: auto; box-shadow: 0 -6px 16px #000a; }
+body.orc-mobile .orc-ability-slots { gap: 5px; }
+body.orc-mobile .orc-management .orc-ability-slots button, body.orc-mobile .orc-management .orc-ability-grid button { padding: 8px 6px 7px; }
+body.orc-mobile .orc-ability-slots strong { font-size: 12px; }
+body.orc-mobile .orc-loadout-bar button, body.orc-mobile .orc-ability-filter button { flex: 1 0 auto; min-height: 44px; }
+body.orc-mobile .orc-management .orc-ability-assign button { min-height: 44px; padding: 0; }
+body.orc-mobile .orc-stat-sheet summary, body.orc-mobile .orc-gear-card summary { min-height: 34px; align-items: center; }
+@media (max-width: 360px) {
+  body.orc-mobile .orc-ability-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.orc-mobile .orc-ability-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.orc-mobile .orc-ability-grid button { font-size: 11px; }
+  body.orc-mobile .orc-ability-assign { justify-content: space-between; }
+  body.orc-mobile .orc-ability-assign:has(button) span { display: none; }
+}

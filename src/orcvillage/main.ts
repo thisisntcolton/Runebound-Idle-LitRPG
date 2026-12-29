@@ -6,6 +6,7 @@ import './desktop.css';
 import './desktop-polish.css';
 import './cookbook.css';
 import './combat.css';
+import './art-of-war.css';
 import { installDesktopPreferences } from './ui/DesktopPreferences';
 import { installCombatPreferences } from './ui/CombatPreferences';
 import { installDesktopTooltip } from './ui/DesktopTooltip';

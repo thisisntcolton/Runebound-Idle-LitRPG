@@ -14,16 +14,20 @@ export const weaponFamilies = {
  dagger:{range:58,arc:68,stamina:2,critical:.10,mastery:'hamstring'},
  sword:{range:70,arc:100,stamina:3,critical:.02,mastery:'heavy'},
  axe:{range:70,arc:105,stamina:3,critical:.04,mastery:'cleave'},
- warhammer:{range:66,arc:86,stamina:5,critical:0,mastery:'heavy'},
+ warhammer:{range:66,arc:86,stamina:4,critical:0,mastery:'heavy'},
  spear:{range:91,arc:56,stamina:3,critical:.03,mastery:'hamstring'},
  greatsword:{range:78,arc:122,stamina:5,critical:.04,mastery:'execute'},
  bow:{range:125,arc:42,stamina:3,critical:.05,mastery:'hamstring'},
+ mace:{range:66,arc:86,stamina:3,critical:0,mastery:'slam'},
+ crossbow:{range:140,arc:34,stamina:4,critical:.05,mastery:'crossbowShot'},
 } as const;
 export type WeaponFamily=keyof typeof weaponFamilies;
 export const masteryMilestones=[10,20,30,50,75,99] as const;
 
 export type GearRarity='Common'|'Uncommon'|'Rare'|'Epic'|'Legendary'|'Mythical';
-export type GearSource='craft'|'wild'|'rare'|'bristleback'|'broodmother'|'copperback'|'forgotten-sentinel'|'rabbit-king';
+export type GearSource='craft'|'wild'|'rare'|'bristleback'|'broodmother'|'copperback'|'forgotten-sentinel'|'rabbit-king'|
+ /** Made at the smithy from proven hunts. Never found by chance. */
+ 'relic';
 type GearSlot='weapon'|'head'|'chest'|'legs'|'feet'|'hands'|'offhand'|'ring'|'necklace'|'trinket';
 export interface WarGear {
  id:string;name:string;slot:GearSlot;rarity:GearRarity;level:number;source:GearSource;
@@ -52,9 +56,18 @@ const weaponRows:readonly [string,string,WeaponFamily,number,number,number,numbe
  ['forge-greatsword','Forge Greatsword','greatsword',17,1300,9,1,'craft',{penetration:4}],
  ['ashguard-blade','Ashguard Blade','greatsword',26,1480,23,2,'craft',{power:.05}],
  ['sentinels-greatblade','Sentinel’s Greatblade','greatsword',40,1580,45,5,'forgotten-sentinel',{penetration:13,tenacity:.12}],
+ ['iron-mace','Iron Mace','mace',12,1000,8,1,'craft',{penetration:5}],
+ ['flanged-mace','Flanged Mace','mace',20,1080,23,2,'craft',{penetration:9}],
+ ['marrowknock','Marrowknock','mace',27,1060,33,4,'rare',{penetration:8,staggering:.15}],
  ['willow-shortbow','Willow Shortbow','bow',8,960,5,0,'craft',{accuracy:2}],
  ['briarwood-longbow','Briarwood Longbow','bow',15,1070,17,2,'craft',{accuracy:5}],
  ['moonbranch-bow','Moonbranch Bow','bow',24,1080,33,4,'rare',{critical:.07,accuracy:8}],
+ ['yew-crossbow','Yew Crossbow','crossbow',16,1600,10,1,'craft',{penetration:6}],
+ ['siege-arbalest','Siege Arbalest','crossbow',26,1750,24,2,'craft',{penetration:11}],
+ ['windpiercer','Windpiercer','crossbow',32,1680,34,3,'relic',{critical:.04}],
+ ['hunters-fang','Hunter’s Fang','dagger',12,600,18,2,'relic',{critical:.04}],
+ ['stonebreaker','Stonebreaker','warhammer',25,1400,24,2,'relic',{penetration:6}],
+ ['bloodroot-cleaver','Bloodroot Cleaver','axe',27,1040,42,4,'relic',{bleeding:.20}],
 ];
 const armorRows:readonly [string,string,GearSlot,string,number,number,number,GearSource,CombatStats?][]=[
  ['traveler-hood','Traveler’s Hood','head','cloth-hood',2,2,0,'craft',{evasion:1}],
@@ -82,6 +95,7 @@ const armorRows:readonly [string,string,GearSlot,string,number,number,number,Gea
  ['bramble-shield','Bramble Shield','offhand','',7,20,2,'wild',{block:.25}],
  ['ironhide-tower','Ironhide Tower Shield','offhand','',11,28,3,'bristleback',{block:.30}],
  ['guardians-bulwark','Guardian’s Bulwark','offhand','',15,39,4,'copperback',{block:.36,blockStrength:.58}],
+ ['ironwall-bulwark','Ironwall Bulwark','offhand','',13,36,3,'relic',{block:.30,stability:.10}],
  ['reed-band','Reed Band','ring','band-ring',0,4,0,'craft',{accuracy:1}],
  ['smokeglass-ring','Smokeglass Ring','ring','ring',0,14,1,'wild',{critical:.03}],
  ['garnet-signet','Garnet Signet','ring','signet-ring',0,22,2,'craft',{power:.05}],
@@ -99,12 +113,12 @@ const armorRows:readonly [string,string,GearSlot,string,number,number,number,Gea
  ['heart-of-the-watch','Heart of the Watch','trinket','runestone',3,45,5,'forgotten-sentinel',{lifeSteal:.07}],
 ];
 
-const weaponArt:Record<WeaponFamily,string>={dagger:'dagger',sword:'long-sword',axe:'battle-axe',warhammer:'warhammer',spear:'spear',greatsword:'greatsword',bow:'bow'};
+const weaponArt:Record<WeaponFamily,string>={dagger:'dagger',sword:'long-sword',axe:'battle-axe',warhammer:'warhammer',spear:'spear',greatsword:'greatsword',bow:'bow',mace:'mace',crossbow:'crossbow'};
 export const warGear:readonly WarGear[]=[
  ...weaponRows.map(([slug,name,family,damage,interval,level,r,source,stats]):WarGear=>({
   id:'war.'+slug,name,slot:'weapon',rarity:rarities[r],level,source,skill:'Smithing',leather:r*2+2,
   wood:15+level*3,iron:level*2,armor:0,dropOnly:true,use:`${family[0].toUpperCase()+family.slice(1)} · mastery signature ${ability(weaponFamilies[family].mastery).name}`,
-  art:'weapons-tools/'+weaponArt[family],stats,family,twoHanded:family==='bow'||family==='greatsword'||family==='warhammer',
+  art:'weapons-tools/'+weaponArt[family],stats,family,twoHanded:family==='bow'||family==='crossbow'||family==='greatsword'||family==='warhammer',
   weapon:{damage,interval,stamina:weaponFamilies[family].stamina},element:slug==='venomfang-dagger'?'venom':undefined,
  })),
  ...armorRows.map(([slug,name,slot,art,armor,level,r,source,stats]):WarGear=>({
@@ -118,7 +132,7 @@ export const warGear:readonly WarGear[]=[
 
 export const warGearById=new Map(warGear.map(item=>[item.id,item]));
 export const legacyFamilies:Record<string,WeaponFamily>={
- sword:'sword',club:'warhammer',battleaxe:'axe','wilds.item.ironwood-sword':'sword','wilds.item.ancient-sword':'sword',
+ sword:'sword',club:'mace',battleaxe:'axe','wilds.item.ironwood-sword':'sword','wilds.item.ancient-sword':'sword',
  'wilds.item.stone-handaxe':'axe','wilds.item.copper-sword':'sword','wilds.item.bronze-sword':'sword',
  'wilds.item.bone-spear':'spear','wilds.item.flint-knife':'dagger','wilds.item.sentinel-blade':'greatsword',
 };

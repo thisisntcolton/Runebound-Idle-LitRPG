@@ -87,9 +87,45 @@ Effects and markers, in `public/assets/blackroot/beyond/advanced/`:
 
 Current look: `docs/blackroot/art-of-encounters-screenshots/`.
 
+## Priority 5: techniques, weapons and relics
+
+Every technique works today with existing poses and drawn shapes. These replace the stand-ins. The code change for each is one line in the place named.
+
+Gruk's sheets use the shared Gruk format above: 256 × 288, 4 columns × 4 rows of 64 × 72, feet at (32, 64), folder `public/assets/blackroot/living/gruk/`. They are registered in `src/orcvillage/data-living-motion.ts` and chosen in `presentCombat` in `src/orcvillage/scenes/MainScene.ts`.
+
+| ID | File | Purpose | Frames | Timing at ordinary speed | Now shown as |
+| --- | --- | --- | --- | --- | --- |
+| BR-CA-31 | `gruk-flurry.png` | Double Slash and Frenzy | 1 cut left, 2 cut right, 3 cut through, 4 recover | 170 ms windup, 240 to 420 ms of cuts, 300 ms after | Light attack |
+| BR-CA-32 | `gruk-thrust.png` | Spear attacks and Piercing Strike | 1 draw back, 2 coil, 3 full reach, 4 pull back | 230 ms to contact, 440 ms after | Axe swing |
+| BR-CA-33 | `gruk-spin.png` | Whirlwind. One full turn with the weapon out | 1 to 4 quarter turns, repeated for the second turn | 380 ms windup, 260 ms a turn, 520 ms after | Light attack and a circle |
+| BR-CA-34 | `gruk-slam.png` | Ground Slam and Earthshatter | 1 lift, 2 held high, 3 weapon in the ground, 4 pull free | 520 to 640 ms to impact, 680 to 790 ms after | Club swing and a drawn shape |
+| BR-CA-35 | `gruk-crossbow.png` | Shoulder, shoot and reload a crossbow | 1 raise, 2 aim, 3 release, 4 reload | 360 ms to release, 350 ms after | Leaning body |
+| BR-CA-36 | `gruk-iron-guard.png` | Low, rooted guard with a wide stance | 1 plant feet, 2 hold, 3 hold with small breath, 4 blow absorbed | Raise 110 ms, then held | Same as Block |
+
+Effects go in `public/assets/blackroot/beyond/advanced/` and are drawn in `src/orcvillage/assets/CombatEffects.ts`.
+
+| ID | File | Purpose | Format | Now shown as |
+| --- | --- | --- | --- | --- |
+| BR-CA-37 | `thrown-axe.png` | Rough hatchet in flight | 4 frames of 16 × 16 in a row, one full turn; centre anchor | Small drawn shape |
+| BR-CA-38 | `bolt.png` | Crossbow bolt, shorter and thicker than an arrow | One 20 × 8 frame pointing right; centre anchor; the game rotates it | Arrow shape |
+| BR-CA-39 | `explosion.png` | Burst of an Explosive Bolt, 92 pixels across in the world | 6 frames of 96 × 96 in a row, 360 ms in all; centre anchor | Orange ring |
+| BR-CA-40 | `ground-crack.png` | Earthshatter, 120 × 38 in the world, pointing right | 5 frames of 128 × 48 in a row, 400 ms in all; anchor at the left centre; the game rotates it | Pale strip |
+| BR-CA-41 | `slam-ring.png` | Ground Slam, 120 pixels across in the world | 5 frames of 128 × 128 in a row, 320 ms in all; centre anchor | Pale circle |
+| BR-CA-42 | `bleeding.png`, `armor-broken.png`, `slowed.png` | Marks over a wounded enemy | 12 × 12 each, one frame, transparent | Text in the target panel |
+
+Icons are 32 × 32, transparent, without a frame, and must read at 28 pixels.
+
+| ID | Files | Folder and place in code | Now shown as |
+| --- | --- | --- | --- |
+| BR-CA-43 | `double-slash.png`, `rend.png`, `piercing-strike.png`, `blood-cleave.png`, `frenzy.png`, `crushing-blow.png`, `ground-slam.png`, `execution.png`, `whirlwind.png`, `earthshatter.png`, `throwing-axe.png`, `shortbow-shot.png`, `crossbow-shot.png`, `piercing-bolt.png`, `explosive-bolt.png`, `shield-bash.png`, `iron-guard.png`, `retaliation.png`, `deflection.png`, `unbreakable.png` | `beyond/icons/abilities/`; field `icon` in `src/orcvillage/data-abilities.ts`. The four starting ones are BR-CA-14 | Weapon and loot icons |
+| BR-CA-44 | `bloodroot-cleaver.png`, `ironwall-bulwark.png`, `stonebreaker.png`, `windpiercer.png`, `hunters-fang.png` | `beyond/icons/weapons-tools/`; field `art` in `src/orcvillage/data-combat.ts` | The ordinary icon of each type; the shield has none |
+| BR-CA-45 | `mace.png`, replacement | `beyond/icons/weapons-tools/` | The present icon has stray pixels at its left edge |
+
+Current look: `docs/blackroot/art-of-war-screenshots/`.
+
 ## Sounds wanted
 
-Shield block, weapon block, perfect block, guard break, item breaking, stone impact. Short, mono, as both `.ogg` and `.m4a`. Existing sounds stand in for now.
+Shield block, weapon block, perfect block, guard break, item breaking, stone impact, crossbow release, explosion, ground impact. Short, mono, as both `.ogg` and `.m4a`. Existing sounds stand in for now.
 
 ## Delivery
 
