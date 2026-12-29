@@ -1,0 +1,117 @@
+{
+  "summary": {
+    "classArchetypes": 2,
+    "actorFrames": 50,
+    "effectSequences": 4,
+    "effectFrames": 20,
+    "portraits": 2,
+    "masteryCrests": 2,
+    "assets": 10,
+    "allFrameCountsMatch": true,
+    "uniqueActorFrames": 50,
+    "uniqueEffectFrames": 20,
+    "geometryChecksPassed": true
+  },
+  "checks": [
+    {
+      "id": "paladin",
+      "kind": "actor",
+      "frames": 25,
+      "distinct": 25,
+      "sourceComponents": 25,
+      "groundMaxError": 1,
+      "minMargin": 11
+    },
+    {
+      "id": "necromancer",
+      "kind": "actor",
+      "frames": 25,
+      "distinct": 25,
+      "sourceComponents": 25,
+      "groundMaxError": 1,
+      "minMargin": 11
+    },
+    {
+      "id": "paladin",
+      "kind": "portrait",
+      "bounds": {
+        "x": 9,
+        "y": 14,
+        "w": 365,
+        "h": 355
+      },
+      "size": 384,
+      "minMargin": 9
+    },
+    {
+      "id": "necromancer",
+      "kind": "portrait",
+      "bounds": {
+        "x": 9,
+        "y": 18,
+        "w": 366,
+        "h": 348
+      },
+      "size": 384,
+      "minMargin": 9
+    },
+    {
+      "id": "paladin",
+      "kind": "crest",
+      "bounds": {
+        "x": 12,
+        "y": 8,
+        "w": 104,
+        "h": 112
+      },
+      "size": 128,
+      "minMargin": 8
+    },
+    {
+      "id": "necromancer",
+      "kind": "crest",
+      "bounds": {
+        "x": 12,
+        "y": 8,
+        "w": 103,
+        "h": 112
+      },
+      "size": 128,
+      "minMargin": 8
+    },
+    {
+      "id": "paladin-aegis",
+      "kind": "fx",
+      "frames": 5,
+      "distinct": 5,
+      "minMargin": 26
+    },
+    {
+      "id": "paladin-radiant-pulse",
+      "kind": "fx",
+      "frames": 5,
+      "distinct": 5,
+      "minMargin": 23
+    },
+    {
+      "id": "necromancer-soul-mark",
+      "kind": "fx",
+      "frames": 5,
+      "distinct": 5,
+      "minMargin": 23
+    },
+    {
+      "id": "necromancer-spectral-followup",
+      "kind": "fx",
+      "frames": 5,
+      "distinct": 5,
+      "minMargin": 20
+    }
+  ],
+  "limitations": [
+    "Baked class archetypes; not an independently customizable body or a universal hero renderer. Use only for class concept review, not replacement of state.look.",
+    "No weapon or physical shield drawn; signature effects are external event overlays. No weapon-family or face/build/skin compatibility claimed.",
+    "Art does not register classes, mechanics, equipment slots, pets, rewards or skills.",
+    "Five-frame actor clips are reference poses; they do not use existing 8-column battle contract unchanged. Browser/playtest and class balance pending."
+  ]
+}
