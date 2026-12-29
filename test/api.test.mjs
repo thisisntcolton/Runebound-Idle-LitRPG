@@ -404,7 +404,7 @@ test('town: publish requires a session, and rebuilds the snapshot it is sent', a
   assert.equal(snapshot.townName, 'Hearthwick 2',
     'the sanitiser must not eat spaces or digits out of a town name');
   assert.equal(snapshot.secretField, undefined, 'unknown fields are dropped, not passed through');
-  assert.equal(snapshot.plots.length, 12, 'plot list is count-capped');
+  assert.equal(snapshot.plots.length, 18, 'plot list is count-capped');
   assert.equal(snapshot.plots[0].level, 20, 'plot level is clamped');
   assert.equal(snapshot.home.level, 8, 'house level is clamped to the real maximum');
   assert.equal(snapshot.residents[0].bond, 100, 'bond is clamped');
@@ -583,6 +583,51 @@ test('reset: works for an account with nothing saved, and a signed-out reset win
   const kept = await post({ save: makeSave({ gold: 1, resetEpoch: empty.save.resetEpoch + 5000 }), force: true, revision: empty.revision });
   assert.equal(kept.status, 200);
   assert.equal((await sql`SELECT 1 FROM towns WHERE user_id = ${me}`).length, 0, 'the older town goes with it');
+});
+
+// ---------- Towns with districts ----------
+
+test('town: a page too old for a long town can neither fetch it nor save over it', async () => {
+  const saveApi = await import('../api/save.js');
+  const townApi = await import('../api/town.js');
+  const { sessionCookie } = await import('../api/_lib/session.js');
+  const { db } = await import('../api/_lib/db.js');
+  const sql = db();
+  const me = 'github:3003', cookie = sessionCookie({ id: me }).split(';')[0];
+  const call = async (api, method, path, body) => {
+    const res = await api[method](req(path, { method, headers: { 'content-type': 'application/json', cookie }, body: body && JSON.stringify(body) }));
+    return { status: res.status, ...(await res.json()) };
+  };
+  const town = n => ({ unlocked: true, plots: Array.from({ length: n }, (_, i) => ({ owned: true, building: 'inn', level: 5, stock: { trout: i }, progress: 0 })) });
+  await sql`DELETE FROM saves WHERE user_id = ${me}`;
+
+  // Nine plots: the old page works exactly as before.
+  const nine = await call(saveApi, 'POST', '/api/save', { save: makeSave({ town: town(9) }), force: true, revision: null });
+  assert.equal(nine.status, 200);
+  assert.equal((await call(saveApi, 'GET', '/api/save')).save.town.plots.length, 9);
+
+  // Twelve: only a page that says it can hold them.
+  const twelve = makeSave({ town: town(12) });
+  assert.equal((await call(saveApi, 'POST', '/api/save', { save: twelve, force: true, revision: nine.revision })).status, 426);
+  const kept = await call(saveApi, 'POST', '/api/save', { save: twelve, force: true, revision: nine.revision, client: 2 });
+  assert.equal(kept.status, 200);
+  const refused = await call(saveApi, 'GET', '/api/save');
+  assert.equal(refused.status, 426); assert.equal(refused.code, 'update_required'); assert.equal(refused.save, undefined);
+  for (const save of [makeSave({ town: town(9) }), makeSave()]) {
+    assert.equal((await call(saveApi, 'POST', '/api/save', { save, force: true, revision: kept.revision })).status, 426);
+  }
+  const back = await call(saveApi, 'GET', '/api/save?client=2');
+  assert.deepEqual(back.save.town.plots, twelve.town.plots, 'every building, level and crate, unchanged');
+  assert.equal((await call(saveApi, 'POST', '/api/save', { save: makeSave({ town: town(19) }), force: true, revision: kept.revision, client: 2 })).status, 400);
+
+  // What visitors may see: eighteen plots, and never what is in them.
+  const shown = await call(townApi, 'PUT', '/api/town', { snapshot: { plots: town(25).plots } });
+  assert.equal(shown.snapshot.plots.length, 18);
+  assert.deepEqual(Object.keys(shown.snapshot.plots[0]).sort(), ['building', 'level']);
+
+  // A full reset is still open to anybody, and leaves nothing to protect.
+  assert.equal((await call(saveApi, 'POST', '/api/save', { action: 'reset', confirm: 'RESET RUNEBOUND', revision: kept.revision })).status, 200);
+  assert.equal((await call(saveApi, 'GET', '/api/save')).status, 200);
 });
 
 // =============================================================

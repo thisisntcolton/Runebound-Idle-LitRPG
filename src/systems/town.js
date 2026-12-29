@@ -128,6 +128,7 @@ export function upgradeBuilding(plotIndex) {
   const plot = state.town.plots[plotIndex];
   if (!plot?.building || plot.level >= MAX_BUILDING_LEVEL) return false;
   const def = getBuilding(plot.building);
+  if (!def) return false;
   const cost = discounted(upgradeCostFor(def, plot.level));
   if (!canAfford(upgradeCostFor(def, plot.level))) return false;
   spendGold(cost.gold);
@@ -198,8 +199,8 @@ export function assignStaff(staffId, plotIndex) {
   if (!s) return false;
   if (plotIndex === null) { s.assigned = null; emit('state-changed'); return true; }
   const plot = state.town.plots[plotIndex];
-  if (!plot?.building) return false;
-  const def = getBuilding(plot.building);
+  const def = getBuilding(plot?.building);
+  if (!def) return false;
   if (staffOnPlot(plotIndex).length >= staffSlotsFor(def)) {
     emit('notify', { type: 'sys', text: `${def.name} has no free positions.` });
     return false;
@@ -343,6 +344,7 @@ export function plotReport(plotIndex) {
   const plot = state.town.plots[plotIndex];
   if (!plot?.building) return null;
   const def = getBuilding(plot.building);
+  if (!def) return null;                   // from a newer version of the game; kept, not run
   const mods = plotModifiers(plotIndex);
   const levelMult = 1 + (plot.level - 1) * 0.6;
   const skillMult = 1 + mods.skill * 0.08;
@@ -539,8 +541,13 @@ export function activeTownBuffs() {
 
 // ---------------- Offline ----------------
 
-export function processTownOffline(seconds) {
+/**
+ * @param seconds  how much of the absence counts (after the offline cap)
+ * @param away     how long it really was; a raid's shutdown is measured from its start
+ */
+export function processTownOffline(seconds, away = seconds) {
   const t = state.town;
+  const now = Date.now(), leftAt = now - away * 1000;
   if (!t?.unlocked) return null;
   const gains = { gold: 0, items: {}, cycles: 0 };
   const goldBefore = state.gold;
@@ -552,7 +559,10 @@ export function processTownOffline(seconds) {
     const mods = plotModifiers(i);
     if (!def || mods.count === 0) continue;
     const cycleMs = Math.max(4000, def.cycleMs * mods.speed);
-    let cycles = Math.floor((seconds * 1000) / cycleMs);
+    // A raided building is as shut while you are gone as while you watch:
+    // the hours it was boarded up come off the front of the absence.
+    const shutMs = Math.max(0, Math.min(plot.haltedUntil || 0, now) - leftAt);
+    let cycles = Math.floor(Math.max(0, seconds * 1000 - shutMs) / cycleMs);
     let done = 0;
     while (cycles-- > 0) {
       if (!completeCycle(i, plot, def, mods)) break;
@@ -572,12 +582,25 @@ export function processTownOffline(seconds) {
 
 // ---------------- Init ----------------
 
+const emptyLot = () => ({ owned: false, building: null, level: 0, stock: {}, progress: 0 });
+
+/**
+ * Make sure the town has at least `count` plots. Only ever adds to the end:
+ * a plot is its index (staff, liens and raids all point at it), and a list
+ * longer than expected is somebody's town, not a mistake to correct.
+ */
+export function ensurePlots(count = PLOT_COUNT) {
+  const t = state.town;
+  if (!Array.isArray(t.plots)) t.plots = [];
+  for (let i = 0; i < Math.max(count, t.plots.length); i++) {
+    const p = t.plots[i];
+    if (!p || typeof p !== 'object') t.plots[i] = emptyLot();
+    else if (!p.stock || typeof p.stock !== 'object') p.stock = {};
+  }
+}
+
 export function initTown() {
   const t = state.town;
-  if (!t.plots || t.plots.length !== PLOT_COUNT) {
-    t.plots = Array.from({ length: PLOT_COUNT }, () => ({
-      owned: false, building: null, level: 0, stock: {}, progress: 0,
-    }));
-  }
+  ensurePlots();
   if (!t.applicants || t.applicants.length === 0) refreshApplicants({ free: true });
 }

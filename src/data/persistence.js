@@ -75,6 +75,6 @@ export const LOST = [
   { icon: '💪', label: 'Allocated stat points',
     detail: 'You get them all back to spend again as your character level climbs.' },
   { icon: '🏘️', label: 'Hearthwick — but only inside the box',
-    detail: 'In Era I the town is razed every cycle. Once you are out, it stays, and only its stock runs down.',
+    detail: 'In Era I the town is razed every cycle. Once you are out, the land and buildings stay. Workers leave, storerooms empty, and each business drops one level.',
     conditional: true },
 ];

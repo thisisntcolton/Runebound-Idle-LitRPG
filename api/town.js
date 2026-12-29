@@ -20,9 +20,10 @@
 import { getSession } from './_lib/session.js';
 import { db, ensureSchema, json } from './_lib/db.js';
 import { resetEpochOf } from '../src/core/reset.js';
+import { MAX_TOWN_PLOTS } from '../src/core/compat.js';
 
 const MAX_NOTE = 140;
-const MAX_PLOTS = 12;
+const MAX_PLOTS = MAX_TOWN_PLOTS;
 const MAX_PLACED = 40;
 const MAX_LEGACY = 24;
 

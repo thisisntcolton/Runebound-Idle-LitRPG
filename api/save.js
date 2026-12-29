@@ -6,8 +6,13 @@ import { db, ensureSchema, json } from './_lib/db.js';
 import { validateSave, MAX_SAVE_BYTES } from './_lib/validate.js';
 import { defaultState } from '../src/core/state.js';
 import { nextResetEpoch, phraseMatches, resetEpochOf } from '../src/core/reset.js';
+import { plotCountOf, protocolForPlots, UPDATE_MESSAGE } from '../src/core/compat.js';
 
 const MIN_PUSH_INTERVAL_MS = 10_000; // throttle writes per user
+
+/** For a page too old to hold this save without damaging it (core/compat.js). */
+const tooOld = () => json({ error: UPDATE_MESSAGE, code: 'update_required' }, 426);
+const protocolOf = value => { const n = Number(value); return Number.isSafeInteger(n) && n > 0 ? n : 0; };
 
 export async function GET(request) {
   const session = getSession(request);
@@ -23,6 +28,8 @@ export async function GET(request) {
     if (!rows.length) return json({ save: null });
 
     const row = rows[0];
+    const client = protocolOf(new URL(request.url).searchParams.get('client'));
+    if (client < protocolForPlots(plotCountOf(row.data))) return tooOld();
     const v = validateSave(row.data);
     return json({
       save: row.data,
@@ -117,12 +124,16 @@ export async function POST(request) {
 
     // Throttle: reject writes that arrive too fast
     const existing = await sql`
-      SELECT updated_at, client_updated_at, data->>'resetEpoch' AS reset_epoch
+      SELECT updated_at, client_updated_at, data->>'resetEpoch' AS reset_epoch,
+             CASE WHEN jsonb_typeof(data#>'{town,plots}') = 'array'
+                  THEN jsonb_array_length(data#>'{town,plots}') ELSE 0 END AS plot_count
       FROM saves WHERE user_id = ${session.userId} LIMIT 1`;
     const storedEpoch = resetEpochOf({ resetEpoch: existing[0]?.reset_epoch });
     if (save.resetEpoch < storedEpoch) {
       return json({ error: 'save_reset', resetEpoch: storedEpoch }, 409);
     }
+    const plots = Math.max(plotCountOf(save), Number(existing[0]?.plot_count) || 0);
+    if (protocolOf(body?.client) < protocolForPlots(plots)) return tooOld();
     if (existing.length) {
       const age = Date.now() - new Date(existing[0].updated_at).getTime();
       if (age < MIN_PUSH_INTERVAL_MS && !body?.force) {

@@ -89,7 +89,7 @@ function townMap() {
     const available = index < plotsAvailable();
     const def = plot.building ? getBuilding(plot.building) : null;
     const report = plot.building ? plotReport(index) : null;
-    return `<button class="rb-parcel ${townUI.selectedPlot === index ? 'selected' : ''}" data-act="select-plot" data-plot="${index}" aria-pressed="${townUI.selectedPlot === index}"><svg viewBox="0 0 ${PLOT_W} ${PLOT_H}" aria-hidden="true">${def ? buildingArt(plot.building, PLOT_W, PLOT_H, index) : plot.owned ? emptyPlot(PLOT_W, PLOT_H) : available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H)}</svg><strong>Parcel ${index + 1} · ${def?.name || (plot.owned ? 'Ready to build' : available ? 'For sale' : 'Locked')}</strong><small>${def ? `Level ${plot.level} · ${plotStaff(index).length} staff${report?.starved ? ' · Needs stock' : ''}` : available ? 'Select to manage' : `Town level ${index} required`}</small></button>`;
+    return `<button class="rb-parcel ${townUI.selectedPlot === index ? 'selected' : ''}" data-act="select-plot" data-plot="${index}" aria-pressed="${townUI.selectedPlot === index}"><svg viewBox="0 0 ${PLOT_W} ${PLOT_H}" aria-hidden="true">${def ? buildingArt(plot.building, PLOT_W, PLOT_H, index) : plot.owned ? emptyPlot(PLOT_W, PLOT_H) : available ? forSalePlot(PLOT_W, PLOT_H) : lockedPlot(PLOT_W, PLOT_H)}</svg><strong>Parcel ${index + 1} · ${def?.name || (plot.building ? 'Unknown building' : plot.owned ? 'Ready to build' : available ? 'For sale' : 'Locked')}</strong><small>${def ? `Level ${plot.level} · ${plotStaff(index).length} staff${report?.starved ? ' · Needs stock' : ''}` : available ? 'Select to manage' : `Town level ${index} required`}</small></button>`;
   }).join('')}</div></section>`;
 }
 // ---------------- Plot detail ----------------
@@ -241,6 +241,8 @@ function plotDetail(index) {
   if (!plot.building) return buildMenu(index);
 
   const report = plotReport(index);
+  if (!report) return `<div class="card"><div class="card-title">A building this version does not know</div>
+    <div class="card-sub">It came from a newer version of Runebound. It is safe where it stands. Reload the page to manage it.</div></div>`;
   const def = report.def;
   const upCost = plot.level < MAX_BUILDING_LEVEL ? upgradeCostFor(def, plot.level) : null;
   const tabs = [['build', '📊 Overview'], ['stock', '📦 Stock'], ['staff', '👥 Staff']];

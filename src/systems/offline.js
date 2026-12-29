@@ -67,7 +67,7 @@ export function processOffline(elapsedOverride) {
   }
 
   // Hearthwick keeps trading while you're away
-  const townGains = processTownOffline(seconds);
+  const townGains = processTownOffline(seconds, elapsed);
   if (townGains) {
     gains.push({ icon: '🏘️', text: `Hearthwick worked ${townGains.cycles} shift${townGains.cycles > 1 ? 's' : ''} — net 🪙 ${Math.floor(townGains.gold).toLocaleString()}` });
 

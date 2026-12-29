@@ -9,6 +9,7 @@ import { state, defaultState } from './state.js';
 import { restoreSave, exportSave, saveStatus, backupBeforeReset, replaceWithFresh } from './save.js';
 import { nextResetEpoch, resetEpochOf, RESET_PHRASE } from './reset.js';
 import { emit } from './events.js';
+import { CLIENT_PROTOCOL, UPDATE_MESSAGE } from './compat.js';
 import { xpForLevel } from './xp.js';
 
 // A fresh character is not at zero XP — Hitpoints starts at level 10.
@@ -99,8 +100,9 @@ export async function signOut() {
 
 // ---------------- save sync ----------------
 export async function pullCloudSave() {
-  const { res, data } = await api('/api/save');
+  const { res, data } = await api(`/api/save?client=${CLIENT_PROTOCOL}`);
   if (res.status === 401) { cloud.status = 'signed-out'; return null; }
+  if (res.status === 426) throw new Error(UPDATE_MESSAGE);
   if (!res.ok) throw new Error(data.error || "cloud_load_failed");
   return data.save ? data : null;
 }
@@ -111,9 +113,10 @@ export async function pushCloudSave({ force = false, silent = true } = {}) {
   try {
     const { res, data } = await api('/api/save', {
       method: 'POST',
-      body: JSON.stringify({ save: state, force, revision }),
+      body: JSON.stringify({ save: state, force, revision, client: CLIENT_PROTOCOL }),
     });
     if (res.status === 409) { ready = false; await reconcile(); return false; }
+    if (res.status === 426) { ready = false; throw new Error(UPDATE_MESSAGE); }
     if (res.status === 429) return false;           // throttled — next tick will retry
     if (res.status === 401) { cloud.status = 'signed-out'; return false; }
     if (!res.ok) throw new Error(data.error || `push failed (${res.status})`);
