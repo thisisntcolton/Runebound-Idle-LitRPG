@@ -99,7 +99,7 @@ await go('town');
 const openPlot = async n => {
   // The parcel is an SVG <g>; go through Playwright rather than a raw
   // dispatch so it is scrolled into view and hit properly.
-  await page.locator(`[data-act="select-plot"][data-plot="${n}"]`).click();
+  await page.locator(`[data-act="select-plot"][data-plot="${n}"]`).first().click();
   await page.waitForTimeout(350);
   return (await page.textContent('#main-panel')).replace(/\s+/g, ' ');
 };
