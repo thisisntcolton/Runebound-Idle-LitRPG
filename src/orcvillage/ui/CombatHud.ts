@@ -68,7 +68,7 @@ class SlotButton {
    }
   }
   const bound=desktopPreferences.shortcuts[slotShortcut(this.slot)],key=isMobileLayout()||!bound?'':keyLabel(bound);
-  const seconds=view.remaining>300?(view.remaining/1000).toFixed(1)+'s':'';
+  const seconds=view.remaining>0?Math.max(.1,Math.ceil(view.remaining/100)/10).toFixed(1)+'s':'';
   const cost=view.stamina?Number(view.stamina.toFixed(1))+' STA':'';
   const issue=view.issue?.replace(/\.$/,'')??'';
   set(this.name,view.name);set(this.key,key);this.key.hidden=!key;
@@ -79,6 +79,7 @@ class SlotButton {
   const flag=(name:string,on:boolean)=>{const value=String(on);if(root.getAttribute(name)!==value)root.setAttribute(name,value);};
   // Not `disabled`: pressing an unavailable ability should say why.
   flag('aria-disabled',!!issue);flag('aria-pressed',view.pressed);
+  root.dataset.recovering=String(view.remaining>0);
   root.dataset.issue=!issue?'':/stamina/i.test(issue)?'stamina':/stone|arrow/i.test(issue)?'ammo':'locked';
   root.style.setProperty('--orc-recovery',(view.duration?Math.min(100,view.remaining/view.duration*100):0).toFixed(1)+'%');
  }

@@ -105,12 +105,21 @@ export class Player extends Phaser.GameObjects.Sprite {
   let found=false;
   for(let r=2;r<=80&&!found;r+=8){for(let i=0;i<8;i++){const a=i*Math.PI/4;const nx=Phaser.Math.Clamp(this.x+Math.cos(a)*r,bounds.left+1,bounds.right-1),ny=Phaser.Math.Clamp(this.y+Math.sin(a)*r,bounds.top+1,bounds.bottom-1);if(!blocked(nx,ny)){this.setPosition(nx,ny);found=true;break;}}}
  }
+ const startX=this.x,startY=this.y;
  const v=direction.clone();if(v.length()>1)v.normalize();const step=Math.min(delta,50)/1000*this.speed*speedFactor;const x=Phaser.Math.Clamp(this.x+v.x*step,bounds.left,bounds.right),y=Phaser.Math.Clamp(this.y+v.y*step,bounds.top,bounds.bottom);if(!blocked(x,this.y))this.x=x;if(!blocked(this.x,y))this.y=y;this.setDepth(this.y);
   if(v.lengthSq()){
    this.lastStep=this.scene.time.now;
    // Walking cuts a finished-looking swing short instead of sliding Gruk along mid-stroke.
    this.art.motion.interrupt();
-   if(!this.art.motion.acting&&!strafe)this.art.motion.face(v.x,v.y);
+   if(!this.art.motion.acting&&!strafe){
+    const motion=this.art.motion,dx=this.x-startX,dy=this.y-startY;
+    if(Math.hypot(dx,dy)>.01){
+     // Age of Adventure's diagonal hysteresis, applied only to the drawn facing.
+     const horizontal=dx<0?'west':'east',vertical=dy<0?'north':'south';
+     const diagonal=dx&&dy&&Math.abs(Math.abs(dx)-Math.abs(dy))<Math.hypot(dx,dy)*.085;
+     if(!diagonal||(motion.facing!==horizontal&&motion.facing!==vertical))motion.face(dx,dy);
+    }
+   }
    this.bearing=this.loaded;
    this.art.move(this.speed*speedFactor*Math.min(1,v.length()),this.loaded?'carry':'walk');
   }else this.rest();
