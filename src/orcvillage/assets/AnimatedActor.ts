@@ -23,10 +23,16 @@ const leanLimit=8;
 const live=new Set<AnimatedActor>();
 
 /** Draws a MotionState on a sprite: texture, frame, pivot, scale and body pose, once per frame. */
-export type EquipmentLayer='weapon'|'shield'|'helmet';
+const equipmentDepth={
+ chest:.01,legs:.02,feet:.03,waist:.04,hands:.05,cosmetic:.06,helmet:.07,tool:.08,weapon:.09,shield:.10,
+} as const;
+export type EquipmentLayer=keyof typeof equipmentDepth;
+type LayerSide='behind'|'front';
+export type EquipmentBody=(texture:string,frame:string)=>{texture:string;pivot:readonly [number,number]}|undefined;
 export interface EquipmentOverlay {
  /** Only explicitly matched, body-only sheets can receive equipment. */
- clips:Readonly<Record<string,{texture:string; side:'behind'|'front'}>>;
+ clips:Readonly<Record<string,{texture:string; side:LayerSide; frameSides?:Readonly<Record<string,LayerSide>>}>>;
+ visible?:()=>boolean;
 }
 
 export class AnimatedActor {
@@ -44,6 +50,7 @@ export class AnimatedActor {
  private lean={x:0,y:0,towardsX:0,towardsY:0};
  private copy?:{canvas:HTMLCanvasElement;shown:string};
  private age:number;
+ private equipmentBody?:EquipmentBody;
  private readonly equipment=new Map<EquipmentLayer,{art:EquipmentOverlay; sprite?:Phaser.GameObjects.Image}>();
  private readonly shadow:Phaser.GameObjects.Ellipse;
 
@@ -70,20 +77,26 @@ export class AnimatedActor {
   this.draw();
  }
 
+ /** The selector is presentation only. A missing or mismatched frame leaves the original clip intact. */
+ setEquipmentBody(select:EquipmentBody){
+  this.equipmentBody=select;
+  this.draw();
+ }
+
  private drawEquipment(visible:boolean){
   const body=this.sprite;
   for(const [slot,layer] of this.equipment){
    const clip=layer.art.clips[body.texture.key],frame=body.frame;
    const texture=clip&&body.scene.textures.exists(clip.texture)?body.scene.textures.get(clip.texture):undefined;
    const overlay=texture?.has(frame.name)?texture.get(frame.name):undefined;
-   if(!visible||!clip||!overlay||overlay.realWidth!==frame.realWidth||overlay.realHeight!==frame.realHeight){
+   if(!visible||layer.art.visible?.()===false||!clip||!overlay||overlay.realWidth!==frame.realWidth||overlay.realHeight!==frame.realHeight){
     layer.sprite?.setVisible(false);continue;
    }
    const image=layer.sprite??=body.scene.add.image(body.x,body.y,clip.texture,frame.name);
    if(image.texture.key!==clip.texture||image.frame.name!==frame.name)image.setTexture(clip.texture,frame.name);
-   const order=slot==='helmet'?.09:slot==='shield'?.07:.05;
-   image.setVisible(true).setPosition(body.x,body.y).setDepth(body.depth+(clip.side==='behind'?-order:order))
-    .setOrigin(body.originX,body.originY).setScale(body.scaleX,body.scaleY).setFlipX(body.flipX)
+   const order=equipmentDepth[slot],side=clip.frameSides?.[frame.name]??clip.side;
+   image.setVisible(true).setPosition(body.x,body.y).setDepth(body.depth+(side==='behind'?-order:order))
+    .setOrigin(body.originX,body.originY).setScale(body.scaleX,body.scaleY).setFlip(body.flipX,body.flipY)
     .setAlpha(body.alpha);
   }
  }
@@ -155,7 +168,12 @@ export class AnimatedActor {
   const view=this.motion.view(),sprite=this.sprite;
   if(!view||!sprite.active)return;
   const {clip}=view,{gait}=this.definition;
-  if(sprite.texture.key!==clip.texture||sprite.frame.name!==view.frame)sprite.setTexture(clip.texture,view.frame);
+  const replacement=this.equipmentBody?.(clip.texture,String(view.frame));
+  const texture=replacement&&sprite.scene.textures.exists(replacement.texture)?sprite.scene.textures.get(replacement.texture):undefined;
+  const frame=texture?.has(String(view.frame))?texture.get(view.frame):undefined;
+  const drawn=frame&&replacement?replacement.texture:clip.texture;
+  const pivot=frame&&replacement?replacement.pivot:clip.pivot;
+  if(sprite.texture.key!==drawn||String(sprite.frame.name)!==String(view.frame))sprite.setTexture(drawn,view.frame);
   if(sprite.flipX!==view.flip)sprite.setFlipX(view.flip);
   const reaction=this.reaction,pose=bodyPose(reaction?.kind,reaction?reaction.elapsed/reaction.duration:0);
   const resting=!this.motion.moving&&!this.motion.acting&&!reaction;
@@ -165,7 +183,7 @@ export class AnimatedActor {
   // Offsets go through the origin so position, depth and collision stay with the simulation.
   const shiftX=this.lean.x+(reaction?pose.forward*reaction.x:0),shiftY=this.lean.y+(reaction?pose.forward*reaction.y*.55:0)-lift;
   sprite.setScale(scaleX,scaleY).setOrigin(
-   (clip.pivot[0]-shiftX/scaleX)/clip.frameWidth,(clip.pivot[1]-shiftY/scaleY)/clip.frameHeight);
+   (pivot[0]-shiftX/scaleX)/(frame?.realWidth??clip.frameWidth),(pivot[1]-shiftY/scaleY)/(frame?.realHeight??clip.frameHeight));
   if(reaction?.kind==='collapse')sprite.setAlpha(pose.alpha);
   this.drawCopy();
   this.drawEquipment(sprite.visible);
