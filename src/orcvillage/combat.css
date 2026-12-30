@@ -82,3 +82,5 @@ body.orc-mobile .orc-combat-clock { position: absolute; z-index: 1; color: #fff;
 
 /* Slot choices in the combat loadout. */
 .orc-slot-choice { display: inline-flex; align-items: center; gap: 6px; margin: 0 10px 6px 0; white-space: nowrap; }
+
+.orc-combat [data-combat-slot][data-recovering=true] img { filter: brightness(.72) saturate(.75); }

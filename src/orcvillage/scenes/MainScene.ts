@@ -964,10 +964,12 @@ export class MainScene extends Phaser.Scene {
     break;
    }
    case 'release':{
-    const hit=ability(cue.id).hit;
+    const hit=ability(cue.id).hit,kit=this.combatSheet(),style=kit.implement.styleId??'';
+    if(cue.source==='melee')effects.swing(player,this.director.facing,
+     ['mace','warhammer','club','unarmed'].includes(style)?'blunt':['spear','dagger'].includes(style)?'thrust':'arc',kit.range);
     if(cue.source==='melee'&&hit&&(hit.shape==='circle'||hit.shape==='line'))effects.sweep(player,this.director.facing,hit.shape,hit.range??this.combatSheet().range+(hit.extra??0),hit.width);
-    if(cue.id==='slam'||cue.id==='earthshatter')effects.shake(.004,120);
-    player.releaseStrike(cue.source!=='melee');playBeyondEffect(this,'sword-swing');
+    player.releaseStrike(cue.source!=='melee');
+    if(cue.source==='melee')playBeyondEffect(this,'sword-swing');
     if(cue.source!=='melee')this.save();
     else if(!cue.landed&&this.combatTargets().some(actor=>Math.hypot(actor.x-player.x,actor.y-player.y)<120))
      effects.text(player.x+this.director.facing.x*26,player.y+this.director.facing.y*26,'Miss');
@@ -983,8 +985,9 @@ export class MainScene extends Phaser.Scene {
     break;
    case 'guard':if(!cue.raised)player.brace();break;
    case 'guarded':
-    if(cue.outcome==='perfect'){effects.ring(player.x,player.y,0xffe9a0);effects.shake(.0015,60);playBeyondEffect(this,'forge-strike');}
-    else if(cue.outcome==='broken'){effects.ring(player.x,player.y,0xff7a55,26);effects.shake(.005,150);playBeyondEffect(this,'debuff');}
+    effects.contact(player,cue.outcome);
+    if(cue.outcome==='perfect'){effects.shake(.0015,60);playBeyondEffect(this,'forge-strike');}
+    else if(cue.outcome==='broken'){effects.shake(.005,150);playBeyondEffect(this,'debuff');}
     else{effects.hitStop(35,player);playBeyondEffect(this,'mine');}
     break;
    case 'staggered':player.cancelStrike();effects.text(player.x,player.y-12,'Staggered','bad');break;
@@ -1322,21 +1325,26 @@ export class MainScene extends Phaser.Scene {
   if(!result.damage){this.save();return;}
   if(feedsBloodroot(blow,victim)&&this.director.feedBloodroot())effects.text(this.player.x,this.player.y,'Bloodroot','mend');
   if(guard?.stagger!==0)for(const name of markWounds(blow,result,victim))effects.text(enemy.x,enemy.y-14,name,'bad');
-  effects.hitStop(heavy||result.critical?75:25,this.player,enemy);
-  if(heavy||result.critical)effects.shake(heavy?.0035:.002);
+  const held=word==='Blocked';
+  effects.contact(enemy,held?'block':word==='Guard broken'?'broken':result.critical?'critical':heavy?'heavy':'hit');
+  effects.hitStop(held?28:heavy||result.critical?75:25,this.player,enemy);
+  if(!held&&(heavy||result.critical))effects.shake(heavy?.0035:.002);
+  if(held)playBeyondEffect(this,'mine');
+  else if(heavy)playBeyondEffect(this,'guardian-slam');
+  else if(result.critical)playBeyondEffect(this,'forge-strike');
   if(result.healing)this.wild.health=Math.min(this.foodCaps().health,this.wild.health+result.healing);
   if(result.stagger)this.staggerCreature(enemy,result.stagger);
   if(raid){this.damageRaider(raid,result.damage);return;}
   if(!foe)return;
   // Throwing stones teaches nothing about the weapon in the other hand.
   if(blow.source==='melee'||blow.source==='arrow')foe.body.family=kit.family;
-  this.hurtFoe(foe,result.damage);
+  this.hurtFoe(foe,result.damage,false,held);
  }
  /** Every wound an enemy takes comes through here, and only the one that kills it is rewarded. */
- private hurtFoe(foe:SceneFoe,damage:number,quiet=false){
+ private hurtFoe(foe:SceneFoe,damage:number,quiet=false,guarded=false){
   const {actor,key,legacy,helper}=foe.body,fell=this.field.hurt(foe,damage);
-  if(!helper&&!quiet){
-   this.playBeyondHit();this.player.impact(foe.x,foe.y,0xe3a46b,0);
+  if(!helper&&!quiet&&!guarded){
+   this.playBeyondHit();
    if(!legacy&&isFrontierCreature(foe.creature))this.showCombatEffect('impact',foe.x,foe.y);
   }
   if(key)(this.wild.enemyHealth??={})[key]=foe.health;
@@ -1936,7 +1944,7 @@ export class MainScene extends Phaser.Scene {
  }
  private wildHealthKey(c:WildCreature){return isFrontierCreature(c)?'frontier:'+c.region+':'+c.id:c.id;}
  /** Experience, loot and standing for one of the listed creatures. Called once per kill. */
- private rewardCreature(foe:SceneFoe){const c=foe.creature;this.xp('Combat',20*c.tier+fieldTrainingXP(this.prog,'Combat','wilderness',c.tier));this.xp('Hunting',10*c.tier+fieldTrainingXP(this.prog,'Hunting','wilderness',c.tier));this.skillDiscovery({skill:'Hunting',activity:'hunt',region:this.wild.region,source:c.id});if(isFrontierCreature(c)){if(c.boss){this.discover(c.name+' defeated');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'frontier.defeat.'+c.id.split('.').pop());}if(c.behavior==='flee'||c.id.endsWith('wild-boar'))this.player.inventory.food+=1+skillBonusUnit(this.prog,'Hunting','yield');if(Math.random()<frontierPerk(this.prog.equipped,'Hunting'))this.gainFrontier(c.lootId.replace('wilds.item.',''),1);}const result=rollFrontierLoot(c);this.noteCombatKill(foe,c.id,c.tier,!!(isFrontierCreature(c)&&c.boss),result.drops.map(drop=>drop.id));const bag=this.wild.wildsLoot??={};for(const drop of result.drops){if(drop.equipment){if(!this.prog.owned.includes(drop.id))this.prog.owned.push(drop.id);else{this.wild.gold=(this.wild.gold??0)+5;combatProgress(this.prog).scrap+=duplicateScrap(drop.id);}}else bag[drop.id]=(bag[drop.id]??0)+drop.quantity;}this.wild.gold=(this.wild.gold??0)+result.gold;const kills=this.wild.wildsKills??={};kills[c.id]=(kills[c.id]??0)+1;this.recordGoblinDefeat(c.id);if(foe.group&&this.wild.region===2&&c.id.includes('.goblin-'))this.countClearingGoblin();const boss=isFrontierCreature(c)&&c.boss;if(!foe.group){this.wild.respawns[boss?c.id:c.id==='wilds.creature.fenrir-the-white-fang'?'wilds:fenrir':'wilds:'+c.region]=Date.now()+c.respawnMs;if(!boss)delete this.wild.wildsActive?.[c.region];}const rarities=['Common','Uncommon','Rare','Epic','Legendary','Mythical'];const prized=result.drops.reduce((best,drop)=>rarities.indexOf(drop.rarity)>rarities.indexOf(best.rarity)?drop:best);this.say(c.name+' defeated: '+result.drops.map(d=>d.name+' ['+d.rarity+']').join(', '),{title:'Loot acquired',detail:result.drops.map(d=>`${d.quantity} × ${d.name} · ${d.rarity}`).join('\n'),rarity:prized.rarity,icon:'icon-bag.png',itemArt:equipmentArt(prized.id)});}
+ private rewardCreature(foe:SceneFoe){const c=foe.creature;this.xp('Combat',20*c.tier+fieldTrainingXP(this.prog,'Combat','wilderness',c.tier));this.xp('Hunting',10*c.tier+fieldTrainingXP(this.prog,'Hunting','wilderness',c.tier));this.skillDiscovery({skill:'Hunting',activity:'hunt',region:this.wild.region,source:c.id});if(isFrontierCreature(c)){if(c.boss){this.discover(c.name+' defeated');recordSideQuestEvent(this.wild.sideQuests!,sideQuestRegistry,'frontier.defeat.'+c.id.split('.').pop());}if(c.behavior==='flee'||c.id.endsWith('wild-boar'))this.player.inventory.food+=1+skillBonusUnit(this.prog,'Hunting','yield');if(Math.random()<frontierPerk(this.prog.equipped,'Hunting'))this.gainFrontier(c.lootId.replace('wilds.item.',''),1);}const result=rollFrontierLoot(c);this.noteCombatKill(foe,c.id,c.tier,!!(isFrontierCreature(c)&&c.boss),result.drops.map(drop=>drop.id));const bag=this.wild.wildsLoot??={};for(const drop of result.drops){if(drop.equipment){if(!this.prog.owned.includes(drop.id))this.prog.owned.push(drop.id);else{this.wild.gold=(this.wild.gold??0)+5;combatProgress(this.prog).scrap+=duplicateScrap(drop.id);}}else bag[drop.id]=(bag[drop.id]??0)+drop.quantity;}this.wild.gold=(this.wild.gold??0)+result.gold;const kills=this.wild.wildsKills??={};kills[c.id]=(kills[c.id]??0)+1;this.recordGoblinDefeat(c.id);if(foe.group&&this.wild.region===2&&c.id.includes('.goblin-'))this.countClearingGoblin();const boss=isFrontierCreature(c)&&c.boss;if(!foe.group){this.wild.respawns[boss?c.id:c.id==='wilds.creature.fenrir-the-white-fang'?'wilds:fenrir':'wilds:'+c.region]=Date.now()+c.respawnMs;if(!boss)delete this.wild.wildsActive?.[c.region];}const rarities=['Common','Uncommon','Rare','Epic','Legendary','Mythical'];const prized=result.drops.reduce((best,drop)=>rarities.indexOf(drop.rarity)>rarities.indexOf(best.rarity)?drop:best);this.combatEffects.reward(foe,prized.rarity);playBeyondEffect(this,'coin');this.say(c.name+' defeated: '+result.drops.map(d=>d.name+' ['+d.rarity+']').join(', '),{title:'Loot acquired',detail:result.drops.map(d=>`${d.quantity} × ${d.name} · ${d.rarity}`).join('\n'),rarity:prized.rarity,icon:'icon-bag.png',itemArt:equipmentArt(prized.id)});}
  private enemyInRange(ignoreClear=false){
   const target=this.selectedCombatTarget(),kit=this.combatSheet();
   return (ignoreClear||!this.targetCleared)&&!!target?.active&&

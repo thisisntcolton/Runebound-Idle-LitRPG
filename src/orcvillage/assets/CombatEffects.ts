@@ -17,7 +17,8 @@ export class CombatEffects {
  private readonly guards=new Map<Phaser.GameObjects.Sprite,Phaser.GameObjects.Graphics>();
  private light?:Phaser.GameObjects.Ellipse;
  private aimed?:Phaser.GameObjects.Ellipse;
- private readonly missiles=new Map<Projectile<unknown>,Phaser.GameObjects.Shape>();
+ private readonly missiles=new Map<Projectile<unknown>,{head:Phaser.GameObjects.Shape; trail?:Phaser.GameObjects.Rectangle}>();
+ private readonly bursts=new Map<Phaser.GameObjects.Graphics,Phaser.Time.TimerEvent>();
  constructor(private readonly scene:Phaser.Scene){}
 
  text(x:number,y:number,text:string,tone:keyof typeof tones='plain',large=false){
@@ -35,6 +36,66 @@ export class CombatEffects {
   const ring=this.scene.add.circle(x,y-14,radius).setStrokeStyle(3,color,.95).setDepth(849);
   if(reducedMotion())this.scene.time.delayedCall(180,()=>ring.destroy());
   else this.scene.tweens.add({targets:ring,scale:1.7,alpha:0,duration:260,onComplete:()=>ring.destroy()});
+ }
+
+ /** Short-lived release and contact marks, bounded even in crowded fights. */
+ private burst(depth:number,ms:number){
+  if(this.bursts.size>=24){
+   const oldest=this.bursts.keys().next().value;
+   if(oldest)this.removeBurst(oldest);
+  }
+  const mark=this.scene.add.graphics().setDepth(depth);
+  this.bursts.set(mark,this.scene.time.delayedCall(ms,()=>this.removeBurst(mark)));
+  if(!reducedMotion())this.scene.tweens.add({targets:mark,alpha:0,duration:ms});
+  return mark;
+ }
+ private removeBurst(mark:Phaser.GameObjects.Graphics){
+  this.bursts.get(mark)?.remove();
+  this.bursts.delete(mark);
+  this.scene.tweens.killTweensOf(mark);
+  mark.destroy();
+ }
+
+ swing(at:Point,facing:Point,style:'arc'|'thrust'|'blunt',reach:number){
+  if(reducedMotion())return;
+  const angle=Math.atan2(facing.y,facing.x),y=at.y-14,radius=Math.min(36,reach);
+  const mark=this.burst(at.y+(facing.y<-.2?-1:1),150);
+  if(style==='thrust'){
+   mark.lineStyle(2,0xffecc5,.9).lineBetween(at.x+facing.x*12,y+facing.y*12,at.x+facing.x*radius,y+facing.y*radius);
+   return;
+  }
+  const half=style==='blunt'?.64:1.03,color=style==='blunt'?0xffbe82:0xffeed6;
+  mark.lineStyle(style==='blunt'?4:2,color,.85).beginPath().arc(at.x,y,radius,angle-half,angle+half).strokePath();
+  mark.lineStyle(1,color,.4).beginPath().arc(at.x,y,radius-4,angle-half*.8,angle+half*.8).strokePath();
+ }
+
+ contact(at:Point,kind:'hit'|'heavy'|'critical'|'block'|'perfect'|'broken'){
+  const guarded=kind==='block'||kind==='perfect',critical=kind==='critical';
+  const color=guarded?0xaedfef:critical?0xffe07b:kind==='broken'?0xff7854:0xffbb87;
+  const y=at.y-18,radius=kind==='hit'?8:kind==='block'?10:15;
+  const mark=this.burst(at.y+2,reducedMotion()?130:210).lineStyle(kind==='hit'?1:2,color,.9);
+  if(guarded){
+   mark.strokeCircle(at.x,y,radius);
+   if(kind==='perfect')mark.strokeCircle(at.x,y,radius-5);
+   return;
+  }
+  if(kind==='heavy'&&!reducedMotion()){
+   mark.lineStyle(1,0xd5a47d,.65).strokeEllipse(at.x,at.y,24,9);
+   for(let i=-2;i<=2;i++)mark.fillStyle(0xe8bb8f,.8).fillRect(at.x+i*5,at.y-3-Math.abs(i)*2,2,2);
+   mark.lineStyle(2,color,.9);
+  }
+  const count=critical?8:4;
+  for(let i=0;i<count;i++){
+   const angle=i*Math.PI*2/count+Math.PI/4,x=Math.cos(angle),dy=Math.sin(angle);
+   mark.lineBetween(at.x+x*4,y+dy*4,at.x+x*radius,y+dy*radius);
+  }
+ }
+ /** A visual receipt only: the rewards were already deposited in the save. */
+ reward(at:Point,rarity:string){
+  const color=rarity==='Mythical'?0xff9ecd:rarity==='Legendary'?0xffc763:rarity==='Epic'?0xd6a1ff:rarity==='Rare'?0x91caff:0xe6d3a0;
+  const mark=this.burst(at.y+.2,440).lineStyle(1.5,color,.9);
+  mark.strokeEllipse(at.x,at.y,22,9);
+  mark.strokePoints([{x:at.x-4,y:at.y-14},{x:at.x,y:at.y-20},{x:at.x+4,y:at.y-14},{x:at.x,y:at.y-8}],true);
  }
 
  /** The ground a wide technique covers, for a moment. */
@@ -63,17 +124,20 @@ export class CombatEffects {
  /** Keeps one shape for each missile in the air and removes those that landed. */
  sync(shots:readonly Projectile<unknown>[],kind:(shot:Projectile<unknown>)=>Missile){
   const {missiles,scene}=this;
-  for(const [shot,shape] of missiles)if(!shots.includes(shot)){shape.destroy();missiles.delete(shot);}
+  for(const [shot,visual] of missiles)if(!shots.includes(shot)){visual.head.destroy();visual.trail?.destroy();missiles.delete(shot);}
   for(const shot of shots){
-   let shape=missiles.get(shot);
-   if(!shape){
+   let visual=missiles.get(shot);
+   if(!visual){
     const art=kind(shot);
-    shape=art==='rock'?scene.add.ellipse(0,0,8,7,0x9a9a8e).setStrokeStyle(1.5,0x4c4a42):
+    const head=art==='rock'?scene.add.ellipse(0,0,8,7,0x9a9a8e).setStrokeStyle(1.5,0x4c4a42):
      art==='axe'?scene.add.star(0,0,2,2.5,8,0xb9b4a4).setStrokeStyle(1.5,0x5b3a1e):
      scene.add.rectangle(0,0,13,2.5,art==='arrow'?0xf4d598:0xf0a36c).setStrokeStyle(.5,0x43301d);
-    missiles.set(shot,shape);
+    const trail=reducedMotion()?undefined:scene.add.rectangle(0,0,14,1.5,art==='enemy-arrow'?0xf0a36c:0xffe7b3,.52).setDepth(853);
+    visual={head,trail};missiles.set(shot,visual);
    }
-   shape.setPosition(shot.x,shot.y-15).setDepth(854).setRotation(shape.type!=='Rectangle'?shot.travelled/12:Math.atan2(shot.dy,shot.dx));
+   const {head,trail}=visual,angle=Math.atan2(shot.dy,shot.dx),length=Math.max(.1,Math.min(shot.travelled,14));
+   head.setPosition(shot.x,shot.y-15).setDepth(854).setRotation(head.type!=='Rectangle'?shot.travelled/12:angle);
+   trail?.setVisible(length>2&&!reducedMotion()).setDisplaySize(length,1.5).setPosition(shot.x-Math.cos(angle)*(length/2+4),shot.y-15-Math.sin(angle)*(length/2+4)).setRotation(angle);
   }
  }
 
@@ -121,7 +185,8 @@ export class CombatEffects {
  clear(){
   this.light?.destroy();this.aimed?.destroy();this.light=this.aimed=undefined;
   for(const mark of this.guards.values())mark.destroy();
-  for(const shape of this.missiles.values())shape.destroy();
+  for(const {head,trail} of this.missiles.values()){head.destroy();trail?.destroy();}
+  for(const mark of this.bursts.keys())this.removeBurst(mark);
   this.guards.clear();this.missiles.clear();
  }
 }

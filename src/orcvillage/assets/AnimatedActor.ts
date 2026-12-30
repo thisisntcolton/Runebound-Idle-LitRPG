@@ -23,6 +23,12 @@ const leanLimit=8;
 const live=new Set<AnimatedActor>();
 
 /** Draws a MotionState on a sprite: texture, frame, pivot, scale and body pose, once per frame. */
+export type EquipmentLayer='weapon'|'shield'|'helmet';
+export interface EquipmentOverlay {
+ /** Only explicitly matched, body-only sheets can receive equipment. */
+ clips:Readonly<Record<string,{texture:string; side:'behind'|'front'}>>;
+}
+
 export class AnimatedActor {
  readonly motion:MotionState;
  /** Multiplier over the clip scale, such as a variant's size. */
@@ -38,6 +44,7 @@ export class AnimatedActor {
  private lean={x:0,y:0,towardsX:0,towardsY:0};
  private copy?:{canvas:HTMLCanvasElement;shown:string};
  private age:number;
+ private readonly equipment=new Map<EquipmentLayer,{art:EquipmentOverlay; sprite?:Phaser.GameObjects.Image}>();
  private readonly shadow:Phaser.GameObjects.Ellipse;
 
  constructor(readonly sprite:Phaser.GameObjects.Sprite,readonly definition:ActorMotion){
@@ -50,8 +57,35 @@ export class AnimatedActor {
   const events=sprite.scene.events,tick=(_time:number,delta:number)=>this.tick(delta);
   events.on(Phaser.Scenes.Events.POST_UPDATE,tick);
   live.add(this);
-  sprite.once(Phaser.GameObjects.Events.DESTROY,()=>{events.off(Phaser.Scenes.Events.POST_UPDATE,tick);live.delete(this);this.shadow.destroy();});
+  sprite.once(Phaser.GameObjects.Events.DESTROY,()=>{events.off(Phaser.Scenes.Events.POST_UPDATE,tick);live.delete(this);this.shadow.destroy();for(const layer of this.equipment.values())layer.sprite?.destroy();});
   this.draw();
+ }
+
+ /** Equip an approved frame-for-frame layer; missing assets leave the original body unchanged. */
+ setEquipmentLayer(slot:EquipmentLayer,art?:EquipmentOverlay){
+  const old=this.equipment.get(slot);
+  if(old?.art===art)return;
+  old?.sprite?.destroy();
+  if(art)this.equipment.set(slot,{art});else this.equipment.delete(slot);
+  this.draw();
+ }
+
+ private drawEquipment(visible:boolean){
+  const body=this.sprite;
+  for(const [slot,layer] of this.equipment){
+   const clip=layer.art.clips[body.texture.key],frame=body.frame;
+   const texture=clip&&body.scene.textures.exists(clip.texture)?body.scene.textures.get(clip.texture):undefined;
+   const overlay=texture?.has(frame.name)?texture.get(frame.name):undefined;
+   if(!visible||!clip||!overlay||overlay.realWidth!==frame.realWidth||overlay.realHeight!==frame.realHeight){
+    layer.sprite?.setVisible(false);continue;
+   }
+   const image=layer.sprite??=body.scene.add.image(body.x,body.y,clip.texture,frame.name);
+   if(image.texture.key!==clip.texture||image.frame.name!==frame.name)image.setTexture(clip.texture,frame.name);
+   const order=slot==='helmet'?.09:slot==='shield'?.07:.05;
+   image.setVisible(true).setPosition(body.x,body.y).setDepth(body.depth+(clip.side==='behind'?-order:order))
+    .setOrigin(body.originX,body.originY).setScale(body.scaleX,body.scaleY).setFlipX(body.flipX)
+    .setAlpha(body.alpha);
+  }
  }
 
  /** Reports ground speed in world pixels per second; zero or less stands still. */
@@ -97,7 +131,7 @@ export class AnimatedActor {
 
  private tick(delta:number){
   if(this.shadow.visible!==this.sprite.visible)this.shadow.setVisible(this.sprite.visible);
-  if(!this.sprite.visible)return;
+  if(!this.sprite.visible){this.drawEquipment(false);return;}
   if(this.frozen>0){this.frozen-=delta;this.draw();return;}
   const step=Math.min(delta,100);
   this.age+=step;
@@ -134,6 +168,7 @@ export class AnimatedActor {
    (clip.pivot[0]-shiftX/scaleX)/clip.frameWidth,(clip.pivot[1]-shiftY/scaleY)/clip.frameHeight);
   if(reaction?.kind==='collapse')sprite.setAlpha(pose.alpha);
   this.drawCopy();
+  this.drawEquipment(sprite.visible);
   this.shadow.setPosition(sprite.x+this.lean.x,sprite.y+this.lean.y).setDepth(sprite.depth-.25).setAlpha(sprite.alpha);
  }
  private get primary(){return this.definition.clips.walk?.[0]??this.definition.clips.idle[0];}
