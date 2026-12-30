@@ -56,7 +56,7 @@ Ship each named cue as `.ogg` **and** `.m4a` (AAC-LC for Safari), at `public/ass
 | BR004-S11 / P2 | `bolt-explosion` | 180–350 ms | Resolved explosive bolt / forge strike |
 | BR004-S12 / P2 | `ground-slam` | 200–380 ms | Confirmed heavy contact / guardian slam |
 | BR004-S13 / P2 | `creature-defeat` | 160–300 ms | Confirmed defeat / generic creature hurt |
-| BR004-S14 / P2 | `rare-loot` | 300–600 ms | Confirmed rare-or-better reward / coin |
+| BR004-S14 / P2 | `rare-loot` | 300–600 ms | Confirmed rare-or-better reward / discovery (coin when gold is awarded) |
 
 Existing reusable cues include sword swing, sword hit, creature hurt, guardian slam and coin. Use a short muted block compared to the bright perfect cue; the latter should not be louder than a boss hit. Rare rewards should be recognizable at low volume without a sustained melody.
 
