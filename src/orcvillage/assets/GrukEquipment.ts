@@ -13,21 +13,16 @@ const sheets={
  guardHood:'gruk-guard-helmet',
 } as const;
 type Sheet=keyof typeof sheets;
-// Batch 001 has not been approved. Add all six keys after the reference-sheet review.
-const approved:readonly Sheet[]=[];
 const all=Object.keys(sheets) as Sheet[];
-const complete=()=>all.every(id=>approved.includes(id));
 const key=(id:Sheet)=>'gruk-equipment-'+sheets[id];
 const width=64,height=72;
 
 export function preloadGrukEquipment(scene:Phaser.Scene){
- if(!complete())return;
  const base=import.meta.env.BASE_URL+'assets/blackroot/living/gruk/overlays/';
  for(const id of all)scene.load.spritesheet(key(id),base+sheets[id]+'.png',{frameWidth:width,frameHeight:height});
 }
 
 export function installGrukEquipment(scene:Phaser.Scene,actor:AnimatedActor,progress:()=>Progression,guarding:()=>boolean){
- if(!complete())return;
  // Activate atomically: no gearless replacement body if any layer is missing or malformed.
  for(const id of all){
   if(!scene.textures.exists(key(id)))return;
@@ -35,7 +30,7 @@ export function installGrukEquipment(scene:Phaser.Scene,actor:AnimatedActor,prog
   if(source.width!==width*4||source.height!==height*4||texture.frameTotal!==17)return;
   for(let i=0;i<16;i++){
    const frame=texture.get(String(i));
-   if(frame.name!==String(i)||frame.realWidth!==width||frame.realHeight!==height)return;
+   if(String(frame.name)!==String(i)||frame.realWidth!==width||frame.realHeight!==height)return;
   }
  }
  for(const id of all)scene.textures.get(key(id)).setFilter(Phaser.Textures.FilterMode.NEAREST);

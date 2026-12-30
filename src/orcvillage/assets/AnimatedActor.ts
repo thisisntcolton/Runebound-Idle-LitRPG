@@ -83,6 +83,13 @@ export class AnimatedActor {
   this.draw();
  }
 
+ /** Read-only presentation diagnostics for the rendered-motion test inspector. */
+ equipmentFrames(){
+  return [...this.equipment].flatMap(([slot,{sprite}])=>sprite?.visible
+   ?[{slot,frame:sprite.frame.name,texture:sprite.texture.key,depth:sprite.depth,x:sprite.x,y:sprite.y}]
+   :[]);
+ }
+
  private drawEquipment(visible:boolean){
   const body=this.sprite;
   for(const [slot,layer] of this.equipment){
@@ -211,7 +218,7 @@ export function installMotionInspector(scene:Phaser.Scene){
  Object.defineProperty(window,'orcMotion',{configurable:true,value:()=>{const {worldView,zoom}=scene.cameras.main;return {now:scene.time.now,fps:scene.game.loop.actualFps,view:{x:worldView.x,y:worldView.y,zoom},actors:[...live].filter(actor=>actor.sprite.active).map(actor=>{
   const {sprite,motion}=actor,view=motion.view();
   return {id:actor.definition.id,x:sprite.x,y:sprite.y,depth:sprite.depth,visible:sprite.visible,state:view?.state,pose:actor.pose,holding:motion.holding,
-   texture:sprite.texture.key,frame:sprite.frame.name,facing:motion.facing,side:motion.side,flip:sprite.flipX,
+   texture:sprite.texture.key,frame:sprite.frame.name,equipment:actor.equipmentFrames(),facing:motion.facing,side:motion.side,flip:sprite.flipX,
    scaleX:sprite.scaleX,scaleY:sprite.scaleY,feet:sprite.y+(1-sprite.originY)*sprite.displayHeight,cell:[sprite.frame.realWidth,sprite.frame.realHeight]};
  })};}});
 }

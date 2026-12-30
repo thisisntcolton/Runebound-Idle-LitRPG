@@ -71,6 +71,29 @@ function fight({region=5,x=99,y=347,creature='forest-slime',equipped={weapon:'sw
 const slot=(n,extra='')=>`.orc-combat:not([hidden]) [data-combat-slot="${n}"]${extra}`,shown="document.querySelector('.orc-combat:not([hidden])')";
 const names=`[...document.querySelectorAll('.orc-combat [data-combat-slot] strong')].map(e=>e.textContent)`;
 const scenes={
+ async 'equipment: sword, shield and hood follow live frames and saved loadout'(page){
+  const gruk="orcMotion().actors.find(a=>a.id==='gruk')";
+  const save=fight({equipped:{weapon:'sword',offhand:'shield',head:'hood'}});
+  save.wild.progression.owned.push('hood');
+  await page.load(save);await page.until(shown);
+  assert.equal((await page.evaluate(gruk)).equipment.length,0,'idle keeps the canonical body');
+  const check=(body,slot,hood)=>`${gruk}.texture.endsWith('${body}-body-only')&&${gruk}.equipment.some(l=>l.slot==='${slot}')&&${gruk}.equipment.some(l=>l.slot==='helmet')===${hood}`;
+  const aligned=async(slot)=>{
+   const actor=await page.evaluate(gruk),layer=actor.equipment.find(l=>l.slot===slot);
+   for(const item of actor.equipment)assert.deepEqual([item.frame,item.x,item.y],[actor.frame,actor.x,actor.y]);
+   assert.equal(layer.depth<actor.depth,actor.facing==='north');
+  };
+  await page.down('4');await page.until(check('guard','shield',true));await aligned('shield');await page.picture('equipment-guard-after');await page.up('4');
+  await page.until("orcCombat().phase==='idle'");await page.tap('2');await page.until(check('sword','weapon',true));await aligned('weapon');await page.picture('equipment-sword-after');
+  const reloaded=await page.saved();
+  assert.equal(reloaded.wild.progression.equipped.head,'hood');
+  await page.load(reloaded);await page.down('4');await page.until(check('guard','shield',true));await page.up('4');
+  delete reloaded.wild.progression.equipped.head;
+  await page.load(reloaded);await page.down('4');await page.until(check('guard','shield',false));await page.up('4');
+  reloaded.wild.progression.equipped.weapon='club';
+  await page.load(reloaded);await page.tap('2');await page.until("orcCombat().action==='heavy'");
+  assert.equal((await page.evaluate(gruk)).equipment.length,0,'unsupported club retains original art');
+ },
  async 'keyboard: 1 to 4 drive the four slots'(page){
   await page.load(fight());await page.until(shown);
   assert.deepEqual(await page.evaluate(names),['Light Attack','Heavy Attack','Throw Rock','Block']);

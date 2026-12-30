@@ -18,6 +18,12 @@ await run("[...document.querySelectorAll('button')].find(b=>b.textContent.trim()
 const save=await run("JSON.parse(localStorage.getItem('orc-village-v1'))");Object.assign(save,{x:180,y:290});const quiet=Date.now()+3600e3;
 Object.assign(save.wild,{region:8,quest:10,tipsOff:true,discovered:[0,1,2,3,4,5,6,7,8,9,10],respawns:{'enemy:8':quiet,'wilds:8':quiet},campaignDone:[0,1,2,3,4,5,6,7,8,9,10]});save.wild.narrativeEvents.pending=[];
 await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.setItem('orc-village-v1',${JSON.stringify(JSON.stringify(save))})`});
+const visibleGear=process.env.BLACKROOT_BENCH_EQUIPMENT==='1';
+if(visibleGear){
+ const p=save.wild.progression;
+ p.owned.push('sword','shield','hood');p.equipped={weapon:'sword',offhand:'shield',head:'hood'};
+ await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`localStorage.setItem('orc-village-v1',${JSON.stringify(JSON.stringify(save))})`});
+}
 const rows=[];
 for(const [label,mobile,throttle] of [['desktop 1366x768',false,1],['phone 390x844, CPU 4x slower',true,4]]){
  await cdp('Emulation.setDeviceMetricsOverride',{width:mobile?390:1366,height:mobile?844:768,deviceScaleFactor:mobile?2:1,mobile});await cdp('Emulation.setTouchEmulationEnabled',{enabled:mobile});
@@ -25,11 +31,16 @@ for(const [label,mobile,throttle] of [['desktop 1366x768',false,1],['phone 390x8
   await cdp('Emulation.setCPUThrottlingRate',{rate:1});await cdp('Page.navigate',{url:origin+'/orcvillage.html?orc-motion'});await until('window.orcBench&&window.orcCombat&&orcCombat().encounters.length');
   await cdp('Emulation.setCPUThrottlingRate',{rate:throttle});
   await run(`orcBench.start('${scenario}',{immortal:true})`);await delay(1500);
-  const row=await run(`(async()=>{const a=orcCombat(),frames=[];let peak=0,last=performance.now();const end=last+${seconds*1000};
-   await new Promise(done=>{const step=now=>{frames.push(now-last);last=now;const s=orcBench.shots();peak=Math.max(peak,s);if(now<end)requestAnimationFrame(step);else done();};requestAnimationFrame(step);});
+  if(visibleGear){
+   await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'4',code:'Digit4',windowsVirtualKeyCode:52});
+   await until("orcMotion().actors.find(a=>a.id==='gruk')?.equipment.some(l=>l.slot==='shield')",5000);
+  }
+  const row=await run(`(async()=>{const a=orcCombat(),frames=[];let peak=0,gearFrames=0,last=performance.now();const end=last+${seconds*1000};
+   await new Promise(done=>{const step=now=>{frames.push(now-last);last=now;if(${visibleGear}&&orcMotion().actors.find(a=>a.id==='gruk')?.equipment.length)gearFrames++;const s=orcBench.shots();peak=Math.max(peak,s);if(now<end)requestAnimationFrame(step);else done();};requestAnimationFrame(step);});
    const b=orcCombat();frames.shift();frames.sort((x,y)=>x-y);const at=p=>frames[Math.min(frames.length-1,Math.floor(frames.length*p))],total=frames.reduce((x,y)=>x+y,0);
    const cost=orcBench.cost();
-   return {fps:+(frames.length*1000/total).toFixed(1),median:+at(.5).toFixed(1),p95:+at(.95).toFixed(1),p99:+at(.99).toFixed(1),longest:+frames.at(-1).toFixed(0),aiPerFrame:cost.mean,aiWorst:cost.worst,thoughtsPerS:Math.round((b.work.thoughts-a.work.thoughts)*1000/total),searchesPerS:+((b.work.searches-a.work.searches)*1000/total).toFixed(1),pairsPerS:Math.round((b.work.pairs-a.work.pairs)*1000/total),peakShots:peak,objects:b.objects,heapMB:performance.memory&&Math.round(performance.memory.usedJSHeapSize/1048576)};})()`);
+   return {gearFrames,fps:+(frames.length*1000/total).toFixed(1),median:+at(.5).toFixed(1),p95:+at(.95).toFixed(1),p99:+at(.99).toFixed(1),longest:+frames.at(-1).toFixed(0),aiPerFrame:cost.mean,aiWorst:cost.worst,thoughtsPerS:Math.round((b.work.thoughts-a.work.thoughts)*1000/total),searchesPerS:+((b.work.searches-a.work.searches)*1000/total).toFixed(1),pairsPerS:Math.round((b.work.pairs-a.work.pairs)*1000/total),peakShots:peak,objects:b.objects,heapMB:performance.memory&&Math.round(performance.memory.usedJSHeapSize/1048576)};})()`);
+  if(visibleGear)await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'4',code:'Digit4',windowsVirtualKeyCode:52});
   rows.push({view:label,scenario,...row});
  }
 }
