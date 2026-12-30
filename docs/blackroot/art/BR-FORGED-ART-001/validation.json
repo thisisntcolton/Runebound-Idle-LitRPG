@@ -1,0 +1,1165 @@
+{
+  "format": {
+    "width": 256,
+    "height": 288,
+    "columns": 4,
+    "rows": 4,
+    "frameWidth": 64,
+    "frameHeight": 72,
+    "pivot": [
+      32,
+      64
+    ],
+    "directions": [
+      "south",
+      "west",
+      "east",
+      "north"
+    ],
+    "pngColorType": 6
+  },
+  "status": "candidate; runtime alignment and creative acceptance pending",
+  "sheets": [
+    {
+      "file": "gruk-guard-body-only.png",
+      "sha256": "48e766941f5dd978cd0fd4e4fa9a9ba8dabecd862cb37f78bb04a5f4c1b3a873",
+      "width": 256,
+      "height": 288,
+      "bitDepth": 8,
+      "colorType": 6,
+      "transparentPixels": 59478,
+      "partialAlphaPixels": 0,
+      "frameEdgePixels": 0,
+      "cells": [
+        {
+          "row": 1,
+          "column": 1,
+          "opaqueOrPartialPixels": 991,
+          "bounds": [
+            16,
+            18,
+            47,
+            64
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "opaqueOrPartialPixels": 995,
+          "bounds": [
+            16,
+            18,
+            47,
+            64
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "opaqueOrPartialPixels": 997,
+          "bounds": [
+            15,
+            18,
+            47,
+            64
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "opaqueOrPartialPixels": 1001,
+          "bounds": [
+            15,
+            19,
+            47,
+            64
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "opaqueOrPartialPixels": 766,
+          "bounds": [
+            21,
+            18,
+            42,
+            64
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "opaqueOrPartialPixels": 805,
+          "bounds": [
+            21,
+            17,
+            42,
+            64
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "opaqueOrPartialPixels": 812,
+          "bounds": [
+            20,
+            18,
+            42,
+            64
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "opaqueOrPartialPixels": 786,
+          "bounds": [
+            20,
+            19,
+            42,
+            64
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "opaqueOrPartialPixels": 750,
+          "bounds": [
+            21,
+            17,
+            41,
+            64
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "opaqueOrPartialPixels": 745,
+          "bounds": [
+            21,
+            17,
+            41,
+            64
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "opaqueOrPartialPixels": 771,
+          "bounds": [
+            21,
+            18,
+            42,
+            64
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "opaqueOrPartialPixels": 719,
+          "bounds": [
+            21,
+            19,
+            41,
+            64
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "opaqueOrPartialPixels": 1012,
+          "bounds": [
+            16,
+            16,
+            47,
+            64
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "opaqueOrPartialPixels": 1056,
+          "bounds": [
+            15,
+            16,
+            47,
+            64
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "opaqueOrPartialPixels": 1016,
+          "bounds": [
+            15,
+            17,
+            47,
+            64
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "opaqueOrPartialPixels": 1028,
+          "bounds": [
+            15,
+            18,
+            47,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gruk-guard-helmet.png",
+      "sha256": "6434e28b9c26942ce91283aaa64140b8ee492f22db55898babe6242a1b418c22",
+      "width": 256,
+      "height": 288,
+      "bitDepth": 8,
+      "colorType": 6,
+      "transparentPixels": 70508,
+      "partialAlphaPixels": 0,
+      "frameEdgePixels": 0,
+      "cells": [
+        {
+          "row": 1,
+          "column": 1,
+          "opaqueOrPartialPixels": 182,
+          "bounds": [
+            24,
+            17,
+            40,
+            33
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "opaqueOrPartialPixels": 182,
+          "bounds": [
+            24,
+            17,
+            40,
+            33
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "opaqueOrPartialPixels": 182,
+          "bounds": [
+            24,
+            17,
+            40,
+            33
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "opaqueOrPartialPixels": 182,
+          "bounds": [
+            24,
+            18,
+            40,
+            34
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "opaqueOrPartialPixels": 208,
+          "bounds": [
+            22,
+            18,
+            39,
+            33
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "opaqueOrPartialPixels": 208,
+          "bounds": [
+            22,
+            17,
+            39,
+            32
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "opaqueOrPartialPixels": 208,
+          "bounds": [
+            22,
+            18,
+            39,
+            33
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "opaqueOrPartialPixels": 208,
+          "bounds": [
+            22,
+            19,
+            39,
+            34
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "opaqueOrPartialPixels": 209,
+          "bounds": [
+            23,
+            18,
+            40,
+            33
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "opaqueOrPartialPixels": 209,
+          "bounds": [
+            23,
+            18,
+            40,
+            33
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "opaqueOrPartialPixels": 209,
+          "bounds": [
+            23,
+            19,
+            40,
+            34
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "opaqueOrPartialPixels": 209,
+          "bounds": [
+            23,
+            19,
+            40,
+            34
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "opaqueOrPartialPixels": 206,
+          "bounds": [
+            24,
+            17,
+            40,
+            32
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "opaqueOrPartialPixels": 206,
+          "bounds": [
+            24,
+            17,
+            40,
+            32
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "opaqueOrPartialPixels": 206,
+          "bounds": [
+            24,
+            18,
+            40,
+            33
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "opaqueOrPartialPixels": 206,
+          "bounds": [
+            24,
+            19,
+            40,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gruk-guard-shield.png",
+      "sha256": "7c83bd372c2af421ea3ee1c3e7bf9af6d4b9b32d7bc40eef4f3d0c34b8f164a8",
+      "width": 256,
+      "height": 288,
+      "bitDepth": 8,
+      "colorType": 6,
+      "transparentPixels": 69012,
+      "partialAlphaPixels": 0,
+      "frameEdgePixels": 0,
+      "cells": [
+        {
+          "row": 1,
+          "column": 1,
+          "opaqueOrPartialPixels": 362,
+          "bounds": [
+            35,
+            33,
+            55,
+            54
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "opaqueOrPartialPixels": 362,
+          "bounds": [
+            34,
+            32,
+            54,
+            53
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "opaqueOrPartialPixels": 362,
+          "bounds": [
+            34,
+            32,
+            54,
+            53
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "opaqueOrPartialPixels": 362,
+          "bounds": [
+            35,
+            34,
+            55,
+            55
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "opaqueOrPartialPixels": 228,
+          "bounds": [
+            25,
+            34,
+            37,
+            55
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "opaqueOrPartialPixels": 228,
+          "bounds": [
+            26,
+            33,
+            38,
+            54
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "opaqueOrPartialPixels": 228,
+          "bounds": [
+            25,
+            33,
+            37,
+            54
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "opaqueOrPartialPixels": 228,
+          "bounds": [
+            25,
+            35,
+            37,
+            56
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "opaqueOrPartialPixels": 225,
+          "bounds": [
+            29,
+            33,
+            41,
+            54
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "opaqueOrPartialPixels": 225,
+          "bounds": [
+            28,
+            33,
+            40,
+            54
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "opaqueOrPartialPixels": 225,
+          "bounds": [
+            29,
+            34,
+            41,
+            55
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "opaqueOrPartialPixels": 225,
+          "bounds": [
+            29,
+            35,
+            41,
+            56
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "opaqueOrPartialPixels": 364,
+          "bounds": [
+            8,
+            33,
+            28,
+            54
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "opaqueOrPartialPixels": 364,
+          "bounds": [
+            8,
+            32,
+            28,
+            53
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "opaqueOrPartialPixels": 364,
+          "bounds": [
+            7,
+            32,
+            27,
+            53
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "opaqueOrPartialPixels": 364,
+          "bounds": [
+            8,
+            34,
+            28,
+            55
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gruk-sword-body-only.png",
+      "sha256": "08279f923384c94b77a2c5ee649793956059fe338802c9b42361fbddf748ea91",
+      "width": 256,
+      "height": 288,
+      "bitDepth": 8,
+      "colorType": 6,
+      "transparentPixels": 58737,
+      "partialAlphaPixels": 0,
+      "frameEdgePixels": 0,
+      "cells": [
+        {
+          "row": 1,
+          "column": 1,
+          "opaqueOrPartialPixels": 1002,
+          "bounds": [
+            17,
+            22,
+            52,
+            64
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "opaqueOrPartialPixels": 1122,
+          "bounds": [
+            13,
+            17,
+            50,
+            64
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "opaqueOrPartialPixels": 979,
+          "bounds": [
+            14,
+            20,
+            53,
+            60
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "opaqueOrPartialPixels": 834,
+          "bounds": [
+            20,
+            20,
+            50,
+            63
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "opaqueOrPartialPixels": 746,
+          "bounds": [
+            22,
+            22,
+            50,
+            64
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "opaqueOrPartialPixels": 976,
+          "bounds": [
+            14,
+            16,
+            48,
+            64
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "opaqueOrPartialPixels": 937,
+          "bounds": [
+            13,
+            26,
+            59,
+            64
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "opaqueOrPartialPixels": 792,
+          "bounds": [
+            21,
+            24,
+            56,
+            64
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "opaqueOrPartialPixels": 754,
+          "bounds": [
+            13,
+            23,
+            42,
+            64
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "opaqueOrPartialPixels": 972,
+          "bounds": [
+            14,
+            16,
+            48,
+            64
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "opaqueOrPartialPixels": 899,
+          "bounds": [
+            3,
+            26,
+            45,
+            64
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "opaqueOrPartialPixels": 778,
+          "bounds": [
+            10,
+            24,
+            44,
+            64
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "opaqueOrPartialPixels": 1111,
+          "bounds": [
+            10,
+            20,
+            47,
+            64
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "opaqueOrPartialPixels": 1026,
+          "bounds": [
+            13,
+            15,
+            50,
+            64
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "opaqueOrPartialPixels": 1029,
+          "bounds": [
+            8,
+            21,
+            47,
+            63
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "opaqueOrPartialPixels": 1034,
+          "bounds": [
+            11,
+            22,
+            48,
+            64
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gruk-sword-helmet.png",
+      "sha256": "068da1bbf49155abc698855639b9f441a4338dc33b55e9f1a0de17b0c83393e4",
+      "width": 256,
+      "height": 288,
+      "bitDepth": 8,
+      "colorType": 6,
+      "transparentPixels": 70508,
+      "partialAlphaPixels": 0,
+      "frameEdgePixels": 0,
+      "cells": [
+        {
+          "row": 1,
+          "column": 1,
+          "opaqueOrPartialPixels": 182,
+          "bounds": [
+            28,
+            21,
+            44,
+            37
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "opaqueOrPartialPixels": 182,
+          "bounds": [
+            25,
+            21,
+            41,
+            37
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "opaqueOrPartialPixels": 182,
+          "bounds": [
+            26,
+            20,
+            42,
+            36
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "opaqueOrPartialPixels": 182,
+          "bounds": [
+            25,
+            20,
+            41,
+            36
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "opaqueOrPartialPixels": 208,
+          "bounds": [
+            30,
+            22,
+            47,
+            37
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "opaqueOrPartialPixels": 208,
+          "bounds": [
+            25,
+            24,
+            42,
+            39
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "opaqueOrPartialPixels": 208,
+          "bounds": [
+            29,
+            26,
+            46,
+            41
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "opaqueOrPartialPixels": 208,
+          "bounds": [
+            28,
+            24,
+            45,
+            39
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "opaqueOrPartialPixels": 209,
+          "bounds": [
+            17,
+            23,
+            34,
+            38
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "opaqueOrPartialPixels": 209,
+          "bounds": [
+            17,
+            25,
+            34,
+            40
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "opaqueOrPartialPixels": 209,
+          "bounds": [
+            17,
+            26,
+            34,
+            41
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "opaqueOrPartialPixels": 209,
+          "bounds": [
+            18,
+            24,
+            35,
+            39
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "opaqueOrPartialPixels": 206,
+          "bounds": [
+            21,
+            20,
+            37,
+            35
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "opaqueOrPartialPixels": 206,
+          "bounds": [
+            22,
+            25,
+            38,
+            40
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "opaqueOrPartialPixels": 206,
+          "bounds": [
+            22,
+            22,
+            38,
+            37
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "opaqueOrPartialPixels": 206,
+          "bounds": [
+            23,
+            22,
+            39,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gruk-sword-weapon.png",
+      "sha256": "2cccaec1ab63391c132f29362213825c4e58e24223c3df2914ec17b0ba3e6f0c",
+      "width": 256,
+      "height": 288,
+      "bitDepth": 8,
+      "colorType": 6,
+      "transparentPixels": 71939,
+      "partialAlphaPixels": 0,
+      "frameEdgePixels": 0,
+      "cells": [
+        {
+          "row": 1,
+          "column": 1,
+          "opaqueOrPartialPixels": 112,
+          "bounds": [
+            8,
+            50,
+            24,
+            66
+          ]
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "opaqueOrPartialPixels": 112,
+          "bounds": [
+            21,
+            7,
+            37,
+            24
+          ]
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "opaqueOrPartialPixels": 112,
+          "bounds": [
+            23,
+            45,
+            39,
+            61
+          ]
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "opaqueOrPartialPixels": 112,
+          "bounds": [
+            18,
+            50,
+            34,
+            66
+          ]
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "opaqueOrPartialPixels": 109,
+          "bounds": [
+            7,
+            43,
+            29,
+            51
+          ]
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "opaqueOrPartialPixels": 112,
+          "bounds": [
+            25,
+            8,
+            41,
+            24
+          ]
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "opaqueOrPartialPixels": 111,
+          "bounds": [
+            1,
+            53,
+            20,
+            66
+          ]
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "opaqueOrPartialPixels": 112,
+          "bounds": [
+            7,
+            48,
+            28,
+            57
+          ]
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "opaqueOrPartialPixels": 109,
+          "bounds": [
+            36,
+            44,
+            58,
+            52
+          ]
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "opaqueOrPartialPixels": 112,
+          "bounds": [
+            16,
+            8,
+            32,
+            24
+          ]
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "opaqueOrPartialPixels": 113,
+          "bounds": [
+            39,
+            51,
+            57,
+            66
+          ]
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "opaqueOrPartialPixels": 112,
+          "bounds": [
+            38,
+            49,
+            57,
+            62
+          ]
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "opaqueOrPartialPixels": 113,
+          "bounds": [
+            41,
+            46,
+            59,
+            61
+          ]
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "opaqueOrPartialPixels": 112,
+          "bounds": [
+            25,
+            6,
+            41,
+            22
+          ]
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "opaqueOrPartialPixels": 113,
+          "bounds": [
+            40,
+            47,
+            58,
+            62
+          ]
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "opaqueOrPartialPixels": 113,
+          "bounds": [
+            42,
+            48,
+            60,
+            63
+          ]
+        }
+      ]
+    }
+  ],
+  "guardIdleTranslation": {
+    "offset": [
+      8,
+      12
+    ],
+    "visiblePixelMismatches": 0
+  }
+}
