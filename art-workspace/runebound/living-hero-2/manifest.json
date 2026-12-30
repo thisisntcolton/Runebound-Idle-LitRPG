@@ -1,0 +1,120 @@
+{
+  "pack": "RB-ART-004R / RB-UI-002",
+  "version": 1,
+  "kind": "painted look-dev milestone",
+  "identity": "Colt (illustrated sample, not a player save)",
+  "canvas": {
+    "width": 1280,
+    "height": 960,
+    "pivot": [
+      610,
+      910
+    ]
+  },
+  "background": "runtime/armory.webp",
+  "faceStudies": "source/face-studies.webp",
+  "variants": [
+    {
+      "id": "colt-iron",
+      "file": "runtime/colt-idle.webp",
+      "hideHelmet": false,
+      "equipment": {
+        "helmet": "bronze_helmet",
+        "chest": "iron_chest",
+        "legs": null,
+        "boots": "steel_boots",
+        "weapon": "bronze_weapon",
+        "amulet": null,
+        "ring": null
+      },
+      "attack": {
+        "type": "painted-frame",
+        "frames": [
+          {
+            "file": "runtime/colt-attack-1.webp",
+            "ms": 180
+          },
+          {
+            "file": "runtime/colt-attack-2.webp",
+            "ms": 160
+          },
+          {
+            "file": "runtime/colt-attack-3.webp",
+            "ms": 130
+          },
+          {
+            "file": "runtime/colt-attack-4.webp",
+            "ms": 90
+          },
+          {
+            "file": "runtime/colt-attack-5.webp",
+            "ms": 150
+          },
+          {
+            "file": "runtime/colt-attack-6.webp",
+            "ms": 150
+          }
+        ]
+      }
+    },
+    {
+      "id": "colt-iron-bare",
+      "file": "runtime/colt-no-helmet.webp",
+      "hideHelmet": true,
+      "equipment": {
+        "helmet": "bronze_helmet",
+        "chest": "iron_chest",
+        "legs": null,
+        "boots": "steel_boots",
+        "weapon": "bronze_weapon",
+        "amulet": null,
+        "ring": null
+      }
+    },
+    {
+      "id": "colt-steel",
+      "file": "runtime/colt-steel-chest.webp",
+      "hideHelmet": false,
+      "equipment": {
+        "helmet": "bronze_helmet",
+        "chest": "steel_chest",
+        "legs": null,
+        "boots": "steel_boots",
+        "weapon": "bronze_weapon",
+        "amulet": null,
+        "ring": null
+      }
+    },
+    {
+      "id": "colt-steel-bare",
+      "file": "runtime/colt-steel-no-helmet.webp",
+      "hideHelmet": true,
+      "equipment": {
+        "helmet": "bronze_helmet",
+        "chest": "steel_chest",
+        "legs": null,
+        "boots": "steel_boots",
+        "weapon": "bronze_weapon",
+        "amulet": null,
+        "ring": null
+      }
+    },
+    {
+      "id": "colt-base",
+      "file": "runtime/colt-base-clothing.webp",
+      "hideHelmet": false,
+      "equipment": {
+        "helmet": null,
+        "chest": null,
+        "legs": null,
+        "boots": null,
+        "weapon": null,
+        "amulet": null,
+        "ring": null
+      }
+    }
+  ],
+  "unsupported": "Show the exact gear icons and a missing-art message; never substitute another kit.",
+  "animation": "Presentation only. The preview attack is a six-pose sequence, not combat.",
+  "note": "Variants are complete painted figures. No arbitrary equipment combinations, live appearance edit or universal animated rig yet."
+}

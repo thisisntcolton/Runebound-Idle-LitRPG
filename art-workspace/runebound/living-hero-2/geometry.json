@@ -1,0 +1,76 @@
+{
+  "width": 1280,
+  "height": 960,
+  "pivot": [
+    610,
+    910
+  ],
+  "geometry": {
+    "colt-idle.webp": {
+      "left": 412,
+      "top": 44,
+      "width": 519,
+      "height": 876
+    },
+    "colt-no-helmet.webp": {
+      "left": 412,
+      "top": 44,
+      "width": 519,
+      "height": 876
+    },
+    "colt-steel-chest.webp": {
+      "left": 412,
+      "top": 44,
+      "width": 519,
+      "height": 876
+    },
+    "colt-base-clothing.webp": {
+      "left": 412,
+      "top": 44,
+      "width": 519,
+      "height": 876
+    },
+    "colt-steel-no-helmet.webp": {
+      "left": 412,
+      "top": 44,
+      "width": 519,
+      "height": 876
+    },
+    "colt-attack-1.webp": {
+      "left": 435,
+      "top": 49,
+      "width": 526,
+      "height": 868
+    },
+    "colt-attack-2.webp": {
+      "left": 194,
+      "top": 89,
+      "width": 714,
+      "height": 828
+    },
+    "colt-attack-3.webp": {
+      "left": 378,
+      "top": 53,
+      "width": 607,
+      "height": 865
+    },
+    "colt-attack-4.webp": {
+      "left": 354,
+      "top": 108,
+      "width": 883,
+      "height": 810
+    },
+    "colt-attack-5.webp": {
+      "left": 340,
+      "top": 134,
+      "width": 782,
+      "height": 784
+    },
+    "colt-attack-6.webp": {
+      "left": 428,
+      "top": 43,
+      "width": 537,
+      "height": 874
+    }
+  }
+}

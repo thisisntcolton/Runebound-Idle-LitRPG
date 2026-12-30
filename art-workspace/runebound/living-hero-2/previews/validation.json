@@ -1,0 +1,8 @@
+{
+  "checks": 96,
+  "result": "passed",
+  "scope": "Asset dimensions, alpha bounds, ground alignment, registry/icon completeness and simulated preview logic. Not a browser or game test.",
+  "browser": "Not run — local Chromium binary missing; optional check.cjs supplied.",
+  "variants": 5,
+  "attackFrames": 6
+}

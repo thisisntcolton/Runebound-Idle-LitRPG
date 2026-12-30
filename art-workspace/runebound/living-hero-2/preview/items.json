@@ -1,0 +1,184 @@
+{
+  "bone_ring": {
+    "id": "bone_ring",
+    "name": "Ring of Bone",
+    "icon": "💍",
+    "type": "equipment",
+    "slot": "ring",
+    "rarity": "uncommon",
+    "sell": 140,
+    "stats": {
+      "def": 3,
+      "hp": 5
+    }
+  },
+  "bronze_chest": {
+    "id": "bronze_chest",
+    "name": "Bronze Chest",
+    "icon": "🦺",
+    "type": "equipment",
+    "slot": "chest",
+    "rarity": "common",
+    "tier": "bronze",
+    "sell": 18,
+    "stats": {
+      "def": 4,
+      "hp": 4
+    }
+  },
+  "bronze_helmet": {
+    "id": "bronze_helmet",
+    "name": "Bronze Helmet",
+    "icon": "🪖",
+    "type": "equipment",
+    "slot": "helmet",
+    "rarity": "common",
+    "tier": "bronze",
+    "sell": 15,
+    "stats": {
+      "def": 2,
+      "hp": 2
+    }
+  },
+  "bronze_legs": {
+    "id": "bronze_legs",
+    "name": "Bronze Legs",
+    "icon": "👖",
+    "type": "equipment",
+    "slot": "legs",
+    "rarity": "common",
+    "tier": "bronze",
+    "sell": 15,
+    "stats": {
+      "def": 3,
+      "hp": 2
+    }
+  },
+  "bronze_weapon": {
+    "id": "bronze_weapon",
+    "name": "Bronze Blade",
+    "icon": "🗡️",
+    "type": "equipment",
+    "slot": "weapon",
+    "rarity": "common",
+    "tier": "bronze",
+    "sell": 21,
+    "stats": {
+      "atk": 4,
+      "str": 5
+    }
+  },
+  "ember_amulet": {
+    "id": "ember_amulet",
+    "name": "Ember Amulet",
+    "icon": "📿",
+    "type": "equipment",
+    "slot": "amulet",
+    "rarity": "rare",
+    "sell": 550,
+    "stats": {
+      "str": 8,
+      "hp": 8
+    }
+  },
+  "iron_boots": {
+    "id": "iron_boots",
+    "name": "Iron Boots",
+    "icon": "🥾",
+    "type": "equipment",
+    "slot": "boots",
+    "rarity": "common",
+    "tier": "iron",
+    "sell": 45,
+    "stats": {
+      "def": 2,
+      "hp": 2,
+      "atk": 2
+    }
+  },
+  "iron_chest": {
+    "id": "iron_chest",
+    "name": "Iron Chest",
+    "icon": "🦺",
+    "type": "equipment",
+    "slot": "chest",
+    "rarity": "common",
+    "tier": "iron",
+    "sell": 54,
+    "stats": {
+      "def": 8,
+      "hp": 8
+    }
+  },
+  "iron_helmet": {
+    "id": "iron_helmet",
+    "name": "Iron Helmet",
+    "icon": "🪖",
+    "type": "equipment",
+    "slot": "helmet",
+    "rarity": "common",
+    "tier": "iron",
+    "sell": 45,
+    "stats": {
+      "def": 4,
+      "hp": 4
+    }
+  },
+  "iron_weapon": {
+    "id": "iron_weapon",
+    "name": "Iron Blade",
+    "icon": "🗡️",
+    "type": "equipment",
+    "slot": "weapon",
+    "rarity": "common",
+    "tier": "iron",
+    "sell": 62,
+    "stats": {
+      "atk": 8,
+      "str": 10
+    }
+  },
+  "steel_boots": {
+    "id": "steel_boots",
+    "name": "Steel Boots",
+    "icon": "🥾",
+    "type": "equipment",
+    "slot": "boots",
+    "rarity": "uncommon",
+    "tier": "steel",
+    "sell": 120,
+    "stats": {
+      "def": 4,
+      "hp": 4,
+      "atk": 4
+    }
+  },
+  "steel_chest": {
+    "id": "steel_chest",
+    "name": "Steel Chest",
+    "icon": "🦺",
+    "type": "equipment",
+    "slot": "chest",
+    "rarity": "uncommon",
+    "tier": "steel",
+    "sell": 144,
+    "stats": {
+      "def": 16,
+      "hp": 16
+    }
+  },
+  "steel_legs": {
+    "id": "steel_legs",
+    "name": "Steel Legs",
+    "icon": "👖",
+    "type": "equipment",
+    "slot": "legs",
+    "rarity": "uncommon",
+    "tier": "steel",
+    "sell": 120,
+    "stats": {
+      "def": 12,
+      "hp": 8
+    }
+  }
+}

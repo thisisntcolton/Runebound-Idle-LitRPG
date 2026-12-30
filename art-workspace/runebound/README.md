@@ -112,3 +112,8 @@ The Armory pack IDs are explicitly scoped to this new track; the original Beyond
 
 - **[AOD-ART-003: Great Works of Hearthwick](age-of-dominion/AOD-ART-003-great-works/README.md)** — 18 unique completed-stage sprites for the six exact live Great Works, 3 lossless atlas sheets, 384×384 standalone PNGs, original source review art, actual stage IDs, and integration map for live Dominion. Preserves real stage-zero and payment logic; no gameplay changes.
 
+
+## Living Hero 2.0 — painted armory rebuild
+
+- **[RB-ART-004R / RB-UI-002: Living Hero 2.0 – first art milestone](living-hero-2/README.md)** — owner-approved visual target, separate painted armory, five coherent high-detail sample figures (including base clothing and helmet-hidden/steel variants), twelve head studies, six aligned painted sword poses, interactive equipment preview source, art export and integration contract. Replaces the visual direction, not the live renderer or player saves. Universal appearance/armor modules remain the next milestone.
+
