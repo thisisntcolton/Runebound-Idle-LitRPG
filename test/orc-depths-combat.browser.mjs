@@ -94,6 +94,21 @@ const scenes={
   await page.load(reloaded);await page.tap('2');await page.until("orcCombat().action==='heavy'");
   assert.equal((await page.evaluate(gruk)).equipment.length,0,'unsupported club retains original art');
  },
+ async 'equipment: four directions preserve guard layering'(page){
+  const gruk="orcMotion().actors.find(a=>a.id==='gruk')";
+  const save=fight({equipped:{weapon:'sword',offhand:'shield',head:'hood'},health:100});
+  save.wild.progression.owned.push('hood');
+  await page.load(save);await page.until(shown);await page.tap('Y');
+  for(const [key,facing,row] of [['S','south',0],['A','west',1],['D','east',2],['W','north',3]]){
+   await page.down(key);await page.until(`${gruk}.facing==='${facing}'`,2000);await page.up(key);
+   await page.down('4');
+   await page.until(`${gruk}.facing==='${facing}'&&${gruk}.equipment.some(l=>l.slot==='shield')`,2500);
+   const actor=await page.evaluate(gruk),shield=actor.equipment.find(l=>l.slot==='shield');
+   assert.equal(Math.floor(Number(actor.frame)/4),row);
+   assert.equal(shield.depth<actor.depth,facing==='north');
+   await page.up('4');await page.until("orcCombat().phase==='idle'");
+  }
+ },
  async 'keyboard: 1 to 4 drive the four slots'(page){
   await page.load(fight());await page.until(shown);
   assert.deepEqual(await page.evaluate(names),['Light Attack','Heavy Attack','Throw Rock','Block']);
